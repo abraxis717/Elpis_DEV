@@ -214,6 +214,38 @@ differed by exactly 2 per select. See [`docs/ACTIVE.md`](docs/ACTIVE.md).
   grows with the number of blocks even though the statistical core does not (BN-C20).
 * R9F outcomes come from one synthetic generator (seed 9 and 20 replication seeds). In it honest
   declarations are correct and conservative, and at most one source violates its declaration, by
-  construction. Source
-  declarations and the adjudication assumption are inputs that nothing here tests. Undetected
-  violations produce false claims.
+  construction. Source declarations and the adjudication assumption are inputs that nothing here
+  tests. Undetected violations produce false claims.
+
+## 6. R9 phase record
+
+Each phase was committed as a reviewable milestone with a separate receipt in
+[`docs/receipts/`](docs/receipts/), in the Section 19 format. Full repository CI was never waited
+for. `research/pytorch`, the publication pins (498/498) and the frozen RALPH pins are unchanged
+throughout.
+
+| phase | what it established | disposition | implementation | receipt |
+|---|---|---|---|---|
+| R9A, R9B | Mechanism ledger of the repository's Tower and RALPH sources; BunnyNet exact-rational reference (BN-C01 to BN-C15, 121 tests) | `PASS_BOUNDED_EXACT_REFERENCE` | `f50e9ac` | `38066b3`, `receipt_r9a_r9b.json` |
+| R9C | float64 square-root information backend, differential against the exact reference (BN-C14N, 10 tests) | `PASS_BOUNDED_NUMERICAL_TOLERANCE` | `7cbbc0f` | `6830659`, `receipt_r9c.json` |
+| R9D | RALPH decision interface and deterministic reference controller (BN-C16 and phase differential, 29 tests) | `PASS_BOUNDED_DETERMINISTIC_CONTROLLER` | `2731c9c` | `3e101aa`, `receipt_r9d.json` |
+| R9E | Tower shadow coupling: disabled-path parity, neural-score refusal, clock invariance, cost and scaling (BN-C17 to BN-C20, 29 tests) | `PASS_BOUNDED_SHADOW_COUPLING` | `c0f85be` | `adce934`, `receipt_r9e.json` |
+| R9F | Bounded opt-in active coupling through `Session.select` on a synthetic task, six policies, 20-seed replication (36 tests) | `PASS_BOUNDED_ACTIVE_COUPLING_MIXED_RESULTS` | `2b2083b`, `7bcc223` | `5ead063`, `receipt_r9f.json` |
+
+What the series did not do:
+
+* It trained no model and wrote no weights or checkpoints. R9E's parity probe takes one
+  in-memory SGD step and hashes an in-memory `state_dict`, only to compare modes. The series
+  added no neural parameters and did not change the Tower.
+* It did not let the controller influence neural refinement (Section 13, stage 3). No
+  independent qualification for that exists.
+* It did not map BunnyNet certificates onto Tower proof-kernel certificates.
+* It did not validate source declarations. Every certificate is conditional on them.
+* It produced no formal (Lean or other) machine proof.
+
+The R9F results do not justify large-scale training or architectural expansion. The candidate
+next research steps are recorded in `receipt_r9f.json` and none has been started:
+
+* a finite-family coverage allocation, to reduce the union cost of resolution;
+* fault models with more than one violating source;
+* declaration validation.
