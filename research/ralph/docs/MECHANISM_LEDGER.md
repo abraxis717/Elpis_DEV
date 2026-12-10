@@ -143,8 +143,9 @@ result is reused as a BunnyNet claim, and no BunnyNet bound is presented as a ph
     Q(a | b) = -C(a) + sum_o P(o | b, a) V(b (+) o),     V(b) = max( terminal(b), max_a Q(a | b) ).
 
 R9D factors this recursion once (`research/ralph/src/ralph/decision.py`). It is tested differentially against the
-frozen AE and AJ implementations through a duck-typed adapter that lives in the tests. The core package never imports
-phase modules.
+frozen AE, AG and AJ implementations through duck-typed adapters that live in the tests and run in a subprocess with
+an explicit `PYTHONPATH` (`tests/controller/phase_differential_check.py`). The core package never imports phase
+modules.
 
 Discrete versus continuous lessons carried over (as hypotheses to test, not as results):
 most informative ≠ most task-relevant (AI/AM); calibration anchors can beat correlated observations (AJ/AK);

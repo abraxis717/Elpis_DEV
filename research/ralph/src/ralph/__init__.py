@@ -7,8 +7,10 @@ holds new development:
 * ``ralph.bunnynet``: BunnyNet, the Recurrent Sufficient Inference State (RSIS)
   subsystem: exact inference state, identifiability, estimators, provenance-aware
   bounds, revision and transactional governance;
-* ``ralph.decision``, ``ralph.controller``, ``ralph.evidence``: the bounded
-  deliberative controller and its evidence adapters;
+* ``ralph.decision`` (the shared Bellman operator), ``ralph.contracts`` (actions,
+  rewards, episode records), ``ralph.evidence`` (acquisition candidates and evidence
+  sources), ``ralph.controller`` (the deterministic reference controller over BunnyNet)
+  and ``ralph.scenarios`` (BN-C16 nonprospective mechanics fixtures);
 * ``ralph.integration``: optional, opt-in couplings (for example the Tower shadow
   observer). Nothing outside ``ralph.integration`` imports torch or the Tower.
 

@@ -77,12 +77,13 @@ are validated. **No regularization is ever added**; a singular covariance is an
   (the actual canonical serialization), rational bit size, transient bits, operations, square-root
   refinements. Exhaustion is `RESOURCE_EXHAUSTED`, never infeasibility.
 
-## 4. Qualification matrix (exact reference R9B, numerical backend R9C)
+## 4. Qualification matrix (exact reference R9B, numerical backend R9C, controller R9D)
 
 Run from `research/ralph`:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -B -m unittest discover -s tests/bunnynet -p 'test_*.py'
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -B -m unittest discover -s tests/controller -p 'test_*.py'
 ```
 
 | ID | Suite | Content |
@@ -103,6 +104,8 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -B -m unittest discover -s tests
 | BN-C14 | `test_bn_c14_streaming.py` | Streaming equals batch; re-whitening; innovation transform; refused correlation |
 | BN-C14N | `test_bn_c14_numerical.py` | Float64 backend against the exact reference: (W, c, q), estimate and V within stated tolerances; order and merge invariance; rank transitions; error ∝ κ, not κ²; a rank-boundary case where float64 disagrees with the exact certificate; constant memory; refused correlation |
 | BN-C15 | `test_bn_c15_sequential_uncertainty.py` | Sign condition, two-root test, coverage scopes, union schedule (Chebyshev radius grows: negative result) |
+| BN-C16 | `tests/controller/test_bn_c16_acquisition.py` | Acquisition over BunnyNet with an explicit outcome model: informative ≠ relevant, calibration beats a correlated read, complementarity, abstention beats an unsupported commitment; exact optimality gaps of the baselines; COMMIT only through BunnyNet; data-dependent stopping needs the union schedule (BN-C15 interplay). Details: [`docs/CONTROLLER.md`](docs/CONTROLLER.md) |
+| R9D operator | `tests/controller/test_decision_operator.py`, `test_phase_differential.py` | The shared Bellman operator; bit-for-bit agreement with the frozen AE, AG and AJ planners |
 
 ### Numerical backend measurements (R9C)
 
