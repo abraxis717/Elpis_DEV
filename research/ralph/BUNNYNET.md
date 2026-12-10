@@ -53,6 +53,7 @@ are validated. **No regularization is ever added**; a singular covariance is an
 | B_quant = ½Σ\|u_i\|Δ_i; coefficient term ½Σδ_i\|ŝ_i\|; basis term with a declared z_max; overflow refused | `revision.quantize`, `*_bound` | Exact and attained (adversarial signs) |
 | Revision dispositions: exact, approximate bounded, replay required, forward-only, unidentifiable, unsupported | `revision.assess_revision`, `governor.ExtendDictionary` | Typed; forward-only extension needs `FORWARD_ONLY_DIRECTIONS_ABSENT_FROM_HISTORY` |
 | Transactions: propose (pure) → commit re-runs the governors on the live state and installs only the re-derived state | `governor.BunnyNet` | Tested against forged, edited, foreign, stale and mismatched certificates |
+| Float64 square-root state RᵀR = [[W, c], [cᵀ, q]], updated by QR of [R; Σ^{-1/2}[D z]]; estimation from the SVD of R₁₁L, so the condition number enters once, not squared | `numerical.SquareRootState` | **Floating point, tolerance verdicts only** (`IDENTIFIABLE_WITHIN_TOLERANCE`, `NONIDENTIFIABLE_WITHIN_TOLERANCE`, `ILL_CONDITIONED_UNRESOLVED`); checked against the exact reference (BN-C14N). Declared correlation refused unless innovation-transformed; no downdating |
 
 ## 3. Governance
 
@@ -76,7 +77,7 @@ are validated. **No regularization is ever added**; a singular covariance is an
   (the actual canonical serialization), rational bit size, transient bits, operations, square-root
   refinements. Exhaustion is `RESOURCE_EXHAUSTED`, never infeasibility.
 
-## 4. Qualification matrix (exact reference, R9B)
+## 4. Qualification matrix (exact reference R9B, numerical backend R9C)
 
 Run from `research/ralph`:
 
@@ -100,7 +101,38 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -B -m unittest discover -s tests
 | BN-C12 | `test_bn_c12_transactions.py` | Forged, foreign, stale and mismatched certificates; atomic failure; answer commitment |
 | BN-C13 | `test_bn_c13_resources.py` | Every bound gives `RESOURCE_EXHAUSTED` with the state unchanged |
 | BN-C14 | `test_bn_c14_streaming.py` | Streaming equals batch; re-whitening; innovation transform; refused correlation |
+| BN-C14N | `test_bn_c14_numerical.py` | Float64 backend against the exact reference: (W, c, q), estimate and V within stated tolerances; order and merge invariance; rank transitions; error ∝ κ, not κ²; a rank-boundary case where float64 disagrees with the exact certificate; constant memory; refused correlation |
 | BN-C15 | `test_bn_c15_sequential_uncertainty.py` | Sign condition, two-root test, coverage scopes, union schedule (Chebyshev radius grows: negative result) |
+
+### Numerical backend measurements (R9C)
+
+Reproduce with `PYTHONPATH=src python -B qualification/r9c_numerical_calibration.py`. Family A:
+six unit-variance rows (1, 1 + iε), z_i = 2 + iε, target (0, 1); the exact BLUE is the reference.
+κ is the condition number of the square-root factor R₁₁L (that of G is κ²). Single run, float64,
+one thread.
+
+| ε | κ(R₁₁L) | square-root abs. error | square-root rel. V error | normal-equations abs. error | normal-equations rel. V error |
+|---|---|---|---|---|---|
+| 1e-4 | 1.17e+04 | 1.7e-12 | 2.2e-12 | 1.8e-09 | 5.7e-10 |
+| 1e-5 | 1.17e+05 | 1.1e-11 | 1.7e-11 | 3.7e-07 | 7.2e-07 |
+| 1e-6 | 1.17e+06 | 1.2e-10 | 1.2e-10 | 6.9e-05 | 6.1e-05 |
+| 1e-7 | 1.17e+07 | 3.6e-10 | 1.2e-09 | 1.7e-05 | 4.9e-03 |
+| 1e-8 | 1.17e+08 | 1.7e-08 | 7.6e-09 | 4.2e-01 | 1.5e-02 |
+| 1e-9 | 1.17e+09 | 5.1e-08 | 5.5e-08 | 4.1e-02 | 1.0e+00 |
+
+The square-root errors stay below κ·ε_mach (ε_mach ≈ 2.2e-16) in every row. The normal-equations
+errors are 10³ to 10⁷ times larger and are on the κ²·ε_mach scale only as an upper envelope
+(κ²·ε_mach ≈ 3 at ε = 1e-8, where the error is 0.42); at ε = 1e-9 the variance error is 100%. All six cases stay `IDENTIFIABLE_WITHIN_TOLERANCE` at the default
+tolerances, which is correct here (the exact disposition is identifiable). BN-C14N also contains a
+case (ε = 1e-14) where float64 cannot resolve a rank the exact reference certifies; the backend then
+reports `NONIDENTIFIABLE_WITHIN_TOLERANCE` or `ILL_CONDITIONED_UNRESOLVED`, and only the exact
+reference may decide.
+
+Family B (memory): 300 random independent scalar blocks in d = 2. The square-root state is 72 bytes
+after 10, 100, 300 blocks; the largest numerator or denominator in the exact W grows 19 → 37 → 39 bits.
+Growth is slow here because the denominators come from a small fixed set; it is not a general rate.
+At d = 2 the exact updates were not much slower than the float updates (wall clock 0.029 s versus 0.017 s for 300 blocks), so no speed
+advantage is claimed. The float backend's purpose is bounded memory and a stable factorization.
 
 ## 5. Claim boundaries
 
