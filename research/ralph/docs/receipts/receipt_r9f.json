@@ -1,0 +1,718 @@
+{
+  "PHASE": "R9F_BOUNDED_ACTIVE_COUPLING_SYNTHETIC_TASK",
+  "BASE_COMMIT": "adce934d9a08e6234956be835d40190afbfc36aa (R9E receipt) on 839835a0230b3f7f73924d24d96b91b158f520c5",
+  "DEV_BRANCH": "claude/sleepy-allen-ukcdt4 (session-designated development branch; used instead of the suggested research/ralph-bunnynet-tower)",
+  "IMPLEMENTATION_COMMIT": "2b2083b947d645dfa7fde42d63b492c2b61b8168",
+  "REPLICATION_COMMIT": "7bcc22306639fb8ff15abb5022effdc44f56603e",
+  "DISPOSITION": "PASS_BOUNDED_ACTIVE_COUPLING_MIXED_RESULTS",
+  "DISPOSITION_NOTE": "The contract, footprint and clock checks pass on 21 archives (seed 9 and 20 replication seeds fixed in advance). On this synthetic task the controller improves supported task completion, contradiction handling and redundant retrieval against alias-following pooling, in every replication seed. It costs more computation, abstains conservatively, misses small and moderate faults, loses to pooling on raw correct commits, and its resolution variant helps only at the looser tolerance. The seed-9 contradiction figures were optimistic; the replication figures are the better estimate.",
+  "R9F_QUESTIONS": {
+    "evidence_acquisition": {
+      "verdict": "IMPROVED_VALIDITY_ROBUST",
+      "evidence": [
+        "only the RALPH variants acquire evidence with no double-counted copy and no undeclared source (replication: 20/20 seeds; pooling commits relying on copies 752-1055 per policy and tolerance)",
+        "aliases are followed only while the design is not admitted: 427 and 27 aliases against 1505 for follow_pool (replication, u_max 3 and 6)"
+      ]
+    },
+    "task_completion": {
+      "verdict": "MIXED: IMPROVED_ON_SUPPORTED_COMMITS, NOT_IMPROVED_ON_RAW_COMMITS",
+      "evidence": [
+        "supported correct commits, seed 9: 109 vs 75/79 (u_max 3), 119-128 vs 85/95 (u_max 6)",
+        "supported correct commits, replication sums: u_max 3 2150/2147/1723 vs at most 1439; u_max 6 2292/2290/2485 vs at most 1754; every RALPH variant leads both pooling policies in 20/20 seeds except resolve at u_max 3 (19/20)",
+        "NEGATIVE: raw correct commits: ralph_no_check matches or beats the better pooling policy in only 4/20 (u_max 3) and 1/20 (u_max 6) seeds; only ralph_resolve at u_max 6 leads (19/20)"
+      ]
+    },
+    "contradiction_handling": {
+      "verdict": "IMPROVED_BOUNDED_WITH_RESIDUAL_FAILURES",
+      "evidence": [
+        "fault-world false claims, seed 9: 21 -> 3 (u_max 3), 24 -> 6 (u_max 6)",
+        "fault-world false claims, replication: no_check 582 -> check_abstain 200, resolve 151 of 764 fault tasks (u_max 3); 587 -> 211, 193 (u_max 6); fewer in 20/20 seeds",
+        "false alarms in honest tasks: 0 revocations and 0 contradiction abstentions (replication: 2009/2023 tested tasks at u_max 3, 1923 at u_max 6); no honest source revoked in any fault task",
+        "NEGATIVE: check_abstain detection by |offset| (replication, u_max 3): 3-5 0/71 detected, 21 false; 6-11 10/159 detected, 110 false; 12-19 137/215 detected, 68 false; 20-30 246/265 detected, 1 false",
+        "NEGATIVE: seed 9 was a favourable draw: its 3 residual false claims (check_abstain, u_max 3) lie below the replication's per-seed range 7-14"
+      ]
+    },
+    "calibrated_abstention": {
+      "verdict": "VALID_UNDER_DECLARATIONS_CONSERVATIVE_NOT_SHARP",
+      "evidence": [
+        "honest-world false claims of the RALPH variants: 0 at seed 9; replication 1/1/0 (u_max 3) and 1/1/0 (u_max 6) in 2236 tasks each, against a nominal per-task bound alpha = 1/4; the one case (seed 21, entity TLLJJ) is a chance miss under honoured declarations (interval 248.5 +- 2.488, theta 251)",
+        "empirical heuristic honest-world false claims: 18/32 at seed 9; 386/663 in the replication",
+        "cost: abstentions on feasible tasks, replication: 112/460/923 of 2797 (u_max 3), 113/491/315 of 2984 (u_max 6) for no_check/check_abstain/resolve",
+        "NEGATIVE: under a violated declaration the bound does not apply: 26% / 28% of fault-world tasks still end in a false claim under check_abstain (u_max 3 / 6)"
+      ]
+    },
+    "reasoning_budget_allocation": {
+      "verdict": "NOT_IMPROVED_IN_COMPUTE (retrieval budget better targeted; no saving claimed)",
+      "evidence": [
+        "BunnyNet evaluations, seed 9: 435-856 vs 268-298 for pooling; 8.2-13.3 vs 5.2-7.1 ms per task (recorded run)",
+        "BunnyNet evaluations, replication: 1.5-3.1 x pooling (u_max 3), 1.5-2.8 x (u_max 6), more in 20/20 seeds"
+      ]
+    },
+    "redundant_retrieval": {
+      "verdict": "IMPROVED_AGAINST_FOLLOW_POOL, NOT_AGAINST_SINGLE_POOL",
+      "evidence": [
+        "selects, seed 9: 175 vs 232 (u_max 3), 152 vs 232 (u_max 6) for follow_pool",
+        "selects, replication: 3427 vs 4505 (-24%) at u_max 3, 3027 vs 4505 (-33%) at u_max 6; fewer in 20/20 seeds",
+        "single_pool issues one select per task (3000) and never reaches aliased evidence; RALPH issues 14% and 1% more"
+      ]
+    }
+  },
+  "SOURCE_FILES_CHANGED": [
+    "M\tresearch/ralph/BUNNYNET.md",
+    "A\tresearch/ralph/docs/ACTIVE.md",
+    "M\tresearch/ralph/docs/INTEGRATION.md",
+    "M\tresearch/ralph/docs/MECHANISM_LEDGER.md",
+    "A\tresearch/ralph/docs/receipts/r9f_active_matrix.json",
+    "A\tresearch/ralph/docs/receipts/r9f_active_matrix.md",
+    "A\tresearch/ralph/docs/receipts/r9f_replication.json",
+    "A\tresearch/ralph/docs/receipts/r9f_replication.md",
+    "A\tresearch/ralph/qualification/r9f_active_matrix.py",
+    "A\tresearch/ralph/qualification/r9f_replication.py",
+    "M\tresearch/ralph/qualification/run_bunnynet.py",
+    "M\tresearch/ralph/src/ralph/integration/__init__.py",
+    "A\tresearch/ralph/src/ralph/integration/active_bench.py",
+    "A\tresearch/ralph/src/ralph/integration/tower_active.py",
+    "A\tresearch/ralph/tests/integration/archive_fixture.py",
+    "A\tresearch/ralph/tests/integration/r9f_fixture_probe.py",
+    "M\tresearch/ralph/tests/integration/test_integration_boundaries.py",
+    "A\tresearch/ralph/tests/integration/test_r9f_active.py",
+    "A\tresearch/ralph/tests/integration/test_r9f_bench.py",
+    "A\tresearch/ralph/tests/integration/test_r9f_replication.py",
+    "A\tresearch/ralph/tests/integration/test_r9f_tower_matrix.py"
+  ],
+  "FROZEN_SOURCE_PINS": {
+    "research/PYTORCH_RALPH_SHA256.txt": "498/498 verified, mismatched=[]",
+    "research_pytorch_files_changed_since_base": [],
+    "historical_trees_changed_since_base (research/elpis_torch, research/ersa)": [],
+    "ralph_bunnynet_modules_changed_since_r9c": [],
+    "ralph_verify_regression_pins_before_equal_after": true,
+    "frozen_manifest_entries": 281
+  },
+  "NEW_TESTS": {
+    "suite": "research/ralph/tests/integration",
+    "count": 36,
+    "ids": "test_r9f_active (24: retriever contract, adapter, policies, adjudication); test_r9f_bench (6: suite, oracle, scoring, every policy's contract on 40 tasks); test_r9f_tower_matrix (2: fixture retrieval parity on all 232 seed-9 queries and a 12-task real-Session matrix, in subprocesses; skipped without torch); test_r9f_replication (3: the replication on two seeds, every aggregate recomputed independently; skipped without torch); test_integration_boundaries::test_the_active_coupling_calls_only_select (1)"
+  },
+  "TESTS_PASSED": {
+    "bunnynet": 131,
+    "controller": 29,
+    "integration": 65,
+    "integration_skipped": 0,
+    "runner_total": 225,
+    "ralph_verify_regression": 1264,
+    "tower_smokes": {
+      "smoke_r3": "PASS",
+      "smoke_r4": "PASS",
+      "smoke_r5": "PASS",
+      "smoke_r72_port": "PASS"
+    }
+  },
+  "TESTS_FAILED": [],
+  "TOWER_BASELINE_PARITY": {
+    "research_pytorch_unchanged": true,
+    "smoke_r72_port_output_sha256": "109d657db3fb94e4f229da3e74b19feb798d0685ec3b4115eec6cd352098c77c (identical to the R9A-R9E measurements)",
+    "smoke_r3_r4_r5": "PASS (PASS_BOUNDED_FRESH_TOWER_QUALIFICATION, PASS_BOUNDED_EXACT_BUDGET_AND_COMPONENT_DECOUPLING, PASS_BOUNDED_INDEPENDENT_LANGUAGE_COMPOSITION)",
+    "r9e_disabled_path_parity": "BN-C17/BN-C19 subprocess tests rerun in the integration suite: PASS",
+    "active_mode_footprint_seed9": {
+      "equal_sections": [
+        "address_bank",
+        "clock",
+        "ersa",
+        "history",
+        "index",
+        "prediction",
+        "query",
+        "trace"
+      ],
+      "differing_sections": [
+        "counters"
+      ],
+      "counters_equal_except_revision_checks": true,
+      "revision_check_delta": 4486,
+      "ralph_selects": 2243,
+      "revision_checks_explained": true,
+      "continuation_equal": true
+    },
+    "active_mode_footprint_replication": {
+      "seeds": 20,
+      "only_counters_differ": 20,
+      "revision_checks_explained": 20,
+      "continuation_equal": 20,
+      "ralph_selects": 43961
+    },
+    "note": "an actively used Session is by design not identical to an untouched one: the diagnostic counter revision_checks grows by exactly 2 per select; every owned state section (clock, ERSA, prediction, trace, history, HARP index, address bank, query) is equal, and a shared continuation is identical"
+  },
+  "BUNNYNET_EXACT_REFERENCE": "unchanged since R9C (no module under ralph/bunnynet modified); R9F drives it only through public transitions and queries: AddPartition, AddEvidence, RevokeSource, assess, admit, commit_answer (which re-verifies), audit_log",
+  "BUNNYNET_NUMERICAL_REFERENCE": "unchanged (R9C); not used by R9F, which takes the exact rational path only",
+  "RALPH_INTEGRATION": {
+    "status": "three RALPH policy variants (no_check, check_abstain, resolve) act through the R9D vocabulary (Act, Step); every run logs its ACQUIRE / REVISE / COMMIT / ABSTAIN steps",
+    "acts_seed9": {
+      "3": {
+        "single_pool": {
+          "ABSTAIN": 29,
+          "ACQUIRE": 150,
+          "COMMIT": 121
+        },
+        "follow_pool": {
+          "ABSTAIN": 12,
+          "ACQUIRE": 232,
+          "COMMIT": 138
+        },
+        "empirical": {
+          "ABSTAIN": 70,
+          "ACQUIRE": 232,
+          "COMMIT": 80
+        },
+        "ralph_no_check": {
+          "ABSTAIN": 20,
+          "ACQUIRE": 175,
+          "COMMIT": 130
+        },
+        "ralph_check_abstain": {
+          "ABSTAIN": 38,
+          "ACQUIRE": 175,
+          "COMMIT": 112
+        },
+        "ralph_resolve": {
+          "ABSTAIN": 56,
+          "ACQUIRE": 209,
+          "COMMIT": 94,
+          "REVISE": 12
+        }
+      },
+      "6": {
+        "single_pool": {
+          "ABSTAIN": 3,
+          "ACQUIRE": 150,
+          "COMMIT": 147
+        },
+        "follow_pool": {
+          "ABSTAIN": 1,
+          "ACQUIRE": 232,
+          "COMMIT": 149
+        },
+        "empirical": {
+          "ABSTAIN": 29,
+          "ACQUIRE": 232,
+          "COMMIT": 121
+        },
+        "ralph_no_check": {
+          "ABSTAIN": 7,
+          "ACQUIRE": 152,
+          "COMMIT": 143
+        },
+        "ralph_check_abstain": {
+          "ABSTAIN": 25,
+          "ACQUIRE": 152,
+          "COMMIT": 125
+        },
+        "ralph_resolve": {
+          "ABSTAIN": 16,
+          "ACQUIRE": 152,
+          "COMMIT": 134,
+          "REVISE": 10
+        }
+      }
+    },
+    "stop_rule": "BunnyNet's design check (assess of the task's query) after each select; selects stop once admitted",
+    "planner": "the R9D exact Bellman planner is not used: a select's yield is unknown until it returns, and no planner over unknown yields was built",
+    "consistency_test": "exact pairwise Chebyshev test on per-source estimates with a Bonferroni correction, alpha_test = 1/20 per task; adjudication revokes the unique centre of a star of at least two edges among at least three sources, under the declared assumption AT_MOST_ONE_SOURCE_VIOLATES_ITS_DECLARATION"
+  },
+  "TOWER_INTEGRATION": {
+    "status": "ACTIVE_OPT_IN_BOUNDED: Session.select is the only Tower operation, called only by TowerRetriever (static AST test; runtime access log on the fixture)",
+    "retriever_contract": [
+      "clock_of(session) compared before and after every select; a change raises ContractViolation",
+      "a closed Session or one inside an open cycle is refused",
+      "per-task select budget (4); query 3..256 bytes",
+      "only complete 32-byte ASCII pages inside the archived extent [raw.oldest, evidence_end) are read; others are counted as refused (5 to 6 per policy run at seed 9: the typed query's own tail page)"
+    ],
+    "record_adapter": "declared MEASUREMENT and ALIAS grammars; the Tower's own role_contract parses every page as a typed record: 1,466 seed-9 pages (1,384 TERMINAL, 82 REFERENCE, 0 mismatches) and every page of the 20 replication archives",
+    "undeclared_sources": "never entered into BunnyNet (exploratory only)",
+    "neural_scores_used_as_evidence": false,
+    "neural_score_note": "HARP ranking decides which pages return; retrieval is value-blind (tested); no score enters a statistical statement",
+    "native_typed_path_seed9": {
+      "termination": "HOP_BUDGET",
+      "proof_status": "UNVERIFIED",
+      "commitment": "UNSUPPORTED_TYPED_GEOMETRY",
+      "path": [
+        32800,
+        29952,
+        21792
+      ]
+    },
+    "native_typed_path_note": "the archive is far beyond LiveCommit's 512-position typed geometry; no Tower-native baseline exists for this task",
+    "control_stop_to_verified_explicit": "unchanged; the R9E commitment-branch test still passes",
+    "apra_control_callback_used_by_ralph": false,
+    "bunnynet_certificate_to_proof_kernel_mapping": "none",
+    "neural_refinement_influence": "none (not permitted; no independent qualification exists)",
+    "fixture_parity": "the torch-free fixture returns exactly the Tower's evidence pages for all 232 seed-9 queries (tested); as a diagnostic it also reproduced the Tower's verdict digests for seed 21"
+  },
+  "PARAMETER_DELTA": 0,
+  "PARAMETER_DELTA_NOTE": "R9F adds no learned module; ralph.integration imports neither torch nor elpis_tower (static test); the Tower is built in eval mode under no_grad; research/pytorch is unchanged",
+  "EXTERNAL_CLOCK_INVARIANCE": {
+    "per_select_check": "raw.position, raw.oldest, s.position, evidence_end and roles compared before and after every select",
+    "selects_checked": {
+      "seed9": 2243,
+      "replication": 43961,
+      "total": 46204
+    },
+    "clock_moves": 0,
+    "twin_session_clock_equal": {
+      "seed9": true,
+      "replication": "20/20"
+    },
+    "refusals_tested": "a moving clock, a closed Session and an open cycle are refused (test_r9f_active)",
+    "r9e_hop_clock_invariance": "tests still pass (1, 3 and 8 hops)",
+    "r72_reason_state_position": 4,
+    "revision_checks": "Session.select calls check() twice; revision_checks grows by exactly 2 per select (4,486 = 2 x 2,243 at seed 9; 2 x selects in 20/20 replication seeds); it is a diagnostic counter, not the clock"
+  },
+  "RESOURCE_BOUNDS": {
+    "select_budget_per_task": 4,
+    "query_bytes": "3..256",
+    "page_bytes": 32,
+    "pages_per_select_mean_seed9": 31.97,
+    "seed9_u_max_3": {
+      "single_pool": {
+        "commit": 121,
+        "correct": 101,
+        "supported_correct": 75,
+        "false_claim": 20,
+        "abstain": 29,
+        "abstain_feasible": 16,
+        "selects": 150,
+        "bunnynet_evaluations": 268,
+        "revocations": 0,
+        "ms_per_task": 5.249
+      },
+      "follow_pool": {
+        "commit": 138,
+        "correct": 112,
+        "supported_correct": 79,
+        "false_claim": 26,
+        "abstain": 12,
+        "abstain_feasible": 0,
+        "selects": 232,
+        "bunnynet_evaluations": 287,
+        "revocations": 0,
+        "ms_per_task": 6.757
+      },
+      "empirical": {
+        "commit": 80,
+        "correct": 61,
+        "supported_correct": "uncertified",
+        "false_claim": 19,
+        "abstain": 70,
+        "abstain_feasible": 62,
+        "selects": 232,
+        "bunnynet_evaluations": 0,
+        "revocations": 0,
+        "ms_per_task": 2.252
+      },
+      "ralph_no_check": {
+        "commit": 130,
+        "correct": 109,
+        "supported_correct": 109,
+        "false_claim": 21,
+        "abstain": 20,
+        "abstain_feasible": 6,
+        "selects": 175,
+        "bunnynet_evaluations": 444,
+        "revocations": 0,
+        "ms_per_task": 9.088
+      },
+      "ralph_check_abstain": {
+        "commit": 112,
+        "correct": 109,
+        "supported_correct": 109,
+        "false_claim": 3,
+        "abstain": 38,
+        "abstain_feasible": 22,
+        "selects": 175,
+        "bunnynet_evaluations": 812,
+        "revocations": 0,
+        "ms_per_task": 11.41
+      },
+      "ralph_resolve": {
+        "commit": 94,
+        "correct": 91,
+        "supported_correct": 91,
+        "false_claim": 3,
+        "abstain": 56,
+        "abstain_feasible": 40,
+        "selects": 209,
+        "bunnynet_evaluations": 856,
+        "revocations": 12,
+        "ms_per_task": 13.332
+      }
+    },
+    "seed9_u_max_6": {
+      "single_pool": {
+        "commit": 147,
+        "correct": 124,
+        "supported_correct": 95,
+        "false_claim": 23,
+        "abstain": 3,
+        "abstain_feasible": 1,
+        "selects": 150,
+        "bunnynet_evaluations": 294,
+        "revocations": 0,
+        "ms_per_task": 5.513
+      },
+      "follow_pool": {
+        "commit": 149,
+        "correct": 122,
+        "supported_correct": 85,
+        "false_claim": 27,
+        "abstain": 1,
+        "abstain_feasible": 0,
+        "selects": 232,
+        "bunnynet_evaluations": 298,
+        "revocations": 0,
+        "ms_per_task": 7.149
+      },
+      "empirical": {
+        "commit": 121,
+        "correct": 84,
+        "supported_correct": "uncertified",
+        "false_claim": 37,
+        "abstain": 29,
+        "abstain_feasible": 27,
+        "selects": 232,
+        "bunnynet_evaluations": 0,
+        "revocations": 0,
+        "ms_per_task": 2.399
+      },
+      "ralph_no_check": {
+        "commit": 143,
+        "correct": 119,
+        "supported_correct": 119,
+        "false_claim": 24,
+        "abstain": 7,
+        "abstain_feasible": 6,
+        "selects": 152,
+        "bunnynet_evaluations": 435,
+        "revocations": 0,
+        "ms_per_task": 8.213
+      },
+      "ralph_check_abstain": {
+        "commit": 125,
+        "correct": 119,
+        "supported_correct": 119,
+        "false_claim": 6,
+        "abstain": 25,
+        "abstain_feasible": 24,
+        "selects": 152,
+        "bunnynet_evaluations": 792,
+        "revocations": 0,
+        "ms_per_task": 10.79
+      },
+      "ralph_resolve": {
+        "commit": 134,
+        "correct": 128,
+        "supported_correct": 128,
+        "false_claim": 6,
+        "abstain": 16,
+        "abstain_feasible": 15,
+        "selects": 152,
+        "bunnynet_evaluations": 811,
+        "revocations": 10,
+        "ms_per_task": 10.776
+      }
+    },
+    "replication_u_max_3": {
+      "single_pool": {
+        "commit": "2568 [121-139]",
+        "correct": "2016 [89-111]",
+        "supported_correct": "1439 [65-85]",
+        "false_claim": "552 [20-36]",
+        "abstain": "432 [11-29]",
+        "abstain_feasible": "288 [6-21]",
+        "selects": "3000 [150-150]",
+        "assessments": "5539 [269-288]",
+        "revocations": "0 [0-0]",
+        "honest_false": "6 [0-1]",
+        "fault_false": "546 [20-36]"
+      },
+      "follow_pool": {
+        "commit": "2876 [140-149]",
+        "correct": "2216 [101-120]",
+        "supported_correct": "1436 [62-88]",
+        "false_claim": "660 [27-42]",
+        "abstain": "124 [1-10]",
+        "abstain_feasible": "0 [0-0]",
+        "selects": "4505 [211-242]",
+        "assessments": "5869 [289-299]",
+        "revocations": "0 [0-0]",
+        "honest_false": "5 [0-1]",
+        "fault_false": "655 [27-42]"
+      },
+      "empirical": {
+        "commit": "1674 [71-96]",
+        "correct": "1231 [50-72]",
+        "false_claim": "443 [15-31]",
+        "abstain": "1326 [54-79]",
+        "abstain_feasible": "1201 [47-73]",
+        "selects": "4505 [211-242]",
+        "assessments": "0 [0-0]",
+        "revocations": "0 [0-0]",
+        "honest_false": "386 [13-28]",
+        "fault_false": "57 [1-6]"
+      },
+      "ralph_no_check": {
+        "commit": "2733 [131-141]",
+        "correct": "2150 [96-114]",
+        "supported_correct": "2150 [96-114]",
+        "false_claim": "583 [21-37]",
+        "abstain": "267 [9-19]",
+        "abstain_feasible": "112 [2-11]",
+        "selects": "3427 [162-180]",
+        "assessments": "8997 [438-460]",
+        "revocations": "0 [0-0]",
+        "honest_false": "1 [0-1]",
+        "fault_false": "582 [21-37]"
+      },
+      "ralph_check_abstain": {
+        "commit": "2348 [105-123]",
+        "correct": "2147 [95-114]",
+        "supported_correct": "2147 [95-114]",
+        "false_claim": "201 [7-14]",
+        "abstain": "652 [27-45]",
+        "abstain_feasible": "460 [16-35]",
+        "selects": "3427 [162-180]",
+        "assessments": "16640 [809-849]",
+        "revocations": "0 [0-0]",
+        "honest_false": "1 [0-1]",
+        "fault_false": "200 [7-14]"
+      },
+      "ralph_resolve": {
+        "commit": "1874 [78-104]",
+        "correct": "1723 [73-97]",
+        "supported_correct": "1723 [73-97]",
+        "false_claim": "151 [4-11]",
+        "abstain": "1126 [46-72]",
+        "abstain_feasible": "923 [32-59]",
+        "selects": "4006 [189-213]",
+        "assessments": "17294 [850-884]",
+        "revocations": "282 [8-22]",
+        "honest_false": "0 [0-0]",
+        "fault_false": "151 [4-11]"
+      }
+    },
+    "replication_u_max_6": {
+      "single_pool": {
+        "commit": "2971 [146-150]",
+        "correct": "2359 [110-125]",
+        "supported_correct": "1754 [78-102]",
+        "false_claim": "612 [23-39]",
+        "abstain": "29 [0-4]",
+        "abstain_feasible": "19 [0-3]",
+        "selects": "3000 [150-150]",
+        "assessments": "5942 [292-300]",
+        "revocations": "0 [0-0]",
+        "honest_false": "6 [0-1]",
+        "fault_false": "606 [23-39]"
+      },
+      "follow_pool": {
+        "commit": "2993 [149-150]",
+        "correct": "2318 [107-121]",
+        "supported_correct": "1511 [65-89]",
+        "false_claim": "675 [28-42]",
+        "abstain": "7 [0-1]",
+        "abstain_feasible": "0 [0-0]",
+        "selects": "4505 [211-242]",
+        "assessments": "5986 [298-300]",
+        "revocations": "0 [0-0]",
+        "honest_false": "5 [0-1]",
+        "fault_false": "670 [28-42]"
+      },
+      "empirical": {
+        "commit": "2571 [122-134]",
+        "correct": "1741 [78-97]",
+        "false_claim": "830 [32-51]",
+        "abstain": "429 [16-28]",
+        "abstain_feasible": "425 [16-28]",
+        "selects": "4505 [211-242]",
+        "assessments": "0 [0-0]",
+        "revocations": "0 [0-0]",
+        "honest_false": "663 [23-42]",
+        "fault_false": "167 [4-12]"
+      },
+      "ralph_no_check": {
+        "commit": "2880 [139-148]",
+        "correct": "2292 [104-121]",
+        "supported_correct": "2292 [104-121]",
+        "false_claim": "588 [21-36]",
+        "abstain": "120 [2-11]",
+        "abstain_feasible": "113 [2-11]",
+        "selects": "3027 [150-155]",
+        "assessments": "8753 [428-446]",
+        "revocations": "0 [0-0]",
+        "honest_false": "1 [0-1]",
+        "fault_false": "587 [21-36]"
+      },
+      "ralph_check_abstain": {
+        "commit": "2502 [113-134]",
+        "correct": "2290 [103-121]",
+        "supported_correct": "2290 [103-121]",
+        "false_claim": "212 [7-14]",
+        "abstain": "498 [16-37]",
+        "abstain_feasible": "491 [15-36]",
+        "selects": "3027 [150-155]",
+        "assessments": "16100 [783-831]",
+        "revocations": "0 [0-0]",
+        "honest_false": "1 [0-1]",
+        "fault_false": "211 [7-14]"
+      },
+      "ralph_resolve": {
+        "commit": "2678 [126-141]",
+        "correct": "2485 [116-130]",
+        "supported_correct": "2485 [116-130]",
+        "false_claim": "193 [4-14]",
+        "abstain": "322 [9-24]",
+        "abstain_feasible": "315 [8-23]",
+        "selects": "3027 [150-155]",
+        "assessments": "16501 [803-846]",
+        "revocations": "225 [6-18]",
+        "honest_false": "0 [0-0]",
+        "fault_false": "193 [4-14]"
+      }
+    },
+    "bunnynet_evaluation_ratio_ralph_over_pooling": {
+      "u_max_3": [
+        1.53,
+        3.12
+      ],
+      "u_max_6": [
+        1.46,
+        2.78
+      ]
+    },
+    "select_microbench_ms": 0.774,
+    "session_build_seconds_for_two": 0.113,
+    "archive_seed9": {
+      "pages": 1466,
+      "bytes": 46912,
+      "sha256": "5e869a9e11b82fb445c209233f8a088bb38791d94defb8b03c200b59f196a606"
+    },
+    "replication_archive_pages": [
+      1385,
+      1590
+    ],
+    "replication_wall_seconds": 131.9,
+    "replication_jobs": 3,
+    "bunnynet_state_bytes": "not re-measured in R9F: each assessment builds one small BunnyNet from the readings in hand (one partition per declared source); state bytes, partition growth and transient memory are measured in R9E BN-C20 (r9e_cost_scaling.json)",
+    "timing_note": "wall clock on this container, one thread, recorded run only; timings are not asserted by tests"
+  },
+  "FULL_REPO_CI_WAITED_FOR": false,
+  "CLAIM_BOUNDARIES": [
+    "one synthetic generator (seed 9 and 20 replication seeds fixed in advance); honest declarations are correct and conservative and at most one source violates its declaration, by construction",
+    "the replication measures draw-to-draw variation of one generator; its paired seed counts are descriptive, not a significance test, and say nothing about other generators, declarations or fault models",
+    "SourceDeclarations and the adjudication assumption are inputs; nothing here tests them; violated declarations that the consistency test cannot see produce false claims",
+    "coverage statements are per-task bounds under the declarations, not bounds on the false-claim rate among commits; they are distribution-free and conservative",
+    "ralph_resolve reuses BunnyNet's union schedule over a pre-declared member family; a finite-family allocation would cost less but was not added",
+    "the empirical policy is an uncertified comparison heuristic",
+    "the Tower is a random-weight, CPU, one-geometry instance; it contributes HARP retrieval and owned bytes only, so the results say nothing about Tower competence",
+    "BunnyNet certificates are not Tower proof-kernel certificates; no mapping exists",
+    "nothing here licenses controller influence on neural refinement, large-scale training or architectural expansion",
+    "no formal (Lean or other) machine proof exists"
+  ],
+  "REMAINING_BLOCKERS": [
+    "declaration validation: active coupling beyond synthetic, declared sources needs a way to check source declarations, which does not exist",
+    "Section 13 stage 3 (controller influence on neural refinement) requires an independent qualification that has not been done; it is not started"
+  ],
+  "REPOSITORY_CI_NOTE": "pre-existing failure at the base commit, unrelated to this work: tests/boundary/test_system_authority.py::test_forbidden_beta_structure_is_absent flags research/pytorch/src/elpis_tower/components/__init__.py; the 21 changed or new files were checked against ELPIS_SYSTEM.json boundary_policy with no violations",
+  "NEXT_ACTION": "close the R9 series with a summary document and receipt index; no large-scale training or architectural expansion. Candidate research steps, not started: a finite-family coverage allocation in CoverageSpec to reduce the union cost of resolution; fault models with more than one violating source; declaration validation",
+  "RUNNER_SECONDS": {
+    "bunnynet": 0.639,
+    "controller": 1.339,
+    "integration": 24.03
+  },
+  "BASELINE_SECONDS": {
+    "smoke_r3": 2.2,
+    "smoke_r4": 5.1,
+    "smoke_r5": 4.2,
+    "smoke_r72_port": 1.7,
+    "verify_regression": 24.7
+  },
+  "ENVIRONMENT": {
+    "python": "3.13.18",
+    "torch": "2.9.1+cpu",
+    "threads": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1",
+    "device": "CPU"
+  },
+  "R9F_OUTPUT_SHA256": {
+    "research/ralph/docs/receipts/r9f_active_matrix.json": "31fa038fc1940831f560f2886de1f814d4fff40081ec3d4aa6e6e63d3769d823",
+    "research/ralph/docs/receipts/r9f_active_matrix.md": "83a9f5d233d062eea35c924bf59b355aec4186f608ab67723eb76af7d59a8249",
+    "research/ralph/docs/receipts/r9f_replication.json": "c71d73ff062ec63b619b20b9a853a9e4644bd64a10a983f6e5cd2d8507c8ef8d",
+    "research/ralph/docs/receipts/r9f_replication.md": "60e1de2a52c0d94f33517fc070d4151543ab4041cab9492b41627c3c8df768db"
+  },
+  "R9_SOURCE_SHA256": {
+    "research/ralph/BUNNYNET.md": "ab1235c56e64f7f64985a030901c1045811a3612297f838588947c14de40fe26",
+    "research/ralph/docs/ACTIVE.md": "77ae4915a45959f7f350e38b3d829e6395f890106fab6f876278cd31adb15b4d",
+    "research/ralph/docs/CONTROLLER.md": "8e86224dd404491398c7b30ebacbac92e83e50d0905f57720e47b213353ec836",
+    "research/ralph/docs/INTEGRATION.md": "ea240a01833a395f77ae2e43f3ef4e150ee6884d6170dccd8301939f628095a3",
+    "research/ralph/docs/MECHANISM_LEDGER.md": "51e9710a4e83b7dcfe03c65a44dc2d120c288b727d552bdab46a0216dd090d97",
+    "research/ralph/qualification/r9c_numerical_calibration.py": "b08364a6acd2d5d71102e51f36541233e164429e5ad8c6006f69b4578d465185",
+    "research/ralph/qualification/r9d_controller_matrix.py": "d012ac2b7a454877ca19e11e7d42e778b02418acc02b2a1c4f27ab3e86be0ba7",
+    "research/ralph/qualification/r9e_cost_scaling.py": "ca048c4236569436330fbaae8bdb21baf68403b13791284e010d9c77d543e9c1",
+    "research/ralph/qualification/r9f_active_matrix.py": "a0b288c96721edb83a242f03264c84882fcb988b0279744a9d57f2094d11ab3b",
+    "research/ralph/qualification/r9f_replication.py": "d31b9d661c6011ccab3450a10d31d1aa64a6f7d1106663506e9a87af8cb7a050",
+    "research/ralph/qualification/run_bunnynet.py": "5bfac869afa6b87346f152d368f52b1e36140d7e274f868c504f5200942e46f2",
+    "research/ralph/src/ralph/__init__.py": "23a2342c858c116f0697ba2da9fb9bffd000a79488e8e51c5b27b43690e305cc",
+    "research/ralph/src/ralph/bunnynet/NOTICE": "a821f08fe721673bbc3d6ce9033d81dbfad45a9e14dd118c21aacefd6eb0198a",
+    "research/ralph/src/ralph/bunnynet/README.md": "09f663cdf861cebe7e21f9ffa46a7a0322baddff9a28fe9396af69e58c633d60",
+    "research/ralph/src/ralph/bunnynet/__init__.py": "d52cf5768b84f2a01e36013ea0fdcad1dd73a539b099d2a5571c3a135c121434",
+    "research/ralph/src/ralph/bunnynet/contracts.py": "ac38b23777dfc9574a608fc41bed8d2bbe46888aa2510cdd4b1ea76a5c3a924a",
+    "research/ralph/src/ralph/bunnynet/estimators.py": "8ce0a266630b5fac3ed862ae95bb3a69d2bc7d703d00618a15414416ea780633",
+    "research/ralph/src/ralph/bunnynet/exact.py": "66e00f430c41e3b3595bec551c9bb4a59682810fa6c4002fdb4663e7733cd585",
+    "research/ralph/src/ralph/bunnynet/governor.py": "2df3617d5b0fe1a680144ce31f88ec47d83a8d69c4350e6523a559741bf093bb",
+    "research/ralph/src/ralph/bunnynet/identifiability.py": "ecc8d50f64dab7078bfe588a2b2b81415df6efb0039775d8a0319bfb7f54b859",
+    "research/ralph/src/ralph/bunnynet/numerical.py": "f772287b32f420633177ebafc86b6fd7db1cf42dfe649069bfd088b129be1388",
+    "research/ralph/src/ralph/bunnynet/provenance.py": "1a3c8fa37a2a9d5bed5a2f279628ef4eb2ef8b46892c1c6abcabb78f0b510a74",
+    "research/ralph/src/ralph/bunnynet/representation.py": "527630e6a743b78534bdbf9ae33a26281f46223c054128bb8e7a53d65912a71d",
+    "research/ralph/src/ralph/bunnynet/resources.py": "e9d06c941149eae6394cb015c84be9f10bbdcd3cfca29acbbde555e44557ed98",
+    "research/ralph/src/ralph/bunnynet/revision.py": "32211ee2ef15a7feafc3332ab8dd324d2d19cd3c423cb5b23b110cf9b7700631",
+    "research/ralph/src/ralph/bunnynet/sufficient_state.py": "c7b94f20bb05a8c87bebb1729f0bc3bae19cc340f731fc31b47538eac7d3189a",
+    "research/ralph/src/ralph/bunnynet/uncertainty.py": "d7aa81de8d4c52f225dc19dfaf26a9e04ab0f7ef53faecf6f04925f164e699e6",
+    "research/ralph/src/ralph/bunnynet/verification.py": "2b132f2d8820b8cf47ecb7dd45d0d6fa1084e882d15693bde6f889bca42697b0",
+    "research/ralph/src/ralph/contracts.py": "fc39e3372321faa3af801a41134e4fa4e42cbedcce2dfc6e312d4dbcaf7e7607",
+    "research/ralph/src/ralph/controller.py": "144310219480d14e64ddd6459b11225661cbf0409751b673ec1c3cb1f05e8f5c",
+    "research/ralph/src/ralph/decision.py": "9a5ade645e07f0f7f50db1f99f67a1755add0270b3cbb6bc11f90e267417d77a",
+    "research/ralph/src/ralph/evidence.py": "e49dc2756f75c08df436ef3a54c2833849fff7257b36d719e55d0f1c8e07cf52",
+    "research/ralph/src/ralph/integration/__init__.py": "269d667d2916f2d6eb6877b17bac29159d2666ac5d945268abfd54f8fdaf12b1",
+    "research/ralph/src/ralph/integration/active_bench.py": "5b17a55c49d8ba5f1c9799e7e1b36ac4d9fc51b0974593ef7453fa38e2b7a0f1",
+    "research/ralph/src/ralph/integration/tower_active.py": "5e77c93c469e033d385f963b694282f520b17dc52b18d0f5147d0f709cff0135",
+    "research/ralph/src/ralph/integration/tower_contract.py": "3ea32c824e764b2d93d2e75fe7d000bd7fa144110c09b44b983728e6b8cb0f7b",
+    "research/ralph/src/ralph/integration/tower_shadow.py": "9447709ec387dc5f8d8476bf21af3af288848b5c5415da076a9d131da169e56e",
+    "research/ralph/src/ralph/scenarios.py": "8681eb118fd231230aecfcea0b9740bfecbc7a6e9bfdc535a361c88162f50e55",
+    "research/ralph/tests/bunnynet/bn_fixtures.py": "8dcde5850f73e8e99969b482e9e863374feb93e8d53a5eaf7340f138be9753d5",
+    "research/ralph/tests/bunnynet/test_bn_c01_model_validation.py": "b8630a8feecc5094ffeca2026afdca8b08c886e7890ff20dc04d29bef055a7ad",
+    "research/ralph/tests/bunnynet/test_bn_c02_blue.py": "028ad80f14d58e5f41412dcea5e3d8233fab0bb78503092e84e85125dc0325ec",
+    "research/ralph/tests/bunnynet/test_bn_c03_c04_nuisance.py": "f947fb1de004bea6085078baea7f867a0ad2126c5bbe538a38d6d19b39212e62",
+    "research/ralph/tests/bunnynet/test_bn_c05_compression.py": "0f3b3b64446995c6646d471a9afff325d0032fb0eafb666facdc4c6bee81b512",
+    "research/ralph/tests/bunnynet/test_bn_c06_c07_c08_representation.py": "c6f053770fccb4ea632f4de554995c4c1ebaa3d9e277aa9f8a8329aea21ed797",
+    "research/ralph/tests/bunnynet/test_bn_c09_revision.py": "bc26c8a0c107c24a433de48a66d26b53c909b325125671b8b7131d7602564eeb",
+    "research/ralph/tests/bunnynet/test_bn_c10_partitions.py": "981d07f1fece5f2ababb3e44c3274e283ac55a3c0ff68be072ed3c55e87b82d2",
+    "research/ralph/tests/bunnynet/test_bn_c11_quantization.py": "3b3b12a2753dea70f058bfe20a3191afd5d7fcc601c626cc47072a3d2f75556a",
+    "research/ralph/tests/bunnynet/test_bn_c12_transactions.py": "932b6257528386465a2785132d2b8d2bef3702c45017be8b526316c85de3b410",
+    "research/ralph/tests/bunnynet/test_bn_c13_resources.py": "5f3c63adca0840519fc9f7ee167ded0ff8a3db8ecffa1cd0454a9ea9e2e4dd5b",
+    "research/ralph/tests/bunnynet/test_bn_c14_numerical.py": "cc315b614c5582aff23866cfd20ced5fcad2be8c11b60ea3f131456871db1f4b",
+    "research/ralph/tests/bunnynet/test_bn_c14_streaming.py": "4d3baade5377f004555d5d939f1b69a71883764e55aa6748f34243f9d789ecf3",
+    "research/ralph/tests/bunnynet/test_bn_c15_sequential_uncertainty.py": "bda3ef4225af3f65ae1dfe2c3b99ca0f0fa776982296294223eb51e27272fd7d",
+    "research/ralph/tests/controller/phase_differential_check.py": "166366566ffae752729c5d74d56f0565a174e2711f030c9347d430c02e0144b7",
+    "research/ralph/tests/controller/test_bn_c16_acquisition.py": "ffb99655745f2135d2aa64939844c5b855f3bc86c75d91e9f4ab3fad5a70b819",
+    "research/ralph/tests/controller/test_decision_operator.py": "fa2ee8c0dd67b798e44289bd60e3f443e12c7aff153e20d0e64b5c48165d42c3",
+    "research/ralph/tests/controller/test_phase_differential.py": "068abd773f6516c233e5a922bf14aff67e903f04dbb16b74f0dbab09393e70e1",
+    "research/ralph/tests/integration/archive_fixture.py": "a4c108636fd8ba015c4ceb69bc5658f33450e6ea04a009bc1388b215ed4a6835",
+    "research/ralph/tests/integration/r9f_fixture_probe.py": "5892ceca456131c41a4d87b9f733a9cc68d13bf0b20bffd504a48108577fb8b2",
+    "research/ralph/tests/integration/test_bn_c17_c19_tower_parity.py": "a3522735b28d5657a4ce968a005607ea327876878f2d48e802fbf3461736596c",
+    "research/ralph/tests/integration/test_bn_c18_neural_scores.py": "ae21a78cc15e178a6cabc91e814e5f9daad64ae9239d612f562b43863ff36356",
+    "research/ralph/tests/integration/test_bn_c20_cost_scaling.py": "8e0367b03a10ec520bda1a19f4d7daf480bf3c8bc2060e52867592f5cf3b8902",
+    "research/ralph/tests/integration/test_integration_boundaries.py": "92ea1f65d936d10406d628aedcfa22c6a6dab3d1eb101144aedd1dc1d9061818",
+    "research/ralph/tests/integration/test_r9f_active.py": "f357429666784ff1ef32662a0cab9cff4f64708a98fd85329018d0a881a89a94",
+    "research/ralph/tests/integration/test_r9f_bench.py": "e8701e76dc18d06b26895676b401bb367b77dae171625aba8a14a12cfddbd0f0",
+    "research/ralph/tests/integration/test_r9f_replication.py": "abbb05226630eb750efa1baee1bdffd87f3defb49c2b2493e7c8c72802c327e8",
+    "research/ralph/tests/integration/test_r9f_tower_matrix.py": "ad846f933e27a669a92c630a48e92d0e46e93867c35903526aa0cfd87222509d",
+    "research/ralph/tests/integration/tower_parity_probe.py": "b1c9a417dbed68e6c478e1b4fc7da9a49d1e78cefa76dd873bf5ef563c55ab0e"
+  }
+}
