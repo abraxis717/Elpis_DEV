@@ -1,0 +1,74 @@
+{
+  "phase": "R20N0AC_POST_PAIR_TWO_STEP_ROOT_REGRET_AUDIT_R0",
+  "status": "FROZEN_BEFORE_PROSPECTIVE_EVALUATION",
+  "research_scope": "Diagnostic-only synthetic C1 source model; not native RALPH qualification",
+  "hypothesis": "After the public A/B pair with two reads remaining, quantify whether the frozen R20N0X third-read root decision adds value against one-step public greedy when both share the exact analytic last-read continuation.",
+  "historical_weights": {
+    "ensemble_parameters": 50,
+    "sha256": "172020dc9f7ac177e8564a92f3f469d5104cb1686966a02bb975aaf9d507edfd",
+    "reconstruct_in_ram": true,
+    "new_training_or_parameters": false
+  },
+  "arms": {
+    "immediate_exit": "Post-pair EXIT value, used as baseline",
+    "legacy": "Frozen R20N0X third and fourth read heads, original +0.005 margin",
+    "learned_hybrid": "Frozen R20N0X third read + R20N0AA exact public Bayesian final read, margin=0",
+    "greedy_hybrid": "Frozen R20N0Y public one-step greedy third read, margin=0.005 + same AA exact last read",
+    "greedy_legacy": "Frozen R20N0Y public one-step greedy both steps (descriptive)",
+    "oracle": "Offline exact two-step dynamic program; NEVER deployed into inference"
+  },
+  "primary_comparison": "learned_hybrid - greedy_hybrid",
+  "initial_state": "The same R20N0V independently selected A/B pair, four observation-sign branches exactly enumerated",
+  "condition": "budget=4 with two remaining reads after the public pair; exception max2 exhaustion control",
+  "scene_sampling": {
+    "streams": [86204111, 86204129, 86204147],
+    "per_family": 12,
+    "seed_formula": "stream*524287 + family_index*1299709 + i*49979687 + 170141",
+    "targets": ["n8_informative", "n12_informative", "n16_informative", "n12_cheap_repeat", "n10_expensive", "n12_cost_mixed", "n16_cost_anticorr", "n12_A1_B11", "n12_A11_B1", "n8_free_repeat", "n12_bimodal", "n8_weak_strong_mixed", "n12_varied_costs", "n16_higher_cost", "n16_neutral_mix"],
+    "controls": ["n7_nonintervention", "n8_neutral_guard", "n8_perfect", "n12_max2"],
+    "total_target_scenes": 540,
+    "total_control_scenes": 144,
+    "total_scenes": 684,
+    "bank_disjointness": "Brand-new streams and expanded seed formula; no earlier prospective scene seeds reused",
+    "consumption": "Write-once R20N0AC experiment registry ticket after weight parity and before EVAL_BEGIN; ticket existence forbids rerun"
+  },
+  "regret_decomposition": {
+    "root_regret": "Exact two-step optimum minus exact two-step value of frozen root action",
+    "legacy_final_regret": "Exact two-step value of frozen root action minus frozen original two-head policy value",
+    "false_exit": "Frozen root exits despite a positive exact continuation advantage",
+    "wrong_address": "Frozen root reads a suboptimal source when some read is beneficial",
+    "excess_read": "Frozen root reads when exact EXIT weakly dominates all read actions",
+    "exact_analytic_last_read_error": "Should be <= 5e-10 for fixed roots and every possible observation"
+  },
+  "reference_integrity": {
+    "max_exact_nodes_per_root": 80000,
+    "numerical_tolerance": 5e-10,
+    "offline_q_crosscheck": "Explicit two-step action-value integration equals separately frozen ExactVOI",
+    "independent_mechanical_reference": "Four latent worlds enumerated independently in unit tests",
+    "no_cross_policy_dominance_assertion": true
+  },
+  "safety_gates": [
+    "All seven historical parent SHA256 manifests and every manifest-listed member verified",
+    "R20N0X ensemble reconstructs to exact historical SHA256 before bank reservation",
+    "All unit tests collected and passed on nonprospective fixtures",
+    "Complete fresh evaluation bank with unique scene keys",
+    "Exact two-step reference agrees with explicit root-Q enumeration",
+    "No learned/public arm exceeds exact reference",
+    "No negative root or final regret beyond tolerance",
+    "Analytic final-read regret is zero under identical public-state model",
+    "Regret categories partition total root regret",
+    "Control optimal value equals immediate EXIT",
+    "Strict read and exact-state-node budgets",
+    "Historical weights unchanged and source manifests verified again after evaluation"
+  ],
+  "descriptive_interpretation_thresholds_not_promotion_gates": {
+    "learned_minus_greedy_hybrid_mean": ">=+0.002",
+    "positive_streams": "3/3",
+    "target_family_wins": ">=10/15",
+    "learned_hybrid_fraction_of_exact_ceiling": ">=90%"
+  },
+  "sampling_uncertainty": "Three scene-stream means represent sampling variation for ONE fixed ensemble, not training-seed variation. The descriptive t95 interval is not a generalization guarantee.",
+  "inference_constraints": "Only public state inputs; no runtime teacher/oracle, learned weight updates, persistent state, NVMe inference writes, unbounded reads or recurrence",
+  "deliverable": "Compact stdout === SEND BACK ===; persistent phase source and one write-once research bank reservation ticket",
+  "native_elpis": "HOLD_NO_AUTHENTIC_R20L_PARENT"
+}

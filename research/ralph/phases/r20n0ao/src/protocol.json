@@ -1,0 +1,42 @@
+{
+  "phase": "R20N0AO_C2C_PROBE_COMPLEMENTARITY_VALUE_DIAGNOSTIC_R1",
+  "parent": "R20N0AN_C2C_PROBE_PAIR_DECISION_VALUE_MECHANICS_R0",
+  "parent_manifest_sha256": "f026513511ab1c1576c6a630f56de1ee78b740185fa49fb59a6dc36af1795405",
+  "objective": "Quantify prospective expected reward attributable to allowing a second calibration read, after separately allowing the first. Do not equate paired mutual information with terminal decision value.",
+  "disposition": "C2C_PROBE_COMPLEMENTARITY_VALUE_DIAGNOSTIC_ONLY",
+  "comparison": {
+    "restrictions": ["V0: no probe reads", "V1: at most one probe read", "V2: at most two probe reads, exact public DP"],
+    "metrics": ["V1-V0", "V2-V1", "V2-V0", "P(execute two calibration reads under V2)", "P(any positive second-probe option value)", "joint I(H;Z1,Z2)", "joint I(Y;Z1,Z2)"],
+    "arms": {"free": 0.0, "priced": 0.012},
+    "observation_law": "Same baseline scene, same source roles/reliabilities, same candidate H and prior, same calibration accuracy and probe groups in both price arms; only read price changes.",
+    "read_horizon": "Four total reads, after an initial public A/B pair. Two additional reads remain.",
+    "planning_policy": "Use frozen AG/AJ/AK/AL/AM/AN public state, posterior and exact constrained reference; no hidden true H in decision path."
+  },
+  "prospective": {
+    "one_shot": true,
+    "retired_never_reuse_partial_test_bank": [104221021,104221039,104221057],
+    "stream_seeds": [104322111,104322129,104322147],
+    "nonprospective_pilot_seed": 62517391,
+    "families": ["cross_role", "mixed_cost", "high_flip", "mixed_reliability", "same_role_split", "three_hypotheses", "asymmetric", "weak_probes", "random_probe_control", "zero_flip_control"],
+    "scenes_per_family_per_stream": 4,
+    "total_scenes": 120,
+    "target_scenes": 96,
+    "control_scenes": 24,
+    "registry_ticket": "/mnt/primesauce/RALPH/research/R20N0/experiment_registry/R20N0AO_R1_BANK_RESERVED.json",
+    "bank_consumed_at": "EVAL_BEGIN even if evaluation later fails"
+  },
+  "interpreting": {
+    "diagnostic_only": true,
+    "positivity_epsilon": 3e-9,
+    "descriptive_materiality": "Mean free second-probe increment >=0.002 is a descriptive marker only, not a qualification gate.",
+    "report_per_stream": true,
+    "report_per_family": true,
+    "no_independent_training_replicates": true,
+    "required_negative_controls": "Both controls must yield zero probe decision value and zero two-probe execution; random control must carry zero H-information at native .5 reliability.",
+    "not_tested": ["Near-perfect calibration; redesigns random probe control", "Exactly perfect accuracy; frozen C2c numerical boundary unqualified", "Native RALPH", "Learned agentic behavior"]
+  },
+  "mechanical_gates": ["Frozen parent manifest and every listed source member pass SHA verification", "Exactly 18 focused nonprospective tests pass", "Nonprospective pilot succeeds", "No bank ticket before evaluation", "Atomic exclusive bank ticket created before evaluating any prospective scene", "Negative and mutation controls", "Immutable source reverified after evaluation", "Volatile runtime cleanup"],
+  "resource_limits": {"max_sources": 8, "max_candidate_hypotheses": 4, "max_reads": 4, "max_exact_nodes": 20000, "max_study_scenes": 120, "max_subprocess_seconds": 900, "max_trained_parameters_added": 0},
+  "filesystem": {"source_root": "/mnt/primesauce/RALPH/research/R20N0/phases/R20N0AO", "mailbox": "/mnt/primesauce/Downloads", "volatile": "/dev/shm", "no_inference_nvme_mutation": true},
+  "claim_boundary": "A positive V2-V1 demonstrates the value of a two-probe option under the known synthetic public observation model, not learned nonlinear combination, semantic reasoning, or native inference. Any negative result is preserved; do not tune after prospective evaluation."
+}

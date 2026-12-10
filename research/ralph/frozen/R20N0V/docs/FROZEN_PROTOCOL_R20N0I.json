@@ -1,0 +1,76 @@
+{
+  "phase": "R20N0I_MATCHED_LEARNED_NEUTRAL_RANK_DISTILLATION_R0",
+  "parent": "R20N0H_EXACT_ZERO_INFORMATION_PUBLIC_ADMISSION_R0",
+  "parent_member_count": 140,
+  "seeds": [
+    11,
+    23,
+    37
+  ],
+  "evaluation_seed_by_training_seed": {
+    "11": 3158111,
+    "23": 3258123,
+    "37": 3358137
+  },
+  "episodes_per_family_per_seed": 96,
+  "evaluation_families": [
+    "strong",
+    "weak",
+    "expensive",
+    "conflict",
+    "forced_AAAB",
+    "mixed",
+    "redundant",
+    "held_n6",
+    "held_n6_neutral_lowcost",
+    "held_n6_neutral_highcost"
+  ],
+  "frozen_historical_model": "R20N0F_refreshed_qpi",
+  "parameters_per_arm": 2705,
+  "additional_training_updates": 120,
+  "groups_per_step": 24,
+  "main_training_states": "identical_replayed_R20N0E_four_source_public_groups",
+  "teacher": "frozen_R20N0E_donor_Qpi_training_only",
+  "neutral_auxiliary": {
+    "arm": "n_rank_aux",
+    "margin": 0.075,
+    "loss_weight": 1.5,
+    "additional_synthetic_public_roles": [
+      "N",
+      "N"
+    ],
+    "costs": [
+      0.045,
+      0.16
+    ],
+    "target": "score_N < stop_gradient(max_score_AB) - 0.075"
+  },
+  "arms": [
+    "donor",
+    "donor_guard",
+    "n_blind",
+    "n_rank_aux",
+    "rank_guard"
+  ],
+  "promotion_gates": {
+    "historical_trained_weights_3of3": true,
+    "mean_target_gain_ge_0_04": 0.04,
+    "three_seeds_target_gain_positive": true,
+    "rank_neutral_reads_reduction_ge_0_50": 0.5,
+    "held_n6_neutral_reads_le_0_25": 0.25,
+    "held_n6_vs_pair_gap_ge_minus_0_035": -0.035,
+    "target_family_wins_3of3": 3,
+    "weak_reward_ge_0_275": 0.275,
+    "redundant_reward_ge_0_299": 0.299,
+    "worst_nonN_regression_ge_minus_0_025": -0.025
+  },
+  "oracle_in_student_inference": false,
+  "infer_weights_mutable": false,
+  "inference_persistent_writes": false,
+  "evaluation_bank_immutable_after_use": true,
+  "native_R20L_utility": "HOLD",
+  "treatment_admission_before_eval": {
+    "trained_weight_hashes_differ": true,
+    "training_rank_violation_rate_reduced_by_at_least": 0.001
+  }
+}

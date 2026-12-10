@@ -1,0 +1,59 @@
+{
+  "phase": "R20N0B_OFFLINE_TRAINED_CONTROLLER_ACTION_INTERVENTIONS_R0",
+  "scientific_kind": "independent synthetic trained-policy causal diagnosis, NOT native R20L utility",
+  "parent_phase": "R20N0A_MATCHED_MULTISTEP_ACTION_GAIN_DISTILLATION_R0",
+  "parent_archive_sha256": "b41f1011c6b81ff5353d91d54b56d7352b3e7da24dfa55c0ced2f8abf3281c8c",
+  "parent_disposition": "SCIENTIFIC_NONQUAL; prospective bank consumed",
+  "reconstruction": "original parent fit() for seeds 11,23,37; compare against six published digests; if cross-version drift occurs, explicitly mark historical reproduction INCOMPLETE while preserving within-model paired intervention validity",
+  "training": {
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "scenes": 140,
+    "trajectories": 2,
+    "updates": 240,
+    "batch_size": 64,
+    "parameter_count": 2705,
+    "model": "full_horizon"
+  },
+  "interventions": {
+    "baseline": "unchanged learned scorer, joint_mask READ/EXIT",
+    "address_only": "baseline determines READ/EXIT; offline exact Q* selects the address only when it reads",
+    "gate_only": "offline exact Q* determines READ/EXIT; baseline selects address among feasible sources",
+    "both": "offline exact Q* selects all actions, optimal reference"
+  },
+  "interventions_are_not_deployable": true,
+  "no_hidden_world_in_policy": true,
+  "outcome": "paired sampled-world realized terminal reward minus costs",
+  "evaluation_seed_by_training_seed": {
+    "11": 173911,
+    "23": 273923,
+    "37": 373937
+  },
+  "evaluation_scenes_per_family_seed": 96,
+  "families": [
+    "strong",
+    "weak",
+    "expensive",
+    "conflict",
+    "forced_AAAB",
+    "mixed",
+    "redundant",
+    "held_n6"
+  ],
+  "comparison": "per-family and per-training-seed returns of baseline, address_only, gate_only, both and pair baseline; report read counts and offline action regret",
+  "interpretation_rule": "relative headroom only; gains under different interventions are not additive because executed trajectories change; do not infer that oracle-corrected head can be learned",
+  "exploratory_dominance_threshold": 0.02,
+  "preflight": {
+    "seed": 97137,
+    "train_seed": 977,
+    "count": 3,
+    "opened": true,
+    "is_prospective": false
+  },
+  "prospective_status": "FROZEN_UNOPENED_IN_ASSISTANT_SANDBOX",
+  "runtime": "foreground CPU single thread, bounded 4 reads, max 6 sources, no network, no installations, RAM-only weights; no logs/checkpoints persisted",
+  "native_R20L": "HOLD_NO_AUTHENTIC_SOURCE_BYTES"
+}

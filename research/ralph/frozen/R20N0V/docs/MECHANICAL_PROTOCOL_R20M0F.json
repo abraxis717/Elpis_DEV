@@ -1,0 +1,30 @@
+{
+  "claims_disallowed": [
+    "R20C trained-policy success",
+    "R20L utility",
+    "end-to-end Elpis",
+    "native AWR/ERSA"
+  ],
+  "demonstration_worlds_per_candidate": 128,
+  "inference_private_state": "Forbidden",
+  "maximum_exact_states": 100000,
+  "maximum_reads": 4,
+  "maximum_sources": 16,
+  "mechanical_controls": [
+    "Brute-force full hidden-world enumeration independent of posterior recursion",
+    "Cost charged from current state only, no sunk read costs",
+    "Chronological trace replay not sorted for recurrence",
+    "Policy action continuation distinct from Bayes optimal",
+    "Degenerate all-A zero budget and impossible conflicting observations",
+    "Hard node/score-call budget and source checks",
+    "No inference persistence or weights exported"
+  ],
+  "native_controller": "NOT INTEGRATED without authenticated parent source",
+  "offline_privileged_information": "Exact synthetic posterior and full generative sign distribution are evaluator-only",
+  "phase": "R20M0F_EXACT_FROZEN_POLICY_VALUE_R0",
+  "prospective_seed_bank": "UNOPENED",
+  "purpose": "Validate exact V^pi and Q^pi under four-read synthetic model and chronology-aware policy, separate from V* and Monte Carlo",
+  "source_authority": "Inherits all R20M0-R20M0E_R1 source, tests, and digest references; new modules are not native",
+  "source_tree": "No retained predecessor ZIP required in Downloads or elsewhere for standard run",
+  "status": "MECHANICAL_NONPROSPECTIVE_REFERENCE"
+}

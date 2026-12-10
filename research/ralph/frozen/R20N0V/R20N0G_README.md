@@ -1,0 +1,15 @@
+# R20N0G — Neutral-role OOD and dominated-source intervention
+
+**Parent:** R20N0F execution PASS (380/380), prospective bank consumed, scientific NONQUAL. The one-student Qpi refresh yielded mean +0.004154 over fixed Qpi, CI spans zero, and held_n6 reward 0.259931 with 3.79 mean reads and 72.92% wrong-address rate.
+
+**Direct source finding:** All frozen training-family scenes (`TRAIN_FAMILIES`, each n=4) consist of A/B sources. The only six-source evaluation family (`held_n6`) contains two `N` sources. Existing `feasible_after` tests remaining complementary A/B support and may permit a neutral read despite zero target information and positive read cost. The 22-feature scorer has an N one-hot but never sees a positive example of that role in training. This may be an important source of out-of-distribution scoring error.
+
+**Intervention:** Reconstruct seed 11/23/37 *exact* trained R20N0F fixed and refreshed scorers. Evaluate each with and without `NoNeutralReads`, which filters only public role `N` read entries before the identical joint READ/EXIT decision. No gradient updates, no extra weights, no change to existing A/B scores or EXIT, no hidden signs, no runtime model-based oracle.
+
+**Controls:** Pairs share each exact scene and hidden world. All seven n=4 families have no N and must remain byte-for-byte reward/read identical in baseline versus guarded evaluations. Held_n6 changes only when an N read would have been considered/selected. Report per-arm and per-seed realized reward, mean total/neutral reads, neutral costs, pair-heuristic gap, offline root regret and wrong-address rate. Offline exact oracle is used *only* for after-the-fact root diagnostics, never to select an action. The model is immutable and the run uses RAM-only weights.
+
+**Scientific boundary:** A neutral read with nonnegative cost cannot add information about Y=A×B, and with cost>0 it is strictly dominated by a strategy that does not waste the read. That does not ensure that a fixed, imperfect learned continuation policy becomes better when neutral reads are removed; its subsequent action distribution changes. This test measures this particular public structural repair, not general VOI learning or native Elpis utility. The role labels are privileged toy metadata, not native RALPH source semantics.
+
+**Prospective protocol:** Evaluation seeds 1749911/1849923/1949937; 96 paired episodes/family/seed across eight families. Historical fixed and refreshed SHA-256 model weight digests must match *before* EVAL_BEGIN. Preflight performs all inherited tests and a disjoint tiny untrained-model pilot only. No prior ZIP or authority inside Downloads is required. Training scenes and historical weight reconstruction are unchanged. Prospective evaluation is consumed at EVAL_BEGIN even on later failure; never reuse it for qualification.
+
+**Runner:** `bash run_n0g.sh preflight` or `bash run_n0g.sh run` in a unique `/dev/shm` extraction, with `ELPIS_PHASE_PYTHON` set. Source pins and inherited parity are verified before and after. Explicit training/evaluation progress, bounded CPU use, no persistent inference state, and a final `=== SEND BACK ===` section.

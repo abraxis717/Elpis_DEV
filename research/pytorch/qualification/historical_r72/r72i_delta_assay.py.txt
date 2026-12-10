@@ -1,0 +1,447 @@
+# CPU-only joint-training and mechanics pilot. Synthetic graph tasks are diagnostic, not language qualification.
+import hashlib,io,json,os,sys,resource,signal,tempfile,traceback,zipfile,fcntl,time,copy
+from pathlib import Path
+ROOT=Path('/mnt/primesauce/Elpis_PyTorch/DEV/asymmetric/GROUND4');PIN=ROOT/'G4CANON_R19R1_20261130T160618Z.jXA6oe';MAIL=Path('/mnt/primesauce/Downloads')
+PHASE='G4CANON_R72I_WINDOW_ENROLLMENT';AUTH='AUTHORIZE R72I VOLATILE WINDOW ENROLLMENT CPU PILOT'
+MANIFEST='1bba6034529ca60ac9188815ef56ce15e6d4ff58e135a7e519d2bb3cfb70ef26'
+SEEDS=(650101,650102);TRAIN=512;TEST=128
+
+def need(ok,msg):
+    if not ok:raise RuntimeError(msg)
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def verify(pin):
+    p=pin/'SOURCE_MANIFEST.json';need(sha(p)==MANIFEST,'canonical manifest mismatch');m=json.loads(p.read_bytes());need(len(m)==71,'canonical file count')
+    for name,h in m.items():
+        q=pin/name;need(q.resolve().is_relative_to(pin.resolve()) and q.is_file() and sha(q)==h,'canonical digest: '+name)
+    return len(m)
+def emit(k,v):print(k,json.dumps(v,allow_nan=False),flush=True)
+def imports(pin):
+    sys.path[:0]=[str(pin),str(pin/'native')]
+    import torch
+    torch.set_num_threads(2);torch.set_num_interop_threads(1);torch.set_float32_matmul_precision('highest')
+    return torch
+
+MODULE_SHA={'revision_task.py': 'bc4d4c9e44c413374cf30b0bb6b679d4d473050a1adee7d5eab4826dfa9a522e', 'resume_task.py': '8f1bc5c6b51162552d10cc15223fc9903f9e8ac59e5b737e19262126e97c1054', 'unified.py': '7a9cee7cbf56040058b18f5b0e3f736e04342989a73a60df7c492c7c43ebdfd0', 'continuity_task.py': '835ed5df92de82382abd890d8599827cf0c8a741fb39466708618309bc656991', 'composition_task.py': '2640eddeea3f16e047e56b80dd4d76e1dd5965ff4815098f459a8851cb61edbe', 'geometry_task.py': '1c159f8b5803789f00b75a20e23373e45261ac2b0f85340e05f50f17d4213527', 'language_task.py': '15464441aa718b80ba6f078cea929236812ac3033af34b1ab97e38a1002476a5', 'continuation.py': 'f3c1e0dbb781eab72b74526209a644882ef21913ff473bbb57033b9d28ac3aaa', 'conditional.py': '56fbedcb7abec4d20bbbef5aa2a87dc52bd0beb27eff387a5d0f5798a8e524bb', 'header.py': '3b4eed7e0519d1d2363d2a756624579a6645763dc8ca5af186d4f36bf7cdf82e', 'prompt_substrate.py': '16b8f6a416ae5b2a6d55eccbb588aa3d1854fa1aff83f969e53b5674b55e5647', 'dynamics.py': '71d0d687451ecbccf4991aa5801fd7654c04af38ae1f5181314e52078c376a28', 'curriculum.py': '89c02ad67f2aedc710ce383114b4d3b98dc0f0a8f78448d791a795f95d0c5e72', 'diversity.py': '6b5b170a8673d9e3bdfa7e55bf8e876c790975a14ba567edf016884767b5a583', 'binding.py': 'ee81ed7fb7c2a6c1c8d50998ad398d2420039228486731b990768da2dc93b59c'}
+MODULE_SHA['composition_task.py']='2640eddeea3f16e047e56b80dd4d76e1dd5965ff4815098f459a8851cb61edbe'
+MODULE_SHA['geometry_task.py']='1c159f8b5803789f00b75a20e23373e45261ac2b0f85340e05f50f17d4213527'
+MODULE_SHA['language_task.py']='15464441aa718b80ba6f078cea929236812ac3033af34b1ab97e38a1002476a5'
+MODULE_SHA['continuation.py']='f3c1e0dbb781eab72b74526209a644882ef21913ff473bbb57033b9d28ac3aaa'
+MODULE_SHA['conditional.py']='56fbedcb7abec4d20bbbef5aa2a87dc52bd0beb27eff387a5d0f5798a8e524bb'
+MODULE_SHA['header.py']='3b4eed7e0519d1d2363d2a756624579a6645763dc8ca5af186d4f36bf7cdf82e'
+MODULE_SHA['prompt_substrate.py']='16b8f6a416ae5b2a6d55eccbb588aa3d1854fa1aff83f969e53b5674b55e5647'
+MODULE_SHA['dynamics.py']='71d0d687451ecbccf4991aa5801fd7654c04af38ae1f5181314e52078c376a28'
+MODULE_SHA['curriculum.py']='89c02ad67f2aedc710ce383114b4d3b98dc0f0a8f78448d791a795f95d0c5e72'
+MODULE_SHA['diversity.py']='6b5b170a8673d9e3bdfa7e55bf8e876c790975a14ba567edf016884767b5a583'
+R69C_REF={'650101': {'base_sha': 'a7def04c321b6cf167aaaf2e01a43e3cd96cbb20d4e8d4c329906bc4980ad26c', 'language_order_sha': '2d9f45fc36ac16c24a04aab18ce23f6af81f0e71a1a42a8da755061b203712be', 'common_order_sha': {'resume': '6b485da15eb1fb8c87203b50958b540f6ec7ac075c9845851ffd5859b4586885', 'continuity': '06a9ec7963328acb1ae33d5a28c07d2761a0079cc11190f82606a4633141b2f8', 'revision': '4c143783265c032c488de7a822fa8bb185f13abbb295977609105a430a7d649b', 'extra_resume': '7de7a35168a1151d754656e67535faf85b90861b226af4f5fc82c100881f727e', 'enroll': 'fc929f672a2d1295c8ed30a67bde771f82d4e036604365c3b8e7b3205cacce42'}, 'donor_sha': '809e6edf5be0357fd4c4af1b42b588348e2c867852bfd7c28229b794c242178c', 'matched_training_cases': 1005, 'native_sha': '5badb155037a38abcee814b58b37da4b63764a81cf248b0ba1252c344a9b1b1e'}, '650102': {'base_sha': '5435966cf6bff2b2246f465d1304b861ff16d8ad16cf29e30de47680e41eec0e', 'language_order_sha': 'b8a57275ee83b8dcece6eada2dcf6d2a69a3ee0d8a09dcc8fb75a5b07be2afdb', 'common_order_sha': {'resume': '493f1471c6c47be5ea1a587cfc46cd22155a8398a8d12e4c7afe6fee13f1a76c', 'continuity': '24fa14346694aa7463c9ef803f9b86e9f4fc7123daa83caf8fcec9a842905383', 'revision': 'd7d1eb2475b9eeb5d86c7dcf7ba0c97ff4acf8243adf74523662dbbc7af25619', 'extra_resume': '25d3ee89274efe4bb05f98d1b462a29a93d7c479820fa4a4a4aa5680597f530d', 'enroll': '177eb13b43e5a8ed5b124dd8913e53889fa39083d7c9e77ec271faec6b0b7722'}, 'donor_sha': '7f7ede4258b590b62b1aced0023232709c1fade3b148dfabb6368bb5b0bdfe19', 'matched_training_cases': 1005, 'native_sha': '62ce3a0b0bdcfb6cb2736e914560a6a6d28305a64a33905894c4df3d98029748'}}
+R69B_REF={'650101': {'base_sha': 'ef65340c28f7fdfef0ca3805b267bc593117f98a7fba3bca3664dae42fcae286', 'language_order_sha': 'fe938704533267d02007438fb4d1cd0db72a50c5324693ab9176a8fe6507fbfc', 'common_order_sha': {'resume': '69c3b0d1abceca6f5590221c25a46e48b9196a6e50700e95f85c96bd8abc2d3a', 'continuity': '4f58451f7eaba3222f9588e5526b449fd8c999686ad798dd4aa6c209a5ca4eaf', 'revision': '2ea0ec87ab17d45e69c940e51adb685b42cdf54f60523c9971e028289fa48a9d', 'extra_resume': 'fc7535ffea904332b19774c7c94b6c0e18d94b026d11799cf5738e6fc245f682', 'enroll': '67f26af0dde3d776e7a0d1396fc4f3e97bc9dae80bc4d1b5b0a52d8eb2a8a6d4'}, 'donor_sha': '365698f2a11bf8008be79d43cc8f921555333e1c8e91b879ec4ca4210409520a', 'matched_training_cases': 1005, 'final_sha': 'a7def04c321b6cf167aaaf2e01a43e3cd96cbb20d4e8d4c329906bc4980ad26c'}, '650102': {'base_sha': '5146271b97afd52c66bd726cbf4251858c3118134344785aa9c13dc885b4c068', 'language_order_sha': '20b8a8526a0d43e396a8aeca2474ee249ef42032984109eb450f76c3611e0bec', 'common_order_sha': {'resume': '9964687003db0bf74cb27aa8bc27187dac62926cf31e0ff103391abc6035f0f9', 'continuity': '8efe4a34f2fa06d11abb5bc83d9cae2f7667697f8034cad0419c2671364f48b5', 'revision': '4ada9471132c4af3f302ab2f817fe68cc1d37b4ca7100854e405d596b61ccc57', 'extra_resume': '0739a92f68c0c751c55d7701f6304aa1a92075a5fe76926a32ee6992354292da', 'enroll': '30cd6ec741cb799839fe76e32b355506c8ecd7b1a3ba4e8d607dfea522a716ea'}, 'donor_sha': '863f8b37368198b3dae4d33354c03ab24d5b88ff3937bb1458fd733b3621a131', 'matched_training_cases': 1005, 'final_sha': '5435966cf6bff2b2246f465d1304b861ff16d8ad16cf29e30de47680e41eec0e'}}
+R69A_REF={'650101': {'language_order_sha': 'f083631a334ccac14337435cc976575d100c418973e81606a044fcfe87d301aa', 'common_order_sha': {'resume': 'a43607bb71bea57381ab16f05b9a6dc0d98151e7d61ca0c7bbfb529446cfde1e', 'continuity': 'a4ef41fe7c393af9d317edcff013e2247ab39741b053ca9a450b625aab47a9e3', 'revision': '0535c3197aad7a6e90e1b57ee396dba18bbb95b8847241b6846a94a749484f51', 'extra_resume': '0221b461cf3500bfedc1e761026aabb8a1c9e008808f03146720ab4058c5c328', 'enroll': 'a1f168e79b58c1f6bb45fc01bceb381203860b32d5a49214c15e9f411f7bc5b5'}, 'extra_order_sha': {'resume': '7b1b16c07c3b849bebdaaeba0d47f5ff8a857dc740ce04bdf3ffc29ef394c09b', 'continuity': '5211aaec5af0db90fa1d60cf651ea00334b79cc6937bb78cfde80b6b84e24379', 'revision': '2980ec5bc1747f894473e046865a8c6a80bdd3847aede278c881288a1970802c'}, 'base_sha': 'b8ac903bc53061b98ac970bf9979865571f946f5a6866a54b4946ecbebc6b20c', 'final_sha': 'ef65340c28f7fdfef0ca3805b267bc593117f98a7fba3bca3664dae42fcae286'}, '650102': {'language_order_sha': '767b8698ef440ecc5006c2c61020f8bc792639cd6697ade20975d825d0f91a01', 'common_order_sha': {'resume': '11ece1b739051fdb1bdfdbb56cee760ea17c6e82fe84982b4ed8d04843a21a3b', 'continuity': '09ff21d30c2f7586441df25f566bedb641df978bf4a65df92fafb0dd670a6be3', 'revision': 'cefb0ccb8d50ff5851885127035c689bebe12720fd4f312fddf0e8e22d0ac697', 'extra_resume': '88a67d607bc81f3e95fa189c65f713054d6920141ec8927acb7e19203cfd6255', 'enroll': 'a40b8a2c9d990d1709f5bfd1e951b938831881582b4fcccdaaf274efbdb0ae4e'}, 'extra_order_sha': {'resume': '579d856a1086277fd27830e2f7733839e6280e40b41089d2f39417ea1d9c0b43', 'continuity': '6320bdcea85c0a4a0236e68408e98e02a679f935a9829252a856563e4d58e2a2', 'revision': 'f5ad3c02865b73736da2069facc868ee57000990f45b10a056083024cb8a4977'}, 'base_sha': 'da63c324e24aeba850def0a4957e5eb0b54f0b66ad1b72f8ce319a06d3b3426f', 'final_sha': '5146271b97afd52c66bd726cbf4251858c3118134344785aa9c13dc885b4c068'}}
+R67D_REF={'650101': {'order': {'resume': '9ee6e4b305e9b0437521e5a751fb8185f29d7fa4ca8d4863b9b034ba5647e695', 'continuity': '8d8ebe2cb988f34754b0614ade010b0b8cd1101b6760eccc2f87d781808b91ab', 'revision': '56eb8a0591313a85edee31b66ca91455fcc89ab9414e09faa08847f8d9cfa2d0', 'extra_resume': '57aa388cf46ed5c9adfb080e7d15cfbfb343f0be4e8dc467d47ce4fe52bc751c', 'enroll': '291b4351d2273b703318134def0b06629c143c8f971a785fda39a6e0c11e653a'}, 'weight': 'b8ac903bc53061b98ac970bf9979865571f946f5a6866a54b4946ecbebc6b20c', 'independent': {'resume': 128, 'resume_causal': {'full': {'answer': 128, 'opposite_answer': 0, 'both_pair_answers': 64}, 'swap': {'answer': 0, 'opposite_answer': 128, 'both_pair_answers': 0}, 'no_first_commit': {'answer': 19, 'opposite_answer': 19, 'both_pair_answers': 0}, 'no_enrollment': {'answer': 29, 'opposite_answer': 29, 'both_pair_answers': 0}}, 'continuity': 128, 'continuity_causal': {'no_carry': 0, 'terminal_probe': {'pairs': 64, 'early_eos': 64, 'late_payload': 64, 'early_swap_payload': 64, 'late_swap_eos': 64, 'both_native': 64, 'both_swap': 64}}, 'revision': 124, 'revision_decision': 128}, 'full': {'short': {'cases': 128, 'first_answer': 128, 'first_path': 128, 'native_initial_address': 128, 'opposite_initial_address': 0, 'exact': 128, 'opposite_exact': 0, 'eos': 128, 'correct_length': 128, 'first_payload': 128, 'native_score_path': 128, 'early_eos': 0, 'late_eos': 0, 'no_eos': 0, 'both_pair_exact': 64, 'both_pair_opposite_exact': 0}, 'long': {'cases': 128, 'first_answer': 128, 'first_path': 128, 'native_initial_address': 128, 'opposite_initial_address': 0, 'exact': 128, 'opposite_exact': 0, 'eos': 128, 'correct_length': 128, 'first_payload': 128, 'native_score_path': 128, 'early_eos': 0, 'late_eos': 0, 'no_eos': 0, 'both_pair_exact': 64, 'both_pair_opposite_exact': 0}, 'wording_long': {'cases': 128, 'first_answer': 123, 'first_path': 118, 'native_initial_address': 123, 'opposite_initial_address': 0, 'exact': 123, 'opposite_exact': 0, 'eos': 128, 'correct_length': 123, 'first_payload': 124, 'native_score_path': 123, 'early_eos': 3, 'late_eos': 2, 'no_eos': 0, 'both_pair_exact': 60, 'both_pair_opposite_exact': 0}, 'fresh_long': {'cases': 128, 'first_answer': 128, 'first_path': 128, 'native_initial_address': 128, 'opposite_initial_address': 0, 'exact': 128, 'opposite_exact': 0, 'eos': 128, 'correct_length': 128, 'first_payload': 128, 'native_score_path': 128, 'early_eos': 0, 'late_eos': 0, 'no_eos': 0, 'both_pair_exact': 64, 'both_pair_opposite_exact': 0}, 'fresh_wording': {'cases': 128, 'first_answer': 108, 'first_path': 102, 'native_initial_address': 108, 'opposite_initial_address': 2, 'exact': 107, 'opposite_exact': 2, 'eos': 128, 'correct_length': 107, 'first_payload': 112, 'native_score_path': 107, 'early_eos': 13, 'late_eos': 8, 'no_eos': 0, 'both_pair_exact': 50, 'both_pair_opposite_exact': 0}, 'matched_base': {'cases': 128, 'first_answer': 128, 'first_path': 128, 'native_initial_address': 128, 'opposite_initial_address': 0, 'exact': 128, 'opposite_exact': 0, 'eos': 128, 'correct_length': 128, 'first_payload': 128, 'native_score_path': 128, 'early_eos': 0, 'late_eos': 0, 'no_eos': 0, 'both_pair_exact': 64, 'both_pair_opposite_exact': 0}, 'matched_trace_query': {'cases': 128, 'first_answer': 118, 'first_path': 114, 'native_initial_address': 118, 'opposite_initial_address': 1, 'exact': 118, 'opposite_exact': 1, 'eos': 128, 'correct_length': 118, 'first_payload': 121, 'native_score_path': 118, 'early_eos': 6, 'late_eos': 4, 'no_eos': 0, 'both_pair_exact': 57, 'both_pair_opposite_exact': 0}, 'matched_evidence_only': {'cases': 128, 'first_answer': 128, 'first_path': 128, 'native_initial_address': 128, 'opposite_initial_address': 0, 'exact': 128, 'opposite_exact': 0, 'eos': 128, 'correct_length': 128, 'first_payload': 128, 'native_score_path': 128, 'early_eos': 0, 'late_eos': 0, 'no_eos': 0, 'both_pair_exact': 64, 'both_pair_opposite_exact': 0}, 'matched_both': {'cases': 128, 'first_answer': 118, 'first_path': 114, 'native_initial_address': 118, 'opposite_initial_address': 1, 'exact': 118, 'opposite_exact': 1, 'eos': 128, 'correct_length': 118, 'first_payload': 121, 'native_score_path': 118, 'early_eos': 6, 'late_eos': 4, 'no_eos': 0, 'both_pair_exact': 57, 'both_pair_opposite_exact': 0}, 'novel_chase': {'cases': 128, 'first_answer': 121, 'first_path': 116, 'native_initial_address': 112, 'opposite_initial_address': 0, 'exact': 108, 'opposite_exact': 2, 'eos': 126, 'correct_length': 109, 'first_payload': 112, 'native_score_path': 108, 'early_eos': 12, 'late_eos': 5, 'no_eos': 2, 'both_pair_exact': 48, 'both_pair_opposite_exact': 0}, 'novel_locate': {'cases': 128, 'first_answer': 95, 'first_path': 86, 'native_initial_address': 95, 'opposite_initial_address': 8, 'exact': 94, 'opposite_exact': 8, 'eos': 128, 'correct_length': 95, 'first_payload': 100, 'native_score_path': 95, 'early_eos': 26, 'late_eos': 7, 'no_eos': 0, 'both_pair_exact': 45, 'both_pair_opposite_exact': 0}}}, '650102': {'order': {'resume': '7f9c66cf2e34c2b80096bf54b02d05c47c471d8c11a0b043793e788d6c81e823', 'continuity': 'efb40202e355c83acb9462b2ad25a92722fcaf781203ef367ab53995fc57f8e3', 'revision': '4e71b7c15eac7114634eb7105e55d7d296a942598be5f3aca778ff267d933cb6', 'extra_resume': '601f73d8aae9387879b3dbf8b61e37dc12373f7c6ea64a805ffd7f5cee671462', 'enroll': '77b589489d64e2f7f21857b66cd288d7a68087b648af9bbe870d9e93acca8e64'}, 'weight': 'da63c324e24aeba850def0a4957e5eb0b54f0b66ad1b72f8ce319a06d3b3426f', 'independent': {'resume': 128, 'resume_causal': {'full': {'answer': 128, 'opposite_answer': 0, 'both_pair_answers': 64}, 'swap': {'answer': 0, 'opposite_answer': 128, 'both_pair_answers': 0}, 'no_first_commit': {'answer': 11, 'opposite_answer': 11, 'both_pair_answers': 0}, 'no_enrollment': {'answer': 29, 'opposite_answer': 29, 'both_pair_answers': 0}}, 'continuity': 126, 'continuity_causal': {'no_carry': 0, 'terminal_probe': {'pairs': 64, 'early_eos': 64, 'late_payload': 63, 'early_swap_payload': 63, 'late_swap_eos': 63, 'both_native': 63, 'both_swap': 63}}, 'revision': 96, 'revision_decision': 101}, 'full': {'short': {'cases': 128, 'first_answer': 128, 'first_path': 128, 'native_initial_address': 128, 'opposite_initial_address': 0, 'exact': 128, 'opposite_exact': 0, 'eos': 128, 'correct_length': 128, 'first_payload': 128, 'native_score_path': 128, 'early_eos': 0, 'late_eos': 0, 'no_eos': 0, 'both_pair_exact': 64, 'both_pair_opposite_exact': 0}, 'long': {'cases': 128, 'first_answer': 128, 'first_path': 128, 'native_initial_address': 128, 'opposite_initial_address': 0, 'exact': 128, 'opposite_exact': 0, 'eos': 128, 'correct_length': 128, 'first_payload': 128, 'native_score_path': 128, 'early_eos': 0, 'late_eos': 0, 'no_eos': 0, 'both_pair_exact': 64, 'both_pair_opposite_exact': 0}, 'wording_long': {'cases': 128, 'first_answer': 128, 'first_path': 128, 'native_initial_address': 126, 'opposite_initial_address': 1, 'exact': 121, 'opposite_exact': 1, 'eos': 128, 'correct_length': 124, 'first_payload': 124, 'native_score_path': 122, 'early_eos': 3, 'late_eos': 1, 'no_eos': 0, 'both_pair_exact': 58, 'both_pair_opposite_exact': 0}, 'fresh_long': {'cases': 128, 'first_answer': 128, 'first_path': 128, 'native_initial_address': 128, 'opposite_initial_address': 0, 'exact': 128, 'opposite_exact': 0, 'eos': 128, 'correct_length': 128, 'first_payload': 128, 'native_score_path': 128, 'early_eos': 0, 'late_eos': 0, 'no_eos': 0, 'both_pair_exact': 64, 'both_pair_opposite_exact': 0}, 'fresh_wording': {'cases': 128, 'first_answer': 128, 'first_path': 128, 'native_initial_address': 128, 'opposite_initial_address': 0, 'exact': 128, 'opposite_exact': 0, 'eos': 128, 'correct_length': 128, 'first_payload': 128, 'native_score_path': 128, 'early_eos': 0, 'late_eos': 0, 'no_eos': 0, 'both_pair_exact': 64, 'both_pair_opposite_exact': 0}, 'matched_base': {'cases': 128, 'first_answer': 128, 'first_path': 128, 'native_initial_address': 128, 'opposite_initial_address': 0, 'exact': 128, 'opposite_exact': 0, 'eos': 128, 'correct_length': 128, 'first_payload': 128, 'native_score_path': 128, 'early_eos': 0, 'late_eos': 0, 'no_eos': 0, 'both_pair_exact': 64, 'both_pair_opposite_exact': 0}, 'matched_trace_query': {'cases': 128, 'first_answer': 128, 'first_path': 128, 'native_initial_address': 126, 'opposite_initial_address': 0, 'exact': 119, 'opposite_exact': 0, 'eos': 127, 'correct_length': 122, 'first_payload': 126, 'native_score_path': 121, 'early_eos': 5, 'late_eos': 0, 'no_eos': 1, 'both_pair_exact': 57, 'both_pair_opposite_exact': 0}, 'matched_evidence_only': {'cases': 128, 'first_answer': 128, 'first_path': 128, 'native_initial_address': 128, 'opposite_initial_address': 0, 'exact': 128, 'opposite_exact': 0, 'eos': 128, 'correct_length': 128, 'first_payload': 128, 'native_score_path': 128, 'early_eos': 0, 'late_eos': 0, 'no_eos': 0, 'both_pair_exact': 64, 'both_pair_opposite_exact': 0}, 'matched_both': {'cases': 128, 'first_answer': 128, 'first_path': 128, 'native_initial_address': 127, 'opposite_initial_address': 0, 'exact': 120, 'opposite_exact': 0, 'eos': 126, 'correct_length': 122, 'first_payload': 127, 'native_score_path': 122, 'early_eos': 3, 'late_eos': 1, 'no_eos': 2, 'both_pair_exact': 58, 'both_pair_opposite_exact': 0}, 'novel_chase': {'cases': 128, 'first_answer': 128, 'first_path': 128, 'native_initial_address': 122, 'opposite_initial_address': 2, 'exact': 116, 'opposite_exact': 1, 'eos': 125, 'correct_length': 119, 'first_payload': 122, 'native_score_path': 117, 'early_eos': 3, 'late_eos': 3, 'no_eos': 3, 'both_pair_exact': 54, 'both_pair_opposite_exact': 0}, 'novel_locate': {'cases': 128, 'first_answer': 128, 'first_path': 128, 'native_initial_address': 118, 'opposite_initial_address': 0, 'exact': 116, 'opposite_exact': 0, 'eos': 127, 'correct_length': 117, 'first_payload': 118, 'native_score_path': 116, 'early_eos': 8, 'late_eos': 2, 'no_eos': 1, 'both_pair_exact': 54, 'both_pair_opposite_exact': 0}}}}
+R67D_POP={'train': {'follow ': '922d8990f078eccc205f62fb4c62acdfb898c6bd92f32d59a3c31c8d4d22689c', 'seek   ': '186390c4f83142282e0f89f61fc192a909110942db06b3d998468b07c10e1cd8', 'pursue ': 'bd15ae5e44a452a0646d4bbb71f39bc5741763d6fe2b5bc481308d584547f043', 'track  ': '3349259d250cebc567c758961642a217bda15e84046549e57bc4526dc5b070e6'}, 'test': {'matched_base': '47736557e5b8ac5f500fc856688d3ecb916bbd623d3f58936a8ed7464cd7e845', 'matched_trace_query': 'e7d3107f51a17e04ff3b0446062d3789652a8c0413d5b7471c5e17eec43bfa2d', 'matched_evidence_only': '22046d8de1be52c849a95ae8e7d75e1a464e095aaa9c630d30f882208500cf69', 'matched_both': 'bfd67df6727274d3d56e68869de7616f1502b66264ab32f5404eaecdd632779c', 'novel_chase': 'd218c08f732e909a901e699a7727f76225bb0e969d3d7d48123a6bf86f40a2c8', 'novel_locate': 'a01465a20c1adb2f98dee6022cd46121c1dc9926e2a7d56a1592b606eb172be6'}}
+REPLAY_FINAL={'650101': '981f39e3684d5ec2779542db23bbcd816921da2dec183c702e24ce7ad98c6834', '650102': '17700ebe0c80bb1422fb496f05cec81dfcb00368a39da1e2e32ce64f79395f47'}
+REPLAY_INIT={'650101': 'a8cbd2ae28ed272c97f55f27f01bd96402acbe41df4cfce1d3d3d7d1d3ff4b09', '650102': '2db785c7930ae159fb4aae5d6a59a77af12d458f5b29dfbc3475c437c2f30abf'}
+POP_SHA={'resume': {'train': 'd9d7aa472670a2ea2490b8981883e9af9694f86b0b91af4bca7acde54161ba27', 'heldout': 'f2389d0e748ba6a6527d478dbae1f704465b5282358d9c8294755be3f4d58e34', 'new_wording': 'ca35774f7628177c5bfb83b7f3ed24dd05fe16a4c0241f01fceaa46827702d01'}, 'continuity': {'train': 'c63becbfe817d7cee779b356fa782500072c6bf175fae4131a099f55289353fd', 'familiar': '3d074e82aa53d552616630cf96a5eeddf2de2cb9488405bb7371a6c306aa0fd2', 'long': '770c04c5b95001fd1a168e95b795f2c2619923d1deea4b5d55598d842e99a450', 'mixed': 'dc6e96a75f7f24488cb99bd202c94734d2574bbeab53d1d65e2fc516af693ee8', 'wording_long': '0b707b551e990bb62e7e99b669cf48e1717cf0277b8cff846f099a6c9d28fba0'}, 'revision': {'train': 'a6ab1cb0231caaae0c87c375060c0a10b9674ecf75bafb12bb4cecdc90d077c5', 'familiar': 'ade4e60eb059aa43b9f35bdbf0654a64651f5b4fab2139cfefca5befbff910fc', 'unseen_pair': '4c1ece3af10ee4dfb2eb743b23ed34ca2587efc9371726e163c7c7fc63397c0b', 'wording': 'f0a57be92b0176e645bcb361c9552d7db69c4054c7bb77dfb2e524721e111967', 'wording_base': 'b85835d3b41a17a22e229af5f6f5a076462f2f2315e387bcedc706fcaf6fd47d', 'wording_query_only': '6defa9f2fc0f033eef72f58bf71df66dea1090dfc32e830b1bd4e158fc69602a', 'wording_evidence_only': 'b62c920c62943456e4ac20db64ef56bb9150f0467297be829a971d18d8026e78'}}
+ORDER_SHA={'resume': {'650101': '67d00763ecd874fe1fcf2543a5c7c3febb6fc5b51a004428d927fec3c79d77b3', '650102': '1b8b0ccf71609e34fd931982298411d5aff05a0f9525ac8d59616db7dd1a1e07'}, 'continuity': {'650101': '45133627cf6ba612d91f799408f95f8f9014e158a4da2b59e5967c5a261d65bf', '650102': '4006ee8ab18b4365ed7319c25fee15285b6dc83b42f911b17742acd2edda1839'}, 'revision': {'650101': '5957a547695e0b84ef07156d74eebbac1cf74e58e6702c75a3f63f56327a8eef', '650102': '9f329be447e23aeb06f2500223b9bd88602abeb1086ea9f8cbc2510a7c4886a3'}}
+RESUME_FINAL={'650101': '811d40aa571da4894af945aa9ae6990c98e0daac0b4512356f9c7d0919351ff5', '650102': '012adf718cd0f59c99c303167da20dfae36d1cadede2066a71dd727d253635ce'}
+TASKS=('resume','continuity','revision')
+UNITS={'resume':2,'continuity':3,'revision':2}
+CYCLES=256
+ARMS=('INTERLEAVED',)
+ADAPT_CYCLES=64
+COMP_TRAIN=256
+COMP_FRESH=128
+TRANSFER_CYCLES=64
+R67C_FINAL={'650101': '2c74f47d4a5acdf79874ad7c494aaac4deec219595203e1bf6b97be1a225cf7f', '650102': '1b514aa2cc18bc888c5d40c6d9fa508ac984605dba223ce3b8eba1a6eb3d3d0a'}
+R67C_ORDER={'650101': {'resume': '8fd4831467de5edebddcb54b419080044b65b2a359714e3bc29e30081bbedd67', 'continuity': '0f476dd8320992cb4ac7d96e2acf3e1a0c7c8d34e4324493a12433a7dca970c5', 'revision': '44724a55ddab578f723987e43038b7cbb00a78efbbbe652e06a9bfe3675ee7c6', 'extra_resume': '28cde55a2cd68f64180fa32850624a547bd6abfdc8dde5b6b45fe5ce11af8dca', 'enroll': '6c0a88cf21581aa486ae0d014b91bc683a7e71cf06e3c1d7ed05509e1d62e1bb'}, '650102': {'resume': '8b210907043978976bc8841223c6aadb6542a64faec9bba7179885a109b70f6b', 'continuity': 'd15238beb0233abb9289d5a135935852b4f188fafaccadaebcbfd8af109ba958', 'revision': '906ce5bff5135d565514261791edf73ab5a1e89da477081ba9d3916132698a79', 'extra_resume': 'df533d68967ae0b13ad768f225f00a2c118db9669bed886b5f706633dc5c21c9', 'enroll': '05d966098012c861f8deb610e499fc75f70ebdc3a374e05287076864c41ecfa8'}}
+R67C_POP={'train': {'cases': 256, 'digest': '941b16d5ba2d8f00a3a1485ad45a94b520db00cc80e7039128a4b50123ec72dd'}, 'fresh_long': {'cases': 128, 'digest': '6ffdfaf86014968908debbdb6310ce3f579b298db4f2068f9bd43dc1695f18fd'}, 'fresh_wording': {'cases': 128, 'digest': 'cb23b7dd1945b07d0675529e059cc77e8a28b895320efcd9d6e6d5c365c8df46'}}
+
+def make_pop(torch,R,D,V,train,test):
+    seen=set();r={'train':R.population(torch,train,650211,0,seen),'heldout':R.population(torch,test,650212,0,seen),'new_wording':R.population(torch,test,650213,1,seen)}
+    seen=set();d={'train':D.population(torch,train,650311,0,'train',seen),'familiar':D.population(torch,test,650312,0,'train',seen),'long':D.population(torch,test,650313,0,'long',seen),'mixed':D.population(torch,test,650314,0,'mixed',seen),'wording_long':D.population(torch,test,650315,1,'long',seen)}
+    seen=set();v={'train':V.population(torch,train,660111,0,'train',seen),'familiar':V.population(torch,test,660112,0,'familiar',seen),'unseen_pair':V.population(torch,test,660113,0,'unseen_pair',seen)}
+    before=set(seen);v['wording']=V.population(torch,test,660114,1,'familiar',seen);w0=V.population(torch,test,660114,0,'familiar',before);w1=v['wording'];need(w0['identities']==w1['identities'] and before==seen,'matched wording lineage');v['wording_base']=w0;v['wording_query_only']={**w0,'q1':w1['q1'],'q2':w1['q2']};v['wording_evidence_only']={**w1,'q1':w0['q1'],'q2':w0['q2']}
+    return dict(zip(TASKS,(r,d,v)))
+
+def schedule(torch,p,seed,cycles):
+    orders={};spec={}
+    for t in TASKS:
+        g=torch.Generator().manual_seed(seed+99);orders[t]=[];spec[t]=[];train=p[t]['train']
+        for i in range(cycles*UNITS[t]):
+            if t=='resume':ids=torch.randint(len(train['active']),(16,),generator=g);depth=(1+i%2,1+(i//2)%2)
+            elif t=='continuity':
+                L=1+i%4;pool=(train['length']==L).nonzero().flatten();need(len(pool)>0,'training length coverage');ids=pool[torch.randint(len(pool),(8,),generator=g)];depth=(L,)
+            else:
+                group=torch.randint(len(train['q1'])//4,(4,),generator=g);ids=(group[:,None]*4+torch.arange(4)).flatten();depth=(1+i%2,)
+            spec[t].append((ids,depth));orders[t].append(ids.tolist())
+    return spec,{t:hashlib.sha256(json.dumps(o).encode()).hexdigest() for t,o in orders.items()}
+
+def task_order(arm,cycles):
+    if arm=='BLOCKED':return [t for t in TASKS for _ in range(cycles*UNITS[t])]
+    need(arm=='INTERLEAVED','unknown schedule');return ['resume','continuity','revision','continuity','resume','revision','continuity']*cycles
+
+def base_digest(m):
+    h=hashlib.sha256()
+    for k,v in m.state_dict().items():
+        if not k.startswith('prediction_to_z.'):h.update(k.encode());h.update(v.detach().cpu().contiguous().numpy().tobytes())
+    return h.hexdigest()
+
+def summarize_d(a):
+    rows=list(a['by_length'].values());return {k:sum(r[k] for r in rows) for k in ('cases','exact','eos','correct_length','early_eos','late_eos','no_eos','path')}|{'both_pair_exact':a['both_pair_exact']}
+
+def assess(torch,m,p,R,D,V,final):
+    out={};m.eval();m.continuity_mode='CARRY'
+    # Compact evaluations: at interim checkpoints only the primary heldout panel; final includes transfer and causal diagnostics.
+    for k in ('heldout','new_wording') if final else ('heldout',):
+        a=R.evaluate(torch,m,p['resume'][k],True,depths=(2,16),diagnostic=final and k=='heldout');out['resume/'+k]={h:{'first_answer':v['first_answer'],'first_path':v['first_path'],'modes':{q:{x:r[x] for x in ('cases','answer','path','both_pair_answers','opposite_answer')} for q,r in v['modes'].items()}} for h,v in a.items()}
+    for k in ('familiar','long','mixed','wording_long') if final else ('long',):
+        a=p['continuity'][k];out['continuity/'+k]={'full':summarize_d(D.evaluate(torch,m,a,True))}
+        if final and k=='long':
+            out['continuity/'+k]['terminal_probe']=D.terminal_probe(torch,m,a,True)
+            for i in ('no_carry','no_commit','no_transition'):out['continuity/'+k][i]=summarize_d(D.evaluate(torch,m,a,True,i))
+    for k in ('familiar','unseen_pair','wording','wording_query_only','wording_evidence_only','wording_base') if final else ('unseen_pair',):
+        a=V.evaluate(torch,m,p['revision'][k],'SCALAR',diagnostics=final and k in ('unseen_pair','wording'),depths=(2,16));out['revision/'+k]={h:{'forecast_correct':v['forecast_correct'],'modes':{q:{x:r[x] for x in ('cases','answer','path','decision','all_factorial_answers','opposite_decision','suffix_path')} for q,r in v['modes'].items()}} for h,v in a.items()}
+    return out
+
+def enrollment_loss(torch,m,p,ids,D):
+    from torch.nn import functional as F
+    need(len(ids)%2==0 and torch.equal(ids[1::2],ids[::2]+1),'paired training rows')
+    q=p['active'][ids[::2]];shared=m.new_state(len(q));z0=m.encode(q,shared)[:,-1];rep=torch.arange(len(q)).repeat_interleave(2);z=z0[rep];s=D.fork_state(m,shared,rep)
+    pos=s.position;tails=tuple(s.tails);lower=tuple(s.cells[:-1]);base=s.cells[-1]
+    _,_,c=m.reason(z,s,m.enroll(p['pages1'][ids],p['valid1'][ids]),2,write=True,feedback=True,commit=True)
+    need(s.cells[-1] is c and s.position==pos and all(x is y for x,y in zip(tails,s.tails)) and all(x is y for x,y in zip(lower,s.cells[:-1])),'training commit contract')
+    need(torch.equal(base[::2],base[1::2]) and torch.equal(z[::2],z[1::2]),'common input isolation')
+    bank=tuple(t.repeat_interleave(2,0) for t in m.enroll(p['pages'][ids[::2]],p['valid'][ids[::2]]))
+    _,a,_=m.reason(z,s,bank,1,write=False,feedback=True,commit=False,enroll_state=True)
+    need(s.cells[-1] is c and s.position==pos,'uncommitted enrollment contract')
+    return F.cross_entropy(a[:,0],p['path'][ids,0,0])
+
+def transfer_loss(torch,m,p,ids,D):
+    from torch.nn import functional as F
+    need(len(ids)%2==0 and torch.equal(ids[1::2],ids[::2]+1),'paired training rows')
+    q=p['active'][ids[::2]];shared=m.new_state(len(q));z0=m.encode(q,shared)[:,-1];rep=torch.arange(len(q)).repeat_interleave(2);z=z0[rep];s=D.fork_state(m,shared,rep)
+    pos=s.position;tails=tuple(s.tails);lower=tuple(s.cells[:-1]);base=s.cells[-1]
+    y,a1,c=m.reason(z,s,m.enroll(p['pages1'][ids],p['valid1'][ids]),2,write=True,feedback=True,commit=True)
+    need(s.cells[-1] is c and s.position==pos and all(x is y for x,y in zip(tails,s.tails)) and all(x is y for x,y in zip(lower,s.cells[:-1])),'training commit contract')
+    need(torch.equal(base[::2],base[1::2]) and torch.equal(z[::2],z[1::2]),'common input isolation')
+    bank=tuple(t.repeat_interleave(2,0) for t in m.enroll(p['pages'][ids[::2]],p['valid'][ids[::2]]))
+    _,a,_=m.reason(z,s,bank,1,write=False,feedback=True,commit=False,enroll_state=True)
+    need(s.cells[-1] is c and s.position==pos,'uncommitted enrollment contract')
+    return F.cross_entropy(a[:,0],p['path'][ids,0,0])+F.cross_entropy(y,p['answer1'][ids,1])+.5*F.cross_entropy(a1.flatten(0,1),p['path1'][ids].flatten())
+
+TRAIN_WORDS=('follow ','seek   ','pursue ','track  ')
+TEST_WORDS=('trace  ','chase  ','locate ')
+
+def query_variant(torch,p,word):
+    from elpis_g4.components.harp import Index
+    need(len(word)==7 and word.isascii(),'fixed-width query fixture');q=p['active'].clone();need(q.shape[1]==13 and bool((q[:,:5]==torch.tensor(list(b'REL: '))).all()),'query geometry')
+    q[:,5:12]=torch.tensor(list(word.encode()));need(torch.equal(q[:,-1],p['active'][:,-1]) and torch.equal(q[::2],q[1::2]),'identity/pair isolation')
+    for key in ('pages1','pages'):
+        for i in range(len(q)):
+            raw=p[key][i,:,2:].reshape(1,-1).contiguous();idx=Index(raw,1048576);ids,_=idx.select(q[i:i+1],torch.empty((1,0),dtype=torch.long),eligible_end=raw.shape[1],ranked=False)
+            need(torch.equal(ids,torch.arange(raw.shape[1]//32)*32),'query variant changed HARP candidate set')
+    return {**p,'active':q}
+
+def transfer_panels(torch,R,C,seen_r,seen_c,n,cp):
+    before_r=set(seen_r);before_c=set(seen_c)
+    base=C.population(torch,R,n,670412,0,True,seen_r,seen_c)
+    alt=C.population(torch,R,n,670412,1,True,before_r,before_c)
+    need(before_r==seen_r and before_c==seen_c and base['identities']==alt['identities'],'matched graph lineage')
+    for key in ('answer1','path1','target','path','length'):need(torch.equal(base[key],alt[key]),'matched targets '+key)
+    need(not torch.equal(base['pages1'],alt['pages1']) and not torch.equal(base['pages'],alt['pages']),'evidence contrast')
+    tests={'matched_base':base,'matched_trace_query':query_variant(torch,base,TEST_WORDS[0]),'matched_evidence_only':query_variant(torch,alt,TRAIN_WORDS[0]),'matched_both':alt,'novel_chase':query_variant(torch,base,TEST_WORDS[1]),'novel_locate':query_variant(torch,base,TEST_WORDS[2])}
+    training=[query_variant(torch,cp,w) for w in TRAIN_WORDS]
+    need(set(TRAIN_WORDS).isdisjoint(TEST_WORDS),'wording leakage')
+    def digest(v):
+        h=hashlib.sha256(v['composition_digest'].encode())
+        for k in ('active','pages1','valid1','pages','valid','target','path'):h.update(v[k].contiguous().numpy().tobytes())
+        return h.hexdigest()
+    return training,tests,{'train':{w:digest(v) for w,v in zip(TRAIN_WORDS,training)},'test':{k:digest(v) for k,v in tests.items()}}
+
+def transfer_adapt(torch,m,opt,p,training,R,D,V,spec,arm,data,seed):
+    counts=dict.fromkeys((*TASKS,'wording'),0);last={}
+    for group in opt.param_groups:group['lr']=.0005
+    for j,group in enumerate(spec):
+        for t,(ids,h) in group:
+            if t=='extra_resume':continue
+            m.train();opt.zero_grad(set_to_none=True)
+            if t=='enroll':
+                k=j%len(TRAIN_WORDS) if arm=='AUGMENT' else 0
+                loss=transfer_loss(torch,m,training[k],ids,D);t='wording'
+            elif t=='resume':loss=R.objective(torch,m,p[t]['train'],ids,*h,True)
+            elif t=='continuity':loss=D.objective(torch,m,p[t]['train'],ids,True)
+            else:loss=V.objective(torch,m,p[t]['train'],ids,*h,'SCALAR')
+            need(bool(torch.isfinite(loss)),'query continuation nonfinite loss');loss.backward();torch.nn.utils.clip_grad_norm_(m.parameters(),1.,error_if_nonfinite=True);opt.step();counts[t]+=1;data['optimizer_updates']+=1;last[t]=float(loss.detach())
+        if j==0 or (j+1)%16==0 or j+1==len(spec):emit('QUERY_TRAIN',{'seed':seed,'arm':arm,'cycle':j+1,'counts':counts,'losses':last})
+    need(sum(counts.values())==4*len(spec),'query exposure mismatch');return counts,last
+
+
+def independent(torch,m,p,R,D,V,causal=False):
+    result=scale_resume_evaluate(torch,m,p['resume']['heldout'],True,R,D,depths=(16,),diagnostic=causal)['16'];r=result['modes'];out={'resume':r['full']['answer'],'resume_blind_max_abs':result['blind_max_abs']}
+    if causal:out['resume_causal']={k:{x:r[k][x] for x in ('answer','opposite_answer','both_pair_answers')} for k in ('full','swap','no_first_commit','no_enrollment')}
+    q=p['continuity']['long'];out['continuity']=summarize_d(D.evaluate(torch,m,q,True))['exact']
+    if causal:out['continuity_causal']={'no_carry':summarize_d(D.evaluate(torch,m,q,True,'no_carry'))['exact'],'terminal_probe':D.terminal_probe(torch,m,q,True)}
+    v=V.evaluate(torch,m,p['revision']['unseen_pair'],'SCALAR',diagnostics=False,depths=(16,))['16']['modes']['full'];out['revision']=v['answer'];out['revision_decision']=v['decision']
+    return out
+
+def adaptation_schedule(torch,p,cp,seed,n):
+    spec,_=schedule(torch,p,seed+670301,n);g=torch.Generator().manual_seed(seed+670302);common=[]
+    for j in range(n):
+        pair=torch.randint(len(cp['active'])//2,(8,),generator=g);ids=(pair[:,None]*2+torch.arange(2)).flatten()
+        common.append([(t,spec[t][j]) for t in TASKS]+[('extra_resume',spec['resume'][n+j]),('enroll',(ids,()))])
+    order={t:[] for t in (*TASKS,'extra_resume','enroll')}
+    for group in common:
+        for t,(ids,h) in group:order[t].append([ids.tolist(),list(h)])
+    return common,{t:hashlib.sha256(json.dumps(v).encode()).hexdigest() for t,v in order.items()}
+
+def adapt(torch,m,opt,p,cp,R,D,V,spec,arm,data,seed):
+    counts=dict.fromkeys((*TASKS,'extra_resume','enroll'),0);last={}
+    for group in opt.param_groups:group['lr']=.0005
+    for j,group in enumerate(spec,1):
+        for t,(ids,h) in group:
+            if (t=='enroll' and arm!='ENROLL') or (t=='extra_resume' and arm!='REPLAY'):continue
+            m.train();opt.zero_grad(set_to_none=True)
+            if t=='enroll':loss=enrollment_loss(torch,m,cp,ids,D)
+            elif t in ('resume','extra_resume'):loss=R.objective(torch,m,p['resume']['train'],ids,*h,True)
+            elif t=='continuity':loss=D.objective(torch,m,p[t]['train'],ids,True)
+            else:loss=V.objective(torch,m,p[t]['train'],ids,*h,'SCALAR')
+            need(bool(torch.isfinite(loss)),'adaptation nonfinite loss');loss.backward();torch.nn.utils.clip_grad_norm_(m.parameters(),1.,error_if_nonfinite=True);opt.step();counts[t]+=1;data['optimizer_updates']+=1
+            if t=='enroll':data['new_composition_training_updates']+=1
+            last[t]=float(loss.detach())
+        if j==1 or j%16==0 or j==len(spec):emit('ADAPT',{'seed':seed,'arm':arm,'cycle':j,'counts':counts,'losses':last})
+    need(sum(counts.values())==4*len(spec),'adaptation exposure mismatch');return counts,last
+
+R68A_POP={'train': [{'cases': 256, 'query_bytes': 13, 'sha256': 'a6d05dad5d9bd1beb03e007ee026fdc4a272c29c5a7672a5f3d15d574714a9fa'}, {'cases': 256, 'query_bytes': 20, 'sha256': 'c55ca8af3af0ff087b0eca694c2f7d032ace29e96f485025df49b7787dd6df7e'}, {'cases': 256, 'query_bytes': 24, 'sha256': 'f95dc0b767715175fc1886aac771e16fedcc466d77b612edfe294f89a99c2fd9'}, {'cases': 256, 'query_bytes': 26, 'sha256': 'c98d9b69af0f71685026cdbb395201cffe3f47decf29d875d89b054e858623de'}, {'cases': 256, 'query_bytes': 26, 'sha256': '22d5dbee1592ea60de0a8c517a73f6b491b97de1cd4d8fa1ce0ae22dafdeee58'}, {'cases': 256, 'query_bytes': 21, 'sha256': '7b3645833ca77730dcd6bad74bd867fafc6789fea71efc7768445dc00248713e'}, {'cases': 256, 'query_bytes': 21, 'sha256': '4395954921ece5e705c50ec7c5463ee9266d983c025dbc37c7d5118fc95e606e'}, {'cases': 256, 'query_bytes': 20, 'sha256': '211a3a1ea79f4b8c22ed05791387f5af5ca29badb36d64ee9541958d509fc991'}], 'test': {'base': {'cases': 128, 'query_bytes': 13, 'sha256': '0e4f94498573f46d66cece0a76ec446fea99dd6fb0683bdbc798b3315bab0de0'}, 'suffix': {'cases': 128, 'query_bytes': 18, 'sha256': '36ba6c76242433dac4fa5092fdc4b5184ef9c7d8cec2dc63bd0b7fcd0ca6b6fe'}, 'prefix_entity': {'cases': 128, 'query_bytes': 25, 'sha256': '206dc4902ca20617a987aaad8fb25354634f78210f3b72a0344f948462194564'}, 'target_first': {'cases': 128, 'query_bytes': 24, 'sha256': '9774ebd18e8f001fae7bba488b6e1ee1684e9cb914636566bc70d42852ff29a2'}, 'target_last': {'cases': 128, 'query_bytes': 24, 'sha256': '30bf9e3eb75ac120aa20ee2a18998b55eb3066f0e83278852ddcc8f9dad4efea'}, 'longer': {'cases': 128, 'query_bytes': 29, 'sha256': '87c7afe8d88bae9d8fee828f2da23c4b3d39644ac9176a93bb40f1bd9c10798e'}}, 'role_swap': {'target_first': {'cases': 128, 'query_bytes': 24, 'sha256': '13e9edeb2362112b34f5ddb5b7cbb0416773fd1718df353c507f7c7f459fc168'}, 'target_last': {'cases': 128, 'query_bytes': 24, 'sha256': '4886358091860a558adf7ee21ad97ebd453bab1b2154ce26ca5706563a54f4ff'}}}
+
+R70B_REF={'650101': {'base_sha': '5badb155037a38abcee814b58b37da4b63764a81cf248b0ba1252c344a9b1b1e', 'language_order_sha': '7e17778f19976b83df677e97796a21a1c63b75dac7504d1aa18a47f5de023c18', 'common_order_sha': {'resume': '999b34da3e68afcf6f298922c7f6dcab7b30c5b3d84aefbe1ae5e448dac02e6d', 'continuity': '407f8c41f471e535ca236e1d11811fb248cbc55985f81516ab4c292212610331', 'revision': 'cd614550e5e92900648c5460208c2412a6b42e56fde415c8da16f773af559b7e', 'extra_resume': '4e25c72c0e3c771cf6e2127c8714620e2dbb723e1f6fa6ff4bab60805511aeaf', 'enroll': 'ac2b9efc25952acb3dff88203e9b69cbdfe9494549dbed724d48d51b2752c714'}, 'train_probe_sha': '86a9ef636f82aa1ef052d2f297d1ac8f20e5b11366e3d4b0a567fc4834f213e7', 'final_sha': '5cc4cab0e36a39003cd30fa0fac2fec9a059b3322d2fb8bc8c8237e70abdf6cb'}, '650102': {'base_sha': '62ce3a0b0bdcfb6cb2736e914560a6a6d28305a64a33905894c4df3d98029748', 'language_order_sha': '8e0483939d57295e388dc93186823263f021702e0be32b5c94d070cbbe1f239f', 'common_order_sha': {'resume': '2433bcc8688efe2ddc6a08b5bbbe55495f8993004f0d6d7d0aa98c0d687e959d', 'continuity': '4742325ce99fb2b014998983fd96f0cc9f89d175fabf0cac1444e1ebeb772c49', 'revision': '6761be205a013bfbbfd0f381e50f854faa6380bdb093799d7f087884445da437', 'extra_resume': 'da0727d1e65fda07d1b40dcd3afce312395f79e41e4422b5120eeda05296d289', 'enroll': '82a3073735ec325722f0e38b17b97281e82d8ad9d3f3d7c062a491cb0bde8254'}, 'train_probe_sha': '86a9ef636f82aa1ef052d2f297d1ac8f20e5b11366e3d4b0a567fc4834f213e7', 'final_sha': '8d6cf642afc1c13c5a4d6bbb37a03bc75067c3f58852a4ec7ecaad95f5d00d8a'}}
+
+
+def scale_prepare(torch,m,p,ids,h1,D):
+    x=p['active'][ids];need(torch.equal(x[::2],x[1::2]),'paired raw query identity')
+    common=m.new_state(len(x)//2);z0=m.encode(x[::2],common)[:,-1];ix=torch.arange(len(x)//2).repeat_interleave(2);z=z0[ix];s=D.fork_state(m,common,ix);base=s.cells[-1];pos=s.position;tails=tuple(s.tails);lower=tuple(s.cells[:-1]);y,a,c=m.reason(z,s,m.enroll(p['pages1'][ids],p['valid1'][ids]),h1,write=True,feedback=True,commit=True)
+    need(s.position==pos and s.cells[-1] is c and all(a is b for a,b in zip(tails,s.tails)) and all(a is b for a,b in zip(lower,s.cells[:-1])),'paired first commit contract');return z,s,y,a,base
+
+def scale_bank(torch,m,p,ids):
+    pg=p['pages2'][ids];va=p['valid2'][ids];need(torch.equal(pg[::2],pg[1::2]) and torch.equal(va[::2],va[1::2]),'paired raw second evidence identity')
+    return tuple(t.repeat_interleave(2,0) for t in m.enroll(pg[::2],va[::2]))
+
+def scale_resume_evaluate(torch,m,p,enabled,R,D,depths=(1,2,4,8,16),diagnostic=True):
+    from torch.nn import functional as F
+    m.eval();out={};n=len(p['active']);need(n%2==0 and R.BATCH%2==0,'pair batch geometry')
+    for h2 in depths:
+        modes=['full']+(['swap','zero','no_first_commit','no_enrollment','no_hop_feedback','blind','no_transition','no_second_write'] if diagnostic else []);stats={k:{'path':0,'answer':0,'joint':0,'both_pair_answers':0,'opposite_answer':0,'opposite_path':0,'nll_sum':0.} for k in modes};first_path=first_answer=0;start=time.perf_counter();h1=2;blind_drift=0.
+        with torch.no_grad():
+            for i in range(0,n,R.BATCH):
+                ids=torch.arange(i,min(n,i+R.BATCH));rev=torch.arange(len(ids))^1;z,s,y1,a1,base=scale_prepare(torch,m,p,ids,h1,D);need(torch.equal(z[::2],z[1::2]),'common latent mismatch');need(all(torch.equal(c[::2],c[1::2]) for c in s.cells[:-1]+[t for t in s.tails if t is not None]),'non-top state mismatch');need(torch.equal(base[::2],base[1::2]),'precommit cell mismatch')
+                first_path+=int((a1.argmax(-1)==p['path1'][ids,:h1]).all(-1).sum());first_answer+=int((y1.argmax(-1)==p['answer1'][ids,h1-1]).sum());bank=scale_bank(torch,m,p,ids);need(all(torch.equal(a[::2],a[1::2]) for a in bank),'second bank mismatch');target=p['answer2'][ids,h1-1,h2-1];path=p['path2'][ids,h1-1,:h2]
+                for mode in modes:
+                    t=R.fork_state(m,s)
+                    if mode=='swap':t.cells[-1]=s.cells[-1][rev]
+                    elif mode=='zero':t.cells[-1]=torch.zeros_like(s.cells[-1])
+                    elif mode=='no_first_commit':t.cells[-1]=base
+                    y,a=R.resume(m,z,t,bank,h2,enroll=enabled and mode not in ('no_enrollment','blind'),feedback=enabled and mode not in ('no_hop_feedback','blind'),transition=mode!='no_transition',write=mode!='no_second_write');yp=y.argmax(-1);ap=a.argmax(-1);c=yp==target;d=(ap==path).all(-1);r=stats[mode];r['path']+=int(d.sum());r['answer']+=int(c.sum());r['joint']+=int((c&d).sum());r['both_pair_answers']+=int((c[::2]&c[1::2]).sum());r['opposite_answer']+=int((yp==target[rev]).sum());r['opposite_path']+=int((ap==path[rev]).all(-1).sum());r['nll_sum']+=float(F.cross_entropy(y,target,reduction='sum'))
+                    if mode=='blind' or not enabled:need(torch.allclose(y[::2],y[1::2],atol=2e-5,rtol=2e-5) and torch.allclose(a[::2],a[1::2],atol=2e-5,rtol=2e-5) and torch.equal(yp[::2],yp[1::2]) and torch.equal(ap[::2],ap[1::2]),'blind control sees context');blind_drift=max(blind_drift,float((y[::2]-y[1::2]).abs().max()),float((a[::2]-a[1::2]).abs().max()))
+        for r in stats.values():r['mean_nll']=r.pop('nll_sum')/n;r['cases']=n
+        out[str(h2)]={'first_depth':h1,'first_path':first_path,'first_answer':first_answer,'modes':stats,'wall_s':time.perf_counter()-start,'blind_max_abs':blind_drift}
+    return out
+
+COHORT_REF={'historical_train': {'cases': 1024, 'sha256': '26a0e8b84c51ddef3fcda97fe1d5eb93aab1049b5b845ddba1c9d9ed4d5e633a', 'prompt_bytes': 159941, 'response_bytes': 106542, 'prompt_length_bins': {'0': 1, '1': 44, '2': 118, '3': 180, '4': 194, '5': 177, '6': 166, '7': 139, '8': 5}, 'response_length_bins': {'0': 54, '1': 208, '2': 218, '3': 187, '4': 169, '5': 184, '6': 4}}, 'historical_test': {'cases': 64, 'sha256': 'fa135d97187cc7111847c8408fa489b035bea8ec629cb19b0d14fc1873a9fd97', 'prompt_bytes': 10719, 'response_bytes': 6985, 'prompt_length_bins': {'2': 9, '3': 10, '4': 10, '5': 8, '6': 16, '7': 11}, 'response_length_bins': {'0': 3, '1': 10, '2': 15, '3': 13, '4': 8, '5': 15}}, 'fresh_train': {'cases': 1024, 'sha256': '6ff108003b68e83bb6d16330f19993f8521fb973b803941746d0ae48d4363ff7', 'prompt_bytes': 156314, 'response_bytes': 105719, 'prompt_length_bins': {'1': 70, '2': 146, '3': 166, '4': 158, '5': 177, '6': 156, '7': 148, '8': 3}, 'response_length_bins': {'0': 45, '1': 210, '2': 230, '3': 208, '4': 167, '5': 159, '6': 5}}, 'fresh_test': {'cases': 64, 'sha256': '2d10d6a43e69f28d448459cd4268eb2eea6ab78428e4cb70792e7d024ec6b759', 'prompt_bytes': 10036, 'response_bytes': 6383, 'prompt_length_bins': {'1': 1, '2': 5, '3': 16, '4': 11, '5': 14, '6': 10, '7': 7}, 'response_length_bins': {'0': 3, '1': 15, '2': 15, '3': 9, '4': 11, '5': 11}}}
+PARAM_COUNTS={64:235278,128:623100}
+WIDTHS=(128,)
+R71C_REF={'650101': {'final_sha': 'f84e9f8094381e004b6f1fd779baea2f0115afe1fcc3983400f97465dd7d3c1e', 'epochs': {'1': '863f698d3fe02455c58ee607f55e8162cb9c4325f18b4657918d8bafea60738b', '2': 'f84e9f8094381e004b6f1fd779baea2f0115afe1fcc3983400f97465dd7d3c1e'}}, '650102': {'final_sha': '5a4975bd5d8a59e6f4b4ad69e0b060ead191caacedb1cfd8486ad9d2c7a3729e', 'epochs': {'1': '864d7e9175915f485b80d4f51acafbdea868cd343429492d4b1064e6c6e2efd9', '2': '5a4975bd5d8a59e6f4b4ad69e0b060ead191caacedb1cfd8486ad9d2c7a3729e'}}}
+R71C_RECEIPT_SHA='b6df1c85542799092f93c39bd4c2414445730b6967765f7525df3d8a9ce0e62c'
+R71B_HALF_REF={'650101': {'initial_sha': 'e9af4a820bd5854d29685ff6eb4e322e4b8c1709866a1b9e1f269f401e8896d4', 'warmup_sha': 'a97726af0a025c66787f7a7b1f07c0d5a44e7f6e7aa26c4740f87fc3f150531d', 'enroll_sha': 'b7e87359e4e9d2d8a213cd88939aa3df0df62066c95bd8f946d2dbbb8ebc3ef8', 'query_sha': '307fe97c63b0a1a6595396e74328e86115c10a495e992eae1f5e021ec778a2b7'}, '650102': {'initial_sha': '98f0fd19449a0bf35a03405dc43a537dd4efc7e6b6e0bc9f144d6826c00975bb', 'warmup_sha': 'e9080e8ea75f4d43f8b2bed9daa59a92655ae5126cfb9e3b9a36cd9ca4be6aa8', 'enroll_sha': '1474df685075606b4d2cae35e660505485155a6d514c96bb41bbb6e44f471ca3', 'query_sha': '7278c7f8e7cf70a2b0068ed3860c985ec501230e1233d71daf10c867580868ed'}}
+R71A_SCHEDULE_REF={'650101': {'order_sha': {'resume': '67d00763ecd874fe1fcf2543a5c7c3febb6fc5b51a004428d927fec3c79d77b3', 'continuity': '45133627cf6ba612d91f799408f95f8f9014e158a4da2b59e5967c5a261d65bf', 'revision': '5957a547695e0b84ef07156d74eebbac1cf74e58e6702c75a3f63f56327a8eef'}, 'enrollment_order_sha': {'resume': '8fd4831467de5edebddcb54b419080044b65b2a359714e3bc29e30081bbedd67', 'continuity': '0f476dd8320992cb4ac7d96e2acf3e1a0c7c8d34e4324493a12433a7dca970c5', 'revision': '44724a55ddab578f723987e43038b7cbb00a78efbbbe652e06a9bfe3675ee7c6', 'extra_resume': '28cde55a2cd68f64180fa32850624a547bd6abfdc8dde5b6b45fe5ce11af8dca', 'enroll': '6c0a88cf21581aa486ae0d014b91bc683a7e71cf06e3c1d7ed05509e1d62e1bb'}, 'query_order_sha': {'resume': '9ee6e4b305e9b0437521e5a751fb8185f29d7fa4ca8d4863b9b034ba5647e695', 'continuity': '8d8ebe2cb988f34754b0614ade010b0b8cd1101b6760eccc2f87d781808b91ab', 'revision': '56eb8a0591313a85edee31b66ca91455fcc89ab9414e09faa08847f8d9cfa2d0', 'extra_resume': '57aa388cf46ed5c9adfb080e7d15cfbfb343f0be4e8dc467d47ce4fe52bc751c', 'enroll': '291b4351d2273b703318134def0b06629c143c8f971a785fda39a6e0c11e653a'}, 'joint_order_sha': {'resume': '04dc6262a4013f0a72b070af010688b6be98aeb95d688325836cb9c02156cffc', 'continuity': '706bb22344ef7d9059536410f80415793f993a5cd056027f28578965b958672f', 'revision': 'c5821f09c600a9229d118304805e96a1636b89a68650237997b4de6ac465beba', 'extra_resume': '2807228213ee5523367fbc252a2ebe51a51093e8dd0535890c71390c0515f45b', 'enroll': '32e87d4597812e1bbeb178b0757e4c3182e5f4380b85771872d26b51d3bb968f'}, 'language_order_sha': '4ec14a450eef9dc317fa6c863c8879fa2e8c4bc71d793d68ddd06411669af903', 'train_probe_sha': 'dc17bf69070372052c53c093f77c875d014e41d162a51231a4f77d1450d075a7'}, '650102': {'order_sha': {'resume': '1b8b0ccf71609e34fd931982298411d5aff05a0f9525ac8d59616db7dd1a1e07', 'continuity': '4006ee8ab18b4365ed7319c25fee15285b6dc83b42f911b17742acd2edda1839', 'revision': '9f329be447e23aeb06f2500223b9bd88602abeb1086ea9f8cbc2510a7c4886a3'}, 'enrollment_order_sha': {'resume': '8b210907043978976bc8841223c6aadb6542a64faec9bba7179885a109b70f6b', 'continuity': 'd15238beb0233abb9289d5a135935852b4f188fafaccadaebcbfd8af109ba958', 'revision': '906ce5bff5135d565514261791edf73ab5a1e89da477081ba9d3916132698a79', 'extra_resume': 'df533d68967ae0b13ad768f225f00a2c118db9669bed886b5f706633dc5c21c9', 'enroll': '05d966098012c861f8deb610e499fc75f70ebdc3a374e05287076864c41ecfa8'}, 'query_order_sha': {'resume': '7f9c66cf2e34c2b80096bf54b02d05c47c471d8c11a0b043793e788d6c81e823', 'continuity': 'efb40202e355c83acb9462b2ad25a92722fcaf781203ef367ab53995fc57f8e3', 'revision': '4e71b7c15eac7114634eb7105e55d7d296a942598be5f3aca778ff267d933cb6', 'extra_resume': '601f73d8aae9387879b3dbf8b61e37dc12373f7c6ea64a805ffd7f5cee671462', 'enroll': '77b589489d64e2f7f21857b66cd288d7a68087b648af9bbe870d9e93acca8e64'}, 'joint_order_sha': {'resume': '1d300866d77dfb4fc7b22ad62709579e8f5c425479dadc5bef7f6ab4627acb7c', 'continuity': '5e81f90a74b817cd20a658d08f7b5cab66dc7409bd7d3b1791da8f2e3d3ee453', 'revision': '268d56140ef9739f70c357ef45b4aa74f474ebe0562283133a711309af5c839e', 'extra_resume': 'fb18c51764427528584925445a4bd8016dbe9e9e77b41489731d30dc3e5f958a', 'enroll': '69dfa7d58562db916cc56bb65983ac1ec2d67bdbd9b9965668d2820cdbabbb70'}, 'language_order_sha': 'ab6ec4fe094c78a03b14aacae3d698ccd4cadba5ae155874823c923e0d4649a7', 'train_probe_sha': 'dc17bf69070372052c53c093f77c875d014e41d162a51231a4f77d1450d075a7'}}
+R71A_UNION_SHA='13c50e1921c10f81485673caef3fd4759e520bae6302d98f8148a433320688cd'
+R71A_FRESH_GEOMETRY={'suffix': 'b02d50ff8c1671a916fa4a89eabca61fde78e1cfb878e1f9de15371317b69049', 'prefix_entity': '1e84ca5d9df70dcd667e3bfb698d66a1be4812a89ea52e9ba3ea1ca2f9a7c662', 'target_first': 'f6b3ea511280ba228bfd2fb6ee3c55012b2142ffd497671473c764cce7f4a568', 'target_last': '72629bb148c32d62cea24acf49b35166816685ef56e11381b8b78adfb4ca7b97', 'longer': '9560d0d0c038941f36f10f65be6d677181aca5f78e02cd9717206e2d2593ddd9'}
+RECEIPT_SHA={'R71A': 'ba3d9173fa30fb75b98310e353f3cefa8a8cc72e38a0d356e0690289f2aa8069', 'R71B': 'e60b986725ea33ae60ee5bc8d9b42a97eee33daf510aa0d4e1ee7d42bd589416'}
+
+R72A_REF={'650101': {'base_sha': 'f84e9f8094381e004b6f1fd779baea2f0115afe1fcc3983400f97465dd7d3c1e', 'common_order_sha': {'resume': 'f7c80b4d19d74b28c36432c1bcf16cf76d9f9c271761402ad0c8503df4b67f0b', 'continuity': '56e91ad49e5e7597c500a72d3a4c497cd7646a5a69b534026ee28b11c8ac70cb', 'revision': '15be4e6fbd6b3eeb92bcc0c71fa7781593e6f051188f6dc0d9b0ff6041e77476', 'extra_resume': 'db8857127774966df350cf0a7d871e8c9744c84d05555dcc08c1d9f281fbdeb3', 'enroll': '5486a461b4c2ee5d82a382255b077c988ebfd7423a7b50193b9acba00fd14a25'}, 'natural_order_sha': 'e4475509fc658fa3849fd5027642bc12084b5fe66f0dba7aae66332ff39306fa', 'binding_order_sha': 'ca5224d4593b5510824c16d4f6dd8b9a6e12177ca38404a3ffc601f77a4cba3b'}, '650102': {'base_sha': '5a4975bd5d8a59e6f4b4ad69e0b060ead191caacedb1cfd8486ad9d2c7a3729e', 'common_order_sha': {'resume': '266a3926a42fda8f44253077351e7623e1fa5f315a88688356d0327be765a6fd', 'continuity': '4ee0d232b0f1008844ccd19aeb18f9f636ee63ff018a5ce901df9919d0560fe0', 'revision': '2ced6b85775f278f69f9cb196cada389db0431a2bb9444fda6fd50860d30d790', 'extra_resume': '184c5b3c4d19e97a1092aacef8a179b51adbcc513f8862e72abbc3c55afe4346', 'enroll': '5798e8d382ff1ad169349dfd13bf8746442149ab2bf819e243d053355ad50c5f'}, 'natural_order_sha': '0336653630e4a9478115f5fb5a4e38926fa673e6cf2a7e2c6183b0e111361899', 'binding_order_sha': '5324e3ca91d7ed7e057689a17a7fd69adda3f8e5c00cb760b143a909f37dec31'}}
+R72A_POP={'train': {'cases': 256, 'groups': 64, 'sha256': '00a4e54a5c8a71ef9341ca43b779b405ec44c858c79f9f68fa8083f4bff22e31', 'edges': 32}, 'heldout': {'cases': 128, 'groups': 32, 'sha256': 'e7b6dc1093c950c8518122e2b3ecf198cd38009a91ec97a4d5d70bad4c900ffe', 'edges': 32}, 'reversed': {'cases': 128, 'groups': 32, 'sha256': 'c35b39ced486d7f7f77908034154938e4495d325b3ab4bcca02bd4d10d00f52b', 'edges': 32}, 'paraphrase': {'cases': 128, 'groups': 32, 'sha256': '591d390e156e2d5b52518c524a397ad6266cf1851741403fd7c2ea1e160da04e', 'edges': 32}}
+R72A_RECEIPT_SHA='0db39e40edbec6e46b4d328169edfe1f132b9eaa2ab4a1790526f502b70ea861'
+MODULE_SHA["retrieval_binding.py"]='582343fb144db37e36cadbc19e76144106eca8febf192eee1e3f49d4889223cc'
+
+R72C_POP={'train': {'cases': 256, 'groups': 64, 'sha256': '4898411c8df826753475c91e23375d2eda5e972e6a346324232453198feb44a7', 'edges': 64}, 'heldout': {'cases': 128, 'groups': 32, 'sha256': 'a70f1d7b1b67338a4a0a7c71cdef655e157857624fc77c9a71bdb52e3f276b87', 'edges': 64}, 'reversed': {'cases': 128, 'groups': 32, 'sha256': 'e1f5daca2842a175732ad66daed11a72e451b5d0231a3c3361a8352b03a75b48', 'edges': 64}}
+MODULE_SHA["record_binding.py"]='a71d20db94b54f9bbeb35d1f25bbf42d42e3719cad7af13ec92b148af4b5f4c2'
+
+R72C_ROUTE_REF={'650101': 'a638aafa7f1c0c1a63c8bc3707a3011fa3ab772334c77a5e2b1a455cf11c638c', '650102': '5a8ac7066f0405f0f18e8fcdfefc70185007214a20ea9b5a255ac21493d5f8d4'}
+MODULE_SHA["payload_binding.py"]='991938c1c008fdbaaf0d880ec9ed61c7bf4b180f7ba9cc37048e07a067750315'
+
+R72D_REF={'650101': {'schedule': {'common_order_sha': {'resume': '68b34ca27c5c24257bd60d9a1e4ee7161c24044a6302c627ede59dd0b0718452', 'continuity': 'ff815d539eb4976cee2b24d8a6c2d68f2a7cc4461953f0a955f3a9777c9c3160', 'revision': '825578b75ce5bff9121d2060e8ceb26b04ef2f3ceeb31322767c65f37b606a98', 'extra_resume': '28a169070df95e95dd1f1ee5fe09822c1f2983c171b9ae5433e75a05be738188', 'enroll': '5a5e21d96f1d4212fde42cf55695c4943829ce905684bc14019ad21c06623087'}, 'natural_order_sha': '2bd8abf2dc8c9fb95ac687ea82f5b5ded357de4f22450708ab01c6472ed44189', 'binding_order_sha': 'd0ec355c7fbdfcde9d47cdbaa8e339cd4bbf971172b57dee69e54e6c690cad30'}, 'weight': '9b169ada229e11388e0febd3548e10f69545ae864ebd4bea4659b62279ea14b1', 'exact': 128}, '650102': {'schedule': {'common_order_sha': {'resume': '598ba69f0595e710f2d400d2ae3bc0eeffa5cf81e4173e1369541633e1f9ef39', 'continuity': 'f1dc58f7131b799d1349f5ec3e7cfbdec9df7d3c63dd923a0fba6555481df2f8', 'revision': '8f8c07bb9943d6e605027cffa3499a2b33a7ac32c35cf5e757be74f1461472c6', 'extra_resume': '013476d75e82f6b4829bc2ce8a439112ffecf05fefe11ba86fdd562793aa7d99', 'enroll': 'b68939cd007bca52cbd5012cd0a489acd0d510202f6fe028af44abc872836b84'}, 'natural_order_sha': '1c0a5197f80e6e1d1587886108e99a39e067ba828179ec4a5c5f7bf1f9226a03', 'binding_order_sha': '0222cea6c5a5a002298f3def6e1cc85139265a920d25c53facdacbee57829d89'}, 'weight': '047a66c91a94866ff0cbd128cb51b1a67cdeb4eb9830f2073d5dc4d943fdb905', 'exact': 127}}
+R72D_FRESH={'cases': 128, 'groups': 32, 'sha256': '6c20628466593f2e0dbc580f9b36127b70cdd0119430f080e29ef72558002774', 'edges': 64}
+MODULE_SHA['record_scale.py']='31699384659e7d775a4bc91de65e2f03764772323ed73a90a49e2c9cc0ba05ca'
+
+MODULE_SHA["linguistic_transfer.py"]='cf4ba5183d45ec9ac5d6ef8505559ef72ac757885244cbe58e7d8d5a8cb1b9ca'
+
+MODULE_SHA["fact_geometry.py"]='b0d18d5425bed669f4844b2b53186b37cb032a085feb395a7cb866bdb82272fd'
+
+MODULE_SHA["geometry_breadth.py"]='e93017fcdc4d521319285b4decd7ebb238d7d20de178023d1eaa17cf11b5db72'
+
+MODULE_SHA["window_enrollment.py"]='da79478efe756e0008213831c81ec14d794efaa9091bc7d7f360e582181920e8'
+
+def collect(data,pin=PIN,cycles=CYCLES,train=TRAIN,test=TEST,zip_path=None,adapt_cycles=ADAPT_CYCLES,comp_train=COMP_TRAIN,fresh=COMP_FRESH,transfer_cycles=TRANSFER_CYCLES,geometry_train=256,geometry_test=128,language_cycles=128,corpus_fixture=None,diversity_fixture=None,epochs=2,cap=224,binding_cycles=64,binding_train_groups=64,binding_test_groups=32):
+    data['source_files_verified']=verify(pin);torch=imports(pin)
+    need(not torch.cuda.is_available(),'CPU-only isolation');need(torch.__version__=='2.9.1+cu128' or pin!=PIN,'workstation torch version')
+    if zip_path is not None:
+        with zipfile.ZipFile(zip_path) as z:
+            need(set(z.namelist())==set(MODULE_SHA)|{'assay.py'},'unexpected package members')
+            for k,v in MODULE_SHA.items():need(hashlib.sha256(z.read(k)).hexdigest()==v,'source digest '+k)
+        sys.path.insert(0,str(zip_path))
+    import unified,resume_task as R,continuity_task as D,revision_task as V,composition_task as C,geometry_task as G,language_task as L,continuation as N,conditional as P,header as H,prompt_substrate as S,dynamics as Y,curriculum as J,diversity as Q,binding as B,record_binding as Z,payload_binding as E,record_scale as RS,linguistic_transfer as X,retrieval_binding as RB,fact_geometry as FG,geometry_breadth as GB,window_enrollment as WE
+    if zip_path is not None:
+        for m in (unified,R,D,V,C,G,L,N,P,H,S,Y,J,Q,B,Z,E,RS,X,RB,FG,GB,WE):need(str(m.__file__)==str(zip_path)+'/'+m.__name__+'.py','module origin '+m.__name__)
+    need(corpus_fixture is None or pin!=PIN,'mock corpus prohibited on workstation')
+    language_train,language_test=L.acquire(data,corpus_fixture)
+    need(diversity_fixture is None or pin!=PIN,"mock diversity prohibited on workstation")
+    newtrain,newtest,data["diversity_population"]=Q.acquire(language_train,language_test,diversity_fixture)
+    if pin==PIN:need(data['diversity_population']['cohorts']==COHORT_REF,'R70C cohort authority mismatch')
+    need(len(language_train)==len(newtrain),'language cohort geometry')
+    p=make_pop(torch,R,D,V,train,test)
+    for name in ('elpis_g4.config','elpis_g4.components.ersa','elpis_g4.components.substrate','elpis_torch.ersa','hqr_core.transition','hqr_core.attention','elpis_g4.components.harp','elpis_g4.components.exact_selection'):need(Path(sys.modules[name].__file__).resolve().is_relative_to(pin.resolve()),'pinned import origin: '+name)
+    data['module_sha256']=MODULE_SHA;data['population']={t:{k:{'cases':len(v['q1'] if t=='revision' else v['active']),'digest':mod.digest_population(v)} for k,v in p[t].items()} for t,mod in zip(TASKS,(R,D,V))};data['results']={}
+    if train==TRAIN and test==TEST:need({t:{k:v['digest'] for k,v in panels.items()} for t,panels in data['population'].items()}==POP_SHA,'historical population mismatch')
+    data['task_updates_per_arm']={t:cycles*UNITS[t] for t in TASKS};data['task_dispatch']='externally staged task harness; not autonomous plan/task selection'
+    seen_r={tuple(g) for panel in p['resume'].values() for row in panel['identities'] for g in row[:2]};seen_c={tuple(row[0]) for panel in p['continuity'].values() for row in panel['identities']}
+    panels={k:C.population(torch,R,test,seed,style,long,seen_r,seen_c) for k,seed,style,long in [('short',670211,0,False),('long',670212,0,True),('wording_long',670213,1,True)]}
+    data['composition_population']={k:{'cases':len(v['active']),'digest':v['composition_digest']} for k,v in panels.items()}
+    if train==TRAIN and test==TEST:need({k:v['digest'] for k,v in data['composition_population'].items()}=={'short':'e716e9cf56be7a592c2dd87c223d234b023596f0a8c534f5fe863722f9d5c23e','long':'f36045ac1e370e2f9a8ae84855f970690c981f2b1da0cae8363d1c124feb15ae','wording_long':'364a05caf10a13d61a844da231cd8c49d0bbe3aad1ef7aa42819d22b9ac3606e'},'composition population mismatch')
+    cp=C.population(torch,R,comp_train,670311,0,False,seen_r,seen_c)
+    panels.update(fresh_long=C.population(torch,R,fresh,670312,0,True,seen_r,seen_c),fresh_wording=C.population(torch,R,fresh,670313,1,True,seen_r,seen_c))
+    need(bool(((cp['length']>=1)&(cp['length']<=4)).all()),'composition training length boundary')
+    data['adaptation_population']={'train':{'cases':comp_train,'digest':cp['composition_digest']},**{k:{'cases':len(v['active']),'digest':v['composition_digest']} for k,v in panels.items() if k.startswith('fresh_')}}
+    if pin==PIN:need(data['adaptation_population']==R67C_POP,'R67C population mismatch')
+    training,word_panels,word_digests=transfer_panels(torch,R,C,seen_r,seen_c,fresh,cp)
+    if pin==PIN:need(word_digests==R67D_POP,'R67D exact query population mismatch')
+    data['query_population']=word_digests;data['query_train_words']=TRAIN_WORDS;data['query_test_words']=TEST_WORDS;data['query_cycles']=transfer_cycles
+    gt,gtrain,gpanels,gswaps,gdigest=G.make(torch,R,C,seen_r,seen_c,geometry_train,geometry_test)
+    if pin==PIN:need(gdigest==R68A_POP,'R68A geometry population mismatch')
+    data['geometry_population']=gdigest;data['geometry_train_templates']=G.TRAIN_TEMPLATES;data['geometry_test_templates']=G.TEST_TEMPLATES
+    data['narrow_replay_updates']=0;data['binding_updates']=0;data['route_replay_updates']=0;data['payload_updates']=0;data['binding_design']={'cycles':binding_cycles,'train_groups':binding_train_groups,'test_groups':binding_test_groups,'base_receipt_sha':R71C_RECEIPT_SHA,'matched_control_receipt_sha':R72A_RECEIPT_SHA,'arms':['REPLAY'],'new_training_updates':0,'scope':'historical replay only','r72d_receipt_sha':'b81c4df3d686e7669fc4d73f1261b245df2f077b5516c38ac2a0d3bf5170a7d9','route_replay_receipt_sha':'c299527986ca750576eebb52a33710a1bfa4f8bd3cfd9e3d7a24343f5f93efdc','first_byte_weight':0.0,'lr':.0005,'common_objective':'BALANCED','extra_objective':'RESPONSE','native_only':False,'fact_bank':'two explicitly staged fact records; each one HARP page','route_loss_weight':1.0,'prior_retrieval_receipt_sha':'9f90dfc4be63132ddb336db9e245d4343259e359abcf47692a436b962194a591','anchor':'question name-end boundary; no identity labels'};data['native_language_updates']=0;data['conditional_language_updates']=0;data['substrate_language_updates']=0;data['scaling_language_updates']=0;data['scaling_joint_updates']=0;data['curriculum_updates']=0;data['curriculum_language_updates']=0;data['language_cycles']=language_cycles;data['new_composition_training_updates']=0;data['adaptation_cycles']=adapt_cycles;data['adaptation_lr']=.0005
+    fresh_base=C.population(torch,R,geometry_test,680411,0,True,seen_r,seen_c)
+    fresh_panels={k:G.variants(torch,fresh_base,G.TEST_TEMPLATES[k],680412) for k in ('suffix','prefix_entity','target_first','target_last','longer')}
+    data['fresh_state_population']={k:hashlib.sha256(v['active'].numpy().tobytes()+v['decoy'].numpy().tobytes()+v['composition_digest'].encode()).hexdigest() for k,v in fresh_panels.items()}
+
+    from elpis_g4.config import Geometry
+    rows=language_train+newtrain;n=len(rows);width=min(8,n//4);need(n%(4*width)==0,'complete union language cycle')
+    per_epoch=n//(4*width);joint_cycles=epochs*per_epoch
+    need(pin!=PIN or (epochs==2 and cap==224 and binding_cycles==64 and binding_train_groups==64 and binding_test_groups==32 and cycles==CYCLES and adapt_cycles==ADAPT_CYCLES and transfer_cycles==TRANSFER_CYCLES and n==2048 and WIDTHS==(128,) and SEEDS==(650101,650102)),'workstation capacity budget')
+    data['task_dispatch']='externally staged task harness; not autonomous plan/task selection'
+    data['capacity_design']={'widths':WIDTHS,'epochs':epochs,'unique_conversations':n,'language_batches_per_cycle':width,'cycles_per_epoch':per_epoch,'shared_rank':16,'depth':2,'key_value_dim':16,'initial_lr':.001,'joint_lr':.0005,'data_order':'exact R71A language and joint schedule per seed; independent fresh initialization','starting_checkpoint_loads':0,'joint_objective':'BALANCED','historical_small_reference':'R71A G64 receipt; not rerun','warmup_authority':'R71B HALF_LR','receipt_sha256':RECEIPT_SHA}
+    data['union_population_sha']=L.digest(rows)
+    if pin==PIN:need(data['union_population_sha']==R71A_UNION_SHA and data['fresh_state_population']==R71A_FRESH_GEOMETRY,'R71A union or fresh geometry authority mismatch')
+    for seed in SEEDS:
+        spec,order_hash=schedule(torch,p,seed,cycles)
+        aspec,asha=adaptation_schedule(torch,p,cp,seed,adapt_cycles)
+        qs,qsha=adaptation_schedule(torch,p,cp,seed+670401,transfer_cycles)
+        if pin==PIN:
+            need(order_hash=={t:ORDER_SHA[t][str(seed)] for t in TASKS},'historical per-task schedule mismatch')
+            need(asha==R67C_ORDER[str(seed)] and qsha==R67D_REF[str(seed)]['order'],'historical adaptation schedule mismatch')
+        gen=torch.Generator().manual_seed(seed+710111)
+        orders=[torch.randperm(n,generator=gen).reshape(per_epoch,width,4).tolist() for _ in range(epochs)]
+        for order in orders:need(sorted(i for row in order for batch in row for i in batch)==list(range(n)),'exact union epoch census')
+        common,common_sha=adaptation_schedule(torch,p,cp,seed+710112,joint_cycles)
+        probe_ids=torch.randperm(n,generator=torch.Generator().manual_seed(710113))[:min(64,n)].tolist();probe=[rows[i] for i in probe_ids]
+        results=data['results'][str(seed)]={'order_sha':order_hash,'enrollment_order_sha':asha,'query_order_sha':qsha,'joint_order_sha':common_sha,'language_order_sha':L.digest(orders),'train_probe_sha':L.digest(probe_ids),'arms':{}}
+        if pin==PIN:need({k:results[k] for k in R71A_SCHEDULE_REF[str(seed)]}==R71A_SCHEDULE_REF[str(seed)],'R71A exact matched schedule mismatch')
+        auth=R71B_HALF_REF[str(seed)]
+        for d in WIDTHS:
+            torch.manual_seed(seed);g=Geometry(dim=d,layers=2,heads=d//32,key=16,value=16,conv=3,local_width=2*d,expert_width=2*d,chunk=32)
+            m=unified.UnifiedTower(g,rank=16);m.continuity_mode='CARRY';init=V.digest_model(m)
+            params=sum(v.numel() for v in m.parameters());need(params==PARAM_COUNTS[d],'parameter census')
+            if pin==PIN:need(init==auth['initial_sha'],'R71B HALF_LR exact initial hash mismatch')
+            rec={'geometry':vars(g),'parameters':params,'state_bytes':m.new_state(1).nbytes(),'initial_sha':init,'snapshots':{},'counts':dict.fromkeys((*TASKS,'wording','language'),0),'prompt_bytes':0,'response_bytes':0,'eos_targets':0}
+            results['arms'][str(d)]=rec;start=time.monotonic();opt=torch.optim.AdamW(m.parameters(),lr=.001,weight_decay=.01)
+            # The original interleaved warmup, independently initialized at each width.
+            counts=dict.fromkeys(TASKS,0);steps=task_order('INTERLEAVED',cycles)
+            for j,t in enumerate(steps,1):
+                ids,h=spec[t][counts[t]];m.train();opt.zero_grad(set_to_none=True)
+                if t=='resume':loss=R.objective(torch,m,p[t]['train'],ids,*h,True)
+                elif t=='continuity':loss=D.objective(torch,m,p[t]['train'],ids,True)
+                else:loss=V.objective(torch,m,p[t]['train'],ids,*h,'SCALAR')
+                need(bool(torch.isfinite(loss)),'nonfinite warmup loss');loss.backward();torch.nn.utils.clip_grad_norm_(m.parameters(),1.,error_if_nonfinite=True);opt.step();counts[t]+=1;data['optimizer_updates']+=1
+                if j==1 or j%64==0 or j==len(steps):emit('SCALE_WARMUP',{'seed':seed,'dim':d,'step':j,'counts':counts,'loss':float(loss.detach())})
+            need(counts==data['task_updates_per_arm'],'warmup census');rec['warmup_sha']=V.digest_model(m);rec['warmup_counts']=counts
+            if pin==PIN:need(rec['warmup_sha']==auth['warmup_sha'],'R71B HALF_LR exact warmup hash mismatch')
+            emit('SCALE_ADAPT',{'seed':seed,'dim':d,'stage':'enroll'})
+            c,l=adapt(torch,m,opt,p,cp,R,D,V,aspec,'ENROLL',data,seed);rec['enroll_sha']=V.digest_model(m);rec['enroll_counts']=c
+            if pin==PIN:need(rec['enroll_sha']==auth['enroll_sha'],'R71B HALF_LR exact enrollment hash mismatch')
+            emit('SCALE_ADAPT',{'seed':seed,'dim':d,'stage':'query'})
+            c,l=transfer_adapt(torch,m,opt,p,training,R,D,V,qs,'AUGMENT',data,seed);rec['query_sha']=V.digest_model(m);rec['query_counts']=c
+            if pin==PIN:need(rec['query_sha']==auth['query_sha'],'R71B HALF_LR exact query hash mismatch');rec['historical_hashes_verified']=True
+            rec['synthetic_seconds']=time.monotonic()-start;rec['pre_joint_independent']=independent(torch,m,p,R,D,V);
+            if pin==PIN:need(all(rec['pre_joint_independent'][k]==128 for k in ('resume','continuity','revision','revision_decision')),'qualified pre-language competence not reproduced')
+            rec['pre_joint_teacher']={k:Y.teacher(m,v) for k,v in [('historical',language_test),('fresh',newtest)]}
+            rec['causality_max_abs']=L.causality_check(m,rows[:4]);need(V.digest_model(m)==rec['query_sha'],'evaluation mutated weights')
+            for pg in opt.param_groups:pg['lr']=.0005
+            for epoch,order in enumerate(orders):
+                ts=time.monotonic()
+                for i,lang in enumerate(order):
+                    j=epoch*per_epoch+i;work=[(t,ids,h) for t,(ids,h) in common[j] if t!='extra_resume'];work.extend(('language',ids,()) for ids in lang)
+                    for t,ids,h in work:
+                        m.train();opt.zero_grad(set_to_none=True)
+                        if t=='language':loss,np,na,ne=J.objective(m,[rows[k] for k in ids],'BALANCED')
+                        elif t=='resume':loss=R.objective(torch,m,p[t]['train'],ids,*h,True)
+                        elif t=='continuity':loss=D.objective(torch,m,p[t]['train'],ids,True)
+                        elif t=='revision':loss=V.objective(torch,m,p[t]['train'],ids,*h,'SCALAR')
+                        else:
+                            need(t=='enroll','unexpected task');loss=transfer_loss(torch,m,training[j%len(training)],ids,D);t='wording'
+                        need(bool(torch.isfinite(loss)),'nonfinite joint loss');loss.backward();torch.nn.utils.clip_grad_norm_(m.parameters(),1.,error_if_nonfinite=True);opt.step();rec['counts'][t]+=1;data['optimizer_updates']+=1;data['scaling_joint_updates']+=1
+                        if t=='language':rec['prompt_bytes']+=np;rec['response_bytes']+=na;rec['eos_targets']+=ne;data['scaling_language_updates']+=1
+                    if j==0 or (j+1)%8==0 or j+1==joint_cycles:emit('SCALE_JOINT',{'seed':seed,'dim':d,'epoch':epoch+1,'cycle':j+1,'counts':rec['counts'],'last_loss':float(loss.detach())})
+                train_sec=time.monotonic()-ts;m.eval();h=V.digest_model(m)
+                rec['snapshots'][str(epoch+1)]={'weight_sha':h,'train_seconds':train_sec}
+                if pin==PIN:need(h==R71C_REF[str(seed)]['epochs'][str(epoch+1)],'R71C exact language epoch hash mismatch')
+                emit('REPLAY_EPOCH',{'seed':seed,'epoch':epoch+1,'weight_sha':h})
+            need(rec['counts']==dict(resume=joint_cycles,continuity=joint_cycles,revision=joint_cycles,wording=joint_cycles,language=epochs*n//4),'joint update census')
+            need(rec['prompt_bytes']==epochs*sum(len(L.wire(x['prompt']).encode()) for x in rows) and rec['response_bytes']==epochs*sum(len(x['reference'].encode()) for x in rows) and rec['eos_targets']==epochs*n,'complete union byte census')
+            rec['final_sha']=V.digest_model(m)
+            if pin==PIN:need(rec['final_sha']==R71C_REF[str(seed)]['final_sha'],'R71C exact final hash mismatch');rec['r71c_hash_verified']=True
+            rec['base_independent']=independent(torch,m,p,R,D,V)
+            if pin==PIN:need(all(rec['base_independent'][k]==128 for k in ('resume','continuity','revision','revision_decision')),'R71C base competence mismatch')
+            WE.run(sys.modules[__name__],m,opt,p,cp,training,panels,fresh_panels,R,D,V,C,rows,language_test,newtest,seed,data,rec,emit,cycles=binding_cycles,train_groups=binding_train_groups,test_groups=binding_test_groups,cap=cap,strict=pin==PIN)
+            del m,opt
+    expected=len(SEEDS)*len(WIDTHS)*(7*cycles+4*adapt_cycles+4*transfer_cycles+epochs*n//4+4*joint_cycles)
+    need(data['route_replay_updates']==len(SEEDS)*len(WIDTHS)*12*binding_cycles and data['payload_updates']==len(SEEDS)*len(WIDTHS)*12*binding_cycles,'stage update census');need(data['binding_updates']==data['route_replay_updates']+data['payload_updates'],'binding update census total')
+    need(data['optimizer_updates']==expected+data['binding_updates']+data['narrow_replay_updates']+data['new_learning_updates'],'total update census')
+    need(data['scaling_joint_updates']==len(SEEDS)*len(WIDTHS)*(epochs*n//4+4*joint_cycles),'joint update census total')
+    need(data['scaling_language_updates']==len(SEEDS)*len(WIDTHS)*epochs*n//4,'language update census total')
+    need(data['narrow_replay_updates']==len(SEEDS)*len(WIDTHS)*12*binding_cycles,'narrow replay census');need(data['new_learning_updates']==len(SEEDS)*len(WIDTHS)*24*binding_cycles,'new learning census');data['historical_replay_updates']=data['optimizer_updates']-data['new_learning_updates'];data['window_design']={'arms':WE.ARMS,'forms':WE.TRAIN_FORMS,'novel_forms':WE.NOVEL,'lr':WE.LR,'width':WE.WIDTH,'gates':X.GATES,'new_training_per_arm_per_seed':12*binding_cycles,'staged_boundaries':True,'predecessor_review_sha':'5ead198897e44fcd5086844857285ebccc09fc4ffef8e4eca4e7920c1f9127cc','selected_lineage':'R72H NARROW_HALF','candidate':'FULL only','retention_independent_and_composition':.95,'scale_exact_and_bank_reversal':.90,'new_parameters':0,'operator_scope':'staged fact enrollment only; existing synthetic enrollment unchanged'};data['post_source_files_verified']=verify(pin);data['production_qualified']=False;data['disposition']='COMPLETE_WINDOW_ENROLLMENT_PENDING_REVIEW'
+
+def blob(data):
+    raw=json.dumps(data,allow_nan=False,separators=(',',':')).encode()+b'\n';need(len(raw)<=512*1024,'review JSON cap');b=io.BytesIO()
+    with zipfile.ZipFile(b,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:z.writestr('REVIEW.json',raw)
+    val=b.getvalue();need(len(val)<=(128 if data['disposition']=='HOLD' else 32)*1024,'review ZIP cap');return val
+
+def main():
+    data={'phase':PHASE,'disposition':'HOLD','optimizer_updates':0,'new_learning_updates':0,'checkpoint_writes':0,'historical_checkpoint_loads':0,'historical_driver_calls':0,'gpu_allocation':False,'recovery_opened':False};stage='bootstrap';w=None;lock=None;rc=1
+    def stop(signum,frame):raise KeyboardInterrupt('signal '+str(signum))
+    for sig in (signal.SIGTERM,signal.SIGHUP):signal.signal(sig,stop)
+    try:
+        need(ROOT.is_dir() and MAIL.is_dir(),'workspace');w=Path(tempfile.mkdtemp(prefix=PHASE+'_',dir=ROOT));stage='preflight';lock=(ROOT/'.R57_TRAINING.lock').open('rb');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        need(os.environ.get('CUDA_VISIBLE_DEVICES')=='','CPU only isolation');mem={x.split(':')[0]:int(x.split()[1]) for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith(('MemAvailable:','SwapTotal:'))};need(mem['MemAvailable']>=16*1024**2 and mem['SwapTotal']==0,'RAM/swap admission');emit('PREFLIGHT',mem)
+        zp=Path(os.environ['ELPIS_DEV_ZIP']);need(zp.resolve().parent==MAIL.resolve() and zp.is_file(),'package staging path')
+        print('R72I CPU-only matched flat versus shared-window enrollment continuation; no historical weights or R57 access. Type '+AUTH,flush=True)
+        with open('/dev/tty') as f:need(f.readline().strip()==AUTH,'authorization declined')
+        stage='collect';collect(data,zip_path=zp);rc=0
+    except BaseException as e:data.update(disposition='HOLD',failure_stage=stage,error_type=type(e).__name__,error=str(e)[:500]);traceback.print_exc()
+    finally:
+        if data.get('source_files_verified') and not data.get('post_source_files_verified'):
+            try:data['post_source_files_verified']=verify(PIN)
+            except BaseException as e:data['post_source_error']=str(e)[:500];data['disposition']='HOLD';rc=1
+        data['shell_exit']=rc;data['peak_rss_kib']=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        receipt={'PHASE':PHASE,'DISPOSITION':data['disposition'],'WORKSPACE':str(w),'OPTIMIZER_UPDATES':data['optimizer_updates'],'HISTORICAL_REPLAY_UPDATES':data['optimizer_updates']-data.get('new_learning_updates',0),'NEW_LEARNING_UPDATES':data.get('new_learning_updates',0),'NARROW_REPLAY_UPDATES':data.get('narrow_replay_updates',0),'CHECKPOINT_WRITES':0,'R57_RECOVERY_OPENED':False,'HISTORICAL_CHECKPOINT_LOADS':0,'GPU_ALLOCATION':False,'SHELL_EXIT':rc,'FAILURE_STAGE':data.get('failure_stage','NONE'),'ERROR_MESSAGE':' '.join(data.get('error','NONE').splitlines())}
+        if w is not None:
+            try:
+                b=blob(data);dest=MAIL/(w.name+'.review.zip');
+                with (w/'REVIEW.zip').open('xb') as f:f.write(b)
+                with dest.open('xb') as f:f.write(b)
+                receipt.update(BUNDLE=str(dest),BUNDLE_SHA256=hashlib.sha256(b).hexdigest(),BUNDLE_BYTES=len(b))
+            except BaseException as e:receipt.update(HANDOFF_ERROR=str(e)[:500],SHELL_EXIT=1);rc=1
+        try:
+            if MAIL.is_dir():
+                p=MAIL/((w.name if w is not None else PHASE+'_BOOTSTRAP_'+str(os.getpid()))+'_SEND_BACK.txt');raw=''.join(f'{k}={v}\n' for k,v in receipt.items()).encode();
+                with p.open('xb') as f:f.write(raw)
+                receipt.update(STAGED_RECEIPT=str(p),RECEIPT_SHA256=hashlib.sha256(raw).hexdigest())
+        except BaseException as e:receipt.update(RECEIPT_ERROR=str(e)[:500],SHELL_EXIT=1);rc=1
+        print('========== SEND BACK ==========');print('\n'.join(f'{k}={v}' for k,v in receipt.items()));print('========== END SEND BACK ==========',flush=True)
+        if lock is not None:lock.close()
+    return rc
+if __name__=='__main__':sys.exit(main())

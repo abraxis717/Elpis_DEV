@@ -1,0 +1,31 @@
+{
+  "phase": "R20N0W_EXACT_POST_PAIR_RESIDUAL_CEILING_R0",
+  "scientific_status": "diagnostic_only_no_new_utility_promotion",
+  "parent": "/mnt/primesauce/RALPH/research/R20N0/frozen/R20N0V",
+  "parent_source_manifest_sha256": "73db495ecf198970d487641ed1b23dad4d9a03f928a7d183d87d265051309dbc",
+  "frozen_pair_reference": "src/n0v_independent_reference.py",
+  "offline_bayes_reference": "src/voi_reference.py",
+  "hypothesis": "After a qualified public A/B pair, exact cost-aware continuation with up to two extra observations has material expected reward advantage over immediate EXIT.",
+  "primary_comparator": "Independently qualified public A/B pair, two observations then Bayes terminal EXIT",
+  "teacher": "Offline exact finite-horizon VOI at observed-pair public state; never inference",
+  "frozen_design": {
+    "scene_streams": [20116901, 20116913, 20116937],
+    "scenes_per_stream_family": 24,
+    "families": ["n8_informative","n10_informative","n12_informative","n16_informative","n8_cheap_repeat","n12_cheap_repeat","n10_expensive","n8_asymmetric","n7_nonintervention","n8_neutral_guard","n8_perfect","n8_max2"],
+    "target_families": ["n8_informative","n10_informative","n12_informative","n16_informative","n8_cheap_repeat","n12_cheap_repeat","n10_expensive","n8_asymmetric"],
+    "all_scenes": 864,
+    "target_scenes": 576,
+    "max_sources": 16,
+    "max_reads": 4,
+    "extra_reads_after_pair": 2,
+    "max_exact_nodes_per_branch": 80000,
+    "source_seed_formula": "stream*15485867 + family_index*32452843 + episode*49979687 + 38041",
+    "materiality_diagnostics": {
+      "target_mean_expected_gain_ge": 0.01,
+      "stream_count_gain_ge_0_005": 2,
+      "need_positive_residual_scenes": true
+    }
+  },
+  "nonclaims": ["Not learned policy competence", "Not deployable offline oracle", "Not end-to-end RALPH qualification", "No new parameter updates", "No reuse of R20N0A-V prospective banks"],
+  "persistence": "Authorized DEV source installed atomically on Ouroboros; runtime caches and outputs tmpfs-only; parent read-only"
+}

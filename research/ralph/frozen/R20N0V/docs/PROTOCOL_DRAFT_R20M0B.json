@@ -1,0 +1,23 @@
+{
+  "phase": "R20M0B_CONDITIONAL_OUTCOME_AND_NATIVE_INTERFACE_INVENTORY_R0",
+  "kind": "MECHANICAL_PREFLIGHT_ONLY",
+  "frozen_source_authority": "R20L_STRUCTURAL_BELLMAN_FEASIBILITY_MASK_R0",
+  "r20l_archive_sha256": "95dc7d7d75e3a33b513aa05435c1a933a041cdb0a97f3c603f2dc90c241d9eec",
+  "inherited_parity": ["R20M0_50_TEST_REFERENCE", "R20M0A_62_TEST_CHRONOLOGICAL_TRACE"],
+  "measurement": "Posterior-conditioned Monte Carlo estimate of synthetic Q^pi for frozen-policy continuation from a chronological public read trace",
+  "policy_observation": "PublicScene + EvidenceTrace only; HiddenWorld and true A/B held exclusively by the offline evaluator",
+  "conditional_sampler": "Independent Bayes posteriors for A/B conditioned on observed signs; freeze all read signs; sample remaining observations conditional on latent signs",
+  "paired_worlds": "Same synthetic hidden-world sample used for each forced-read alternative and immediate EXIT, reducing advantage variance",
+  "return_origin": "Current decision state; already-paid read costs excluded; future read costs counted once",
+  "uncertainty": "Sample standard error of paired realized read-minus-exit advantage; samples conditional on a single synthetic state, not population-level independent episodes",
+  "hard_bounds": {"sources": 16, "reads": 4, "draws_per_state": 128, "forced_read_candidates": 16, "rollouts_per_state": 2048},
+  "native_seam_inventory": "Authenticated archive SHA, AST-only API signatures and call names. No frozen R20L source execution and no native R20C/R20J parity claim",
+  "distribution_parity": "Must be separately verified against frozen R20J environment before scientific conditional calibration",
+  "prospective_bank": "UNOPENED",
+  "trained_parameters": 0,
+  "trained_policy_adaptation": "NONE",
+  "native_controller_adapter": "NOT_IMPLEMENTED",
+  "native_elpis_integration": false,
+  "inference_persistence": "NONE",
+  "promotion_gate": "NOT_PREREGISTERED"
+}

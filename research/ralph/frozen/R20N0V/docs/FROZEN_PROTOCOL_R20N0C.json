@@ -1,0 +1,24 @@
+{
+  "phase": "R20N0C_MATCHED_LEARNED_ADDRESS_AND_GATE_OBJECTIVES_R0",
+  "scientific_kind": "synthetic learned policy utility, not native Elpis R20L",
+  "parent": "R20N0B diagnostic-only 270-test pass; R20N0B prospective bank already consumed",
+  "original_R20N0A_parent_archive_sha256": "b41f1011c6b81ff5353d91d54b56d7352b3e7da24dfa55c0ced2f8abf3281c8c",
+  "R20N0B_parent_archive_sha256": "391fc4db18e964f2ebecf38b2295b989a536315557cd708e5c553718e8a2cc8e",
+  "hypothesis": "state-wise source-relative rank and/or best-available-READ gain supervision reduces costly address/stopping errors relative to an identically trained raw-advantage regressor",
+  "training": {
+    "seeds": [11,23,37], "generator": "frozen R20N0A scenes=140 trajectories=2, grouped in original order", "train_families": ["strong","weak","expensive","conflict","forced_AAAB","mixed","redundant"],
+    "updates_per_seed_per_arm": 240, "groups_per_update": 24, "batch_sampling": "identical sampled group IDs and public features for all 4 matched arms", "parameter_count_per_model": 2705, "optimizer": "AdamW learning_rate=.0025 weight_decay=0; gradient clipping norm 1", "initialization": "same 2705-parameter GainNet initialization for all 4 arms", "replay": "none, bounded static offline training rows <=15000 and groups <=8000",
+    "objectives": {"regression":"smooth_l1(predicted read advantage, exact offline Q* advantage)","address":"regression +0.15*(pairwise margin smooth-L1 +0.1*positive-order logistic)","gate":"regression +0.15*(best feasible gain smooth-L1 +0.1*best gain sign BCE)","joint":"both additional terms"}, "temperature": 0.1,
+    "historical_R20N0A_reconstruction": "original frozen fit() with seeds 11/23/37, 140 scenes, 2 trajectories, 240 updates; validate all six old weight digests independently; historical comparator is not matched due to different batch grouping"
+  },
+  "policy": "all models: same frozen LearnedPolicy.score() plus joint_mask; models never access ExactVOI, world, true hidden latents, unread signs, or inference-time mutable weights",
+  "evaluation": {
+    "bank": "fresh R20N0C frozen prospective bank UNOPENED; generate on Ouroboros only via run mode", "training_seed_to_evaluation_seed": {"11":481911,"23":581923,"37":681937}, "episodes_per_family_per_seed":96,
+    "families":["strong","weak","expensive","conflict","forced_AAAB","mixed","redundant","held_n6"],
+    "matched": "all 5 models see exactly the same sampled hidden worlds in each episode; no old R20N0A or R20N0B evaluation seeds", "metrics":["per family and per seed realized terminal reward minus read costs","joint gain vs group regression","joint gain vs original R20N0A full horizon","public pair heuristic gap","read count","root expected action regret","premature exits","overreads","wrong source addresses","nonadditive rank-gate training interaction"]
+  },
+  "pre_registered_promotion_gates": {
+    "historical_parent_parity":true,"mean_gain_joint_vs_matched_regression_min":0.015,"family_wins_min":6,"seed_wins_min":3,"worst_family_regression_floor":-0.025,"equal_family_mean_pair_gap_floor":-0.025,"weak_return_floor":0.275,"redundant_return_floor":0.299,"held_n6_gain_min":0.03,"held_n6_max_additional_reads":0.2
+  },
+  "no_oracle_runtime":true,"no_native_elpis_claim":true,"source_authority":"84 frozen R20N0B members unchanged, all 75 R20N0A historical members also unchanged", "negative_results":"reported, preserved without retuning; consumed bank never reused", "resource_limits":"max 6 sources in this branch; max 4 reads; 140 training scenes seed; <=15000 teacher rows; <=8000 groups; 240 updates/arm/seed; 96 eval scenes/family/seed; one CPU thread; foreground; no checkpoints or persistent caches", "output":"=== SEND BACK === compact all-family gates and hashes"
+}

@@ -1,0 +1,18 @@
+{
+  "phase": "R20M0E_R1_AUTHORITY_ADMISSION_ORDER_REPAIR",
+  "parent_phase": "R20M0E_DECISION_ATTRIBUTION_AND_SOURCE_BOUNDARY_R0",
+  "parent_disposition": "MECHANICAL_EXECUTION_FAIL_TEST_ORDERING; NO PROSPECTIVE_BANK_OPENED",
+  "change_scope": [
+    "src/pinned_source_tree.py",
+    "tests/test_pinned_source_tree.py",
+    "run.sh",
+    "README.md",
+    "SOURCE_SHA256.txt",
+    "docs/R20M0E_R1_VALIDATION_ORDER_ADDENDUM.json"
+  ],
+  "mechanism": "authorize absolute canonical paths and excluded Downloads before filesystem existence queries",
+  "expected_tests": 160,
+  "parent_source_mutation": "NONE; R20M0 through R20M0D remains frozen",
+  "prospective_bank": "UNOPENED",
+  "scientific_claim": "MECHANICAL_REPAIR_ONLY"
+}

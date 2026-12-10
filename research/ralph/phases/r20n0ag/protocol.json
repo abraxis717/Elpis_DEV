@@ -1,0 +1,34 @@
+{
+  "phase": "R20N0AG_C2B_LATENT_PARTITION_REFERENCE_MECHANICS_R0",
+  "status": "MECHANICS_ONLY_NO_PROSPECTIVE_BANK",
+  "parent": {
+    "immediate_phase": "R20N0AF",
+    "immediate_manifest_sha256": "62dbc3bb27b60d8781ecd9887260cfd42d30fa030952e1121f03c1bb3286cbfd",
+    "ancestry": "R20N0V through R20N0AF, each frozen manifest and listed member hash checked before and after tests"
+  },
+  "question": "Can a bounded exact Bayesian evidence controller integrate uncertainty over which sources share correlated errors, and update beliefs over candidate dependency structures without receiving the true structure at inference?",
+  "generative_model": {
+    "hidden": "A,B independent uniform signs; H a hidden episode-fixed index of one of up to four candidate partitions; per-group shared flip F sampled conditional on H; independent intrinsic sensor residuals",
+    "public": "roles, intrinsic per-source conditional accuracies, read costs, candidate group assignments/flip-probabilities per H and normalized prior over H; true H and hidden flips unavailable to the public policy",
+    "actions": "READ(unread feasible source), EXIT(+1), EXIT(-1), EXIT(UNKNOWN)",
+    "reward": "sign correct +1, sign wrong -1, UNKNOWN +0.30; subtract read costs; require both A and B observed for sign EXIT",
+    "horizon": "at most four reads; at most eight sources, two groups per candidate and four hypotheses"
+  },
+  "control_theorems": [
+    "Exactly one dependency hypothesis reduces to frozen R20N0AE C2a posterior, predictive distribution, terminal value, and exact planner",
+    "Zero group-flip probabilities across all hypotheses reduce to the frozen C1 observation law and exact controller",
+    "Neutral observations do not update the dependency-structure prior",
+    "Contradictory perfectly accurate same-group observations are impossible",
+    "Posterior over hypotheses changes for informative same-role conflicting evidence when candidate partitions differ",
+    "Joint normalization, Bayesian tower consistency and independent two-step enumeration",
+    "A deliberately corrupted hypothesis-update function is rejected by an independent reference witness"
+  ],
+  "numeric_limits": {"sources_max":8,"hypotheses_max":4,"groups_per_hypothesis_max":2,"reads_max":4,"dp_nodes_max":20000,"posterior_cache_max":2048},
+  "scope_cautions": [
+    "The hypothesis family and its prior are publicly supplied. This is not learning a dependency model from open-ended experience.",
+    "A single unknown per-group Bernoulli flip probability with a prior collapses to its prior mean when there is only one episode-fixed flip bit; hiding that scalar alone does not establish identification.",
+    "This is an offline reference, not a native recurrent RALPH controller, and no scientific generalization evaluation is performed in this phase."
+  ],
+  "execution": "Install a minimal immutable source delta under /mnt/primesauce/RALPH/research/R20N0/phases/R20N0AG. Run independent mechanics tests from /dev/shm. Do not open/reserve any prospective bank, train, write inference memory or modify ancestors.",
+  "prospective_next": "Only after mechanics pass and protocol is frozen, compare Bayes mixture to group-blind marginal and known-H oracle on fresh bank under the true mixture law. Include equal-information competitor and quantify hypothesis-posterior calibration and value of dependency learning."
+}

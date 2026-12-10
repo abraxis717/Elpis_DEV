@@ -1,0 +1,34 @@
+{
+  "phase": "R20N0AJ_C2C_CALIBRATION_ANCHOR_REFERENCE_MECHANICS_R0",
+  "scope": "REFERENCE_MECHANICS_ONLY_NO_TRAINING_NO_PROSPECTIVE_BANK_NO_NATIVE_PROMOTION",
+  "parent": "R20N0AI",
+  "parent_manifest_sha256": "c185d87d4bee8c1a9662b31174c3aa35584887f4bef4793b50308c2b91cb5343",
+  "scientific_reason": "R20N0AI shows low partition H identifiability under the original source-sign observation law: the all-source maximum provides only 0.056499 bits on the evaluated synthetic scenes. Testing more READ heads on that law cannot create unavailable information.",
+  "new_question": "Can publicly specified, known-sign reference observations that share episode-fixed error groups break observational equivalence between candidate H structures without revealing true H?",
+  "reference_seam": "Consumes the real immutable R20N0AG PublicScene and joint_posterior, leaving all original A/B/N sensor rules and original reward untouched. Adds explicit calibration-only sources as a new C2c observation channel, not a silent modification of C2b.",
+  "calibration_contract": {
+    "truth": "+1 known publicly, not a hidden A/B sign",
+    "sensor": "P(observation sign equals group flip) = public probe accuracy; group flips remain hidden; observation follows the corresponding latent group under each candidate H",
+    "hypothesis_membership": "Public per-candidate-H mapping of calibration probes to groups; true H is sampled/hidden and never supplied to controller",
+    "cost": "Calibration probe has nonnegative public cost and consumes an ordinary read, subject to the original maximum four total reads",
+    "terminal": "Same frozen C2b terminal rule; calibration never substitutes for observing role A or B",
+    "controls": "No-calibration reduction to frozen C2b, zero-flip calibration reduction, random-accuracy calibration, identical public probe groups across hypotheses, impossible branches, no hidden-H oracle",
+    "bounds": "At most 8 total sources, 2 calibration probes, 4 H candidates, 2 shared flip groups, 4 reads and 20000 DP nodes"
+  },
+  "validation": {
+    "type": "NONPROSPECTIVE_FIXED_FIXTURE_ONLY",
+    "independent_reference": "Direct latent A/B/H/flip enumeration reimplements sensor observation likelihood independently from joint_posterior for posterior, predictive and information checks",
+    "mutation_control": "Deliberately patched wrong posterior must be detected by the independent reference",
+    "expected_tests": 22,
+    "witness": "Fixed synthetic 4 base sources, 2 hypotheses and 2 calibration probes. The witness is illustrative; no distribution-general result or scientific promotion is claimed."
+  },
+  "interpretation": "A strictly positive I(H; calibrations) demonstrates identifiable structure under NEW measurement assumptions, not retroactive identification of H in the unchanged C2b world; no learned dependency discovery is established.",
+  "storage": {
+    "installation": "/mnt/primesauce/RALPH/research/R20N0/phases/R20N0AJ",
+    "runtime": "/dev/shm",
+    "handoff": "/mnt/primesauce/Downloads (ZIP only, temporary)",
+    "prospective_bank": "NONE",
+    "existing_source_mutation": false,
+    "runtime_nvme_mutation": false
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "phase": "R20N0D_FROZEN_DONOR_OCCUPANCY_VS_DEPTH_MATCHED_RANDOM_R0",
+  "hypothesis": "Changing the training-state occupancy to match the frozen controller's actual READ/EXIT trajectories, without changing Q* teacher, architecture, budget, or depth/family distribution, improves realized read/stop utility over depth-matched random feasible states.",
+  "scientific_scope": "Synthetic C1/R20N0A successor only; not native trained R20L/Elpis integration.",
+  "parent": {
+    "phase": "R20N0C_MATCHED_LEARNED_ADDRESS_GATE_OBJECTIVES_R0",
+    "archive_sha256": "50159d7ee37e65be5200ce8c782b129e112ce2e22f47689bf3d055228bf4a8a5",
+    "protected_members": 93,
+    "scientific_disposition": "LEARNED_SYNTHETIC_UTILITY_NONQUAL",
+    "previous_prospective_bank": "CONSUMED_UNTOUCHED",
+    "historical_donor": "R20N0C regression arm; 2705 trainable params; 140 scenes x 2 trajectories; 240 updates x 24 grouped states; exact historical hash required per seed"
+  },
+  "design": {
+    "arms": ["depth_random", "frozen_occupancy"],
+    "donor": "Reconstruct frozen R20N0C regression, verify historical hash, eval/freeze, collect public-only on-policy traces with fixed donor",
+    "state_pairing": "Same train-scene and hidden-world draws, same episode family, same chronological depth and donor read-depth budget; depth_random chooses random feasible addresses while frozen_occupancy uses donor-selected addresses",
+    "teacher": "Exact Bayesian finite-horizon Q* advantage only in offline data generation; identical definition in both arms, not policy-consistent Q^pi",
+    "training_scene_offset": 51731027,
+    "training_families": ["strong", "weak", "expensive", "conflict", "forced_AAAB", "mixed", "redundant"],
+    "state_episodes_per_seed": 280,
+    "per_arm_gradient_updates": 120,
+    "groups_per_update": 24,
+    "student_initialization": "Byte-identical trained donor weights for both arms",
+    "architecture": "frozen R20N0A GainNet; 2705 parameters; 22 public input features",
+    "optimizer": "AdamW(lr=0.0025, weight_decay=0) and clip_grad_norm_ 1.0",
+    "loss": "Mean-per-state smooth_l1(Q_predicted_advantage,Qstar_advantage), identical for both arms",
+    "group_sampling": "Identical pseudo-random indices into depth/family-matched paired state groups",
+    "compute_matching_note": "Same group count, depth/family and optimizer steps; candidate rows per state can differ with source choices, so FLOPs need not be identical. Report per-arm training row counts. Exact-Q teacher may be more expensive for one arm.",
+    "max_training_scenes": 400,
+    "max_training_trajectories": 3,
+    "max_training_state_groups": 5000,
+    "max_training_rows_per_arm": 20000,
+    "max_read_depth": 4,
+    "inference_oracle": false,
+    "inference_weight_mutation": false,
+    "inference_persistence": false
+  },
+  "prospective": {
+    "status": "UNOPENED",
+    "training_seeds": [11,23,37],
+    "evaluation_seeds": [811911,821923,831937],
+    "family_names": ["strong", "weak", "expensive", "conflict", "forced_AAAB", "mixed", "redundant", "held_n6"],
+    "scenes_per_family_per_seed": 96,
+    "world_pairing": "Donor, depth_random, frozen_occupancy, pair heuristic all receive exactly same hidden world and public scene per episode",
+    "report": ["per-family realized rewards", "per-family read counts", "per-family wrong-address rates", "overreading", "root regret", "per-seed gains", "paired family wins", "pair-heuristic gap", "historical weight hashes", "state-group depth histogram", "model immutability"],
+    "promotion_gates_all_required": {
+      "historical_parent_hashes": "3/3 exact",
+      "mean_occupancy_minus_depth_random": ">= +0.012",
+      "families_improved": ">= 6/8",
+      "seeds_positive": "3/3",
+      "worst_family_delta": ">= -0.025",
+      "mean_occupancy_gap_vs_pair": ">= -0.03",
+      "held_n6_occupancy_gain": ">= +0.03",
+      "held_n6_wrong_address_reduction": ">= +0.10",
+      "held_n6_reads_reduction": ">= 0.30",
+      "weak_return": ">= 0.275",
+      "redundant_return": ">= 0.299"
+    },
+    "no_reuse": "R20N0A, R20N0B, R20N0C and native R20L prospective banks consumed; pilot uses 979/97149, neither touches prospective"
+  },
+  "execution": {
+    "storage": "ZIP handoff under /mnt/primesauce/Downloads, in-memory work under /dev/shm only; no source authority mutation",
+    "environment": "Existing torch-2.9.1-cu128 virtualenv, CPU single thread, foreground, no pip installs",
+    "timeout_seconds": 1800,
+    "prior_zip_dependency": false,
+    "persistent_model_export": false,
+    "final_stdout_marker": "=== SEND BACK ==="
+  }
+}

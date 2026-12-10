@@ -1,0 +1,16 @@
+{
+  "phase": "R20N0X_TRAINED_POST_PAIR_RESIDUAL_Q_CONTROLLER_R0",
+  "parent_authority": {
+    "frozen_R20N0V": "/mnt/primesauce/RALPH/research/R20N0/frozen/R20N0V",
+    "frozen_R20N0V_manifest_sha256": "73db495ecf198970d487641ed1b23dad4d9a03f928a7d183d87d265051309dbc",
+    "qualified_R20N0W": "/mnt/primesauce/RALPH/research/R20N0/phases/R20N0W",
+    "R20N0W_manifest_sha256": "4b9af13c85d3f8becd7f4c409edf21556615370ff386b56b305199ba05565559"
+  },
+  "claim": "Two separately fitted 25-feature public linear READ-value scorers can recover a material fraction of the exact offline post-pair continuation ceiling, with bounded adaptive EXIT.",
+  "nonclaims": ["Not a native recurrent transformer", "Not evidence of general reasoning", "Exact offline Q is not deployed", "No learned post-pair stopping competence claimed before prospectives"],
+  "inference": {"weights": "RAM-only immutable float64 vectors", "heads": 2, "parameters": 50, "oracle": "none", "features": "public metadata, public observed signs, finite posterior summaries, fixed cost, finite horizon", "max_total_reads": 4, "max_extra_reads": 2, "fixed_Q_margin": 0.005},
+  "offline_training": {"seeds": [31072001,31072023,31072037], "training_scenes_per_family":30, "families": ["n8_informative","n10_informative","n12_informative","n16_informative","n8_cheap_repeat","n12_cheap_repeat","n10_expensive","n8_asymmetric"], "teacher":"ExactVOI frozen-model action values at two-read states and exact terminal lookahead at three-read states", "root_branches":4, "additional_training_branches":"up to four deterministic candidate first reads times both sign outcomes", "max_rows_per_head":160000, "ridge_lambda":0.001, "ensemble":"arithmetic mean of 3 independently fitted heads, fixed before evaluation"},
+  "prospective_evaluation": {"streams":[32181001,32181023,32181037],"scenes_per_family_per_stream":24,"target_families":["n8_informative","n10_informative","n12_informative","n16_informative","n8_cheap_repeat","n12_cheap_repeat","n10_expensive","n8_asymmetric","n9_ood","n13_ood"],"negative_control_families":["n7_nonintervention","n8_neutral_guard","n8_perfect","n8_max2"],"target_scenes":720,"all_scenes":1008,"teacher":"evaluation-only exact ceiling; not called by the inference head", "comparison":"immediate EXIT after independently qualified public A/B pair", "no_prior_prospective_reuse":true},
+  "frozen_promotion": {"target_mean_gain_ge":0.01,"fraction_of_exact_ceiling_ge":0.25,"all_3_stream_gains_ge":0.002,"nonnegative_target_families_ge":6,"target_families_gain_ge_0_002_ge":5,"worst_target_gain_ge":-0.01,"expensive_nonregression_ge":-0.005,"cheap_repeat_root_read_rate_ge":0.15,"controls_exact_zero":true,"immutable_weights":true,"budget_enforced":true,"no_inference_oracle":true},
+  "persistence":"Install this six-file source delta atomically under /mnt/primesauce/RALPH/research/R20N0/phases/R20N0X before training; never persist training weights, rows, runtime state or inference logs; /dev/shm execution only"
+}

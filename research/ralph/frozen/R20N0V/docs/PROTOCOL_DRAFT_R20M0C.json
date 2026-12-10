@@ -1,0 +1,21 @@
+{
+  "phase":"R20M0C_AUTHENTIC_PARENT_IMPORT_CHRONOLOGICAL_ACTION_PARITY_R0",
+  "status":"MECHANICAL_PREFLIGHT_ONLY",
+  "parent_r20l_sha256":"95dc7d7d75e3a33b513aa05435c1a933a041cdb0a97f3c603f2dc90c241d9eec",
+  "parent_exact_native_member_pins":8,
+  "inherited_qualifications":["R20M0_50_TEST_REFERENCE","R20M0A_62_TEST_TRACE","R20M0B_92_TEST_CONDITIONAL"],
+  "model_reconstruction":"NONE: deterministic seeded UNTRAINED R20C and R20J modules only",
+  "model_training":"FORBIDDEN",
+  "state_sampling":"Native R20J seeded generation only, 2 recurrence arms x 3 source counts x 4 chronological orders",
+  "recurrent_hidden_parity":"Native public_belief_state versus independent ordered belief_input and step replay",
+  "q_extraction":"Native encode and ReadScorer.forward, no private truth provided to PublicView",
+  "selector_parity":"Original R20J action, R20K proposed_move with guard on/off, R20L joint_move mask on/off",
+  "feasibility":"Native R20L feasible_mask versus separate R20M0 exact public feasibility implementation",
+  "runtime_weight_mutation":"FORBIDDEN, checked before/after",
+  "runtime_persistent_writes":"FORBIDDEN, parent extracted only in /dev/shm",
+  "prospective_evaluation":"UNOPENED",
+  "calibration":"NOT_RUN",
+  "utility_promotion":"NOT_AUTHORIZED",
+  "hard_bounds":{"read_depth":4,"num_sources":16,"seam_cases":24,"training_updates":0,"cpu_threads":1,"parent_zip_bytes":1000000,"parent_members":50,"parent_unpacked_bytes":4000000,"temp_workspace":"/dev/shm"},
+  "fail_closed":true
+}

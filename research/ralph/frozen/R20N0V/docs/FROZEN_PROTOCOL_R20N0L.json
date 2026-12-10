@@ -1,0 +1,48 @@
+{
+  "count_per_family_per_seed": 96,
+  "evaluation_disposition": "all frozen gates must pass; a fail is scientific NONQUAL even if some metrics improve",
+  "families": 14,
+  "fresh_bank_eval_seeds": {
+    "11": 6159111,
+    "23": 6259123,
+    "37": 6359137
+  },
+  "frozen_parent_archive_sha256": "17253c7cf98e9fb85083a3386a13e6fb0bb39b3d871edc835c9370d7f751dea4",
+  "gate_only": "root EXIT->READ only if pair viability positive; highest current learned eligible read; future scores unchanged",
+  "historical_models": "R20N0I n_rank_aux 3 seeds 11,23,37 must verify full trained-model historical hashes before any EVAL_BEGIN",
+  "inference_mutation": "no weights, no files, no persistent state; /dev/shm only",
+  "joint": "root gate before same R20N0K role completion source-address reranking; all later scores unchanged",
+  "negative_controls": [
+    "unprofitable root pair no force",
+    "missing complement no force",
+    "one read budget no force",
+    "no N read in any arm"
+  ],
+  "old_banks": "R20L/R20N0A-K consumed, do not reopen",
+  "phase": "R20N0L_FROZEN_PUBLIC_ROOT_GATE_X_ROLE_ADDRESS_FACTORIAL_R0",
+  "positive_controls": "public pair viability and policy pair reference from frozen code",
+  "promotion_gates": {
+    "historical_n0i_hashes_3of3": true,
+    "joint_mean_target_gain_ge_0_02": ">=+0.02 reward across 13 targets",
+    "joint_n16_gain_ge_0_08": ">=+0.08 reward vs learned guard",
+    "joint_n16_pair_gap_ge_minus_0_11": ">=-0.11 reward gap to public pair",
+    "joint_target_family_wins_ge_8of13": ">=8/13 positive",
+    "joint_two_of_three_seed_positive": ">=2/3 seed mean target gains positive",
+    "joint_worst_target_regression_ge_minus_0_025": ">=-0.025",
+    "n16_neutral_nonregression": ">=-0.015",
+    "no_neutral_control_nonregression": ">=-0.025",
+    "root_intervention_acts_n16": ">0.10 forced roots",
+    "zero_neutral_reads_all_arms": true
+  },
+  "public_viability": "root public A and B maxima p: abs((2pa-1)*(2pb-1)) - cost_a - cost_b > 0.30 + 1e-11; heuristic, no oracle",
+  "role_only": "previous R20N0K role completion after learned gate chooses READ",
+  "scientific_scope": "synthetic READ/EXIT environment only; no native R20L utility or general causal stopping theorem",
+  "scorers": [
+    "learned_guard",
+    "root_gate",
+    "role_address",
+    "joint",
+    "public_pair"
+  ],
+  "targets": 13
+}

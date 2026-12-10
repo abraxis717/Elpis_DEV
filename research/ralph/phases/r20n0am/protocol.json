@@ -1,0 +1,23 @@
+{
+  "phase": "R20N0AM_C2C_TASK_RELEVANCE_REFERENCE_MECHANICS_R0",
+  "date": "2026-11-07",
+  "parent": "R20N0AL_C2C_CALIBRATION_COST_FRONTIER_DIAGNOSTIC_R0",
+  "parent_manifest_sha256": "709967eafc8c96475bab0d59f3448ba9fefc06a85cdde9e4a2e85cfa922f7084",
+  "objective": "Mechanically separate single-probe, two-probe joint, and target-Y information from reward-optimal calibration value; detect synergistic information over latent H and compare against fixed READ-slot opportunity costs.",
+  "claim_boundary": "Mechanics-only reference + fixed nonprospective pilot; no prospective bank, learned controller, native Elpis qualification, or causal generalization claim.",
+  "inputs": "Real frozen R20N0AG/AJ/AK/AL sources, SHA-256 pinned through AL. No duplicate predecessor APIs.",
+  "fixed_controls": ["random_probe_control", "zero_flip_control"],
+  "nonprospective_families": ["cross_role", "high_flip", "mixed_cost", "mixed_reliability", "same_role_split", "three_hypotheses", "random_probe_control", "zero_flip_control"],
+  "pilot_seed": 41808293,
+  "arms": ["public current-quality zero-cost anchors", "public 0.999-accuracy zero-cost anchors"],
+  "no_exact_perfect_accuracy": "The frozen reference numerical boundary for accuracy=1.0 is unqualified; fail closed on attempted perfect-arm use.",
+  "fixed_rewards": {"correct": 1.0, "incorrect": -1.0, "unknown": 0.3},
+  "bounds": {"max_base_sources": 6, "max_calibration_probes": 2, "total_sources": 8, "max_total_reads": 4, "max_hypotheses": 4, "max_reference_nodes": 20000},
+  "metrics": ["single I(H;Zi|E)", "single I(Y;Zi|E)", "joint I(H;Z1,Z2|E)", "joint I(Y;Z1,Z2|E)", "joint_minus_sum_single synergy", "immediate terminal EVSI", "forced-first-probe deficit vs optimal root", "optimal gain from optional probes"],
+  "independence_checks": "Direct latent-world integration of P(H,Y,Z1,Z2|pair observations), independently of frozen production posterior and predictive helpers.",
+  "prospective_evaluation": false,
+  "training": false,
+  "new_parameters": 0,
+  "persistence": "Immutable versioned source under /mnt/primesauce/RALPH/research/R20N0/phases/R20N0AM; temporary run and logs only in /dev/shm; Downloads is transient handoff only.",
+  "interpretation": "An individual calibration probe can have zero information about H while the pair has positive synergistic information. This does not imply the reward-optimal policy can afford both probes or that joint H information is task-reward material."
+}

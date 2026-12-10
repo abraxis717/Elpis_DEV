@@ -1,0 +1,102 @@
+{
+  "boundaries": {
+    "inference_oracle": "NONE",
+    "inference_persistent_writes": "FORBIDDEN",
+    "native_elpis_integration": "HOLD",
+    "not_established": "full self-consistent policy iteration, causal generalization to native R20L, improved downstream codegen",
+    "prospective_banks": [
+      "R20L",
+      "R20N0A",
+      "R20N0B",
+      "R20N0C",
+      "R20N0D",
+      "R20N0E"
+    ],
+    "state_refresh": "labels_only_no_new_states"
+  },
+  "execution": {
+    "download_retention_dependency": false,
+    "end_marker": "=== SEND BACK ===",
+    "filesystem": "volatile /dev/shm only",
+    "progress": "foreground checkpoints",
+    "runner": "run_n0f.sh",
+    "timeout_seconds": 2400
+  },
+  "experimental_contrast": {
+    "architecture_params": 2705,
+    "fixed": "historical R20N0E frozen-donor Qpi targets for 120 updates",
+    "fixed_arm_historical_digest_gate": true,
+    "gradient_optimizer": "AdamW lr .0025 wd 0 gradient clip 1",
+    "group_batch": 24,
+    "held_constant": [
+      "scene and sampled public state traces",
+      "state-group feature tensors",
+      "training examples and state depths",
+      "candidate source addresses",
+      "optimizer settings",
+      "gradient minibatch IDs",
+      "parameters",
+      "initial student weights",
+      "inference read/exit arbitration"
+    ],
+    "initial_weights": "historical N0C regression seeds 11 23 37",
+    "loss": "per-state SmoothL1 Qpi advantage",
+    "refresh_at_update": 60,
+    "refreshed": "identical first 60 updates, recompute Qpi for a frozen snapshot of student on exactly identical states, then train remaining 60 updates",
+    "shared_state_bank": true,
+    "training_scenes": 140,
+    "trajectories_per_scene": 2,
+    "unmatched": "offline teacher compute, explicitly measured",
+    "updates": 120
+  },
+  "hypothesis": "Updating only the continuation-value teacher at update 60 can reduce policy-target inconsistency and improve costly evidence selection.",
+  "parent": "R20N0E_MECHANICAL_PASS_365_365_LEARNED_SYNTHETIC_FROZEN_POLICY_TARGET_UTILITY_NONQUAL",
+  "phase": "R20N0F_ONE_BOUNDED_STUDENT_POLICY_QPI_REFRESH_R0",
+  "prospective": {
+    "controls": [
+      "unchanged fixed Qpi student",
+      "historical frozen donor",
+      "public pair heuristic"
+    ],
+    "episodes_per_family_per_seed": 96,
+    "eval_seeds": {
+      "11": 1147911,
+      "23": 1247923,
+      "37": 1347937
+    },
+    "families": [
+      "strong",
+      "weak",
+      "expensive",
+      "conflict",
+      "forced_AAAB",
+      "mixed",
+      "redundant",
+      "held_n6"
+    ],
+    "promotion_gates": {
+      "expensive_overread": "nonincrease within 0.005",
+      "family_wins": ">= 6/8",
+      "held_n6_gain": ">= +0.025",
+      "held_n6_read_reduction": ">= 0.25",
+      "held_n6_wrong_address": "not worse by more than 0.05",
+      "historical_fixed_student_hash_parity": "3/3",
+      "mean_gain": ">= +0.012",
+      "mean_pair_gap": ">= -0.03",
+      "mixed_overread": "nonincrease within 0.01",
+      "positive_seed_gains": "3/3",
+      "redundant_return": ">= 0.299",
+      "refreshed_labels_changed": "3/3",
+      "weak_return": ">= 0.275",
+      "worst_family_regression": ">= -0.025"
+    },
+    "status": "UNOPENED",
+    "train_seeds": [
+      11,
+      23,
+      37
+    ]
+  },
+  "question": "Does an intermediate student-policy Qpi refresh, without changing training states or update count, increase realized joint READ/EXIT return relative to constant frozen donor Qpi targets?",
+  "status": "FROZEN_PRE_PROSPECTIVE"
+}

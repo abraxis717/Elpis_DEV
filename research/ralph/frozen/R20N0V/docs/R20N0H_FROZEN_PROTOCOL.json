@@ -1,0 +1,32 @@
+{
+  "phase": "R20N0H_EXACT_ZERO_INFORMATION_PUBLIC_ADMISSION_R0",
+  "parent": "R20N0G_SCIENTIFIC_QUAL_IN_C1_N_ROLE_SYNTHETIC",
+  "parent_source_protection": "docs/R20N0G_FROZEN_SOURCE_SHA256.txt; all 131 members immutable",
+  "inference_arms": ["base", "neutral_guard", "zero_guard"],
+  "intervention": "zero_guard removes role N and exact reliability==0.5 on A/B; never touches positive epsilon; no posterior/oracle at inference",
+  "new_probe_families": ["held_n6_zero_AB", "held_n6_zero_AB_highcost", "held_n6_near_AB"],
+  "control_families": ["strong", "weak", "expensive", "conflict", "forced_AAAB", "mixed", "redundant", "held_n6"],
+  "training_seeds": [11, 23, 37],
+  "evaluation_seeds": [2056111, 2156123, 2256137],
+  "episodes_per_family_per_seed": 96,
+  "historical_gate": "all 6 frozen weights reproduce R20N0F historical SHA-256 digests before EVAL_BEGIN",
+  "prospective_consumption": "any EVAL_BEGIN irrevocably consumes the bank",
+  "reference": "exact offline dominance of zero-information READ under independent A/B/N observations and positive read cost; only preflight tests/probes",
+  "promotion_requirements": {
+    "target_gains_positive_both_families": true,
+    "target_mean_gain_minimum": 0.02,
+    "target_gain_positive_each_seed": true,
+    "target_read_reduction_minimum": 0.25,
+    "target_pair_gap_minimum": -0.03,
+    "near_half_guard_parity": true,
+    "old_held_N_neutral_guard_parity": true,
+    "zero_information_reads_after_guard": 0,
+    "no_negative_family_regression": true,
+    "weak_reward_minimum": 0.275,
+    "redundant_reward_minimum": 0.299
+  },
+  "native_R20L": "HOLD_AUTHENTIC_SOURCE_ABSENT",
+  "model_checkpoint_persistence": false,
+  "runtime_weight_mutation": false,
+  "legacy_prospective_reuse": false
+}

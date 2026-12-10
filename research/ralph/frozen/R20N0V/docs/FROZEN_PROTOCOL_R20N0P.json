@@ -1,0 +1,80 @@
+{
+  "arms": [
+    "learned_guard",
+    "info_gate",
+    "total_gate",
+    "pair"
+  ],
+  "conditional_ci_scope": "evaluation-world sampling conditional on three fixed models",
+  "consumption": "first EVAL_BEGIN; no rerun or bank reuse",
+  "control_episode_count": 96,
+  "control_episodes": 2016,
+  "control_families": [
+    "n7_informative",
+    "n10_expensive",
+    "n8_one_neutral",
+    "n8_neutral_four",
+    "n16_neutral_twelve",
+    "weak_negative",
+    "redundant_negative"
+  ],
+  "control_offset": 830003,
+  "episode_count_per_replicate": 64,
+  "evaluation_base_seeds": {
+    "11": 11899111,
+    "23": 11999223,
+    "37": 12099337
+  },
+  "frozen_promotion_gates": {
+    "all_historical_hashes": true,
+    "conditional_ci_lower_strict_positive": true,
+    "mean_target_gain_min": 0.025,
+    "n10_expensive_gain_min": -0.02,
+    "n16_gain_min": 0.1,
+    "n16_neutral_exact_nonintervention": true,
+    "n16_pair_gap_min": -0.12,
+    "n6_n7_exact_nonintervention": true,
+    "n8_gain_min": 0,
+    "n8_one_neutral_gain_min": -0.02,
+    "positive_model_seeds_min": 2,
+    "positive_replicates_min": 15,
+    "target_family_wins_min": 4,
+    "weak_redundant_return_min": 0.299,
+    "worst_model_seed_gain_min": -0.015,
+    "zero_neutral_reads": true
+  },
+  "historical_trained_seeds": [
+    11,
+    23,
+    37
+  ],
+  "inference_oracle": false,
+  "n6_episodes": 1536,
+  "native_R20L": "HOLD_NO_AUTHENTIC_R20L_PARENT",
+  "new_training_updates": 0,
+  "parent": "R20N0O_PUBLIC_INFORMATIVE_COUNT_OPTION_ADMISSION_R0",
+  "persistent_inference_mutation": false,
+  "phase": "R20N0P_FROZEN_SELECTIVE_OPTION_IID_REPLICATION_R0",
+  "prior_scientific": "LEARNED_SYNTHETIC_PUBLIC_OPTION_ADMISSION_UTILITY_QUAL_BOUNDED",
+  "replicate_count": 8,
+  "replicate_stride": 104729,
+  "replicated_families": [
+    "n6_iid_alias",
+    "n8_informative",
+    "n9_informative",
+    "n10_informative",
+    "n12_informative",
+    "n16_informative"
+  ],
+  "seed_t_interval_scope": "descriptive 3 historical trained model seeds",
+  "source_parity_members": 208,
+  "target_episodes": 7680,
+  "target_families": [
+    "n8_informative",
+    "n9_informative",
+    "n10_informative",
+    "n12_informative",
+    "n16_informative"
+  ],
+  "total_evaluation_episodes": 11232
+}

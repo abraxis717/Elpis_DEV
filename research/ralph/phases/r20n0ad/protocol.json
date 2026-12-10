@@ -1,0 +1,65 @@
+{
+  "phase": "R20N0AD_COMPUTE_CONTROLLED_LOOKAHEAD_DIAGNOSTIC_R0",
+  "disposition_scope": "Diagnostic only; not a qualification or native RALPH experiment",
+  "frozen_hypothesis": "Does the frozen learned third-read root still contribute value relative to small public two-step lookahead shortlisted by one-step Bayesian source ranking, and what is the relative root-action compute cost?",
+  "ancestor_authority": "All R20N0V through R20N0AC source manifests must be verified before installation or evaluation. R20N0AC exact learned-root improvement is a historical diagnostic, not reused as an evaluation bank.",
+  "trainable_weights": {
+    "historical_ensemble_sha256": "172020dc9f7ac177e8564a92f3f469d5104cb1686966a02bb975aaf9d507edfd",
+    "parameters": 50,
+    "new_training": false,
+    "new_parameters": 0
+  },
+  "frozen_arms": {
+    "immediate_exit": "Post-pair public EXIT baseline",
+    "greedy": "Frozen R20N0Y one-step greedy root, exact Bayesian last-read continuation",
+    "learned": "Frozen R20N0X 50-parameter root, exact Bayesian last-read continuation",
+    "k1": "Rank all candidate third reads by immediate public one-step value; exact two-step Q for highest-ranking one; EXIT if not better",
+    "k2": "Same but first two public candidates",
+    "k4": "Same but first four public candidates",
+    "k8": "Same but first eight public candidates",
+    "k16": "Same but all candidates (C1 source count <= 16), must exactly match offline two-step ceiling",
+    "oracle": "Independent offline ExactVOI dynamic program; not an inference policy"
+  },
+  "ranking_ties": "Descending one-step public Q, then ascending source index; selected root must beat immediate EXIT by TIE_EPSILON; ignore neutral, read, and infeasible sources",
+  "evaluation": {
+    "target_families": 15,
+    "control_families": 4,
+    "streams": [94201021,94201039,94201057],
+    "per_family_per_stream": 8,
+    "all_scenes": 456,
+    "target_scenes": 360,
+    "control_scenes": 96,
+    "fresh_seed_formula": "stream*1000000007 + family_index*1000003 + index*7919 + 209759",
+    "observation_branch_weighting": "Post-pair four observation-sign possibilities each have probability 0.25 under the frozen independent symmetric A and B prior; same as R20N0AC",
+    "bank_rule": "Write-once reservation ticket; never reuse this bank after reservation even on crash or negative result"
+  },
+  "latency_interpretation": "CPU Python perf_counter_ns descriptive root-action wall time only. Does not include shared exact final-read continuation, model training or source acquisition. Not a portable hardware timing guarantee; compare computational work counts and values, not time alone.",
+  "independent_controls": [
+    "All-source two-step shortlist must match ExactVOI value exactly",
+    "Shortlist Q values are nondecreasing as K increases",
+    "Every deployed-comparator root action must be public and feasible",
+    "Exact final-read continuation must match independently evaluated root Q",
+    "Regrets nonnegative, source and node bounds respected",
+    "Negative synthetic controls show no value-adding continuation",
+    "Deliberately corrupted Q evaluation must be rejected by the independent reference checks",
+    "Parent and fitted-weight digests remain immutable"
+  ],
+  "interpretive_questions_not_promotion_gates": {
+    "k2_ceiling_recovery_ge": 0.90,
+    "k4_ceiling_recovery_ge": 0.95,
+    "compare_learned_to_k2_and_k4": true,
+    "measure_root_latency_median_and_p95": true,
+    "do_not_train_or_promote_if_simple_public_planner_saturates_C1": true
+  },
+  "limits": {
+    "max_sources": 16,
+    "max_reads": 4,
+    "max_exact_reference_nodes": 80000,
+    "runtime_storage": "/dev/shm",
+    "inference_persistence": false,
+    "inference_weight_mutation": false,
+    "CUDA_visible": false
+  },
+  "native_status": "HOLD_NO_AUTHENTIC_R20L_PARENT",
+  "scientific_gate": "Mechanical/reference safety only; outcome interpretation is descriptive and does not qualify native RALPH. Training and read-only parent authority remain unchanged."
+}
