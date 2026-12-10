@@ -1,0 +1,370 @@
+{
+  "PHASE": "R9E_TOWER_SHADOW_COUPLING_DISABLED_PATH_PARITY_AND_CLOCK_INVARIANCE",
+  "BASE_COMMIT": "3e101aa (R9D receipt) on 839835a0230b3f7f73924d24d96b91b158f520c5",
+  "DEV_BRANCH": "claude/sleepy-allen-ukcdt4",
+  "IMPLEMENTATION_COMMIT": "c0f85be2b036b076f51add8e63d80014e1eb6731",
+  "DISPOSITION": "PASS_BOUNDED_SHADOW_COUPLING",
+  "SOURCE_FILES_CHANGED": [
+    "M\tresearch/ralph/BUNNYNET.md",
+    "A\tresearch/ralph/docs/INTEGRATION.md",
+    "M\tresearch/ralph/docs/MECHANISM_LEDGER.md",
+    "A\tresearch/ralph/docs/receipts/r9e_cost_scaling.json",
+    "A\tresearch/ralph/qualification/r9e_cost_scaling.py",
+    "M\tresearch/ralph/qualification/run_bunnynet.py",
+    "M\tresearch/ralph/src/ralph/__init__.py",
+    "A\tresearch/ralph/src/ralph/integration/__init__.py",
+    "A\tresearch/ralph/src/ralph/integration/tower_contract.py",
+    "A\tresearch/ralph/src/ralph/integration/tower_shadow.py",
+    "A\tresearch/ralph/tests/integration/test_bn_c17_c19_tower_parity.py",
+    "A\tresearch/ralph/tests/integration/test_bn_c18_neural_scores.py",
+    "A\tresearch/ralph/tests/integration/test_bn_c20_cost_scaling.py",
+    "A\tresearch/ralph/tests/integration/test_integration_boundaries.py",
+    "A\tresearch/ralph/tests/integration/tower_parity_probe.py"
+  ],
+  "FROZEN_SOURCE_PINS": {
+    "research/PYTORCH_RALPH_SHA256.txt": "498/498 verified, mismatched=[]",
+    "research_pytorch_files_changed_since_base": [],
+    "ralph_verify_regression_pins_before_equal_after": true,
+    "frozen_manifest_entries": 281
+  },
+  "NEW_TESTS": {
+    "suite": "research/ralph/tests/integration",
+    "count": 29,
+    "ids": "BN-C17 and BN-C19 (6, real Tower in subprocesses), BN-C18 (13), BN-C20 (5), R9E import/call boundaries (5)"
+  },
+  "TESTS_PASSED": {
+    "bunnynet": 131,
+    "controller": 29,
+    "integration": 29,
+    "integration_skipped": 0,
+    "ralph_verify_regression": 1264,
+    "tower_smokes": {
+      "smoke_r3": "PASS",
+      "smoke_r4": "PASS",
+      "smoke_r5": "PASS",
+      "smoke_r72_port": "PASS"
+    }
+  },
+  "TESTS_FAILED": [],
+  "TOWER_BASELINE_PARITY": {
+    "research_pytorch_unchanged": true,
+    "smoke_r72_port_output_sha256": "109d657db3fb94e4f229da3e74b19feb798d0685ec3b4115eec6cd352098c77c (identical to the R9A/R9B measurement; local container, torch CPU)",
+    "smoke_r3_r4_r5": "PASS (dispositions PASS_BOUNDED_FRESH_TOWER_QUALIFICATION, PASS_BOUNDED_EXACT_BUDGET_AND_COMPONENT_DECOUPLING, PASS_BOUNDED_INDEPENDENT_LANGUAGE_COMPOSITION)",
+    "bn_c17_combined_tower_digest": "a4fb643fe843d0b0e498483a44092a6cb776fe6607d6f96a484582123ccbe174",
+    "modes_with_equal_digest": [
+      "baseline (RALPH on path, not imported)",
+      "Tower only (RALPH not on path)",
+      "disabled (RALPH imported, idle)",
+      "shadow (every cycle + deliberation)",
+      "shadow_sparse"
+    ],
+    "modes_that_must_differ_and_do": [
+      "violation: observer calls Session.check()",
+      "violation: observer nudges an ERSA cell"
+    ],
+    "bn_c17_sections": [
+      "checkpoint_sha256",
+      "clocks",
+      "digest",
+      "hop_clocks",
+      "parameter_count",
+      "parameter_names",
+      "parameters",
+      "revision_after_sessions",
+      "revision_after_training",
+      "revision_before",
+      "session_hops",
+      "session_main",
+      "session_reuse",
+      "session_typed_seed1",
+      "session_typed_seed3",
+      "state_dict",
+      "state_dict_keys",
+      "training_grad_count",
+      "training_grads",
+      "training_loss",
+      "training_updated_parameters"
+    ],
+    "checkpoint_sha256": "facb770fbcf18946063eb8c19d5e67277dc4fa1bb24129099040c135f2a73148",
+    "violation_sensitivity": {
+      "shadow_check_ralph": [
+        "digest",
+        "session_hops",
+        "session_main",
+        "session_reuse",
+        "session_typed_seed1",
+        "session_typed_seed3"
+      ],
+      "shadow_state_ralph": [
+        "digest",
+        "session_hops",
+        "session_main",
+        "session_reuse",
+        "session_typed_seed1",
+        "session_typed_seed3"
+      ]
+    },
+    "commitment_branches": {
+      "typed_seed1_init": [
+        "VERIFIED_COMMIT",
+        "VERIFIED_EXPLICIT",
+        "VERIFIED_EXPLICIT",
+        [
+          0,
+          32
+        ]
+      ],
+      "typed_seed3_init": [
+        "HOP_BUDGET",
+        "UNVERIFIED",
+        "OBJECTIVE_PATH_MISMATCH",
+        [
+          0,
+          64,
+          32
+        ]
+      ],
+      "typed_seed1_selection": "seed found by a search over 0..11 so that the random-weight fixture reaches CONTROL_STOP; path coverage, not competence"
+    }
+  },
+  "BUNNYNET_EXACT_REFERENCE": "unchanged (no module under ralph/bunnynet modified); BN-C18 drives it through public transitions only",
+  "BUNNYNET_NUMERICAL_REFERENCE": "unchanged (R9C)",
+  "RALPH_INTEGRATION": {
+    "status": "standalone controller unchanged (R9D); in shadow mode RALPH deliberates between Tower cycles without any Tower access",
+    "shadow_deliberation": {
+      "calls": 25,
+      "clock_moves": 0,
+      "plans": [
+        [
+          "17/20",
+          "ACQUIRE(dup)",
+          6,
+          "NONIDENTIFIABLE_CERTIFIED"
+        ]
+      ]
+    }
+  },
+  "TOWER_INTEGRATION": {
+    "status": "SHADOW_MODE_ONLY (observation; nothing RALPH computes reaches the Tower)",
+    "contract": "ralph.integration.tower_contract (RALPH-side, duck-typed; no torch or elpis_tower import; the optional elpis_tower/interfaces/ralph_contract.py was not created because research/pytorch/SOURCE_SHA256.json is publication-pinned)",
+    "observer": {
+      "dropped": 0,
+      "nbytes": 30565,
+      "observed": 25,
+      "retained": 25,
+      "score_status": [
+        "UNCERTIFIED_NEURAL_SCORE"
+      ]
+    },
+    "refusals": [
+      [
+        "scrolled",
+        "no trace: the last cycle was invalidated (for example by a scroll)"
+      ],
+      [
+        "closed",
+        "session is closed"
+      ]
+    ],
+    "neural_score_without_calibration": "UNCERTIFIED_EVIDENCE",
+    "neural_score_with_declared_calibration": "CALIBRATED_BY_DECLARATION",
+    "apra_control_callback_used_by_ralph": false
+  },
+  "PARAMETER_DELTA": 0,
+  "PARAMETER_COUNT_ALL_MODES": 299717,
+  "EXTERNAL_CLOCK_INVARIANCE": {
+    "hop_clock_invariant_1_3_8": true,
+    "hop_path_lengths": {
+      "1": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "3": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "8": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "raw_and_recurrent_positions_per_cycle": [
+      [
+        393,
+        41
+      ],
+      [
+        394,
+        42
+      ],
+      [
+        426,
+        74
+      ],
+      [
+        435,
+        83
+      ]
+    ],
+    "ralph_deliberations": 25,
+    "clock_moves_during_deliberation": 0,
+    "r72_reason_state_position": 4,
+    "select_note": "Session.select does not advance the clock but increments revision_checks (diagnostic counter)"
+  },
+  "RESOURCE_BOUNDS": {
+    "observer_retention": [
+      {
+        "dropped": 92,
+        "limit": 8,
+        "observed": 100,
+        "retained": 8,
+        "retained_bytes": 9860
+      },
+      {
+        "dropped": 36,
+        "limit": 64,
+        "observed": 100,
+        "retained": 64,
+        "retained_bytes": 78817
+      }
+    ],
+    "observer_overhead_vs_decode_cycle": [
+      {
+        "hops": 1,
+        "cycle_ms_median": 4.95,
+        "observe_ms_median": 0.113,
+        "overhead_ratio": 0.0228,
+        "record_bytes_max": 676
+      },
+      {
+        "hops": 3,
+        "cycle_ms_median": 11.776,
+        "observe_ms_median": 0.137,
+        "overhead_ratio": 0.0116,
+        "record_bytes_max": 1238
+      },
+      {
+        "hops": 8,
+        "cycle_ms_median": 25.465,
+        "observe_ms_median": 0.187,
+        "overhead_ratio": 0.0073,
+        "record_bytes_max": 2577
+      }
+    ],
+    "planner_node_bound": 20000,
+    "planner_exhaustion": [
+      {
+        "candidates": 12,
+        "node_limit": 20000,
+        "observed": 20001,
+        "status": "RESOURCE_EXHAUSTED"
+      }
+    ],
+    "planner_largest_solved": {
+      "candidates": 11,
+      "greedy_nodes": 16,
+      "greedy_value": "0",
+      "nodes": 15551,
+      "plan_ms": 1160.34,
+      "plan_peak_kib": 11761.1,
+      "status": "PLANNED",
+      "value": "24/25"
+    },
+    "bunnynet_core_scalars_constant_in_n": true,
+    "bunnynet_provenance_ledger_bytes_per_block_d2": 36.2,
+    "float64_state_bytes": {
+      "2": 72,
+      "8": 648,
+      "32": 8712
+    },
+    "full_measurements": "research/ralph/docs/receipts/r9e_cost_scaling.json"
+  },
+  "FULL_REPO_CI_WAITED_FOR": false,
+  "CLAIM_BOUNDARIES": [
+    "parity is exact digest equality on one small random-weight geometry (dim 16, 1 layer, 299,717 parameters), CPU, synthetic fixtures, fresh processes; not a proof for other geometries, devices or inputs",
+    "shadow mode is observation only; no RALPH output reaches the Tower in R9E",
+    "CALIBRATED_BY_DECLARATION is a declaration, not a validation; a miscalibrated declaration admits false claims (BN-C18 shows one); the boundary is enforced in the adapter, and a caller who builds EvidenceBlocks directly bypasses it",
+    "the typed-fixture seed was selected for path coverage; it is not a competence result",
+    "model_binding is an in-process identity of the revision tuple, not a weight certificate",
+    "BunnyNet certificates and Tower proof-kernel certificates remain distinct; no mapping exists",
+    "BN-C20 numbers are single-run measurements on this machine; timings are not asserted and are not asymptotic statements",
+    "no formal (Lean or other) machine proof exists"
+  ],
+  "REMAINING_BLOCKERS": [],
+  "REPOSITORY_CI_NOTE": "pre-existing failure at the base commit, unrelated to this work: tests/boundary/test_system_authority.py::test_forbidden_beta_structure_is_absent flags research/pytorch/src/elpis_tower/components/__init__.py; the 15 changed files were checked against ELPIS_SYSTEM.json boundary_policy with no violations",
+  "NEXT_ACTION": "R9F bounded active integration: read-only acquisition through Session.select on a synthetic typed task, BunnyNet over declared record evidence, policy comparison including negative results, opt-in only; then final receipt and documentation",
+  "RUNNER_SECONDS": {
+    "bunnynet": 0.73,
+    "controller": 1.887,
+    "integration": 16.563
+  },
+  "ENVIRONMENT": {
+    "python": "3.13.18",
+    "threads": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1",
+    "device": "CPU"
+  },
+  "R9_SOURCE_SHA256": {
+    "research/ralph/BUNNYNET.md": "5fd922a1b7ecbed58bfb38d99b4e8aa97f344c04ee9624dc18fb6189fa63843b",
+    "research/ralph/docs/CONTROLLER.md": "8e86224dd404491398c7b30ebacbac92e83e50d0905f57720e47b213353ec836",
+    "research/ralph/docs/INTEGRATION.md": "e5dac283946d6efdb66dea5945dd5a7d783dbf1ff7726339594c1ab8fd4548e6",
+    "research/ralph/docs/MECHANISM_LEDGER.md": "d36fe4dace2c13288fbc5f48f067815bd111b7f57dd29fea0da3d19ffbe70c7d",
+    "research/ralph/qualification/r9c_numerical_calibration.py": "b08364a6acd2d5d71102e51f36541233e164429e5ad8c6006f69b4578d465185",
+    "research/ralph/qualification/r9d_controller_matrix.py": "d012ac2b7a454877ca19e11e7d42e778b02418acc02b2a1c4f27ab3e86be0ba7",
+    "research/ralph/qualification/r9e_cost_scaling.py": "ca048c4236569436330fbaae8bdb21baf68403b13791284e010d9c77d543e9c1",
+    "research/ralph/qualification/run_bunnynet.py": "2a4e667fdf3e0010b20a8607df9f0c899b22f60cb2c42108c9eda8de08ba937a",
+    "research/ralph/src/ralph/__init__.py": "23a2342c858c116f0697ba2da9fb9bffd000a79488e8e51c5b27b43690e305cc",
+    "research/ralph/src/ralph/bunnynet/NOTICE": "a821f08fe721673bbc3d6ce9033d81dbfad45a9e14dd118c21aacefd6eb0198a",
+    "research/ralph/src/ralph/bunnynet/README.md": "09f663cdf861cebe7e21f9ffa46a7a0322baddff9a28fe9396af69e58c633d60",
+    "research/ralph/src/ralph/bunnynet/__init__.py": "d52cf5768b84f2a01e36013ea0fdcad1dd73a539b099d2a5571c3a135c121434",
+    "research/ralph/src/ralph/bunnynet/contracts.py": "ac38b23777dfc9574a608fc41bed8d2bbe46888aa2510cdd4b1ea76a5c3a924a",
+    "research/ralph/src/ralph/bunnynet/estimators.py": "8ce0a266630b5fac3ed862ae95bb3a69d2bc7d703d00618a15414416ea780633",
+    "research/ralph/src/ralph/bunnynet/exact.py": "66e00f430c41e3b3595bec551c9bb4a59682810fa6c4002fdb4663e7733cd585",
+    "research/ralph/src/ralph/bunnynet/governor.py": "2df3617d5b0fe1a680144ce31f88ec47d83a8d69c4350e6523a559741bf093bb",
+    "research/ralph/src/ralph/bunnynet/identifiability.py": "ecc8d50f64dab7078bfe588a2b2b81415df6efb0039775d8a0319bfb7f54b859",
+    "research/ralph/src/ralph/bunnynet/numerical.py": "f772287b32f420633177ebafc86b6fd7db1cf42dfe649069bfd088b129be1388",
+    "research/ralph/src/ralph/bunnynet/provenance.py": "1a3c8fa37a2a9d5bed5a2f279628ef4eb2ef8b46892c1c6abcabb78f0b510a74",
+    "research/ralph/src/ralph/bunnynet/representation.py": "527630e6a743b78534bdbf9ae33a26281f46223c054128bb8e7a53d65912a71d",
+    "research/ralph/src/ralph/bunnynet/resources.py": "e9d06c941149eae6394cb015c84be9f10bbdcd3cfca29acbbde555e44557ed98",
+    "research/ralph/src/ralph/bunnynet/revision.py": "32211ee2ef15a7feafc3332ab8dd324d2d19cd3c423cb5b23b110cf9b7700631",
+    "research/ralph/src/ralph/bunnynet/sufficient_state.py": "c7b94f20bb05a8c87bebb1729f0bc3bae19cc340f731fc31b47538eac7d3189a",
+    "research/ralph/src/ralph/bunnynet/uncertainty.py": "d7aa81de8d4c52f225dc19dfaf26a9e04ab0f7ef53faecf6f04925f164e699e6",
+    "research/ralph/src/ralph/bunnynet/verification.py": "2b132f2d8820b8cf47ecb7dd45d0d6fa1084e882d15693bde6f889bca42697b0",
+    "research/ralph/src/ralph/contracts.py": "fc39e3372321faa3af801a41134e4fa4e42cbedcce2dfc6e312d4dbcaf7e7607",
+    "research/ralph/src/ralph/controller.py": "144310219480d14e64ddd6459b11225661cbf0409751b673ec1c3cb1f05e8f5c",
+    "research/ralph/src/ralph/decision.py": "9a5ade645e07f0f7f50db1f99f67a1755add0270b3cbb6bc11f90e267417d77a",
+    "research/ralph/src/ralph/evidence.py": "e49dc2756f75c08df436ef3a54c2833849fff7257b36d719e55d0f1c8e07cf52",
+    "research/ralph/src/ralph/integration/__init__.py": "a484b1036819e6c0d41d5cb51ddc82bec26bb0d29d05395a637f25f14746f2cb",
+    "research/ralph/src/ralph/integration/tower_contract.py": "3ea32c824e764b2d93d2e75fe7d000bd7fa144110c09b44b983728e6b8cb0f7b",
+    "research/ralph/src/ralph/integration/tower_shadow.py": "9447709ec387dc5f8d8476bf21af3af288848b5c5415da076a9d131da169e56e",
+    "research/ralph/src/ralph/scenarios.py": "8681eb118fd231230aecfcea0b9740bfecbc7a6e9bfdc535a361c88162f50e55",
+    "research/ralph/tests/bunnynet/bn_fixtures.py": "8dcde5850f73e8e99969b482e9e863374feb93e8d53a5eaf7340f138be9753d5",
+    "research/ralph/tests/bunnynet/test_bn_c01_model_validation.py": "b8630a8feecc5094ffeca2026afdca8b08c886e7890ff20dc04d29bef055a7ad",
+    "research/ralph/tests/bunnynet/test_bn_c02_blue.py": "028ad80f14d58e5f41412dcea5e3d8233fab0bb78503092e84e85125dc0325ec",
+    "research/ralph/tests/bunnynet/test_bn_c03_c04_nuisance.py": "f947fb1de004bea6085078baea7f867a0ad2126c5bbe538a38d6d19b39212e62",
+    "research/ralph/tests/bunnynet/test_bn_c05_compression.py": "0f3b3b64446995c6646d471a9afff325d0032fb0eafb666facdc4c6bee81b512",
+    "research/ralph/tests/bunnynet/test_bn_c06_c07_c08_representation.py": "c6f053770fccb4ea632f4de554995c4c1ebaa3d9e277aa9f8a8329aea21ed797",
+    "research/ralph/tests/bunnynet/test_bn_c09_revision.py": "bc26c8a0c107c24a433de48a66d26b53c909b325125671b8b7131d7602564eeb",
+    "research/ralph/tests/bunnynet/test_bn_c10_partitions.py": "981d07f1fece5f2ababb3e44c3274e283ac55a3c0ff68be072ed3c55e87b82d2",
+    "research/ralph/tests/bunnynet/test_bn_c11_quantization.py": "3b3b12a2753dea70f058bfe20a3191afd5d7fcc601c626cc47072a3d2f75556a",
+    "research/ralph/tests/bunnynet/test_bn_c12_transactions.py": "932b6257528386465a2785132d2b8d2bef3702c45017be8b526316c85de3b410",
+    "research/ralph/tests/bunnynet/test_bn_c13_resources.py": "5f3c63adca0840519fc9f7ee167ded0ff8a3db8ecffa1cd0454a9ea9e2e4dd5b",
+    "research/ralph/tests/bunnynet/test_bn_c14_numerical.py": "cc315b614c5582aff23866cfd20ced5fcad2be8c11b60ea3f131456871db1f4b",
+    "research/ralph/tests/bunnynet/test_bn_c14_streaming.py": "4d3baade5377f004555d5d939f1b69a71883764e55aa6748f34243f9d789ecf3",
+    "research/ralph/tests/bunnynet/test_bn_c15_sequential_uncertainty.py": "bda3ef4225af3f65ae1dfe2c3b99ca0f0fa776982296294223eb51e27272fd7d",
+    "research/ralph/tests/controller/phase_differential_check.py": "166366566ffae752729c5d74d56f0565a174e2711f030c9347d430c02e0144b7",
+    "research/ralph/tests/controller/test_bn_c16_acquisition.py": "ffb99655745f2135d2aa64939844c5b855f3bc86c75d91e9f4ab3fad5a70b819",
+    "research/ralph/tests/controller/test_decision_operator.py": "fa2ee8c0dd67b798e44289bd60e3f443e12c7aff153e20d0e64b5c48165d42c3",
+    "research/ralph/tests/controller/test_phase_differential.py": "068abd773f6516c233e5a922bf14aff67e903f04dbb16b74f0dbab09393e70e1",
+    "research/ralph/tests/integration/test_bn_c17_c19_tower_parity.py": "a3522735b28d5657a4ce968a005607ea327876878f2d48e802fbf3461736596c",
+    "research/ralph/tests/integration/test_bn_c18_neural_scores.py": "ae21a78cc15e178a6cabc91e814e5f9daad64ae9239d612f562b43863ff36356",
+    "research/ralph/tests/integration/test_bn_c20_cost_scaling.py": "8e0367b03a10ec520bda1a19f4d7daf480bf3c8bc2060e52867592f5cf3b8902",
+    "research/ralph/tests/integration/test_integration_boundaries.py": "b36c65874810670c93e8888e39245abb5fea1bdd6216c2e6f10ff7d625f9f1c5",
+    "research/ralph/tests/integration/tower_parity_probe.py": "b1c9a417dbed68e6c478e1b4fc7da9a49d1e78cefa76dd873bf5ef563c55ab0e"
+  }
+}
