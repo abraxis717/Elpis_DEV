@@ -1,0 +1,28 @@
+{
+  "phase": "R20N0G_NEUTRAL_ROLE_OOD_DOMINANCE_INTERVENTION_R0",
+  "hypothesis": "Training omitted neutral roles, and inference overreads zero-information neutral candidates in held_n6; removing only those candidates may improve realized reward.",
+  "design": "Reconstruct exact historical N0F fixed and refreshed Qpi scorers; compare unchanged policy with public-neutral-suppression wrapper, same worlds and seeds.",
+  "intervention": "At inference only, exclude READ(i) whenever public role_i == N. Preserve all A/B scores and EXIT utility. No retraining, no runtime oracle, no change to source order or read budget.",
+  "interpretation": "Toy-specific dominance repair; utility improvement cannot qualify general learned VOI or native Elpis integration.",
+  "training_seeds": [11,23,37],
+  "prospective_eval_seeds": [1749911,1849923,1949937],
+  "episodes_per_family_per_seed": 96,
+  "families": ["strong","weak","expensive","conflict","forced_AAAB","mixed","redundant","held_n6"],
+  "historical_weight_parity": "Require both N0E fixed and N0F refreshed digests for all three seeds before each seed's evaluation.",
+  "prospective_bank": "UNOPENED; consumed at first EVAL_BEGIN; older banks never reused",
+  "gates": {
+    "held_n6_reward_gain": ">= +0.03",
+    "held_n6_pair_gap": ">= -0.03",
+    "held_n6_mean_read_reduction": ">= 0.25",
+    "held_n6_neutral_reads": "== 0",
+    "held_n6_positive_gains": "3/3 seeds",
+    "other_families_unchanged": "exact parity",
+    "no_negative_family_regressions": true,
+    "weak_return": ">=0.275",
+    "redundant_return": ">=0.299"
+  },
+  "no_native_elpis_claim": true,
+  "no_model_checkpoint_persistence": true,
+  "volatile_execution_only": true,
+  "no_predecessor_zip_dependency": true
+}

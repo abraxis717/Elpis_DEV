@@ -1,0 +1,77 @@
+{
+  "arms": [
+    "max 0 calibration reads",
+    "max 1 calibration read",
+    "max 2 calibration reads (full exact planner)"
+  ],
+  "bounds": {
+    "max_base_sources": 6,
+    "max_candidate_hypotheses": 4,
+    "max_dp_nodes": 20000,
+    "max_probe_sources": 2,
+    "max_total_reads": 4,
+    "max_total_sources": 8
+  },
+  "claim_boundary": "Nonprospective deterministic mechanics only. Pilot findings cannot be promoted as family-wide or prospective effects. Frozen parent, model and reward unchanged.",
+  "filesystem": {
+    "authority": "/mnt/primesauce/RALPH/research/R20N0/phases/R20N0AN",
+    "mailbox": "/mnt/primesauce/Downloads",
+    "volatile": "/dev/shm"
+  },
+  "fixed_rewards": {
+    "correct": 1.0,
+    "incorrect": -1.0,
+    "unknown": 0.3
+  },
+  "invariants": [
+    "V0<=V1<=V2",
+    "V0=frozen C2b no-anchor plan",
+    "V2=frozen C2c full exact plan",
+    "V2-V0=(V1-V0)+(V2-V1)",
+    "no trained parameters",
+    "no external inference oracle",
+    "no prospective bank",
+    "source and manifest parity"
+  ],
+  "limitations": [
+    "I(H;Z1,Z2)>0 does NOT imply that reading both probes is optimal",
+    "A probe can be valuable conditionally after an ordinary evidence read",
+    "Near-perfect quality redefines random-probe control; it is not an inert random source",
+    "Exactly perfect accuracy excluded due to frozen C2c boundary issue"
+  ],
+  "metrics": [
+    "V1-V0 one-probe option value",
+    "V2-V1 incremental two-probe option value",
+    "V2-V0 total option value",
+    "probability both probes actually read under full optimal policy",
+    "I(H;pair)",
+    "I(Y;pair)",
+    "single I(H)"
+  ],
+  "negative_controls": [
+    "random_probe_control original 0.5-quality only",
+    "zero_flip_control both quality arms"
+  ],
+  "new_parameters": 0,
+  "nonprospective_families": [
+    "cross_role",
+    "high_flip",
+    "mixed_cost",
+    "mixed_reliability",
+    "same_role_split",
+    "three_hypotheses",
+    "random_probe_control",
+    "zero_flip_control"
+  ],
+  "objective": "Separate mutual-information synergy about H or Y from incremental expected-reward value requiring access to both calibration probes.",
+  "parent": "R20N0AM_C2C_TASK_RELEVANCE_REFERENCE_MECHANICS_R0",
+  "parent_manifest_sha256": "203f34e755719e82772e649f5054b8c0d114cf08b614436ce200ad548396efdd",
+  "phase": "R20N0AN_C2C_PROBE_PAIR_DECISION_VALUE_MECHANICS_R0",
+  "pilot_seed": 51830921,
+  "prospective_evaluation": false,
+  "quality_arms": [
+    "original calibration reliability, cost 0",
+    "0.999 calibration reliability, cost 0, distinct observation model"
+  ],
+  "reference": "Real SHA-256-pinned R20N0AG/AJ/AK/AL/AM, no duplicate model types; finite public Bayesian posterior and exact planner; independent raw-world terminal and branch enumeration."
+}

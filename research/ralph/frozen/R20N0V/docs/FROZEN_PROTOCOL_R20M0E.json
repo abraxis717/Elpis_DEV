@@ -1,0 +1,34 @@
+{
+  "phase": "R20M0E_DECISION_ATTRIBUTION_AND_SOURCE_BOUNDARY_R0",
+  "date": "2026-11-06",
+  "scientific_status": "mechanical diagnostic only; learned-policy Q calibration not qualified",
+  "parent_R20M0D": "native source dependency fail; inherited local tests 122/122",
+  "native_parent_sha256": "95dc7d7d75e3a33b513aa05435c1a933a041cdb0a97f3c603f2dc90c241d9eec",
+  "source_admission": {
+    "default": "no previous archive required",
+    "optional_persistent_project_tree": "ELPIS_R20L_SOURCE_TREE, read-only, eight pinned individual source files",
+    "optional_explicit_parent_archive": "ELPIS_R20L_ARCHIVE, outer SHA and eight source pins required",
+    "forbidden_default": "/mnt/primesauce/Downloads/ELPIS_R20L_STRUCTURAL_BELLMAN_FEASIBILITY_MASK_R0.zip",
+    "side_effects": "none under /mnt/primesauce"
+  },
+  "negative_control_fixtures": [
+    "perfect AB p=1 cost=.045, one-step underreading",
+    "weak AB p=.55 cost=.16, cost-blind overreading",
+    "all A p=.8 cost=.045, structural feasibility guard"
+  ],
+  "reference_worlds_per_state": 16,
+  "reference_independent_episodes": 2,
+  "reference_max_candidates": 16,
+  "native_seed": 11,
+  "native_belief_updates": 1200,
+  "native_scorer_updates": 600,
+  "native_max_source_count": 16,
+  "native_max_reads": 4,
+  "native_pilot_worlds": 16,
+  "native_pilot_fixtures": ["perfect_ab", "weak_ab", "aaab"],
+  "native_parity_cases": 72,
+  "native_timeout_seconds": 900,
+  "runtime": "CPU only, one torch thread, no checkpoints, /dev/shm only",
+  "prospective_bank": "UNOPENED",
+  "end_to_end_elpis_utility": "NOT_CLAIMED"
+}

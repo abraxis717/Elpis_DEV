@@ -1,0 +1,43 @@
+{
+  "phase": "R20N0AL_C2C_CALIBRATION_COST_FRONTIER_DIAGNOSTIC_R0",
+  "scope": "PROSPECTIVE_DIAGNOSTIC_ONLY_NO_TRAINING_NO_NATIVE_PROMOTION",
+  "immediate_parent": "R20N0AK",
+  "immediate_parent_manifest_sha256": "cb1ea000ce985f1a78f3d7eb28e5f10c6cd1c1b0bf44d30ef95036242d26f2c1",
+  "question": "Does low Bayes-optimal calibration utilization arise primarily from explicit probe price, or does opportunity cost from a fixed remaining two-read budget remain even when probes are free and highly accurate?",
+  "frozen_references": ["R20N0AG exact C2b planner", "R20N0AJ C2c anchored exact planner", "R20N0AK scene construction, paired branches and rollout"],
+  "contrast": "All cost arms use the same initial ordinary A/B pair, same public hypothesis list and same true observation model; only prospective calibration-probe cost differs. An additional 99.9%-accurate zero-price arm changes the observation model and is a diagnostic only.",
+  "preregistered_design": {
+    "evaluation_seeds": [99372011,99372029,99372047],
+    "pilot_seed": 72093511,
+    "scenes_per_family_per_seed": 4,
+    "families": ["same_role_split","cross_role","asymmetric","high_flip","mixed_cost","mixed_reliability","moderate_probe_cost","three_hypotheses","weak_probes","zero_flip_control","random_probe_control"],
+    "negative_controls": ["zero_flip_control","random_probe_control"],
+    "total_scenes": 132,
+    "target_scenes": 108,
+    "control_scenes": 24,
+    "post_pair_budget": 2,
+    "total_read_cap": 4,
+    "source_count": "6 ordinary + 2 optional calibration probes",
+    "probe_cost_grid": [0.0,0.006,0.012,0.024,0.048,0.096],
+    "quality_diagnostic": {"accuracy":0.999,"cost":0.0},
+    "primary_metric": "Expected reward advantage (post-pair, after read costs) of optional probes over no probes at each prospective probe price",
+    "secondary_metrics": ["probability of any probe", "expected probe reads", "expected probe expenditure", "root probe selection", "total further reads", "information about H along the reward-optimal policy", "per-family and per-stream heterogeneity"],
+    "interpretive_controls": "Free probes still consume read slots. A nonzero cost is not the only potential deterrent. The 99.9%-accurate arm is not an equal-information comparison. No policy sees hidden H.",
+    "monotonicity": "Expected optimal reward must be non-increasing as the identical probe price rises; probe-use probability need not be monotone due to discrete policy changes.",
+    "controls": "Zero-flip and original random-probe families yield exactly zero calibration option value across the cost grid. Perfect-free diagnostic is NOT treated as random-probe negative control.",
+    "analysis": "Descriptive scientific diagnostic; no adaptive tuning on consumed seeds, no promotion gate, conditional on one analytical observation model and fixed scene generator.",
+    "numerical_guard": "The near-perfect accuracy is 0.999, not exactly 1.0. R20N0AJ exact_plan has an unqualified roundoff edge at deterministic probe outcomes; do not modify frozen parent within this phase.",
+    "runtime_timeout_seconds": 900
+  },
+  "source_constraints": {
+    "frozen_parent_checks": true,
+    "one_shot_bank": true,
+    "persistent_root": "/mnt/primesauce/RALPH/research/R20N0/phases/R20N0AL",
+    "runtime": "/dev/shm",
+    "downloads": "ZIP-only transient handoff",
+    "new_parameters": 0,
+    "no_inference_nvme_writes": true,
+    "no_frozen_modifications": true,
+    "no_unbounded_growth": true
+  }
+}

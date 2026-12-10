@@ -1,0 +1,31 @@
+{
+  "phase": "R20N0N_FROZEN_IID_DISTRIBUTION_ALIAS_REPLICATION_R0",
+  "scientific_role": "Prospective replication of R20N0M n6 alias conflict; no new policy training or modification",
+  "parent": "R20N0M_FROZEN_PUBLIC_TWO_READ_OPTION_COMPLETION_R0",
+  "historical_training_seeds": [11,23,37],
+  "prospective_evaluation_seeds": {"11":8159241,"23":8259253,"37":8359267},
+  "repetitions":8,
+  "episodes_per_repetition_per_seed":96,
+  "other_families": ["n12_informative","n16_informative","weak_negative","redundant_negative"],
+  "arms": ["learned_guard","pair_start_completion","pair_start_completion_exit","pair"],
+  "training_updates":0,
+  "inference_oracle":false,
+  "infer_weights_immutable":true,
+  "prospective_consumption":"at first EVAL_BEGIN; no replay",
+  "alias":"frozen n6_no_neutral_control and n6_informative scene constructors equal for same seed",
+  "utility_promotion_gates": {
+    "identical_public_generators_on_same_seed":true,
+    "historical_n0i_model_hashes_3of3":true,
+    "all_arms_zero_neutral_reads":true,
+    "six_source_replication_coverage":true,
+    "weak_abstention_preserved_min":0.299,
+    "redundant_abstention_preserved_min":0.299,
+    "iid_n6_mean_option_gain_min":0.015,
+    "iid_n6_gain_positive_all_3_seeds":true,
+    "iid_n6_fixed_models_conditional_interval_lower_positive":true,
+    "iid_n6_worst_replicate_gain_min":-0.025,
+    "n12_option_gain_min":0.0,
+    "n16_option_gain_min":0.10,
+    "n16_pair_gap_min":-0.10
+  }
+}

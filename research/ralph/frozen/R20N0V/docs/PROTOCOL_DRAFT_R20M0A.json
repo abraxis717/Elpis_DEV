@@ -1,0 +1,18 @@
+{
+  "phase": "R20M0A_CHRONOLOGICAL_PUBLIC_TRACE_MECHANICS_R0",
+  "status": "MECHANICAL_PREFLIGHT_ONLY",
+  "frozen_parent": "R20M0_OFFLINE_REFERENCE_PREFLIGHT_R0",
+  "frozen_parent_zip_sha256": "11fab9f5c57d9e581b573dbaa498b439616ce778040901055689abb3c63a6eed",
+  "frozen_source_parent": "R20L_STRUCTURAL_BELLMAN_FEASIBILITY_MASK_R0",
+  "r20l_outer_sha256": "95dc7d7d75e3a33b513aa05435c1a933a041cdb0a97f3c603f2dc90c241d9eec",
+  "intervention": "Preserve actual chronological read sequence for order-sensitive frozen recurrent-state replay; sorted public observations are allowed only for exchangeable Bayesian reference statistics",
+  "policy_interface": "OrderedPublicPolicy.score(PublicScene, EvidenceTrace)->Scores; policy never receives HiddenWorld",
+  "counterfactual_contract": "One forced READ at on-policy visited state, followed by frozen-policy continuation on the same hidden world; reward from current state excludes incurred earlier costs",
+  "comparison_note": "Q^pi for frozen-policy continuation is distinct from Bayes-optimal Q*, and individual realized forced outcomes are stochastic, not unbiased deterministic labels of per-state regret",
+  "evaluation_bank": "NOT_CREATED_OR_OPENED",
+  "native_adapter": "NOT_IMPLEMENTED; SOURCE_BYTES_REQUIRE_EXACT_R20L_ARCHIVE",
+  "scientific_promotion": "NOT_AUTHORIZED",
+  "memory": "BOUNDED; MAX_READS=4, MAX_SOURCES=16, MAX_ALTERNATIVES_PER_EPISODE=64",
+  "inference_persistence": "NONE",
+  "package_parity": "All inherited R20M0 src tests and verify_manifest.py retained byte-for-byte"
+}

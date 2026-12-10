@@ -1,0 +1,34 @@
+{
+  "phase":"R20N0Y_FROZEN_RESIDUAL_OOD_MYOPIC_DIAGNOSTIC_R0",
+  "parent_authority":{
+    "R20N0V":"/mnt/primesauce/RALPH/research/R20N0/frozen/R20N0V",
+    "R20N0V_manifest_sha256":"73db495ecf198970d487641ed1b23dad4d9a03f928a7d183d87d265051309dbc",
+    "R20N0W":"/mnt/primesauce/RALPH/research/R20N0/phases/R20N0W",
+    "R20N0W_manifest_sha256":"4b9af13c85d3f8becd7f4c409edf21556615370ff386b56b305199ba05565559",
+    "R20N0X":"/mnt/primesauce/RALPH/research/R20N0/phases/R20N0X",
+    "R20N0X_manifest_sha256":"ee5f478b174d1db5ba7b5a8156cb5d285d42f5554967c85cbc283936613945c7",
+    "R20N0X_ensemble_sha256":"172020dc9f7ac177e8564a92f3f469d5104cb1686966a02bb975aaf9d507edfd"
+  },
+  "hypothesis":"R20N0X's single frozen 50-parameter ensemble generalizes across unseen public cost, reliability, role imbalance, neutral composition and read-budget shifts, and its residual decisions may provide value beyond a transparent one-step public-Bayes greedy comparator.",
+  "claim_boundary":"Diagnostic only. No policy promotion, no native RALPH claim, no general reasoning claim; no calibration or threshold tuning on prospective results.",
+  "training":"Rebuild EXACT original R20N0X training seeds and 3-head ensemble entirely in RAM; verify byte SHA256 before EVAL_BEGIN. No new training scenes, updates, or saved weights.",
+  "evaluation":{
+    "fresh_streams":[43190011,43190023,43190037],
+    "scenes_per_stream_family":12,
+    "anchor_families":["n8_informative","n12_informative","n12_cheap_repeat","n10_expensive"],
+    "ood_families":["n8_chance_cheap","n12_precise","n12_cost_mixed","n16_cost_anticorr","n12_A1_B11","n12_A11_B1","n16_neutral_mix","n12_bimodal","n8_free_repeat","n12_budget3"],
+    "controls":["n7_nonintervention","n8_neutral_guard","n8_perfect","n12_max2"],
+    "ood_scenes":360,"total_scenes":648,
+    "exact_teacher":"Evaluation-only finite horizon ExactVOI, never linked into learned inference module",
+    "comparison":"Pair EXIT vs frozen 50-parameter learned residual vs public analytic one-step greedy vs exact offline ceiling",
+    "myopic_margin":0.005
+  },
+  "descriptive_only_thresholds":{
+    "ood_mean_learned_gain_ge":0.005,
+    "ood_ceiling_recovery_ge":0.5,
+    "learned_minus_myopic_ge":0.002,
+    "positive_deltas_in_streams_at_least":2
+  },
+  "safety":"No oracle in learned inference; no latent truth; only public observations; at most two extra reads; source count <=16; exact ceiling never exceeded; controls exact zero; no runtime weights or NVMe mutation; fail-closed hash before new bank; no consumed bank reuse.",
+  "persistence":"Only five new files atomically installed under /mnt/primesauce/RALPH/research/R20N0/phases/R20N0Y. Runtime in /dev/shm. /mnt/primesauce/Downloads handoff mailbox only."
+}

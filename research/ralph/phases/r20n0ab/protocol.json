@@ -1,0 +1,52 @@
+{
+  "cause": "Consumed R20N0AA evaluation failed in four-read control: mistakenly asserted terminal policy globally dominates a greedy policy with a different first READ.",
+  "frozen_inference": "R20N0AA production public last-read and prior head weights unchanged.",
+  "frozen_qualification_gates": [
+    "all_50_and_25_parameter_hashes_match_before_eval",
+    "negative_controls_zero",
+    "strict_last_read_exact_reference_value_equality_budget3",
+    "no_budget3_family_regression_vs_frozen75",
+    "nonnegative_gain_per_stream",
+    "budget4_root_action_exact_invariance",
+    "budget4_legacy_no_intervention",
+    "parent_source_immutability"
+  ],
+  "limits": {
+    "eval_timeout_s": 1800,
+    "source_count_max": 16,
+    "torch_training_updates": 0,
+    "total_reads_max": 4
+  },
+  "new_training": false,
+  "parents": {
+    "R20N0AA": "a5f8b549a9d5784126b78db03264cd698268c77d2edbb1d3fa9f906ca8e37c5a",
+    "R20N0V": "73db495ecf198970d487641ed1b23dad4d9a03f928a7d183d87d265051309dbc",
+    "R20N0W": "4b9af13c85d3f8becd7f4c409edf21556615370ff386b56b305199ba05565559",
+    "R20N0X": "ee5f478b174d1db5ba7b5a8156cb5d285d42f5554967c85cbc283936613945c7",
+    "R20N0Y": "31978fc96284b994ade0586231b728bcf9470e1b9924e166d685be8e686a1278",
+    "R20N0Z": "6a2edfdfd93c55d473a48e60a6974e59432df42cc7062887d677731134c6cf20"
+  },
+  "phase": "R20N0AB_FOUR_READ_COMPARATOR_SCOPE_REPAIR_R0",
+  "prior_bank": {
+    "R20N0AA": "CONSUMED_ON_EVAL_ERROR",
+    "prior_banks": "CONSUMED_UNTOUCHED"
+  },
+  "prospective": {
+    "all_scenes": 1008,
+    "bank_consumed_at_eval_begin_even_on_error": true,
+    "budget3_targets": 20,
+    "budget3_zero_controls": 4,
+    "budget4_controls": 4,
+    "fresh_streams": [
+      79441011,
+      79441023,
+      79441037
+    ],
+    "per_family": 12,
+    "target_scenes": 720
+  },
+  "runtime_oracle": false,
+  "runtime_persistence": false,
+  "scientific_scope": "Synthetic finite C1 only. Existing trained-model count one. This repair does not make a new claim for budget-four global action optimality, nor qualify native RALPH.",
+  "source_fix": "Strict final-read dominance against all arms only for max_reads==3; for max_reads==4 only enforce dominance over other shared-learned-root arms, retain root invariance and no cross-policy dominance claim."
+}

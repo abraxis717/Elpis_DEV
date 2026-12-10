@@ -1,0 +1,44 @@
+{
+  "phase": "R20M0D_TRAINED_PARENT_RECONSTRUCTION_AND_PUBLIC_ACTION_PARITY_R0",
+  "status": "MECHANICAL_QUALIFICATION_ONLY",
+  "frozen_parent": "ELPIS_R20L_STRUCTURAL_BELLMAN_FEASIBILITY_MASK_R0.zip",
+  "parent_sha256": "95dc7d7d75e3a33b513aa05435c1a933a041cdb0a97f3c603f2dc90c241d9eec",
+  "parent_members_independently_pinned": 8,
+  "seed": 11,
+  "r20c_parent_hashes": {
+    "diagonal": "c5cb0e3de0ff8d1d1a748a341735b1b433eb7f860c111d1e56576e99f4ab2674",
+    "orthogonal": "a350a467a8ff2dd8ae06e7c1a463d002cc260ea00a359ab685e5b3c0973631ef"
+  },
+  "trainer": "native_r20j_experiment.train",
+  "r20j_trainer_updates": 600,
+  "belief_training_steps": 1200,
+  "r20l_trainer_updates_per_arm": 600,
+  "r20l_trainer_arms": [
+    {"name":"target_only", "mask_actions":false, "mask_targets":true},
+    {"name":"both_masked", "mask_actions":true, "mask_targets":true}
+  ],
+  "belief_types": ["diagonal","orthogonal"],
+  "selector_parity": "original_R20K_guard_true_for_baseline_target_only; original_R20L_joint_mask_true_for_both_masked",
+  "cases": 72,
+  "training_source": "authenticated original R20L bundled source; original train routines invoked",
+  "scorer_historical_sha_parity": "NOT_AVAILABLE; report new reconstruction digests only",
+  "model_mutation_during_inference": "FORBIDDEN_CHECKED",
+  "training_weight_memory": "volatile_RAM_ONLY",
+  "prospective_evaluation": "UNOPENED",
+  "policy_calibration": "NOT_RUN",
+  "scientific_disposition": "TRAINED_PARENT_MECHANICS_ONLY_NATIVE_UTILITY_HOLD",
+  "hard_bounds": {
+    "max_sources":16,
+    "max_reads":4,
+    "replay_capacity":12000,
+    "training_seeds":1,
+    "scorer_arms":6,
+    "belief_arms":2,
+    "training_wall_seconds":900,
+    "cpu_threads":1,
+    "gpu_visibility":"none",
+    "outbound_network":"none",
+    "training_checkpoints":0,
+    "persistent_inference_writes":0
+  }
+}

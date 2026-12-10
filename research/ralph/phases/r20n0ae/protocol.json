@@ -1,0 +1,38 @@
+{
+  "phase": "R20N0AE_CORRELATED_EVIDENCE_REFERENCE_MECHANICS_R0",
+  "scientific_status": "MECHANICAL_REFERENCE_ONLY_NO_PROSPECTIVE_EVALUATION",
+  "motivation": "R20N0AD demonstrated that small public two-step lookahead reaches 97.79% (top-2) and 99.50% (top-4) of C1 exact residual ceiling, whereas frozen learned root reaches 93.59% at lower measured Python CPU cost. C1 therefore cannot, by itself, validate genuine learned evidence-dependency handling.",
+  "frozen_parent": "R20N0AD manifest 0af18f7e5059877df2b43d1bfd667f5f2146a097a69c2c6d1abdcfc461eb0bd2; all R20N0V through AD parent sources must be checked before any installation",
+  "new_world": "C2a public known-group correlated binary evidence; independent A/B truth bits, Y=A*B, per-group hidden shared sign-flip, per-source conditionally independent residual noise. A/B/N roles, up to 16 sources, up to 4 groups, up to 4 reads; all source metadata, group labels, group flip probabilities and conditional sensor accuracies are public. Actual latent group errors and A/B/Y are never included in state.",
+  "generative_process": {
+    "truth": "A,B independent uniform {-1,+1}, Y=A*B",
+    "group_error": "For group g, E_g=-1 with public probability p_g in [0,0.5], otherwise +1; errors independent across groups and from truth",
+    "observation": "For role R in {A,B}, O_i = truth_R * E_group(i) * independent_sensor_sign_i; independent_sensor_sign_i is +1 with probability intrinsic_accuracy_i in [0.5,1]. Neutral-role N is fair independent ±1.",
+    "public_marginal_accuracy": "(1-p_g)*intrinsic_accuracy_i + p_g*(1-intrinsic_accuracy_i)",
+    "cost": "Nonnegative public read cost; same terminal rewards as C1: correct +1, wrong -1, UNKNOWN +0.30. EXIT with Y sign requires observed informative A and B roles as C1.",
+    "branch_semantics": "Zero-probability observation branches must be skipped in exact planning; impossible observed histories fail closed. Evidence from the same group is not assumed conditionally independent after marginalizing the hidden group error."
+  },
+  "two_independent_bayesian_checks": [
+    "Direct enumeration of truth bits and all group-flip assignments (at most 4*2^4=64 joint latent worlds)",
+    "Independent group-factorized likelihood calculation for P(Y|observations)",
+    "Independent explicit two-step action/outcome enumeration on a nonprospective small fixture"
+  ],
+  "mechanical_controls": [
+    "When every group flip probability is zero, C2a must numerically reduce to the pinned C1 public posterior, predictions, terminal reward and exact value",
+    "One cross-role correlated sign-flip can cancel in Y=A*B even when each individual observed role has uncertain sign",
+    "Duplicate same-role correlated evidence cannot be treated as independent confidence gains",
+    "Perfect-information contradictions are rejected as impossible when they have zero support",
+    "Negative mutation: replacing grouped posterior with independent marginal inference must be detected",
+    "Malformed state/source/group/reward/budget and node-budget limits fail closed"
+  ],
+  "non_goals": [
+    "No R20N0AD bank reuse, no C2a prospective scenes and no scientific promotion",
+    "No new learned weights, no training and no claim of learned transfer",
+    "No native Elpis interface, recurrence controller, external oracle in inference, or persisted adaptive state",
+    "No assumption that public known-group analytic inference is computationally prohibitive"
+  ],
+  "next_if_mechanics_pass": "Freeze a separate C2a scene/holdout protocol and compare grouped exact posterior to deliberately misspecified independent-marginal Bayesian baselines; only then introduce C2b unknown or contextual correlation as a separately isolated factor. Preregister before opening any C2 scientific bank.",
+  "hard_limits": {"sources":16,"groups":4,"reads":4,"exact_nodes":20000,"runtime":"/dev/shm","inference_storage_writes":0},
+  "safety": "All parent sources read-only and hash-pinned; optional persistent new DEV source installation only under versioned /mnt/primesauce/RALPH/research/R20N0/phases/R20N0AE; tests run entirely under /dev/shm; no scientific bank reservation.",
+  "native_elpis": "HOLD_NO_AUTHENTIC_R20L_PARENT"
+}

@@ -1,0 +1,7 @@
+# Elpis PyTorch — R5 reconciliation candidate
+
+RESEARCH_ONLY / LOCAL_REVIEW_ONLY / NO_RUNTIME_AUTHORITY.
+
+The R6A modular library is the baseline. Its source and qualification files remain unchanged. The optional `elpis_tower.architectures.experimental.r72` package contains a derived import-port of the R72H relational research and the R72I window-enrollment delta. `UnifiedTower` is a distinct research assembly, not an alias or replacement for the canonical hybrid `Tower`. It consumes the same ERSA, HQR, HARP, exact-selection and dense operators; it is not imported by the baseline. No RALPH, RSIS, CGC, HCA88 or Geodome dependency has been added to the active Tower. Historical GROUND4 source is retained in the input archive rather than copied as a competing implementation. R72I is not scientifically qualified.
+
+Python >=3.10, torch >=2.6, NumPy; R72 historical corpus acquisition additionally requires PyArrow and an explicitly configured hash-pinned local corpus (`ELPIS_SMOLTALK_ROOT`). No installation, model downloads, GPU, pretrained weights or training are required for the bounded smoke checks. From this directory use `PYTHONPATH=src python -B qualification/integration/smoke_r72_port.py`. The smoke validates bounded operations, not general language competence. All prior licenses/notices and historical source provenance are retained; redistribution and donor attribution require owner review, particularly because the source snapshot did not include every upstream license referenced by its NOTICE.

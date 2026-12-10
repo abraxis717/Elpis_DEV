@@ -1,0 +1,45 @@
+{
+  "phase": "R20M0_OFFLINE_REFERENCE_PREFLIGHT_R0",
+  "date": "2026-11-06",
+  "purpose": "Establish independently tested source-agnostic VOI diagnostic core before authentic R20L integration",
+  "status": "MECHANICAL_PREFLIGHT_ONLY",
+  "frozen_r20l_parent_filename": "ELPIS_R20L_STRUCTURAL_BELLMAN_FEASIBILITY_MASK_R0.zip",
+  "frozen_r20l_parent_sha256": "95dc7d7d75e3a33b513aa05435c1a933a041cdb0a97f3c603f2dc90c241d9eec",
+  "parent_expected_source_members": [
+    "frozen_src/r20j_env.py",
+    "frozen_src/r20j_policy.py",
+    "frozen_src/r20j_experiment.py",
+    "frozen_src/r20k_dominance.py",
+    "src/r20l_consistent.py"
+  ],
+  "toy_contract": {
+    "latent": "Y=A*B, A/B independent uniform +/-1",
+    "public_roles": ["A", "B", "N"],
+    "read_cost": "nonnegative per-source cost",
+    "terminal_unknown_reward": 0.3,
+    "terminal_correct_reward": 1.0,
+    "terminal_incorrect_reward": -1.0,
+    "supported_sign_requires": "at least one observed A and B",
+    "max_sources": 16,
+    "max_reads": 4
+  },
+  "diagnostic_outputs_planned": [
+    "predicted READ and EXIT values, including signed terminal label",
+    "realized returns after forced first READ and frozen continuation",
+    "paired immediate EXIT reward on same sampled hidden world",
+    "Bayes terminal utility as labelled offline reference",
+    "Bayes-optimal action value as labelled offline upper bound",
+    "posterior-vs-belief conditional terminal-value error",
+    "overreading/underreading grouped by family, depth, cost, margin",
+    "clustered by independent episode, by training seed",
+    "policy latency and bounded source-access cost"
+  ],
+  "prospective_bank": "NOT_CREATED_OR_OPENED",
+  "qualification_gate": "NOT_PREREGISTERED",
+  "r20l_q_adapter": "BLOCKED_SOURCE_BYTES_NOT_ACCESSIBLE_TO_AUTHORING_SANDBOX",
+  "native_elpis_integration": false,
+  "policy_training": false,
+  "inference_mutation": false,
+  "temporary_execution": "/dev/shm",
+  "offline_exact_bayes_only": true
+}

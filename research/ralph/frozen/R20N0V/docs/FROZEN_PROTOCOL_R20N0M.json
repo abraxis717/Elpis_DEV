@@ -1,0 +1,53 @@
+{
+  "count_per_family_per_seed": 96,
+  "eval_seeds": {
+    "11": 7159111,
+    "23": 7259123,
+    "37": 7359137
+  },
+  "family_count": 16,
+  "hypothesis": "root READ viability alone may fail when learned continuation does not complete complementary evidence",
+  "input": "public roles, reliabilities, costs, actual observed signs only",
+  "interventions": [
+    "learned_guard",
+    "root_gate",
+    "completion_only",
+    "root_completion",
+    "pair_start_completion",
+    "pair_start_completion_exit",
+    "pair"
+  ],
+  "mode": "non-dominance diagnostics only; no inference-time ExactVOI oracle",
+  "negative_controls": [
+    "weak_negative",
+    "redundant_negative"
+  ],
+  "old_banks": "R20L and N0A through N0L consumed; never reopen",
+  "parent": "R20N0L source 178 members SHA pinned, 555 inherited tests",
+  "phase": "R20N0M_FROZEN_PUBLIC_TWO_READ_OPTION_COMPLETION_R0",
+  "previous_disposition": "R20N0L SCIENTIFIC_NONQUAL",
+  "promotion_gates": {
+    "completion_intervention_exposed_n16": ">0.10 additional completion rate",
+    "historical_n0i_hashes_3of3": true,
+    "n16_neutral_nonregression": ">=-0.02",
+    "no_forced_root_on_negative_controls": true,
+    "no_neutral_control_nonregression": ">=-0.035",
+    "pair_start_mean_gain_ge_0_025": ">=0.025",
+    "pair_start_n16_gap_ge_minus_0_10": ">=-0.10",
+    "pair_start_n16_reward_gain_ge_0_10": ">=0.10",
+    "pair_start_seed_gains_2of3": ">=2/3 positive",
+    "pair_start_target_family_wins_ge_8of13": ">=8/13",
+    "pair_start_worst_target_delta_ge_minus_0_035": ">=-0.035",
+    "redundant_return_ge_0_299": ">=0.299",
+    "weak_return_ge_0_275": ">=0.275",
+    "zero_neutral_reads": true
+  },
+  "qualification": "all frozen gates must pass; do not claim native learned R20L performance",
+  "runtime": "RAM only, CPU one thread, /dev/shm transient workspace; no weights/authority mutation",
+  "targets": 13,
+  "train_seeds": [
+    11,
+    23,
+    37
+  ]
+}

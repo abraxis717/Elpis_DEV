@@ -1,0 +1,51 @@
+{
+  "phase": "R20N0AI_C2B_IDENTIFIABILITY_CEILING_DIAGNOSTIC_R0",
+  "scope": "DIAGNOSTIC_ONLY_NO_TRAINING_NO_NATIVE_PROMOTION",
+  "parent": "R20N0AH",
+  "parent_manifest_sha256": "4eeca14b107dc8cc1a307ee5868b415bdade8e4d61ac6a472460f0a966ad7347",
+  "scientific_question": "Can the hidden dependency partition H be inferred from available evidence, or is R20N0AH's small posterior update caused by reward-directed acquisition and/or observational non-identifiability?",
+  "fixed_observation_law": "Exactly the frozen R20N0AG public candidate-partition C2b model and R20N0AH scene generator. No reward, sensor, prior or terminal changes.",
+  "fixed_pair": "Initial public sources 0 (A) and 1 (B) already read; their exact sign distribution is integrated. Both initial read costs are sunk and cancel.",
+  "horizon": "Exactly two additional reads available, maximum total four; at most eight sources and four candidate hypotheses.",
+  "arms": {
+    "value_optimal": "Frozen R20N0AG exact Bayes reward planner with costs and exit; report expected information gained about H under its own READ choices.",
+    "information_optimal": "Offline diagnostic planner optimizes expected Shannon entropy reduction about H, subject to the identical two-additional-read budget and feasible source mask; it intentionally ignores costs in action selection, but its realized terminal reward is scored under true C2b with costs.",
+    "all_source_information": "Offline upper bound on information about H from reading every source even beyond budget, via independent latent-world likelihood enumeration; not an inference policy.",
+    "known_H": "Privileged offline reward oracle revealing actual H before continuation; never used by the policies."
+  },
+  "information_decomposition": {
+    "H_start": "Expected H entropy conditioned on the common initial pair.",
+    "H_acquired_value": "Expected H entropy reduction under reward-optimal public evidence acquisition.",
+    "H_extra_if_info_optimal": "Extra H information obtainable by switching to the entropy-only planner within the SAME two-read budget.",
+    "H_extra_if_all_sources": "Extra H information obtainable only if the remaining source budget is removed (read all sources).",
+    "H_irreducible": "Expected conditional entropy of H even after all source signs are revealed; structural indistinguishability of candidate models can cause this to remain positive."
+  },
+  "evaluation": {
+    "families": ["same_role_split", "cross_role", "asymmetric", "high_flip", "mixed_cost", "mixed_reliability", "skew_prior", "three_hypotheses", "zero_flip_control", "singleton_control"],
+    "control_families": ["zero_flip_control", "singleton_control"],
+    "seeds": [97550111, 97550129, 97550147],
+    "per_family_per_stream": 5,
+    "scenes": 150,
+    "target_scenes": 120,
+    "control_scenes": 30,
+    "bank": "Fresh one-shot reserved before prospective evaluation; unrelated local pilot uses seed 97550999 with one scene per family.",
+    "bounds": "All exact value and information planners capped at 20,000 nodes; complete observation enumeration has at most 256 patterns. No repeated source reads. No parameter training.",
+    "independence_checks": "Full observation predictive distribution independently enumerated from hidden worlds; source predictive at two legal post-pair candidates crosschecked independently with direct world enumeration; mutation tests must kill false-green predictions.",
+    "controls": "Zero-flip and singleton families have zero information about H and no known-H oracle advantage."
+  },
+  "interpretation": {
+    "diagnostic_only": true,
+    "no_promotional_thresholds": true,
+    "scenes_not_training_seeds": "Three distinct evaluation streams measure scene-generation variation, not independently trained models.",
+    "key_question": "Distinguish low available information, reward-optimal abstention from information-seeking reads, and fundamentally observationally equivalent hypotheses.",
+    "nonclaim": "A finite public posterior over known candidate partitions is not learned relational discovery, nor native Elpis/RALPH. The known-H gap is privileged information, not inherently recoverable from ordinary evidence."
+  },
+  "storage": {
+    "install_root": "/mnt/primesauce/RALPH/research/R20N0/phases/R20N0AI",
+    "runtime": "/dev/shm",
+    "handoff": "/mnt/primesauce/Downloads (temporary ZIP only)",
+    "persistent_bank_ticket": "/mnt/primesauce/RALPH/research/R20N0/experiment_registry/R20N0AI_BANK_RESERVED.json",
+    "inference_nvme_mutation": false,
+    "frozen_parent_mutation": false
+  }
+}

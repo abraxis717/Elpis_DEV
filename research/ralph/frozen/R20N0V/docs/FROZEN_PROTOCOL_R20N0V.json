@@ -1,0 +1,110 @@
+{
+  "admission": "only at least eight public A/B sources, max_reads>=2, best pair expected payoff >.30",
+  "controls": [
+    "red baseline must halt before mutants",
+    "always green must fail",
+    "missing mutation anchor must fail",
+    "unprovenanced witness must fail"
+  ],
+  "disposition_if_all_pass": "SOURCE_LEVEL_PAIR_SEMANTIC_MUTATION_QUAL_BOUNDED",
+  "disposition_if_fail": "SOURCE_LEVEL_PAIR_REFERENCE_MUTATION_NONQUAL",
+  "fixture_count": 397,
+  "inconclusives_allowed": 0,
+  "mutation_cases": [
+    {
+      "contract": "read_horizon",
+      "id": "budget-one-read-leak",
+      "source_seam": "pair"
+    },
+    {
+      "contract": "role_identity",
+      "id": "drop-A-identity",
+      "source_seam": "pair"
+    },
+    {
+      "contract": "role_identity",
+      "id": "drop-B-identity",
+      "source_seam": "pair"
+    },
+    {
+      "contract": "source_reliability",
+      "id": "A-reliability-bias",
+      "source_seam": "pair"
+    },
+    {
+      "contract": "source_reliability",
+      "id": "B-reliability-bias",
+      "source_seam": "pair"
+    },
+    {
+      "contract": "pair_cost",
+      "id": "A-cost-sign-reversal",
+      "source_seam": "pair"
+    },
+    {
+      "contract": "pair_cost",
+      "id": "B-cost-omission",
+      "source_seam": "pair"
+    },
+    {
+      "contract": "ranking",
+      "id": "argmin-instead-of-argmax",
+      "source_seam": "pair"
+    },
+    {
+      "contract": "tie_break",
+      "id": "reverse-deterministic-tie",
+      "source_seam": "pair"
+    },
+    {
+      "contract": "count_guard",
+      "id": "seven-source-admission",
+      "source_seam": "admission"
+    },
+    {
+      "contract": "count_guard",
+      "id": "count-neutral-as-informative",
+      "source_seam": "admission"
+    },
+    {
+      "contract": "viability_guard",
+      "id": "admit-unprofitable-pairs",
+      "source_seam": "admission"
+    },
+    {
+      "contract": "ineligible_noop",
+      "id": "wrong-total-count-support",
+      "source_seam": "execution"
+    },
+    {
+      "contract": "first_address",
+      "id": "swap-first-and-second-address",
+      "source_seam": "execution"
+    },
+    {
+      "contract": "complement",
+      "id": "skip-complementary-read",
+      "source_seam": "execution"
+    },
+    {
+      "contract": "terminal",
+      "id": "force-unknown-terminal",
+      "source_seam": "execution"
+    }
+  ],
+  "note": "Only 16 targeted semantic mutants; no claim of mutation completeness or native reasoning.",
+  "parent": "R20N0U_FROZEN_PUBLIC_PAIR_POLICY_REDUCTION_R0",
+  "parent_source_members": 269,
+  "phase": "R20N0V_INDEPENDENT_PUBLIC_PAIR_SEMANTIC_MUTATION_R0",
+  "reference": "independent 4 latent states x 4 observed sign outcomes per A/B pair, terminal expectation and cost; NOT Q-star",
+  "regression_tests_required": 945,
+  "required_mutant_kills": 16,
+  "safety": [
+    "no runtime source mutation",
+    "no historical or prospective evaluation banks opened",
+    "no native RALPH qualification",
+    "no persistent inference state",
+    "all scripts run from /dev/shm"
+  ],
+  "survivors_allowed": 0
+}

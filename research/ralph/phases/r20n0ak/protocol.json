@@ -1,0 +1,49 @@
+{
+  "phase": "R20N0AK_C2C_CALIBRATION_VALUE_IDENTIFIABILITY_DIAGNOSTIC_R0",
+  "scope": "PROSPECTIVE_DIAGNOSTIC_ONLY_NO_TRAINING_NO_NATIVE_PROMOTION",
+  "immediate_parent": "R20N0AJ",
+  "parent_manifest_sha256": "b317fb677dd97d2d1b50baa0a3e3608f43d6d264366670ec426d9365107f106e",
+  "question": "Does making publicly described known-sign calibration probes optionally readable increase latent-partition identifiability and Bayes-optimal expected reward, after charging probe cost, when all policies share the same initial A/B observations, four-read budget and public H candidate structures?",
+  "intervention": "Allow two explicit C2c calibration probes; comparator prohibits these probes but sees the same public source model, hypotheses, and initial pair. No hidden true H is supplied to any policy.",
+  "frozen_mechanism": "Real R20N0AG PublicScene + R20N0AJ AnchoredScene/exact_plan, no copied implementation, no new parameters",
+  "fixed_design": {
+    "prospective_seeds": [98462111, 98462129, 98462147],
+    "nonprospective_pilot_seed": 71939201,
+    "scenes_per_family_per_seed": 5,
+    "families": ["same_role_split", "cross_role", "asymmetric", "high_flip", "mixed_cost", "mixed_reliability", "moderate_probe_cost", "three_hypotheses", "weak_probes", "zero_flip_control", "random_probe_control", "prohibitive_cost_control"],
+    "negative_control_families": ["zero_flip_control", "random_probe_control", "prohibitive_cost_control"],
+    "total_scenes": 180,
+    "target_scenes": 135,
+    "control_scenes": 45,
+    "source_counts": "6 ordinary A/B sources + 2 optional known-sign probes",
+    "latent_hypotheses": "2 in most families, 3 in the three_hypotheses family; maximum 4",
+    "observation": "A/B public first pair is READ(0), READ(1), averaged under the exact true mixture law; two subsequent reads remain",
+    "read_budget": 4,
+    "costs": "Both ordinary and calibration reads deduct their public costs; initial pair costs are common to both policies and excluded from post-pair value difference",
+    "terminal": "Unmodified R20N0AG/R20N0AJ signed-prediction/UNKNOWN payoff; no change to task reward"
+  },
+  "policy_arms": {
+    "optional_anchor_exact": "Frozen R20N0AJ exact Bayes DP with both optional calibration probes",
+    "no_anchor_exact": "Frozen R20N0AG exact Bayes DP with ordinary sources only, verified against R20N0AJ no-probe reduction",
+    "known_H_oracle": "Offline upper bound conditioning on true H after the same initial pair; never inference-accessible"
+  },
+  "primary_metric": "Expected reward improvement with optional calibration minus without, averaged on paired initial evidence under the true latent mixture law (post-pair, after all further read costs)",
+  "secondary_metrics": ["calibration read frequency", "probability of any calibration read", "expected calibration cost", "information about H acquired under reward-optimal policies", "full-source I(H; evidence) with and without calibration, budget exceeding", "remaining gap to known-H oracle", "per-family and per-stream improvements"],
+  "frozen_interpretation": {
+    "controls": "Each of three negative controls must have zero optional calibration value and zero selected probes within 2e-9",
+    "safety": "All values finite, optionality cannot lower exact value, known-H oracle is an upper bound, C2b parity, fixed budget, normal observation law, source pins stable",
+    "no_promotion_criteria": "Descriptive diagnostic only; no claims of learning, native RALPH, or information supplied by hidden H",
+    "statistical_unit": "Fresh scene streams conditional on one fixed analytic model; interval estimates descriptive, not independent model-training variation",
+    "limits": "No optimizing outcomes or thresholds on consumed scenes; bank consumed at EVAL_BEGIN even on failure",
+    "pilot_separation": "Pilot seed excluded from holdout; pilot may be inspected before reserve, prospective seed streams never tested beforehand"
+  },
+  "execution": {
+    "persistent_source": "/mnt/primesauce/RALPH/research/R20N0/phases/R20N0AK",
+    "registry_ticket": "/mnt/primesauce/RALPH/research/R20N0/experiment_registry/R20N0AK_BANK_RESERVED.json",
+    "runtime": "/dev/shm",
+    "handoff": "/mnt/primesauce/Downloads (ZIP only, transient)",
+    "changes_existing_frozen_source": false,
+    "persistent_inference_memory": false,
+    "new_trainable_parameters": 0
+  }
+}

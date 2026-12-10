@@ -1,0 +1,42 @@
+{
+  "phase": "R20N0AH_C2B_LATENT_DEPENDENCY_VALUE_DIAGNOSTIC_R0",
+  "scientific_scope": "DIAGNOSTIC_ONLY_NO_NEW_TRAINING_NO_NATIVE_PROMOTION",
+  "frozen_parent": "R20N0AG",
+  "frozen_parent_manifest_sha256": "cc47bdd76cbef3578cf9483f89e1923be57dac027e7bbdef50e8e7232a9b2d0e",
+  "primary_question": "When the true source partition is unknown but a finite candidate set and prior are public, what is the expected value of Bayesian hypothesis updating over static-prior, fixed-MAP and myopic alternatives?",
+  "source_law": "R20N0AG mixture with hidden H,A,B and episode-fixed shared flips. Candidate partitions, priors, costs and conditional sensor accuracies are public; no true H available to deployable arms.",
+  "design": {
+    "fixed_intake": "first A/B pair at indices 0 and 1, common to every arm; integrate all four sign outcomes exactly; both read costs are sunk and cancel in policy differences",
+    "horizon": "two additional reads remaining, maximum total four; at most eight sources, three hypotheses in target families, two groups per hypothesis",
+    "target_families": ["same_role_split","cross_role","asymmetric","high_flip","mixed_cost","mixed_reliability","skew_prior","three_hypotheses"],
+    "control_families": ["zero_flip_control","singleton_control"],
+    "eval_seeds": [96112011,96112029,96112047],
+    "scenes_per_family_per_seed": 5,
+    "total_scenes": 150,
+    "target_scenes": 120,
+    "control_scenes": 30,
+    "episode_values": "exact expectation over initial pair observations and all future policy branches; no Monte Carlo reward outcomes"
+  },
+  "arms": {
+    "mixture": "Bayes-optimal exact dynamic planner; updates H posterior from each observed sign using frozen R20N0AG reference",
+    "frozen_prior": "equal-public-input ablation: keep weights over hypotheses fixed at initial prior, while conditioning A/B and flips within each hypothesis; generally incoherent posterior, deliberately used as baseline",
+    "fixed_map": "equal-public-input ablation: choose single highest-prior candidate once, condition within it, ignore remaining candidates",
+    "myopic": "full public Bayesian posterior, but optimize only next read versus immediate EXIT at every step",
+    "known_h": "privileged oracle informed of actual hypothesis before continuation; offline ceiling only, never an inference policy"
+  },
+  "evaluation": {
+    "true_law": "For each observable history, obtain conditional observation probabilities from the full prior mixture, irrespective of comparator belief. Comparator terminal sign decisions receive TRUE expected reward under the full mixture.",
+    "regret_decomposition": "total policy regret = acquisition/stop-policy regret + terminal sign-calibration regret; terminal correction changes only terminal action, not chosen READ decisions",
+    "measures": "expected gain over immediate post-pair EXIT, expected extra reads and terminal H entropy, posterior information gain, root disagreements, known-H information advantage, per-family and per-stream contrasts",
+    "independent_checks": "source-level AG exact_plan parity and independent latent-world reward rollout for frozen fixtures; deliberately forged exact-reference mutation must be detected",
+    "controls": "zero-flip partition ambiguity and singleton-hypothesis cases must reduce to identical model-value policies for mixture, frozen-prior, MAP, known-H",
+    "replication_caution": "Three evaluation streams measure scene-generation variation; no trained model seeds or native integration. No promotion criteria."
+  },
+  "predeclared_interpretation": {
+    "thresholds_are_diagnostic_not_gates": true,
+    "questions": ["Is mixture strictly better than frozen-prior?","Is mixture strictly better than fixed MAP?","How much is due to terminal calibration rather than acquisition?","How much value remains from observing true H?","Does the result persist across streams and scene families?"],
+    "nonclaim": "This does not demonstrate learned source-discovery, semantic uncertainty, or an actual native recurrent RALPH controller. The candidate dependency family is fully public."
+  },
+  "bank_handling": "No prospectively seeded scene may be generated or evaluated before frozen tests, parent hashes, local nonprospective pilot and atomic one-shot reservation. Bank is consumed at EVAL_BEGIN, even if subsequent run crashes; never reuse.",
+  "storage": "Immutable development code under /mnt/primesauce/RALPH/research/R20N0/phases/R20N0AH; only registry reservation persists when evaluating; inference and scientific evaluation buffers entirely /dev/shm and bounded; handoff ZIP in /mnt/primesauce/Downloads only. No source ancestor changes, weight updates, or inference-time disk writes."
+}

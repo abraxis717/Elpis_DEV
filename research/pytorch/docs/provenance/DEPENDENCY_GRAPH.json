@@ -1,0 +1,165 @@
+{
+  "modules": 49,
+  "import_targets": 167,
+  "third_party": [
+    "numpy",
+    "torch"
+  ],
+  "internal_edges": {
+    "elpis_tower": [],
+    "elpis_tower.architectures": [],
+    "elpis_tower.architectures.dense": [
+      "elpis_tower.architectures.language",
+      "elpis_tower.config"
+    ],
+    "elpis_tower.architectures.experimental": [],
+    "elpis_tower.architectures.hybrid": [
+      "elpis_tower.architectures.hybrid.tower"
+    ],
+    "elpis_tower.architectures.hybrid.budget": [
+      "elpis_tower.components.addressing",
+      "elpis_tower.components.apra",
+      "elpis_tower.components.embeddings",
+      "elpis_tower.components.ersa",
+      "elpis_tower.config"
+    ],
+    "elpis_tower.architectures.hybrid.tower": [
+      "elpis_tower.architectures.hybrid.budget",
+      "elpis_tower.architectures.language",
+      "elpis_tower.components.addressing",
+      "elpis_tower.components.apra",
+      "elpis_tower.components.embeddings",
+      "elpis_tower.components.ersa",
+      "elpis_tower.components.exact_selection",
+      "elpis_tower.components.harp",
+      "elpis_tower.components.heads",
+      "elpis_tower.components.substrate",
+      "elpis_tower.config",
+      "elpis_tower.training.objectives"
+    ],
+    "elpis_tower.architectures.language": [
+      "elpis_tower.components.embeddings",
+      "elpis_tower.components.ersa",
+      "elpis_tower.components.heads",
+      "elpis_tower.components.substrate",
+      "elpis_tower.config"
+    ],
+    "elpis_tower.architectures.moe": [
+      "elpis_tower.architectures.language",
+      "elpis_tower.config"
+    ],
+    "elpis_tower.components": [],
+    "elpis_tower.components.addressing": [
+      "elpis_tower.components.exact_selection",
+      "elpis_tower.config",
+      "elpis_tower.interfaces.candidates"
+    ],
+    "elpis_tower.components.apra": [
+      "elpis_tower.components.evidence",
+      "elpis_tower.components.hqr.core",
+      "elpis_tower.components.proof_kernel",
+      "elpis_tower.config",
+      "elpis_tower.interfaces.candidates",
+      "elpis_tower.interfaces.model_config"
+    ],
+    "elpis_tower.components.commitment": [
+      "elpis_tower.components.proof_kernel",
+      "elpis_tower.interfaces.role_contract",
+      "elpis_tower.interfaces.snapshot_contract"
+    ],
+    "elpis_tower.components.embeddings": [],
+    "elpis_tower.components.ersa": [
+      "elpis_tower.components.ersa.block",
+      "elpis_tower.components.ersa.kernel"
+    ],
+    "elpis_tower.components.ersa.block": [
+      "elpis_tower.components.ersa.kernel",
+      "elpis_tower.components.substrate"
+    ],
+    "elpis_tower.components.ersa.kernel": [],
+    "elpis_tower.components.evidence": [
+      "elpis_tower.interfaces.model_config"
+    ],
+    "elpis_tower.components.exact_selection": [
+      "elpis_tower.interfaces.candidates"
+    ],
+    "elpis_tower.components.experts": [
+      "elpis_tower.components.experts.packed"
+    ],
+    "elpis_tower.components.experts.packed": [
+      "elpis_tower.config"
+    ],
+    "elpis_tower.components.harp": [
+      "elpis_tower.components.lexical_base",
+      "elpis_tower.config"
+    ],
+    "elpis_tower.components.heads": [],
+    "elpis_tower.components.hqr": [],
+    "elpis_tower.components.hqr.core": [
+      "elpis_tower.components.hqr.core.attention",
+      "elpis_tower.components.hqr.core.rollout",
+      "elpis_tower.components.hqr.core.transition"
+    ],
+    "elpis_tower.components.hqr.core.attention": [],
+    "elpis_tower.components.hqr.core.rollout": [],
+    "elpis_tower.components.hqr.core.transition": [
+      "elpis_tower.components.hqr.core.attention"
+    ],
+    "elpis_tower.components.lexical_base": [
+      "elpis_tower.config"
+    ],
+    "elpis_tower.components.memory": [
+      "elpis_tower.components.memory.history"
+    ],
+    "elpis_tower.components.memory.history": [],
+    "elpis_tower.components.ngram": [
+      "elpis_tower.interfaces.model_config"
+    ],
+    "elpis_tower.components.ple": [
+      "elpis_tower.components.ngram",
+      "elpis_tower.components.substrate.norm",
+      "elpis_tower.interfaces.model_config"
+    ],
+    "elpis_tower.components.proof_kernel": [],
+    "elpis_tower.components.reuse": [
+      "elpis_tower.interfaces.snapshot_contract"
+    ],
+    "elpis_tower.components.substrate": [
+      "elpis_tower.components.experts",
+      "elpis_tower.components.substrate.dense"
+    ],
+    "elpis_tower.components.substrate.dense": [
+      "elpis_tower.config"
+    ],
+    "elpis_tower.components.substrate.norm": [],
+    "elpis_tower.config": [],
+    "elpis_tower.interfaces": [],
+    "elpis_tower.interfaces.candidates": [],
+    "elpis_tower.interfaces.model_config": [],
+    "elpis_tower.interfaces.role_contract": [],
+    "elpis_tower.interfaces.snapshot_contract": [
+      "elpis_tower.components.proof_kernel"
+    ],
+    "elpis_tower.runtime": [],
+    "elpis_tower.runtime.revision": [],
+    "elpis_tower.runtime.session": [
+      "elpis_tower.components.addressing",
+      "elpis_tower.components.apra",
+      "elpis_tower.components.commitment",
+      "elpis_tower.components.exact_selection",
+      "elpis_tower.components.harp",
+      "elpis_tower.components.memory.history",
+      "elpis_tower.components.reuse",
+      "elpis_tower.config",
+      "elpis_tower.runtime.revision"
+    ],
+    "elpis_tower.training": [],
+    "elpis_tower.training.objectives": [
+      "elpis_tower.components.addressing",
+      "elpis_tower.components.exact_selection",
+      "elpis_tower.components.harp",
+      "elpis_tower.components.reuse",
+      "elpis_tower.config"
+    ]
+  }
+}

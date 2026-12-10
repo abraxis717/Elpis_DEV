@@ -1,0 +1,362 @@
+{
+  "docs/R1_STATUS.md": {
+    "change": "Migration limitations. Updated initialization status.",
+    "sha256": "59ed2b700c825cf3ba45298bbd96c3a78a6000530c966fc49ba7df0c9aa42d85",
+    "sources": []
+  },
+  "pyproject.toml": {
+    "change": "New isolated package metadata.",
+    "sha256": "b11bf9197227b4354d00554015212e5763e9cc7d4193e71139c1cf9af7c87f5d",
+    "sources": []
+  },
+  "qualification/unit/smoke_r1.py": {
+    "change": "New bounded CPU migration tests.",
+    "sha256": "3dd191df8b91377cf7b80257f4211b1fd62d27ad07bee8291242c96188680bc7",
+    "sources": []
+  },
+  "src/elpis_tower/__init__.py": {
+    "change": "New namespace; no eager import.",
+    "sha256": "406f892f67d738490176140ccd23095ed9bf9aacc2489db63cf0edf411aedd5d",
+    "sources": []
+  },
+  "src/elpis_tower/architectures/__init__.py": {
+    "change": "New namespace; no eager import.",
+    "sha256": "406f892f67d738490176140ccd23095ed9bf9aacc2489db63cf0edf411aedd5d",
+    "sources": []
+  },
+  "src/elpis_tower/architectures/dense/__init__.py": {
+    "change": "New namespace; no eager import.",
+    "sha256": "406f892f67d738490176140ccd23095ed9bf9aacc2489db63cf0edf411aedd5d",
+    "sources": []
+  },
+  "src/elpis_tower/architectures/experimental/__init__.py": {
+    "change": "New namespace; no eager import.",
+    "sha256": "406f892f67d738490176140ccd23095ed9bf9aacc2489db63cf0edf411aedd5d",
+    "sources": []
+  },
+  "src/elpis_tower/architectures/hybrid/__init__.py": {
+    "change": "",
+    "sha256": "04b2e03ab3eb8c34315a5329a81667e99268581ac83d0070668fe679e90618ab",
+    "sources": []
+  },
+  "src/elpis_tower/architectures/hybrid/tower.py": {
+    "change": "Explicit geometry/mode/target required; other behavior preserved. Disable redundant bank initialization in parent, which already initializes all parameters deterministically.",
+    "sha256": "00f9a82b42a7392734a41cc46796c537068fcf326c4816ee6ece6b0116e62dd5",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/architecture.py",
+        "sha256": "442c8a847cbd7caa634a10133a9e6b1a18460d89dd7d1e6ff6ab8fcaf1bac055"
+      }
+    ]
+  },
+  "src/elpis_tower/architectures/moe/__init__.py": {
+    "change": "New namespace; no eager import.",
+    "sha256": "406f892f67d738490176140ccd23095ed9bf9aacc2489db63cf0edf411aedd5d",
+    "sources": []
+  },
+  "src/elpis_tower/components/__init__.py": {
+    "change": "New namespace; no eager import.",
+    "sha256": "406f892f67d738490176140ccd23095ed9bf9aacc2489db63cf0edf411aedd5d",
+    "sources": []
+  },
+  "src/elpis_tower/components/addressing/__init__.py": {
+    "change": "Relocated; import paths only.",
+    "sha256": "252142eb12c7e7ab94aa84443d406da000a0942991d6a09ba9ce7d964468a898",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/components/addressing.py",
+        "sha256": "461a71f0fd8e78dd6b8a94a3220eee02060bc500112b471ff4c5595b0407fdc5"
+      }
+    ]
+  },
+  "src/elpis_tower/components/apra/__init__.py": {
+    "change": "Candidate contract extracted; HQR import deferred to actual hop, no replacement implementation.",
+    "sha256": "5f07088c223f51d890fd3ca0fc00b5b9cfb911433bae0f492aca995c6fe7d337",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/components/apra.py",
+        "sha256": "3df53faf96387e8a199173183e18792dade1a59847886c65288314990464bf33"
+      }
+    ]
+  },
+  "src/elpis_tower/components/commitment/__init__.py": {
+    "change": "Relocated; import paths only.",
+    "sha256": "48cc8a1cfa75d9a086e1b9ae38188d34bdf24b779bdd0a2ee6de399f8fff4cbc",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/components/commitment.py",
+        "sha256": "351201fb9f9f6bf33ad875546f08dcf1f42201e248c496e9ece0ddce0d92df7e"
+      }
+    ]
+  },
+  "src/elpis_tower/components/embeddings/__init__.py": {
+    "change": "New namespace; no eager import.",
+    "sha256": "406f892f67d738490176140ccd23095ed9bf9aacc2489db63cf0edf411aedd5d",
+    "sources": []
+  },
+  "src/elpis_tower/components/ersa/__init__.py": {
+    "change": "",
+    "sha256": "3fc51e2a06f1c8134e729fac7672515e2efe929b868f404966b951c48801f071",
+    "sources": []
+  },
+  "src/elpis_tower/components/ersa/block.py": {
+    "change": "Import relocation only.",
+    "sha256": "b41d4aa79cc736f3125e9496bbce5435453e36943033fdfcfbf3bdbdde896dc4",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/components/ersa.py",
+        "sha256": "08564cbd4360ec0cf92ef87d879c4bfaf7125f86e5d05fb05f2425e4771e008e"
+      }
+    ]
+  },
+  "src/elpis_tower/components/ersa/kernel.py": {
+    "change": "Unmodified native ERSA code.",
+    "sha256": "ebcbbbf4f50d0b530bec97f2c3287017aea046204f7141ba621513a9739fbabe",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/native/elpis_torch/ersa.py",
+        "sha256": "ebcbbbf4f50d0b530bec97f2c3287017aea046204f7141ba621513a9739fbabe"
+      }
+    ]
+  },
+  "src/elpis_tower/components/evidence/__init__.py": {
+    "change": "Relocated; import paths only.",
+    "sha256": "c33a2638c80ffef631d4140efbdb2286b8a324fc2208acdc577a2572a897cedd",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/components/evidence.py",
+        "sha256": "7e961f36535dc79ef19e4bf74e2bc0596d738e2b6621ddd7256d89d40d5ad220"
+      }
+    ]
+  },
+  "src/elpis_tower/components/exact_selection/__init__.py": {
+    "change": "Relocated; import paths only.",
+    "sha256": "be95b281679d1d13c21a684347e173808329a0b4a637b2f82f5605e1e4b803da",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/components/exact_selection.py",
+        "sha256": "de6c5fd4a41389629313ac3af2c1d8e1182535541b5e6c68ac177917ffc43d3c"
+      }
+    ]
+  },
+  "src/elpis_tower/components/experts/__init__.py": {
+    "change": "",
+    "sha256": "1705a2fb92f816a77d7d36831fab44ea8eeacad5ba33d94342b12cabc64de294",
+    "sources": []
+  },
+  "src/elpis_tower/components/experts/packed.py": {
+    "change": "PackedBank verbatim; original constructor leaves expert weights uninitialized; use parent initialization or explicit caller initialization. Added default standalone initialization; parent may opt out before its own seeded initialization.",
+    "sha256": "05c10ff439044d9b856f43082ebbf3350ea832e3b5b9bcf091168b06e99e519a",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/components/substrate.py",
+        "sha256": "a088a9ce86fbfb55f790e5ef8831856499e03efdb4f09aa29584999282fe685e"
+      }
+    ]
+  },
+  "src/elpis_tower/components/harp/__init__.py": {
+    "change": "Relocated; import paths only.",
+    "sha256": "78714f82c3e6a15962199f4f33c429ea17e8be1c7204d407cf7a9d7a48d3ac21",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/components/harp.py",
+        "sha256": "92a52911866e30013b2ac903b744cc03021431154d37eae482d4273a2d8dea35"
+      }
+    ]
+  },
+  "src/elpis_tower/components/heads/__init__.py": {
+    "change": "New namespace; no eager import.",
+    "sha256": "406f892f67d738490176140ccd23095ed9bf9aacc2489db63cf0edf411aedd5d",
+    "sources": []
+  },
+  "src/elpis_tower/components/hqr/__init__.py": {
+    "change": "New namespace; no eager import.",
+    "sha256": "406f892f67d738490176140ccd23095ed9bf9aacc2489db63cf0edf411aedd5d",
+    "sources": []
+  },
+  "src/elpis_tower/components/lexical_base/__init__.py": {
+    "change": "Relocated; import paths only.",
+    "sha256": "bcfd87c5bcf4d1e25446048a99294e55babccb7c99f5e628c3332605a80441bf",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/components/lexical_base.py",
+        "sha256": "235f3664ecd3e79f66f3061efdc1cd78991dda2ce774397c8b86ceb341eb7647"
+      }
+    ]
+  },
+  "src/elpis_tower/components/memory/__init__.py": {
+    "change": "",
+    "sha256": "46fe2eb45c8d1c6fc811bd4ad8accf4dedbf38bc4071cdea8e89c13b57f6ea7a",
+    "sources": []
+  },
+  "src/elpis_tower/components/memory/history.py": {
+    "change": "Unmodified native token history.",
+    "sha256": "c1427ac2c16d941b8bcf1ad5bed3a90813033c6b1478544138e7ded4915eb90b",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/native/elpis_torch/history.py",
+        "sha256": "c1427ac2c16d941b8bcf1ad5bed3a90813033c6b1478544138e7ded4915eb90b"
+      }
+    ]
+  },
+  "src/elpis_tower/components/ngram/__init__.py": {
+    "change": "Config and integer hashing extracted; research-only.",
+    "sha256": "dc01e34323b68e9383a1ad6106c7722310a0be2d3798f556fd31328e835ae199",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/native/elpis_torch/ple.py",
+        "sha256": "8f1efe30aff86a29778042b1c3cfe077446a5988393fb0607d989ca1aca36927"
+      }
+    ]
+  },
+  "src/elpis_tower/components/ple/__init__.py": {
+    "change": "PLE fusion extracted, hash addressing imported from ngram; not wired into backbone.",
+    "sha256": "4a71559a0ad80560bc40ee5fc6281b2f925aa8381ff1b7d0fb1b3510a87aadac",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/native/elpis_torch/ple.py",
+        "sha256": "8f1efe30aff86a29778042b1c3cfe077446a5988393fb0607d989ca1aca36927"
+      }
+    ]
+  },
+  "src/elpis_tower/components/proof_kernel/__init__.py": {
+    "change": "Relocated; import paths only.",
+    "sha256": "91f9e41cf9dc6acc8fa2096b90dbbf41581c0a07a5dd17f03b6b4871bb7fd3e8",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/components/proof_kernel.py",
+        "sha256": "91f9e41cf9dc6acc8fa2096b90dbbf41581c0a07a5dd17f03b6b4871bb7fd3e8"
+      }
+    ]
+  },
+  "src/elpis_tower/components/reuse/__init__.py": {
+    "change": "Relocated; import paths only.",
+    "sha256": "4bec3e1dab0539ec17f46798b1842eaa22a0a031eef7dc6d81c1357e542e4aef",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/components/reuse.py",
+        "sha256": "a9e52a0d7d3535f0b81b700035203981c78f7b84d6ba7db64ab75d85f09070e2"
+      }
+    ]
+  },
+  "src/elpis_tower/components/substrate/__init__.py": {
+    "change": "",
+    "sha256": "c7ad5a5bd7b9df18ff38104d3b0ee176c7a20ac8ac4c295cc9befd175ab17d74",
+    "sources": []
+  },
+  "src/elpis_tower/components/substrate/dense.py": {
+    "change": "Dense class verbatim.",
+    "sha256": "6902a87e4ccf5915de82f30e354ff938de456760793db5b819bbbf89d61456d1",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/components/substrate.py",
+        "sha256": "a088a9ce86fbfb55f790e5ef8831856499e03efdb4f09aa29584999282fe685e"
+      }
+    ]
+  },
+  "src/elpis_tower/components/substrate/norm.py": {
+    "change": "Standalone normalization class; no LM copied.",
+    "sha256": "72c1cc50dc096d9d898b091b307aa5da59a480914e2170343e4f44f6a65c4ffa",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/native/elpis_torch/model.py",
+        "sha256": "911e78ed308bfa5ed0a81b5ce70026687bc1ae705adf9d79ee1b4407e2dab2fb"
+      }
+    ]
+  },
+  "src/elpis_tower/config.py": {
+    "change": "Unmodified canonical geometry and context limits.",
+    "sha256": "7c50935e5da35d6f4bfb47632545cb3ce31054714854558c7a5b907b317b6556",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/config.py",
+        "sha256": "7c50935e5da35d6f4bfb47632545cb3ce31054714854558c7a5b907b317b6556"
+      }
+    ]
+  },
+  "src/elpis_tower/interfaces/__init__.py": {
+    "change": "New namespace; no eager import.",
+    "sha256": "406f892f67d738490176140ccd23095ed9bf9aacc2489db63cf0edf411aedd5d",
+    "sources": []
+  },
+  "src/elpis_tower/interfaces/candidates.py": {
+    "change": "Extracted constants and Candidates class verbatim.",
+    "sha256": "a8ff4bc35990275afdfb263c9b5fa72f736f53688d72e12d005ab0f78a1585a8",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/components/apra.py",
+        "sha256": "3df53faf96387e8a199173183e18792dade1a59847886c65288314990464bf33"
+      }
+    ]
+  },
+  "src/elpis_tower/interfaces/model_config.py": {
+    "change": "Unmodified standalone configuration.",
+    "sha256": "1f478f8f082a2d5844f6f58ebcf4913c68c346624ab15c43401a9ac2ad920c19",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/native/elpis_torch/config.py",
+        "sha256": "1f478f8f082a2d5844f6f58ebcf4913c68c346624ab15c43401a9ac2ad920c19"
+      }
+    ]
+  },
+  "src/elpis_tower/interfaces/role_contract.py": {
+    "change": "Relocated; import paths only.",
+    "sha256": "2840edc9ae4ae3431538d64056ca13936eec06e5aa05c1db513b96afb82e153a",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/components/role_contract.py",
+        "sha256": "2840edc9ae4ae3431538d64056ca13936eec06e5aa05c1db513b96afb82e153a"
+      }
+    ]
+  },
+  "src/elpis_tower/interfaces/snapshot_contract.py": {
+    "change": "Relocated; import paths only.",
+    "sha256": "3567739e565439a5649e4889c5816d383712b6a287663a0c850b1b5c4cae5f24",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/components/snapshot_contract.py",
+        "sha256": "5bdb1c3771c5992a185ddc1ff8039473defb3e8bc0b395b7bd7e424b95875297"
+      }
+    ]
+  },
+  "src/elpis_tower/runtime/__init__.py": {
+    "change": "New namespace; no eager import.",
+    "sha256": "406f892f67d738490176140ccd23095ed9bf9aacc2489db63cf0edf411aedd5d",
+    "sources": []
+  },
+  "src/elpis_tower/runtime/revision.py": {
+    "change": "Exact function extraction; excludes legacy ContextSession.",
+    "sha256": "33ef325fe622454f6292e4fb42f29b253c5fda7e460def1a341c78e5d39b3a81",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/native/elpis_torch/context_runtime.py",
+        "sha256": "71f593b7b2242316fd5c5d2936a664827fce3cbe49fc6f06055059e423cf6449"
+      }
+    ]
+  },
+  "src/elpis_tower/runtime/session.py": {
+    "change": "Import relocation; full session remains blocked pending HQR.",
+    "sha256": "bff87fd88bc1e851bf5534ea340ab6d6d9b15505addd114dde0baaf1895fe607",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/session.py",
+        "sha256": "6c0635cab97843f717b3744575a5fe6a24fb509e2558e7a68c0d17cdd2ac8361"
+      }
+    ]
+  },
+  "src/elpis_tower/training/__init__.py": {
+    "change": "New namespace; no eager import.",
+    "sha256": "406f892f67d738490176140ccd23095ed9bf9aacc2489db63cf0edf411aedd5d",
+    "sources": []
+  },
+  "src/elpis_tower/training/objectives.py": {
+    "change": "Pure objective helpers only; no release or teacher harness.",
+    "sha256": "86a722a4fa0f6fa28972cd8a39d03686c6e590f3f109184245a523ae535707a8",
+    "sources": [
+      {
+        "path": "DEV/asymmetric/GROUND4/G4CANON_R19R1_20261130T160618Z.jXA6oe/elpis_g4/training.py",
+        "sha256": "60ab87255910f8e411ff58f0aab4bdffcac78317e0cb33cd9d6e880386d37639"
+      }
+    ]
+  }
+}

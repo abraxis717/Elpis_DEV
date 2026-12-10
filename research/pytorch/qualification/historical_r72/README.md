@@ -1,0 +1,3 @@
+# Historical R72 assay recipes (not executable entry points)
+
+These two text files preserve the original R72H and R72I assay recipes byte-for-byte, including historical source pins and machine-local paths. They are evidence of the original orchestration, not portable runners. Do not execute them from this candidate. The derived R72 package relocates imports to shared modular components. `ELPIS_SMOLTALK_ROOT` is required for the exact historical corpus path; no corpus or trained weights are supplied. The original corpus digest checks remain in force. Full historical training/replay is not reproduced by this candidate.
