@@ -1,0 +1,201 @@
+{
+ "PHASE": "R9D_RALPH_DECISION_INTERFACE_AND_DETERMINISTIC_CONTROLLER",
+ "BASE_COMMIT": "6830659 (R9C receipt) on 839835a0230b3f7f73924d24d96b91b158f520c5",
+ "DEV_BRANCH": "claude/sleepy-allen-ukcdt4",
+ "IMPLEMENTATION_COMMIT": "2731c9c313ff4daca7b34b48eb83bf446a891ee7",
+ "DISPOSITION": "PASS_BOUNDED_DETERMINISTIC_CONTROLLER",
+ "SOURCE_FILES_CHANGED": [
+  "M\tresearch/ralph/BUNNYNET.md",
+  "A\tresearch/ralph/docs/CONTROLLER.md",
+  "M\tresearch/ralph/docs/MECHANISM_LEDGER.md",
+  "A\tresearch/ralph/qualification/r9d_controller_matrix.py",
+  "M\tresearch/ralph/qualification/run_bunnynet.py",
+  "M\tresearch/ralph/src/ralph/__init__.py",
+  "A\tresearch/ralph/src/ralph/contracts.py",
+  "A\tresearch/ralph/src/ralph/controller.py",
+  "A\tresearch/ralph/src/ralph/decision.py",
+  "A\tresearch/ralph/src/ralph/evidence.py",
+  "A\tresearch/ralph/src/ralph/scenarios.py",
+  "A\tresearch/ralph/tests/controller/phase_differential_check.py",
+  "A\tresearch/ralph/tests/controller/test_bn_c16_acquisition.py",
+  "A\tresearch/ralph/tests/controller/test_decision_operator.py",
+  "A\tresearch/ralph/tests/controller/test_phase_differential.py"
+ ],
+ "FROZEN_SOURCE_PINS": {
+  "research/PYTORCH_RALPH_SHA256.txt": "498/498 verified, mismatched=[]",
+  "ralph_verify_regression_pins_before_equal_after": true,
+  "frozen_manifest_entries": 281,
+  "phase_modules_imported_by_active_namespace": false
+ },
+ "NEW_TESTS": {
+  "suite": "research/ralph/tests/controller",
+  "count": 29,
+  "ids": "BN-C16, R9D shared operator, phase differential"
+ },
+ "TESTS_PASSED": {
+  "bunnynet": 131,
+  "controller": 29,
+  "ralph_verify_regression": 1264
+ },
+ "TESTS_FAILED": [],
+ "TOWER_BASELINE_PARITY": "not re-run: no file under research/pytorch changed in this milestone; last measured parity is in receipt_r9a_r9b.json",
+ "BUNNYNET_EXACT_REFERENCE": "unchanged; the controller drives it only through its public transitions, admit and commit_answer",
+ "BUNNYNET_NUMERICAL_REFERENCE": "unchanged (R9C)",
+ "RALPH_INTEGRATION": {
+  "status": "IMPLEMENTED_STANDALONE (deterministic reference controller; no learned controller, no RALPH LM training)",
+  "shared_operator_phase_differential": {
+   "cases": {
+    "AE": 30,
+    "AG": 13,
+    "AJ": 10
+   },
+   "mismatches": 0,
+   "mutation_sensitivity": {
+    "reversed_outcome_order_detected": 3,
+    "zero_tie_tolerance_detected": 4
+   },
+   "compared_fields": "value, action, root Q values, node count (exact equality)"
+  },
+  "bn_c16_scenarios": {
+   "S1_informative_vs_relevant": {
+    "optimal_value": "9/10",
+    "optimal_root_action": "ACQUIRE(x1)",
+    "planning_nodes": 2,
+    "expected_value_by_policy": {
+     "no_acquisition": "0",
+     "fixed_order_1": "-1/10",
+     "uncertainty_only_1": "-1/10",
+     "task_value_greedy": "9/10",
+     "calibration_aware_1": "9/10",
+     "exact_dp": "9/10"
+    }
+   },
+   "S2_calibration_vs_correlated": {
+    "optimal_value": "9/10",
+    "optimal_root_action": "ACQUIRE(cal)",
+    "planning_nodes": 2,
+    "expected_value_by_policy": {
+     "no_acquisition": "0",
+     "fixed_order_1": "-1/20",
+     "uncertainty_only_1": "-1/20",
+     "task_value_greedy": "9/10",
+     "calibration_aware_1": "9/10",
+     "exact_dp": "9/10"
+    }
+   },
+   "S3_complementarity": {
+    "optimal_value": "17/20",
+    "optimal_root_action": "ACQUIRE(dup)",
+    "planning_nodes": 6,
+    "expected_value_by_policy": {
+     "no_acquisition": "0",
+     "fixed_order_2": "-3/20",
+     "uncertainty_only_2": "17/20",
+     "task_value_greedy": "0",
+     "calibration_aware_2": "17/20",
+     "exact_dp": "17/20"
+    }
+   },
+   "S4_abstention_vs_unsupported": {
+    "optimal_value": "0",
+    "optimal_root_action": "ABSTAIN",
+    "planning_nodes": 7,
+    "expected_value_by_policy": {
+     "no_acquisition": "0",
+     "fixed_order_3": "-3/10",
+     "uncertainty_only_3": "-3/10",
+     "task_value_greedy": "0",
+     "calibration_aware_3": "-3/10",
+     "exact_dp": "0"
+    }
+   },
+   "S5_stochastic_outcomes": {
+    "optimal_value": "17/20",
+    "optimal_root_action": "ACQUIRE(risky)",
+    "planning_nodes": 5,
+    "expected_value_by_policy": {
+     "no_acquisition": "0",
+     "fixed_order_2": "3/4",
+     "uncertainty_only_2": "3/4",
+     "task_value_greedy": "4/5",
+     "calibration_aware_2": "17/20",
+     "exact_dp": "17/20"
+    }
+   }
+  },
+  "bn_c15_interplay": "data-dependent stopping: FIXED_TIME refused for adaptive looks; Chebyshev union-schedule radius grows (no decision on the fixture: negative result); Gaussian union schedule decides after several looks with a float-verified claim label"
+ },
+ "TOWER_INTEGRATION": "NOT_YET (R9E/R9F)",
+ "PARAMETER_DELTA": 0,
+ "EXTERNAL_CLOCK_INVARIANCE": "not applicable in this milestone (no Tower coupling)",
+ "RESOURCE_BOUNDS": "planning node budget (decision.MAX_NODES = 20000, exhaustion reported as RESOURCE_EXHAUSTED with resource_limited=True); BunnyNet ResourcePolicy unchanged; optimal-plan nodes on S1..S5: 2, 2, 6, 7, 5",
+ "FULL_REPO_CI_WAITED_FOR": false,
+ "CLAIM_BOUNDARIES": [
+  "values are exact under the declared rewards, costs and success probabilities; model-relative if those are not calibrated",
+  "the exact recursion is optimal by construction under the declared model; baseline gaps are fixture-specific, not general rankings",
+  "uncertainty-only ranking is a heuristic under a declared Gaussian prior; entropy reduction is not task value; no optimal-EIG claim",
+  "design-determinedness is a property of the declared linear model with known covariances; fixed-time coverage at the single commit look additionally assumes acquisition failures independent of observation noise",
+  "misspecified assumptions can yield admitted but false claims (S2 control); misspecification is outside every guarantee",
+  "fixtures are synthetic and nonprospective; no empirical evaluation is claimed",
+  "planning cost grows exponentially with the number of candidates and is bounded only by the node budget"
+ ],
+ "REMAINING_BLOCKERS": [],
+ "NEXT_ACTION": "R9E Tower contract module (no ralph import), shadow observer, disabled-path parity (BN-C17), neural-score refusal (BN-C18), clock invariance (BN-C19), cost and scaling (BN-C20)",
+ "RUNNER_SECONDS": {
+  "bunnynet": 0.676,
+  "controller": 1.485
+ },
+ "PHASE_DIFFERENTIAL_SECONDS": 1.327,
+ "ENVIRONMENT": {
+  "python": "3.13.18",
+  "threads": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1"
+ },
+ "R9_SOURCE_SHA256": {
+  "research/ralph/BUNNYNET.md": "adb2f437f99a7c080e910ea847bbc7e73f9bb38852fcf0738743658900aea037",
+  "research/ralph/docs/CONTROLLER.md": "8e86224dd404491398c7b30ebacbac92e83e50d0905f57720e47b213353ec836",
+  "research/ralph/docs/MECHANISM_LEDGER.md": "b840858ba83a9e6fa0e3d7917a37b4825df9fa99beeddef8eb1a7c42f473b426",
+  "research/ralph/qualification/r9c_numerical_calibration.py": "b08364a6acd2d5d71102e51f36541233e164429e5ad8c6006f69b4578d465185",
+  "research/ralph/qualification/r9d_controller_matrix.py": "d012ac2b7a454877ca19e11e7d42e778b02418acc02b2a1c4f27ab3e86be0ba7",
+  "research/ralph/qualification/run_bunnynet.py": "9bcfe9969798f1062b315fc184898da6d62f6894dcd5c8466d22963b0cc77861",
+  "research/ralph/src/ralph/__init__.py": "b69458e08a7d5d3e7c1b81be04eda1e9fe992ebf9be94ec6d54b950835c4c922",
+  "research/ralph/src/ralph/bunnynet/NOTICE": "a821f08fe721673bbc3d6ce9033d81dbfad45a9e14dd118c21aacefd6eb0198a",
+  "research/ralph/src/ralph/bunnynet/README.md": "09f663cdf861cebe7e21f9ffa46a7a0322baddff9a28fe9396af69e58c633d60",
+  "research/ralph/src/ralph/bunnynet/__init__.py": "d52cf5768b84f2a01e36013ea0fdcad1dd73a539b099d2a5571c3a135c121434",
+  "research/ralph/src/ralph/bunnynet/contracts.py": "ac38b23777dfc9574a608fc41bed8d2bbe46888aa2510cdd4b1ea76a5c3a924a",
+  "research/ralph/src/ralph/bunnynet/estimators.py": "8ce0a266630b5fac3ed862ae95bb3a69d2bc7d703d00618a15414416ea780633",
+  "research/ralph/src/ralph/bunnynet/exact.py": "66e00f430c41e3b3595bec551c9bb4a59682810fa6c4002fdb4663e7733cd585",
+  "research/ralph/src/ralph/bunnynet/governor.py": "2df3617d5b0fe1a680144ce31f88ec47d83a8d69c4350e6523a559741bf093bb",
+  "research/ralph/src/ralph/bunnynet/identifiability.py": "ecc8d50f64dab7078bfe588a2b2b81415df6efb0039775d8a0319bfb7f54b859",
+  "research/ralph/src/ralph/bunnynet/numerical.py": "f772287b32f420633177ebafc86b6fd7db1cf42dfe649069bfd088b129be1388",
+  "research/ralph/src/ralph/bunnynet/provenance.py": "1a3c8fa37a2a9d5bed5a2f279628ef4eb2ef8b46892c1c6abcabb78f0b510a74",
+  "research/ralph/src/ralph/bunnynet/representation.py": "527630e6a743b78534bdbf9ae33a26281f46223c054128bb8e7a53d65912a71d",
+  "research/ralph/src/ralph/bunnynet/resources.py": "e9d06c941149eae6394cb015c84be9f10bbdcd3cfca29acbbde555e44557ed98",
+  "research/ralph/src/ralph/bunnynet/revision.py": "32211ee2ef15a7feafc3332ab8dd324d2d19cd3c423cb5b23b110cf9b7700631",
+  "research/ralph/src/ralph/bunnynet/sufficient_state.py": "c7b94f20bb05a8c87bebb1729f0bc3bae19cc340f731fc31b47538eac7d3189a",
+  "research/ralph/src/ralph/bunnynet/uncertainty.py": "d7aa81de8d4c52f225dc19dfaf26a9e04ab0f7ef53faecf6f04925f164e699e6",
+  "research/ralph/src/ralph/bunnynet/verification.py": "2b132f2d8820b8cf47ecb7dd45d0d6fa1084e882d15693bde6f889bca42697b0",
+  "research/ralph/src/ralph/contracts.py": "fc39e3372321faa3af801a41134e4fa4e42cbedcce2dfc6e312d4dbcaf7e7607",
+  "research/ralph/src/ralph/controller.py": "144310219480d14e64ddd6459b11225661cbf0409751b673ec1c3cb1f05e8f5c",
+  "research/ralph/src/ralph/decision.py": "9a5ade645e07f0f7f50db1f99f67a1755add0270b3cbb6bc11f90e267417d77a",
+  "research/ralph/src/ralph/evidence.py": "e49dc2756f75c08df436ef3a54c2833849fff7257b36d719e55d0f1c8e07cf52",
+  "research/ralph/src/ralph/scenarios.py": "8681eb118fd231230aecfcea0b9740bfecbc7a6e9bfdc535a361c88162f50e55",
+  "research/ralph/tests/bunnynet/bn_fixtures.py": "8dcde5850f73e8e99969b482e9e863374feb93e8d53a5eaf7340f138be9753d5",
+  "research/ralph/tests/bunnynet/test_bn_c01_model_validation.py": "b8630a8feecc5094ffeca2026afdca8b08c886e7890ff20dc04d29bef055a7ad",
+  "research/ralph/tests/bunnynet/test_bn_c02_blue.py": "028ad80f14d58e5f41412dcea5e3d8233fab0bb78503092e84e85125dc0325ec",
+  "research/ralph/tests/bunnynet/test_bn_c03_c04_nuisance.py": "f947fb1de004bea6085078baea7f867a0ad2126c5bbe538a38d6d19b39212e62",
+  "research/ralph/tests/bunnynet/test_bn_c05_compression.py": "0f3b3b64446995c6646d471a9afff325d0032fb0eafb666facdc4c6bee81b512",
+  "research/ralph/tests/bunnynet/test_bn_c06_c07_c08_representation.py": "c6f053770fccb4ea632f4de554995c4c1ebaa3d9e277aa9f8a8329aea21ed797",
+  "research/ralph/tests/bunnynet/test_bn_c09_revision.py": "bc26c8a0c107c24a433de48a66d26b53c909b325125671b8b7131d7602564eeb",
+  "research/ralph/tests/bunnynet/test_bn_c10_partitions.py": "981d07f1fece5f2ababb3e44c3274e283ac55a3c0ff68be072ed3c55e87b82d2",
+  "research/ralph/tests/bunnynet/test_bn_c11_quantization.py": "3b3b12a2753dea70f058bfe20a3191afd5d7fcc601c626cc47072a3d2f75556a",
+  "research/ralph/tests/bunnynet/test_bn_c12_transactions.py": "932b6257528386465a2785132d2b8d2bef3702c45017be8b526316c85de3b410",
+  "research/ralph/tests/bunnynet/test_bn_c13_resources.py": "5f3c63adca0840519fc9f7ee167ded0ff8a3db8ecffa1cd0454a9ea9e2e4dd5b",
+  "research/ralph/tests/bunnynet/test_bn_c14_numerical.py": "cc315b614c5582aff23866cfd20ced5fcad2be8c11b60ea3f131456871db1f4b",
+  "research/ralph/tests/bunnynet/test_bn_c14_streaming.py": "4d3baade5377f004555d5d939f1b69a71883764e55aa6748f34243f9d789ecf3",
+  "research/ralph/tests/bunnynet/test_bn_c15_sequential_uncertainty.py": "bda3ef4225af3f65ae1dfe2c3b99ca0f0fa776982296294223eb51e27272fd7d",
+  "research/ralph/tests/controller/phase_differential_check.py": "166366566ffae752729c5d74d56f0565a174e2711f030c9347d430c02e0144b7",
+  "research/ralph/tests/controller/test_bn_c16_acquisition.py": "ffb99655745f2135d2aa64939844c5b855f3bc86c75d91e9f4ab3fad5a70b819",
+  "research/ralph/tests/controller/test_decision_operator.py": "fa2ee8c0dd67b798e44289bd60e3f443e12c7aff153e20d0e64b5c48165d42c3",
+  "research/ralph/tests/controller/test_phase_differential.py": "068abd773f6516c233e5a922bf14aff67e903f04dbb16b74f0dbab09393e70e1"
+ }
+}
