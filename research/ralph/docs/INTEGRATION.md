@@ -5,6 +5,9 @@ Modules: `ralph.integration.tower_contract` (the read-only observation contract)
 `tests/integration/` (BN-C17 to BN-C20 and the import/call boundaries). Measurements:
 `qualification/r9e_cost_scaling.py`. Ledger references (§) are to [`MECHANISM_LEDGER.md`](MECHANISM_LEDGER.md).
 
+R9F, the bounded opt-in active coupling (RALPH retrieves typed evidence through `Session.select`), is documented
+separately in [`ACTIVE.md`](ACTIVE.md).
+
 ## 1. Ownership and direction of dependence
 
 * The Tower never imports RALPH: no module under `research/pytorch/src/elpis_tower` names `ralph`
@@ -240,7 +243,8 @@ Tower-only run gets `../pytorch/src` alone). Without torch it is skipped, and th
 * Parity is exact equality of digests on one small geometry with random weights and synthetic fixtures
   on CPU in fresh processes. It is evidence that the coupling does not perturb the Tower on these paths,
   not a proof for every geometry, device or input. Accelerator determinism was not tested.
-* Shadow mode is observation only. Nothing RALPH computes reaches the Tower in R9E.
+* Shadow mode is observation only. Nothing RALPH computes reaches the Tower in R9E. In R9F the only
+  thing RALPH sends the Tower is a `select` query ([`ACTIVE.md`](ACTIVE.md)).
 * `CALIBRATED_BY_DECLARATION` means declared, not validated. No calibration data exist for these
   random-weight Towers, and none is claimed.
 * The model binding identifies a revision inside one process; it does not certify weights.

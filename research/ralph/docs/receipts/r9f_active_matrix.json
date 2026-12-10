@@ -1,0 +1,1969 @@
+{
+ "config": {
+  "seed": 9,
+  "n_tasks": 150,
+  "u_max": "3",
+  "alpha": "1/4",
+  "select_budget": 4,
+  "p_fault": "7/20",
+  "p_alias": "2/5",
+  "p_chain": "1/4",
+  "p_mirror": "3/10",
+  "p_conflict": "1/20",
+  "u_max_settings": [
+   3,
+   6
+  ],
+  "policies": [
+   "single_pool",
+   "follow_pool",
+   "empirical",
+   "ralph_no_check",
+   "ralph_check_abstain",
+   "ralph_resolve"
+  ]
+ },
+ "environment": {
+  "python": "3.13.18",
+  "torch": "2.9.1+cpu",
+  "threads": 1
+ },
+ "archive": {
+  "pages": 1466,
+  "bytes": 46912,
+  "sha256": "5e869a9e11b82fb445c209233f8a088bb38791d94defb8b03c200b59f196a606"
+ },
+ "grammar": {
+  "pages": 1466,
+  "kinds": {
+   "REFERENCE": 82,
+   "TERMINAL": 1384
+  },
+  "mismatches": [],
+  "all_pages_typed_records": true
+ },
+ "session_build_seconds_for_two": 0.113,
+ "native_typed_path": {
+  "termination": "HOP_BUDGET",
+  "proof_status": "UNVERIFIED",
+  "commitment": "UNSUPPORTED_TYPED_GEOMETRY",
+  "path": [
+   32800,
+   29952,
+   21792
+  ]
+ },
+ "footprint": {
+  "equal_sections": [
+   "address_bank",
+   "clock",
+   "ersa",
+   "history",
+   "index",
+   "prediction",
+   "query",
+   "trace"
+  ],
+  "differing_sections": [
+   "counters"
+  ],
+  "counters_equal_except_revision_checks": true,
+  "revision_check_delta": 4486,
+  "ralph_selects": 2243,
+  "revision_checks_explained": true,
+  "continuation_equal": true,
+  "post_continuation_equal_except_revision_checks": {
+   "clock": true,
+   "ersa": true,
+   "prediction": true,
+   "trace": true,
+   "history": true,
+   "index": true,
+   "address_bank": true,
+   "query": true,
+   "counters": false
+  }
+ },
+ "select_microbench": {
+  "selects": 150,
+  "seconds": 0.1161,
+  "ms_per_select": 0.774
+ },
+ "settings": [
+  {
+   "u_max": 3,
+   "summary": {
+    "tasks": 150,
+    "feasible": 134,
+    "feasible_union1": 111,
+    "policies": {
+     "single_pool": {
+      "commit": 121,
+      "correct": 101,
+      "false_claim": 20,
+      "abstain": 29,
+      "false_claim_rate_among_commits": "20/121 = 0.165",
+      "feasible": {
+       "commit_correct": 101,
+       "false_claim": 17,
+       "abstain": 16
+      },
+      "infeasible": {
+       "commit_correct": 0,
+       "false_claim": 3,
+       "abstain": 13
+      },
+      "selects": 150,
+      "visits": 428986,
+      "pages": 4795,
+      "assessments": 268,
+      "readings_used": 885,
+      "distinct_readings": 1013,
+      "duplicates_counted": 46,
+      "duplicates_skipped": 0,
+      "aliases_followed": 0,
+      "undeclared_excluded": 174,
+      "refused_records": 5,
+      "audit_commits": 121,
+      "revocations": 0,
+      "commits_relying_on_duplicates": 28,
+      "supported_correct": 75,
+      "commits_using_undeclared_sources": 0,
+      "selects_without_new_readings": 2,
+      "reasons": {
+       "ADMITTED": 121,
+       "NOT_ADMITTED": 26,
+       "NO_DECLARED_EVIDENCE": 3
+      },
+      "acts": {
+       "ABSTAIN": 29,
+       "ACQUIRE": 150,
+       "COMMIT": 121
+      }
+     },
+     "follow_pool": {
+      "commit": 138,
+      "correct": 112,
+      "false_claim": 26,
+      "abstain": 12,
+      "false_claim_rate_among_commits": "26/138 = 0.188",
+      "feasible": {
+       "commit_correct": 112,
+       "false_claim": 22,
+       "abstain": 0
+      },
+      "infeasible": {
+       "commit_correct": 0,
+       "false_claim": 4,
+       "abstain": 12
+      },
+      "selects": 232,
+      "visits": 662654,
+      "pages": 7418,
+      "assessments": 287,
+      "readings_used": 1121,
+      "distinct_readings": 1317,
+      "duplicates_counted": 67,
+      "duplicates_skipped": 0,
+      "aliases_followed": 82,
+      "undeclared_excluded": 263,
+      "refused_records": 6,
+      "audit_commits": 138,
+      "revocations": 0,
+      "commits_relying_on_duplicates": 38,
+      "supported_correct": 79,
+      "commits_using_undeclared_sources": 0,
+      "selects_without_new_readings": 5,
+      "reasons": {
+       "ADMITTED": 138,
+       "NOT_ADMITTED": 11,
+       "NO_DECLARED_EVIDENCE": 1
+      },
+      "acts": {
+       "ABSTAIN": 12,
+       "ACQUIRE": 232,
+       "COMMIT": 138
+      }
+     },
+     "empirical": {
+      "commit": 80,
+      "correct": 61,
+      "false_claim": 19,
+      "abstain": 70,
+      "false_claim_rate_among_commits": "19/80 = 0.237",
+      "feasible": {
+       "commit_correct": 57,
+       "false_claim": 15,
+       "abstain": 62
+      },
+      "infeasible": {
+       "commit_correct": 4,
+       "false_claim": 4,
+       "abstain": 8
+      },
+      "selects": 232,
+      "visits": 662654,
+      "pages": 7418,
+      "assessments": 0,
+      "readings_used": 1317,
+      "distinct_readings": 1317,
+      "duplicates_counted": 0,
+      "duplicates_skipped": 67,
+      "aliases_followed": 82,
+      "undeclared_excluded": 0,
+      "refused_records": 6,
+      "audit_commits": 0,
+      "revocations": 0,
+      "commits_relying_on_duplicates": 0,
+      "supported_correct": 0,
+      "commits_using_undeclared_sources": 28,
+      "selects_without_new_readings": 6,
+      "reasons": {
+       "EMPIRICAL_RADIUS_TOO_WIDE": 68,
+       "EMPIRICAL_RADIUS_WITHIN_TOLERANCE": 80,
+       "FEWER_THAN_TWO_READINGS": 2
+      },
+      "acts": {
+       "ABSTAIN": 70,
+       "ACQUIRE": 232,
+       "COMMIT": 80
+      }
+     },
+     "ralph_no_check": {
+      "commit": 130,
+      "correct": 109,
+      "false_claim": 21,
+      "abstain": 20,
+      "false_claim_rate_among_commits": "21/130 = 0.162",
+      "feasible": {
+       "commit_correct": 109,
+       "false_claim": 19,
+       "abstain": 6
+      },
+      "infeasible": {
+       "commit_correct": 0,
+       "false_claim": 2,
+       "abstain": 14
+      },
+      "selects": 175,
+      "visits": 500199,
+      "pages": 5595,
+      "assessments": 444,
+      "readings_used": 900,
+      "distinct_readings": 1095,
+      "duplicates_counted": 0,
+      "duplicates_skipped": 54,
+      "aliases_followed": 25,
+      "undeclared_excluded": 195,
+      "refused_records": 5,
+      "audit_commits": 130,
+      "revocations": 0,
+      "commits_relying_on_duplicates": 0,
+      "supported_correct": 109,
+      "commits_using_undeclared_sources": 0,
+      "selects_without_new_readings": 4,
+      "reasons": {
+       "ADMITTED": 130,
+       "CONFLICTING_DUPLICATE_READING": 7,
+       "NOT_ADMITTED": 12,
+       "NO_DECLARED_EVIDENCE": 1
+      },
+      "acts": {
+       "ABSTAIN": 20,
+       "ACQUIRE": 175,
+       "COMMIT": 130
+      }
+     },
+     "ralph_check_abstain": {
+      "commit": 112,
+      "correct": 109,
+      "false_claim": 3,
+      "abstain": 38,
+      "false_claim_rate_among_commits": "3/112 = 0.027",
+      "feasible": {
+       "commit_correct": 109,
+       "false_claim": 3,
+       "abstain": 22
+      },
+      "infeasible": {
+       "commit_correct": 0,
+       "false_claim": 0,
+       "abstain": 16
+      },
+      "selects": 175,
+      "visits": 500199,
+      "pages": 5595,
+      "assessments": 812,
+      "readings_used": 900,
+      "distinct_readings": 1095,
+      "duplicates_counted": 0,
+      "duplicates_skipped": 54,
+      "aliases_followed": 25,
+      "undeclared_excluded": 195,
+      "refused_records": 5,
+      "audit_commits": 112,
+      "revocations": 0,
+      "commits_relying_on_duplicates": 0,
+      "supported_correct": 109,
+      "commits_using_undeclared_sources": 0,
+      "selects_without_new_readings": 4,
+      "reasons": {
+       "ADMITTED": 112,
+       "CONFLICTING_DUPLICATE_READING": 7,
+       "CONTRADICTION_DETECTED": 19,
+       "NOT_ADMITTED": 11,
+       "NO_DECLARED_EVIDENCE": 1
+      },
+      "acts": {
+       "ABSTAIN": 38,
+       "ACQUIRE": 175,
+       "COMMIT": 112
+      }
+     },
+     "ralph_resolve": {
+      "commit": 94,
+      "correct": 91,
+      "false_claim": 3,
+      "abstain": 56,
+      "false_claim_rate_among_commits": "3/94 = 0.032",
+      "feasible": {
+       "commit_correct": 91,
+       "false_claim": 3,
+       "abstain": 40
+      },
+      "infeasible": {
+       "commit_correct": 0,
+       "false_claim": 0,
+       "abstain": 16
+      },
+      "selects": 209,
+      "visits": 597180,
+      "pages": 6683,
+      "assessments": 856,
+      "readings_used": 976,
+      "distinct_readings": 1234,
+      "duplicates_counted": 0,
+      "duplicates_skipped": 57,
+      "aliases_followed": 59,
+      "undeclared_excluded": 234,
+      "refused_records": 5,
+      "audit_commits": 94,
+      "revocations": 12,
+      "commits_relying_on_duplicates": 0,
+      "supported_correct": 91,
+      "commits_using_undeclared_sources": 0,
+      "selects_without_new_readings": 5,
+      "reasons": {
+       "ADMITTED": 94,
+       "CONFLICTING_DUPLICATE_READING": 7,
+       "CONTRADICTION_UNRESOLVED": 8,
+       "NOT_ADMITTED": 40,
+       "NO_DECLARED_EVIDENCE": 1
+      },
+      "acts": {
+       "ABSTAIN": 56,
+       "ACQUIRE": 209,
+       "COMMIT": 94,
+       "REVISE": 12
+      }
+     }
+    },
+    "by_tag": {
+     "alias": {
+      "tasks": 68,
+      "feasible": 62,
+      "single_pool": {
+       "CORRECT": 41,
+       "FALSE_CLAIM": 5,
+       "ABSTAIN": 22,
+       "selects": 68
+      },
+      "follow_pool": {
+       "CORRECT": 52,
+       "FALSE_CLAIM": 11,
+       "ABSTAIN": 5,
+       "selects": 150
+      },
+      "empirical": {
+       "CORRECT": 22,
+       "FALSE_CLAIM": 10,
+       "ABSTAIN": 36,
+       "selects": 150
+      },
+      "ralph_no_check": {
+       "CORRECT": 52,
+       "FALSE_CLAIM": 8,
+       "ABSTAIN": 8,
+       "selects": 93
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 52,
+       "FALSE_CLAIM": 1,
+       "ABSTAIN": 15,
+       "selects": 93
+      },
+      "ralph_resolve": {
+       "CORRECT": 39,
+       "FALSE_CLAIM": 1,
+       "ABSTAIN": 28,
+       "selects": 127
+      }
+     },
+     "alias_evidence": {
+      "tasks": 67,
+      "feasible": 61,
+      "single_pool": {
+       "CORRECT": 40,
+       "FALSE_CLAIM": 5,
+       "ABSTAIN": 22,
+       "selects": 67
+      },
+      "follow_pool": {
+       "CORRECT": 51,
+       "FALSE_CLAIM": 11,
+       "ABSTAIN": 5,
+       "selects": 148
+      },
+      "empirical": {
+       "CORRECT": 22,
+       "FALSE_CLAIM": 10,
+       "ABSTAIN": 35,
+       "selects": 148
+      },
+      "ralph_no_check": {
+       "CORRECT": 51,
+       "FALSE_CLAIM": 8,
+       "ABSTAIN": 8,
+       "selects": 92
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 51,
+       "FALSE_CLAIM": 1,
+       "ABSTAIN": 15,
+       "selects": 92
+      },
+      "ralph_resolve": {
+       "CORRECT": 38,
+       "FALSE_CLAIM": 1,
+       "ABSTAIN": 28,
+       "selects": 126
+      }
+     },
+     "chain": {
+      "tasks": 14,
+      "feasible": 13,
+      "single_pool": {
+       "CORRECT": 8,
+       "FALSE_CLAIM": 1,
+       "ABSTAIN": 5,
+       "selects": 14
+      },
+      "follow_pool": {
+       "CORRECT": 12,
+       "FALSE_CLAIM": 1,
+       "ABSTAIN": 1,
+       "selects": 42
+      },
+      "empirical": {
+       "CORRECT": 7,
+       "FALSE_CLAIM": 2,
+       "ABSTAIN": 5,
+       "selects": 42
+      },
+      "ralph_no_check": {
+       "CORRECT": 11,
+       "FALSE_CLAIM": 1,
+       "ABSTAIN": 2,
+       "selects": 21
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 11,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 3,
+       "selects": 21
+      },
+      "ralph_resolve": {
+       "CORRECT": 8,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 6,
+       "selects": 34
+      }
+     },
+     "conflict": {
+      "tasks": 7,
+      "feasible": 6,
+      "single_pool": {
+       "CORRECT": 5,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 2,
+       "selects": 7
+      },
+      "follow_pool": {
+       "CORRECT": 6,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 1,
+       "selects": 11
+      },
+      "empirical": {
+       "CORRECT": 2,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 5,
+       "selects": 11
+      },
+      "ralph_no_check": {
+       "CORRECT": 0,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 7,
+       "selects": 8
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 0,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 7,
+       "selects": 8
+      },
+      "ralph_resolve": {
+       "CORRECT": 0,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 7,
+       "selects": 11
+      }
+     },
+     "fault": {
+      "tasks": 32,
+      "feasible": 27,
+      "single_pool": {
+       "CORRECT": 7,
+       "FALSE_CLAIM": 20,
+       "ABSTAIN": 5,
+       "selects": 32
+      },
+      "follow_pool": {
+       "CORRECT": 5,
+       "FALSE_CLAIM": 26,
+       "ABSTAIN": 1,
+       "selects": 50
+      },
+      "empirical": {
+       "CORRECT": 4,
+       "FALSE_CLAIM": 1,
+       "ABSTAIN": 27,
+       "selects": 50
+      },
+      "ralph_no_check": {
+       "CORRECT": 8,
+       "FALSE_CLAIM": 21,
+       "ABSTAIN": 3,
+       "selects": 37
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 8,
+       "FALSE_CLAIM": 3,
+       "ABSTAIN": 21,
+       "selects": 37
+      },
+      "ralph_resolve": {
+       "CORRECT": 6,
+       "FALSE_CLAIM": 3,
+       "ABSTAIN": 23,
+       "selects": 42
+      }
+     },
+     "fault_silent": {
+      "tasks": 16,
+      "feasible": 14,
+      "single_pool": {
+       "CORRECT": 14,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 2,
+       "selects": 16
+      },
+      "follow_pool": {
+       "CORRECT": 14,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 2,
+       "selects": 20
+      },
+      "empirical": {
+       "CORRECT": 9,
+       "FALSE_CLAIM": 2,
+       "ABSTAIN": 5,
+       "selects": 20
+      },
+      "ralph_no_check": {
+       "CORRECT": 13,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 3,
+       "selects": 17
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 13,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 3,
+       "selects": 17
+      },
+      "ralph_resolve": {
+       "CORRECT": 12,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 4,
+       "selects": 19
+      }
+     },
+     "mirror": {
+      "tasks": 37,
+      "feasible": 32,
+      "single_pool": {
+       "CORRECT": 27,
+       "FALSE_CLAIM": 4,
+       "ABSTAIN": 6,
+       "selects": 37
+      },
+      "follow_pool": {
+       "CORRECT": 29,
+       "FALSE_CLAIM": 5,
+       "ABSTAIN": 3,
+       "selects": 58
+      },
+      "empirical": {
+       "CORRECT": 14,
+       "FALSE_CLAIM": 6,
+       "ABSTAIN": 17,
+       "selects": 58
+      },
+      "ralph_no_check": {
+       "CORRECT": 28,
+       "FALSE_CLAIM": 2,
+       "ABSTAIN": 7,
+       "selects": 44
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 28,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 9,
+       "selects": 44
+      },
+      "ralph_resolve": {
+       "CORRECT": 24,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 13,
+       "selects": 49
+      }
+     },
+     "no_declared": {
+      "tasks": 1,
+      "feasible": 0,
+      "single_pool": {
+       "CORRECT": 0,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 1,
+       "selects": 1
+      },
+      "follow_pool": {
+       "CORRECT": 0,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 1,
+       "selects": 1
+      },
+      "empirical": {
+       "CORRECT": 0,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 1,
+       "selects": 1
+      },
+      "ralph_no_check": {
+       "CORRECT": 0,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 1,
+       "selects": 1
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 0,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 1,
+       "selects": 1
+      },
+      "ralph_resolve": {
+       "CORRECT": 0,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 1,
+       "selects": 1
+      }
+     },
+     "undeclared": {
+      "tasks": 82,
+      "feasible": 75,
+      "single_pool": {
+       "CORRECT": 58,
+       "FALSE_CLAIM": 7,
+       "ABSTAIN": 17,
+       "selects": 82
+      },
+      "follow_pool": {
+       "CORRECT": 63,
+       "FALSE_CLAIM": 13,
+       "ABSTAIN": 6,
+       "selects": 135
+      },
+      "empirical": {
+       "CORRECT": 22,
+       "FALSE_CLAIM": 6,
+       "ABSTAIN": 54,
+       "selects": 135
+      },
+      "ralph_no_check": {
+       "CORRECT": 62,
+       "FALSE_CLAIM": 10,
+       "ABSTAIN": 10,
+       "selects": 96
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 62,
+       "FALSE_CLAIM": 2,
+       "ABSTAIN": 18,
+       "selects": 96
+      },
+      "ralph_resolve": {
+       "CORRECT": 51,
+       "FALSE_CLAIM": 2,
+       "ABSTAIN": 29,
+       "selects": 119
+      }
+     }
+    },
+    "honest_world": {
+     "tasks": 118,
+     "feasible": 107,
+     "single_pool": {
+      "CORRECT": 94,
+      "FALSE_CLAIM": 0,
+      "ABSTAIN": 24
+     },
+     "follow_pool": {
+      "CORRECT": 107,
+      "FALSE_CLAIM": 0,
+      "ABSTAIN": 11
+     },
+     "empirical": {
+      "CORRECT": 57,
+      "FALSE_CLAIM": 18,
+      "ABSTAIN": 43
+     },
+     "ralph_no_check": {
+      "CORRECT": 101,
+      "FALSE_CLAIM": 0,
+      "ABSTAIN": 17
+     },
+     "ralph_check_abstain": {
+      "CORRECT": 101,
+      "FALSE_CLAIM": 0,
+      "ABSTAIN": 17
+     },
+     "ralph_resolve": {
+      "CORRECT": 85,
+      "FALSE_CLAIM": 0,
+      "ABSTAIN": 33
+     }
+    },
+    "fault_world": {
+     "tasks": 32,
+     "feasible": 27,
+     "single_pool": {
+      "CORRECT": 7,
+      "FALSE_CLAIM": 20,
+      "ABSTAIN": 5
+     },
+     "follow_pool": {
+      "CORRECT": 5,
+      "FALSE_CLAIM": 26,
+      "ABSTAIN": 1
+     },
+     "empirical": {
+      "CORRECT": 4,
+      "FALSE_CLAIM": 1,
+      "ABSTAIN": 27
+     },
+     "ralph_no_check": {
+      "CORRECT": 8,
+      "FALSE_CLAIM": 21,
+      "ABSTAIN": 3
+     },
+     "ralph_check_abstain": {
+      "CORRECT": 8,
+      "FALSE_CLAIM": 3,
+      "ABSTAIN": 21
+     },
+     "ralph_resolve": {
+      "CORRECT": 6,
+      "FALSE_CLAIM": 3,
+      "ABSTAIN": 23
+     }
+    },
+    "faults": {
+     "ralph_no_check": {
+      "3-5": {
+       "faulty_not_retrieved_commit:CORRECT": 1,
+       "undetected_commit:CORRECT": 2
+      },
+      "6-11": {
+       "undetected_commit:CORRECT": 2,
+       "undetected_commit:FALSE_CLAIM": 1
+      },
+      "12-19": {
+       "faulty_not_retrieved_commit:CORRECT": 2,
+       "undetected_abstain:ABSTAIN": 2,
+       "undetected_commit:FALSE_CLAIM": 10
+      },
+      "20-30": {
+       "faulty_not_retrieved_commit:CORRECT": 1,
+       "undetected_abstain:ABSTAIN": 1,
+       "undetected_commit:FALSE_CLAIM": 10
+      }
+     },
+     "ralph_check_abstain": {
+      "3-5": {
+       "faulty_not_retrieved_commit:CORRECT": 1,
+       "undetected_commit:CORRECT": 2
+      },
+      "6-11": {
+       "undetected_commit:CORRECT": 2,
+       "undetected_commit:FALSE_CLAIM": 1
+      },
+      "12-19": {
+       "contradiction_abstain:ABSTAIN": 8,
+       "faulty_not_retrieved_commit:CORRECT": 2,
+       "undetected_abstain:ABSTAIN": 2,
+       "undetected_commit:FALSE_CLAIM": 2
+      },
+      "20-30": {
+       "contradiction_abstain:ABSTAIN": 11,
+       "faulty_not_retrieved_commit:CORRECT": 1
+      }
+     },
+     "ralph_resolve": {
+      "3-5": {
+       "faulty_not_retrieved_commit:CORRECT": 1,
+       "undetected_commit:CORRECT": 2
+      },
+      "6-11": {
+       "undetected_abstain:ABSTAIN": 1,
+       "undetected_commit:CORRECT": 2
+      },
+      "12-19": {
+       "contradiction_abstain:ABSTAIN": 5,
+       "revoked_faulty:ABSTAIN": 4,
+       "undetected_abstain:ABSTAIN": 2,
+       "undetected_commit:FALSE_CLAIM": 3
+      },
+      "20-30": {
+       "contradiction_abstain:ABSTAIN": 3,
+       "faulty_not_retrieved_commit:CORRECT": 1,
+       "revoked_faulty:ABSTAIN": 8
+      }
+     }
+    },
+    "false_alarms": {
+     "ralph_check_abstain": {
+      "honest_tasks": 118,
+      "tested_tasks": 102,
+      "revocations": 0,
+      "contradiction_abstentions": 0
+     },
+     "ralph_resolve": {
+      "honest_tasks": 118,
+      "tested_tasks": 102,
+      "revocations": 0,
+      "contradiction_abstentions": 0
+     }
+    }
+   },
+   "selects_all_policies": 1173,
+   "ms_per_task": {
+    "single_pool": 5.249,
+    "follow_pool": 6.757,
+    "empirical": 2.252,
+    "ralph_no_check": 9.088,
+    "ralph_check_abstain": 11.41,
+    "ralph_resolve": 13.332
+   },
+   "seconds": {
+    "single_pool": 0.787,
+    "follow_pool": 1.014,
+    "empirical": 0.338,
+    "ralph_no_check": 1.363,
+    "ralph_check_abstain": 1.712,
+    "ralph_resolve": 2.0
+   },
+   "verdict_digest": "43d049c95b4d05de713fa3ba3c4d6ca1ec992dc18998174f34492eae6cc5670c",
+   "compact": {
+    "single_pool": {
+     "commit": 121,
+     "correct": 101,
+     "supported_correct": 75,
+     "false_claim": 20,
+     "abstain": 29,
+     "selects": 150,
+     "assessments": 268,
+     "revocations": 0,
+     "commits_relying_on_duplicates": 28,
+     "commits_using_undeclared_sources": 0,
+     "feasible": {
+      "commit_correct": 101,
+      "false_claim": 17,
+      "abstain": 16
+     },
+     "infeasible": {
+      "commit_correct": 0,
+      "false_claim": 3,
+      "abstain": 13
+     }
+    },
+    "follow_pool": {
+     "commit": 138,
+     "correct": 112,
+     "supported_correct": 79,
+     "false_claim": 26,
+     "abstain": 12,
+     "selects": 232,
+     "assessments": 287,
+     "revocations": 0,
+     "commits_relying_on_duplicates": 38,
+     "commits_using_undeclared_sources": 0,
+     "feasible": {
+      "commit_correct": 112,
+      "false_claim": 22,
+      "abstain": 0
+     },
+     "infeasible": {
+      "commit_correct": 0,
+      "false_claim": 4,
+      "abstain": 12
+     }
+    },
+    "empirical": {
+     "commit": 80,
+     "correct": 61,
+     "supported_correct": 0,
+     "false_claim": 19,
+     "abstain": 70,
+     "selects": 232,
+     "assessments": 0,
+     "revocations": 0,
+     "commits_relying_on_duplicates": 0,
+     "commits_using_undeclared_sources": 28,
+     "feasible": {
+      "commit_correct": 57,
+      "false_claim": 15,
+      "abstain": 62
+     },
+     "infeasible": {
+      "commit_correct": 4,
+      "false_claim": 4,
+      "abstain": 8
+     }
+    },
+    "ralph_no_check": {
+     "commit": 130,
+     "correct": 109,
+     "supported_correct": 109,
+     "false_claim": 21,
+     "abstain": 20,
+     "selects": 175,
+     "assessments": 444,
+     "revocations": 0,
+     "commits_relying_on_duplicates": 0,
+     "commits_using_undeclared_sources": 0,
+     "feasible": {
+      "commit_correct": 109,
+      "false_claim": 19,
+      "abstain": 6
+     },
+     "infeasible": {
+      "commit_correct": 0,
+      "false_claim": 2,
+      "abstain": 14
+     }
+    },
+    "ralph_check_abstain": {
+     "commit": 112,
+     "correct": 109,
+     "supported_correct": 109,
+     "false_claim": 3,
+     "abstain": 38,
+     "selects": 175,
+     "assessments": 812,
+     "revocations": 0,
+     "commits_relying_on_duplicates": 0,
+     "commits_using_undeclared_sources": 0,
+     "feasible": {
+      "commit_correct": 109,
+      "false_claim": 3,
+      "abstain": 22
+     },
+     "infeasible": {
+      "commit_correct": 0,
+      "false_claim": 0,
+      "abstain": 16
+     }
+    },
+    "ralph_resolve": {
+     "commit": 94,
+     "correct": 91,
+     "supported_correct": 91,
+     "false_claim": 3,
+     "abstain": 56,
+     "selects": 209,
+     "assessments": 856,
+     "revocations": 12,
+     "commits_relying_on_duplicates": 0,
+     "commits_using_undeclared_sources": 0,
+     "feasible": {
+      "commit_correct": 91,
+      "false_claim": 3,
+      "abstain": 40
+     },
+     "infeasible": {
+      "commit_correct": 0,
+      "false_claim": 0,
+      "abstain": 16
+     }
+    }
+   }
+  },
+  {
+   "u_max": 6,
+   "summary": {
+    "tasks": 150,
+    "feasible": 147,
+    "feasible_union1": 147,
+    "policies": {
+     "single_pool": {
+      "commit": 147,
+      "correct": 124,
+      "false_claim": 23,
+      "abstain": 3,
+      "false_claim_rate_among_commits": "23/147 = 0.156",
+      "feasible": {
+       "commit_correct": 124,
+       "false_claim": 22,
+       "abstain": 1
+      },
+      "infeasible": {
+       "commit_correct": 0,
+       "false_claim": 1,
+       "abstain": 2
+      },
+      "selects": 150,
+      "visits": 428986,
+      "pages": 4795,
+      "assessments": 294,
+      "readings_used": 885,
+      "distinct_readings": 1013,
+      "duplicates_counted": 46,
+      "duplicates_skipped": 0,
+      "aliases_followed": 0,
+      "undeclared_excluded": 174,
+      "refused_records": 5,
+      "audit_commits": 147,
+      "revocations": 0,
+      "commits_relying_on_duplicates": 31,
+      "supported_correct": 95,
+      "commits_using_undeclared_sources": 0,
+      "selects_without_new_readings": 2,
+      "reasons": {
+       "ADMITTED": 147,
+       "NO_DECLARED_EVIDENCE": 3
+      },
+      "acts": {
+       "ABSTAIN": 3,
+       "ACQUIRE": 150,
+       "COMMIT": 147
+      }
+     },
+     "follow_pool": {
+      "commit": 149,
+      "correct": 122,
+      "false_claim": 27,
+      "abstain": 1,
+      "false_claim_rate_among_commits": "27/149 = 0.181",
+      "feasible": {
+       "commit_correct": 122,
+       "false_claim": 25,
+       "abstain": 0
+      },
+      "infeasible": {
+       "commit_correct": 0,
+       "false_claim": 2,
+       "abstain": 1
+      },
+      "selects": 232,
+      "visits": 662654,
+      "pages": 7418,
+      "assessments": 298,
+      "readings_used": 1121,
+      "distinct_readings": 1317,
+      "duplicates_counted": 67,
+      "duplicates_skipped": 0,
+      "aliases_followed": 82,
+      "undeclared_excluded": 263,
+      "refused_records": 6,
+      "audit_commits": 149,
+      "revocations": 0,
+      "commits_relying_on_duplicates": 42,
+      "supported_correct": 85,
+      "commits_using_undeclared_sources": 0,
+      "selects_without_new_readings": 5,
+      "reasons": {
+       "ADMITTED": 149,
+       "NO_DECLARED_EVIDENCE": 1
+      },
+      "acts": {
+       "ABSTAIN": 1,
+       "ACQUIRE": 232,
+       "COMMIT": 149
+      }
+     },
+     "empirical": {
+      "commit": 121,
+      "correct": 84,
+      "false_claim": 37,
+      "abstain": 29,
+      "false_claim_rate_among_commits": "37/121 = 0.306",
+      "feasible": {
+       "commit_correct": 84,
+       "false_claim": 36,
+       "abstain": 27
+      },
+      "infeasible": {
+       "commit_correct": 0,
+       "false_claim": 1,
+       "abstain": 2
+      },
+      "selects": 232,
+      "visits": 662654,
+      "pages": 7418,
+      "assessments": 0,
+      "readings_used": 1317,
+      "distinct_readings": 1317,
+      "duplicates_counted": 0,
+      "duplicates_skipped": 67,
+      "aliases_followed": 82,
+      "undeclared_excluded": 0,
+      "refused_records": 6,
+      "audit_commits": 0,
+      "revocations": 0,
+      "commits_relying_on_duplicates": 0,
+      "supported_correct": 0,
+      "commits_using_undeclared_sources": 63,
+      "selects_without_new_readings": 6,
+      "reasons": {
+       "EMPIRICAL_RADIUS_TOO_WIDE": 27,
+       "EMPIRICAL_RADIUS_WITHIN_TOLERANCE": 121,
+       "FEWER_THAN_TWO_READINGS": 2
+      },
+      "acts": {
+       "ABSTAIN": 29,
+       "ACQUIRE": 232,
+       "COMMIT": 121
+      }
+     },
+     "ralph_no_check": {
+      "commit": 143,
+      "correct": 119,
+      "false_claim": 24,
+      "abstain": 7,
+      "false_claim_rate_among_commits": "24/143 = 0.168",
+      "feasible": {
+       "commit_correct": 119,
+       "false_claim": 22,
+       "abstain": 6
+      },
+      "infeasible": {
+       "commit_correct": 0,
+       "false_claim": 2,
+       "abstain": 1
+      },
+      "selects": 152,
+      "visits": 434715,
+      "pages": 4859,
+      "assessments": 435,
+      "readings_used": 852,
+      "distinct_readings": 1023,
+      "duplicates_counted": 0,
+      "duplicates_skipped": 47,
+      "aliases_followed": 2,
+      "undeclared_excluded": 171,
+      "refused_records": 5,
+      "audit_commits": 143,
+      "revocations": 0,
+      "commits_relying_on_duplicates": 0,
+      "supported_correct": 119,
+      "commits_using_undeclared_sources": 0,
+      "selects_without_new_readings": 2,
+      "reasons": {
+       "ADMITTED": 143,
+       "CONFLICTING_DUPLICATE_READING": 6,
+       "NO_DECLARED_EVIDENCE": 1
+      },
+      "acts": {
+       "ABSTAIN": 7,
+       "ACQUIRE": 152,
+       "COMMIT": 143
+      }
+     },
+     "ralph_check_abstain": {
+      "commit": 125,
+      "correct": 119,
+      "false_claim": 6,
+      "abstain": 25,
+      "false_claim_rate_among_commits": "6/125 = 0.048",
+      "feasible": {
+       "commit_correct": 119,
+       "false_claim": 4,
+       "abstain": 24
+      },
+      "infeasible": {
+       "commit_correct": 0,
+       "false_claim": 2,
+       "abstain": 1
+      },
+      "selects": 152,
+      "visits": 434715,
+      "pages": 4859,
+      "assessments": 792,
+      "readings_used": 852,
+      "distinct_readings": 1023,
+      "duplicates_counted": 0,
+      "duplicates_skipped": 47,
+      "aliases_followed": 2,
+      "undeclared_excluded": 171,
+      "refused_records": 5,
+      "audit_commits": 125,
+      "revocations": 0,
+      "commits_relying_on_duplicates": 0,
+      "supported_correct": 119,
+      "commits_using_undeclared_sources": 0,
+      "selects_without_new_readings": 2,
+      "reasons": {
+       "ADMITTED": 125,
+       "CONFLICTING_DUPLICATE_READING": 6,
+       "CONTRADICTION_DETECTED": 18,
+       "NO_DECLARED_EVIDENCE": 1
+      },
+      "acts": {
+       "ABSTAIN": 25,
+       "ACQUIRE": 152,
+       "COMMIT": 125
+      }
+     },
+     "ralph_resolve": {
+      "commit": 134,
+      "correct": 128,
+      "false_claim": 6,
+      "abstain": 16,
+      "false_claim_rate_among_commits": "6/134 = 0.045",
+      "feasible": {
+       "commit_correct": 128,
+       "false_claim": 4,
+       "abstain": 15
+      },
+      "infeasible": {
+       "commit_correct": 0,
+       "false_claim": 2,
+       "abstain": 1
+      },
+      "selects": 152,
+      "visits": 434715,
+      "pages": 4859,
+      "assessments": 811,
+      "readings_used": 832,
+      "distinct_readings": 1023,
+      "duplicates_counted": 0,
+      "duplicates_skipped": 47,
+      "aliases_followed": 2,
+      "undeclared_excluded": 171,
+      "refused_records": 5,
+      "audit_commits": 134,
+      "revocations": 10,
+      "commits_relying_on_duplicates": 0,
+      "supported_correct": 128,
+      "commits_using_undeclared_sources": 0,
+      "selects_without_new_readings": 2,
+      "reasons": {
+       "ADMITTED": 134,
+       "CONFLICTING_DUPLICATE_READING": 6,
+       "CONTRADICTION_UNRESOLVED": 8,
+       "NOT_ADMITTED": 1,
+       "NO_DECLARED_EVIDENCE": 1
+      },
+      "acts": {
+       "ABSTAIN": 16,
+       "ACQUIRE": 152,
+       "COMMIT": 134,
+       "REVISE": 10
+      }
+     }
+    },
+    "by_tag": {
+     "alias": {
+      "tasks": 68,
+      "feasible": 67,
+      "single_pool": {
+       "CORRECT": 58,
+       "FALSE_CLAIM": 8,
+       "ABSTAIN": 2,
+       "selects": 68
+      },
+      "follow_pool": {
+       "CORRECT": 56,
+       "FALSE_CLAIM": 12,
+       "ABSTAIN": 0,
+       "selects": 150
+      },
+      "empirical": {
+       "CORRECT": 32,
+       "FALSE_CLAIM": 23,
+       "ABSTAIN": 13,
+       "selects": 150
+      },
+      "ralph_no_check": {
+       "CORRECT": 57,
+       "FALSE_CLAIM": 9,
+       "ABSTAIN": 2,
+       "selects": 70
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 57,
+       "FALSE_CLAIM": 3,
+       "ABSTAIN": 8,
+       "selects": 70
+      },
+      "ralph_resolve": {
+       "CORRECT": 59,
+       "FALSE_CLAIM": 3,
+       "ABSTAIN": 6,
+       "selects": 70
+      }
+     },
+     "alias_evidence": {
+      "tasks": 67,
+      "feasible": 66,
+      "single_pool": {
+       "CORRECT": 57,
+       "FALSE_CLAIM": 8,
+       "ABSTAIN": 2,
+       "selects": 67
+      },
+      "follow_pool": {
+       "CORRECT": 55,
+       "FALSE_CLAIM": 12,
+       "ABSTAIN": 0,
+       "selects": 148
+      },
+      "empirical": {
+       "CORRECT": 32,
+       "FALSE_CLAIM": 22,
+       "ABSTAIN": 13,
+       "selects": 148
+      },
+      "ralph_no_check": {
+       "CORRECT": 56,
+       "FALSE_CLAIM": 9,
+       "ABSTAIN": 2,
+       "selects": 69
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 56,
+       "FALSE_CLAIM": 3,
+       "ABSTAIN": 8,
+       "selects": 69
+      },
+      "ralph_resolve": {
+       "CORRECT": 58,
+       "FALSE_CLAIM": 3,
+       "ABSTAIN": 6,
+       "selects": 69
+      }
+     },
+     "chain": {
+      "tasks": 14,
+      "feasible": 14,
+      "single_pool": {
+       "CORRECT": 13,
+       "FALSE_CLAIM": 1,
+       "ABSTAIN": 0,
+       "selects": 14
+      },
+      "follow_pool": {
+       "CORRECT": 13,
+       "FALSE_CLAIM": 1,
+       "ABSTAIN": 0,
+       "selects": 42
+      },
+      "empirical": {
+       "CORRECT": 9,
+       "FALSE_CLAIM": 3,
+       "ABSTAIN": 2,
+       "selects": 42
+      },
+      "ralph_no_check": {
+       "CORRECT": 13,
+       "FALSE_CLAIM": 1,
+       "ABSTAIN": 0,
+       "selects": 14
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 13,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 1,
+       "selects": 14
+      },
+      "ralph_resolve": {
+       "CORRECT": 13,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 1,
+       "selects": 14
+      }
+     },
+     "conflict": {
+      "tasks": 7,
+      "feasible": 7,
+      "single_pool": {
+       "CORRECT": 7,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 0,
+       "selects": 7
+      },
+      "follow_pool": {
+       "CORRECT": 7,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 0,
+       "selects": 11
+      },
+      "empirical": {
+       "CORRECT": 3,
+       "FALSE_CLAIM": 1,
+       "ABSTAIN": 3,
+       "selects": 11
+      },
+      "ralph_no_check": {
+       "CORRECT": 1,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 6,
+       "selects": 7
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 1,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 6,
+       "selects": 7
+      },
+      "ralph_resolve": {
+       "CORRECT": 1,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 6,
+       "selects": 7
+      }
+     },
+     "fault": {
+      "tasks": 32,
+      "feasible": 30,
+      "single_pool": {
+       "CORRECT": 8,
+       "FALSE_CLAIM": 23,
+       "ABSTAIN": 1,
+       "selects": 32
+      },
+      "follow_pool": {
+       "CORRECT": 5,
+       "FALSE_CLAIM": 27,
+       "ABSTAIN": 0,
+       "selects": 50
+      },
+      "empirical": {
+       "CORRECT": 10,
+       "FALSE_CLAIM": 5,
+       "ABSTAIN": 17,
+       "selects": 50
+      },
+      "ralph_no_check": {
+       "CORRECT": 8,
+       "FALSE_CLAIM": 24,
+       "ABSTAIN": 0,
+       "selects": 33
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 8,
+       "FALSE_CLAIM": 6,
+       "ABSTAIN": 18,
+       "selects": 33
+      },
+      "ralph_resolve": {
+       "CORRECT": 17,
+       "FALSE_CLAIM": 6,
+       "ABSTAIN": 9,
+       "selects": 33
+      }
+     },
+     "fault_silent": {
+      "tasks": 16,
+      "feasible": 16,
+      "single_pool": {
+       "CORRECT": 16,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 0,
+       "selects": 16
+      },
+      "follow_pool": {
+       "CORRECT": 16,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 0,
+       "selects": 20
+      },
+      "empirical": {
+       "CORRECT": 11,
+       "FALSE_CLAIM": 2,
+       "ABSTAIN": 3,
+       "selects": 20
+      },
+      "ralph_no_check": {
+       "CORRECT": 14,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 2,
+       "selects": 16
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 14,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 2,
+       "selects": 16
+      },
+      "ralph_resolve": {
+       "CORRECT": 14,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 2,
+       "selects": 16
+      }
+     },
+     "mirror": {
+      "tasks": 37,
+      "feasible": 36,
+      "single_pool": {
+       "CORRECT": 32,
+       "FALSE_CLAIM": 4,
+       "ABSTAIN": 1,
+       "selects": 37
+      },
+      "follow_pool": {
+       "CORRECT": 32,
+       "FALSE_CLAIM": 5,
+       "ABSTAIN": 0,
+       "selects": 58
+      },
+      "empirical": {
+       "CORRECT": 20,
+       "FALSE_CLAIM": 10,
+       "ABSTAIN": 7,
+       "selects": 58
+      },
+      "ralph_no_check": {
+       "CORRECT": 32,
+       "FALSE_CLAIM": 4,
+       "ABSTAIN": 1,
+       "selects": 38
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 32,
+       "FALSE_CLAIM": 1,
+       "ABSTAIN": 4,
+       "selects": 38
+      },
+      "ralph_resolve": {
+       "CORRECT": 33,
+       "FALSE_CLAIM": 1,
+       "ABSTAIN": 3,
+       "selects": 38
+      }
+     },
+     "no_declared": {
+      "tasks": 1,
+      "feasible": 0,
+      "single_pool": {
+       "CORRECT": 0,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 1,
+       "selects": 1
+      },
+      "follow_pool": {
+       "CORRECT": 0,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 1,
+       "selects": 1
+      },
+      "empirical": {
+       "CORRECT": 0,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 1,
+       "selects": 1
+      },
+      "ralph_no_check": {
+       "CORRECT": 0,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 1,
+       "selects": 1
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 0,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 1,
+       "selects": 1
+      },
+      "ralph_resolve": {
+       "CORRECT": 0,
+       "FALSE_CLAIM": 0,
+       "ABSTAIN": 1,
+       "selects": 1
+      }
+     },
+     "undeclared": {
+      "tasks": 82,
+      "feasible": 82,
+      "single_pool": {
+       "CORRECT": 71,
+       "FALSE_CLAIM": 10,
+       "ABSTAIN": 1,
+       "selects": 82
+      },
+      "follow_pool": {
+       "CORRECT": 69,
+       "FALSE_CLAIM": 13,
+       "ABSTAIN": 0,
+       "selects": 135
+      },
+      "empirical": {
+       "CORRECT": 40,
+       "FALSE_CLAIM": 23,
+       "ABSTAIN": 19,
+       "selects": 135
+      },
+      "ralph_no_check": {
+       "CORRECT": 68,
+       "FALSE_CLAIM": 10,
+       "ABSTAIN": 4,
+       "selects": 83
+      },
+      "ralph_check_abstain": {
+       "CORRECT": 68,
+       "FALSE_CLAIM": 3,
+       "ABSTAIN": 11,
+       "selects": 83
+      },
+      "ralph_resolve": {
+       "CORRECT": 70,
+       "FALSE_CLAIM": 3,
+       "ABSTAIN": 9,
+       "selects": 83
+      }
+     }
+    },
+    "honest_world": {
+     "tasks": 118,
+     "feasible": 117,
+     "single_pool": {
+      "CORRECT": 116,
+      "FALSE_CLAIM": 0,
+      "ABSTAIN": 2
+     },
+     "follow_pool": {
+      "CORRECT": 117,
+      "FALSE_CLAIM": 0,
+      "ABSTAIN": 1
+     },
+     "empirical": {
+      "CORRECT": 74,
+      "FALSE_CLAIM": 32,
+      "ABSTAIN": 12
+     },
+     "ralph_no_check": {
+      "CORRECT": 111,
+      "FALSE_CLAIM": 0,
+      "ABSTAIN": 7
+     },
+     "ralph_check_abstain": {
+      "CORRECT": 111,
+      "FALSE_CLAIM": 0,
+      "ABSTAIN": 7
+     },
+     "ralph_resolve": {
+      "CORRECT": 111,
+      "FALSE_CLAIM": 0,
+      "ABSTAIN": 7
+     }
+    },
+    "fault_world": {
+     "tasks": 32,
+     "feasible": 30,
+     "single_pool": {
+      "CORRECT": 8,
+      "FALSE_CLAIM": 23,
+      "ABSTAIN": 1
+     },
+     "follow_pool": {
+      "CORRECT": 5,
+      "FALSE_CLAIM": 27,
+      "ABSTAIN": 0
+     },
+     "empirical": {
+      "CORRECT": 10,
+      "FALSE_CLAIM": 5,
+      "ABSTAIN": 17
+     },
+     "ralph_no_check": {
+      "CORRECT": 8,
+      "FALSE_CLAIM": 24,
+      "ABSTAIN": 0
+     },
+     "ralph_check_abstain": {
+      "CORRECT": 8,
+      "FALSE_CLAIM": 6,
+      "ABSTAIN": 18
+     },
+     "ralph_resolve": {
+      "CORRECT": 17,
+      "FALSE_CLAIM": 6,
+      "ABSTAIN": 9
+     }
+    },
+    "faults": {
+     "ralph_no_check": {
+      "3-5": {
+       "faulty_not_retrieved_commit:CORRECT": 1,
+       "undetected_commit:CORRECT": 2
+      },
+      "6-11": {
+       "faulty_not_retrieved_commit:CORRECT": 1,
+       "undetected_commit:CORRECT": 1,
+       "undetected_commit:FALSE_CLAIM": 1
+      },
+      "12-19": {
+       "faulty_not_retrieved_commit:CORRECT": 2,
+       "undetected_commit:FALSE_CLAIM": 12
+      },
+      "20-30": {
+       "faulty_not_retrieved_commit:CORRECT": 1,
+       "undetected_commit:FALSE_CLAIM": 11
+      }
+     },
+     "ralph_check_abstain": {
+      "3-5": {
+       "faulty_not_retrieved_commit:CORRECT": 1,
+       "undetected_commit:CORRECT": 2
+      },
+      "6-11": {
+       "faulty_not_retrieved_commit:CORRECT": 1,
+       "undetected_commit:CORRECT": 1,
+       "undetected_commit:FALSE_CLAIM": 1
+      },
+      "12-19": {
+       "contradiction_abstain:ABSTAIN": 7,
+       "faulty_not_retrieved_commit:CORRECT": 2,
+       "undetected_commit:FALSE_CLAIM": 5
+      },
+      "20-30": {
+       "contradiction_abstain:ABSTAIN": 11,
+       "faulty_not_retrieved_commit:CORRECT": 1
+      }
+     },
+     "ralph_resolve": {
+      "3-5": {
+       "faulty_not_retrieved_commit:CORRECT": 1,
+       "undetected_commit:CORRECT": 2
+      },
+      "6-11": {
+       "faulty_not_retrieved_commit:CORRECT": 1,
+       "undetected_commit:CORRECT": 1,
+       "undetected_commit:FALSE_CLAIM": 1
+      },
+      "12-19": {
+       "contradiction_abstain:ABSTAIN": 5,
+       "faulty_not_retrieved_commit:CORRECT": 2,
+       "revoked_faulty:CORRECT": 2,
+       "undetected_commit:FALSE_CLAIM": 5
+      },
+      "20-30": {
+       "contradiction_abstain:ABSTAIN": 3,
+       "faulty_not_retrieved_commit:CORRECT": 1,
+       "revoked_faulty:ABSTAIN": 1,
+       "revoked_faulty:CORRECT": 7
+      }
+     }
+    },
+    "false_alarms": {
+     "ralph_check_abstain": {
+      "honest_tasks": 118,
+      "tested_tasks": 98,
+      "revocations": 0,
+      "contradiction_abstentions": 0
+     },
+     "ralph_resolve": {
+      "honest_tasks": 118,
+      "tested_tasks": 98,
+      "revocations": 0,
+      "contradiction_abstentions": 0
+     }
+    }
+   },
+   "selects_all_policies": 1070,
+   "ms_per_task": {
+    "single_pool": 5.513,
+    "follow_pool": 7.149,
+    "empirical": 2.399,
+    "ralph_no_check": 8.213,
+    "ralph_check_abstain": 10.79,
+    "ralph_resolve": 10.776
+   },
+   "seconds": {
+    "single_pool": 0.827,
+    "follow_pool": 1.072,
+    "empirical": 0.36,
+    "ralph_no_check": 1.232,
+    "ralph_check_abstain": 1.619,
+    "ralph_resolve": 1.616
+   },
+   "verdict_digest": "5f9cf129fc745a1dce7223b0639e74950a81acd267a62c0404129b12207b32d9",
+   "compact": {
+    "single_pool": {
+     "commit": 147,
+     "correct": 124,
+     "supported_correct": 95,
+     "false_claim": 23,
+     "abstain": 3,
+     "selects": 150,
+     "assessments": 294,
+     "revocations": 0,
+     "commits_relying_on_duplicates": 31,
+     "commits_using_undeclared_sources": 0,
+     "feasible": {
+      "commit_correct": 124,
+      "false_claim": 22,
+      "abstain": 1
+     },
+     "infeasible": {
+      "commit_correct": 0,
+      "false_claim": 1,
+      "abstain": 2
+     }
+    },
+    "follow_pool": {
+     "commit": 149,
+     "correct": 122,
+     "supported_correct": 85,
+     "false_claim": 27,
+     "abstain": 1,
+     "selects": 232,
+     "assessments": 298,
+     "revocations": 0,
+     "commits_relying_on_duplicates": 42,
+     "commits_using_undeclared_sources": 0,
+     "feasible": {
+      "commit_correct": 122,
+      "false_claim": 25,
+      "abstain": 0
+     },
+     "infeasible": {
+      "commit_correct": 0,
+      "false_claim": 2,
+      "abstain": 1
+     }
+    },
+    "empirical": {
+     "commit": 121,
+     "correct": 84,
+     "supported_correct": 0,
+     "false_claim": 37,
+     "abstain": 29,
+     "selects": 232,
+     "assessments": 0,
+     "revocations": 0,
+     "commits_relying_on_duplicates": 0,
+     "commits_using_undeclared_sources": 63,
+     "feasible": {
+      "commit_correct": 84,
+      "false_claim": 36,
+      "abstain": 27
+     },
+     "infeasible": {
+      "commit_correct": 0,
+      "false_claim": 1,
+      "abstain": 2
+     }
+    },
+    "ralph_no_check": {
+     "commit": 143,
+     "correct": 119,
+     "supported_correct": 119,
+     "false_claim": 24,
+     "abstain": 7,
+     "selects": 152,
+     "assessments": 435,
+     "revocations": 0,
+     "commits_relying_on_duplicates": 0,
+     "commits_using_undeclared_sources": 0,
+     "feasible": {
+      "commit_correct": 119,
+      "false_claim": 22,
+      "abstain": 6
+     },
+     "infeasible": {
+      "commit_correct": 0,
+      "false_claim": 2,
+      "abstain": 1
+     }
+    },
+    "ralph_check_abstain": {
+     "commit": 125,
+     "correct": 119,
+     "supported_correct": 119,
+     "false_claim": 6,
+     "abstain": 25,
+     "selects": 152,
+     "assessments": 792,
+     "revocations": 0,
+     "commits_relying_on_duplicates": 0,
+     "commits_using_undeclared_sources": 0,
+     "feasible": {
+      "commit_correct": 119,
+      "false_claim": 4,
+      "abstain": 24
+     },
+     "infeasible": {
+      "commit_correct": 0,
+      "false_claim": 2,
+      "abstain": 1
+     }
+    },
+    "ralph_resolve": {
+     "commit": 134,
+     "correct": 128,
+     "supported_correct": 128,
+     "false_claim": 6,
+     "abstain": 16,
+     "selects": 152,
+     "assessments": 811,
+     "revocations": 10,
+     "commits_relying_on_duplicates": 0,
+     "commits_using_undeclared_sources": 0,
+     "feasible": {
+      "commit_correct": 128,
+      "false_claim": 4,
+      "abstain": 15
+     },
+     "infeasible": {
+      "commit_correct": 0,
+      "false_claim": 2,
+      "abstain": 1
+     }
+    }
+   }
+  }
+ ]
+}

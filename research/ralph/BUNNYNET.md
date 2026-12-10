@@ -77,7 +77,7 @@ are validated. **No regularization is ever added**; a singular covariance is an
   (the actual canonical serialization), rational bit size, transient bits, operations, square-root
   refinements. Exhaustion is `RESOURCE_EXHAUSTED`, never infeasibility.
 
-## 4. Qualification matrix (exact reference R9B, numerical backend R9C, controller R9D, Tower coupling R9E)
+## 4. Qualification matrix (exact reference R9B, numerical backend R9C, controller R9D, Tower coupling R9E and R9F)
 
 Run from `research/ralph`:
 
@@ -114,7 +114,10 @@ The integration suite starts the Tower parity probe in fresh processes with an e
 | BN-C18 | `tests/integration/test_bn_c18_neural_scores.py` | Neural scores and pseudo-calibrations (flags, status strings, digests, provenance objects) refused; a declared calibration needs a bias bound and a justification and yields only `CALIBRATED_BY_DECLARATION`; the declared bias enters the radius exactly; an overconfident declaration admits a false claim (miscalibration is not detected) and the neural source stays revocable |
 | BN-C19 | `tests/integration/test_bn_c17_c19_tower_parity.py` | External clock invariance: 1, 3 and 8 reasoning hops give identical token clocks; RALPH planning and admission between cycles move the clock 0 times; observation is checked before and after |
 | BN-C20 | `tests/integration/test_bn_c20_cost_scaling.py`, `qualification/r9e_cost_scaling.py` | Measured state bytes, partition growth, arithmetic operations, transient memory, planner nodes up to the node bound and observer overhead; deterministic size and cost properties are pinned, timings are reported only. Details: [`docs/INTEGRATION.md`](docs/INTEGRATION.md) |
-| R9E boundaries | `tests/integration/test_integration_boundaries.py` | The Tower never imports RALPH; RALPH never imports torch or the Tower; the shadow contract calls no Session method; no `sys.path` changes |
+| R9E boundaries | `tests/integration/test_integration_boundaries.py` | The Tower never imports RALPH; RALPH never imports torch or the Tower; the shadow contract calls no Session method; the R9F coupling calls `Session.select` only, in one place; no `sys.path` changes |
+| R9F mechanisms | `tests/integration/test_r9f_active.py` | Retriever contract (complete archived pages only, clock checked, budget, nothing but `select` touched); declared record grammar and source declarations; every policy on alias, duplicate, conflicting-copy, undeclared-source, contradiction and budget cases; the exact Bonferroni test boundary and adjudication; value-blind retrieval; R9D action records; negative case: the union schedule costs feasible answers |
+| R9F suite | `tests/integration/test_r9f_bench.py` | Seeded suite determinism; pages equal the generated records; the generator honours declarations except the faulty source; oracle and scoring; every policy's contract on 40 tasks |
+| R9F on the Tower | `tests/integration/test_r9f_tower_matrix.py`, `qualification/r9f_active_matrix.py` | The fixture reproduces Tower retrieval for all 232 suite queries; a real Session used by RALPH equals its untouched twin in every owned section, `revision_checks` differs by 2 per select, and the same continuation is identical; outcomes against an oracle on 150 tasks at two tolerances, including the negative results. Details: [`docs/ACTIVE.md`](docs/ACTIVE.md) |
 
 ### Numerical backend measurements (R9C)
 
@@ -157,6 +160,29 @@ through an adapter that refuses them without a declared calibration. Measured: i
 with RALPH absent, idle or observing; identical token clocks for 1, 3 and 8 reasoning hops; observation
 costs 0.7 % to 2.3 % of a decode cycle on the test geometry. See [`docs/INTEGRATION.md`](docs/INTEGRATION.md).
 
+### Bounded active coupling (R9F)
+
+R9F permits one controller action against the Tower, `Session.select`, through a RALPH-side
+retriever that checks the clock on every call and reads only complete archived pages of a declared
+typed grammar. On a seeded 150-task synthetic suite over a real random-weight Session:
+
+* RALPH's deduplicated, declared-only evidence gave the most supported correct commits (109 against
+  79 for alias-following pooling at u_max = 3) with 25 % fewer selects.
+* Checking source consistency cut false claims on faulty tasks from 21 to 3.
+* No certified policy made a false claim when every declaration held, against 18 and 32 for an
+  empirical heuristic.
+
+The negative results are reported in full:
+
+* resolving a contradiction by revocation costs coverage under the union schedule and loses to
+  plain abstention at the tighter tolerance;
+* moderate faults (6 to 19) can go undetected and then produce false claims;
+* abstentions on feasible tasks rise;
+* RALPH spends more computation per task.
+
+The Session used by RALPH stayed equal to an untouched twin except for `revision_checks`, which
+differed by exactly 2 per select. See [`docs/ACTIVE.md`](docs/ACTIVE.md).
+
 ## 5. Claim boundaries
 
 * The exact results hold on the instances that are checked. They are not machine-checked proofs.
@@ -177,3 +203,7 @@ costs 0.7 % to 2.3 % of a decode cycle on the test geometry. See [`docs/INTEGRAT
   It is evidence of non-interference on those paths, not a proof for every geometry or device.
 * The canonical BunnyNet state keeps one provenance entry per block for revocation and audit, so it
   grows with the number of blocks even though the statistical core does not (BN-C20).
+* R9F outcomes come from one seeded synthetic world in which honest declarations are correct and
+  conservative and at most one source violates its declaration, by construction. Source
+  declarations and the adjudication assumption are inputs that nothing here tests. Undetected
+  violations produce false claims.

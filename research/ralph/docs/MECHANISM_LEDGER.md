@@ -78,6 +78,10 @@ Abbreviations: **I/O**: input/output contract. **State**: the kind of state and 
 - **State / Clock**: read-only with respect to the context. It asserts `before == self._stamp()` ("read-only context") and
   does not advance the clock. It calls `check()` twice, and `check()` increments the diagnostic counter `revision_checks`.
 - **Rel**: the one permitted acquisition action for RALPH inside a Tower session (R9F). It reads owned bytes and never mutates context.
+- **Records**: each record is `(address, tokens[max(origin, address - 2) : min(address + 32, position)])`, so two tokens of
+  left context, clipped at the origin. HARP also scores the unsealed tail (the active user turn), so records can lie
+  outside the archived evidence `[raw.oldest, evidence_end)`. R9F's `TowerRetriever` refuses those records and any
+  incomplete page; in the R9F matrix this was the typed query's own tail page, 5 to 6 records per policy over 150 tasks.
 
 ### 2.7 HARP `Index` (`components/harp/__init__.py:7`)
 - **I/O**: `append(x, initial=False)` maintains trigram postings. `select(query, tail, oldest, ...)` ranks regions.
@@ -170,3 +174,7 @@ linear-Gaussian setting.
    `research/PYTORCH_RALPH_SHA256.txt`. R9E therefore adds no Tower-side module: the observation contract is RALPH-side
    and duck-typed (`research/ralph/src/ralph/integration/tower_contract.py`), and an observer must not call `check()`
    either, because that changes `revision_checks`. Results: [`INTEGRATION.md`](INTEGRATION.md).
+8. R9F enables item 3 and nothing else: `ralph.integration.tower_active.TowerRetriever` is the only caller of a Session
+   method in RALPH (a static test enforces it). A used Session and its untouched twin stay equal in every owned section,
+   `revision_checks` differs by exactly 2 per select, and the same continuation gives identical outputs afterwards.
+   Results: [`ACTIVE.md`](ACTIVE.md).
