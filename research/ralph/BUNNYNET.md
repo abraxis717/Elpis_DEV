@@ -118,6 +118,7 @@ The integration suite starts the Tower parity probe in fresh processes with an e
 | R9F mechanisms | `tests/integration/test_r9f_active.py` | Retriever contract (complete archived pages only, clock checked, budget, nothing but `select` touched); declared record grammar and source declarations; every policy on alias, duplicate, conflicting-copy, undeclared-source, contradiction and budget cases; the exact Bonferroni test boundary and adjudication; value-blind retrieval; R9D action records; negative case: the union schedule costs feasible answers |
 | R9F suite | `tests/integration/test_r9f_bench.py` | Seeded suite determinism; pages equal the generated records; the generator honours declarations except the faulty source; oracle and scoring; every policy's contract on 40 tasks |
 | R9F on the Tower | `tests/integration/test_r9f_tower_matrix.py`, `qualification/r9f_active_matrix.py` | The fixture reproduces Tower retrieval for all 232 suite queries; a real Session used by RALPH equals its untouched twin in every owned section, `revision_checks` differs by 2 per select, and the same continuation is identical; outcomes against an oracle on 150 tasks at two tolerances, including the negative results. Details: [`docs/ACTIVE.md`](docs/ACTIVE.md) |
+| R9F replication | `tests/integration/test_r9f_replication.py`, `qualification/r9f_replication.py` | The unchanged matrix on 20 further seeds fixed in advance: every seed passes the grammar, footprint and continuation checks; the aggregate equals an independent recomputation from the per-seed outputs (tested on two seeds); where it disagrees with seed 9, `docs/ACTIVE.md` reports both |
 
 ### Numerical backend measurements (R9C)
 
@@ -164,21 +165,29 @@ costs 0.7 % to 2.3 % of a decode cycle on the test geometry. See [`docs/INTEGRAT
 
 R9F permits one controller action against the Tower, `Session.select`, through a RALPH-side
 retriever that checks the clock on every call and reads only complete archived pages of a declared
-typed grammar. On a seeded 150-task synthetic suite over a real random-weight Session:
+typed grammar. It was measured on a seeded 150-task synthetic suite (seed 9) over a real
+random-weight Session, then replicated on 20 further seeds fixed in advance. The replication
+results:
 
-* RALPH's deduplicated, declared-only evidence gave the most supported correct commits (109 against
-  79 for alias-following pooling at u_max = 3) with 25 % fewer selects.
-* Checking source consistency cut false claims on faulty tasks from 21 to 3.
-* No certified policy made a false claim when every declaration held, against 18 and 32 for an
-  empirical heuristic.
+* RALPH's deduplicated, declared-only evidence gave the most supported correct commits in every
+  seed, for example 2,150 against at most 1,439 at u_max = 3. It used 24 % fewer selects than
+  alias-following pooling.
+* Checking source consistency cut false claims on faulty tasks by about two thirds in every seed
+  (582 to 200 at u_max = 3). Seed 9's 21 to 3 was a favourable draw.
+* When every declaration held, the RALPH variants made 1, 1 and 0 false claims in 2,236 tasks
+  per tolerance. The one case is a chance miss within the per-task bound. An empirical heuristic
+  made 386 and 663.
 
 The negative results are reported in full:
 
-* resolving a contradiction by revocation costs coverage under the union schedule and loses to
-  plain abstention at the tighter tolerance;
-* moderate faults (6 to 19) can go undetected and then produce false claims;
-* abstentions on feasible tasks rise;
-* RALPH spends more computation per task.
+* Resolving a contradiction by revocation costs coverage under the union schedule. At u_max = 3
+  every revocation still ended in abstention, and resolution lost to plain abstention in every
+  seed. It won in every seed at u_max = 6.
+* Faults of 3 to 11 were never or rarely detected. Even with checking, 26 % and 28 % of faulty
+  tasks still ended in a false claim.
+* Abstentions on feasible tasks rise.
+* RALPH spends 1.5 to 3.1 times the pooling policies' BunnyNet evaluations.
+* On raw correct commits, ignoring whether the certificate is supported, pooling usually led.
 
 The Session used by RALPH stayed equal to an untouched twin except for `revision_checks`, which
 differed by exactly 2 per select. See [`docs/ACTIVE.md`](docs/ACTIVE.md).
@@ -203,7 +212,8 @@ differed by exactly 2 per select. See [`docs/ACTIVE.md`](docs/ACTIVE.md).
   It is evidence of non-interference on those paths, not a proof for every geometry or device.
 * The canonical BunnyNet state keeps one provenance entry per block for revocation and audit, so it
   grows with the number of blocks even though the statistical core does not (BN-C20).
-* R9F outcomes come from one seeded synthetic world in which honest declarations are correct and
-  conservative and at most one source violates its declaration, by construction. Source
+* R9F outcomes come from one synthetic generator (seed 9 and 20 replication seeds). In it honest
+  declarations are correct and conservative, and at most one source violates its declaration, by
+  construction. Source
   declarations and the adjudication assumption are inputs that nothing here tests. Undetected
   violations produce false claims.

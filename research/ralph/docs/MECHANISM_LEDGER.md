@@ -177,4 +177,4 @@ linear-Gaussian setting.
 8. R9F enables item 3 and nothing else: `ralph.integration.tower_active.TowerRetriever` is the only caller of a Session
    method in RALPH (a static test enforces it). A used Session and its untouched twin stay equal in every owned section,
    `revision_checks` differs by exactly 2 per select, and the same continuation gives identical outputs afterwards.
-   Results: [`ACTIVE.md`](ACTIVE.md).
+   The 20-seed replication repeats these checks on 20 further archives (43,961 selects). Results: [`ACTIVE.md`](ACTIVE.md).
