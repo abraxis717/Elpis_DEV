@@ -75,7 +75,8 @@ Abbreviations: **I/O**: input/output contract. **State**: the kind of state and 
 - **I/O**: takes a query of 3 to 256 tokens. Returns `(ids, visits, records)` from the HARP trigram index
   (`components/harp/__init__.py:36`, `select_regions:67`), at most `LIMIT = 32` records of `PAGE = 32` tokens
   (`interfaces/candidates.py`).
-- **State / Clock**: read-only. It asserts `before == self._stamp()` ("read-only context") and does not advance the clock.
+- **State / Clock**: read-only with respect to the context. It asserts `before == self._stamp()` ("read-only context") and
+  does not advance the clock. It calls `check()` twice, and `check()` increments the diagnostic counter `revision_checks`.
 - **Rel**: the one permitted acquisition action for RALPH inside a Tower session (R9F). It reads owned bytes and never mutates context.
 
 ### 2.7 HARP `Index` (`components/harp/__init__.py:7`)
@@ -108,7 +109,8 @@ Abbreviations: **I/O**: input/output contract. **State**: the kind of state and 
 
 ### 2.13 Runtime snapshot and revision
 - `interfaces/snapshot_contract.py` (`Snapshot`, `certificate`, `resolve`). `runtime/revision.py:model_revision(model)`
-  gives a model identity tuple. R9E binds shadow observations to it.
+  gives a model identity tuple. R9E binds each shadow record to the SHA-256 of `session.rev`, the tuple the Session took
+  at construction. The tuple holds object ids and storage pointers: an identity within one process, not a weight certificate.
 
 ### 2.14 R72 `UnifiedTower` (`architectures/experimental/r72/unified.py:21`)
 - `reason(z, s, bank, hops, *, write=True, ..., commit=True, ...)` writes ERSA cells (`ReasoningState`) **without
@@ -156,10 +158,15 @@ linear-Gaussian setting.
 
 1. RALPH is never passed as the APRA `control` callback (2.2, 2.5).
 2. Shadow observation reads `Session.trace` after the Session cycle returns. It copies tensors to plain Python and never holds references (2.4, 2.12).
-3. The only active acquisition action inside a Session is `Session.select`, which is read-only and does not advance the clock (2.6).
+3. The only active acquisition action inside a Session is `Session.select`, which is read-only with respect to the context and
+   does not advance the clock; it does increment `revision_checks` (2.6).
 4. Neural scores (2.2, 2.8) reach BunnyNet only through an explicit adapter, which marks them uncertified unless a
    declared calibration exists. Without one, BunnyNet refuses them (BN-C18).
 5. No module under `elpis_tower` imports `ralph`. `smoke_r3.py` imports every `elpis_tower` submodule
    (`pkgutil.walk_packages`), so any interface module there must stand alone.
 6. Disabled-path invariance covers parameters, names, `state_dict` keys, outputs, gradients, recurrent states, the clock,
    commitment semantics and checkpoints (BN-C17).
+7. `research/pytorch/SOURCE_SHA256.json` pins every Tower source file and is itself pinned in
+   `research/PYTORCH_RALPH_SHA256.txt`. R9E therefore adds no Tower-side module: the observation contract is RALPH-side
+   and duck-typed (`research/ralph/src/ralph/integration/tower_contract.py`), and an observer must not call `check()`
+   either, because that changes `revision_checks`. Results: [`INTEGRATION.md`](INTEGRATION.md).

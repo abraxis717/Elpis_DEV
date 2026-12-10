@@ -77,14 +77,18 @@ are validated. **No regularization is ever added**; a singular covariance is an
   (the actual canonical serialization), rational bit size, transient bits, operations, square-root
   refinements. Exhaustion is `RESOURCE_EXHAUSTED`, never infeasibility.
 
-## 4. Qualification matrix (exact reference R9B, numerical backend R9C, controller R9D)
+## 4. Qualification matrix (exact reference R9B, numerical backend R9C, controller R9D, Tower coupling R9E)
 
 Run from `research/ralph`:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -B -m unittest discover -s tests/bunnynet -p 'test_*.py'
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -B -m unittest discover -s tests/controller -p 'test_*.py'
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -B -m unittest discover -s tests/integration -p 'test_*.py'
 ```
+
+The integration suite starts the Tower parity probe in fresh processes with an explicit
+`PYTHONPATH` that adds `../pytorch/src`; without torch those tests are skipped.
 
 | ID | Suite | Content |
 |---|---|---|
@@ -106,6 +110,11 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -B -m unittest discover -s tests
 | BN-C15 | `test_bn_c15_sequential_uncertainty.py` | Sign condition, two-root test, coverage scopes, union schedule (Chebyshev radius grows: negative result) |
 | BN-C16 | `tests/controller/test_bn_c16_acquisition.py` | Acquisition over BunnyNet with an explicit outcome model: informative ≠ relevant, calibration beats a correlated read, complementarity, abstention beats an unsupported commitment; exact optimality gaps of the baselines; COMMIT only through BunnyNet; data-dependent stopping needs the union schedule (BN-C15 interplay). Details: [`docs/CONTROLLER.md`](docs/CONTROLLER.md) |
 | R9D operator | `tests/controller/test_decision_operator.py`, `test_phase_differential.py` | The shared Bellman operator; bit-for-bit agreement with the frozen AE, AG and AJ planners |
+| BN-C17 | `tests/integration/test_bn_c17_c19_tower_parity.py` | Tower disabled-path parity: RALPH absent from the path, imported but idle, shadow, sparse shadow. One combined digest over parameters, names, `state_dict`, every cycle's logits, trace, ERSA state, clock and counters, typed commitments (including `VERIFIED_COMMIT`), a joint training step's gradients, the checkpoint bytes and the model revision; equal in all modes; two deliberate contract violations are detected |
+| BN-C18 | `tests/integration/test_bn_c18_neural_scores.py` | Neural scores and pseudo-calibrations (flags, status strings, digests, provenance objects) refused; a declared calibration needs a bias bound and a justification and yields only `CALIBRATED_BY_DECLARATION`; the declared bias enters the radius exactly; an overconfident declaration admits a false claim (miscalibration is not detected) and the neural source stays revocable |
+| BN-C19 | `tests/integration/test_bn_c17_c19_tower_parity.py` | External clock invariance: 1, 3 and 8 reasoning hops give identical token clocks; RALPH planning and admission between cycles move the clock 0 times; observation is checked before and after |
+| BN-C20 | `tests/integration/test_bn_c20_cost_scaling.py`, `qualification/r9e_cost_scaling.py` | Measured state bytes, partition growth, arithmetic operations, transient memory, planner nodes up to the node bound and observer overhead; deterministic size and cost properties are pinned, timings are reported only. Details: [`docs/INTEGRATION.md`](docs/INTEGRATION.md) |
+| R9E boundaries | `tests/integration/test_integration_boundaries.py` | The Tower never imports RALPH; RALPH never imports torch or the Tower; the shadow contract calls no Session method; no `sys.path` changes |
 
 ### Numerical backend measurements (R9C)
 
@@ -137,6 +146,17 @@ Growth is slow here because the denominators come from a small fixed set; it is 
 At d = 2 the exact updates were not much slower than the float updates (wall clock 0.029 s versus 0.017 s for 300 blocks), so no speed
 advantage is claimed. The float backend's purpose is bounded memory and a stable factorization.
 
+### Relation to the PyTorch Tower (R9E)
+
+The Tower owns representation, retrieval, recurrence and token context; BunnyNet owns the inference
+state; RALPH decides. In R9E they meet only in shadow mode: after a Session cycle returns, a
+RALPH-side, duck-typed contract copies the trace, the clock and a binding to the model revision into
+plain Python. No file under `research/pytorch` changed (its source manifest is publication-pinned),
+the Tower does not import RALPH, and RALPH does not import torch. Neural scores reach BunnyNet only
+through an adapter that refuses them without a declared calibration. Measured: identical Tower digests
+with RALPH absent, idle or observing; identical token clocks for 1, 3 and 8 reasoning hops; observation
+costs 0.7 % to 2.3 % of a decode cycle on the test geometry. See [`docs/INTEGRATION.md`](docs/INTEGRATION.md).
+
 ## 5. Claim boundaries
 
 * The exact results hold on the instances that are checked. They are not machine-checked proofs.
@@ -150,4 +170,10 @@ advantage is claimed. The float backend's purpose is bounded memory and a stable
 * BunnyNet certificates are statistical admissions under declared assumptions. They are not
   Tower proof-kernel certificates, and no mapping between the two exists.
 * Neural scores are not statistical evidence. They enter only through an explicit adapter that
-  refuses them unless a declared calibration exists.
+  refuses them unless a declared calibration exists. `CALIBRATED_BY_DECLARATION` means declared, not
+  validated: a miscalibrated declaration yields admitted claims that can be false (BN-C18), and a
+  caller who builds evidence blocks directly bypasses the adapter.
+* Tower parity is exact digest equality on one small random-weight geometry, CPU, synthetic fixtures.
+  It is evidence of non-interference on those paths, not a proof for every geometry or device.
+* The canonical BunnyNet state keeps one provenance entry per block for revocation and audit, so it
+  grows with the number of blocks even though the statistical core does not (BN-C20).

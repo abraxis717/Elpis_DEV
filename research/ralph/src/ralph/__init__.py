@@ -11,8 +11,9 @@ holds new development:
   rewards, episode records), ``ralph.evidence`` (acquisition candidates and evidence
   sources), ``ralph.controller`` (the deterministic reference controller over BunnyNet)
   and ``ralph.scenarios`` (BN-C16 nonprospective mechanics fixtures);
-* ``ralph.integration``: optional, opt-in couplings (for example the Tower shadow
-  observer). Nothing outside ``ralph.integration`` imports torch or the Tower.
+* ``ralph.integration``: optional, opt-in couplings (the Tower observation contract and
+  shadow observer). No module of this package imports torch or the Tower: the
+  integration reaches a Tower Session only through an object the host passes in.
 
 Standalone use needs only the Python standard library (``fractions``, ``hashlib``,
 ``hmac``); the numerical backend additionally uses numpy.

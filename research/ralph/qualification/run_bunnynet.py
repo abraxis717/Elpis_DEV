@@ -21,7 +21,8 @@ import time
 ROOT = pathlib.Path(__file__).resolve().parents[1]  # research/ralph
 REPO = ROOT.parents[1]
 SUITES = {"bunnynet": "tests/bunnynet", "controller": "tests/controller", "integration": "tests/integration"}
-R9_SOURCES = ("src", "tests", "qualification", "BUNNYNET.md", "docs/MECHANISM_LEDGER.md", "docs/CONTROLLER.md")
+R9_SOURCES = ("src", "tests", "qualification", "BUNNYNET.md", "docs/MECHANISM_LEDGER.md", "docs/CONTROLLER.md",
+              "docs/INTEGRATION.md")
 
 
 def sha256(path: pathlib.Path) -> str:
