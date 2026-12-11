@@ -249,3 +249,14 @@ next research steps are recorded in `receipt_r9f.json` and none has been started
 * a finite-family coverage allocation, to reduce the union cost of resolution;
 * fault models with more than one violating source;
 * declaration validation.
+
+## 7. R10 phase record
+
+R10 (branch `research/ralph-bunnynet-r10`, base `14a402d`) moves from acquiring enough declared
+evidence to discriminating between competing explanations. Its design, results and claim
+boundaries are in [`docs/R10.md`](docs/R10.md); each milestone has a receipt in
+[`docs/receipts/`](docs/receipts/). `research/pytorch` is not modified in R10.
+
+| phase | what it established | disposition | implementation | receipt |
+|---|---|---|---|---|
+| R10A | Matched baselines and fair metrics; the actual R9D controller runs on the Tower retriever through a host-independent interface (20 seeds, 3,000 tasks per tolerance) | `PASS_BOUNDED_FAIR_BENCHMARK_CONTROLLER_PARITY` | `89aa352` | `receipt_r10a.json` |
