@@ -1,0 +1,145 @@
+{
+  "PHASE": "R10A_FAIR_BENCHMARK_AND_ACTUAL_CONTROLLER_INTEGRATION",
+  "BASE_COMMIT": "14a402d2b029ba0bbb4616650cf30ac60eb7cc94 (R9 merge)",
+  "DEV_BRANCH": "research/ralph-bunnynet-r10",
+  "IMPLEMENTATION_COMMIT": "89aa352",
+  "RESULTS_COMMIT": "47f82fe",
+  "DISPOSITION": "PASS_BOUNDED_FAIR_BENCHMARK_CONTROLLER_PARITY",
+  "DISPOSITION_NOTE": "The matched benchmark and the actual R9D controller on the Tower retriever pass every mechanical check on 20 evaluation seeds. Scientifically: certified false claims come from violated declarations; declaration-aware verification is the largest contribution; the R9D controller adds no value of information at the default cost (same decisions as design-threshold retrieval on every task) and differs only at higher declared costs; contradiction checking removes almost only false commitments; resolution under the infinite union schedule still fails at u_max 3 with a matched error budget.",
+  "ACTIVE_SOURCE_CHANGES": {
+    "added": [
+      "src/ralph/hosted.py",
+      "src/ralph/integration/tower_host.py",
+      "src/ralph/integration/fair_bench.py",
+      "src/ralph/integration/r10a_yield_table.py (generated from development seeds)",
+      "qualification/r10a_fair_matrix.py",
+      "docs/R10.md"
+    ],
+    "modified": [
+      "BUNNYNET.md (R10 phase record appended)"
+    ],
+    "r9_active_sources_modified": [],
+    "research_pytorch_modified": false
+  },
+  "FROZEN_SOURCE_PINS": {
+    "research/PYTORCH_RALPH_SHA256.txt": "498/498 verified, mismatched=[]",
+    "ralph_verify_regression_pins_before_equal_after": true,
+    "frozen_manifest_entries": 281
+  },
+  "NEW_TESTS": {
+    "controller/test_r10a_hosted": 19,
+    "integration/test_r10a_fair": 22,
+    "integration/test_r10a_tower_matrix": 1,
+    "total": 42
+  },
+  "TESTS_PASSED": {
+    "bunnynet": 131,
+    "controller": 48,
+    "integration": 88,
+    "integration_skipped": 0,
+    "runner_total": 267,
+    "ralph_verify_regression": 1264,
+    "tower_smokes": {
+      "smoke_r3": "PASS",
+      "smoke_r4": "PASS",
+      "smoke_r5": "PASS",
+      "smoke_r72_port": "PASS"
+    }
+  },
+  "TESTS_FAILED": [],
+  "R9_REGRESSION": "every R9 test passes unchanged at 47f82fe (bunnynet 131, R9D controller 29 of 48, R9E/R9F integration 65 of 88); legacy supported_correct is computed unchanged and reported next to the new metrics; R9F seeds 9 and 10-29 are consumed and were not re-run",
+  "TOWER_BASELINE_PARITY": {
+    "research_pytorch_diff_since_base": "0 lines",
+    "smoke_r72_port_output_sha256": "109d657db3fb94e4f229da3e74b19feb798d0685ec3b4115eec6cd352098c77c (identical to R9)",
+    "smoke_r3_r4_r5": "PASS_BOUNDED_FRESH_TOWER_QUALIFICATION, PASS_BOUNDED_EXACT_BUDGET_AND_COMPONENT_DECOUPLING, PASS_BOUNDED_INDEPENDENT_LANGUAGE_COMPOSITION",
+    "twin_session_footprint": "20/20 seeds: only counters differ; revision_checks = 2 x selects; continuation identical"
+  },
+  "ACTUAL_RALPH_CONTROLLER_EXECUTED": {
+    "value": true,
+    "how": "decision.plan (R9D exact planner) with ExactPolicy, through ralph.hosted.run_hosted_episode on TowerHost; no second policy engine; controller choice (action kind) and adapter offer recorded separately per step; planned design view checked against BunnyNet's live assessment after every delivery (fail closed)",
+    "planning_nodes_u3_3000_tasks": 259725,
+    "design_views_computed_u3": 7056,
+    "decisions_equal_to_design_threshold_at_c_1_20": "6000/6000 task-tolerance pairs",
+    "selects_saved": 4,
+    "higher_cost_behaviour": {
+      "c=3/5": "selects differ on 98 tasks, net reward 697.2 vs 679.8",
+      "c=4/5": "selects differ on 274 tasks, net reward 45.0 vs -6.6"
+    }
+  },
+  "FINITE_FAMILY_COVERAGE": "not in R10A (R10B)",
+  "MODEL_FAMILY_ROBUSTNESS": "not in R10A (R10C)",
+  "FALSE_MODEL_EXCLUSION": "not in R10A (R10C)",
+  "RISK_COVERAGE": {
+    "u3_commit_rate_and_selective_risk_at_alpha_1_4": {
+      "design_threshold": [
+        0.913,
+        0.2136
+      ],
+      "controller_check": [
+        0.7767,
+        0.076
+      ],
+      "controller_resolve": [
+        0.4977,
+        0.0757
+      ],
+      "oracle": [
+        0.932,
+        0.0011
+      ]
+    },
+    "observation": "selective risk of unchecked certified policies stays at 0.21-0.24 for alpha 1/2 to 1/8: the risk comes from violated declarations, not from nominal miscoverage; only the consistency check lowers it",
+    "false_among_justified_u3": "at most 1 per certified policy (1,300-2,100 justified commitments each)"
+  },
+  "COMPUTATIONAL_COST": {
+    "ms_per_task_u3": {
+      "dedup_certified": 5.97,
+      "design_threshold": 8.32,
+      "controller": 12.56,
+      "controller_check": 10.04,
+      "controller_resolve": 15.58
+    },
+    "selects_u3": {
+      "naive_follow": 4518,
+      "design_threshold": 3432,
+      "controller": 3428,
+      "fixed_budget_1": 3000
+    },
+    "evaluation_wall_seconds": 860.2,
+    "jobs": 3
+  },
+  "RETAINED_STATE_BYTES": "not measured in R10A (R10E)",
+  "PARAMETER_DELTA": 0,
+  "EXTERNAL_CLOCK_INVARIANCE": {
+    "selects_clock_checked": 306241,
+    "clock_moves": 0,
+    "twin_session_clock_equal": "20/20"
+  },
+  "FULL_REPO_CI_WAITED_FOR": false,
+  "CLAIM_BOUNDARIES": [
+    "one synthetic generator (R9F); honest declarations are correct and conservative and at most one source violates its declaration, by construction",
+    "the yield model is declared from development seeds 1000-1004; evaluation seeds 1100-1119 were fixed before the run and not used for development",
+    "controller parity with design-threshold retrieval holds at one declared cost on this task; it does not show that deliberation is useless in general",
+    "seed-cluster bootstrap intervals describe draw-to-draw variation of one generator, not a significance test across worlds",
+    "the Tower has random weights; retrieval is the Session's exact selection, not learned competence",
+    "every certificate is conditional on the source declarations, which nothing here validates"
+  ],
+  "PROVENANCE_NOTE": "the evaluation ran from 89aa352 while R10B edits were made in the working tree; seeds 1109, 1113 and 1119 (started after those edits) were re-run from a clean export of 89aa352 and are identical except for timing fields",
+  "REMAINING_BLOCKERS": [
+    "declaration validation: every certificate remains conditional on the source declarations",
+    "resolution at u_max 3 under the infinite union schedule (addressed next, in R10B)"
+  ],
+  "NEXT_ACTION": "R10B: finite-family coverage contracts and geometry-aware allocation for the resolution path",
+  "REPOSITORY_CI_NOTE": "pre-existing failure at the base commit, unrelated: tests/boundary/test_system_authority.py::test_forbidden_beta_structure_is_absent flags research/pytorch/src/elpis_tower/components/__init__.py; the 12 R10A changed or new files were checked against ELPIS_SYSTEM.json boundary_policy (forbidden files, directory patterns, identifier patterns, suffixes) with no violations",
+  "ENVIRONMENT": {
+    "python": "3.13.18",
+    "torch": "2.9.1+cpu (Tower only)",
+    "threads": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1",
+    "device": "CPU"
+  },
+  "R10A_OUTPUT_SHA256": {
+    "research/ralph/docs/receipts/r10a_fair_matrix.json": "925b019459f5ac71c8689e5c86172bc639d9ed1dcce0aea1feac38547359c823",
+    "research/ralph/docs/receipts/r10a_fair_matrix.md": "6d22b6e29dce82626a5a2b0240a040183d79fc1baa6da29434875a530183764c",
+    "research/ralph/src/ralph/integration/r10a_yield_table.py": "ae5c79666224ff99bf4e94eceb641afefce9ebffbed8e172866e4cc59c5131ec"
+  }
+}
