@@ -1,0 +1,1709 @@
+{
+  "PHASE": "R10F_INDEPENDENT_QUALIFICATION",
+  "BASE_COMMIT": "1c29272 (R10E results) on 14a402d (R9 merge)",
+  "DEV_BRANCH": "research/ralph-bunnynet-r10",
+  "IMPLEMENTATION_COMMIT": "67ace74",
+  "DISPOSITION": "PASS_BOUNDED_INDEPENDENT_QUALIFICATION_MIXED_RESULTS",
+  "DISPOSITION_NOTE": "10 of 11 preregistered hypotheses held; G1 (a check that every stress world is strong) failed for GB_correlated_within. Within scope the robust families stayed under alpha + delta in every world, and robust_F1 beat the R9F check across held-out worlds at u_max 6 (false claims -0.142 [-0.188, -0.098], utility +0.596 [+0.407, +0.805], two-stage). Against geometry-aware resolution the result depends on the world (pooled difference indistinguishable from zero). Out-of-scope tasks carry the robust false claims. On four Tower worlds checking pays everywhere, while the actual controller makes the same commit decision as the design threshold on every task-tolerance pair and its planning cost grows steeply with the select budget.",
+  "ACTIVE_SOURCE_CHANGES": {
+    "derived_changes_to_r9_active_source": {},
+    "added": [
+      "src/ralph/integration/qualification_bench.py",
+      "src/ralph/integration/r10f_yield_tables.py (generated)",
+      "qualification/r10f_qualification_matrix.py"
+    ],
+    "documentation": [
+      "docs/R10.md (R10F section and R10 conclusion)",
+      "BUNNYNET.md (R10 phase record row)"
+    ],
+    "research_pytorch_modified": false
+  },
+  "FROZEN_SOURCE_PINS": {
+    "research/PYTORCH_RALPH_SHA256.txt": "498/498 verified, mismatched=[]",
+    "ralph_verify_regression_pins_before_equal_after": true,
+    "frozen_manifest_entries": 281
+  },
+  "NEW_TESTS": {
+    "integration/test_r10f_qualification_bench": 27,
+    "total": 27
+  },
+  "TESTS_PASSED": {
+    "bunnynet": 218,
+    "controller": 78,
+    "integration": 155,
+    "integration_skipped": 0,
+    "runner_total": 451,
+    "ralph_verify_regression": 1264,
+    "ralph_verify_regression_status": "PASS_BOUNDED_REGRESSION",
+    "tower_smokes": {
+      "smoke_r3": "PASS",
+      "smoke_r4": "PASS",
+      "smoke_r5": "PASS",
+      "smoke_r72_port": "PASS"
+    }
+  },
+  "TESTS_FAILED": [],
+  "R9_REGRESSION": "every R9 and R10A-R10E test passes unchanged; no existing active source changed in R10F (additive only)",
+  "TOWER_BASELINE_PARITY": {
+    "research_pytorch_diff_since_base": "0 lines",
+    "smoke_r72_port_output_sha256": "109d657db3fb94e4f229da3e74b19feb798d0685ec3b4115eec6cd352098c77c (identical to R9)",
+    "tower_used_in_r10f": "four Tower worlds through Session.select under the R9F clock-checked read-only contract",
+    "T1": {
+      "pass": true,
+      "seeds": 20,
+      "world_seed_pairs": 80,
+      "only_counters_differ": 80,
+      "revision_checks_explained": 80,
+      "counters_equal_except_revision_checks": 80,
+      "continuation_equal": 80,
+      "grammar_ok": 80,
+      "selects": 90521
+    }
+  },
+  "ACTUAL_RALPH_CONTROLLER_EXECUTED": "yes: the R9D controller (controller, controller_check, controller_resolve and the controller with the R10A yield model) ran on a real Tower Session (random weights) through Session.select in 4 Tower worlds x 20 seeds x 60 tasks at u_max 3 and 6, via the host-independent adapter; same commit as design_threshold on 9,600 of 9,600 task-tolerance pairs; planning nodes per task about 21 (budget 2), 42-44 (3), 188-208 (4) and 1,158-1,278 (8)",
+  "FINITE_FAMILY_COVERAGE": "unchanged from R10B; resolve_geometry (the R10B geometry-aware allocation, total budget 1/4) ran on every task of the 15 evidence worlds. Held out, u_max 6: robust_F1 - resolve_geometry false -0.007 [-0.030, +0.019], correct +0.010 [-0.019, +0.038], utility +0.029 [-0.076, +0.127] (two-stage); resolve_geometry revoked 161 sources, 12 incorrectly (10 in GA_colluding_three)",
+  "MODEL_FAMILY_ROBUSTNESS": {
+    "Q1": {
+      "pass": true,
+      "cells_tested": 200,
+      "cells_without_in_scope_tasks": 25,
+      "false_in_scope_total": 14,
+      "in_scope_task_cells_total": 62825,
+      "worst": {
+        "world": "GB_undeclared_chain",
+        "procedure": "robust_F2",
+        "u_max": 3,
+        "false": 1,
+        "in_scope_tasks": 217,
+        "rate": 0.004608
+      },
+      "cells_with_false_in_scope": [
+        [
+          "GA_small_contaminated",
+          "robust_F1",
+          2,
+          1,
+          400
+        ],
+        [
+          "GA_small_contaminated",
+          "robust_F1",
+          3,
+          1,
+          400
+        ],
+        [
+          "GA_small_contaminated",
+          "robust_F1",
+          4,
+          1,
+          400
+        ],
+        [
+          "GA_small_contaminated",
+          "robust_F1",
+          6,
+          1,
+          400
+        ],
+        [
+          "GA_small_contaminated",
+          "robust_F1",
+          9,
+          1,
+          400
+        ],
+        [
+          "GA_small_contaminated",
+          "robust_F1_cm",
+          2,
+          1,
+          400
+        ],
+        [
+          "GA_small_contaminated",
+          "robust_F1_cm",
+          3,
+          1,
+          400
+        ],
+        [
+          "GA_small_contaminated",
+          "robust_F1_cm",
+          4,
+          1,
+          400
+        ],
+        [
+          "GA_small_contaminated",
+          "robust_F1_cm",
+          6,
+          1,
+          400
+        ],
+        [
+          "GA_small_contaminated",
+          "robust_F1_cm",
+          9,
+          1,
+          400
+        ],
+        [
+          "GB_undeclared_chain",
+          "robust_F2",
+          3,
+          1,
+          217
+        ],
+        [
+          "GB_undeclared_chain",
+          "robust_F2",
+          4,
+          1,
+          217
+        ],
+        [
+          "GB_undeclared_chain",
+          "robust_F2",
+          6,
+          1,
+          217
+        ],
+        [
+          "GB_undeclared_chain",
+          "robust_F2",
+          9,
+          1,
+          217
+        ]
+      ]
+    },
+    "Q2": {
+      "pass": true,
+      "per_family": {
+        "robust_F1": {
+          "eliminated": 0,
+          "tested": 74740,
+          "rate": 0.0
+        },
+        "robust_F2": {
+          "eliminated": 0,
+          "tested": 310695,
+          "rate": 0.0
+        },
+        "robust_F1_cm": {
+          "eliminated": 0,
+          "tested": 80115,
+          "rate": 0.0
+        }
+      }
+    },
+    "Q4": {
+      "pass": true,
+      "split": "held_out",
+      "two_stage": [
+        -0.142045,
+        -0.187955,
+        -0.098182
+      ],
+      "stratified": [
+        -0.142045,
+        -0.153636,
+        -0.131591
+      ]
+    },
+    "Q7": {
+      "pass": true,
+      "ci": [
+        -0.1275,
+        -0.1675,
+        -0.0925
+      ]
+    },
+    "held_out_robust_rows": {
+      "robust_F1": {
+        "3": {
+          "in_scope_tasks": 2763,
+          "false_in_scope": 1,
+          "commits_out_of_scope": 1008,
+          "false_out_of_scope": 226,
+          "valid_hypotheses": 10689,
+          "valid_eliminated": 0,
+          "valid_tested": 10683,
+          "true_model_retention": 1.0,
+          "hull_width_median": 5.205381,
+          "budget_refusals": 0
+        },
+        "6": {
+          "in_scope_tasks": 2763,
+          "false_in_scope": 1,
+          "commits_out_of_scope": 1556,
+          "false_out_of_scope": 349,
+          "valid_hypotheses": 10689,
+          "valid_eliminated": 0,
+          "valid_tested": 10683,
+          "true_model_retention": 1.0,
+          "hull_width_median": 5.205381,
+          "budget_refusals": 0
+        }
+      },
+      "robust_F2": {
+        "3": {
+          "in_scope_tasks": 3672,
+          "false_in_scope": 1,
+          "commits_out_of_scope": 146,
+          "false_out_of_scope": 20,
+          "valid_hypotheses": 46963,
+          "valid_eliminated": 0,
+          "valid_tested": 45118,
+          "true_model_retention": 1.0,
+          "hull_width_median": 6.571384,
+          "budget_refusals": 96
+        },
+        "6": {
+          "in_scope_tasks": 3672,
+          "false_in_scope": 1,
+          "commits_out_of_scope": 648,
+          "false_out_of_scope": 122,
+          "valid_hypotheses": 46963,
+          "valid_eliminated": 0,
+          "valid_tested": 45118,
+          "true_model_retention": 1.0,
+          "hull_width_median": 6.571384,
+          "budget_refusals": 96
+        }
+      },
+      "robust_F1_cm": {
+        "3": {
+          "in_scope_tasks": 3122,
+          "false_in_scope": 1,
+          "commits_out_of_scope": 716,
+          "false_out_of_scope": 118,
+          "valid_hypotheses": 11417,
+          "valid_eliminated": 0,
+          "valid_tested": 11411,
+          "true_model_retention": 1.0,
+          "hull_width_median": 5.358196,
+          "budget_refusals": 0
+        },
+        "6": {
+          "in_scope_tasks": 3122,
+          "false_in_scope": 1,
+          "commits_out_of_scope": 1185,
+          "false_out_of_scope": 211,
+          "valid_hypotheses": 11417,
+          "valid_eliminated": 0,
+          "valid_tested": 11411,
+          "true_model_retention": 1.0,
+          "hull_width_median": 5.358196,
+          "budget_refusals": 0
+        }
+      }
+    },
+    "note": "Q1: 14 false claims among 62,825 in-scope task-cells over 200 world-family-tolerance cells, worst cell 1/217 against 1/4 (one task in GA_small_contaminated for F1 and F1_cm, one in GB_undeclared_chain for F2). Out of scope, at u_max 6 over all worlds: F1 683 of 684 false claims, F2 225 of 226, F1_cm 425 of 426. F1_cm helps only where a chain is declared and its anchors are honest; F2 helps in its scope at u_max 6 (Q7) and costs correct commitments at u_max 3"
+  },
+  "FALSE_MODEL_EXCLUSION": "Q2: no valid hypothesis eliminated: F1 0 of 74,740 tested, F2 0 of 310,695, F1_cm 0 of 80,115 (bound delta = 1/20); true-model retention 1.000 in every world; the rates reflect conservative Chebyshev and Bonferroni constructions, not a tighter guarantee. In GA_colluding_three the data refuted F1's family on 26 of 400 tasks (FAMILY_REFUTED)",
+  "RISK_COVERAGE": {
+    "held_out_pooled": {
+      "no_check": {
+        "3": {
+          "tasks": 4400,
+          "commits": 4343,
+          "correct": 3222,
+          "false": 1121,
+          "commit_rate": 0.987045,
+          "false_per_task": 0.254773,
+          "selective_risk": 0.258117,
+          "abstain_on_oracle_feasible": 0,
+          "mean_abs_error": 1.416606,
+          "mean_width": 3.441129,
+          "utility_per_task": {
+            "1": 0.4775,
+            "3": -0.032045,
+            "9": -1.560682
+          }
+        },
+        "6": {
+          "tasks": 4400,
+          "commits": 4353,
+          "correct": 3229,
+          "false": 1124,
+          "commit_rate": 0.989318,
+          "false_per_task": 0.255455,
+          "selective_risk": 0.258213,
+          "abstain_on_oracle_feasible": 0,
+          "mean_abs_error": 1.421086,
+          "mean_width": 3.447816,
+          "utility_per_task": {
+            "1": 0.478409,
+            "3": -0.0325,
+            "9": -1.565227
+          }
+        }
+      },
+      "check_abstain": {
+        "3": {
+          "tasks": 4400,
+          "commits": 4174,
+          "correct": 3200,
+          "false": 974,
+          "commit_rate": 0.948636,
+          "false_per_task": 0.221364,
+          "selective_risk": 0.233349,
+          "abstain_on_oracle_feasible": 165,
+          "mean_abs_error": 1.251061,
+          "mean_width": 3.44524,
+          "utility_per_task": {
+            "1": 0.505909,
+            "3": 0.063182,
+            "9": -1.265
+          }
+        },
+        "6": {
+          "tasks": 4400,
+          "commits": 4182,
+          "correct": 3207,
+          "false": 975,
+          "commit_rate": 0.950455,
+          "false_per_task": 0.221591,
+          "selective_risk": 0.233142,
+          "abstain_on_oracle_feasible": 171,
+          "mean_abs_error": 1.251716,
+          "mean_width": 3.450861,
+          "utility_per_task": {
+            "1": 0.507273,
+            "3": 0.064091,
+            "9": -1.265455
+          }
+        }
+      },
+      "naive_intake": {
+        "3": {
+          "tasks": 4400,
+          "commits": 4211,
+          "correct": 3221,
+          "false": 990,
+          "commit_rate": 0.957045,
+          "false_per_task": 0.225,
+          "selective_risk": 0.235099,
+          "abstain_on_oracle_feasible": 171,
+          "mean_abs_error": 1.24724,
+          "mean_width": 3.433117,
+          "utility_per_task": {
+            "1": 0.507045,
+            "3": 0.057045,
+            "9": -1.292955
+          }
+        },
+        "6": {
+          "tasks": 4400,
+          "commits": 4219,
+          "correct": 3228,
+          "false": 991,
+          "commit_rate": 0.958864,
+          "false_per_task": 0.225227,
+          "selective_risk": 0.23489,
+          "abstain_on_oracle_feasible": 177,
+          "mean_abs_error": 1.247897,
+          "mean_width": 3.438712,
+          "utility_per_task": {
+            "1": 0.508409,
+            "3": 0.057955,
+            "9": -1.293409
+          }
+        }
+      },
+      "resolve_geometry": {
+        "3": {
+          "tasks": 4400,
+          "commits": 4231,
+          "correct": 3720,
+          "false": 511,
+          "commit_rate": 0.961591,
+          "false_per_task": 0.116136,
+          "selective_risk": 0.120775,
+          "abstain_on_oracle_feasible": 106,
+          "mean_abs_error": 1.253696,
+          "mean_width": 5.643978,
+          "utility_per_task": {
+            "1": 0.729318,
+            "3": 0.497045,
+            "9": -0.199773
+          }
+        },
+        "6": {
+          "tasks": 4400,
+          "commits": 4290,
+          "correct": 3911,
+          "false": 379,
+          "commit_rate": 0.975,
+          "false_per_task": 0.086136,
+          "selective_risk": 0.088345,
+          "abstain_on_oracle_feasible": 63,
+          "mean_abs_error": 1.25915,
+          "mean_width": 6.845233,
+          "utility_per_task": {
+            "1": 0.802727,
+            "3": 0.630455,
+            "9": 0.113636
+          }
+        }
+      },
+      "robust_F1": {
+        "3": {
+          "tasks": 4400,
+          "commits": 3070,
+          "correct": 2843,
+          "false": 227,
+          "commit_rate": 0.697727,
+          "false_per_task": 0.051591,
+          "selective_risk": 0.073941,
+          "abstain_on_oracle_feasible": 1211,
+          "mean_abs_error": 0.909829,
+          "mean_width": 4.603673,
+          "utility_per_task": {
+            "1": 0.594545,
+            "3": 0.491364,
+            "9": 0.181818
+          }
+        },
+        "6": {
+          "tasks": 4400,
+          "commits": 4303,
+          "correct": 3953,
+          "false": 350,
+          "commit_rate": 0.977955,
+          "false_per_task": 0.079545,
+          "selective_risk": 0.081339,
+          "abstain_on_oracle_feasible": 50,
+          "mean_abs_error": 1.180801,
+          "mean_width": 5.376035,
+          "utility_per_task": {
+            "1": 0.818864,
+            "3": 0.659773,
+            "9": 0.1825
+          }
+        }
+      },
+      "robust_F2": {
+        "3": {
+          "tasks": 4400,
+          "commits": 1609,
+          "correct": 1588,
+          "false": 21,
+          "commit_rate": 0.365682,
+          "false_per_task": 0.004773,
+          "selective_risk": 0.013052,
+          "abstain_on_oracle_feasible": 2654,
+          "mean_abs_error": 0.705749,
+          "mean_width": 5.003507,
+          "utility_per_task": {
+            "1": 0.356136,
+            "3": 0.346591,
+            "9": 0.317955
+          }
+        },
+        "6": {
+          "tasks": 4400,
+          "commits": 4078,
+          "correct": 3955,
+          "false": 123,
+          "commit_rate": 0.926818,
+          "false_per_task": 0.027955,
+          "selective_risk": 0.030162,
+          "abstain_on_oracle_feasible": 275,
+          "mean_abs_error": 1.199353,
+          "mean_width": 6.72874,
+          "utility_per_task": {
+            "1": 0.870909,
+            "3": 0.815,
+            "9": 0.647273
+          }
+        }
+      },
+      "robust_F1_cm": {
+        "3": {
+          "tasks": 4400,
+          "commits": 2830,
+          "correct": 2711,
+          "false": 119,
+          "commit_rate": 0.643182,
+          "false_per_task": 0.027045,
+          "selective_risk": 0.042049,
+          "abstain_on_oracle_feasible": 1439,
+          "mean_abs_error": 0.775662,
+          "mean_width": 4.60898,
+          "utility_per_task": {
+            "1": 0.589091,
+            "3": 0.535,
+            "9": 0.372727
+          }
+        },
+        "6": {
+          "tasks": 4400,
+          "commits": 4277,
+          "correct": 4065,
+          "false": 212,
+          "commit_rate": 0.972045,
+          "false_per_task": 0.048182,
+          "selective_risk": 0.049567,
+          "abstain_on_oracle_feasible": 76,
+          "mean_abs_error": 1.122172,
+          "mean_width": 5.604177,
+          "utility_per_task": {
+            "1": 0.875682,
+            "3": 0.779318,
+            "9": 0.490227
+          }
+        }
+      },
+      "oracle_model": {
+        "3": {
+          "tasks": 4400,
+          "commits": 4261,
+          "correct": 4248,
+          "false": 13,
+          "commit_rate": 0.968409,
+          "false_per_task": 0.002955,
+          "selective_risk": 0.003051,
+          "abstain_on_oracle_feasible": 0,
+          "mean_abs_error": 0.500279,
+          "mean_width": 3.648406,
+          "utility_per_task": {
+            "1": 0.9625,
+            "3": 0.956591,
+            "9": 0.938864
+          }
+        },
+        "6": {
+          "tasks": 4400,
+          "commits": 4353,
+          "correct": 4340,
+          "false": 13,
+          "commit_rate": 0.989318,
+          "false_per_task": 0.002955,
+          "selective_risk": 0.002986,
+          "abstain_on_oracle_feasible": 0,
+          "mean_abs_error": 0.512432,
+          "mean_width": 3.719595,
+          "utility_per_task": {
+            "1": 0.983409,
+            "3": 0.9775,
+            "9": 0.959773
+          }
+        }
+      }
+    },
+    "held_out_frontier_pooled": {
+      "no_check": {
+        "2": [
+          0.719318,
+          0.286572,
+          0.206136
+        ],
+        "3": [
+          0.987045,
+          0.258117,
+          0.254773
+        ],
+        "4": [
+          0.989318,
+          0.258213,
+          0.255455
+        ],
+        "6": [
+          0.989318,
+          0.258213,
+          0.255455
+        ],
+        "9": [
+          0.989318,
+          0.258213,
+          0.255455
+        ]
+      },
+      "check_abstain": {
+        "2": [
+          0.689773,
+          0.261614,
+          0.180455
+        ],
+        "3": [
+          0.948636,
+          0.233349,
+          0.221364
+        ],
+        "4": [
+          0.950455,
+          0.233142,
+          0.221591
+        ],
+        "6": [
+          0.950455,
+          0.233142,
+          0.221591
+        ],
+        "9": [
+          0.950455,
+          0.233142,
+          0.221591
+        ]
+      },
+      "naive_intake": {
+        "2": [
+          0.698182,
+          0.262044,
+          0.182955
+        ],
+        "3": [
+          0.957045,
+          0.235099,
+          0.225
+        ],
+        "4": [
+          0.958864,
+          0.23489,
+          0.225227
+        ],
+        "6": [
+          0.958864,
+          0.23489,
+          0.225227
+        ],
+        "9": [
+          0.958864,
+          0.23489,
+          0.225227
+        ]
+      },
+      "resolve_geometry": {
+        "2": [
+          0.6325,
+          0.204815,
+          0.129545
+        ],
+        "3": [
+          0.961591,
+          0.120775,
+          0.116136
+        ],
+        "4": [
+          0.973636,
+          0.091036,
+          0.088636
+        ],
+        "6": [
+          0.975,
+          0.088345,
+          0.086136
+        ],
+        "9": [
+          0.975,
+          0.088345,
+          0.086136
+        ]
+      },
+      "robust_F1": {
+        "2": [
+          0.1725,
+          0.043478,
+          0.0075
+        ],
+        "3": [
+          0.697727,
+          0.073941,
+          0.051591
+        ],
+        "4": [
+          0.915455,
+          0.081182,
+          0.074318
+        ],
+        "6": [
+          0.977955,
+          0.081339,
+          0.079545
+        ],
+        "9": [
+          0.984773,
+          0.081006,
+          0.079773
+        ]
+      },
+      "robust_F2": {
+        "2": [
+          0.041364,
+          0.016484,
+          0.000682
+        ],
+        "3": [
+          0.365682,
+          0.013052,
+          0.004773
+        ],
+        "4": [
+          0.718409,
+          0.024359,
+          0.0175
+        ],
+        "6": [
+          0.926818,
+          0.030162,
+          0.027955
+        ],
+        "9": [
+          0.963864,
+          0.030653,
+          0.029545
+        ]
+      },
+      "robust_F1_cm": {
+        "2": [
+          0.161136,
+          0.038082,
+          0.006136
+        ],
+        "3": [
+          0.643182,
+          0.042049,
+          0.027045
+        ],
+        "4": [
+          0.875909,
+          0.049559,
+          0.043409
+        ],
+        "6": [
+          0.972045,
+          0.049567,
+          0.048182
+        ],
+        "9": [
+          0.984773,
+          0.049158,
+          0.048409
+        ]
+      },
+      "oracle_model": {
+        "2": [
+          0.621136,
+          0.004757,
+          0.002955
+        ],
+        "3": [
+          0.968409,
+          0.003051,
+          0.002955
+        ],
+        "4": [
+          0.987045,
+          0.002993,
+          0.002955
+        ],
+        "6": [
+          0.989318,
+          0.002986,
+          0.002955
+        ],
+        "9": [
+          0.989318,
+          0.002986,
+          0.002955
+        ]
+      }
+    },
+    "Q5": {
+      "pass": true,
+      "split": "held_out",
+      "two_stage": [
+        0.595682,
+        0.407045,
+        0.805455
+      ],
+      "stratified": [
+        0.595682,
+        0.555227,
+        0.641818
+      ]
+    },
+    "Q6": {
+      "pass": true,
+      "split": "held_out",
+      "two_stage": [
+        -0.134904,
+        -0.198911,
+        -0.072637
+      ],
+      "stratified": [
+        -0.134904,
+        -0.158179,
+        -0.113831
+      ],
+      "worlds": 8
+    },
+    "note": "held-out pooled at u_max 3: check_abstain commit rate 0.949, selective risk 0.233; robust_F1 0.698 and 0.074; robust_F2 0.366 and 0.013; oracle 0.968 and 0.003. At u_max 6: robust_F1 0.978 and 0.081; robust_F2 0.927 and 0.030. Q6 (the price): on tasks without a violator at u_max 3, robust_F1 commits -0.135 [-0.199, -0.073] correct answers per task against check_abstain. Frontier over u_max 2, 3, 4, 6, 9 in the matrix"
+  },
+  "COMPUTATIONAL_COST": {
+    "evidence_per_world": {
+      "GA_dense_uniform": {
+        "check_abstain": {
+          "ms_median_u6": 21.772,
+          "ms_p90_u6": 36.0342,
+          "peak_kib_median": 39.35
+        },
+        "resolve_geometry": {
+          "ms_median_u6": 26.15555,
+          "ms_p90_u6": 38.363,
+          "peak_kib_median": 44.2
+        },
+        "robust_F1": {
+          "ms_median_u6": 24.55485,
+          "ms_p90_u6": 36.0589,
+          "peak_kib_median": 68.75
+        },
+        "robust_F2": {
+          "ms_median_u6": 44.66635,
+          "ms_p90_u6": 72.1151,
+          "peak_kib_median": 116.0
+        }
+      },
+      "GA_colluding_three": {
+        "check_abstain": {
+          "ms_median_u6": 17.19385,
+          "ms_p90_u6": 25.3807,
+          "peak_kib_median": 36.35
+        },
+        "resolve_geometry": {
+          "ms_median_u6": 20.1232,
+          "ms_p90_u6": 29.5575,
+          "peak_kib_median": 40.45
+        },
+        "robust_F1": {
+          "ms_median_u6": 18.7966,
+          "ms_p90_u6": 28.0959,
+          "peak_kib_median": 47.5
+        },
+        "robust_F2": {
+          "ms_median_u6": 29.14355,
+          "ms_p90_u6": 56.7624,
+          "peak_kib_median": 80.8
+        }
+      },
+      "GA_wide_two_point": {
+        "check_abstain": {
+          "ms_median_u6": 33.05205,
+          "ms_p90_u6": 50.1557,
+          "peak_kib_median": 50.05
+        },
+        "resolve_geometry": {
+          "ms_median_u6": 39.20885,
+          "ms_p90_u6": 59.462,
+          "peak_kib_median": 57.4
+        },
+        "robust_F1": {
+          "ms_median_u6": 43.42055,
+          "ms_p90_u6": 68.1117,
+          "peak_kib_median": 108.2
+        },
+        "robust_F2": {
+          "ms_median_u6": 124.2828,
+          "ms_p90_u6": 223.7475,
+          "peak_kib_median": 175.45
+        }
+      },
+      "GA_small_contaminated": {
+        "check_abstain": {
+          "ms_median_u6": 14.98775,
+          "ms_p90_u6": 24.2179,
+          "peak_kib_median": 29.45
+        },
+        "resolve_geometry": {
+          "ms_median_u6": 16.63165,
+          "ms_p90_u6": 26.5968,
+          "peak_kib_median": 31.25
+        },
+        "robust_F1": {
+          "ms_median_u6": 13.7836,
+          "ms_p90_u6": 23.5964,
+          "peak_kib_median": 43.2
+        },
+        "robust_F2": {
+          "ms_median_u6": 15.96665,
+          "ms_p90_u6": 30.2837,
+          "peak_kib_median": 41.6
+        }
+      },
+      "GA_two_faults_skewed": {
+        "check_abstain": {
+          "ms_median_u6": 23.64535,
+          "ms_p90_u6": 37.0231,
+          "peak_kib_median": 38.5
+        },
+        "resolve_geometry": {
+          "ms_median_u6": 29.6873,
+          "ms_p90_u6": 46.9312,
+          "peak_kib_median": 44.2
+        },
+        "robust_F1": {
+          "ms_median_u6": 29.0673,
+          "ms_p90_u6": 43.301,
+          "peak_kib_median": 56.3
+        },
+        "robust_F2": {
+          "ms_median_u6": 54.79595,
+          "ms_p90_u6": 94.1674,
+          "peak_kib_median": 85.8
+        }
+      },
+      "GA_misdeclared_variance": {
+        "check_abstain": {
+          "ms_median_u6": 23.40385,
+          "ms_p90_u6": 36.2878,
+          "peak_kib_median": 36.6
+        },
+        "resolve_geometry": {
+          "ms_median_u6": 25.76405,
+          "ms_p90_u6": 37.8669,
+          "peak_kib_median": 39.5
+        },
+        "robust_F1": {
+          "ms_median_u6": 21.76365,
+          "ms_p90_u6": 35.5578,
+          "peak_kib_median": 63.6
+        },
+        "robust_F2": {
+          "ms_median_u6": 31.48255,
+          "ms_p90_u6": 53.5087,
+          "peak_kib_median": 78.35
+        }
+      },
+      "GB_one_chain_anchor": {
+        "check_abstain": {
+          "ms_median_u6": 17.08755,
+          "ms_p90_u6": 23.0235,
+          "peak_kib_median": 34.9
+        },
+        "resolve_geometry": {
+          "ms_median_u6": 19.7801,
+          "ms_p90_u6": 27.0652,
+          "peak_kib_median": 37.95
+        },
+        "robust_F1": {
+          "ms_median_u6": 17.85375,
+          "ms_p90_u6": 25.4443,
+          "peak_kib_median": 54.3
+        },
+        "robust_F2": {
+          "ms_median_u6": 30.83145,
+          "ms_p90_u6": 50.5556,
+          "peak_kib_median": 64.9
+        }
+      },
+      "GB_two_chains": {
+        "check_abstain": {
+          "ms_median_u6": 21.9861,
+          "ms_p90_u6": 32.816,
+          "peak_kib_median": 39.7
+        },
+        "resolve_geometry": {
+          "ms_median_u6": 25.4905,
+          "ms_p90_u6": 37.6671,
+          "peak_kib_median": 43.35
+        },
+        "robust_F1": {
+          "ms_median_u6": 24.7085,
+          "ms_p90_u6": 38.3185,
+          "peak_kib_median": 72.7
+        },
+        "robust_F2": {
+          "ms_median_u6": 49.53745,
+          "ms_p90_u6": 96.3233,
+          "peak_kib_median": 128.15
+        }
+      },
+      "GB_undeclared_chain": {
+        "check_abstain": {
+          "ms_median_u6": 18.488,
+          "ms_p90_u6": 28.9573,
+          "peak_kib_median": 36.3
+        },
+        "resolve_geometry": {
+          "ms_median_u6": 22.2481,
+          "ms_p90_u6": 32.9561,
+          "peak_kib_median": 39.35
+        },
+        "robust_F1": {
+          "ms_median_u6": 20.4685,
+          "ms_p90_u6": 33.3861,
+          "peak_kib_median": 64.55
+        },
+        "robust_F2": {
+          "ms_median_u6": 35.65375,
+          "ms_p90_u6": 66.5943,
+          "peak_kib_median": 85.6
+        }
+      },
+      "GB_false_calibration": {
+        "check_abstain": {
+          "ms_median_u6": 15.05885,
+          "ms_p90_u6": 21.1272,
+          "peak_kib_median": 33.85
+        },
+        "resolve_geometry": {
+          "ms_median_u6": 17.1432,
+          "ms_p90_u6": 23.9038,
+          "peak_kib_median": 36.55
+        },
+        "robust_F1": {
+          "ms_median_u6": 15.3295,
+          "ms_p90_u6": 21.1664,
+          "peak_kib_median": 52.35
+        },
+        "robust_F2": {
+          "ms_median_u6": 23.52795,
+          "ms_p90_u6": 36.3498,
+          "peak_kib_median": 61.15
+        }
+      },
+      "GB_correlated_within": {
+        "check_abstain": {
+          "ms_median_u6": 46.82025,
+          "ms_p90_u6": 72.6078,
+          "peak_kib_median": 46.15
+        },
+        "resolve_geometry": {
+          "ms_median_u6": 50.14415,
+          "ms_p90_u6": 75.054,
+          "peak_kib_median": 46.95
+        },
+        "robust_F1": {
+          "ms_median_u6": 44.6303,
+          "ms_p90_u6": 74.3433,
+          "peak_kib_median": 74.55
+        },
+        "robust_F2": {
+          "ms_median_u6": 56.52295,
+          "ms_p90_u6": 97.3449,
+          "peak_kib_median": 93.75
+        }
+      },
+      "GC_mirror_duplicates": {
+        "check_abstain": {
+          "ms_median_u6": 15.6769,
+          "ms_p90_u6": 24.6302,
+          "peak_kib_median": 31.65
+        },
+        "resolve_geometry": {
+          "ms_median_u6": 18.366,
+          "ms_p90_u6": 28.7217,
+          "peak_kib_median": 36.0
+        },
+        "robust_F1": {
+          "ms_median_u6": 17.1296,
+          "ms_p90_u6": 26.411,
+          "peak_kib_median": 52.1
+        },
+        "robust_F2": {
+          "ms_median_u6": 27.3415,
+          "ms_p90_u6": 47.7886,
+          "peak_kib_median": 67.7
+        }
+      },
+      "GC_fan_mirrors": {
+        "check_abstain": {
+          "ms_median_u6": 23.84685,
+          "ms_p90_u6": 41.7376,
+          "peak_kib_median": 41.1
+        },
+        "resolve_geometry": {
+          "ms_median_u6": 27.84825,
+          "ms_p90_u6": 48.9106,
+          "peak_kib_median": 45.75
+        },
+        "robust_F1": {
+          "ms_median_u6": 26.19935,
+          "ms_p90_u6": 49.6749,
+          "peak_kib_median": 64.65
+        },
+        "robust_F2": {
+          "ms_median_u6": 49.05235,
+          "ms_p90_u6": 98.0632,
+          "peak_kib_median": 106.3
+        }
+      },
+      "GC_ambiguous_missing": {
+        "check_abstain": {
+          "ms_median_u6": 14.0483,
+          "ms_p90_u6": 22.2058,
+          "peak_kib_median": 31.8
+        },
+        "resolve_geometry": {
+          "ms_median_u6": 16.77245,
+          "ms_p90_u6": 26.1559,
+          "peak_kib_median": 34.3
+        },
+        "robust_F1": {
+          "ms_median_u6": 14.9068,
+          "ms_p90_u6": 24.9318,
+          "peak_kib_median": 48.45
+        },
+        "robust_F2": {
+          "ms_median_u6": 20.5848,
+          "ms_p90_u6": 47.1794,
+          "peak_kib_median": 67.5
+        }
+      },
+      "GC_selective_budget": {
+        "check_abstain": {
+          "ms_median_u6": 12.55015,
+          "ms_p90_u6": 19.6328,
+          "peak_kib_median": 30.8
+        },
+        "resolve_geometry": {
+          "ms_median_u6": 15.0619,
+          "ms_p90_u6": 23.0519,
+          "peak_kib_median": 33.7
+        },
+        "robust_F1": {
+          "ms_median_u6": 12.9644,
+          "ms_p90_u6": 20.9827,
+          "peak_kib_median": 43.5
+        },
+        "robust_F2": {
+          "ms_median_u6": 16.35475,
+          "ms_p90_u6": 28.4461,
+          "peak_kib_median": 46.55
+        }
+      }
+    },
+    "tower": {
+      "TW_alias_heavy": {
+        "3": {
+          "design_threshold": {
+            "commits": 1087,
+            "correct": 895,
+            "false": 192,
+            "selects_per_task": 1.341667,
+            "ms_median": 8.4463,
+            "planning_nodes": 0
+          },
+          "controller": {
+            "commits": 1087,
+            "correct": 895,
+            "false": 192,
+            "selects_per_task": 1.333333,
+            "ms_median": 10.44385,
+            "planning_nodes": 249530
+          },
+          "controller_check": {
+            "commits": 951,
+            "correct": 891,
+            "false": 60,
+            "selects_per_task": 1.333333,
+            "ms_median": 14.1515,
+            "planning_nodes": 249530
+          },
+          "controller_resolve": {
+            "commits": 593,
+            "correct": 553,
+            "false": 40,
+            "selects_per_task": 2.025833,
+            "ms_median": 17.906,
+            "planning_nodes": 284045
+          }
+        },
+        "6": {
+          "design_threshold": {
+            "commits": 1158,
+            "correct": 970,
+            "false": 188,
+            "selects_per_task": 1.024167,
+            "ms_median": 6.7903,
+            "planning_nodes": 0
+          },
+          "controller": {
+            "commits": 1158,
+            "correct": 970,
+            "false": 188,
+            "selects_per_task": 1.024167,
+            "ms_median": 8.4867,
+            "planning_nodes": 225458
+          },
+          "controller_check": {
+            "commits": 1032,
+            "correct": 966,
+            "false": 66,
+            "selects_per_task": 1.024167,
+            "ms_median": 11.6475,
+            "planning_nodes": 225458
+          },
+          "controller_resolve": {
+            "commits": 1068,
+            "correct": 1009,
+            "false": 59,
+            "selects_per_task": 1.024167,
+            "ms_median": 12.09655,
+            "planning_nodes": 225458
+          }
+        }
+      },
+      "TW_fault_conflict": {
+        "3": {
+          "design_threshold": {
+            "commits": 1009,
+            "correct": 613,
+            "false": 396,
+            "selects_per_task": 1.145,
+            "ms_median": 9.16965,
+            "planning_nodes": 0
+          },
+          "controller": {
+            "commits": 1009,
+            "correct": 613,
+            "false": 396,
+            "selects_per_task": 1.139167,
+            "ms_median": 8.9504,
+            "planning_nodes": 52240
+          },
+          "controller_check": {
+            "commits": 739,
+            "correct": 608,
+            "false": 131,
+            "selects_per_task": 1.139167,
+            "ms_median": 11.92265,
+            "planning_nodes": 52240
+          },
+          "controller_resolve": {
+            "commits": 443,
+            "correct": 366,
+            "false": 77,
+            "selects_per_task": 1.369167,
+            "ms_median": 12.29745,
+            "planning_nodes": 53608
+          }
+        },
+        "6": {
+          "design_threshold": {
+            "commits": 1087,
+            "correct": 678,
+            "false": 409,
+            "selects_per_task": 1.008333,
+            "ms_median": 8.6083,
+            "planning_nodes": 0
+          },
+          "controller": {
+            "commits": 1087,
+            "correct": 678,
+            "false": 409,
+            "selects_per_task": 1.008333,
+            "ms_median": 8.58665,
+            "planning_nodes": 50872
+          },
+          "controller_check": {
+            "commits": 811,
+            "correct": 675,
+            "false": 136,
+            "selects_per_task": 1.008333,
+            "ms_median": 11.25215,
+            "planning_nodes": 50872
+          },
+          "controller_resolve": {
+            "commits": 915,
+            "correct": 796,
+            "false": 119,
+            "selects_per_task": 1.008333,
+            "ms_median": 11.3679,
+            "planning_nodes": 50872
+          }
+        }
+      },
+      "TW_tight_budget": {
+        "3": {
+          "design_threshold": {
+            "commits": 1082,
+            "correct": 863,
+            "false": 219,
+            "selects_per_task": 1.2125,
+            "ms_median": 8.83015,
+            "planning_nodes": 0
+          },
+          "controller": {
+            "commits": 1082,
+            "correct": 863,
+            "false": 219,
+            "selects_per_task": 1.209167,
+            "ms_median": 8.12545,
+            "planning_nodes": 24665
+          },
+          "controller_check": {
+            "commits": 937,
+            "correct": 860,
+            "false": 77,
+            "selects_per_task": 1.209167,
+            "ms_median": 10.741,
+            "planning_nodes": 24665
+          },
+          "controller_resolve": {
+            "commits": 546,
+            "correct": 508,
+            "false": 38,
+            "selects_per_task": 1.574167,
+            "ms_median": 11.4066,
+            "planning_nodes": 24665
+          }
+        },
+        "6": {
+          "design_threshold": {
+            "commits": 1168,
+            "correct": 950,
+            "false": 218,
+            "selects_per_task": 1.020833,
+            "ms_median": 7.53895,
+            "planning_nodes": 0
+          },
+          "controller": {
+            "commits": 1168,
+            "correct": 950,
+            "false": 218,
+            "selects_per_task": 1.020833,
+            "ms_median": 7.18135,
+            "planning_nodes": 24665
+          },
+          "controller_check": {
+            "commits": 1026,
+            "correct": 947,
+            "false": 79,
+            "selects_per_task": 1.020833,
+            "ms_median": 9.8749,
+            "planning_nodes": 24665
+          },
+          "controller_resolve": {
+            "commits": 1068,
+            "correct": 1004,
+            "false": 64,
+            "selects_per_task": 1.020833,
+            "ms_median": 10.14585,
+            "planning_nodes": 24665
+          }
+        }
+      },
+      "TW_rich_budget": {
+        "3": {
+          "design_threshold": {
+            "commits": 1098,
+            "correct": 965,
+            "false": 133,
+            "selects_per_task": 1.191667,
+            "ms_median": 9.2594,
+            "planning_nodes": 0
+          },
+          "controller": {
+            "commits": 1098,
+            "correct": 965,
+            "false": 133,
+            "selects_per_task": 1.191667,
+            "ms_median": 9.76795,
+            "planning_nodes": 1533075
+          },
+          "controller_check": {
+            "commits": 1011,
+            "correct": 964,
+            "false": 47,
+            "selects_per_task": 1.191667,
+            "ms_median": 14.35435,
+            "planning_nodes": 1533075
+          },
+          "controller_resolve": {
+            "commits": 666,
+            "correct": 639,
+            "false": 27,
+            "selects_per_task": 1.559167,
+            "ms_median": 15.32145,
+            "planning_nodes": 1795939
+          }
+        },
+        "6": {
+          "design_threshold": {
+            "commits": 1182,
+            "correct": 1048,
+            "false": 134,
+            "selects_per_task": 1.018333,
+            "ms_median": 8.482,
+            "planning_nodes": 0
+          },
+          "controller": {
+            "commits": 1182,
+            "correct": 1048,
+            "false": 134,
+            "selects_per_task": 1.018333,
+            "ms_median": 9.878,
+            "planning_nodes": 1389908
+          },
+          "controller_check": {
+            "commits": 1096,
+            "correct": 1047,
+            "false": 49,
+            "selects_per_task": 1.018333,
+            "ms_median": 13.1248,
+            "planning_nodes": 1389908
+          },
+          "controller_resolve": {
+            "commits": 1132,
+            "correct": 1092,
+            "false": 40,
+            "selects_per_task": 1.018333,
+            "ms_median": 13.706,
+            "planning_nodes": 1389908
+          }
+        }
+      }
+    },
+    "timing": {
+      "evidence_seconds": 1346.9,
+      "tower_seconds": 735.6,
+      "wall_seconds": 2105.9
+    },
+    "environment": {
+      "python": "3.13.18",
+      "jobs": 4,
+      "tower_jobs": 3
+    },
+    "note": "median wall-clock ms per decision at u_max 6, isolated end-to-end runs, four workers on four CPUs: check_abstain 12.6-46.8, robust_F1 13.0-44.6 (0.92-1.31x check), robust_F2 16.0-124.3 (1.07-3.76x); median transient peak check 29-50 KiB, F1 43-108, F2 42-175; F1 runs 177 pair tests per task against the check's 23 at similar time (R10E scalar specialization). Tower: controller mean ms per task 129.6 against 9.8 for design_threshold at select budget 8 (p90 345-373 against 15), for identical decisions"
+  },
+  "RETAINED_STATE_BYTES": {
+    "GA_dense_uniform": {
+      "state_bytes_median": 2338.0,
+      "state_bytes_max": 3200,
+      "F2_family_bytes_max": 7129
+    },
+    "GA_colluding_three": {
+      "state_bytes_median": 2113.5,
+      "state_bytes_max": 2768,
+      "F2_family_bytes_max": 7129
+    },
+    "GA_wide_two_point": {
+      "state_bytes_median": 3070.5,
+      "state_bytes_max": 3827,
+      "F2_family_bytes_max": 16519
+    },
+    "GA_small_contaminated": {
+      "state_bytes_median": 1669.5,
+      "state_bytes_max": 2736,
+      "F2_family_bytes_max": 2479
+    },
+    "GA_two_faults_skewed": {
+      "state_bytes_median": 2455.0,
+      "state_bytes_max": 3697,
+      "F2_family_bytes_max": 8689
+    },
+    "GA_misdeclared_variance": {
+      "state_bytes_median": 2220.5,
+      "state_bytes_max": 3468,
+      "F2_family_bytes_max": 4486
+    },
+    "GB_one_chain_anchor": {
+      "state_bytes_median": 2147.0,
+      "state_bytes_max": 3332,
+      "F2_family_bytes_max": 7129
+    },
+    "GB_two_chains": {
+      "state_bytes_median": 2427.5,
+      "state_bytes_max": 3904,
+      "F2_family_bytes_max": 12286
+    },
+    "GB_undeclared_chain": {
+      "state_bytes_median": 2187.5,
+      "state_bytes_max": 3519,
+      "F2_family_bytes_max": 7129
+    },
+    "GB_false_calibration": {
+      "state_bytes_median": 1957.0,
+      "state_bytes_max": 2753,
+      "F2_family_bytes_max": 4486
+    },
+    "GB_correlated_within": {
+      "state_bytes_median": 3192.5,
+      "state_bytes_max": 5362,
+      "F2_family_bytes_max": 4486
+    },
+    "GC_mirror_duplicates": {
+      "state_bytes_median": 1964.0,
+      "state_bytes_max": 3035,
+      "F2_family_bytes_max": 5728
+    },
+    "GC_fan_mirrors": {
+      "state_bytes_median": 2402.5,
+      "state_bytes_max": 3927,
+      "F2_family_bytes_max": 8689
+    },
+    "GC_ambiguous_missing": {
+      "state_bytes_median": 1971,
+      "state_bytes_max": 3395,
+      "F2_family_bytes_max": 7129
+    },
+    "GC_selective_budget": {
+      "state_bytes_median": 1722.0,
+      "state_bytes_max": 2111,
+      "F2_family_bytes_max": 3403
+    }
+  },
+  "PARAMETER_DELTA": 0,
+  "EXTERNAL_CLOCK_INVARIANCE": "T1: on all 80 Tower world-seed pairs the twin Sessions differed only in revision_checks (= 2 x selects), the continuations were identical and every page was a typed record; 90,521 clock-checked selects; research/pytorch diff against 14a402d is 0 lines",
+  "FULL_REPO_CI_WAITED_FOR": false,
+  "PREREGISTERED_HYPOTHESES": {
+    "Q1": {
+      "statement": "every world, robust family and tolerance: false claims / tasks whose family holds a valid hypothesis <= alpha + delta = 1/4",
+      "result": "PASS"
+    },
+    "Q2": {
+      "statement": "each robust family, over every world and tolerance: valid hypotheses eliminated / valid hypotheses with a tested pair <= delta = 1/20",
+      "result": "PASS"
+    },
+    "Q3": {
+      "statement": "zero mismatches: scalar against general report digests at every grid point; isolated end-to-end runs against the grid's decision, interval and evaluation counts",
+      "result": "PASS"
+    },
+    "Q4": {
+      "statement": "held-out worlds, u_max 6: robust_F1 - check_abstain false claims per task, two-stage CI95 upper < 0",
+      "result": "PASS"
+    },
+    "Q5": {
+      "statement": "held-out worlds, u_max 6: robust_F1 - check_abstain utility (lambda 3) per task, two-stage CI95 lower > 0",
+      "result": "PASS"
+    },
+    "Q6": {
+      "statement": "held-out worlds, u_max 3, tasks without a violator: robust_F1 - check_abstain correct per task, two-stage CI95 upper < 0 (the price)",
+      "result": "PASS"
+    },
+    "Q7": {
+      "statement": "GA_two_faults_skewed, u_max 6: robust_F2 - robust_F1 false claims per task, seed-bootstrap CI95 upper < 0",
+      "result": "PASS"
+    },
+    "G1": {
+      "statement": "stress worlds ['GA_colluding_three', 'GA_misdeclared_variance', 'GB_one_chain_anchor', 'GB_two_chains', 'GB_undeclared_chain', 'GB_false_calibration', 'GB_correlated_within', 'GC_mirror_duplicates', 'GC_fan_mirrors', 'GC_selective_budget'], u_max 6: check_abstain false-claim rate >= 0.05 in each (otherwise the world is a weak test of its failure mode)",
+      "result": "FAIL"
+    },
+    "T1": {
+      "statement": "every Tower world and seed: twin Sessions differ only in revision_checks (= 2 x selects); continuation identical; every page a typed record",
+      "result": "PASS"
+    },
+    "T2": {
+      "statement": "each held-out Tower world, u_max 3: controller_check - controller false claims per task, seed-bootstrap CI95 upper < 0",
+      "result": "PASS"
+    },
+    "T3": {
+      "statement": "each held-out Tower world: controller and design_threshold make the same commit decision on >= 95% of task-tolerance pairs",
+      "result": "PASS"
+    }
+  },
+  "GENERATOR_STRENGTH": {
+    "pass": false,
+    "worlds": {
+      "GA_colluding_three": {
+        "false_rate": 0.7325,
+        "strong": true
+      },
+      "GA_misdeclared_variance": {
+        "false_rate": 0.0575,
+        "strong": true
+      },
+      "GB_one_chain_anchor": {
+        "false_rate": 0.41,
+        "strong": true
+      },
+      "GB_two_chains": {
+        "false_rate": 0.3725,
+        "strong": true
+      },
+      "GB_undeclared_chain": {
+        "false_rate": 0.37,
+        "strong": true
+      },
+      "GB_false_calibration": {
+        "false_rate": 0.4375,
+        "strong": true
+      },
+      "GB_correlated_within": {
+        "false_rate": 0.01,
+        "strong": false
+      },
+      "GC_mirror_duplicates": {
+        "false_rate": 0.165,
+        "strong": true
+      },
+      "GC_fan_mirrors": {
+        "false_rate": 0.27,
+        "strong": true
+      },
+      "GC_selective_budget": {
+        "false_rate": 0.1175,
+        "strong": true
+      }
+    },
+    "weak": [
+      "GB_correlated_within"
+    ]
+  },
+  "ADVERSARIAL_CONTROLS": [
+    "omission of the true model: GA_colluding_three (outside every family), GA_two_faults_skewed (outside F1), GB_undeclared_chain; out-of-scope tasks carry the robust false claims",
+    "multiple colluding faults: GA_colluding_three; 10 of 13 revocations there were of honest sources",
+    "common-mode agreement with systematic falsehood: GB chains off by 3 to 8, declared and undeclared",
+    "false calibration declarations: GB_false_calibration (F1_cm made 28 false claims, all out of scope)",
+    "false independence declarations: GB_correlated_within (a weak world, G1) and GB_undeclared_chain",
+    "unsupported model elimination: Q2, 0 of 465,550 valid hypotheses eliminated",
+    "incorrect source revocation: resolve_geometry 12 of 161 revocations incorrect",
+    "duplicate-source identity collisions: GC worlds with mirrors, exact re-deliveries and conflicting duplicates (47 tasks blocked); tests for blocking and for the naive intake counting every copy",
+    "resource exhaustion without partial mutation: computation-budget refusals before any assessment (96 F2 families in GC_selective_budget); test_computation_budget_refusal_without_mutation",
+    "incremental versus full-recomputation parity: Q3, scalar against general report digests at every grid point (88,815 robust assessments) and isolated runs against the grid, 0 mismatches",
+    "forged or stale family certificates: all 10,820 robust commitments in the isolated runs verified cold by verify_robust; forged and stale rejection tests (R10C, R10E) pass in the regression",
+    "candidate estimators against the same evidence authority, and matched baselines: every procedure decides the same delivered evidence with total error budget 1/4 (test_matched_error_budget); paired comparisons on identical tasks; procedures never read the truth (test_procedures_never_read_the_truth)",
+    "true reusable-controller execution: the R9D controller on four Tower worlds",
+    "external clock invariance and disabled-path parity: T1 on 80 world-seed pairs",
+    "finite-family allocations exceeding their budget, observation-dependent allocation leakage, unidentifiable target directions, stale verification-cache rejection and information loss through compaction: unchanged R10B, R10C and R10E tests, passing in the regression; not re-exercised by the R10F worlds"
+  ],
+  "CLAIM_BOUNDARIES": [
+    "the worlds were designed by the same process that built the procedures, with knowledge of R10C's failure modes; held out means held out from development and tuning, not independent of the designers' assumptions",
+    "every world is synthetic, scalar (d = 1), with independent tasks and known truth; no real source, corpus or learned retriever",
+    "the two-stage interval treats the 11 held-out worlds as exchangeable draws from the designed families; they are not a sample of real conditions; the per-world results are the primary report",
+    "G1 failed: correlated evidence and understated variance remain weakly tested",
+    "detection and localization rates describe what these procedures detected, not what is detectable",
+    "times are wall clock in CPython on one 4-CPU machine with four concurrent workers",
+    "the Tower runs with random weights; the Tower worlds vary the settings of the R9F generator; controller = design threshold holds for these retrieval problems at select cost 1/20",
+    "statistical certificates only; no formal proof; BunnyNet certificates are not Tower proof-kernel certificates"
+  ],
+  "REMAINING_BLOCKERS": [
+    "no real evidence: all R10 results are synthetic, and the Tower runs with random weights",
+    "a declared family's scope cannot be confirmed from the data; independent references with checked declarations would be needed",
+    "the controller has nothing to decide on this retrieval task, and its planning has no bound as the select budget grows",
+    "a generator that actually stresses correlated evidence and understated variance",
+    "a specialization for d > 1, shared partitions and correlated groups (R10E)"
+  ],
+  "NEXT_ACTION": "stop at the R10 boundary; R11 is not started automatically. Candidates for the next phase, to be chosen on the R10 evidence: real or semi-real sources with independent reference truth; support for a declared family from outside the data; a decision problem with real value of information for the controller, or retiring it from this task; a documented (not implemented) Tower-side interface proposal",
+  "R10_ADMISSION": {
+    "mechanically_admissible": true,
+    "conditions": {
+      "new_inference_contracts_executable_and_independently_verified": true,
+      "r9_regressions_intact": true,
+      "unsupported_assumptions_represented": true,
+      "transitions_fail_closed": true,
+      "reusable_controller_exercised": true,
+      "tower_and_external_clock_unchanged": true,
+      "no_new_neural_parameters": true,
+      "historical_authorities_preserved": true
+    },
+    "scientific_advancement": "bounded: scope-conditional model-family robustness (R10C) improves on the R9F check across materially different synthetic worlds at matched error budget and about the check's cost; deliberative control changed no measured decision; the hull cannot be told apart from geometry-aware resolution across worlds; nothing tested on real evidence",
+    "details": "docs/R10.md, section 'R10 conclusion'"
+  },
+  "REPOSITORY_CI_NOTE": "full repository CI not waited for. Pre-existing failure at the base commit, unrelated: tests/boundary/test_system_authority.py::test_forbidden_beta_structure_is_absent (1 failed, 14 passed; it concerns research/pytorch/src/elpis_tower/components, which R10 does not touch). The R10F files were checked against ELPIS_SYSTEM.json boundary_policy: src/ralph/integration/qualification_bench.py, r10f_yield_tables.py and tests/integration/test_r10f_qualification_bench.py have no violations; qualification/r10f_qualification_matrix.py imports torch lazily in its Tower functions only, as r10a_fair_matrix.py does (the forbidden-import rule applies to the repository's src/); the R9 probes tests/integration/r9f_fixture_probe.py and tower_parity_probe.py import torch as at the base commit, unchanged",
+  "ENVIRONMENT": {
+    "python": "3.13.18",
+    "jobs": 4,
+    "tower_jobs": 3,
+    "device": "CPU"
+  },
+  "R10F_OUTPUT_SHA256": {
+    "research/ralph/docs/receipts/r10f_qualification_matrix.json": "27751e29733e563627892852016c57dd070abaa65311abac05f93153074ef5c8",
+    "research/ralph/docs/receipts/r10f_qualification_matrix.md": "6e18e15b37070e215ff2fd51112caad583290e98b0b242492d6198597b689239"
+  },
+  "PROVENANCE_NOTE": "seed banks, worlds and splits, the timing subsample, the uncertainty design and hypotheses Q1-Q7, G1 and T1-T3 were committed in 67ace74 before the evaluation; procedures ran before that only on development worlds and development seeds; the evaluation ran from a clean export of 67ace74 (git archive)"
+}
