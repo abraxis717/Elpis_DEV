@@ -267,3 +267,15 @@ boundaries are in [`docs/R10.md`](docs/R10.md); each milestone has a receipt in
 | R10F | Independent qualification on 15 preregistered evidence worlds in three new generator families (11 held out) and 4 Tower worlds, with matched error budgets and measured latency and memory; within scope the robust family stayed under its bound in every world (worst cell 1/217); it beats the R9F check in 10 of 11 held-out worlds at u_max 6 at about the check's cost, but cannot be told apart from geometry-aware resolution across worlds (it wins with independent violators and loses with shared directions); out-of-scope tasks carry all but one of each family's false claims at u_max 6; the controller matches the design threshold on every Tower task while its planning grows steeply with the budget; one stress world was too weak (G1 fails) (20 seeds) | `PASS_BOUNDED_INDEPENDENT_QUALIFICATION_MIXED_RESULTS` | `67ace74` | `receipt_r10f.json` |
 
 R10 is mechanically admissible: the R10 conclusion in [`docs/R10.md`](docs/R10.md#r10-conclusion) checks each admission condition. Its scientific advance is bounded. Scope-conditional model-family robustness improves on the R9 baseline across materially different synthetic worlds at matched cost. Deliberative control changed no measured decision, and nothing was tested on real evidence. R11 is not started automatically.
+
+## 8. R11 phase record
+
+R11 is developed on the branch `research/ralph-bunnynet-r11` from base `b6bb925`. It addresses
+epistemic authority, outcome-conditioned deliberation and the foundations of a latent controller. Its
+design, results and claim boundaries are in [`docs/R11.md`](docs/R11.md), and each milestone has a
+receipt in [`docs/receipts/`](docs/receipts/). R11 does not modify `research/pytorch`, adds no neural
+parameter and trains nothing.
+
+| phase | what it established | disposition | implementation | receipt |
+|---|---|---|---|---|
+| R11A | DIRECT, VERIFY, DELIBERATE and UNRESOLVED execution modes from declared task structure. DIRECT is certified by a stopping-rule theorem or an exact special case, never by a heuristic. At select cost 1/20 every Tower task avoided the planner, with traces identical on 36,000 of 36,000 task pairs, and the regret bound held on 2,000 synthetic instances. Planning keeps positive declared value at costs 3/5 and 4/5, where the dispatcher routes to it. Latency fell 17-fold at budget 8 but by only 20–35% at budgets 2–3, and the direct path's median memory peak exceeded the warm controller's there, so the preregistered latency (E2) and memory (E3) hypotheses failed (20 seeds) | `PASS_BOUNDED_DIRECT_DISPATCH_MIXED_RESULTS` | `682979e` | `receipt_r11a.json` |

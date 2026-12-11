@@ -1,0 +1,151 @@
+{
+  "PHASE": "R11A_EXECUTION_DISPATCH",
+  "BASE_COMMIT": "b6bb925b19cd5ddb5543112bdc7b6f72440982f0",
+  "DEV_BRANCH": "research/ralph-bunnynet-r11",
+  "IMPLEMENTATION_COMMIT": "682979e",
+  "DISPOSITION": "PASS_BOUNDED_DIRECT_DISPATCH_MIXED_RESULTS",
+  "DISPOSITION_NOTE": "11 of 13 preregistered hypotheses held. All nine mechanical hypotheses (M1-M9) passed: the direct path never planned, the controller's selects were a prefix of the direct path's and its commitments were direct commitments on the same evidence on every task at three costs, the regret bound held on 2,000 synthetic instances, and the Tower contract held. E1 (identical traces, 36,000 of 36,000 task pairs) and E4 (positive declared value of planning at cost 4/5, where the dispatcher routes to it) passed. E2 (direct latency <= 1/2 of the controller's) failed in the budget-2 and budget-3 worlds, where the direct path saves 20-35%; E3 (direct median memory peak <= the cold controller's) failed in the same two worlds by 5-9 KiB. These are failed empirical hypotheses, not defects.",
+  "ACTIVE_SOURCE_CHANGES": {
+    "added": [
+      "src/ralph/dispatch.py",
+      "src/ralph/integration/dispatch_bench.py",
+      "qualification/r11a_dispatch_matrix.py"
+    ],
+    "modified": [
+      "src/ralph/hosted.py (run_direct_episode; the answer discipline shared with run_hosted_episode as _answer; R10 tests unchanged and passing)",
+      "src/ralph/integration/tower_host.py (direct variants, tower_structure, dispatch_tower, run_direct, run_dispatched)"
+    ],
+    "documentation": [
+      "docs/R11.md (R11A section)",
+      "BUNNYNET.md (R11 phase record)"
+    ],
+    "research_pytorch_modified": false
+  },
+  "FROZEN_SOURCE_PINS": {
+    "research/PYTORCH_RALPH_SHA256.txt": "498/498 verified, mismatched=[]",
+    "ralph_verify_regression_pins_before_equal_after": true,
+    "frozen_manifest_entries": 281
+  },
+  "NEW_TESTS": {
+    "controller/test_r11a_dispatch": 31,
+    "integration/test_r11a_direct": 15,
+    "total": 46
+  },
+  "TESTS_PASSED": {
+    "bunnynet": 218,
+    "controller": 109,
+    "integration": 170,
+    "integration_skipped": 0,
+    "runner_total": 497,
+    "ralph_verify_regression": 1264,
+    "ralph_verify_regression_status": "PASS_BOUNDED_REGRESSION",
+    "tower_smokes": {
+      "smoke_r3": "PASS",
+      "smoke_r4": "PASS",
+      "smoke_r5": "PASS",
+      "smoke_r72_port": "PASS"
+    }
+  },
+  "TESTS_FAILED": [],
+  "R10_REGRESSION": "every R9 and R10 test passes unchanged (451 of 451 before the 46 new tests); the R10 run_hosted_episode behaviour is unchanged",
+  "DIRECT_DISPATCH": "DIRECT only by a named sufficient condition: the stopping-rule theorem (D1 interchangeable actions at every non-admitted belief the direct policy reaches, D2 commit iff admitted, D3 c_max x H <= epsilon) or an exact special case (ADMITTED_NOW, ONE_STEP_SUFFICIENT; UNRESOLVED: NO_ACTION, UNPROFITABLE, NO_ROUTE); an incomplete probe is never DIRECT; irreversible commitments are never DIRECT. Tower at cost 1/20: every task DIRECT or VERIFY (bound c x B 1/10 to 2/5), identical traces (selects, evidence ids, live-state digest, estimate, radius, reason) on 36,000 of 36,000 task pairs, zero planning nodes and zero new design views on the direct path. Synthetic bank: 674 of 2,000 instances avoided the planner, maximum dispatched regret 0.484 <= 1/2. 16 of 16 controls as expected; no negative control DIRECT.",
+  "DECLARATION_AUTHORITY": "NOT_IN_R11A_SCOPE (R11B)",
+  "MODEL_SCOPE_SUPPORT": "NOT_IN_R11A_SCOPE (R11B)",
+  "CORRELATED_EVIDENCE_STRESS": "NOT_IN_R11A_SCOPE (R11C)",
+  "MULTIDIMENSIONAL_INFERENCE": "NOT_IN_R11A_SCOPE (R11C)",
+  "OUTCOME_CONDITIONED_DELIBERATION": "NOT_IN_R11A_SCOPE (R11D)",
+  "PLANNER_INCREMENTAL_UTILITY": "measured on the planner's own declared objective (commit 1, abstain 0, minus select costs), not on correctness: at cost 1/20 zero (identical traces); where the dispatcher routes to the planner (c x B > 1/2), forcing the direct path would lose +0.0150 per task [0.0110, 0.0191] at cost 4/5 and +0.0021 [0.0006, 0.0035] at 3/5 (held-out worlds, seed bootstrap). Bank: on the 1,326 DELIBERATE instances always-DIRECT regret averaged 0.149 to 0.510 by stratum.",
+  "PLANNER_COST": "Tower, u_max 3, mean (p90) ms per task, direct vs controller: budget 8 6.7 (8.7) vs 117.4 (288.5); budget 4 6.8 (9.0) vs 17.4 (30.2); budget 3 6.4 (8.4) vs 9.8 (11.1); budget 2 6.1 (8.0) vs 8.3 (9.9). tracemalloc per task: direct median 60.8-62.9 KiB, p90 89-94 KiB, retained 4.8-5.4 KiB; cold controller median 53.2-1,256 KiB, p90 899-11,265 KiB, retained 619-8,438 KiB.",
+  "REFERENCE_BACKED_EVIDENCE": "NOT_IN_R11A_SCOPE (R11E)",
+  "LATENT_STATE_SUFFICIENCY": "NOT_IN_R11A_SCOPE (R11F)",
+  "LATENT_ACTION_CONTRACT": "NOT_IN_R11A_SCOPE (R11F)",
+  "TOWER_SOURCE_UNCHANGED": {
+    "research_pytorch_diff_vs_base_b6bb925": "0 lines",
+    "research_pytorch_diff_vs_14a402d": "0 lines",
+    "smoke_r72_port_output_sha256": "109d657db3fb94e4f229da3e74b19feb798d0685ec3b4115eec6cd352098c77c"
+  },
+  "PARAMETER_DELTA": 0,
+  "EXTERNAL_CLOCK_INVARIANCE": "M9: on all 100 Tower world-seed cells the twin Sessions differed only in revision_checks (= 2 x selects), the continuations were identical and every page was a typed record; 121,797 clock-checked selects",
+  "FULL_REPO_CI_WAITED_FOR": false,
+  "PREREGISTERED_HYPOTHESES": {
+    "M1": {
+      "statement": "every direct run: zero planning nodes and zero new design views",
+      "result": "PASS"
+    },
+    "M2": {
+      "statement": "every task, world, tolerance and pair: the controller's selects are a prefix of the direct path's",
+      "result": "PASS"
+    },
+    "M3": {
+      "statement": "every controller commitment is a direct commitment with the same evidence, estimate and radius",
+      "result": "PASS"
+    },
+    "M4": {
+      "statement": "every task at cost 1/20, 3/5 and 4/5: controller net - direct net <= cost x extra direct selects",
+      "result": "PASS"
+    },
+    "M5": {
+      "statement": "every commitment of either path is one COMMITTED answer in its audit log",
+      "result": "PASS"
+    },
+    "M6": {
+      "statement": "every control gets its expected mode and certificate or diagnostic; no negative control is DIRECT",
+      "result": "PASS"
+    },
+    "M7": {
+      "statement": "every DIRECT/VERIFY bank instance: 0 <= V* - V_dispatched <= bound; every UNRESOLVED: V* = R_a",
+      "result": "PASS"
+    },
+    "M8": {
+      "statement": "cost 1/20: every Tower task DIRECT or VERIFY under STOPPING_RULE with c*B <= 1/2; 3/5 and 4/5: every task DELIBERATE",
+      "result": "PASS"
+    },
+    "M9": {
+      "statement": "twin sessions differ only in revision_checks, by 2 per select; equal continuation; typed pages",
+      "result": "PASS"
+    },
+    "E1": {
+      "statement": "each held-out world, tolerance and pair: identical traces on >= 99% of tasks",
+      "result": "PASS"
+    },
+    "E2": {
+      "statement": "each held-out world, tolerance and pair: direct mean and p90 latency <= 1/2 of the controller's",
+      "result": "FAIL"
+    },
+    "E3": {
+      "statement": "each held-out world: direct median tracemalloc peak <= cold controller median peak",
+      "result": "FAIL"
+    },
+    "E4": {
+      "statement": "held-out worlds, both tolerances, cost 4/5: controller - direct declared net per task, seed-bootstrap CI95 lower > 0",
+      "result": "PASS"
+    }
+  },
+  "CLAIM_BOUNDARIES": [
+    "DIRECT is certified by a sufficient condition; it does not characterize when planning is unnecessary (330 DELIBERATE bank instances had zero always-DIRECT regret)",
+    "the regret bound holds under the declared outcome model; the prefix and same-evidence properties hold pathwise on a deterministic host",
+    "on the Tower, D1 is a property of the declared offer protocol, enforced at run time; without a declared protocol the bounded probe costs about as much as planning on small problems",
+    "the dispatcher does not evaluate correctness: direct and controller have the same false-claim rate, conditional on the BunnyNet declarations",
+    "trace identity at cost 1/20 is an empirical result in five worlds of one generator family, not part of the certificate; the bank is one synthetic generator with exact values under declared models",
+    "latency and memory come from one 4-CPU machine with four seed workers in parallel; the descriptive p90 and retained-memory figures do not re-score E2 or E3",
+    "the Tower runs with random weights; retrieval competence is the Session's exact-match selection"
+  ],
+  "REMAINING_BLOCKERS": [
+    "the direct path's latency advantage is small where the planner is cheap (budgets 2-3); E2 and E3 failed as preregistered",
+    "no real evidence; the Tower runs with random weights",
+    "declaration authority is not yet tracked (R11B); outcome-conditioned problems with positive deliberative utility are not yet shown (R11D)"
+  ],
+  "NEXT_ACTION": "R11B: epistemic authority and model-scope contracts (extend the R10D declaration ledger)",
+  "REPOSITORY_CI_NOTE": "full repository CI not waited for. Pre-existing failure at the base commit, unrelated and unchanged: tests/boundary/test_system_authority.py::test_forbidden_beta_structure_is_absent (1 failed, 14 passed; it concerns research/pytorch/src/elpis_tower/components, which R11 does not touch). The R11A files were checked against ELPIS_SYSTEM.json boundary_policy: no violations in src/ or tests/; qualification/r11a_dispatch_matrix.py imports torch lazily in its Tower functions only, as r10a_fair_matrix.py and r10f_qualification_matrix.py do; no sys.path manipulation",
+  "ENVIRONMENT": {
+    "python": "3.13.18",
+    "jobs": 4,
+    "device": "CPU",
+    "torch": "2.9.1+cpu"
+  },
+  "R11A_OUTPUT_SHA256": {
+    "research/ralph/docs/receipts/r11a_dispatch_matrix.json": "eb0ff841e08c017aa6777a229733933badc644ac67649e859f4af5e995518dc5",
+    "research/ralph/docs/receipts/r11a_dispatch_matrix.md": "464c7e4c89b75645ca53ab6bbdf77f1ada86a4292841621fcda9cf8848abd71f"
+  },
+  "PROVENANCE_NOTE": "seed bank 1700-1719, worlds, splits and hypotheses M1-M9 and E1-E4 were fixed in qualification/r11a_dispatch_matrix.py before the evaluation, and every R11A source file was last modified before it started; development used seeds 1000-1004 only. The evaluation ran from the working tree (base b6bb925 plus the then uncommitted R11A files, committed unchanged as 682979e). It was repeated from a clean export of 682979e (git archive): all 20 Tower seed outputs, the 16 controls and the 2,000 bank rows are identical except timing and tracemalloc fields, and the recomputed hypotheses give the same results (E2 12 of 24 cells with the same failures; E3 2 of 4 worlds, medians within 0.1 KiB; E4 identical)"
+}

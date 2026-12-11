@@ -1,0 +1,3482 @@
+{
+ "phase": "R11A",
+ "script": "research/ralph/qualification/r11a_dispatch_matrix.py",
+ "mode": "evaluation",
+ "seeds": [1700, 1701, 1702, 1703, 1704, 1705, 1706, 1707, 1708, 1709, 1710, 1711, 1712, 1713, 1714, 1715, 1716, 1717, 1718, 1719],
+ "dev_seeds": [1000, 1001, 1002, 1003, 1004],
+ "eval_seeds": [1700, 1701, 1702, 1703, 1704, 1705, 1706, 1707, 1708, 1709, 1710, 1711, 1712, 1713, 1714, 1715, 1716, 1717, 1718, 1719],
+ "consumed_banks": "R9F 9 and 10-29; R10A 1100-1119; R10B 1200-1219; R10C 1300-1319; R10D 1400-1419; R10E 1500-1519; R10F 1600-1619",
+ "tower_tasks_per_seed": 60,
+ "tolerances": [3, 6],
+ "select_cost": "1/20",
+ "high_costs": ["3/5", "4/5"],
+ "regret_tolerance": "1/2",
+ "memory_tasks": 6,
+ "bank_per_stratum": 25,
+ "preregistration": {
+  "M1": "every direct run: zero planning nodes and zero new design views",
+  "M2": "every task, world, tolerance and pair: the controller's selects are a prefix of the direct path's",
+  "M3": "every controller commitment is a direct commitment with the same evidence, estimate and radius",
+  "M4": "every task at cost 1/20, 3/5 and 4/5: controller net - direct net <= cost x extra direct selects",
+  "M5": "every commitment of either path is one COMMITTED answer in its audit log",
+  "M6": "every control gets its expected mode and certificate or diagnostic; no negative control is DIRECT",
+  "M7": "every DIRECT/VERIFY bank instance: 0 <= V* - V_dispatched <= bound; every UNRESOLVED: V* = R_a",
+  "M8": "cost 1/20: every Tower task DIRECT or VERIFY under STOPPING_RULE with c*B <= 1/2; 3/5 and 4/5: every task DELIBERATE",
+  "M9": "twin sessions differ only in revision_checks, by 2 per select; equal continuation; typed pages",
+  "E1": "each held-out world, tolerance and pair: identical traces on >= 99% of tasks",
+  "E2": "each held-out world, tolerance and pair: direct mean and p90 latency <= 1/2 of the controller's",
+  "E3": "each held-out world: direct median tracemalloc peak <= cold controller median peak",
+  "E4": "held-out worlds, both tolerances, cost 4/5: controller - direct declared net per task, seed-bootstrap CI95 lower > 0"
+ },
+ "hypotheses": {
+  "M1": {
+   "pass": true
+  },
+  "M2": {
+   "pass": true,
+   "held": 36000,
+   "of": 36000
+  },
+  "M3": {
+   "pass": true,
+   "held": 36000,
+   "of": 36000
+  },
+  "M5": {
+   "pass": true,
+   "held": 36000,
+   "of": 36000
+  },
+  "M4": {
+   "pass": true,
+   "base": 36000,
+   "base_of": 36000,
+   "high": 24000,
+   "high_of": 24000
+  },
+  "M8": {
+   "pass": true,
+   "violations": []
+  },
+  "M9": {
+   "pass": true,
+   "grammar_ok": 100,
+   "only_counters_differ": 100,
+   "revision_checks_explained": 100,
+   "continuation_equal": 100,
+   "cells": 100,
+   "selects": 121797
+  },
+  "E1": {
+   "pass": true,
+   "scope": "held_out",
+   "cells": [
+    ["TW_fault_conflict", "3", "direct", 1.0, true],
+    ["TW_fault_conflict", "3", "direct_check", 1.0, true],
+    ["TW_fault_conflict", "3", "direct_resolve", 1.0, true],
+    ["TW_fault_conflict", "6", "direct", 1.0, true],
+    ["TW_fault_conflict", "6", "direct_check", 1.0, true],
+    ["TW_fault_conflict", "6", "direct_resolve", 1.0, true],
+    ["TW_tight_budget", "3", "direct", 1.0, true],
+    ["TW_tight_budget", "3", "direct_check", 1.0, true],
+    ["TW_tight_budget", "3", "direct_resolve", 1.0, true],
+    ["TW_tight_budget", "6", "direct", 1.0, true],
+    ["TW_tight_budget", "6", "direct_check", 1.0, true],
+    ["TW_tight_budget", "6", "direct_resolve", 1.0, true],
+    ["TW_rich_budget", "3", "direct", 1.0, true],
+    ["TW_rich_budget", "3", "direct_check", 1.0, true],
+    ["TW_rich_budget", "3", "direct_resolve", 1.0, true],
+    ["TW_rich_budget", "6", "direct", 1.0, true],
+    ["TW_rich_budget", "6", "direct_check", 1.0, true],
+    ["TW_rich_budget", "6", "direct_resolve", 1.0, true],
+    ["TW_r10a_default", "3", "direct", 1.0, true],
+    ["TW_r10a_default", "3", "direct_check", 1.0, true],
+    ["TW_r10a_default", "3", "direct_resolve", 1.0, true],
+    ["TW_r10a_default", "6", "direct", 1.0, true],
+    ["TW_r10a_default", "6", "direct_check", 1.0, true],
+    ["TW_r10a_default", "6", "direct_resolve", 1.0, true]
+   ]
+  },
+  "E2": {
+   "pass": false,
+   "scope": "held_out",
+   "cells": [
+    ["TW_fault_conflict", "3", "direct", 0.646691, 0.755219, false],
+    ["TW_fault_conflict", "3", "direct_check", 0.705762, 0.837066, false],
+    ["TW_fault_conflict", "3", "direct_resolve", 0.708452, 0.796993, false],
+    ["TW_fault_conflict", "6", "direct", 0.634365, 0.788648, false],
+    ["TW_fault_conflict", "6", "direct_check", 0.70299, 0.851538, false],
+    ["TW_fault_conflict", "6", "direct_resolve", 0.705219, 0.859899, false],
+    ["TW_tight_budget", "3", "direct", 0.738834, 0.808769, false],
+    ["TW_tight_budget", "3", "direct_check", 0.795044, 0.871503, false],
+    ["TW_tight_budget", "3", "direct_resolve", 0.788484, 0.864333, false],
+    ["TW_tight_budget", "6", "direct", 0.732534, 0.833885, false],
+    ["TW_tight_budget", "6", "direct_check", 0.784828, 0.870765, false],
+    ["TW_tight_budget", "6", "direct_resolve", 0.787273, 0.885234, false],
+    ["TW_rich_budget", "3", "direct", 0.057387, 0.0303, true],
+    ["TW_rich_budget", "3", "direct_check", 0.079122, 0.043923, true],
+    ["TW_rich_budget", "3", "direct_resolve", 0.071946, 0.03321, true],
+    ["TW_rich_budget", "6", "direct", 0.058406, 0.029332, true],
+    ["TW_rich_budget", "6", "direct_check", 0.080133, 0.043644, true],
+    ["TW_rich_budget", "6", "direct_resolve", 0.080817, 0.043763, true],
+    ["TW_r10a_default", "3", "direct", 0.38949, 0.298137, true],
+    ["TW_r10a_default", "3", "direct_check", 0.471535, 0.3982, true],
+    ["TW_r10a_default", "3", "direct_resolve", 0.466853, 0.392371, true],
+    ["TW_r10a_default", "6", "direct", 0.380111, 0.303654, true],
+    ["TW_r10a_default", "6", "direct_check", 0.450211, 0.42101, true],
+    ["TW_r10a_default", "6", "direct_resolve", 0.462333, 0.432377, true]
+   ]
+  },
+  "E3": {
+   "pass": false,
+   "scope": "held_out",
+   "cells": [
+    ["TW_fault_conflict", 62.181641, 56.779785, false],
+    ["TW_tight_budget", 62.178223, 53.193848, false],
+    ["TW_rich_budget", 60.817383, 1256.382812, true],
+    ["TW_r10a_default", 62.890625, 66.039551, true]
+   ]
+  },
+  "E4": {
+   "pass": true,
+   "scope": "held_out",
+   "mean_per_task": 0.014958,
+   "ci95": [0.010958, 0.019104],
+   "seeds": 20,
+   "cost_3/5_reported": {
+    "mean_per_task": 0.002062,
+    "ci95": [0.000562, 0.003521]
+   }
+  },
+  "M6": {
+   "pass": true,
+   "as_expected": 16,
+   "of": 16,
+   "negative_direct": []
+  },
+  "M7": {
+   "pass": true,
+   "violations": [],
+   "instances": 2000,
+   "valued": 2000
+  }
+ },
+ "worlds": {
+  "TW_alias_heavy": {
+   "split": "development",
+   "note": "most entities aliased, alias chains common, budget 4",
+   "config": {
+    "select_budget": "4",
+    "p_fault": "7/20",
+    "p_alias": "17/20",
+    "p_chain": "3/5",
+    "p_mirror": "1/2",
+    "p_conflict": "1/20"
+   },
+   "table": "R10F"
+  },
+  "TW_fault_conflict": {
+   "split": "held_out",
+   "note": "faults two times in three, conflicting copies common, budget 3",
+   "config": {
+    "select_budget": "3",
+    "p_fault": "13/20",
+    "p_alias": "2/5",
+    "p_chain": "1/4",
+    "p_mirror": "2/5",
+    "p_conflict": "3/20"
+   },
+   "table": "R10F"
+  },
+  "TW_tight_budget": {
+   "split": "held_out",
+   "note": "aliases and chains common, two selects per task",
+   "config": {
+    "select_budget": "2",
+    "p_fault": "7/20",
+    "p_alias": "7/10",
+    "p_chain": "1/2",
+    "p_mirror": "3/10",
+    "p_conflict": "1/20"
+   },
+   "table": "R10F"
+  },
+  "TW_rich_budget": {
+   "split": "held_out",
+   "note": "mirrors common, faults rarer, eight selects per task",
+   "config": {
+    "select_budget": "8",
+    "p_fault": "1/5",
+    "p_alias": "1/2",
+    "p_chain": "2/5",
+    "p_mirror": "3/5",
+    "p_conflict": "1/50"
+   },
+   "table": "R10F"
+  },
+  "TW_r10a_default": {
+   "split": "held_out",
+   "note": "the R9F suite generator with its R10A defaults (budget 4)",
+   "config": {
+    "select_budget": "4",
+    "p_fault": "7/20",
+    "p_alias": "2/5",
+    "p_chain": "1/4",
+    "p_mirror": "3/10",
+    "p_conflict": "1/20"
+   },
+   "table": "R10A"
+  }
+ },
+ "controls": [
+  {
+   "name": "P_admitted_now",
+   "kind": "positive",
+   "lesson": "a direct verified solution exists",
+   "mode": "DIRECT",
+   "certificate": "ADMITTED_NOW",
+   "expected_mode": "DIRECT",
+   "expected": "ADMITTED_NOW",
+   "as_expected": true,
+   "regret_bound": "0",
+   "v_star": "1",
+   "v_dispatched": "1",
+   "v_always_direct": "1",
+   "regret_dispatched": "0",
+   "regret_always_direct": "0",
+   "within_bound": true,
+   "reasons": ["the root is admitted"],
+   "probe_nodes": 1,
+   "planner_nodes": 14,
+   "verification": ""
+  },
+  {
+   "name": "P_one_step_sufficient",
+   "kind": "positive",
+   "lesson": "S1: the cheapest relevant read admits with certainty",
+   "mode": "DIRECT",
+   "certificate": "ONE_STEP_SUFFICIENT",
+   "expected_mode": "DIRECT",
+   "expected": "ONE_STEP_SUFFICIENT",
+   "as_expected": true,
+   "regret_bound": "0",
+   "v_star": "9/10",
+   "v_dispatched": "9/10",
+   "v_always_direct": "-1/10",
+   "regret_dispatched": "0",
+   "regret_always_direct": "1",
+   "within_bound": true,
+   "reasons": ["ACQUIRE(x1) is a cheapest action (cost 1/10) and admits with probability 1"],
+   "probe_nodes": 9,
+   "planner_nodes": 2,
+   "verification": ""
+  },
+  {
+   "name": "P_stopping_rule",
+   "kind": "positive",
+   "lesson": "one evidence kind: only when to stop is decided",
+   "mode": "DIRECT",
+   "certificate": "STOPPING_RULE",
+   "expected_mode": "DIRECT",
+   "expected": "STOPPING_RULE",
+   "as_expected": true,
+   "regret_bound": "1/5",
+   "v_star": "17/32",
+   "v_dispatched": "21/40",
+   "v_always_direct": "21/40",
+   "regret_dispatched": "1/160",
+   "regret_always_direct": "1/160",
+   "within_bound": true,
+   "reasons": [],
+   "probe_nodes": 14,
+   "planner_nodes": 14,
+   "verification": ""
+  },
+  {
+   "name": "P_no_action",
+   "kind": "positive",
+   "lesson": "nothing can be acquired and nothing is admitted",
+   "mode": "UNRESOLVED",
+   "certificate": "NO_ACTION",
+   "expected_mode": "UNRESOLVED",
+   "expected": "NO_ACTION",
+   "as_expected": true,
+   "regret_bound": "0",
+   "v_star": "0",
+   "v_dispatched": "0",
+   "v_always_direct": "0",
+   "regret_dispatched": "0",
+   "regret_always_direct": "0",
+   "within_bound": true,
+   "reasons": ["no action at a non-admitted root"],
+   "probe_nodes": 1,
+   "planner_nodes": 0,
+   "verification": ""
+  },
+  {
+   "name": "P_no_route",
+   "kind": "positive",
+   "lesson": "S4-like: bias bound 2 > u_max 1, no amount of evidence admits",
+   "mode": "UNRESOLVED",
+   "certificate": "NO_ROUTE",
+   "expected_mode": "UNRESOLVED",
+   "expected": "NO_ROUTE",
+   "as_expected": true,
+   "regret_bound": "0",
+   "v_star": "0",
+   "v_dispatched": "0",
+   "v_always_direct": "-3/20",
+   "regret_dispatched": "0",
+   "regret_always_direct": "3/20",
+   "within_bound": true,
+   "reasons": ["no admitted belief is reachable within the budget"],
+   "probe_nodes": 6,
+   "planner_nodes": 3,
+   "verification": ""
+  },
+  {
+   "name": "P_unprofitable",
+   "kind": "positive",
+   "lesson": "every acquisition costs as much as a commitment is worth",
+   "mode": "UNRESOLVED",
+   "certificate": "UNPROFITABLE",
+   "expected_mode": "UNRESOLVED",
+   "expected": "UNPROFITABLE",
+   "as_expected": true,
+   "regret_bound": "0",
+   "v_star": "0",
+   "v_dispatched": "0",
+   "v_always_direct": "-41/16",
+   "regret_dispatched": "0",
+   "regret_always_direct": "41/16",
+   "within_bound": true,
+   "reasons": ["R_c - c_min = 0 <= R_a = 0"],
+   "probe_nodes": 14,
+   "planner_nodes": 14,
+   "verification": ""
+  },
+  {
+   "name": "N_diagnostic",
+   "kind": "negative",
+   "lesson": "a survey's outcome changes which later read is available",
+   "mode": "DELIBERATE",
+   "certificate": "PLANNER_REFERENCE",
+   "expected_mode": "DELIBERATE",
+   "expected": "OUTCOME_CHANGES_ACTION_SET",
+   "as_expected": true,
+   "regret_bound": "0",
+   "v_star": "29/40",
+   "v_dispatched": "29/40",
+   "v_always_direct": "3/5",
+   "regret_dispatched": "0",
+   "regret_always_direct": "1/8",
+   "within_bound": true,
+   "reasons": ["CHOICE_BETWEEN_DISTINGUISHABLE_ACTIONS: ACQUIRE(lab),ACQUIRE(survey)", "OUTCOME_CHANGES_ACTION_SET: ACQUIRE(survey)", "OUTCOME_CHANGES_NEXT_STEP: ACQUIRE(survey)", "STOCHASTIC_OUTCOMES: ACQUIRE(survey)"],
+   "probe_nodes": 17,
+   "planner_nodes": 6,
+   "verification": ""
+  },
+  {
+   "name": "N_complementary",
+   "kind": "negative",
+   "lesson": "S3: two reads useless alone, admissible together",
+   "mode": "DELIBERATE",
+   "certificate": "PLANNER_REFERENCE",
+   "expected_mode": "DELIBERATE",
+   "expected": "COMPLEMENTARY",
+   "as_expected": true,
+   "regret_bound": "0",
+   "v_star": "17/20",
+   "v_dispatched": "17/20",
+   "v_always_direct": "-3/20",
+   "regret_dispatched": "0",
+   "regret_always_direct": "1",
+   "within_bound": true,
+   "reasons": ["CHOICE_BETWEEN_DISTINGUISHABLE_ACTIONS: ACQUIRE(field),ACQUIRE(dup),ACQUIRE(cal)", "COMPLEMENTARY: ACQUIRE(field)+ACQUIRE(cal),ACQUIRE(dup)+ACQUIRE(cal),ACQUIRE(cal)+ACQUIRE(field),ACQUIRE(cal)+ACQUIRE(dup)", "CHEAPEST_FIRST_NEVER_ADMITS"],
+   "probe_nodes": 22,
+   "planner_nodes": 6,
+   "verification": ""
+  },
+  {
+   "name": "N_cheapest_insufficient",
+   "kind": "negative",
+   "lesson": "S2: the cheap correlated read never identifies the target",
+   "mode": "DELIBERATE",
+   "certificate": "PLANNER_REFERENCE",
+   "expected_mode": "DELIBERATE",
+   "expected": "CHEAPEST_FIRST_NEVER_ADMITS",
+   "as_expected": true,
+   "regret_bound": "0",
+   "v_star": "9/10",
+   "v_dispatched": "9/10",
+   "v_always_direct": "-1/20",
+   "regret_dispatched": "0",
+   "regret_always_direct": "19/20",
+   "within_bound": true,
+   "reasons": ["CHOICE_BETWEEN_DISTINGUISHABLE_ACTIONS: ACQUIRE(corr),ACQUIRE(cal)", "CHEAPEST_FIRST_NEVER_ADMITS"],
+   "probe_nodes": 8,
+   "planner_nodes": 2,
+   "verification": ""
+  },
+  {
+   "name": "N_nuisance_cheapest_insufficient",
+   "kind": "negative",
+   "lesson": "hosted: field reads alone never identify mu",
+   "mode": "DELIBERATE",
+   "certificate": "PLANNER_REFERENCE",
+   "expected_mode": "DELIBERATE",
+   "expected": "CHEAPEST_FIRST_NEVER_ADMITS",
+   "as_expected": true,
+   "regret_bound": "0",
+   "v_star": "3/4",
+   "v_dispatched": "3/4",
+   "v_always_direct": "-3/20",
+   "regret_dispatched": "0",
+   "regret_always_direct": "9/10",
+   "within_bound": true,
+   "reasons": ["CHOICE_BETWEEN_DISTINGUISHABLE_ACTIONS: ACQUIRE(field),ACQUIRE(reference)", "COMPLEMENTARY: ACQUIRE(field)+ACQUIRE(reference),ACQUIRE(reference)+ACQUIRE(field)", "CHEAPEST_FIRST_NEVER_ADMITS"],
+   "probe_nodes": 14,
+   "planner_nodes": 6,
+   "verification": ""
+  },
+  {
+   "name": "N_failure_risky_first",
+   "kind": "negative",
+   "lesson": "S5: a failed fast read changes the next action",
+   "mode": "DELIBERATE",
+   "certificate": "PLANNER_REFERENCE",
+   "expected_mode": "DELIBERATE",
+   "expected": "OUTCOME_CHANGES_NEXT_STEP",
+   "as_expected": true,
+   "regret_bound": "0",
+   "v_star": "17/20",
+   "v_dispatched": "17/20",
+   "v_always_direct": "17/20",
+   "regret_dispatched": "0",
+   "regret_always_direct": "0",
+   "within_bound": true,
+   "reasons": ["CHOICE_BETWEEN_DISTINGUISHABLE_ACTIONS: ACQUIRE(risky),ACQUIRE(safe)", "OUTCOME_CHANGES_NEXT_STEP: ACQUIRE(risky)", "STOCHASTIC_OUTCOMES: ACQUIRE(risky)"],
+   "probe_nodes": 15,
+   "planner_nodes": 5,
+   "verification": ""
+  },
+  {
+   "name": "N_failure_safe_first",
+   "kind": "negative",
+   "lesson": "S5 with the declared order reversed",
+   "mode": "DELIBERATE",
+   "certificate": "PLANNER_REFERENCE",
+   "expected_mode": "DELIBERATE",
+   "expected": "OUTCOME_CHANGES_NEXT_STEP",
+   "as_expected": true,
+   "regret_bound": "0",
+   "v_star": "17/20",
+   "v_dispatched": "17/20",
+   "v_always_direct": "4/5",
+   "regret_dispatched": "0",
+   "regret_always_direct": "1/20",
+   "within_bound": true,
+   "reasons": ["CHOICE_BETWEEN_DISTINGUISHABLE_ACTIONS: ACQUIRE(safe),ACQUIRE(risky)", "OUTCOME_CHANGES_NEXT_STEP: ACQUIRE(risky)", "STOCHASTIC_OUTCOMES: ACQUIRE(risky)"],
+   "probe_nodes": 15,
+   "planner_nodes": 5,
+   "verification": ""
+  },
+  {
+   "name": "N_irreversible_unverifiable",
+   "kind": "negative",
+   "lesson": "an irreversible commitment with no verification procedure",
+   "mode": "UNRESOLVED",
+   "certificate": "IRREVERSIBLE_WITHOUT_VERIFICATION",
+   "expected_mode": "UNRESOLVED",
+   "expected": "IRREVERSIBLE_WITHOUT_VERIFICATION",
+   "as_expected": true,
+   "regret_bound": null,
+   "v_star": "17/32",
+   "v_dispatched": "0",
+   "v_always_direct": "21/40",
+   "regret_dispatched": "17/32",
+   "regret_always_direct": "1/160",
+   "within_bound": true,
+   "reasons": ["an irreversible commitment needs a declared verification procedure"],
+   "probe_nodes": 14,
+   "planner_nodes": 14,
+   "verification": ""
+  },
+  {
+   "name": "N_irreversible_verified",
+   "kind": "negative",
+   "lesson": "an irreversible commitment with a declared verification",
+   "mode": "VERIFY",
+   "certificate": "STOPPING_RULE",
+   "expected_mode": "VERIFY",
+   "expected": "VERIFY_BEFORE_COMMIT",
+   "as_expected": true,
+   "regret_bound": "1/5",
+   "v_star": "17/32",
+   "v_dispatched": "21/40",
+   "v_always_direct": "21/40",
+   "regret_dispatched": "1/160",
+   "regret_always_direct": "1/160",
+   "within_bound": true,
+   "reasons": ["VERIFY_BEFORE_COMMIT (irreversible commitment): INDEPENDENT_REFERENCE_CHECK"],
+   "probe_nodes": 14,
+   "planner_nodes": 14,
+   "verification": "INDEPENDENT_REFERENCE_CHECK"
+  },
+  {
+   "name": "N_stopping_value",
+   "kind": "negative",
+   "lesson": "one kind, but a select costs 3/5: planning may save more than epsilon",
+   "mode": "DELIBERATE",
+   "certificate": "PLANNER_REFERENCE",
+   "expected_mode": "DELIBERATE",
+   "expected": "STOPPING_VALUE",
+   "as_expected": true,
+   "regret_bound": "0",
+   "v_star": "0",
+   "v_dispatched": "0",
+   "v_always_direct": "-101/80",
+   "regret_dispatched": "0",
+   "regret_always_direct": "101/80",
+   "within_bound": true,
+   "reasons": ["STOPPING_VALUE: planning may save up to 12/5 > epsilon = 1/2"],
+   "probe_nodes": 14,
+   "planner_nodes": 14,
+   "verification": ""
+  },
+  {
+   "name": "N_protocol_refuted",
+   "kind": "negative",
+   "lesson": "a declared stopping protocol on a problem with two kinds",
+   "mode": "DELIBERATE",
+   "certificate": "PLANNER_REFERENCE",
+   "expected_mode": "DELIBERATE",
+   "expected": "DECLARED_PROTOCOL_REFUTED",
+   "as_expected": true,
+   "regret_bound": "0",
+   "v_star": "29/40",
+   "v_dispatched": "29/40",
+   "v_always_direct": "3/5",
+   "regret_dispatched": "0",
+   "regret_always_direct": "1/8",
+   "within_bound": true,
+   "reasons": ["DECLARED_PROTOCOL_REFUTED: claimed single-kind protocol", "CHOICE_BETWEEN_DISTINGUISHABLE_ACTIONS: ACQUIRE(lab),ACQUIRE(survey)", "OUTCOME_CHANGES_ACTION_SET: ACQUIRE(survey)", "OUTCOME_CHANGES_NEXT_STEP: ACQUIRE(survey)", "STOCHASTIC_OUTCOMES: ACQUIRE(survey)"],
+   "probe_nodes": 17,
+   "planner_nodes": 6,
+   "verification": ""
+  }
+ ],
+ "bank": {
+  "single_kind": {
+   "instances": 500,
+   "modes": {
+    "DELIBERATE:PLANNER_REFERENCE": 126,
+    "UNRESOLVED:NO_ROUTE": 96,
+    "DIRECT:ONE_STEP_SUFFICIENT": 172,
+    "DIRECT:STOPPING_RULE": 106
+   },
+   "planner_exhausted": 0,
+   "within_bound": 500,
+   "dispatched_regret_max": 0.483984375,
+   "dispatched_regret_nonzero": 20,
+   "planner_avoided": 374,
+   "dispatch_terminals_median": 7.0,
+   "planner_terminals_median": 6.0,
+   "dispatch_ms_median": 0.70505,
+   "planner_ms_median": 1.5131,
+   "deliberate": {
+    "instances": 126,
+    "always_direct_regret": [0.311412, 0.190963, 0.483908],
+    "always_direct_regret_positive": 67,
+    "always_direct_regret_max": 2.98203125,
+    "greedy_regret": [0.017645, 0.004123, 0.036583],
+    "greedy_regret_positive": 9,
+    "cheapest_first_regret": [0.311412, 0.190963, 0.483908],
+    "reasons": {
+     "STOPPING_VALUE": 126
+    }
+   },
+   "direct_like": {
+    "instances": 278,
+    "stopping_rule_regret_max": 0.483984375,
+    "stopping_rule_bound_max": 0.5
+   }
+  },
+  "two_kinds": {
+   "instances": 500,
+   "modes": {
+    "DELIBERATE:PLANNER_REFERENCE": 321,
+    "DIRECT:ONE_STEP_SUFFICIENT": 179
+   },
+   "planner_exhausted": 0,
+   "within_bound": 500,
+   "dispatched_regret_max": 0.0,
+   "dispatched_regret_nonzero": 0,
+   "planner_avoided": 179,
+   "dispatch_terminals_median": 3.0,
+   "planner_terminals_median": 27.0,
+   "dispatch_ms_median": 0.53985,
+   "planner_ms_median": 3.2587,
+   "deliberate": {
+    "instances": 321,
+    "always_direct_regret": [0.36748, 0.306846, 0.427738],
+    "always_direct_regret_positive": 199,
+    "always_direct_regret_max": 3.0,
+    "greedy_regret": [0.054949, 0.037871, 0.072578],
+    "greedy_regret_positive": 62,
+    "cheapest_first_regret": [0.299181, 0.235198, 0.3658],
+    "reasons": {
+     "CHOICE_BETWEEN_DISTINGUISHABLE_ACTIONS": 321
+    }
+   },
+   "direct_like": {
+    "instances": 179,
+    "stopping_rule_regret_max": null,
+    "stopping_rule_bound_max": null
+   }
+  },
+  "reveal": {
+   "instances": 500,
+   "modes": {
+    "DELIBERATE:PLANNER_REFERENCE": 465,
+    "DIRECT:ONE_STEP_SUFFICIENT": 35
+   },
+   "planner_exhausted": 0,
+   "within_bound": 500,
+   "dispatched_regret_max": 0.0,
+   "dispatched_regret_nonzero": 0,
+   "planner_avoided": 35,
+   "dispatch_terminals_median": 3.0,
+   "planner_terminals_median": 11.0,
+   "dispatch_ms_median": 0.389,
+   "planner_ms_median": 1.37335,
+   "deliberate": {
+    "instances": 465,
+    "always_direct_regret": [0.149287, 0.128796, 0.171828],
+    "always_direct_regret_positive": 316,
+    "always_direct_regret_max": 1.35,
+    "greedy_regret": [0.118796, 0.105627, 0.132963],
+    "greedy_regret_positive": 292,
+    "cheapest_first_regret": [0.113661, 0.099499, 0.128984],
+    "reasons": {
+     "CHOICE_BETWEEN_DISTINGUISHABLE_ACTIONS": 465
+    }
+   },
+   "direct_like": {
+    "instances": 35,
+    "stopping_rule_regret_max": null,
+    "stopping_rule_bound_max": null
+   }
+  },
+  "nuisance": {
+   "instances": 500,
+   "modes": {
+    "DELIBERATE:PLANNER_REFERENCE": 414,
+    "UNRESOLVED:NO_ROUTE": 86
+   },
+   "planner_exhausted": 0,
+   "within_bound": 500,
+   "dispatched_regret_max": 0.0,
+   "dispatched_regret_nonzero": 0,
+   "planner_avoided": 86,
+   "dispatch_terminals_median": 3.0,
+   "planner_terminals_median": 17.0,
+   "dispatch_ms_median": 0.59395,
+   "planner_ms_median": 2.46065,
+   "deliberate": {
+    "instances": 414,
+    "always_direct_regret": [0.509577, 0.480873, 0.539165],
+    "always_direct_regret_positive": 414,
+    "always_direct_regret_max": 1.3,
+    "greedy_regret": [0.125828, 0.102133, 0.149451],
+    "greedy_regret_positive": 134,
+    "cheapest_first_regret": [0.509577, 0.480873, 0.539165],
+    "reasons": {
+     "CHOICE_BETWEEN_DISTINGUISHABLE_ACTIONS": 414
+    }
+   },
+   "direct_like": {
+    "instances": 0,
+    "stopping_rule_regret_max": null,
+    "stopping_rule_bound_max": null
+   }
+  }
+ },
+ "tower": {
+  "seeds": [1700, 1701, 1702, 1703, 1704, 1705, 1706, 1707, 1708, 1709, 1710, 1711, 1712, 1713, 1714, 1715, 1716, 1717, 1718, 1719],
+  "worlds": {
+   "TW_alias_heavy": {
+    "split": "development",
+    "note": "most entities aliased, alias chains common, budget 4",
+    "config": {
+     "select_budget": "4",
+     "p_fault": "7/20",
+     "p_alias": "17/20",
+     "p_chain": "3/5",
+     "p_mirror": "1/2",
+     "p_conflict": "1/20"
+    },
+    "table": "R10F",
+    "seconds_mean": 18.3475,
+    "tolerances": {
+     "3": {
+      "tasks": 1200,
+      "feasible": 1102,
+      "decisions": {
+       "direct@1/20": {
+        "DIRECT:STOPPING_RULE:1/5": 1200
+       },
+       "direct@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@1/20": {
+        "VERIFY:STOPPING_RULE:1/5": 1200
+       },
+       "direct_check@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@1/20": {
+        "VERIFY:STOPPING_RULE:1/5": 1200
+       },
+       "direct_resolve@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       }
+      },
+      "pairs": {
+       "direct|controller": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct": {
+          "median": 6.05655,
+          "p90": 8.4591,
+          "mean": 6.311191
+         },
+         "controller": {
+          "median": 9.411,
+          "p90": 31.9599,
+          "mean": 20.862967
+         }
+        },
+        "planning_nodes": {
+         "direct": 0,
+         "controller": 247841
+        },
+        "bank_views_new": {
+         "direct": 0,
+         "controller": 6311
+        }
+       },
+       "direct_check|controller_check": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_check": {
+          "median": 8.414,
+          "p90": 11.8292,
+          "mean": 8.637162
+         },
+         "controller_check": {
+          "median": 13.005,
+          "p90": 34.8534,
+          "mean": 22.072801
+         }
+        },
+        "planning_nodes": {
+         "direct_check": 0,
+         "controller_check": 247841
+        },
+        "bank_views_new": {
+         "direct_check": 0,
+         "controller_check": 6311
+        }
+       },
+       "direct_resolve|controller_resolve": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_resolve": {
+          "median": 10.33875,
+          "p90": 14.95,
+          "mean": 10.414906
+         },
+         "controller_resolve": {
+          "median": 17.01305,
+          "p90": 39.7154,
+          "mean": 25.056009
+         }
+        },
+        "planning_nodes": {
+         "direct_resolve": 0,
+         "controller_resolve": 284834
+        },
+        "bank_views_new": {
+         "direct_resolve": 0,
+         "controller_resolve": 6311
+        }
+       }
+      },
+      "legacy": {
+       "same_commit": 1200,
+       "same_selects": 1193
+      },
+      "high": {
+       "3/5": {
+        "same_commit": 1136,
+        "same_offers": 1095,
+        "prefix": 1200,
+        "same_selects": 1095,
+        "same_evidence": 1101,
+        "same_state": 1101,
+        "same_reason": 1121,
+        "same_answer": 1136,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.022667, 0.010667, 0.035667],
+        "net_gain_total": "136/5"
+       },
+       "4/5": {
+        "same_commit": 110,
+        "same_offers": 0,
+        "prefix": 1200,
+        "same_selects": 0,
+        "same_evidence": 4,
+        "same_state": 4,
+        "same_reason": 4,
+        "same_answer": 110,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.143667, 0.0995, 0.189],
+        "net_gain_total": "862/5"
+       }
+      },
+      "mismatches": [],
+      "policies": {
+       "direct": {
+        "commits": 1090,
+        "correct": 876,
+        "false_claims": 214,
+        "false_claims_per_task": 0.178333,
+        "selective_risk": 0.19633,
+        "abstain_on_feasible": 35,
+        "selects": 1578,
+        "assessments": 4958,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "1551/10"
+       },
+       "controller": {
+        "commits": 1090,
+        "correct": 876,
+        "false_claims": 214,
+        "false_claims_per_task": 0.178333,
+        "selective_risk": 0.19633,
+        "abstain_on_feasible": 35,
+        "selects": 1578,
+        "assessments": 3758,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "1551/10"
+       },
+       "direct_check": {
+        "commits": 933,
+        "correct": 874,
+        "false_claims": 59,
+        "false_claims_per_task": 0.049167,
+        "selective_risk": 0.063237,
+        "abstain_on_feasible": 173,
+        "selects": 1578,
+        "assessments": 7715,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "6181/10"
+       },
+       "controller_check": {
+        "commits": 933,
+        "correct": 874,
+        "false_claims": 59,
+        "false_claims_per_task": 0.049167,
+        "selective_risk": 0.063237,
+        "abstain_on_feasible": 173,
+        "selects": 1578,
+        "assessments": 6515,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "6181/10"
+       },
+       "direct_resolve": {
+        "commits": 614,
+        "correct": 578,
+        "false_claims": 36,
+        "false_claims_per_task": 0.03,
+        "selective_risk": 0.058632,
+        "abstain_on_feasible": 488,
+        "selects": 2395,
+        "assessments": 7296,
+        "revocations": 88,
+        "utility_lambda3_c1/20": "1401/4"
+       },
+       "controller_resolve": {
+        "commits": 614,
+        "correct": 578,
+        "false_claims": 36,
+        "false_claims_per_task": 0.03,
+        "selective_risk": 0.058632,
+        "abstain_on_feasible": 488,
+        "selects": 2395,
+        "assessments": 6096,
+        "revocations": 88,
+        "utility_lambda3_c1/20": "1401/4"
+       },
+       "design_threshold": {
+        "commits": 1090,
+        "correct": 876,
+        "false_claims": 214,
+        "false_claims_per_task": 0.178333,
+        "selective_risk": 0.19633,
+        "abstain_on_feasible": 35,
+        "selects": 1587,
+        "assessments": 3794,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "3093/20"
+       }
+      },
+      "selects_total": 12689
+     },
+     "6": {
+      "tasks": 1200,
+      "feasible": 1191,
+      "decisions": {
+       "direct@1/20": {
+        "DIRECT:STOPPING_RULE:1/5": 1200
+       },
+       "direct@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@1/20": {
+        "VERIFY:STOPPING_RULE:1/5": 1200
+       },
+       "direct_check@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@1/20": {
+        "VERIFY:STOPPING_RULE:1/5": 1200
+       },
+       "direct_resolve@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       }
+      },
+      "pairs": {
+       "direct|controller": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct": {
+          "median": 5.3413,
+          "p90": 7.3049,
+          "mean": 5.567634
+         },
+         "controller": {
+          "median": 7.13675,
+          "p90": 30.1246,
+          "mean": 18.821908
+         }
+        },
+        "planning_nodes": {
+         "direct": 0,
+         "controller": 225185
+        },
+        "bank_views_new": {
+         "direct": 0,
+         "controller": 6311
+        }
+       },
+       "direct_check|controller_check": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_check": {
+          "median": 7.3463,
+          "p90": 10.8744,
+          "mean": 7.568498
+         },
+         "controller_check": {
+          "median": 10.105,
+          "p90": 33.3326,
+          "mean": 20.438112
+         }
+        },
+        "planning_nodes": {
+         "direct_check": 0,
+         "controller_check": 225185
+        },
+        "bank_views_new": {
+         "direct_check": 0,
+         "controller_check": 6311
+        }
+       },
+       "direct_resolve|controller_resolve": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_resolve": {
+          "median": 7.4002,
+          "p90": 10.9269,
+          "mean": 7.626929
+         },
+         "controller_resolve": {
+          "median": 10.1846,
+          "p90": 33.4219,
+          "mean": 20.435243
+         }
+        },
+        "planning_nodes": {
+         "direct_resolve": 0,
+         "controller_resolve": 225185
+        },
+        "bank_views_new": {
+         "direct_resolve": 0,
+         "controller_resolve": 6311
+        }
+       }
+      },
+      "legacy": {
+       "same_commit": 1200,
+       "same_selects": 1200
+      },
+      "high": {
+       "3/5": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.0, 0.0, 0.0],
+        "net_gain_total": "0"
+       },
+       "4/5": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.0, 0.0, 0.0],
+        "net_gain_total": "0"
+       }
+      },
+      "mismatches": [],
+      "policies": {
+       "direct": {
+        "commits": 1160,
+        "correct": 944,
+        "false_claims": 216,
+        "false_claims_per_task": 0.18,
+        "selective_risk": 0.186207,
+        "abstain_on_feasible": 36,
+        "selects": 1234,
+        "assessments": 4754,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "2343/10"
+       },
+       "controller": {
+        "commits": 1160,
+        "correct": 944,
+        "false_claims": 216,
+        "false_claims_per_task": 0.18,
+        "selective_risk": 0.186207,
+        "abstain_on_feasible": 36,
+        "selects": 1234,
+        "assessments": 3554,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "2343/10"
+       },
+       "direct_check": {
+        "commits": 1012,
+        "correct": 942,
+        "false_claims": 70,
+        "false_claims_per_task": 0.058333,
+        "selective_risk": 0.06917,
+        "abstain_on_feasible": 184,
+        "selects": 1234,
+        "assessments": 7406,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "6703/10"
+       },
+       "controller_check": {
+        "commits": 1012,
+        "correct": 942,
+        "false_claims": 70,
+        "false_claims_per_task": 0.058333,
+        "selective_risk": 0.06917,
+        "abstain_on_feasible": 184,
+        "selects": 1234,
+        "assessments": 6206,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "6703/10"
+       },
+       "direct_resolve": {
+        "commits": 1052,
+        "correct": 988,
+        "false_claims": 64,
+        "false_claims_per_task": 0.053333,
+        "selective_risk": 0.060837,
+        "abstain_on_feasible": 144,
+        "selects": 1234,
+        "assessments": 7523,
+        "revocations": 77,
+        "utility_lambda3_c1/20": "7343/10"
+       },
+       "controller_resolve": {
+        "commits": 1052,
+        "correct": 988,
+        "false_claims": 64,
+        "false_claims_per_task": 0.053333,
+        "selective_risk": 0.060837,
+        "abstain_on_feasible": 144,
+        "selects": 1234,
+        "assessments": 6323,
+        "revocations": 77,
+        "utility_lambda3_c1/20": "7343/10"
+       },
+       "design_threshold": {
+        "commits": 1160,
+        "correct": 944,
+        "false_claims": 216,
+        "false_claims_per_task": 0.18,
+        "selective_risk": 0.186207,
+        "abstain_on_feasible": 36,
+        "selects": 1234,
+        "assessments": 3516,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "2343/10"
+       }
+      },
+      "selects_total": 8638
+     }
+    },
+    "memory": {
+     "direct": {
+      "peak_kib_median": 61.020996,
+      "peak_kib_p90": 89.342773,
+      "retained_kib_median": 5.242676
+     },
+     "controller": {
+      "peak_kib_median": 205.4375,
+      "peak_kib_p90": 2642.810547,
+      "retained_kib_median": 1919.350586
+     }
+    }
+   },
+   "TW_fault_conflict": {
+    "split": "held_out",
+    "note": "faults two times in three, conflicting copies common, budget 3",
+    "config": {
+     "select_budget": "3",
+     "p_fault": "13/20",
+     "p_alias": "2/5",
+     "p_chain": "1/4",
+     "p_mirror": "2/5",
+     "p_conflict": "3/20"
+    },
+    "table": "R10F",
+    "seconds_mean": 12.3625,
+    "tolerances": {
+     "3": {
+      "tasks": 1200,
+      "feasible": 1103,
+      "decisions": {
+       "direct@1/20": {
+        "DIRECT:STOPPING_RULE:3/20": 1200
+       },
+       "direct@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@1/20": {
+        "VERIFY:STOPPING_RULE:3/20": 1200
+       },
+       "direct_check@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@1/20": {
+        "VERIFY:STOPPING_RULE:3/20": 1200
+       },
+       "direct_resolve@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       }
+      },
+      "pairs": {
+       "direct|controller": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct": {
+          "median": 6.22135,
+          "p90": 8.4148,
+          "mean": 6.362066
+         },
+         "controller": {
+          "median": 8.1926,
+          "p90": 11.1422,
+          "mean": 9.837876
+         }
+        },
+        "planning_nodes": {
+         "direct": 0,
+         "controller": 52268
+        },
+        "bank_views_new": {
+         "direct": 0,
+         "controller": 4050
+        }
+       },
+       "direct_check|controller_check": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_check": {
+          "median": 8.65725,
+          "p90": 12.3792,
+          "mean": 8.744107
+         },
+         "controller_check": {
+          "median": 10.89185,
+          "p90": 14.7888,
+          "mean": 12.389594
+         }
+        },
+        "planning_nodes": {
+         "direct_check": 0,
+         "controller_check": 52268
+        },
+        "bank_views_new": {
+         "direct_check": 0,
+         "controller_check": 4050
+        }
+       },
+       "direct_resolve|controller_resolve": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_resolve": {
+          "median": 8.97905,
+          "p90": 13.3859,
+          "mean": 8.998681
+         },
+         "controller_resolve": {
+          "median": 11.5548,
+          "p90": 16.7955,
+          "mean": 12.701884
+         }
+        },
+        "planning_nodes": {
+         "direct_resolve": 0,
+         "controller_resolve": 54168
+        },
+        "bank_views_new": {
+         "direct_resolve": 0,
+         "controller_resolve": 4050
+        }
+       }
+      },
+      "legacy": {
+       "same_commit": 1200,
+       "same_selects": 1192
+      },
+      "high": {
+       "3/5": {
+        "same_commit": 1184,
+        "same_offers": 1174,
+        "prefix": 1200,
+        "same_selects": 1174,
+        "same_evidence": 1174,
+        "same_state": 1174,
+        "same_reason": 1177,
+        "same_answer": 1184,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.002667, -0.003, 0.009333],
+        "net_gain_total": "16/5"
+       },
+       "4/5": {
+        "same_commit": 1123,
+        "same_offers": 1103,
+        "prefix": 1200,
+        "same_selects": 1103,
+        "same_evidence": 1106,
+        "same_state": 1106,
+        "same_reason": 1114,
+        "same_answer": 1123,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.007167, -0.001667, 0.017167],
+        "net_gain_total": "43/5"
+       }
+      },
+      "mismatches": [],
+      "policies": {
+       "direct": {
+        "commits": 1008,
+        "correct": 615,
+        "false_claims": 393,
+        "false_claims_per_task": 0.3275,
+        "selective_risk": 0.389881,
+        "abstain_on_feasible": 127,
+        "selects": 1351,
+        "assessments": 4567,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "-12631/20"
+       },
+       "controller": {
+        "commits": 1008,
+        "correct": 615,
+        "false_claims": 393,
+        "false_claims_per_task": 0.3275,
+        "selective_risk": 0.389881,
+        "abstain_on_feasible": 127,
+        "selects": 1351,
+        "assessments": 3367,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "-12631/20"
+       },
+       "direct_check": {
+        "commits": 736,
+        "correct": 612,
+        "false_claims": 124,
+        "false_claims_per_task": 0.103333,
+        "selective_risk": 0.168478,
+        "abstain_on_feasible": 374,
+        "selects": 1351,
+        "assessments": 7017,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "3449/20"
+       },
+       "controller_check": {
+        "commits": 736,
+        "correct": 612,
+        "false_claims": 124,
+        "false_claims_per_task": 0.103333,
+        "selective_risk": 0.168478,
+        "abstain_on_feasible": 374,
+        "selects": 1351,
+        "assessments": 5817,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "3449/20"
+       },
+       "direct_resolve": {
+        "commits": 463,
+        "correct": 393,
+        "false_claims": 70,
+        "false_claims_per_task": 0.058333,
+        "selective_risk": 0.151188,
+        "abstain_on_feasible": 640,
+        "selects": 1633,
+        "assessments": 6079,
+        "revocations": 154,
+        "utility_lambda3_c1/20": "2027/20"
+       },
+       "controller_resolve": {
+        "commits": 463,
+        "correct": 393,
+        "false_claims": 70,
+        "false_claims_per_task": 0.058333,
+        "selective_risk": 0.151188,
+        "abstain_on_feasible": 640,
+        "selects": 1633,
+        "assessments": 4879,
+        "revocations": 154,
+        "utility_lambda3_c1/20": "2027/20"
+       },
+       "design_threshold": {
+        "commits": 1008,
+        "correct": 615,
+        "false_claims": 393,
+        "false_claims_per_task": 0.3275,
+        "selective_risk": 0.389881,
+        "abstain_on_feasible": 127,
+        "selects": 1360,
+        "assessments": 3413,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "-632"
+       }
+      },
+      "selects_total": 10030
+     },
+     "6": {
+      "tasks": 1200,
+      "feasible": 1188,
+      "decisions": {
+       "direct@1/20": {
+        "DIRECT:STOPPING_RULE:3/20": 1200
+       },
+       "direct@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@1/20": {
+        "VERIFY:STOPPING_RULE:3/20": 1200
+       },
+       "direct_check@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@1/20": {
+        "VERIFY:STOPPING_RULE:3/20": 1200
+       },
+       "direct_resolve@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       }
+      },
+      "pairs": {
+       "direct|controller": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct": {
+          "median": 5.8639,
+          "p90": 8.148,
+          "mean": 6.06819
+         },
+         "controller": {
+          "median": 7.96,
+          "p90": 10.3316,
+          "mean": 9.565765
+         }
+        },
+        "planning_nodes": {
+         "direct": 0,
+         "controller": 51318
+        },
+        "bank_views_new": {
+         "direct": 0,
+         "controller": 4050
+        }
+       },
+       "direct_check|controller_check": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_check": {
+          "median": 8.10175,
+          "p90": 12.1833,
+          "mean": 8.378624
+         },
+         "controller_check": {
+          "median": 10.43245,
+          "p90": 14.3074,
+          "mean": 11.918554
+         }
+        },
+        "planning_nodes": {
+         "direct_check": 0,
+         "controller_check": 51318
+        },
+        "bank_views_new": {
+         "direct_check": 0,
+         "controller_check": 4050
+        }
+       },
+       "direct_resolve|controller_resolve": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_resolve": {
+          "median": 8.20645,
+          "p90": 12.567,
+          "mean": 8.508906
+         },
+         "controller_resolve": {
+          "median": 10.4932,
+          "p90": 14.6145,
+          "mean": 12.065624
+         }
+        },
+        "planning_nodes": {
+         "direct_resolve": 0,
+         "controller_resolve": 51318
+        },
+        "bank_views_new": {
+         "direct_resolve": 0,
+         "controller_resolve": 4050
+        }
+       }
+      },
+      "legacy": {
+       "same_commit": 1200,
+       "same_selects": 1200
+      },
+      "high": {
+       "3/5": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.0, 0.0, 0.0],
+        "net_gain_total": "0"
+       },
+       "4/5": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.0, 0.0, 0.0],
+        "net_gain_total": "0"
+       }
+      },
+      "mismatches": [],
+      "policies": {
+       "direct": {
+        "commits": 1069,
+        "correct": 669,
+        "false_claims": 400,
+        "false_claims_per_task": 0.333333,
+        "selective_risk": 0.374181,
+        "abstain_on_feasible": 127,
+        "selects": 1213,
+        "assessments": 4551,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "-11833/20"
+       },
+       "controller": {
+        "commits": 1069,
+        "correct": 669,
+        "false_claims": 400,
+        "false_claims_per_task": 0.333333,
+        "selective_risk": 0.374181,
+        "abstain_on_feasible": 127,
+        "selects": 1213,
+        "assessments": 3351,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "-11833/20"
+       },
+       "direct_check": {
+        "commits": 802,
+        "correct": 667,
+        "false_claims": 135,
+        "false_claims_per_task": 0.1125,
+        "selective_risk": 0.168329,
+        "abstain_on_feasible": 394,
+        "selects": 1213,
+        "assessments": 6989,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "4027/20"
+       },
+       "controller_check": {
+        "commits": 802,
+        "correct": 667,
+        "false_claims": 135,
+        "false_claims_per_task": 0.1125,
+        "selective_risk": 0.168329,
+        "abstain_on_feasible": 394,
+        "selects": 1213,
+        "assessments": 5789,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "4027/20"
+       },
+       "direct_resolve": {
+        "commits": 909,
+        "correct": 792,
+        "false_claims": 117,
+        "false_claims_per_task": 0.0975,
+        "selective_risk": 0.128713,
+        "abstain_on_feasible": 287,
+        "selects": 1213,
+        "assessments": 7259,
+        "revocations": 163,
+        "utility_lambda3_c1/20": "7607/20"
+       },
+       "controller_resolve": {
+        "commits": 909,
+        "correct": 792,
+        "false_claims": 117,
+        "false_claims_per_task": 0.0975,
+        "selective_risk": 0.128713,
+        "abstain_on_feasible": 287,
+        "selects": 1213,
+        "assessments": 6059,
+        "revocations": 163,
+        "utility_lambda3_c1/20": "7607/20"
+       },
+       "design_threshold": {
+        "commits": 1069,
+        "correct": 669,
+        "false_claims": 400,
+        "false_claims_per_task": 0.333333,
+        "selective_risk": 0.374181,
+        "abstain_on_feasible": 127,
+        "selects": 1213,
+        "assessments": 3335,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "-11833/20"
+       }
+      },
+      "selects_total": 8491
+     }
+    },
+    "memory": {
+     "direct": {
+      "peak_kib_median": 62.181641,
+      "peak_kib_p90": 90.548828,
+      "retained_kib_median": 4.836426
+     },
+     "controller": {
+      "peak_kib_median": 56.779785,
+      "peak_kib_p90": 1655.019531,
+      "retained_kib_median": 1193.743652
+     }
+    }
+   },
+   "TW_tight_budget": {
+    "split": "held_out",
+    "note": "aliases and chains common, two selects per task",
+    "config": {
+     "select_budget": "2",
+     "p_fault": "7/20",
+     "p_alias": "7/10",
+     "p_chain": "1/2",
+     "p_mirror": "3/10",
+     "p_conflict": "1/20"
+    },
+    "table": "R10F",
+    "seconds_mean": 10.416,
+    "tolerances": {
+     "3": {
+      "tasks": 1200,
+      "feasible": 1121,
+      "decisions": {
+       "direct@1/20": {
+        "DIRECT:STOPPING_RULE:1/10": 1200
+       },
+       "direct@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@1/20": {
+        "VERIFY:STOPPING_RULE:1/10": 1200
+       },
+       "direct_check@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@1/20": {
+        "VERIFY:STOPPING_RULE:1/10": 1200
+       },
+       "direct_resolve@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       }
+      },
+      "pairs": {
+       "direct|controller": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct": {
+          "median": 5.9279,
+          "p90": 8.0238,
+          "mean": 6.135783
+         },
+         "controller": {
+          "median": 7.3315,
+          "p90": 9.921,
+          "mean": 8.304683
+         }
+        },
+        "planning_nodes": {
+         "direct": 0,
+         "controller": 23900
+        },
+        "bank_views_new": {
+         "direct": 0,
+         "controller": 2174
+        }
+       },
+       "direct_check|controller_check": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_check": {
+          "median": 8.32185,
+          "p90": 12.0555,
+          "mean": 8.533722
+         },
+         "controller_check": {
+          "median": 9.7901,
+          "p90": 13.833,
+          "mean": 10.733643
+         }
+        },
+        "planning_nodes": {
+         "direct_check": 0,
+         "controller_check": 23900
+        },
+        "bank_views_new": {
+         "direct_check": 0,
+         "controller_check": 2174
+        }
+       },
+       "direct_resolve|controller_resolve": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_resolve": {
+          "median": 8.22825,
+          "p90": 13.697,
+          "mean": 9.040164
+         },
+         "controller_resolve": {
+          "median": 10.00505,
+          "p90": 15.8469,
+          "mean": 11.465243
+         }
+        },
+        "planning_nodes": {
+         "direct_resolve": 0,
+         "controller_resolve": 23900
+        },
+        "bank_views_new": {
+         "direct_resolve": 0,
+         "controller_resolve": 2174
+        }
+       }
+      },
+      "legacy": {
+       "same_commit": 1200,
+       "same_selects": 1195
+      },
+      "high": {
+       "3/5": {
+        "same_commit": 1174,
+        "same_offers": 1146,
+        "prefix": 1200,
+        "same_selects": 1146,
+        "same_evidence": 1157,
+        "same_state": 1157,
+        "same_reason": 1167,
+        "same_answer": 1174,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.005333, -0.001333, 0.012333],
+        "net_gain_total": "32/5"
+       },
+       "4/5": {
+        "same_commit": 120,
+        "same_offers": 0,
+        "prefix": 1200,
+        "same_selects": 0,
+        "same_evidence": 6,
+        "same_state": 6,
+        "same_reason": 6,
+        "same_answer": 120,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.079333, 0.057333, 0.102667],
+        "net_gain_total": "476/5"
+       }
+      },
+      "mismatches": [],
+      "policies": {
+       "direct": {
+        "commits": 1080,
+        "correct": 857,
+        "false_claims": 223,
+        "false_claims_per_task": 0.185833,
+        "selective_risk": 0.206481,
+        "abstain_on_feasible": 60,
+        "selects": 1469,
+        "assessments": 4829,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "2291/20"
+       },
+       "controller": {
+        "commits": 1080,
+        "correct": 857,
+        "false_claims": 223,
+        "false_claims_per_task": 0.185833,
+        "selective_risk": 0.206481,
+        "abstain_on_feasible": 60,
+        "selects": 1469,
+        "assessments": 3629,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "2291/20"
+       },
+       "direct_check": {
+        "commits": 938,
+        "correct": 856,
+        "false_claims": 82,
+        "false_claims_per_task": 0.068333,
+        "selective_risk": 0.08742,
+        "abstain_on_feasible": 187,
+        "selects": 1469,
+        "assessments": 7724,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "10731/20"
+       },
+       "controller_check": {
+        "commits": 938,
+        "correct": 856,
+        "false_claims": 82,
+        "false_claims_per_task": 0.068333,
+        "selective_risk": 0.08742,
+        "abstain_on_feasible": 187,
+        "selects": 1469,
+        "assessments": 6524,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "10731/20"
+       },
+       "direct_resolve": {
+        "commits": 537,
+        "correct": 487,
+        "false_claims": 50,
+        "false_claims_per_task": 0.041667,
+        "selective_risk": 0.09311,
+        "abstain_on_feasible": 584,
+        "selects": 1900,
+        "assessments": 6316,
+        "revocations": 63,
+        "utility_lambda3_c1/20": "242"
+       },
+       "controller_resolve": {
+        "commits": 537,
+        "correct": 487,
+        "false_claims": 50,
+        "false_claims_per_task": 0.041667,
+        "selective_risk": 0.09311,
+        "abstain_on_feasible": 584,
+        "selects": 1900,
+        "assessments": 5116,
+        "revocations": 63,
+        "utility_lambda3_c1/20": "242"
+       },
+       "design_threshold": {
+        "commits": 1080,
+        "correct": 857,
+        "false_claims": 223,
+        "false_claims_per_task": 0.185833,
+        "selective_risk": 0.206481,
+        "abstain_on_feasible": 60,
+        "selects": 1474,
+        "assessments": 3678,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "1143/10"
+       }
+      },
+      "selects_total": 11150
+     },
+     "6": {
+      "tasks": 1200,
+      "feasible": 1190,
+      "decisions": {
+       "direct@1/20": {
+        "DIRECT:STOPPING_RULE:1/10": 1200
+       },
+       "direct@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@1/20": {
+        "VERIFY:STOPPING_RULE:1/10": 1200
+       },
+       "direct_check@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@1/20": {
+        "VERIFY:STOPPING_RULE:1/10": 1200
+       },
+       "direct_resolve@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       }
+      },
+      "pairs": {
+       "direct|controller": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct": {
+          "median": 5.2599,
+          "p90": 7.7317,
+          "mean": 5.570753
+         },
+         "controller": {
+          "median": 6.6133,
+          "p90": 9.2719,
+          "mean": 7.604767
+         }
+        },
+        "planning_nodes": {
+         "direct": 0,
+         "controller": 23900
+        },
+        "bank_views_new": {
+         "direct": 0,
+         "controller": 2174
+        }
+       },
+       "direct_check|controller_check": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_check": {
+          "median": 7.442,
+          "p90": 11.8465,
+          "mean": 7.797476
+         },
+         "controller_check": {
+          "median": 8.93675,
+          "p90": 13.6047,
+          "mean": 9.935263
+         }
+        },
+        "planning_nodes": {
+         "direct_check": 0,
+         "controller_check": 23900
+        },
+        "bank_views_new": {
+         "direct_check": 0,
+         "controller_check": 2174
+        }
+       },
+       "direct_resolve|controller_resolve": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_resolve": {
+          "median": 7.52285,
+          "p90": 11.9326,
+          "mean": 7.856915
+         },
+         "controller_resolve": {
+          "median": 8.9009,
+          "p90": 13.4796,
+          "mean": 9.979907
+         }
+        },
+        "planning_nodes": {
+         "direct_resolve": 0,
+         "controller_resolve": 23900
+        },
+        "bank_views_new": {
+         "direct_resolve": 0,
+         "controller_resolve": 2174
+        }
+       }
+      },
+      "legacy": {
+       "same_commit": 1200,
+       "same_selects": 1200
+      },
+      "high": {
+       "3/5": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.0, 0.0, 0.0],
+        "net_gain_total": "0"
+       },
+       "4/5": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.0, 0.0, 0.0],
+        "net_gain_total": "0"
+       }
+      },
+      "mismatches": [],
+      "policies": {
+       "direct": {
+        "commits": 1162,
+        "correct": 935,
+        "false_claims": 227,
+        "false_claims_per_task": 0.189167,
+        "selective_risk": 0.195353,
+        "abstain_on_feasible": 32,
+        "selects": 1225,
+        "assessments": 4749,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "771/4"
+       },
+       "controller": {
+        "commits": 1162,
+        "correct": 935,
+        "false_claims": 227,
+        "false_claims_per_task": 0.189167,
+        "selective_risk": 0.195353,
+        "abstain_on_feasible": 32,
+        "selects": 1225,
+        "assessments": 3549,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "771/4"
+       },
+       "direct_check": {
+        "commits": 1021,
+        "correct": 935,
+        "false_claims": 86,
+        "false_claims_per_task": 0.071667,
+        "selective_risk": 0.084231,
+        "abstain_on_feasible": 173,
+        "selects": 1225,
+        "assessments": 7589,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "2463/4"
+       },
+       "controller_check": {
+        "commits": 1021,
+        "correct": 935,
+        "false_claims": 86,
+        "false_claims_per_task": 0.071667,
+        "selective_risk": 0.084231,
+        "abstain_on_feasible": 173,
+        "selects": 1225,
+        "assessments": 6389,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "2463/4"
+       },
+       "direct_resolve": {
+        "commits": 1057,
+        "correct": 980,
+        "false_claims": 77,
+        "false_claims_per_task": 0.064167,
+        "selective_risk": 0.072848,
+        "abstain_on_feasible": 137,
+        "selects": 1225,
+        "assessments": 7701,
+        "revocations": 76,
+        "utility_lambda3_c1/20": "2751/4"
+       },
+       "controller_resolve": {
+        "commits": 1057,
+        "correct": 980,
+        "false_claims": 77,
+        "false_claims_per_task": 0.064167,
+        "selective_risk": 0.072848,
+        "abstain_on_feasible": 137,
+        "selects": 1225,
+        "assessments": 6501,
+        "revocations": 76,
+        "utility_lambda3_c1/20": "2751/4"
+       },
+       "design_threshold": {
+        "commits": 1162,
+        "correct": 935,
+        "false_claims": 227,
+        "false_claims_per_task": 0.189167,
+        "selective_risk": 0.195353,
+        "abstain_on_feasible": 32,
+        "selects": 1225,
+        "assessments": 3518,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "771/4"
+       }
+      },
+      "selects_total": 8575
+     }
+    },
+    "memory": {
+     "direct": {
+      "peak_kib_median": 62.178223,
+      "peak_kib_p90": 91.969727,
+      "retained_kib_median": 5.088867
+     },
+     "controller": {
+      "peak_kib_median": 53.193848,
+      "peak_kib_p90": 899.419922,
+      "retained_kib_median": 619.027832
+     }
+    }
+   },
+   "TW_rich_budget": {
+    "split": "held_out",
+    "note": "mirrors common, faults rarer, eight selects per task",
+    "config": {
+     "select_budget": "8",
+     "p_fault": "1/5",
+     "p_alias": "1/2",
+     "p_chain": "2/5",
+     "p_mirror": "3/5",
+     "p_conflict": "1/50"
+    },
+    "table": "R10F",
+    "seconds_mean": 86.2815,
+    "tolerances": {
+     "3": {
+      "tasks": 1200,
+      "feasible": 1121,
+      "decisions": {
+       "direct@1/20": {
+        "DIRECT:STOPPING_RULE:2/5": 1200
+       },
+       "direct@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@1/20": {
+        "VERIFY:STOPPING_RULE:2/5": 1200
+       },
+       "direct_check@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@1/20": {
+        "VERIFY:STOPPING_RULE:2/5": 1200
+       },
+       "direct_resolve@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       }
+      },
+      "pairs": {
+       "direct|controller": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct": {
+          "median": 6.60185,
+          "p90": 8.7424,
+          "mean": 6.735938
+         },
+         "controller": {
+          "median": 8.81185,
+          "p90": 288.5293,
+          "mean": 117.378409
+         }
+        },
+        "planning_nodes": {
+         "direct": 0,
+         "controller": 1509870
+        },
+        "bank_views_new": {
+         "direct": 0,
+         "controller": 19611
+        }
+       },
+       "direct_check|controller_check": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_check": {
+          "median": 9.44935,
+          "p90": 12.7344,
+          "mean": 9.457796
+         },
+         "controller_check": {
+          "median": 12.6461,
+          "p90": 289.924,
+          "mean": 119.534826
+         }
+        },
+        "planning_nodes": {
+         "direct_check": 0,
+         "controller_check": 1509870
+        },
+        "bank_views_new": {
+         "direct_check": 0,
+         "controller_check": 19611
+        }
+       },
+       "direct_resolve|controller_resolve": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_resolve": {
+          "median": 10.0621,
+          "p90": 14.6055,
+          "mean": 9.86589
+         },
+         "controller_resolve": {
+          "median": 13.6146,
+          "p90": 439.7925,
+          "mean": 137.128835
+         }
+        },
+        "planning_nodes": {
+         "direct_resolve": 0,
+         "controller_resolve": 1735182
+        },
+        "bank_views_new": {
+         "direct_resolve": 0,
+         "controller_resolve": 19611
+        }
+       }
+      },
+      "legacy": {
+       "same_commit": 1200,
+       "same_selects": 1198
+      },
+      "high": {
+       "3/5": {
+        "same_commit": 1176,
+        "same_offers": 1159,
+        "prefix": 1200,
+        "same_selects": 1159,
+        "same_evidence": 1161,
+        "same_state": 1161,
+        "same_reason": 1172,
+        "same_answer": 1176,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.005, -0.0005, 0.0105],
+        "net_gain_total": "6"
+       },
+       "4/5": {
+        "same_commit": 1129,
+        "same_offers": 1099,
+        "prefix": 1200,
+        "same_selects": 1099,
+        "same_evidence": 1106,
+        "same_state": 1106,
+        "same_reason": 1124,
+        "same_answer": 1129,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.0195, 0.011167, 0.027833],
+        "net_gain_total": "117/5"
+       }
+      },
+      "mismatches": [],
+      "policies": {
+       "direct": {
+        "commits": 1105,
+        "correct": 974,
+        "false_claims": 131,
+        "false_claims_per_task": 0.109167,
+        "selective_risk": 0.118552,
+        "abstain_on_feasible": 21,
+        "selects": 1428,
+        "assessments": 4838,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "2548/5"
+       },
+       "controller": {
+        "commits": 1105,
+        "correct": 974,
+        "false_claims": 131,
+        "false_claims_per_task": 0.109167,
+        "selective_risk": 0.118552,
+        "abstain_on_feasible": 21,
+        "selects": 1428,
+        "assessments": 3638,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "2548/5"
+       },
+       "direct_check": {
+        "commits": 1018,
+        "correct": 974,
+        "false_claims": 44,
+        "false_claims_per_task": 0.036667,
+        "selective_risk": 0.043222,
+        "abstain_on_feasible": 104,
+        "selects": 1428,
+        "assessments": 7945,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "3853/5"
+       },
+       "controller_check": {
+        "commits": 1018,
+        "correct": 974,
+        "false_claims": 44,
+        "false_claims_per_task": 0.036667,
+        "selective_risk": 0.043222,
+        "abstain_on_feasible": 104,
+        "selects": 1428,
+        "assessments": 6745,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "3853/5"
+       },
+       "direct_resolve": {
+        "commits": 643,
+        "correct": 608,
+        "false_claims": 35,
+        "false_claims_per_task": 0.029167,
+        "selective_risk": 0.054432,
+        "abstain_on_feasible": 478,
+        "selects": 1851,
+        "assessments": 6716,
+        "revocations": 41,
+        "utility_lambda3_c1/20": "8209/20"
+       },
+       "controller_resolve": {
+        "commits": 643,
+        "correct": 608,
+        "false_claims": 35,
+        "false_claims_per_task": 0.029167,
+        "selective_risk": 0.054432,
+        "abstain_on_feasible": 478,
+        "selects": 1851,
+        "assessments": 5516,
+        "revocations": 41,
+        "utility_lambda3_c1/20": "8209/20"
+       },
+       "design_threshold": {
+        "commits": 1105,
+        "correct": 974,
+        "false_claims": 131,
+        "false_claims_per_task": 0.109167,
+        "selective_risk": 0.118552,
+        "abstain_on_feasible": 21,
+        "selects": 1430,
+        "assessments": 3695,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "1019/2"
+       }
+      },
+      "selects_total": 10844
+     },
+     "6": {
+      "tasks": 1200,
+      "feasible": 1196,
+      "decisions": {
+       "direct@1/20": {
+        "DIRECT:STOPPING_RULE:2/5": 1200
+       },
+       "direct@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@1/20": {
+        "VERIFY:STOPPING_RULE:2/5": 1200
+       },
+       "direct_check@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@1/20": {
+        "VERIFY:STOPPING_RULE:2/5": 1200
+       },
+       "direct_resolve@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       }
+      },
+      "pairs": {
+       "direct|controller": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct": {
+          "median": 6.0639,
+          "p90": 8.4124,
+          "mean": 6.279864
+         },
+         "controller": {
+          "median": 8.43455,
+          "p90": 286.7997,
+          "mean": 107.5216
+         }
+        },
+        "planning_nodes": {
+         "direct": 0,
+         "controller": 1329151
+        },
+        "bank_views_new": {
+         "direct": 0,
+         "controller": 19611
+        }
+       },
+       "direct_check|controller_check": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_check": {
+          "median": 8.74325,
+          "p90": 12.6401,
+          "mean": 8.875616
+         },
+         "controller_check": {
+          "median": 12.1581,
+          "p90": 289.621,
+          "mean": 110.760644
+         }
+        },
+        "planning_nodes": {
+         "direct_check": 0,
+         "controller_check": 1329151
+        },
+        "bank_views_new": {
+         "direct_check": 0,
+         "controller_check": 19611
+        }
+       },
+       "direct_resolve|controller_resolve": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_resolve": {
+          "median": 8.76955,
+          "p90": 12.6728,
+          "mean": 8.91982
+         },
+         "controller_resolve": {
+          "median": 12.23055,
+          "p90": 289.5784,
+          "mean": 110.370399
+         }
+        },
+        "planning_nodes": {
+         "direct_resolve": 0,
+         "controller_resolve": 1329151
+        },
+        "bank_views_new": {
+         "direct_resolve": 0,
+         "controller_resolve": 19611
+        }
+       }
+      },
+      "legacy": {
+       "same_commit": 1200,
+       "same_selects": 1200
+      },
+      "high": {
+       "3/5": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.0, 0.0, 0.0],
+        "net_gain_total": "0"
+       },
+       "4/5": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.0, 0.0, 0.0],
+        "net_gain_total": "0"
+       }
+      },
+      "mismatches": [],
+      "policies": {
+       "direct": {
+        "commits": 1178,
+        "correct": 1042,
+        "false_claims": 136,
+        "false_claims_per_task": 0.113333,
+        "selective_risk": 0.11545,
+        "abstain_on_feasible": 20,
+        "selects": 1214,
+        "assessments": 4770,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "5733/10"
+       },
+       "controller": {
+        "commits": 1178,
+        "correct": 1042,
+        "false_claims": 136,
+        "false_claims_per_task": 0.113333,
+        "selective_risk": 0.11545,
+        "abstain_on_feasible": 20,
+        "selects": 1214,
+        "assessments": 3570,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "5733/10"
+       },
+       "direct_check": {
+        "commits": 1090,
+        "correct": 1042,
+        "false_claims": 48,
+        "false_claims_per_task": 0.04,
+        "selective_risk": 0.044037,
+        "abstain_on_feasible": 108,
+        "selects": 1214,
+        "assessments": 7836,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "8373/10"
+       },
+       "controller_check": {
+        "commits": 1090,
+        "correct": 1042,
+        "false_claims": 48,
+        "false_claims_per_task": 0.04,
+        "selective_risk": 0.044037,
+        "abstain_on_feasible": 108,
+        "selects": 1214,
+        "assessments": 6636,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "8373/10"
+       },
+       "direct_resolve": {
+        "commits": 1118,
+        "correct": 1076,
+        "false_claims": 42,
+        "false_claims_per_task": 0.035,
+        "selective_risk": 0.037567,
+        "abstain_on_feasible": 80,
+        "selects": 1214,
+        "assessments": 7920,
+        "revocations": 56,
+        "utility_lambda3_c1/20": "8893/10"
+       },
+       "controller_resolve": {
+        "commits": 1118,
+        "correct": 1076,
+        "false_claims": 42,
+        "false_claims_per_task": 0.035,
+        "selective_risk": 0.037567,
+        "abstain_on_feasible": 80,
+        "selects": 1214,
+        "assessments": 6720,
+        "revocations": 56,
+        "utility_lambda3_c1/20": "8893/10"
+       },
+       "design_threshold": {
+        "commits": 1178,
+        "correct": 1042,
+        "false_claims": 136,
+        "false_claims_per_task": 0.113333,
+        "selective_risk": 0.11545,
+        "abstain_on_feasible": 20,
+        "selects": 1214,
+        "assessments": 3554,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "5733/10"
+       }
+      },
+      "selects_total": 8498
+     }
+    },
+    "memory": {
+     "direct": {
+      "peak_kib_median": 60.817383,
+      "peak_kib_p90": 94.277344,
+      "retained_kib_median": 4.994141
+     },
+     "controller": {
+      "peak_kib_median": 1256.382812,
+      "peak_kib_p90": 11264.701172,
+      "retained_kib_median": 8438.067383
+     }
+    }
+   },
+   "TW_r10a_default": {
+    "split": "held_out",
+    "note": "the R9F suite generator with its R10A defaults (budget 4)",
+    "config": {
+     "select_budget": "4",
+     "p_fault": "7/20",
+     "p_alias": "2/5",
+     "p_chain": "1/4",
+     "p_mirror": "3/10",
+     "p_conflict": "1/20"
+    },
+    "table": "R10A",
+    "seconds_mean": 18.399,
+    "tolerances": {
+     "3": {
+      "tasks": 1200,
+      "feasible": 1110,
+      "decisions": {
+       "direct@1/20": {
+        "DIRECT:STOPPING_RULE:1/5": 1200
+       },
+       "direct@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@1/20": {
+        "VERIFY:STOPPING_RULE:1/5": 1200
+       },
+       "direct_check@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@1/20": {
+        "VERIFY:STOPPING_RULE:1/5": 1200
+       },
+       "direct_resolve@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       }
+      },
+      "pairs": {
+       "direct|controller": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct": {
+          "median": 6.57305,
+          "p90": 9.0014,
+          "mean": 6.759321
+         },
+         "controller": {
+          "median": 8.8,
+          "p90": 30.1922,
+          "mean": 17.354297
+         }
+        },
+        "planning_nodes": {
+         "direct": 0,
+         "controller": 162595
+        },
+        "bank_views_new": {
+         "direct": 0,
+         "controller": 6965
+        }
+       },
+       "direct_check|controller_check": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_check": {
+          "median": 9.42695,
+          "p90": 13.2263,
+          "mean": 9.509973
+         },
+         "controller_check": {
+          "median": 12.3751,
+          "p90": 33.2152,
+          "mean": 20.168115
+         }
+        },
+        "planning_nodes": {
+         "direct_check": 0,
+         "controller_check": 162595
+        },
+        "bank_views_new": {
+         "direct_check": 0,
+         "controller_check": 6965
+        }
+       },
+       "direct_resolve|controller_resolve": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_resolve": {
+          "median": 9.756,
+          "p90": 14.6841,
+          "mean": 9.740233
+         },
+         "controller_resolve": {
+          "median": 13.15835,
+          "p90": 37.424,
+          "mean": 20.863604
+         }
+        },
+        "planning_nodes": {
+         "direct_resolve": 0,
+         "controller_resolve": 172585
+        },
+        "bank_views_new": {
+         "direct_resolve": 0,
+         "controller_resolve": 6965
+        }
+       }
+      },
+      "legacy": {
+       "same_commit": 1200,
+       "same_selects": 1198
+      },
+      "high": {
+       "3/5": {
+        "same_commit": 1185,
+        "same_offers": 1172,
+        "prefix": 1200,
+        "same_selects": 1172,
+        "same_evidence": 1174,
+        "same_state": 1174,
+        "same_reason": 1181,
+        "same_answer": 1185,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.0035, -0.001, 0.0085],
+        "net_gain_total": "21/5"
+       },
+       "4/5": {
+        "same_commit": 1122,
+        "same_offers": 1095,
+        "prefix": 1200,
+        "same_selects": 1095,
+        "same_evidence": 1098,
+        "same_state": 1098,
+        "same_reason": 1117,
+        "same_answer": 1122,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.013667, 0.004667, 0.025333],
+        "net_gain_total": "82/5"
+       }
+      },
+      "mismatches": [],
+      "policies": {
+       "direct": {
+        "commits": 1083,
+        "correct": 828,
+        "false_claims": 255,
+        "false_claims_per_task": 0.2125,
+        "selective_risk": 0.235457,
+        "abstain_on_feasible": 45,
+        "selects": 1359,
+        "assessments": 4725,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "-99/20"
+       },
+       "controller": {
+        "commits": 1083,
+        "correct": 828,
+        "false_claims": 255,
+        "false_claims_per_task": 0.2125,
+        "selective_risk": 0.235457,
+        "abstain_on_feasible": 45,
+        "selects": 1359,
+        "assessments": 3525,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "-99/20"
+       },
+       "direct_check": {
+        "commits": 909,
+        "correct": 826,
+        "false_claims": 83,
+        "false_claims_per_task": 0.069167,
+        "selective_risk": 0.091309,
+        "abstain_on_feasible": 205,
+        "selects": 1359,
+        "assessments": 7661,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "10181/20"
+       },
+       "controller_check": {
+        "commits": 909,
+        "correct": 826,
+        "false_claims": 83,
+        "false_claims_per_task": 0.069167,
+        "selective_risk": 0.091309,
+        "abstain_on_feasible": 205,
+        "selects": 1359,
+        "assessments": 6461,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "10181/20"
+       },
+       "direct_resolve": {
+        "commits": 561,
+        "correct": 511,
+        "false_claims": 50,
+        "false_claims_per_task": 0.041667,
+        "selective_risk": 0.089127,
+        "abstain_on_feasible": 549,
+        "selects": 1656,
+        "assessments": 6430,
+        "revocations": 98,
+        "utility_lambda3_c1/20": "1391/5"
+       },
+       "controller_resolve": {
+        "commits": 561,
+        "correct": 511,
+        "false_claims": 50,
+        "false_claims_per_task": 0.041667,
+        "selective_risk": 0.089127,
+        "abstain_on_feasible": 549,
+        "selects": 1656,
+        "assessments": 5230,
+        "revocations": 98,
+        "utility_lambda3_c1/20": "1391/5"
+       },
+       "design_threshold": {
+        "commits": 1083,
+        "correct": 828,
+        "false_claims": 255,
+        "false_claims_per_task": 0.2125,
+        "selective_risk": 0.235457,
+        "abstain_on_feasible": 45,
+        "selects": 1361,
+        "assessments": 3584,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "-101/20"
+       }
+      },
+      "selects_total": 10109
+     },
+     "6": {
+      "tasks": 1200,
+      "feasible": 1195,
+      "decisions": {
+       "direct@1/20": {
+        "DIRECT:STOPPING_RULE:1/5": 1200
+       },
+       "direct@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@1/20": {
+        "VERIFY:STOPPING_RULE:1/5": 1200
+       },
+       "direct_check@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_check@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@1/20": {
+        "VERIFY:STOPPING_RULE:1/5": 1200
+       },
+       "direct_resolve@3/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       },
+       "direct_resolve@4/5": {
+        "DELIBERATE:PLANNER_REFERENCE:0": 1200
+       }
+      },
+      "pairs": {
+       "direct|controller": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct": {
+          "median": 6.1456,
+          "p90": 8.6327,
+          "mean": 6.352742
+         },
+         "controller": {
+          "median": 8.49535,
+          "p90": 28.4294,
+          "mean": 16.712855
+         }
+        },
+        "planning_nodes": {
+         "direct": 0,
+         "controller": 157045
+        },
+        "bank_views_new": {
+         "direct": 0,
+         "controller": 6965
+        }
+       },
+       "direct_check|controller_check": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_check": {
+          "median": 8.84335,
+          "p90": 13.0844,
+          "mean": 8.994767
+         },
+         "controller_check": {
+          "median": 12.1652,
+          "p90": 31.0786,
+          "mean": 19.979012
+         }
+        },
+        "planning_nodes": {
+         "direct_check": 0,
+         "controller_check": 157045
+        },
+        "bank_views_new": {
+         "direct_check": 0,
+         "controller_check": 6965
+        }
+       },
+       "direct_resolve|controller_resolve": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "extra_selects": 0,
+        "latency": {
+         "direct_resolve": {
+          "median": 8.88515,
+          "p90": 13.4563,
+          "mean": 9.091215
+         },
+         "controller_resolve": {
+          "median": 12.2302,
+          "p90": 31.1217,
+          "mean": 19.663794
+         }
+        },
+        "planning_nodes": {
+         "direct_resolve": 0,
+         "controller_resolve": 157045
+        },
+        "bank_views_new": {
+         "direct_resolve": 0,
+         "controller_resolve": 6965
+        }
+       }
+      },
+      "legacy": {
+       "same_commit": 1200,
+       "same_selects": 1200
+      },
+      "high": {
+       "3/5": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.0, 0.0, 0.0],
+        "net_gain_total": "0"
+       },
+       "4/5": {
+        "same_commit": 1200,
+        "same_offers": 1200,
+        "prefix": 1200,
+        "same_selects": 1200,
+        "same_evidence": 1200,
+        "same_state": 1200,
+        "same_reason": 1200,
+        "same_answer": 1200,
+        "commit_on_same_evidence": 1200,
+        "verified_both": 1200,
+        "regret_within": 1200,
+        "net_gain_per_task": [0.0, 0.0, 0.0],
+        "net_gain_total": "0"
+       }
+      },
+      "mismatches": [],
+      "policies": {
+       "direct": {
+        "commits": 1157,
+        "correct": 894,
+        "false_claims": 263,
+        "false_claims_per_task": 0.219167,
+        "selective_risk": 0.227312,
+        "abstain_on_feasible": 42,
+        "selects": 1211,
+        "assessments": 4725,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "889/20"
+       },
+       "controller": {
+        "commits": 1157,
+        "correct": 894,
+        "false_claims": 263,
+        "false_claims_per_task": 0.219167,
+        "selective_risk": 0.227312,
+        "abstain_on_feasible": 42,
+        "selects": 1211,
+        "assessments": 3525,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "889/20"
+       },
+       "direct_check": {
+        "commits": 981,
+        "correct": 892,
+        "false_claims": 89,
+        "false_claims_per_task": 0.074167,
+        "selective_risk": 0.090724,
+        "abstain_on_feasible": 218,
+        "selects": 1211,
+        "assessments": 7663,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "11289/20"
+       },
+       "controller_check": {
+        "commits": 981,
+        "correct": 892,
+        "false_claims": 89,
+        "false_claims_per_task": 0.074167,
+        "selective_risk": 0.090724,
+        "abstain_on_feasible": 218,
+        "selects": 1211,
+        "assessments": 6463,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "11289/20"
+       },
+       "direct_resolve": {
+        "commits": 1049,
+        "correct": 971,
+        "false_claims": 78,
+        "false_claims_per_task": 0.065,
+        "selective_risk": 0.074357,
+        "abstain_on_feasible": 150,
+        "selects": 1211,
+        "assessments": 7833,
+        "revocations": 102,
+        "utility_lambda3_c1/20": "13529/20"
+       },
+       "controller_resolve": {
+        "commits": 1049,
+        "correct": 971,
+        "false_claims": 78,
+        "false_claims_per_task": 0.065,
+        "selective_risk": 0.074357,
+        "abstain_on_feasible": 150,
+        "selects": 1211,
+        "assessments": 6633,
+        "revocations": 102,
+        "utility_lambda3_c1/20": "13529/20"
+       },
+       "design_threshold": {
+        "commits": 1157,
+        "correct": 894,
+        "false_claims": 263,
+        "false_claims_per_task": 0.219167,
+        "selective_risk": 0.227312,
+        "abstain_on_feasible": 42,
+        "selects": 1211,
+        "assessments": 3513,
+        "revocations": 0,
+        "utility_lambda3_c1/20": "889/20"
+       }
+      },
+      "selects_total": 8477
+     }
+    },
+    "memory": {
+     "direct": {
+      "peak_kib_median": 62.890625,
+      "peak_kib_p90": 91.101562,
+      "retained_kib_median": 5.434082
+     },
+     "controller": {
+      "peak_kib_median": 66.039551,
+      "peak_kib_p90": 3074.537109,
+      "retained_kib_median": 2305.647949
+     }
+    }
+   }
+  },
+  "checks": {
+   "grammar_ok": 100,
+   "only_counters_differ": 100,
+   "revision_checks_explained": 100,
+   "continuation_equal": 100,
+   "cells": 100,
+   "selects": 121797
+  }
+ },
+ "timing": {
+  "controls_seconds": 0.1,
+  "bank_seconds": 8.8,
+  "tower_seconds": 750.5,
+  "wall_seconds": 761.0
+ },
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpus": 4,
+  "torch": "2.9.1+cpu",
+  "git_head": "b6bb925b19cd5ddb5543112bdc7b6f72440982f0"
+ }
+}
