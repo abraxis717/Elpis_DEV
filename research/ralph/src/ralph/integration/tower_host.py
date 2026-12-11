@@ -29,6 +29,15 @@ Variants (``CONTROLLER_VARIANTS``):
   P(false claim) under the declarations and the single-violation assumption is
   (alpha - delta) + delta = alpha. (R9F's ``ralph_resolve`` spends alpha on the answer *and*
   ALPHA_TEST on the test; it is kept unchanged as a legacy policy and reported with its total.)
+
+R11A direct variants (``DIRECT_VARIANTS``): ``direct``, ``direct_check`` and ``direct_resolve`` are the
+planner-free counterparts of the three controller variants. Each has the same host, the same
+planning query (so the same stopping criterion and, for ``direct_resolve``, the same matched
+alpha - delta budget) and the same finalizer, run through ``ralph.hosted.run_direct_episode``: no
+``DesignBank``, no yield model, no ``ralph.decision`` call. ``dispatch_tower`` decides the mode in
+O(1) from the declared structure: the offer protocol above guarantees the stopping-rule condition
+D1 (at most one evidence kind on offer at every step), and the direct runner enforces it at every
+step. ``run_dispatched`` runs the decided mode; the controller is the DELIBERATE route.
 """
 from __future__ import annotations
 
@@ -39,12 +48,21 @@ from ..bunnynet import AddPartition, AdmissionQuery, BunnyNet, CoverageSpec, Dis
 from ..bunnynet.exact import SpecificationError
 from ..contracts import Act, Step, TerminalRewards
 from ..controller import ExactPolicy
+from ..dispatch import Mode, TaskStructure, dispatch
 from ..hosted import (DesignBank, Delivery, EvidenceClass, EvidenceItem, Finalization, MemoPolicy, Offer,
-                      run_hosted_episode)
+                      run_direct_episode, run_hosted_episode)
 from .tower_active import (ADJUDICATION_ASSUMPTION, ALPHA_TEST, ASSUMPTIONS, Outcome, Task, TowerRetriever,
                            adjudicate, attribute, consistency_edges, family_order)
 
 CONTROLLER_VARIANTS = ("controller", "controller_check", "controller_resolve")
+DIRECT_VARIANTS = ("direct", "direct_check", "direct_resolve")
+COUNTERPART = dict(zip(DIRECT_VARIANTS, CONTROLLER_VARIANTS))
+VERIFICATION = {"direct": "",
+                "direct_check": f"CONSISTENCY_CHECK: abstain on any inconsistent pair at alpha_test={ALPHA_TEST}",
+                "direct_resolve": "FINITE_FAMILY_REVISION: adjudicate a star, revoke it, answer at the next look of "
+                                  "the union schedule (matched alpha - delta)"}
+STOPPING_PROTOCOL = ("TowerHost.offers: the entity's own select first, then alias selects, all of kind 'alias'; at most "
+                     "one evidence kind is on offer at every step (checked by run_direct_episode)")
 REWARDS = TerminalRewards(1, 0)
 
 
@@ -193,6 +211,26 @@ def run_controller(variant: str, session, encode, task: Task, registry: dict, *,
     finally:
         out.selects, out.visits, out.pages = retriever.calls, retriever.visits, retriever.pages
         out.refused_records = retriever.refused
+    deliveries, answer = _fill_outcome(out, ep, host, bn, record, registry)
+    # BunnyNet evaluations made for this task outside planning: one live design check per delivery,
+    # admit and commit_answer where reached, one single-source assessment per source in the test
+    live = deliveries + answer
+    out.assessments = live + record.get("consistency_assessments", 0)
+    return ControllerRun(out, ep, ep.planning_nodes, before, bank.views_computed, live,
+                         {"query": query.canonical(), "controller_selects": deliveries,
+                          "resource_limited": ep.resource_limited, "plan_cache_hits": policy.hits - hits0,
+                          "plans_computed": policy.misses - misses0, **_trace(host, bn)})
+
+
+def _trace(host: TowerHost, bn: BunnyNet) -> dict:
+    """Evaluator-side trace identity of one run: the selects in order, the evidence blocks in the live
+    state at the end and the live state's digest (values, partitions, revisions and epoch included)."""
+    return {"offers": tuple(host.queried), "evidence": tuple(sorted(bn.state.block_ids())),
+            "state": bn.state.digest()}
+
+
+def _fill_outcome(out: Outcome, ep, host: TowerHost, bn: BunnyNet, record: dict, registry: dict) -> tuple:
+    """Fill the R9F ``Outcome`` of one episode (controller or direct); returns (deliveries, answer looks)."""
     readings = host.readings()
     revoked = record.get("revoked")
     used = [r for r in readings if r.source != revoked]
@@ -213,18 +251,79 @@ def run_controller(variant: str, session, encode, task: Task, registry: dict, *,
     out.member_look = record.get("look")
     out.audit_commits = sum(1 for _, kind, disp, _ in bn.audit_log() if kind == "ANSWER" and disp == D.COMMITTED.value)
     deliveries = sum(1 for s in ep.steps if s.act is Act.ACQUIRE)
-    # BunnyNet evaluations made for this task outside planning: one live design check per delivery,
-    # admit and commit_answer where reached, one single-source assessment per source in the test
     answer = {"LIVE": 1, "ANSWER": 2}.get(ep.reason.split("_")[0], 0) if ep.final is not Act.COMMIT else 2
-    live = deliveries + answer
-    out.assessments = live + record.get("consistency_assessments", 0)
     out.steps = list(ep.steps)
     if ep.final is not Act.COMMIT:
         out.steps.append(Step(Act.ABSTAIN, None, Fraction(0), ep.reason.split(":")[0].split(" ")[0]))
-    return ControllerRun(out, ep, ep.planning_nodes, before, bank.views_computed, live,
-                         {"query": query.canonical(), "controller_selects": deliveries,
-                          "resource_limited": ep.resource_limited, "plan_cache_hits": policy.hits - hits0,
-                          "plans_computed": policy.misses - misses0})
+    return deliveries, answer
+
+
+# --------------------------------------------------------------------------- R11A: the direct path and dispatch
+
+def tower_structure(task: Task, *, cost, tolerance, verification: str = "", irreversible: bool = False,
+                    authority_supported: bool = False) -> TaskStructure:
+    """The declared structure of one retrieval task: the terminal rewards, the select budget, the declared
+    select cost, the regret tolerance and the offer protocol that guarantees the stopping-rule condition."""
+    return TaskStructure(REWARDS, task.select_budget, cost, tolerance, STOPPING_PROTOCOL, irreversible,
+                         authority_supported, verification)
+
+
+def dispatch_tower(task: Task, variant: str, *, cost, tolerance, irreversible: bool = False,
+                   authority_supported: bool = False):
+    """O(1) dispatch of one retrieval task; ``variant`` (``DIRECT_VARIANTS``) names the declared
+    verification procedure. Builds nothing and reads no evidence."""
+    if variant not in DIRECT_VARIANTS:
+        raise SpecificationError("variant", f"one of {DIRECT_VARIANTS}")
+    return dispatch(tower_structure(task, cost=cost, tolerance=tolerance, verification=VERIFICATION[variant],
+                                    irreversible=irreversible, authority_supported=authority_supported))
+
+
+def run_direct(variant: str, session, encode, task: Task, registry: dict, *, cost) -> ControllerRun:
+    """One task through the planner-free direct path (``ralph.hosted.run_direct_episode``) with the
+    counterpart controller variant's planning query and finalizer."""
+    if variant not in DIRECT_VARIANTS:
+        raise SpecificationError("variant", f"one of {DIRECT_VARIANTS}")
+    base = COUNTERPART[variant]
+    query = planning_query(task, base)
+    retriever = TowerRetriever(session, encode, budget=task.select_budget)
+    host = TowerHost(retriever, task, registry)
+    bn = live_bunnynet(registry)
+    record: dict = {}
+    out = Outcome(variant, task.entity)
+    try:
+        ep = run_direct_episode(bn, host, query, REWARDS, budget=task.select_budget, cost=cost,
+                                finalize=_finalizer(base, task, registry, host, record), name=variant)
+    finally:
+        out.selects, out.visits, out.pages = retriever.calls, retriever.visits, retriever.pages
+        out.refused_records = retriever.refused
+    deliveries, answer = _fill_outcome(out, ep, host, bn, record, registry)
+    # one live assessment before every select and one after the last (none after a refused unit)
+    live = deliveries + (0 if ep.reason.startswith("EVIDENCE_REFUSED") else 1) + answer
+    out.assessments = live + record.get("consistency_assessments", 0)
+    return ControllerRun(out, ep, 0, 0, 0, live, {"query": query.canonical(), "direct_selects": deliveries,
+                                                  **_trace(host, bn)})
+
+
+def run_dispatched(variant: str, session, encode, task: Task, registry: dict, *, cost, tolerance, model=None,
+                   cache=None, irreversible: bool = False, authority_supported: bool = False):
+    """(ControllerRun, DispatchDecision): dispatch, then run the decided mode. DIRECT runs ``direct``
+    (the declared verification was judged unnecessary), VERIFY runs ``variant``, DELIBERATE runs the
+    counterpart controller (it needs the declared yield model and a cache), UNRESOLVED abstains
+    without a select."""
+    decision = dispatch_tower(task, variant, cost=cost, tolerance=tolerance, irreversible=irreversible,
+                              authority_supported=authority_supported)
+    if decision.mode is Mode.DIRECT:
+        return run_direct("direct", session, encode, task, registry, cost=cost), decision
+    if decision.mode is Mode.VERIFY:
+        return run_direct(variant, session, encode, task, registry, cost=cost), decision
+    if decision.mode is Mode.DELIBERATE:
+        if model is None or cache is None:
+            raise SpecificationError("model", "the DELIBERATE route needs the declared yield model and a cache")
+        return run_controller(COUNTERPART[variant], session, encode, task, registry, model=model, cache=cache), decision
+    out = Outcome(variant, task.entity)
+    out.reason = f"UNRESOLVED: {decision.certificate}"
+    out.steps = [Step(Act.ABSTAIN, None, Fraction(0), decision.certificate)]
+    return ControllerRun(out, None, 0, 0, 0, 0, {"dispatch": decision.summary()}), decision
 
 
 # --------------------------------------------------------------------------- the declared yield model
@@ -265,6 +364,7 @@ def yield_model_from_table(table: dict, select_cost, *, provenance: str):
     return YieldModel(kinds, provenance=provenance)
 
 
-__all__ = ["CONTROLLER_VARIANTS", "ControllerRun", "REWARDS", "TowerHost", "answer_alpha", "class_name",
-           "live_bunnynet", "observe_yields", "planning_query", "registry_classes", "run_controller",
-           "yield_model_from_table"]
+__all__ = ["CONTROLLER_VARIANTS", "COUNTERPART", "ControllerRun", "DIRECT_VARIANTS", "REWARDS", "STOPPING_PROTOCOL",
+           "TowerHost", "VERIFICATION", "answer_alpha", "class_name", "dispatch_tower", "live_bunnynet",
+           "observe_yields", "planning_query", "registry_classes", "run_controller", "run_direct", "run_dispatched",
+           "tower_structure", "yield_model_from_table"]

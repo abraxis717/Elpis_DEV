@@ -402,6 +402,20 @@ def run_hosted_episode(bn: BunnyNet, host, query: AdmissionQuery, rewards: Termi
         return abstain(f"RESOURCE_EXHAUSTED: {e}")
     if view.disposition is not D.ADMITTED:
         return abstain(view.disposition.value + (f": {view.obligation}" if view.obligation else ""))
+
+    def commit(out, rep):
+        return Episode(policy.name, tuple(steps), Act.COMMIT, D.ADMITTED.value, cost, rewards.commit,
+                       out.detail("estimate"), out.detail("radius_upper"), 1,
+                       rep.coverage_claim + "; " + HOSTED_SCOPE + "; " + DESIGN_DETERMINED_SCOPE,
+                       policy.nodes - nodes0, limited)
+
+    return _answer(bn, query, finalize, steps, abstain, commit)
+
+
+def _answer(bn: BunnyNet, query: AdmissionQuery, finalize, steps: list, abstain, commit) -> Episode:
+    """The answer discipline shared by the controller and the direct path, after the last action on an
+    admitted design: the caller's declared finalization (revisions and the answer query), then the
+    single look at observed values: ``BunnyNet.admit`` and ``BunnyNet.commit_answer`` on the live state."""
     answer = query
     if finalize is not None:
         fin = finalize(bn)
@@ -423,12 +437,78 @@ def run_hosted_episode(bn: BunnyNet, host, query: AdmissionQuery, rewards: Termi
     if out.disposition is not D.COMMITTED:
         return abstain(f"ANSWER_{out.disposition.value}", 1)
     steps.append(Step(Act.COMMIT, None, ZERO, out.disposition.value, out.details))
-    return Episode(policy.name, tuple(steps), Act.COMMIT, D.ADMITTED.value, cost, rewards.commit,
-                   out.detail("estimate"), out.detail("radius_upper"), 1,
-                   rep.coverage_claim + "; " + HOSTED_SCOPE + "; " + DESIGN_DETERMINED_SCOPE,
-                   policy.nodes - nodes0, limited)
+    return commit(out, rep)
 
 
-__all__ = ["DesignBank", "Delivery", "EvidenceClass", "EvidenceItem", "Finalization", "HOSTED_SCOPE", "MemoPolicy", "Offer",
-           "PlanningModelMismatch", "RetrievalBelief", "RetrievalProblem", "YieldModel", "YieldOutcome",
-           "run_hosted_episode"]
+DIRECT_SCOPE = ("DIRECT: acquisitions in the host's declared order until the live state was admitted; no planner "
+                "was constructed or searched; the stopping test is the live assessment's disposition, which is "
+                "design-determined")
+
+
+def run_direct_episode(bn: BunnyNet, host, query: AdmissionQuery, rewards: TerminalRewards, *, budget: int, cost,
+                       finalize=None, name: str = "direct") -> Episode:
+    """The R11A direct path: the planner-free counterpart of ``run_hosted_episode``.
+
+    While the live state's own assessment of ``query`` is not ADMITTED (its disposition does not depend
+    on observed values), execute the host's first offer, up to ``budget`` actions, each at the declared
+    ``cost``. Then the same answer discipline (``_answer``): optional finalization, one ``admit`` and one
+    ``commit_answer``. Nothing here builds a ``DesignBank`` or calls ``ralph.decision``.
+
+    The stopping-rule certificate (``ralph.dispatch``, D1) needs at most one evidence kind on offer at
+    every step. The runner checks it before every action; if two kinds are offered it abstains with
+    DIRECT_PRECONDITION_VIOLATED and acquires nothing more. A delivered unit that BunnyNet refuses ends
+    the episode with an abstention (fail closed); the controller raises ``PlanningModelMismatch`` there."""
+    if not isinstance(rewards, TerminalRewards):
+        raise SpecificationError("rewards", "TerminalRewards required")
+    if type(budget) is not int or budget < 0:
+        raise SpecificationError("budget", "nonnegative int")
+    cost = q(cost, "cost")
+    if cost < 0:
+        raise SpecificationError("cost", "nonnegative")
+    steps, executed, blocked = [], 0, ""
+    total = [ZERO]
+
+    def abstain(reason, looks=0):
+        return Episode(name, tuple(steps), Act.ABSTAIN, reason, total[0], rewards.abstain, None, None, looks, "", 0,
+                       False)
+
+    while True:
+        rep = bn.assess(query)  # design-determined: the estimate is not read
+        if rep.disposition is D.ADMITTED or blocked or executed >= budget:
+            break
+        offers = tuple(host.offers())
+        if not offers:
+            break
+        kinds = sorted({o.kind for o in offers})
+        if len(kinds) > 1:
+            return abstain(f"DIRECT_PRECONDITION_VIOLATED: {len(kinds)} evidence kinds offered ({','.join(kinds)}); "
+                           "the stopping-rule certificate needs at most one")
+        offer = offers[0]
+        delivery = host.execute(offer.oid)
+        executed += 1
+        total[0] += cost
+        for item in delivery.items:
+            out = bn.apply(AddEvidence(item.partition, item.block(), item.provenance))
+            if out.disposition is not D.COMMITTED:
+                steps.append(Step(Act.ACQUIRE, offer.oid, cost, delivery.status, (("refused", item.item_id),)))
+                return abstain(f"EVIDENCE_REFUSED: {item.item_id}: {out.disposition.value}")
+        if delivery.blocked and not blocked:
+            blocked = delivery.blocked
+        steps.append(Step(Act.ACQUIRE, offer.oid, cost, delivery.status,
+                          (("direct_offer", offer.oid), ("units", len(delivery.items))) + tuple(delivery.detail)))
+    if blocked:
+        return abstain(f"HOST_BLOCKED: {blocked}")
+    if rep.disposition is not D.ADMITTED:
+        return abstain(rep.disposition.value + (f": {rep.obligation}" if rep.obligation else ""))
+
+    def commit(out, rep):
+        return Episode(name, tuple(steps), Act.COMMIT, D.ADMITTED.value, total[0], rewards.commit,
+                       out.detail("estimate"), out.detail("radius_upper"), 1,
+                       rep.coverage_claim + "; " + DIRECT_SCOPE + "; " + DESIGN_DETERMINED_SCOPE, 0, False)
+
+    return _answer(bn, query, finalize, steps, abstain, commit)
+
+
+__all__ = ["DIRECT_SCOPE", "DesignBank", "Delivery", "EvidenceClass", "EvidenceItem", "Finalization", "HOSTED_SCOPE",
+           "MemoPolicy", "Offer", "PlanningModelMismatch", "RetrievalBelief", "RetrievalProblem", "YieldModel",
+           "YieldOutcome", "run_direct_episode", "run_hosted_episode"]
