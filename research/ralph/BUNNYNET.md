@@ -260,3 +260,4 @@ boundaries are in [`docs/R10.md`](docs/R10.md); each milestone has a receipt in
 | phase | what it established | disposition | implementation | receipt |
 |---|---|---|---|---|
 | R10A | Matched baselines and fair metrics; the actual R9D controller runs on the Tower retriever through a host-independent interface (20 seeds, 3,000 tasks per tolerance) | `PASS_BOUNDED_FAIR_BENCHMARK_CONTROLLER_PARITY` | `89aa352` | `receipt_r10a.json` |
+| R10B | Finite-family coverage contracts with exact budgets, value-blind geometry-aware allocation and replay; resolution useful at u_max 3, no gain in correct commitments over checking there (20 seeds) | `PASS_BOUNDED_FINITE_FAMILY_MIXED_RESULTS` | `031f95d` | `receipt_r10b.json` |

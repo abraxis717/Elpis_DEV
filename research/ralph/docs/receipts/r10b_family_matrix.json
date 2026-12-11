@@ -1,0 +1,4130 @@
+{
+ "script": "research/ralph/qualification/r10b_family_matrix.py",
+ "eval_seeds": [
+  1200,
+  1201,
+  1202,
+  1203,
+  1204,
+  1205,
+  1206,
+  1207,
+  1208,
+  1209,
+  1210,
+  1211,
+  1212,
+  1213,
+  1214,
+  1215,
+  1216,
+  1217,
+  1218,
+  1219
+ ],
+ "dev_seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004
+ ],
+ "tasks_per_seed": 150,
+ "alpha": "1/4",
+ "answer_alpha": "1/5",
+ "elimination_alpha": "1/20",
+ "wall_seconds": 129.7,
+ "jobs": 3,
+ "checks": {
+  "seeds": 20,
+  "grammar_ok": 20,
+  "only_counters_differ": 20,
+  "revision_checks_explained": 20,
+  "counters_equal_except_revision_checks": 20,
+  "continuation_equal": 20,
+  "selects": 4523
+ },
+ "error_budget": {
+  "no_check": [
+   "alpha",
+   "0"
+  ],
+  "check_abstain": [
+   "alpha",
+   "0"
+  ],
+  "resolve_union": [
+   "alpha - ALPHA_TEST",
+   "ALPHA_TEST"
+  ],
+  "resolve_infinite": [
+   "alpha - ALPHA_TEST",
+   "ALPHA_TEST"
+  ],
+  "resolve_equal": [
+   "alpha - ALPHA_TEST",
+   "ALPHA_TEST"
+  ],
+  "resolve_geometry": [
+   "alpha - ALPHA_TEST",
+   "ALPHA_TEST"
+  ],
+  "resolve_utility": [
+   "alpha - ALPHA_TEST",
+   "ALPHA_TEST"
+  ],
+  "resolve_oracle_allocation": [
+   "alpha - ALPHA_TEST",
+   "ALPHA_TEST"
+  ]
+ },
+ "selection_table": {
+  "tasks_with_3plus_sources": 557,
+  "present": {
+   "CA": 489,
+   "CB": 503,
+   "FB": 462,
+   "FS": 462
+  },
+  "selected": {
+   "FB": 54,
+   "FS": 38,
+   "all": 452,
+   "unresolved": 13
+  }
+ },
+ "settings": [
+  {
+   "u_max": 3,
+   "tasks": 3000,
+   "feasible": 2790,
+   "policies": {
+    "no_check": {
+     "tasks": 3000,
+     "commits": 2713,
+     "correct": 2092,
+     "false_claims": 621,
+     "abstentions": 287,
+     "commit_rate": 0.904333,
+     "false_claims_per_task": 0.207,
+     "selective_risk": 0.228898,
+     "mean_abs_error": 2.552019,
+     "rmse": 4.608308,
+     "mean_width": 4.871483,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2713,
+     "commits_assumptions_hold": 2001,
+     "commits_assumptions_violated": 712,
+     "justified_commits": 2001,
+     "false_among_justified": 1,
+     "false_with_faulty_source_used": 620,
+     "abstain_on_feasible": 123,
+     "abstain_on_infeasible": 164,
+     "commit_on_infeasible": 46,
+     "supported_correct_legacy": 2092,
+     "selects": 4523,
+     "visits": 13079620,
+     "assessments": 5570,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "1471",
+      "lambda=1,c=1/20": "24897/20",
+      "lambda=3,c=0": "229",
+      "lambda=3,c=1/20": "57/20",
+      "lambda=9,c=0": "-3497",
+      "lambda=9,c=1/20": "-74463/20"
+     }
+    },
+    "check_abstain": {
+     "tasks": 3000,
+     "commits": 2262,
+     "correct": 2085,
+     "false_claims": 177,
+     "abstentions": 738,
+     "commit_rate": 0.754,
+     "false_claims_per_task": 0.059,
+     "selective_risk": 0.078249,
+     "mean_abs_error": 1.119728,
+     "rmse": 1.715682,
+     "mean_width": 4.843363,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2262,
+     "commits_assumptions_hold": 2001,
+     "commits_assumptions_violated": 261,
+     "justified_commits": 2001,
+     "false_among_justified": 1,
+     "false_with_faulty_source_used": 176,
+     "abstain_on_feasible": 538,
+     "abstain_on_infeasible": 200,
+     "commit_on_infeasible": 10,
+     "supported_correct_legacy": 2085,
+     "selects": 4523,
+     "visits": 13079620,
+     "assessments": 13549,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "1908",
+      "lambda=1,c=1/20": "33637/20",
+      "lambda=3,c=0": "1554",
+      "lambda=3,c=1/20": "26557/20",
+      "lambda=9,c=0": "492",
+      "lambda=9,c=1/20": "5317/20"
+     }
+    },
+    "resolve_union": {
+     "tasks": 3000,
+     "commits": 1513,
+     "correct": 1412,
+     "false_claims": 101,
+     "abstentions": 1487,
+     "commit_rate": 0.504333,
+     "false_claims_per_task": 0.033667,
+     "selective_risk": 0.066755,
+     "mean_abs_error": 1.037406,
+     "rmse": 1.571213,
+     "mean_width": 5.457622,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 1513,
+     "commits_assumptions_hold": 1338,
+     "commits_assumptions_violated": 175,
+     "justified_commits": 1338,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 101,
+     "abstain_on_feasible": 1277,
+     "abstain_on_infeasible": 210,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 1412,
+     "selects": 4523,
+     "visits": 13079620,
+     "assessments": 13136,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "1311",
+      "lambda=1,c=1/20": "21697/20",
+      "lambda=3,c=0": "1109",
+      "lambda=3,c=1/20": "17657/20",
+      "lambda=9,c=0": "503",
+      "lambda=9,c=1/20": "5537/20"
+     }
+    },
+    "resolve_infinite": {
+     "tasks": 3000,
+     "commits": 1513,
+     "correct": 1412,
+     "false_claims": 101,
+     "abstentions": 1487,
+     "commit_rate": 0.504333,
+     "false_claims_per_task": 0.033667,
+     "selective_risk": 0.066755,
+     "mean_abs_error": 1.037406,
+     "rmse": 1.571213,
+     "mean_width": 5.457622,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 1513,
+     "commits_assumptions_hold": 1338,
+     "commits_assumptions_violated": 175,
+     "justified_commits": 1338,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 101,
+     "abstain_on_feasible": 1277,
+     "abstain_on_infeasible": 210,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 1412,
+     "selects": 4523,
+     "visits": 13079620,
+     "assessments": 13136,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "1311",
+      "lambda=1,c=1/20": "21697/20",
+      "lambda=3,c=0": "1109",
+      "lambda=3,c=1/20": "17657/20",
+      "lambda=9,c=0": "503",
+      "lambda=9,c=1/20": "5537/20"
+     }
+    },
+    "resolve_equal": {
+     "tasks": 3000,
+     "commits": 307,
+     "correct": 305,
+     "false_claims": 2,
+     "abstentions": 2693,
+     "commit_rate": 0.102333,
+     "false_claims_per_task": 0.000667,
+     "selective_risk": 0.006515,
+     "mean_abs_error": 0.758115,
+     "rmse": 1.001291,
+     "mean_width": 4.843788,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 307,
+     "commits_assumptions_hold": 301,
+     "commits_assumptions_violated": 6,
+     "justified_commits": 301,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 2,
+     "abstain_on_feasible": 2484,
+     "abstain_on_infeasible": 209,
+     "commit_on_infeasible": 1,
+     "supported_correct_legacy": 305,
+     "selects": 4523,
+     "visits": 13079620,
+     "assessments": 11930,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "303",
+      "lambda=1,c=1/20": "1537/20",
+      "lambda=3,c=0": "299",
+      "lambda=3,c=1/20": "1457/20",
+      "lambda=9,c=0": "287",
+      "lambda=9,c=1/20": "1217/20"
+     }
+    },
+    "resolve_geometry": {
+     "tasks": 3000,
+     "commits": 2200,
+     "correct": 2054,
+     "false_claims": 146,
+     "abstentions": 800,
+     "commit_rate": 0.733333,
+     "false_claims_per_task": 0.048667,
+     "selective_risk": 0.066364,
+     "mean_abs_error": 1.082241,
+     "rmse": 1.661336,
+     "mean_width": 5.443551,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2200,
+     "commits_assumptions_hold": 1953,
+     "commits_assumptions_violated": 247,
+     "justified_commits": 1953,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 146,
+     "abstain_on_feasible": 596,
+     "abstain_on_infeasible": 204,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 2054,
+     "selects": 4523,
+     "visits": 13079620,
+     "assessments": 13823,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "1908",
+      "lambda=1,c=1/20": "33637/20",
+      "lambda=3,c=0": "1616",
+      "lambda=3,c=1/20": "27797/20",
+      "lambda=9,c=0": "740",
+      "lambda=9,c=1/20": "10277/20"
+     }
+    },
+    "resolve_utility": {
+     "tasks": 3000,
+     "commits": 2200,
+     "correct": 2054,
+     "false_claims": 146,
+     "abstentions": 800,
+     "commit_rate": 0.733333,
+     "false_claims_per_task": 0.048667,
+     "selective_risk": 0.066364,
+     "mean_abs_error": 1.082241,
+     "rmse": 1.661336,
+     "mean_width": 5.443551,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2200,
+     "commits_assumptions_hold": 1953,
+     "commits_assumptions_violated": 247,
+     "justified_commits": 1953,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 146,
+     "abstain_on_feasible": 596,
+     "abstain_on_infeasible": 204,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 2054,
+     "selects": 4523,
+     "visits": 13079620,
+     "assessments": 13823,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "1908",
+      "lambda=1,c=1/20": "33637/20",
+      "lambda=3,c=0": "1616",
+      "lambda=3,c=1/20": "27797/20",
+      "lambda=9,c=0": "740",
+      "lambda=9,c=1/20": "10277/20"
+     }
+    },
+    "resolve_oracle_allocation": {
+     "tasks": 3000,
+     "commits": 2394,
+     "correct": 2234,
+     "false_claims": 160,
+     "abstentions": 606,
+     "commit_rate": 0.798,
+     "false_claims_per_task": 0.053333,
+     "selective_risk": 0.066834,
+     "mean_abs_error": 1.061469,
+     "rmse": 1.617909,
+     "mean_width": 4.999923,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2394,
+     "commits_assumptions_hold": 2147,
+     "commits_assumptions_violated": 247,
+     "justified_commits": 2147,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 160,
+     "abstain_on_feasible": 402,
+     "abstain_on_infeasible": 204,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 2234,
+     "selects": 4523,
+     "visits": 13079620,
+     "assessments": 14017,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "2074",
+      "lambda=1,c=1/20": "36957/20",
+      "lambda=3,c=0": "1754",
+      "lambda=3,c=1/20": "30557/20",
+      "lambda=9,c=0": "794",
+      "lambda=9,c=1/20": "11357/20"
+     }
+    },
+    "oracle": {
+     "tasks": 3000,
+     "commits": 2790,
+     "correct": 2788,
+     "false_claims": 2,
+     "abstentions": 210,
+     "commit_rate": 0.93,
+     "false_claims_per_task": 0.000667,
+     "selective_risk": 0.000717,
+     "mean_abs_error": 0.773794,
+     "rmse": 0.948352,
+     "mean_width": 4.801041,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2790,
+     "commits_assumptions_hold": 2790,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 2790,
+     "false_among_justified": 2,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 0,
+     "abstain_on_infeasible": 210,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 2788,
+     "selects": 0,
+     "visits": 0,
+     "assessments": 0,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "2786",
+      "lambda=1,c=1/20": "2786",
+      "lambda=3,c=0": "2782",
+      "lambda=3,c=1/20": "2782",
+      "lambda=9,c=0": "2770",
+      "lambda=9,c=1/20": "2770"
+     }
+    }
+   },
+   "after_revocation": {
+    "no_check": {
+     "tasks": 0,
+     "commits": 0,
+     "correct": 0,
+     "false_claims": 0,
+     "abstentions": 0,
+     "commit_rate": null,
+     "false_claims_per_task": null,
+     "selective_risk": null,
+     "mean_abs_error": null,
+     "rmse": null,
+     "mean_width": null,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 0,
+     "commits_assumptions_hold": 0,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 0,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 0,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 0,
+     "selects": 0,
+     "visits": 0,
+     "assessments": 0,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "0",
+      "lambda=1,c=1/20": "0",
+      "lambda=3,c=0": "0",
+      "lambda=3,c=1/20": "0",
+      "lambda=9,c=0": "0",
+      "lambda=9,c=1/20": "0"
+     }
+    },
+    "check_abstain": {
+     "tasks": 0,
+     "commits": 0,
+     "correct": 0,
+     "false_claims": 0,
+     "abstentions": 0,
+     "commit_rate": null,
+     "false_claims_per_task": null,
+     "selective_risk": null,
+     "mean_abs_error": null,
+     "rmse": null,
+     "mean_width": null,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 0,
+     "commits_assumptions_hold": 0,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 0,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 0,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 0,
+     "selects": 0,
+     "visits": 0,
+     "assessments": 0,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "0",
+      "lambda=1,c=1/20": "0",
+      "lambda=3,c=0": "0",
+      "lambda=3,c=1/20": "0",
+      "lambda=9,c=0": "0",
+      "lambda=9,c=1/20": "0"
+     }
+    },
+    "resolve_union": {
+     "tasks": 336,
+     "commits": 0,
+     "correct": 0,
+     "false_claims": 0,
+     "abstentions": 336,
+     "commit_rate": 0.0,
+     "false_claims_per_task": 0.0,
+     "selective_risk": null,
+     "mean_abs_error": null,
+     "rmse": null,
+     "mean_width": null,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 0,
+     "commits_assumptions_hold": 0,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 0,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 326,
+     "abstain_on_infeasible": 10,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 0,
+     "selects": 491,
+     "visits": 1422458,
+     "assessments": 1507,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "0",
+      "lambda=1,c=1/20": "-491/20",
+      "lambda=3,c=0": "0",
+      "lambda=3,c=1/20": "-491/20",
+      "lambda=9,c=0": "0",
+      "lambda=9,c=1/20": "-491/20"
+     }
+    },
+    "resolve_infinite": {
+     "tasks": 336,
+     "commits": 0,
+     "correct": 0,
+     "false_claims": 0,
+     "abstentions": 336,
+     "commit_rate": 0.0,
+     "false_claims_per_task": 0.0,
+     "selective_risk": null,
+     "mean_abs_error": null,
+     "rmse": null,
+     "mean_width": null,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 0,
+     "commits_assumptions_hold": 0,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 0,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 326,
+     "abstain_on_infeasible": 10,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 0,
+     "selects": 491,
+     "visits": 1422458,
+     "assessments": 1507,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "0",
+      "lambda=1,c=1/20": "-491/20",
+      "lambda=3,c=0": "0",
+      "lambda=3,c=1/20": "-491/20",
+      "lambda=9,c=0": "0",
+      "lambda=9,c=1/20": "-491/20"
+     }
+    },
+    "resolve_equal": {
+     "tasks": 336,
+     "commits": 0,
+     "correct": 0,
+     "false_claims": 0,
+     "abstentions": 336,
+     "commit_rate": 0.0,
+     "false_claims_per_task": 0.0,
+     "selective_risk": null,
+     "mean_abs_error": null,
+     "rmse": null,
+     "mean_width": null,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 0,
+     "commits_assumptions_hold": 0,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 0,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 326,
+     "abstain_on_infeasible": 10,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 0,
+     "selects": 491,
+     "visits": 1422458,
+     "assessments": 1507,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "0",
+      "lambda=1,c=1/20": "-491/20",
+      "lambda=3,c=0": "0",
+      "lambda=3,c=1/20": "-491/20",
+      "lambda=9,c=0": "0",
+      "lambda=9,c=1/20": "-491/20"
+     }
+    },
+    "resolve_geometry": {
+     "tasks": 336,
+     "commits": 97,
+     "correct": 97,
+     "false_claims": 0,
+     "abstentions": 239,
+     "commit_rate": 0.28869,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.607765,
+     "rmse": 0.796296,
+     "mean_width": 5.592184,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 97,
+     "commits_assumptions_hold": 97,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 97,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 229,
+     "abstain_on_infeasible": 10,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 97,
+     "selects": 491,
+     "visits": 1422458,
+     "assessments": 1604,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "97",
+      "lambda=1,c=1/20": "1449/20",
+      "lambda=3,c=0": "97",
+      "lambda=3,c=1/20": "1449/20",
+      "lambda=9,c=0": "97",
+      "lambda=9,c=1/20": "1449/20"
+     }
+    },
+    "resolve_utility": {
+     "tasks": 336,
+     "commits": 97,
+     "correct": 97,
+     "false_claims": 0,
+     "abstentions": 239,
+     "commit_rate": 0.28869,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.607765,
+     "rmse": 0.796296,
+     "mean_width": 5.592184,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 97,
+     "commits_assumptions_hold": 97,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 97,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 229,
+     "abstain_on_infeasible": 10,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 97,
+     "selects": 491,
+     "visits": 1422458,
+     "assessments": 1604,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "97",
+      "lambda=1,c=1/20": "1449/20",
+      "lambda=3,c=0": "97",
+      "lambda=3,c=1/20": "1449/20",
+      "lambda=9,c=0": "97",
+      "lambda=9,c=1/20": "1449/20"
+     }
+    },
+    "resolve_oracle_allocation": {
+     "tasks": 336,
+     "commits": 291,
+     "correct": 291,
+     "false_claims": 0,
+     "abstentions": 45,
+     "commit_rate": 0.866071,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.753195,
+     "rmse": 0.937986,
+     "mean_width": 4.856914,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 291,
+     "commits_assumptions_hold": 291,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 291,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 35,
+     "abstain_on_infeasible": 10,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 291,
+     "selects": 491,
+     "visits": 1422458,
+     "assessments": 1798,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "291",
+      "lambda=1,c=1/20": "5329/20",
+      "lambda=3,c=0": "291",
+      "lambda=3,c=1/20": "5329/20",
+      "lambda=9,c=0": "291",
+      "lambda=9,c=1/20": "5329/20"
+     }
+    },
+    "oracle": null
+   },
+   "honest_world": {
+    "no_check": {
+     "tasks": 2220,
+     "commits": 2001,
+     "correct": 2000,
+     "false_claims": 1,
+     "abstentions": 219,
+     "commit_rate": 0.901351,
+     "false_claims_per_task": 0.00045,
+     "selective_risk": 0.0005,
+     "mean_abs_error": 0.776261,
+     "rmse": 0.951125,
+     "mean_width": 4.828577,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2001,
+     "commits_assumptions_hold": 2001,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 2001,
+     "false_among_justified": 1,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 91,
+     "abstain_on_infeasible": 128,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 2000,
+     "selects": 3365,
+     "visits": 9727215,
+     "assessments": 4116,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "1999",
+      "lambda=1,c=1/20": "7323/4",
+      "lambda=3,c=0": "1997",
+      "lambda=3,c=1/20": "7315/4",
+      "lambda=9,c=0": "1991",
+      "lambda=9,c=1/20": "7291/4"
+     }
+    },
+    "check_abstain": {
+     "tasks": 2220,
+     "commits": 2001,
+     "correct": 2000,
+     "false_claims": 1,
+     "abstentions": 219,
+     "commit_rate": 0.901351,
+     "false_claims_per_task": 0.00045,
+     "selective_risk": 0.0005,
+     "mean_abs_error": 0.776261,
+     "rmse": 0.951125,
+     "mean_width": 4.828577,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2001,
+     "commits_assumptions_hold": 2001,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 2001,
+     "false_among_justified": 1,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 91,
+     "abstain_on_infeasible": 128,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 2000,
+     "selects": 3365,
+     "visits": 9727215,
+     "assessments": 10552,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "1999",
+      "lambda=1,c=1/20": "7323/4",
+      "lambda=3,c=0": "1997",
+      "lambda=3,c=1/20": "7315/4",
+      "lambda=9,c=0": "1991",
+      "lambda=9,c=1/20": "7291/4"
+     }
+    },
+    "resolve_union": {
+     "tasks": 2220,
+     "commits": 1338,
+     "correct": 1338,
+     "false_claims": 0,
+     "abstentions": 882,
+     "commit_rate": 0.602703,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.726208,
+     "rmse": 0.88988,
+     "mean_width": 5.449775,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 1338,
+     "commits_assumptions_hold": 1338,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 1338,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 754,
+     "abstain_on_infeasible": 128,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 1338,
+     "selects": 3365,
+     "visits": 9727215,
+     "assessments": 9889,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "1338",
+      "lambda=1,c=1/20": "4679/4",
+      "lambda=3,c=0": "1338",
+      "lambda=3,c=1/20": "4679/4",
+      "lambda=9,c=0": "1338",
+      "lambda=9,c=1/20": "4679/4"
+     }
+    },
+    "resolve_infinite": {
+     "tasks": 2220,
+     "commits": 1338,
+     "correct": 1338,
+     "false_claims": 0,
+     "abstentions": 882,
+     "commit_rate": 0.602703,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.726208,
+     "rmse": 0.88988,
+     "mean_width": 5.449775,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 1338,
+     "commits_assumptions_hold": 1338,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 1338,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 754,
+     "abstain_on_infeasible": 128,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 1338,
+     "selects": 3365,
+     "visits": 9727215,
+     "assessments": 9889,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "1338",
+      "lambda=1,c=1/20": "4679/4",
+      "lambda=3,c=0": "1338",
+      "lambda=3,c=1/20": "4679/4",
+      "lambda=9,c=0": "1338",
+      "lambda=9,c=1/20": "4679/4"
+     }
+    },
+    "resolve_equal": {
+     "tasks": 2220,
+     "commits": 301,
+     "correct": 301,
+     "false_claims": 0,
+     "abstentions": 1919,
+     "commit_rate": 0.135586,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.71279,
+     "rmse": 0.894356,
+     "mean_width": 4.828593,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 301,
+     "commits_assumptions_hold": 301,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 301,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 1791,
+     "abstain_on_infeasible": 128,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 301,
+     "selects": 3365,
+     "visits": 9727215,
+     "assessments": 8852,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "301",
+      "lambda=1,c=1/20": "531/4",
+      "lambda=3,c=0": "301",
+      "lambda=3,c=1/20": "531/4",
+      "lambda=9,c=0": "301",
+      "lambda=9,c=1/20": "531/4"
+     }
+    },
+    "resolve_geometry": {
+     "tasks": 2220,
+     "commits": 1856,
+     "correct": 1856,
+     "false_claims": 0,
+     "abstentions": 364,
+     "commit_rate": 0.836036,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.762432,
+     "rmse": 0.933802,
+     "mean_width": 5.419251,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 1856,
+     "commits_assumptions_hold": 1856,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 1856,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 236,
+     "abstain_on_infeasible": 128,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 1856,
+     "selects": 3365,
+     "visits": 9727215,
+     "assessments": 10407,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "1856",
+      "lambda=1,c=1/20": "6751/4",
+      "lambda=3,c=0": "1856",
+      "lambda=3,c=1/20": "6751/4",
+      "lambda=9,c=0": "1856",
+      "lambda=9,c=1/20": "6751/4"
+     }
+    },
+    "resolve_utility": {
+     "tasks": 2220,
+     "commits": 1856,
+     "correct": 1856,
+     "false_claims": 0,
+     "abstentions": 364,
+     "commit_rate": 0.836036,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.762432,
+     "rmse": 0.933802,
+     "mean_width": 5.419251,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 1856,
+     "commits_assumptions_hold": 1856,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 1856,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 236,
+     "abstain_on_infeasible": 128,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 1856,
+     "selects": 3365,
+     "visits": 9727215,
+     "assessments": 10407,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "1856",
+      "lambda=1,c=1/20": "6751/4",
+      "lambda=3,c=0": "1856",
+      "lambda=3,c=1/20": "6751/4",
+      "lambda=9,c=0": "1856",
+      "lambda=9,c=1/20": "6751/4"
+     }
+    },
+    "resolve_oracle_allocation": {
+     "tasks": 2220,
+     "commits": 1856,
+     "correct": 1856,
+     "false_claims": 0,
+     "abstentions": 364,
+     "commit_rate": 0.836036,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.762432,
+     "rmse": 0.933802,
+     "mean_width": 5.004483,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 1856,
+     "commits_assumptions_hold": 1856,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 1856,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 236,
+     "abstain_on_infeasible": 128,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 1856,
+     "selects": 3365,
+     "visits": 9727215,
+     "assessments": 10407,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "1856",
+      "lambda=1,c=1/20": "6751/4",
+      "lambda=3,c=0": "1856",
+      "lambda=3,c=1/20": "6751/4",
+      "lambda=9,c=0": "1856",
+      "lambda=9,c=1/20": "6751/4"
+     }
+    },
+    "oracle": {
+     "tasks": 2220,
+     "commits": 2092,
+     "correct": 2091,
+     "false_claims": 1,
+     "abstentions": 128,
+     "commit_rate": 0.942342,
+     "false_claims_per_task": 0.00045,
+     "selective_risk": 0.000478,
+     "mean_abs_error": 0.771721,
+     "rmse": 0.946968,
+     "mean_width": 4.828658,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2092,
+     "commits_assumptions_hold": 2092,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 2092,
+     "false_among_justified": 1,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 0,
+     "abstain_on_infeasible": 128,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 2091,
+     "selects": 0,
+     "visits": 0,
+     "assessments": 0,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "2090",
+      "lambda=1,c=1/20": "2090",
+      "lambda=3,c=0": "2088",
+      "lambda=3,c=1/20": "2088",
+      "lambda=9,c=0": "2082",
+      "lambda=9,c=1/20": "2082"
+     }
+    }
+   },
+   "fault_world": {
+    "no_check": {
+     "tasks": 780,
+     "commits": 712,
+     "correct": 92,
+     "false_claims": 620,
+     "abstentions": 68,
+     "commit_rate": 0.912821,
+     "false_claims_per_task": 0.794872,
+     "selective_risk": 0.870787,
+     "mean_abs_error": 7.542598,
+     "rmse": 8.85308,
+     "mean_width": 4.992067,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 712,
+     "commits_assumptions_hold": 0,
+     "commits_assumptions_violated": 712,
+     "justified_commits": 0,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 620,
+     "abstain_on_feasible": 32,
+     "abstain_on_infeasible": 36,
+     "commit_on_infeasible": 46,
+     "supported_correct_legacy": 92,
+     "selects": 1158,
+     "visits": 3352405,
+     "assessments": 1454,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "-528",
+      "lambda=1,c=1/20": "-5859/10",
+      "lambda=3,c=0": "-1768",
+      "lambda=3,c=1/20": "-18259/10",
+      "lambda=9,c=0": "-5488",
+      "lambda=9,c=1/20": "-55459/10"
+     }
+    },
+    "check_abstain": {
+     "tasks": 780,
+     "commits": 261,
+     "correct": 85,
+     "false_claims": 176,
+     "abstentions": 519,
+     "commit_rate": 0.334615,
+     "false_claims_per_task": 0.225641,
+     "selective_risk": 0.67433,
+     "mean_abs_error": 3.752979,
+     "rmse": 4.309911,
+     "mean_width": 4.956728,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 261,
+     "commits_assumptions_hold": 0,
+     "commits_assumptions_violated": 261,
+     "justified_commits": 0,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 176,
+     "abstain_on_feasible": 447,
+     "abstain_on_infeasible": 72,
+     "commit_on_infeasible": 10,
+     "supported_correct_legacy": 85,
+     "selects": 1158,
+     "visits": 3352405,
+     "assessments": 2997,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "-91",
+      "lambda=1,c=1/20": "-1489/10",
+      "lambda=3,c=0": "-443",
+      "lambda=3,c=1/20": "-5009/10",
+      "lambda=9,c=0": "-1499",
+      "lambda=9,c=1/20": "-15569/10"
+     }
+    },
+    "resolve_union": {
+     "tasks": 780,
+     "commits": 175,
+     "correct": 74,
+     "false_claims": 101,
+     "abstentions": 605,
+     "commit_rate": 0.224359,
+     "false_claims_per_task": 0.129487,
+     "selective_risk": 0.577143,
+     "mean_abs_error": 3.416739,
+     "rmse": 3.910144,
+     "mean_width": 5.517615,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 175,
+     "commits_assumptions_hold": 0,
+     "commits_assumptions_violated": 175,
+     "justified_commits": 0,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 101,
+     "abstain_on_feasible": 523,
+     "abstain_on_infeasible": 82,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 74,
+     "selects": 1158,
+     "visits": 3352405,
+     "assessments": 3247,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "-27",
+      "lambda=1,c=1/20": "-849/10",
+      "lambda=3,c=0": "-229",
+      "lambda=3,c=1/20": "-2869/10",
+      "lambda=9,c=0": "-835",
+      "lambda=9,c=1/20": "-8929/10"
+     }
+    },
+    "resolve_infinite": {
+     "tasks": 780,
+     "commits": 175,
+     "correct": 74,
+     "false_claims": 101,
+     "abstentions": 605,
+     "commit_rate": 0.224359,
+     "false_claims_per_task": 0.129487,
+     "selective_risk": 0.577143,
+     "mean_abs_error": 3.416739,
+     "rmse": 3.910144,
+     "mean_width": 5.517615,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 175,
+     "commits_assumptions_hold": 0,
+     "commits_assumptions_violated": 175,
+     "justified_commits": 0,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 101,
+     "abstain_on_feasible": 523,
+     "abstain_on_infeasible": 82,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 74,
+     "selects": 1158,
+     "visits": 3352405,
+     "assessments": 3247,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "-27",
+      "lambda=1,c=1/20": "-849/10",
+      "lambda=3,c=0": "-229",
+      "lambda=3,c=1/20": "-2869/10",
+      "lambda=9,c=0": "-835",
+      "lambda=9,c=1/20": "-8929/10"
+     }
+    },
+    "resolve_equal": {
+     "tasks": 780,
+     "commits": 6,
+     "correct": 4,
+     "false_claims": 2,
+     "abstentions": 774,
+     "commit_rate": 0.007692,
+     "false_claims_per_task": 0.002564,
+     "selective_risk": 0.333333,
+     "mean_abs_error": 3.031944,
+     "rmse": 3.342447,
+     "mean_width": 5.606069,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 6,
+     "commits_assumptions_hold": 0,
+     "commits_assumptions_violated": 6,
+     "justified_commits": 0,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 2,
+     "abstain_on_feasible": 693,
+     "abstain_on_infeasible": 81,
+     "commit_on_infeasible": 1,
+     "supported_correct_legacy": 4,
+     "selects": 1158,
+     "visits": 3352405,
+     "assessments": 3078,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "2",
+      "lambda=1,c=1/20": "-559/10",
+      "lambda=3,c=0": "-2",
+      "lambda=3,c=1/20": "-599/10",
+      "lambda=9,c=0": "-14",
+      "lambda=9,c=1/20": "-719/10"
+     }
+    },
+    "resolve_geometry": {
+     "tasks": 780,
+     "commits": 344,
+     "correct": 198,
+     "false_claims": 146,
+     "abstentions": 436,
+     "commit_rate": 0.441026,
+     "false_claims_per_task": 0.187179,
+     "selective_risk": 0.424419,
+     "mean_abs_error": 2.807726,
+     "rmse": 3.598157,
+     "mean_width": 5.574659,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 344,
+     "commits_assumptions_hold": 97,
+     "commits_assumptions_violated": 247,
+     "justified_commits": 97,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 146,
+     "abstain_on_feasible": 360,
+     "abstain_on_infeasible": 76,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 198,
+     "selects": 1158,
+     "visits": 3352405,
+     "assessments": 3416,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "52",
+      "lambda=1,c=1/20": "-59/10",
+      "lambda=3,c=0": "-240",
+      "lambda=3,c=1/20": "-2979/10",
+      "lambda=9,c=0": "-1116",
+      "lambda=9,c=1/20": "-11739/10"
+     }
+    },
+    "resolve_utility": {
+     "tasks": 780,
+     "commits": 344,
+     "correct": 198,
+     "false_claims": 146,
+     "abstentions": 436,
+     "commit_rate": 0.441026,
+     "false_claims_per_task": 0.187179,
+     "selective_risk": 0.424419,
+     "mean_abs_error": 2.807726,
+     "rmse": 3.598157,
+     "mean_width": 5.574659,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 344,
+     "commits_assumptions_hold": 97,
+     "commits_assumptions_violated": 247,
+     "justified_commits": 97,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 146,
+     "abstain_on_feasible": 360,
+     "abstain_on_infeasible": 76,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 198,
+     "selects": 1158,
+     "visits": 3352405,
+     "assessments": 3416,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "52",
+      "lambda=1,c=1/20": "-59/10",
+      "lambda=3,c=0": "-240",
+      "lambda=3,c=1/20": "-2979/10",
+      "lambda=9,c=0": "-1116",
+      "lambda=9,c=1/20": "-11739/10"
+     }
+    },
+    "resolve_oracle_allocation": {
+     "tasks": 780,
+     "commits": 538,
+     "correct": 378,
+     "false_claims": 160,
+     "abstentions": 242,
+     "commit_rate": 0.689744,
+     "false_claims_per_task": 0.205128,
+     "selective_risk": 0.297398,
+     "mean_abs_error": 2.093094,
+     "rmse": 2.939349,
+     "mean_width": 4.984192,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 538,
+     "commits_assumptions_hold": 291,
+     "commits_assumptions_violated": 247,
+     "justified_commits": 291,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 160,
+     "abstain_on_feasible": 166,
+     "abstain_on_infeasible": 76,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 378,
+     "selects": 1158,
+     "visits": 3352405,
+     "assessments": 3610,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "218",
+      "lambda=1,c=1/20": "1601/10",
+      "lambda=3,c=0": "-102",
+      "lambda=3,c=1/20": "-1599/10",
+      "lambda=9,c=0": "-1062",
+      "lambda=9,c=1/20": "-11199/10"
+     }
+    },
+    "oracle": {
+     "tasks": 780,
+     "commits": 698,
+     "correct": 697,
+     "false_claims": 1,
+     "abstentions": 82,
+     "commit_rate": 0.894872,
+     "false_claims_per_task": 0.001282,
+     "selective_risk": 0.001433,
+     "mean_abs_error": 0.780006,
+     "rmse": 0.95249,
+     "mean_width": 4.718268,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 698,
+     "commits_assumptions_hold": 698,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 698,
+     "false_among_justified": 1,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 0,
+     "abstain_on_infeasible": 82,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 697,
+     "selects": 0,
+     "visits": 0,
+     "assessments": 0,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "696",
+      "lambda=1,c=1/20": "696",
+      "lambda=3,c=0": "694",
+      "lambda=3,c=1/20": "694",
+      "lambda=9,c=0": "688",
+      "lambda=9,c=1/20": "688"
+     }
+    }
+   },
+   "family": {
+    "tasks": 3000,
+    "blocked": 143,
+    "with_family": 2857,
+    "family_size": {
+     "4": 1243,
+     "5": 1023,
+     "1": 591
+    },
+    "resolution": {
+     "no_revocation": 2389,
+     "unresolved": 132,
+     "revoked": 336
+    },
+    "checks": {
+     "union_parity": 2857
+    },
+    "rules": {
+     "INFINITE_SCHEDULE": {
+      "value_blind": 2857,
+      "replay_ok": 2857,
+      "within_budget": 2857,
+      "member_statuses": {
+       "ALLOCATED": 10668,
+       "INADMISSIBLE_AT_ANY_ALLOCATION": 10
+      },
+      "mean_share_of_all_sources_member": 0.6058
+     },
+     "EQUAL": {
+      "value_blind": 2857,
+      "replay_ok": 2857,
+      "within_budget": 2857,
+      "member_statuses": {
+       "ALLOCATED": 10668,
+       "INADMISSIBLE_AT_ANY_ALLOCATION": 10
+      },
+      "mean_share_of_all_sources_member": 0.3837
+     },
+     "GEOMETRY": {
+      "value_blind": 2857,
+      "replay_ok": 2857,
+      "within_budget": 2857,
+      "member_statuses": {
+       "ALLOCATED": 3711,
+       "BUDGET_EXHAUSTED": 6957,
+       "INADMISSIBLE_AT_ANY_ALLOCATION": 10
+      },
+      "mean_share_of_all_sources_member": 0.6798
+     },
+     "UTILITY": {
+      "value_blind": 2857,
+      "replay_ok": 2857,
+      "within_budget": 2857,
+      "member_statuses": {
+       "ALLOCATED": 3711,
+       "INADMISSIBLE_AT_ANY_ALLOCATION": 10,
+       "NOT_CHOSEN_BY_UTILITY": 6957
+      },
+      "mean_share_of_all_sources_member": 0.6798
+     }
+    },
+    "feasible_whole_family": 342
+   },
+   "ms_per_task_variants_mean_over_seeds": 47.367,
+   "paired": {
+    "check_abstain->no_check": {
+     "correct": {
+      "mean_per_task": 0.002333,
+      "ci95_seed_bootstrap": [
+       0.001,
+       0.003667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 7,
+      "tasks_with_decrease": 0
+     },
+     "false_claims": {
+      "mean_per_task": 0.148,
+      "ci95_seed_bootstrap": [
+       0.138,
+       0.159
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 444,
+      "tasks_with_decrease": 0
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.150333,
+      "ci95_seed_bootstrap": [
+       0.14,
+       0.161667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 451,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": -0.441667,
+      "ci95_seed_bootstrap": [
+       -0.474,
+       -0.412
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 7,
+      "tasks_with_decrease": 444
+     }
+    },
+    "check_abstain->resolve_union": {
+     "correct": {
+      "mean_per_task": -0.224333,
+      "ci95_seed_bootstrap": [
+       -0.235667,
+       -0.212667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 16,
+      "tasks_with_decrease": 689
+     },
+     "false_claims": {
+      "mean_per_task": -0.025333,
+      "ci95_seed_bootstrap": [
+       -0.032667,
+       -0.018667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 76
+     },
+     "unjustified_commits": {
+      "mean_per_task": -0.028667,
+      "ci95_seed_bootstrap": [
+       -0.036,
+       -0.022333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 86
+     },
+     "utility_lambda3": {
+      "mean_per_task": -0.148333,
+      "ci95_seed_bootstrap": [
+       -0.172667,
+       -0.119333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 76,
+      "tasks_with_decrease": 689
+     }
+    },
+    "check_abstain->resolve_infinite": {
+     "correct": {
+      "mean_per_task": -0.224333,
+      "ci95_seed_bootstrap": [
+       -0.235667,
+       -0.212667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 16,
+      "tasks_with_decrease": 689
+     },
+     "false_claims": {
+      "mean_per_task": -0.025333,
+      "ci95_seed_bootstrap": [
+       -0.032667,
+       -0.018667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 76
+     },
+     "unjustified_commits": {
+      "mean_per_task": -0.028667,
+      "ci95_seed_bootstrap": [
+       -0.036,
+       -0.022333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 86
+     },
+     "utility_lambda3": {
+      "mean_per_task": -0.148333,
+      "ci95_seed_bootstrap": [
+       -0.172667,
+       -0.119333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 76,
+      "tasks_with_decrease": 689
+     }
+    },
+    "check_abstain->resolve_equal": {
+     "correct": {
+      "mean_per_task": -0.593333,
+      "ci95_seed_bootstrap": [
+       -0.617667,
+       -0.570333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 1780
+     },
+     "false_claims": {
+      "mean_per_task": -0.058333,
+      "ci95_seed_bootstrap": [
+       -0.067333,
+       -0.049667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 175
+     },
+     "unjustified_commits": {
+      "mean_per_task": -0.085,
+      "ci95_seed_bootstrap": [
+       -0.095333,
+       -0.075333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 255
+     },
+     "utility_lambda3": {
+      "mean_per_task": -0.418333,
+      "ci95_seed_bootstrap": [
+       -0.461667,
+       -0.374333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 175,
+      "tasks_with_decrease": 1780
+     }
+    },
+    "check_abstain->resolve_geometry": {
+     "correct": {
+      "mean_per_task": -0.010333,
+      "ci95_seed_bootstrap": [
+       -0.024,
+       0.002667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 116,
+      "tasks_with_decrease": 147
+     },
+     "false_claims": {
+      "mean_per_task": -0.010333,
+      "ci95_seed_bootstrap": [
+       -0.014333,
+       -0.006667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 31
+     },
+     "unjustified_commits": {
+      "mean_per_task": -0.004667,
+      "ci95_seed_bootstrap": [
+       -0.006667,
+       -0.002667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 14
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.020667,
+      "ci95_seed_bootstrap": [
+       0.001,
+       0.040667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 128,
+      "tasks_with_decrease": 147
+     }
+    },
+    "check_abstain->resolve_utility": {
+     "correct": {
+      "mean_per_task": -0.010333,
+      "ci95_seed_bootstrap": [
+       -0.024,
+       0.002667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 116,
+      "tasks_with_decrease": 147
+     },
+     "false_claims": {
+      "mean_per_task": -0.010333,
+      "ci95_seed_bootstrap": [
+       -0.014333,
+       -0.006667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 31
+     },
+     "unjustified_commits": {
+      "mean_per_task": -0.004667,
+      "ci95_seed_bootstrap": [
+       -0.006667,
+       -0.002667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 14
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.020667,
+      "ci95_seed_bootstrap": [
+       0.001,
+       0.040667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 128,
+      "tasks_with_decrease": 147
+     }
+    },
+    "check_abstain->resolve_oracle_allocation": {
+     "correct": {
+      "mean_per_task": 0.049667,
+      "ci95_seed_bootstrap": [
+       0.036333,
+       0.063
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 296,
+      "tasks_with_decrease": 147
+     },
+     "false_claims": {
+      "mean_per_task": -0.005667,
+      "ci95_seed_bootstrap": [
+       -0.008667,
+       -0.002667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 17
+     },
+     "unjustified_commits": {
+      "mean_per_task": -0.004667,
+      "ci95_seed_bootstrap": [
+       -0.006667,
+       -0.002667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 14
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.066667,
+      "ci95_seed_bootstrap": [
+       0.049667,
+       0.084
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 308,
+      "tasks_with_decrease": 147
+     }
+    },
+    "resolve_union->no_check": {
+     "correct": {
+      "mean_per_task": 0.226667,
+      "ci95_seed_bootstrap": [
+       0.215,
+       0.238
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 696,
+      "tasks_with_decrease": 16
+     },
+     "false_claims": {
+      "mean_per_task": 0.173333,
+      "ci95_seed_bootstrap": [
+       0.158333,
+       0.189
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 520,
+      "tasks_with_decrease": 0
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.179,
+      "ci95_seed_bootstrap": [
+       0.165,
+       0.194
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 537,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": -0.293333,
+      "ci95_seed_bootstrap": [
+       -0.348,
+       -0.243667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 696,
+      "tasks_with_decrease": 520
+     }
+    },
+    "resolve_union->check_abstain": {
+     "correct": {
+      "mean_per_task": 0.224333,
+      "ci95_seed_bootstrap": [
+       0.212667,
+       0.235667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 689,
+      "tasks_with_decrease": 16
+     },
+     "false_claims": {
+      "mean_per_task": 0.025333,
+      "ci95_seed_bootstrap": [
+       0.019,
+       0.032667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 76,
+      "tasks_with_decrease": 0
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.028667,
+      "ci95_seed_bootstrap": [
+       0.022333,
+       0.036
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 86,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.148333,
+      "ci95_seed_bootstrap": [
+       0.119667,
+       0.172667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 689,
+      "tasks_with_decrease": 76
+     }
+    },
+    "resolve_union->resolve_infinite": {
+     "correct": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     },
+     "false_claims": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     }
+    },
+    "resolve_union->resolve_equal": {
+     "correct": {
+      "mean_per_task": -0.369,
+      "ci95_seed_bootstrap": [
+       -0.392667,
+       -0.347667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 143,
+      "tasks_with_decrease": 1250
+     },
+     "false_claims": {
+      "mean_per_task": -0.033,
+      "ci95_seed_bootstrap": [
+       -0.037667,
+       -0.028333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 1,
+      "tasks_with_decrease": 100
+     },
+     "unjustified_commits": {
+      "mean_per_task": -0.056333,
+      "ci95_seed_bootstrap": [
+       -0.064,
+       -0.048667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 4,
+      "tasks_with_decrease": 173
+     },
+     "utility_lambda3": {
+      "mean_per_task": -0.27,
+      "ci95_seed_bootstrap": [
+       -0.297667,
+       -0.243
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 243,
+      "tasks_with_decrease": 1251
+     }
+    },
+    "resolve_union->resolve_geometry": {
+     "correct": {
+      "mean_per_task": 0.214,
+      "ci95_seed_bootstrap": [
+       0.198333,
+       0.229667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 645,
+      "tasks_with_decrease": 3
+     },
+     "false_claims": {
+      "mean_per_task": 0.015,
+      "ci95_seed_bootstrap": [
+       0.010667,
+       0.02
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 50,
+      "tasks_with_decrease": 5
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.024,
+      "ci95_seed_bootstrap": [
+       0.018333,
+       0.030333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 72,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.169,
+      "ci95_seed_bootstrap": [
+       0.148,
+       0.19
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 645,
+      "tasks_with_decrease": 50
+     }
+    },
+    "resolve_union->resolve_utility": {
+     "correct": {
+      "mean_per_task": 0.214,
+      "ci95_seed_bootstrap": [
+       0.198333,
+       0.229667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 645,
+      "tasks_with_decrease": 3
+     },
+     "false_claims": {
+      "mean_per_task": 0.015,
+      "ci95_seed_bootstrap": [
+       0.010667,
+       0.02
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 50,
+      "tasks_with_decrease": 5
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.024,
+      "ci95_seed_bootstrap": [
+       0.018333,
+       0.030333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 72,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.169,
+      "ci95_seed_bootstrap": [
+       0.148,
+       0.19
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 645,
+      "tasks_with_decrease": 50
+     }
+    },
+    "resolve_union->resolve_oracle_allocation": {
+     "correct": {
+      "mean_per_task": 0.274,
+      "ci95_seed_bootstrap": [
+       0.259667,
+       0.288
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 834,
+      "tasks_with_decrease": 12
+     },
+     "false_claims": {
+      "mean_per_task": 0.019667,
+      "ci95_seed_bootstrap": [
+       0.015,
+       0.025
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 59,
+      "tasks_with_decrease": 0
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.024,
+      "ci95_seed_bootstrap": [
+       0.018333,
+       0.030333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 72,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.215,
+      "ci95_seed_bootstrap": [
+       0.195333,
+       0.234333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 834,
+      "tasks_with_decrease": 59
+     }
+    }
+   }
+  },
+  {
+   "u_max": 6,
+   "tasks": 3000,
+   "feasible": 2986,
+   "policies": {
+    "no_check": {
+     "tasks": 3000,
+     "commits": 2857,
+     "correct": 2213,
+     "false_claims": 644,
+     "abstentions": 143,
+     "commit_rate": 0.952333,
+     "false_claims_per_task": 0.214667,
+     "selective_risk": 0.225411,
+     "mean_abs_error": 2.57811,
+     "rmse": 4.703824,
+     "mean_width": 4.96465,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2857,
+     "commits_assumptions_hold": 2115,
+     "commits_assumptions_violated": 742,
+     "justified_commits": 2115,
+     "false_among_justified": 1,
+     "false_with_faulty_source_used": 643,
+     "abstain_on_feasible": 135,
+     "abstain_on_infeasible": 8,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 2213,
+     "selects": 4523,
+     "visits": 13079620,
+     "assessments": 5714,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "1569",
+      "lambda=1,c=1/20": "26857/20",
+      "lambda=3,c=0": "281",
+      "lambda=3,c=1/20": "1097/20",
+      "lambda=9,c=0": "-3583",
+      "lambda=9,c=1/20": "-76183/20"
+     }
+    },
+    "check_abstain": {
+     "tasks": 3000,
+     "commits": 2389,
+     "correct": 2205,
+     "false_claims": 184,
+     "abstentions": 611,
+     "commit_rate": 0.796333,
+     "false_claims_per_task": 0.061333,
+     "selective_risk": 0.07702,
+     "mean_abs_error": 1.143227,
+     "rmse": 1.814701,
+     "mean_width": 4.944907,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2389,
+     "commits_assumptions_hold": 2115,
+     "commits_assumptions_violated": 274,
+     "justified_commits": 2115,
+     "false_among_justified": 1,
+     "false_with_faulty_source_used": 183,
+     "abstain_on_feasible": 603,
+     "abstain_on_infeasible": 8,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 2205,
+     "selects": 4523,
+     "visits": 13079620,
+     "assessments": 13676,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "2021",
+      "lambda=1,c=1/20": "35897/20",
+      "lambda=3,c=0": "1653",
+      "lambda=3,c=1/20": "28537/20",
+      "lambda=9,c=0": "549",
+      "lambda=9,c=1/20": "6457/20"
+     }
+    },
+    "resolve_union": {
+     "tasks": 3000,
+     "commits": 2614,
+     "correct": 2451,
+     "false_claims": 163,
+     "abstentions": 386,
+     "commit_rate": 0.871333,
+     "false_claims_per_task": 0.054333,
+     "selective_risk": 0.062357,
+     "mean_abs_error": 1.109901,
+     "rmse": 1.756931,
+     "mean_width": 6.260991,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2614,
+     "commits_assumptions_hold": 2340,
+     "commits_assumptions_violated": 274,
+     "justified_commits": 2340,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 163,
+     "abstain_on_feasible": 378,
+     "abstain_on_infeasible": 8,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 2451,
+     "selects": 4523,
+     "visits": 13079620,
+     "assessments": 14237,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "2288",
+      "lambda=1,c=1/20": "41237/20",
+      "lambda=3,c=0": "1962",
+      "lambda=3,c=1/20": "34717/20",
+      "lambda=9,c=0": "984",
+      "lambda=9,c=1/20": "15157/20"
+     }
+    },
+    "resolve_infinite": {
+     "tasks": 3000,
+     "commits": 2614,
+     "correct": 2451,
+     "false_claims": 163,
+     "abstentions": 386,
+     "commit_rate": 0.871333,
+     "false_claims_per_task": 0.054333,
+     "selective_risk": 0.062357,
+     "mean_abs_error": 1.109901,
+     "rmse": 1.756931,
+     "mean_width": 6.260991,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2614,
+     "commits_assumptions_hold": 2340,
+     "commits_assumptions_violated": 274,
+     "justified_commits": 2340,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 163,
+     "abstain_on_feasible": 378,
+     "abstain_on_infeasible": 8,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 2451,
+     "selects": 4523,
+     "visits": 13079620,
+     "assessments": 14237,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "2288",
+      "lambda=1,c=1/20": "41237/20",
+      "lambda=3,c=0": "1962",
+      "lambda=3,c=1/20": "34717/20",
+      "lambda=9,c=0": "984",
+      "lambda=9,c=1/20": "15157/20"
+     }
+    },
+    "resolve_equal": {
+     "tasks": 3000,
+     "commits": 2722,
+     "correct": 2595,
+     "false_claims": 127,
+     "abstentions": 278,
+     "commit_rate": 0.907333,
+     "false_claims_per_task": 0.042333,
+     "selective_risk": 0.046657,
+     "mean_abs_error": 1.099428,
+     "rmse": 1.733404,
+     "mean_width": 7.243545,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2722,
+     "commits_assumptions_hold": 2448,
+     "commits_assumptions_violated": 274,
+     "justified_commits": 2448,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 127,
+     "abstain_on_feasible": 270,
+     "abstain_on_infeasible": 8,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 2595,
+     "selects": 4523,
+     "visits": 13079620,
+     "assessments": 14345,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "2468",
+      "lambda=1,c=1/20": "44837/20",
+      "lambda=3,c=0": "2214",
+      "lambda=3,c=1/20": "39757/20",
+      "lambda=9,c=0": "1452",
+      "lambda=9,c=1/20": "24517/20"
+     }
+    },
+    "resolve_geometry": {
+     "tasks": 3000,
+     "commits": 2725,
+     "correct": 2615,
+     "false_claims": 110,
+     "abstentions": 275,
+     "commit_rate": 0.908333,
+     "false_claims_per_task": 0.036667,
+     "selective_risk": 0.040367,
+     "mean_abs_error": 1.098401,
+     "rmse": 1.732477,
+     "mean_width": 7.73336,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2725,
+     "commits_assumptions_hold": 2451,
+     "commits_assumptions_violated": 274,
+     "justified_commits": 2451,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 110,
+     "abstain_on_feasible": 267,
+     "abstain_on_infeasible": 8,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 2615,
+     "selects": 4523,
+     "visits": 13079620,
+     "assessments": 14348,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "2505",
+      "lambda=1,c=1/20": "45577/20",
+      "lambda=3,c=0": "2285",
+      "lambda=3,c=1/20": "41177/20",
+      "lambda=9,c=0": "1625",
+      "lambda=9,c=1/20": "27977/20"
+     }
+    },
+    "resolve_utility": {
+     "tasks": 3000,
+     "commits": 2725,
+     "correct": 2615,
+     "false_claims": 110,
+     "abstentions": 275,
+     "commit_rate": 0.908333,
+     "false_claims_per_task": 0.036667,
+     "selective_risk": 0.040367,
+     "mean_abs_error": 1.098401,
+     "rmse": 1.732477,
+     "mean_width": 7.73336,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2725,
+     "commits_assumptions_hold": 2451,
+     "commits_assumptions_violated": 274,
+     "justified_commits": 2451,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 110,
+     "abstain_on_feasible": 267,
+     "abstain_on_infeasible": 8,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 2615,
+     "selects": 4523,
+     "visits": 13079620,
+     "assessments": 14348,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "2505",
+      "lambda=1,c=1/20": "45577/20",
+      "lambda=3,c=0": "2285",
+      "lambda=3,c=1/20": "41177/20",
+      "lambda=9,c=0": "1625",
+      "lambda=9,c=1/20": "27977/20"
+     }
+    },
+    "resolve_oracle_allocation": {
+     "tasks": 3000,
+     "commits": 2725,
+     "correct": 2546,
+     "false_claims": 179,
+     "abstentions": 275,
+     "commit_rate": 0.908333,
+     "false_claims_per_task": 0.059667,
+     "selective_risk": 0.065688,
+     "mean_abs_error": 1.098401,
+     "rmse": 1.732477,
+     "mean_width": 5.190976,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2725,
+     "commits_assumptions_hold": 2451,
+     "commits_assumptions_violated": 274,
+     "justified_commits": 2451,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 179,
+     "abstain_on_feasible": 267,
+     "abstain_on_infeasible": 8,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 2546,
+     "selects": 4523,
+     "visits": 13079620,
+     "assessments": 14348,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "2367",
+      "lambda=1,c=1/20": "42817/20",
+      "lambda=3,c=0": "2009",
+      "lambda=3,c=1/20": "35657/20",
+      "lambda=9,c=0": "935",
+      "lambda=9,c=1/20": "14177/20"
+     }
+    },
+    "oracle": {
+     "tasks": 3000,
+     "commits": 2986,
+     "correct": 2984,
+     "false_claims": 2,
+     "abstentions": 14,
+     "commit_rate": 0.995333,
+     "false_claims_per_task": 0.000667,
+     "selective_risk": 0.00067,
+     "mean_abs_error": 0.796754,
+     "rmse": 0.97964,
+     "mean_width": 4.935889,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2986,
+     "commits_assumptions_hold": 2986,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 2986,
+     "false_among_justified": 2,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 0,
+     "abstain_on_infeasible": 14,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 2984,
+     "selects": 0,
+     "visits": 0,
+     "assessments": 0,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "2982",
+      "lambda=1,c=1/20": "2982",
+      "lambda=3,c=0": "2978",
+      "lambda=3,c=1/20": "2978",
+      "lambda=9,c=0": "2966",
+      "lambda=9,c=1/20": "2966"
+     }
+    }
+   },
+   "after_revocation": {
+    "no_check": {
+     "tasks": 0,
+     "commits": 0,
+     "correct": 0,
+     "false_claims": 0,
+     "abstentions": 0,
+     "commit_rate": null,
+     "false_claims_per_task": null,
+     "selective_risk": null,
+     "mean_abs_error": null,
+     "rmse": null,
+     "mean_width": null,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 0,
+     "commits_assumptions_hold": 0,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 0,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 0,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 0,
+     "selects": 0,
+     "visits": 0,
+     "assessments": 0,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "0",
+      "lambda=1,c=1/20": "0",
+      "lambda=3,c=0": "0",
+      "lambda=3,c=1/20": "0",
+      "lambda=9,c=0": "0",
+      "lambda=9,c=1/20": "0"
+     }
+    },
+    "check_abstain": {
+     "tasks": 0,
+     "commits": 0,
+     "correct": 0,
+     "false_claims": 0,
+     "abstentions": 0,
+     "commit_rate": null,
+     "false_claims_per_task": null,
+     "selective_risk": null,
+     "mean_abs_error": null,
+     "rmse": null,
+     "mean_width": null,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 0,
+     "commits_assumptions_hold": 0,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 0,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 0,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 0,
+     "selects": 0,
+     "visits": 0,
+     "assessments": 0,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "0",
+      "lambda=1,c=1/20": "0",
+      "lambda=3,c=0": "0",
+      "lambda=3,c=1/20": "0",
+      "lambda=9,c=0": "0",
+      "lambda=9,c=1/20": "0"
+     }
+    },
+    "resolve_union": {
+     "tasks": 336,
+     "commits": 225,
+     "correct": 225,
+     "false_claims": 0,
+     "abstentions": 111,
+     "commit_rate": 0.669643,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.756047,
+     "rmse": 0.94658,
+     "mean_width": 9.879051,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 225,
+     "commits_assumptions_hold": 225,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 225,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 111,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 225,
+     "selects": 491,
+     "visits": 1422458,
+     "assessments": 1732,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "225",
+      "lambda=1,c=1/20": "4009/20",
+      "lambda=3,c=0": "225",
+      "lambda=3,c=1/20": "4009/20",
+      "lambda=9,c=0": "225",
+      "lambda=9,c=1/20": "4009/20"
+     }
+    },
+    "resolve_infinite": {
+     "tasks": 336,
+     "commits": 225,
+     "correct": 225,
+     "false_claims": 0,
+     "abstentions": 111,
+     "commit_rate": 0.669643,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.756047,
+     "rmse": 0.94658,
+     "mean_width": 9.879051,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 225,
+     "commits_assumptions_hold": 225,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 225,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 111,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 225,
+     "selects": 491,
+     "visits": 1422458,
+     "assessments": 1732,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "225",
+      "lambda=1,c=1/20": "4009/20",
+      "lambda=3,c=0": "225",
+      "lambda=3,c=1/20": "4009/20",
+      "lambda=9,c=0": "225",
+      "lambda=9,c=1/20": "4009/20"
+     }
+    },
+    "resolve_equal": {
+     "tasks": 336,
+     "commits": 333,
+     "correct": 333,
+     "false_claims": 0,
+     "abstentions": 3,
+     "commit_rate": 0.991071,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.785207,
+     "rmse": 0.967119,
+     "mean_width": 8.196893,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 333,
+     "commits_assumptions_hold": 333,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 333,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 3,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 333,
+     "selects": 491,
+     "visits": 1422458,
+     "assessments": 1840,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "333",
+      "lambda=1,c=1/20": "6169/20",
+      "lambda=3,c=0": "333",
+      "lambda=3,c=1/20": "6169/20",
+      "lambda=9,c=0": "333",
+      "lambda=9,c=1/20": "6169/20"
+     }
+    },
+    "resolve_geometry": {
+     "tasks": 336,
+     "commits": 336,
+     "correct": 336,
+     "false_claims": 0,
+     "abstentions": 0,
+     "commit_rate": 1.0,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.779684,
+     "rmse": 0.963178,
+     "mean_width": 7.868027,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 336,
+     "commits_assumptions_hold": 336,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 336,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 0,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 336,
+     "selects": 491,
+     "visits": 1422458,
+     "assessments": 1843,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "336",
+      "lambda=1,c=1/20": "6229/20",
+      "lambda=3,c=0": "336",
+      "lambda=3,c=1/20": "6229/20",
+      "lambda=9,c=0": "336",
+      "lambda=9,c=1/20": "6229/20"
+     }
+    },
+    "resolve_utility": {
+     "tasks": 336,
+     "commits": 336,
+     "correct": 336,
+     "false_claims": 0,
+     "abstentions": 0,
+     "commit_rate": 1.0,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.779684,
+     "rmse": 0.963178,
+     "mean_width": 7.868027,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 336,
+     "commits_assumptions_hold": 336,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 336,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 0,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 336,
+     "selects": 491,
+     "visits": 1422458,
+     "assessments": 1843,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "336",
+      "lambda=1,c=1/20": "6229/20",
+      "lambda=3,c=0": "336",
+      "lambda=3,c=1/20": "6229/20",
+      "lambda=9,c=0": "336",
+      "lambda=9,c=1/20": "6229/20"
+     }
+    },
+    "resolve_oracle_allocation": {
+     "tasks": 336,
+     "commits": 336,
+     "correct": 336,
+     "false_claims": 0,
+     "abstentions": 0,
+     "commit_rate": 1.0,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.779684,
+     "rmse": 0.963178,
+     "mean_width": 5.054384,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 336,
+     "commits_assumptions_hold": 336,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 336,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 0,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 336,
+     "selects": 491,
+     "visits": 1422458,
+     "assessments": 1843,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "336",
+      "lambda=1,c=1/20": "6229/20",
+      "lambda=3,c=0": "336",
+      "lambda=3,c=1/20": "6229/20",
+      "lambda=9,c=0": "336",
+      "lambda=9,c=1/20": "6229/20"
+     }
+    },
+    "oracle": null
+   },
+   "honest_world": {
+    "no_check": {
+     "tasks": 2220,
+     "commits": 2115,
+     "correct": 2114,
+     "false_claims": 1,
+     "abstentions": 105,
+     "commit_rate": 0.952703,
+     "false_claims_per_task": 0.00045,
+     "selective_risk": 0.000473,
+     "mean_abs_error": 0.790847,
+     "rmse": 0.970496,
+     "mean_width": 4.933289,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2115,
+     "commits_assumptions_hold": 2115,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 2115,
+     "false_among_justified": 1,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 97,
+     "abstain_on_infeasible": 8,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 2114,
+     "selects": 3365,
+     "visits": 9727215,
+     "assessments": 4230,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "2113",
+      "lambda=1,c=1/20": "7779/4",
+      "lambda=3,c=0": "2111",
+      "lambda=3,c=1/20": "7771/4",
+      "lambda=9,c=0": "2105",
+      "lambda=9,c=1/20": "7747/4"
+     }
+    },
+    "check_abstain": {
+     "tasks": 2220,
+     "commits": 2115,
+     "correct": 2114,
+     "false_claims": 1,
+     "abstentions": 105,
+     "commit_rate": 0.952703,
+     "false_claims_per_task": 0.00045,
+     "selective_risk": 0.000473,
+     "mean_abs_error": 0.790847,
+     "rmse": 0.970496,
+     "mean_width": 4.933289,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2115,
+     "commits_assumptions_hold": 2115,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 2115,
+     "false_among_justified": 1,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 97,
+     "abstain_on_infeasible": 8,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 2114,
+     "selects": 3365,
+     "visits": 9727215,
+     "assessments": 10666,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "2113",
+      "lambda=1,c=1/20": "7779/4",
+      "lambda=3,c=0": "2111",
+      "lambda=3,c=1/20": "7771/4",
+      "lambda=9,c=0": "2105",
+      "lambda=9,c=1/20": "7747/4"
+     }
+    },
+    "resolve_union": {
+     "tasks": 2220,
+     "commits": 2115,
+     "correct": 2115,
+     "false_claims": 0,
+     "abstentions": 105,
+     "commit_rate": 0.952703,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.790847,
+     "rmse": 0.970496,
+     "mean_width": 5.920864,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2115,
+     "commits_assumptions_hold": 2115,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 2115,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 97,
+     "abstain_on_infeasible": 8,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 2115,
+     "selects": 3365,
+     "visits": 9727215,
+     "assessments": 10666,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "2115",
+      "lambda=1,c=1/20": "7787/4",
+      "lambda=3,c=0": "2115",
+      "lambda=3,c=1/20": "7787/4",
+      "lambda=9,c=0": "2115",
+      "lambda=9,c=1/20": "7787/4"
+     }
+    },
+    "resolve_infinite": {
+     "tasks": 2220,
+     "commits": 2115,
+     "correct": 2115,
+     "false_claims": 0,
+     "abstentions": 105,
+     "commit_rate": 0.952703,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.790847,
+     "rmse": 0.970496,
+     "mean_width": 5.920864,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2115,
+     "commits_assumptions_hold": 2115,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 2115,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 97,
+     "abstain_on_infeasible": 8,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 2115,
+     "selects": 3365,
+     "visits": 9727215,
+     "assessments": 10666,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "2115",
+      "lambda=1,c=1/20": "7787/4",
+      "lambda=3,c=0": "2115",
+      "lambda=3,c=1/20": "7787/4",
+      "lambda=9,c=0": "2115",
+      "lambda=9,c=1/20": "7787/4"
+     }
+    },
+    "resolve_equal": {
+     "tasks": 2220,
+     "commits": 2115,
+     "correct": 2115,
+     "false_claims": 0,
+     "abstentions": 105,
+     "commit_rate": 0.952703,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.790847,
+     "rmse": 0.970496,
+     "mean_width": 7.055052,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2115,
+     "commits_assumptions_hold": 2115,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 2115,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 97,
+     "abstain_on_infeasible": 8,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 2115,
+     "selects": 3365,
+     "visits": 9727215,
+     "assessments": 10666,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "2115",
+      "lambda=1,c=1/20": "7787/4",
+      "lambda=3,c=0": "2115",
+      "lambda=3,c=1/20": "7787/4",
+      "lambda=9,c=0": "2115",
+      "lambda=9,c=1/20": "7787/4"
+     }
+    },
+    "resolve_geometry": {
+     "tasks": 2220,
+     "commits": 2115,
+     "correct": 2115,
+     "false_claims": 0,
+     "abstentions": 105,
+     "commit_rate": 0.952703,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.790847,
+     "rmse": 0.970496,
+     "mean_width": 7.649088,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2115,
+     "commits_assumptions_hold": 2115,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 2115,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 97,
+     "abstain_on_infeasible": 8,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 2115,
+     "selects": 3365,
+     "visits": 9727215,
+     "assessments": 10666,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "2115",
+      "lambda=1,c=1/20": "7787/4",
+      "lambda=3,c=0": "2115",
+      "lambda=3,c=1/20": "7787/4",
+      "lambda=9,c=0": "2115",
+      "lambda=9,c=1/20": "7787/4"
+     }
+    },
+    "resolve_utility": {
+     "tasks": 2220,
+     "commits": 2115,
+     "correct": 2115,
+     "false_claims": 0,
+     "abstentions": 105,
+     "commit_rate": 0.952703,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.790847,
+     "rmse": 0.970496,
+     "mean_width": 7.649088,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2115,
+     "commits_assumptions_hold": 2115,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 2115,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 97,
+     "abstain_on_infeasible": 8,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 2115,
+     "selects": 3365,
+     "visits": 9727215,
+     "assessments": 10666,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "2115",
+      "lambda=1,c=1/20": "7787/4",
+      "lambda=3,c=0": "2115",
+      "lambda=3,c=1/20": "7787/4",
+      "lambda=9,c=0": "2115",
+      "lambda=9,c=1/20": "7787/4"
+     }
+    },
+    "resolve_oracle_allocation": {
+     "tasks": 2220,
+     "commits": 2115,
+     "correct": 2115,
+     "false_claims": 0,
+     "abstentions": 105,
+     "commit_rate": 0.952703,
+     "false_claims_per_task": 0.0,
+     "selective_risk": 0.0,
+     "mean_abs_error": 0.790847,
+     "rmse": 0.970496,
+     "mean_width": 5.2019,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2115,
+     "commits_assumptions_hold": 2115,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 2115,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 97,
+     "abstain_on_infeasible": 8,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 2115,
+     "selects": 3365,
+     "visits": 9727215,
+     "assessments": 10666,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "2115",
+      "lambda=1,c=1/20": "7787/4",
+      "lambda=3,c=0": "2115",
+      "lambda=3,c=1/20": "7787/4",
+      "lambda=9,c=0": "2115",
+      "lambda=9,c=1/20": "7787/4"
+     }
+    },
+    "oracle": {
+     "tasks": 2220,
+     "commits": 2212,
+     "correct": 2211,
+     "false_claims": 1,
+     "abstentions": 8,
+     "commit_rate": 0.996396,
+     "false_claims_per_task": 0.00045,
+     "selective_risk": 0.000452,
+     "mean_abs_error": 0.78845,
+     "rmse": 0.969301,
+     "mean_width": 4.934151,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 2212,
+     "commits_assumptions_hold": 2212,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 2212,
+     "false_among_justified": 1,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 0,
+     "abstain_on_infeasible": 8,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 2211,
+     "selects": 0,
+     "visits": 0,
+     "assessments": 0,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "2210",
+      "lambda=1,c=1/20": "2210",
+      "lambda=3,c=0": "2208",
+      "lambda=3,c=1/20": "2208",
+      "lambda=9,c=0": "2202",
+      "lambda=9,c=1/20": "2202"
+     }
+    }
+   },
+   "fault_world": {
+    "no_check": {
+     "tasks": 780,
+     "commits": 742,
+     "correct": 99,
+     "false_claims": 643,
+     "abstentions": 38,
+     "commit_rate": 0.951282,
+     "false_claims_per_task": 0.824359,
+     "selective_risk": 0.866577,
+     "mean_abs_error": 7.672532,
+     "rmse": 9.083457,
+     "mean_width": 5.054044,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 742,
+     "commits_assumptions_hold": 0,
+     "commits_assumptions_violated": 742,
+     "justified_commits": 0,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 643,
+     "abstain_on_feasible": 38,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 99,
+     "selects": 1158,
+     "visits": 3352405,
+     "assessments": 1484,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "-544",
+      "lambda=1,c=1/20": "-6019/10",
+      "lambda=3,c=0": "-1830",
+      "lambda=3,c=1/20": "-18879/10",
+      "lambda=9,c=0": "-5688",
+      "lambda=9,c=1/20": "-57459/10"
+     }
+    },
+    "check_abstain": {
+     "tasks": 780,
+     "commits": 274,
+     "correct": 91,
+     "false_claims": 183,
+     "abstentions": 506,
+     "commit_rate": 0.351282,
+     "false_claims_per_task": 0.234615,
+     "selective_risk": 0.667883,
+     "mean_abs_error": 3.863239,
+     "rmse": 4.630614,
+     "mean_width": 5.034586,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 274,
+     "commits_assumptions_hold": 0,
+     "commits_assumptions_violated": 274,
+     "justified_commits": 0,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 183,
+     "abstain_on_feasible": 506,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 91,
+     "selects": 1158,
+     "visits": 3352405,
+     "assessments": 3010,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "-92",
+      "lambda=1,c=1/20": "-1499/10",
+      "lambda=3,c=0": "-458",
+      "lambda=3,c=1/20": "-5159/10",
+      "lambda=9,c=0": "-1556",
+      "lambda=9,c=1/20": "-16139/10"
+     }
+    },
+    "resolve_union": {
+     "tasks": 780,
+     "commits": 499,
+     "correct": 336,
+     "false_claims": 163,
+     "abstentions": 281,
+     "commit_rate": 0.639744,
+     "false_claims_per_task": 0.208974,
+     "selective_risk": 0.326653,
+     "mean_abs_error": 2.462201,
+     "rmse": 3.489714,
+     "mean_width": 7.702612,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 499,
+     "commits_assumptions_hold": 225,
+     "commits_assumptions_violated": 274,
+     "justified_commits": 225,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 163,
+     "abstain_on_feasible": 281,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 336,
+     "selects": 1158,
+     "visits": 3352405,
+     "assessments": 3571,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "173",
+      "lambda=1,c=1/20": "1151/10",
+      "lambda=3,c=0": "-153",
+      "lambda=3,c=1/20": "-2109/10",
+      "lambda=9,c=0": "-1131",
+      "lambda=9,c=1/20": "-11889/10"
+     }
+    },
+    "resolve_infinite": {
+     "tasks": 780,
+     "commits": 499,
+     "correct": 336,
+     "false_claims": 163,
+     "abstentions": 281,
+     "commit_rate": 0.639744,
+     "false_claims_per_task": 0.208974,
+     "selective_risk": 0.326653,
+     "mean_abs_error": 2.462201,
+     "rmse": 3.489714,
+     "mean_width": 7.702612,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 499,
+     "commits_assumptions_hold": 225,
+     "commits_assumptions_violated": 274,
+     "justified_commits": 225,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 163,
+     "abstain_on_feasible": 281,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 336,
+     "selects": 1158,
+     "visits": 3352405,
+     "assessments": 3571,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "173",
+      "lambda=1,c=1/20": "1151/10",
+      "lambda=3,c=0": "-153",
+      "lambda=3,c=1/20": "-2109/10",
+      "lambda=9,c=0": "-1131",
+      "lambda=9,c=1/20": "-11889/10"
+     }
+    },
+    "resolve_equal": {
+     "tasks": 780,
+     "commits": 607,
+     "correct": 480,
+     "false_claims": 127,
+     "abstentions": 173,
+     "commit_rate": 0.778205,
+     "false_claims_per_task": 0.162821,
+     "selective_risk": 0.209226,
+     "mean_abs_error": 2.174632,
+     "rmse": 3.192539,
+     "mean_width": 7.900319,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 607,
+     "commits_assumptions_hold": 333,
+     "commits_assumptions_violated": 274,
+     "justified_commits": 333,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 127,
+     "abstain_on_feasible": 173,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 480,
+     "selects": 1158,
+     "visits": 3352405,
+     "assessments": 3679,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "353",
+      "lambda=1,c=1/20": "2951/10",
+      "lambda=3,c=0": "99",
+      "lambda=3,c=1/20": "411/10",
+      "lambda=9,c=0": "-663",
+      "lambda=9,c=1/20": "-7209/10"
+     }
+    },
+    "resolve_geometry": {
+     "tasks": 780,
+     "commits": 610,
+     "correct": 500,
+     "false_claims": 110,
+     "abstentions": 170,
+     "commit_rate": 0.782051,
+     "false_claims_per_task": 0.141026,
+     "selective_risk": 0.180328,
+     "mean_abs_error": 2.164756,
+     "rmse": 3.184744,
+     "mean_width": 8.025548,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 610,
+     "commits_assumptions_hold": 336,
+     "commits_assumptions_violated": 274,
+     "justified_commits": 336,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 110,
+     "abstain_on_feasible": 170,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 500,
+     "selects": 1158,
+     "visits": 3352405,
+     "assessments": 3682,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "390",
+      "lambda=1,c=1/20": "3321/10",
+      "lambda=3,c=0": "170",
+      "lambda=3,c=1/20": "1121/10",
+      "lambda=9,c=0": "-490",
+      "lambda=9,c=1/20": "-5479/10"
+     }
+    },
+    "resolve_utility": {
+     "tasks": 780,
+     "commits": 610,
+     "correct": 500,
+     "false_claims": 110,
+     "abstentions": 170,
+     "commit_rate": 0.782051,
+     "false_claims_per_task": 0.141026,
+     "selective_risk": 0.180328,
+     "mean_abs_error": 2.164756,
+     "rmse": 3.184744,
+     "mean_width": 8.025548,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 610,
+     "commits_assumptions_hold": 336,
+     "commits_assumptions_violated": 274,
+     "justified_commits": 336,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 110,
+     "abstain_on_feasible": 170,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 500,
+     "selects": 1158,
+     "visits": 3352405,
+     "assessments": 3682,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "390",
+      "lambda=1,c=1/20": "3321/10",
+      "lambda=3,c=0": "170",
+      "lambda=3,c=1/20": "1121/10",
+      "lambda=9,c=0": "-490",
+      "lambda=9,c=1/20": "-5479/10"
+     }
+    },
+    "resolve_oracle_allocation": {
+     "tasks": 780,
+     "commits": 610,
+     "correct": 431,
+     "false_claims": 179,
+     "abstentions": 170,
+     "commit_rate": 0.782051,
+     "false_claims_per_task": 0.229487,
+     "selective_risk": 0.293443,
+     "mean_abs_error": 2.164756,
+     "rmse": 3.184744,
+     "mean_width": 5.153102,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 610,
+     "commits_assumptions_hold": 336,
+     "commits_assumptions_violated": 274,
+     "justified_commits": 336,
+     "false_among_justified": 0,
+     "false_with_faulty_source_used": 179,
+     "abstain_on_feasible": 170,
+     "abstain_on_infeasible": 0,
+     "commit_on_infeasible": 6,
+     "supported_correct_legacy": 431,
+     "selects": 1158,
+     "visits": 3352405,
+     "assessments": 3682,
+     "revocations": 336,
+     "utility": {
+      "lambda=1,c=0": "252",
+      "lambda=1,c=1/20": "1941/10",
+      "lambda=3,c=0": "-106",
+      "lambda=3,c=1/20": "-1639/10",
+      "lambda=9,c=0": "-1180",
+      "lambda=9,c=1/20": "-12379/10"
+     }
+    },
+    "oracle": {
+     "tasks": 780,
+     "commits": 774,
+     "correct": 773,
+     "false_claims": 1,
+     "abstentions": 6,
+     "commit_rate": 0.992308,
+     "false_claims_per_task": 0.001282,
+     "selective_risk": 0.001292,
+     "mean_abs_error": 0.820485,
+     "rmse": 1.008605,
+     "mean_width": 4.940857,
+     "commits_registry_violating": 0,
+     "commits_double_counting": 0,
+     "commits_certified_under_registry": 774,
+     "commits_assumptions_hold": 774,
+     "commits_assumptions_violated": 0,
+     "justified_commits": 774,
+     "false_among_justified": 1,
+     "false_with_faulty_source_used": 0,
+     "abstain_on_feasible": 0,
+     "abstain_on_infeasible": 6,
+     "commit_on_infeasible": 0,
+     "supported_correct_legacy": 773,
+     "selects": 0,
+     "visits": 0,
+     "assessments": 0,
+     "revocations": 0,
+     "utility": {
+      "lambda=1,c=0": "772",
+      "lambda=1,c=1/20": "772",
+      "lambda=3,c=0": "770",
+      "lambda=3,c=1/20": "770",
+      "lambda=9,c=0": "764",
+      "lambda=9,c=1/20": "764"
+     }
+    }
+   },
+   "family": {
+    "tasks": 3000,
+    "blocked": 143,
+    "with_family": 2857,
+    "family_size": {
+     "4": 1243,
+     "5": 1023,
+     "1": 591
+    },
+    "resolution": {
+     "no_revocation": 2389,
+     "unresolved": 132,
+     "revoked": 336
+    },
+    "checks": {
+     "union_parity": 2857
+    },
+    "rules": {
+     "INFINITE_SCHEDULE": {
+      "value_blind": 2857,
+      "replay_ok": 2857,
+      "within_budget": 2857,
+      "member_statuses": {
+       "ALLOCATED": 10678
+      },
+      "mean_share_of_all_sources_member": 0.6079
+     },
+     "EQUAL": {
+      "value_blind": 2857,
+      "replay_ok": 2857,
+      "within_budget": 2857,
+      "member_statuses": {
+       "ALLOCATED": 10678
+      },
+      "mean_share_of_all_sources_member": 0.3872
+     },
+     "GEOMETRY": {
+      "value_blind": 2857,
+      "replay_ok": 2857,
+      "within_budget": 2857,
+      "member_statuses": {
+       "ALLOCATED": 10678
+      },
+      "mean_share_of_all_sources_member": 0.3394
+     },
+     "UTILITY": {
+      "value_blind": 2857,
+      "replay_ok": 2857,
+      "within_budget": 2857,
+      "member_statuses": {
+       "ALLOCATED": 10678
+      },
+      "mean_share_of_all_sources_member": 0.3394
+     }
+    },
+    "feasible_whole_family": 2857
+   },
+   "ms_per_task_variants_mean_over_seeds": 48.306,
+   "paired": {
+    "check_abstain->no_check": {
+     "correct": {
+      "mean_per_task": 0.002667,
+      "ci95_seed_bootstrap": [
+       0.001,
+       0.004333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 8,
+      "tasks_with_decrease": 0
+     },
+     "false_claims": {
+      "mean_per_task": 0.153333,
+      "ci95_seed_bootstrap": [
+       0.143,
+       0.165
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 460,
+      "tasks_with_decrease": 0
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.156,
+      "ci95_seed_bootstrap": [
+       0.145,
+       0.168
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 468,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": -0.457333,
+      "ci95_seed_bootstrap": [
+       -0.491,
+       -0.427
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 8,
+      "tasks_with_decrease": 460
+     }
+    },
+    "check_abstain->resolve_union": {
+     "correct": {
+      "mean_per_task": 0.082,
+      "ci95_seed_bootstrap": [
+       0.072667,
+       0.090667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 246,
+      "tasks_with_decrease": 0
+     },
+     "false_claims": {
+      "mean_per_task": -0.007,
+      "ci95_seed_bootstrap": [
+       -0.010667,
+       -0.003667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 21
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.103,
+      "ci95_seed_bootstrap": [
+       0.086,
+       0.121333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 246,
+      "tasks_with_decrease": 0
+     }
+    },
+    "check_abstain->resolve_infinite": {
+     "correct": {
+      "mean_per_task": 0.082,
+      "ci95_seed_bootstrap": [
+       0.072667,
+       0.090667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 246,
+      "tasks_with_decrease": 0
+     },
+     "false_claims": {
+      "mean_per_task": -0.007,
+      "ci95_seed_bootstrap": [
+       -0.010667,
+       -0.003667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 21
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.103,
+      "ci95_seed_bootstrap": [
+       0.086,
+       0.121333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 246,
+      "tasks_with_decrease": 0
+     }
+    },
+    "check_abstain->resolve_equal": {
+     "correct": {
+      "mean_per_task": 0.13,
+      "ci95_seed_bootstrap": [
+       0.116667,
+       0.143667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 390,
+      "tasks_with_decrease": 0
+     },
+     "false_claims": {
+      "mean_per_task": -0.019,
+      "ci95_seed_bootstrap": [
+       -0.025667,
+       -0.013667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 57
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.187,
+      "ci95_seed_bootstrap": [
+       0.159667,
+       0.217667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 390,
+      "tasks_with_decrease": 0
+     }
+    },
+    "check_abstain->resolve_geometry": {
+     "correct": {
+      "mean_per_task": 0.136667,
+      "ci95_seed_bootstrap": [
+       0.122667,
+       0.151
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 410,
+      "tasks_with_decrease": 0
+     },
+     "false_claims": {
+      "mean_per_task": -0.024667,
+      "ci95_seed_bootstrap": [
+       -0.031667,
+       -0.018333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 74
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.210667,
+      "ci95_seed_bootstrap": [
+       0.18,
+       0.243667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 410,
+      "tasks_with_decrease": 0
+     }
+    },
+    "check_abstain->resolve_utility": {
+     "correct": {
+      "mean_per_task": 0.136667,
+      "ci95_seed_bootstrap": [
+       0.122667,
+       0.151
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 410,
+      "tasks_with_decrease": 0
+     },
+     "false_claims": {
+      "mean_per_task": -0.024667,
+      "ci95_seed_bootstrap": [
+       -0.031667,
+       -0.018333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 74
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.210667,
+      "ci95_seed_bootstrap": [
+       0.18,
+       0.243667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 410,
+      "tasks_with_decrease": 0
+     }
+    },
+    "check_abstain->resolve_oracle_allocation": {
+     "correct": {
+      "mean_per_task": 0.113667,
+      "ci95_seed_bootstrap": [
+       0.103333,
+       0.124333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 341,
+      "tasks_with_decrease": 0
+     },
+     "false_claims": {
+      "mean_per_task": -0.001667,
+      "ci95_seed_bootstrap": [
+       -0.004,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 5
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.118667,
+      "ci95_seed_bootstrap": [
+       0.105,
+       0.134
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 341,
+      "tasks_with_decrease": 0
+     }
+    },
+    "resolve_union->no_check": {
+     "correct": {
+      "mean_per_task": -0.079333,
+      "ci95_seed_bootstrap": [
+       -0.087667,
+       -0.070667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 7,
+      "tasks_with_decrease": 245
+     },
+     "false_claims": {
+      "mean_per_task": 0.160333,
+      "ci95_seed_bootstrap": [
+       0.148,
+       0.173
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 481,
+      "tasks_with_decrease": 0
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.156,
+      "ci95_seed_bootstrap": [
+       0.145,
+       0.168
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 468,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": -0.560333,
+      "ci95_seed_bootstrap": [
+       -0.606333,
+       -0.515667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 7,
+      "tasks_with_decrease": 481
+     }
+    },
+    "resolve_union->check_abstain": {
+     "correct": {
+      "mean_per_task": -0.082,
+      "ci95_seed_bootstrap": [
+       -0.090667,
+       -0.072667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 246
+     },
+     "false_claims": {
+      "mean_per_task": 0.007,
+      "ci95_seed_bootstrap": [
+       0.003667,
+       0.010667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 21,
+      "tasks_with_decrease": 0
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": -0.103,
+      "ci95_seed_bootstrap": [
+       -0.121333,
+       -0.086
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 246
+     }
+    },
+    "resolve_union->resolve_infinite": {
+     "correct": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     },
+     "false_claims": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     }
+    },
+    "resolve_union->resolve_equal": {
+     "correct": {
+      "mean_per_task": 0.048,
+      "ci95_seed_bootstrap": [
+       0.04,
+       0.055667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 145,
+      "tasks_with_decrease": 1
+     },
+     "false_claims": {
+      "mean_per_task": -0.012,
+      "ci95_seed_bootstrap": [
+       -0.016333,
+       -0.008
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 1,
+      "tasks_with_decrease": 37
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.084,
+      "ci95_seed_bootstrap": [
+       0.066333,
+       0.102
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 145,
+      "tasks_with_decrease": 1
+     }
+    },
+    "resolve_union->resolve_geometry": {
+     "correct": {
+      "mean_per_task": 0.054667,
+      "ci95_seed_bootstrap": [
+       0.045667,
+       0.063
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 165,
+      "tasks_with_decrease": 1
+     },
+     "false_claims": {
+      "mean_per_task": -0.017667,
+      "ci95_seed_bootstrap": [
+       -0.022333,
+       -0.013
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 1,
+      "tasks_with_decrease": 54
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.107667,
+      "ci95_seed_bootstrap": [
+       0.086,
+       0.128667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 165,
+      "tasks_with_decrease": 1
+     }
+    },
+    "resolve_union->resolve_utility": {
+     "correct": {
+      "mean_per_task": 0.054667,
+      "ci95_seed_bootstrap": [
+       0.045667,
+       0.063
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 165,
+      "tasks_with_decrease": 1
+     },
+     "false_claims": {
+      "mean_per_task": -0.017667,
+      "ci95_seed_bootstrap": [
+       -0.022333,
+       -0.013
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 1,
+      "tasks_with_decrease": 54
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.107667,
+      "ci95_seed_bootstrap": [
+       0.086,
+       0.128667
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 165,
+      "tasks_with_decrease": 1
+     }
+    },
+    "resolve_union->resolve_oracle_allocation": {
+     "correct": {
+      "mean_per_task": 0.031667,
+      "ci95_seed_bootstrap": [
+       0.026,
+       0.037
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 111,
+      "tasks_with_decrease": 16
+     },
+     "false_claims": {
+      "mean_per_task": 0.005333,
+      "ci95_seed_bootstrap": [
+       0.003,
+       0.007333
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 16,
+      "tasks_with_decrease": 0
+     },
+     "unjustified_commits": {
+      "mean_per_task": 0.0,
+      "ci95_seed_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 0,
+      "tasks_with_decrease": 0
+     },
+     "utility_lambda3": {
+      "mean_per_task": 0.015667,
+      "ci95_seed_bootstrap": [
+       0.008,
+       0.024
+      ],
+      "seeds": 20,
+      "tasks": 3000,
+      "tasks_with_increase": 111,
+      "tasks_with_decrease": 16
+     }
+    }
+   }
+  }
+ ]
+}

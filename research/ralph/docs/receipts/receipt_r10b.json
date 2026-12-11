@@ -1,0 +1,159 @@
+{
+  "PHASE": "R10B_FINITE_FAMILY_COVERAGE_ALLOCATION",
+  "BASE_COMMIT": "b0e6673 (R10A receipt) on 14a402d (R9 merge)",
+  "DEV_BRANCH": "research/ralph-bunnynet-r10",
+  "IMPLEMENTATION_COMMIT": "031f95d",
+  "DISPOSITION": "PASS_BOUNDED_FINITE_FAMILY_MIXED_RESULTS",
+  "DISPOSITION_NOTE": "Finite-family contracts, value-blind allocation and replay pass every mechanical and adversarial check. Geometry-aware allocation makes resolution useful at u_max 3 (97 commitments after revocation, all correct; +0.214 correct per task over the infinite schedule) but does not add correct commitments over check_abstain at u_max 3 (-0.010 per task, CI [-0.024, +0.003]); it reduces false claims and unjustified commitments there and dominates both baselines at u_max 6. The preregistered hypothesis is not confirmed for correct commitments at u_max 3.",
+  "ACTIVE_SOURCE_CHANGES": {
+    "derived_changes_to_r9_active_source": {
+      "src/ralph/bunnynet/uncertainty.py": "CoverageSpec gains family/member fields and the FINITE_FAMILY monitoring mode (k_j^2 = 1/alpha_j); FIXED_TIME and UNION_SCHEDULE behaviour and canonical encodings unchanged (pinned by test)",
+      "src/ralph/bunnynet/governor.py": "assess checks the family binding before any computation; a zero allowance admits only a zero-variance estimator"
+    },
+    "added": [
+      "src/ralph/bunnynet/family_contract.py",
+      "src/ralph/bunnynet/family.py",
+      "src/ralph/integration/family_bench.py",
+      "src/ralph/integration/r10b_selection_table.py (generated from development seeds)",
+      "qualification/r10b_family_matrix.py"
+    ],
+    "documentation": [
+      "docs/R10.md (R10B section)",
+      "BUNNYNET.md (R10 phase record row)"
+    ],
+    "research_pytorch_modified": false
+  },
+  "FROZEN_SOURCE_PINS": {
+    "research/PYTORCH_RALPH_SHA256.txt": "498/498 verified, mismatched=[]",
+    "ralph_verify_regression_pins_before_equal_after": true,
+    "frozen_manifest_entries": 281
+  },
+  "NEW_TESTS": {
+    "bunnynet/test_bn_r10b_family": 34,
+    "integration/test_r10b_family_bench": 14,
+    "integration/test_r10b_tower_matrix": 1,
+    "total": 49
+  },
+  "TESTS_PASSED": {
+    "bunnynet": 165,
+    "controller": 48,
+    "integration": 103,
+    "integration_skipped": 0,
+    "runner_total": 316,
+    "ralph_verify_regression": 1264,
+    "tower_smokes": {
+      "smoke_r3": "PASS",
+      "smoke_r4": "PASS",
+      "smoke_r5": "PASS",
+      "smoke_r72_port": "PASS"
+    }
+  },
+  "TESTS_FAILED": [],
+  "R9_REGRESSION": "every R9 and R10A test passes unchanged; R9 canonical encodings of FIXED_TIME and UNION_SCHEDULE pinned by test; INFINITE_SCHEDULE finite family decides exactly as R9F union-schedule resolution on 2857/2857 tasks per tolerance",
+  "TOWER_BASELINE_PARITY": {
+    "research_pytorch_diff_since_base": "0 lines",
+    "smoke_r72_port_output_sha256": "109d657db3fb94e4f229da3e74b19feb798d0685ec3b4115eec6cd352098c77c (identical to R9)",
+    "twin_session_footprint": "20/20 seeds: only counters differ; revision_checks = 2 x selects; continuation identical"
+  },
+  "ACTUAL_RALPH_CONTROLLER_EXECUTED": "not exercised by R10B (allocation is evaluated on a fixed exhaustive retrieval so that variants differ only in allocation); the R9D controller on the retriever is R10A",
+  "FINITE_FAMILY_COVERAGE": {
+    "contract": "FamilyContract binds total budget, base evidence state, model, target, tolerance, assumptions, members (name, state digest, transitions, allocation, status), selection semantics, observation scope, rule and inputs, verifier version",
+    "budget": "sum alpha_j <= alpha_total checked exactly (violations) and at every admission and commit",
+    "geometry": "alpha_j >= V_j / (U - B_j)^2, exact for rational bias, certified rational upper bound for square-root bias terms (sufficient, labelled inexact); not claimed necessary in general",
+    "evaluation_checks_per_rule_and_tolerance": {
+      "within_budget": "2857/2857",
+      "value_blind": "2857/2857",
+      "replay_ok": "2857/2857"
+    },
+    "u3_member_statuses_geometry": {
+      "ALLOCATED": 3711,
+      "BUDGET_EXHAUSTED": 6957,
+      "INADMISSIBLE_AT_ANY_ALLOCATION": 10
+    },
+    "u3_whole_family_coverable_tasks": "342/2857",
+    "u6_whole_family_coverable_tasks": "2857/2857",
+    "results_u3": {
+      "check_abstain": "2085 correct / 177 false / 261 unjustified",
+      "resolve_union": "1412 / 101 / 175",
+      "resolve_equal": "305 / 2 / 6",
+      "resolve_geometry": "2054 / 146 / 247 (97 commits after revocation, 97 correct)",
+      "resolve_utility": "identical allocations to geometry on 5714/5714 task-tolerance pairs",
+      "oracle_allocation_reference": "2234 / 160 / 247"
+    },
+    "results_u6": {
+      "check_abstain": "2205 / 184 / 274",
+      "resolve_union": "2451 / 163 / 274",
+      "resolve_geometry": "2615 / 110 / 274",
+      "oracle_allocation_reference": "2546 / 179 / 274"
+    },
+    "paired_u3_geometry_minus_check_abstain": {
+      "correct": "-0.0103 [-0.0240, +0.0027]",
+      "false_claims": "-0.0103 [-0.0143, -0.0067]",
+      "unjustified": "-0.0047 [-0.0067, -0.0027]",
+      "utility_lambda3": "+0.0207 [+0.0010, +0.0407]"
+    },
+    "paired_u6_geometry_minus_check_abstain": {
+      "correct": "+0.1367 [+0.1227, +0.1510]",
+      "false_claims": "-0.0247 [-0.0317, -0.0183]"
+    }
+  },
+  "MODEL_FAMILY_ROBUSTNESS": "not in R10B (R10C)",
+  "FALSE_MODEL_EXCLUSION": "elimination uses its own delta = 1/20 (R9F adjudication test), separate from the answer budget 1/5; no false claim among justified commitments for any resolution variant",
+  "RISK_COVERAGE": "matched total error budget 1/4 for every variant; selective risk u3: check_abstain 0.0782, resolve_geometry 0.0664, resolve_union 0.0668; u6: 0.0770, 0.0404, 0.0624",
+  "COMPUTATIONAL_COST": {
+    "ms_per_task_all_variants_and_checks": "see r10b_family_matrix.json (ms_per_task_variants_mean_over_seeds)",
+    "evaluation_wall_seconds": 129.7,
+    "jobs": 3,
+    "selects": 4523
+  },
+  "RETAINED_STATE_BYTES": "not measured in R10B (R10E)",
+  "PARAMETER_DELTA": 0,
+  "EXTERNAL_CLOCK_INVARIANCE": {
+    "selects_clock_checked": 4523,
+    "clock_moves": 0,
+    "twin_session_clock_equal": "20/20"
+  },
+  "FULL_REPO_CI_WAITED_FOR": false,
+  "ADVERSARIAL_CONTROLS": [
+    "allocations over budget (INVALID_SPECIFICATION)",
+    "allocation moved after the data look with the same total: admitted by BunnyNet alone, detected by replay",
+    "relabelled rule detected by replay",
+    "forged contract cannot reuse a certificate (REJECTED_CERTIFICATE)",
+    "stale certificate after new evidence (REJECTED_STALE)",
+    "member evaluated on another state (REJECTED_STALE)",
+    "member spliced from another evidence authority: detected by replay",
+    "honest data-dependent observation scope refused",
+    "other verifier version refused",
+    "zero allowance admits only zero variance",
+    "excluded members not admitted",
+    "duplicate member evidence states refused",
+    "resource exhaustion typed with no mutation",
+    "value-blindness on shifted values",
+    "R9 canonical encodings unchanged",
+    "infinite-schedule family equals UNION_SCHEDULE"
+  ],
+  "CLAIM_BOUNDARIES": [
+    "the family union bound covers the selected member conditional on that member's validity; an undetected violator in the all-sources member is not covered by anything in R10B",
+    "allocations are value-blind by construction and test; non-informative missingness is a property of this generator, stated not verified",
+    "one generator (R9F world) on new seeds 1200-1219 fixed in advance; development seeds 1000-1004 only for the utility weights",
+    "the utility rule's development weights did not change any allocation in this world (negative result kept)"
+  ],
+  "REMAINING_BLOCKERS": [
+    "robustness to undetected violators and multiple faults (R10C)",
+    "declaration validation"
+  ],
+  "NEXT_ACTION": "R10C: model-family robustness (hull over a bounded declared family, elimination with its own delta, multiple-fault controls)",
+  "REPOSITORY_CI_NOTE": "pre-existing failure at the base commit, unrelated: tests/boundary/test_system_authority.py::test_forbidden_beta_structure_is_absent; the 13 R10B changed or new files were checked against ELPIS_SYSTEM.json boundary_policy with no violations",
+  "ENVIRONMENT": {
+    "python": "3.13.18",
+    "torch": "2.9.1+cpu (Tower only)",
+    "threads": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1",
+    "device": "CPU"
+  },
+  "R10B_OUTPUT_SHA256": {
+    "research/ralph/docs/receipts/r10b_family_matrix.json": "80d4bc4a0bb1b07d847f619a779e8a314711031b2234e3260270e7ad836b48bb",
+    "research/ralph/docs/receipts/r10b_family_matrix.md": "fc3a082f865ad2268316906613d091d255e596e5ad1bd761436c0f4f20ee29dd",
+    "research/ralph/src/ralph/integration/r10b_selection_table.py": "4b1a7de093f72aaf5ed5eb7cb45498141103d75f47fcf3dcd6e53b6d9640a4eb"
+  },
+  "PROVENANCE_NOTE": "the evaluation ran from a clean export of 031f95d (git archive), so later working-tree edits could not affect it"
+}
