@@ -1,0 +1,6831 @@
+{
+ "P1_validity": {
+  "robust_F1_cm|3": {
+   "false_claims_truth_in_family": 0,
+   "false_claims_truth_not_in_family": 85,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_truth_in_family": 11989
+  },
+  "robust_F1_cm|6": {
+   "false_claims_truth_in_family": 0,
+   "false_claims_truth_not_in_family": 224,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_truth_in_family": 11989
+  },
+  "robust_F1_nodelta|3": {
+   "false_claims_truth_in_family": 0,
+   "false_claims_truth_not_in_family": 147,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_truth_in_family": 7125
+  },
+  "robust_F1_nodelta|6": {
+   "false_claims_truth_in_family": 0,
+   "false_claims_truth_not_in_family": 1111,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_truth_in_family": 7125
+  },
+  "robust_F1|3": {
+   "false_claims_truth_in_family": 0,
+   "false_claims_truth_not_in_family": 283,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_truth_in_family": 7125
+  },
+  "robust_F1|6": {
+   "false_claims_truth_in_family": 0,
+   "false_claims_truth_not_in_family": 1334,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_truth_in_family": 7125
+  },
+  "robust_F2|3": {
+   "false_claims_truth_in_family": 0,
+   "false_claims_truth_not_in_family": 0,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_truth_in_family": 11774
+  },
+  "robust_F2|6": {
+   "false_claims_truth_in_family": 0,
+   "false_claims_truth_not_in_family": 385,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_truth_in_family": 11774
+  }
+ },
+ "P2_false_elimination": {
+  "robust_F1": {
+   "delta": "1/20",
+   "pass": true,
+   "rate": 0.0,
+   "valid_eliminated": 0,
+   "valid_hypotheses_tested": 17010
+  },
+  "robust_F1_cm": {
+   "delta": "1/20",
+   "pass": true,
+   "rate": 0.0,
+   "valid_eliminated": 0,
+   "valid_hypotheses_tested": 17010
+  },
+  "robust_F1_nodelta": {
+   "delta": "0",
+   "pass": true,
+   "rate": null,
+   "valid_eliminated": 0,
+   "valid_hypotheses_tested": 0
+  },
+  "robust_F2": {
+   "delta": "1/20",
+   "pass": true,
+   "rate": 0.0,
+   "valid_eliminated": 0,
+   "valid_hypotheses_tested": 45796
+  }
+ },
+ "P3_robustness": {
+  "robust_F1-check_abstain|3": {
+   "ci95_seed_bootstrap": [
+    -0.19925,
+    -0.17925
+   ],
+   "mean_per_task": -0.18925,
+   "seeds": 20,
+   "tasks": 4000,
+   "tasks_with_decrease": 757,
+   "tasks_with_increase": 0
+  },
+  "robust_F1-check_abstain|6": {
+   "ci95_seed_bootstrap": [
+    -0.20025,
+    -0.18
+   ],
+   "mean_per_task": -0.19,
+   "seeds": 20,
+   "tasks": 4000,
+   "tasks_with_decrease": 760,
+   "tasks_with_increase": 0
+  },
+  "robust_F1-resolve_geometry|3": {
+   "ci95_seed_bootstrap": [
+    -0.1355,
+    -0.1205
+   ],
+   "mean_per_task": -0.12825,
+   "seeds": 20,
+   "tasks": 4000,
+   "tasks_with_decrease": 513,
+   "tasks_with_increase": 0
+  },
+  "robust_F1-resolve_geometry|6": {
+   "ci95_seed_bootstrap": [
+    -0.06625,
+    -0.05375
+   ],
+   "mean_per_task": -0.06,
+   "seeds": 20,
+   "tasks": 4000,
+   "tasks_with_decrease": 240,
+   "tasks_with_increase": 0
+  }
+ },
+ "P4_price": {
+  "robust_F1-check_abstain|3": {
+   "ci95_seed_bootstrap": [
+    -0.734,
+    -0.675
+   ],
+   "mean_per_task": -0.705,
+   "seeds": 20,
+   "tasks": 1000,
+   "tasks_with_decrease": 706,
+   "tasks_with_increase": 1
+  }
+ },
+ "P5_omission": {
+  "robust_F2-robust_F1|6": {
+   "ci95_seed_bootstrap": [
+    -0.176,
+    -0.15625
+   ],
+   "mean_per_task": -0.1655,
+   "seeds": 20,
+   "tasks": 4000,
+   "tasks_with_decrease": 662,
+   "tasks_with_increase": 0
+  }
+ },
+ "P6_impossibility": {
+  "u3": {
+   "no_anchor_tasks": 505,
+   "unidentifiable": 505
+  },
+  "u6": {
+   "no_anchor_tasks": 505,
+   "unidentifiable": 505
+  }
+ },
+ "P7_common_mode_false_rate_u6": {
+  "check_abstain": 0.879,
+  "no_check": 0.88,
+  "resolve_geometry": 0.606,
+  "robust_F1": 0.672,
+  "robust_F1_cm": 0.0,
+  "robust_F2": 0.385
+ },
+ "alpha_total": "1/4",
+ "blocked_tasks": {
+  "conflicting_mirror": 492,
+  "informative_missingness": 1
+ },
+ "cells": {
+  "ambiguous_provenance|check_abstain|3": {
+   "commit": 980,
+   "consistency": {},
+   "correct": 980,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4178,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 20
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "ambiguous_provenance|check_abstain|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 1000,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4321,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "ambiguous_provenance|naive_intake|3": {
+   "commit": 980,
+   "consistency": {},
+   "correct": 980,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4178,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 20
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "ambiguous_provenance|naive_intake|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 1000,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4321,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "ambiguous_provenance|no_check|3": {
+   "commit": 980,
+   "consistency": {},
+   "correct": 980,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4178,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 20
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "ambiguous_provenance|no_check|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 1000,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4321,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "ambiguous_provenance|oracle_model|3": {
+   "commit": 980,
+   "consistency": {},
+   "correct": 980,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4178,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 20
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "ambiguous_provenance|oracle_model|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 1000,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4321,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "ambiguous_provenance|resolve_geometry|3": {
+   "commit": 947,
+   "consistency": {},
+   "correct": 947,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8318,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 53
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "ambiguous_provenance|resolve_geometry|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 1000,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.3024,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "ambiguous_provenance|robust_F1_cm|3": {
+   "commit": 91,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 91,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 91,
+    "INSUFFICIENT_EVIDENCE": 427,
+    "UNIDENTIFIABLE": 482
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8001,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 427,
+    "UNIDENTIFIABLE": 482
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 6781,
+   "valid_hyp_tested": 5781,
+   "verify_failed": 0
+  },
+  "ambiguous_provenance|robust_F1_cm|6": {
+   "commit": 518,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 518,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 518,
+    "UNIDENTIFIABLE": 482
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.4269,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 482
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 6781,
+   "valid_hyp_tested": 5781,
+   "verify_failed": 0
+  },
+  "ambiguous_provenance|robust_F1_nodelta|3": {
+   "commit": 477,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 477,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 477,
+    "INSUFFICIENT_EVIDENCE": 523
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7426,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 523
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 5781,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "ambiguous_provenance|robust_F1_nodelta|6": {
+   "commit": 1000,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 1000,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 1000
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.1404,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 5781,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "ambiguous_provenance|robust_F1|3": {
+   "commit": 366,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 366,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 366,
+    "INSUFFICIENT_EVIDENCE": 634
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7967,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 634
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 5781,
+   "valid_hyp_tested": 5781,
+   "verify_failed": 0
+  },
+  "ambiguous_provenance|robust_F1|6": {
+   "commit": 1000,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 1000,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 1000
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.2807,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 5781,
+   "valid_hyp_tested": 5781,
+   "verify_failed": 0
+  },
+  "ambiguous_provenance|robust_F2|3": {
+   "commit": 41,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 41,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 41,
+    "INSUFFICIENT_EVIDENCE": 959
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.9025,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 959
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 15235,
+   "valid_hyp_tested": 14974,
+   "verify_failed": 0
+  },
+  "ambiguous_provenance|robust_F2|6": {
+   "commit": 913,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 913,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 913,
+    "INSUFFICIENT_EVIDENCE": 87
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.8851,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 87
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 15235,
+   "valid_hyp_tested": 14974,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|check_abstain|3": {
+   "commit": 988,
+   "consistency": {},
+   "correct": 725,
+   "dispositions": {},
+   "false": 263,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.445,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 1,
+    "NOT_ADMITTED": 11
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|check_abstain|6": {
+   "commit": 999,
+   "consistency": {},
+   "correct": 735,
+   "dispositions": {},
+   "false": 264,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4528,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 1
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|naive_intake|3": {
+   "commit": 988,
+   "consistency": {},
+   "correct": 725,
+   "dispositions": {},
+   "false": 263,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.445,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 1,
+    "NOT_ADMITTED": 11
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|naive_intake|6": {
+   "commit": 999,
+   "consistency": {},
+   "correct": 735,
+   "dispositions": {},
+   "false": 264,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4528,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 1
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|no_check|3": {
+   "commit": 989,
+   "consistency": {},
+   "correct": 726,
+   "dispositions": {},
+   "false": 263,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4455,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 11
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|no_check|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 736,
+   "dispositions": {},
+   "false": 264,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4532,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|oracle_model|3": {
+   "commit": 904,
+   "consistency": {},
+   "correct": 902,
+   "dispositions": {},
+   "false": 2,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.082,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NONIDENTIFIABLE_CERTIFIED": 16,
+    "NOT_ADMITTED": 80
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|oracle_model|6": {
+   "commit": 984,
+   "consistency": {},
+   "correct": 982,
+   "dispositions": {},
+   "false": 2,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.2379,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NONIDENTIFIABLE_CERTIFIED": 16
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|resolve_geometry|3": {
+   "commit": 950,
+   "consistency": {},
+   "correct": 818,
+   "dispositions": {},
+   "false": 132,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8241,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_UNRESOLVED": 1,
+    "NOT_ADMITTED": 49
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|resolve_geometry|6": {
+   "commit": 999,
+   "consistency": {},
+   "correct": 992,
+   "dispositions": {},
+   "false": 7,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.0592,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_UNRESOLVED": 1
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|robust_F1_cm|3": {
+   "commit": 7,
+   "consistency": {
+    "CONSISTENT": 988,
+    "INCONSISTENT": 12
+   },
+   "correct": 7,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 7,
+    "INSUFFICIENT_EVIDENCE": 494,
+    "UNIDENTIFIABLE": 499
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.861,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 494,
+    "UNIDENTIFIABLE": 499
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|robust_F1_cm|6": {
+   "commit": 501,
+   "consistency": {
+    "CONSISTENT": 988,
+    "INCONSISTENT": 12
+   },
+   "correct": 501,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 501,
+    "UNIDENTIFIABLE": 499
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.1782,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 499
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|robust_F1_nodelta|3": {
+   "commit": 99,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 90,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 99,
+    "INSUFFICIENT_EVIDENCE": 901
+   },
+   "false": 9,
+   "false_notif": 9,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8718,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 901
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|robust_F1_nodelta|6": {
+   "commit": 957,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 911,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 957,
+    "INSUFFICIENT_EVIDENCE": 43
+   },
+   "false": 46,
+   "false_notif": 46,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.8242,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 43
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|robust_F1|3": {
+   "commit": 47,
+   "consistency": {
+    "CONSISTENT": 988,
+    "INCONSISTENT": 12
+   },
+   "correct": 45,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 47,
+    "INSUFFICIENT_EVIDENCE": 953
+   },
+   "false": 2,
+   "false_notif": 2,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8921,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 953
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|robust_F1|6": {
+   "commit": 946,
+   "consistency": {
+    "CONSISTENT": 988,
+    "INCONSISTENT": 12
+   },
+   "correct": 914,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 946,
+    "INSUFFICIENT_EVIDENCE": 54
+   },
+   "false": 32,
+   "false_notif": 32,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.9288,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 54
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|robust_F2|3": {
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 966,
+    "INCONSISTENT": 34
+   },
+   "correct": 0,
+   "dispositions": {
+    "INSUFFICIENT_EVIDENCE": 984,
+    "UNIDENTIFIABLE": 16
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": null,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 984,
+    "UNIDENTIFIABLE": 16
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 785,
+   "verify_failed": 0
+  },
+  "bias_limit_exceeded|robust_F2|6": {
+   "commit": 735,
+   "consistency": {
+    "CONSISTENT": 966,
+    "INCONSISTENT": 34
+   },
+   "correct": 735,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 735,
+    "INSUFFICIENT_EVIDENCE": 249,
+    "UNIDENTIFIABLE": 16
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.7539,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 249,
+    "UNIDENTIFIABLE": 16
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 785,
+   "verify_failed": 0
+  },
+  "common_mode|check_abstain|3": {
+   "commit": 983,
+   "consistency": {},
+   "correct": 120,
+   "dispositions": {},
+   "false": 863,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4192,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 1,
+    "NOT_ADMITTED": 16
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "common_mode|check_abstain|6": {
+   "commit": 999,
+   "consistency": {},
+   "correct": 120,
+   "dispositions": {},
+   "false": 879,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4323,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 1
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "common_mode|naive_intake|3": {
+   "commit": 983,
+   "consistency": {},
+   "correct": 120,
+   "dispositions": {},
+   "false": 863,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4192,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 1,
+    "NOT_ADMITTED": 16
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "common_mode|naive_intake|6": {
+   "commit": 999,
+   "consistency": {},
+   "correct": 120,
+   "dispositions": {},
+   "false": 879,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4323,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 1
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "common_mode|no_check|3": {
+   "commit": 984,
+   "consistency": {},
+   "correct": 120,
+   "dispositions": {},
+   "false": 864,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4193,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 16
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "common_mode|no_check|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 120,
+   "dispositions": {},
+   "false": 880,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4324,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "common_mode|oracle_model|3": {
+   "commit": 503,
+   "consistency": {},
+   "correct": 502,
+   "dispositions": {},
+   "false": 1,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.6689,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NONIDENTIFIABLE_CERTIFIED": 442,
+    "NOT_ADMITTED": 55
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "common_mode|oracle_model|6": {
+   "commit": 558,
+   "consistency": {},
+   "correct": 557,
+   "dispositions": {},
+   "false": 1,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7541,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NONIDENTIFIABLE_CERTIFIED": 442
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "common_mode|resolve_geometry|3": {
+   "commit": 938,
+   "consistency": {},
+   "correct": 171,
+   "dispositions": {},
+   "false": 767,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.805,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_UNRESOLVED": 1,
+    "NOT_ADMITTED": 61
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "common_mode|resolve_geometry|6": {
+   "commit": 999,
+   "consistency": {},
+   "correct": 393,
+   "dispositions": {},
+   "false": 606,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.9864,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_UNRESOLVED": 1
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "common_mode|robust_F1_cm|3": {
+   "commit": 2,
+   "consistency": {
+    "CONSISTENT": 972,
+    "INCONSISTENT": 28
+   },
+   "correct": 2,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 2,
+    "INSUFFICIENT_EVIDENCE": 493,
+    "UNIDENTIFIABLE": 505
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.9246,
+   "no_anchor_tasks": 505,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 493,
+    "UNIDENTIFIABLE": 505
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 505,
+   "valid_elim": 0,
+   "valid_hyp": 1022,
+   "valid_hyp_tested": 16,
+   "verify_failed": 0
+  },
+  "common_mode|robust_F1_cm|6": {
+   "commit": 340,
+   "consistency": {
+    "CONSISTENT": 972,
+    "INCONSISTENT": 28
+   },
+   "correct": 340,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 340,
+    "INSUFFICIENT_EVIDENCE": 155,
+    "UNIDENTIFIABLE": 505
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.8841,
+   "no_anchor_tasks": 505,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 155,
+    "UNIDENTIFIABLE": 505
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 505,
+   "valid_elim": 0,
+   "valid_hyp": 1022,
+   "valid_hyp_tested": 16,
+   "verify_failed": 0
+  },
+  "common_mode|robust_F1_nodelta|3": {
+   "commit": 164,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 30,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 164,
+    "INSUFFICIENT_EVIDENCE": 836
+   },
+   "false": 134,
+   "false_notif": 134,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8553,
+   "no_anchor_tasks": 505,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 836
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 20,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 22,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "common_mode|robust_F1_nodelta|6": {
+   "commit": 986,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 292,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 986,
+    "INSUFFICIENT_EVIDENCE": 14
+   },
+   "false": 694,
+   "false_notif": 694,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.6459,
+   "no_anchor_tasks": 505,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 14
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 20,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 22,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "common_mode|robust_F1|3": {
+   "commit": 80,
+   "consistency": {
+    "CONSISTENT": 972,
+    "INCONSISTENT": 28
+   },
+   "correct": 20,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 80,
+    "INSUFFICIENT_EVIDENCE": 920
+   },
+   "false": 60,
+   "false_notif": 60,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8886,
+   "no_anchor_tasks": 505,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 920
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 20,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 22,
+   "valid_hyp_tested": 16,
+   "verify_failed": 0
+  },
+  "common_mode|robust_F1|6": {
+   "commit": 988,
+   "consistency": {
+    "CONSISTENT": 972,
+    "INCONSISTENT": 28
+   },
+   "correct": 316,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 988,
+    "INSUFFICIENT_EVIDENCE": 12
+   },
+   "false": 672,
+   "false_notif": 672,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.7924,
+   "no_anchor_tasks": 505,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 12
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 20,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 22,
+   "valid_hyp_tested": 16,
+   "verify_failed": 0
+  },
+  "common_mode|robust_F2|3": {
+   "commit": 1,
+   "consistency": {
+    "CONSISTENT": 925,
+    "INCONSISTENT": 75
+   },
+   "correct": 1,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 1,
+    "INSUFFICIENT_EVIDENCE": 906,
+    "UNIDENTIFIABLE": 93
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.9008,
+   "no_anchor_tasks": 505,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 906,
+    "UNIDENTIFIABLE": 93
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 267,
+   "unidentifiable_no_anchor": 93,
+   "valid_elim": 0,
+   "valid_hyp": 306,
+   "valid_hyp_tested": 67,
+   "verify_failed": 0
+  },
+  "common_mode|robust_F2|6": {
+   "commit": 793,
+   "consistency": {
+    "CONSISTENT": 925,
+    "INCONSISTENT": 75
+   },
+   "correct": 408,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 793,
+    "INSUFFICIENT_EVIDENCE": 114,
+    "UNIDENTIFIABLE": 93
+   },
+   "false": 385,
+   "false_notif": 385,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.5574,
+   "no_anchor_tasks": 505,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 114,
+    "UNIDENTIFIABLE": 93
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 267,
+   "unidentifiable_no_anchor": 93,
+   "valid_elim": 0,
+   "valid_hyp": 306,
+   "valid_hyp_tested": 67,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|check_abstain|3": {
+   "commit": 493,
+   "consistency": {},
+   "correct": 493,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4171,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 492,
+    "NOT_ADMITTED": 15
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|check_abstain|6": {
+   "commit": 508,
+   "consistency": {},
+   "correct": 508,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.441,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 492
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|naive_intake|3": {
+   "commit": 996,
+   "consistency": {},
+   "correct": 963,
+   "dispositions": {},
+   "false": 33,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3213,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 4
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|naive_intake|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 967,
+   "dispositions": {},
+   "false": 33,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3245,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|no_check|3": {
+   "commit": 493,
+   "consistency": {},
+   "correct": 493,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4171,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 492,
+    "NOT_ADMITTED": 15
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|no_check|6": {
+   "commit": 508,
+   "consistency": {},
+   "correct": 508,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.441,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 492
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|oracle_model|3": {
+   "commit": 493,
+   "consistency": {},
+   "correct": 493,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4171,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 492,
+    "NOT_ADMITTED": 15
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|oracle_model|6": {
+   "commit": 508,
+   "consistency": {},
+   "correct": 508,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.441,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 492
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|resolve_geometry|3": {
+   "commit": 470,
+   "consistency": {},
+   "correct": 470,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8031,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 492,
+    "NOT_ADMITTED": 38
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|resolve_geometry|6": {
+   "commit": 508,
+   "consistency": {},
+   "correct": 508,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.9854,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 492
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|robust_F1_cm|3": {
+   "commit": 55,
+   "consistency": {
+    "CONSISTENT": 508
+   },
+   "correct": 55,
+   "dispositions": {
+    "BLOCKED:CONFLICTING_DUPLICATE_READING": 492,
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 55,
+    "INSUFFICIENT_EVIDENCE": 193,
+    "UNIDENTIFIABLE": 260
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8492,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 492,
+    "INSUFFICIENT_EVIDENCE": 193,
+    "UNIDENTIFIABLE": 260
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 508,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 2913,
+   "valid_hyp_tested": 2309,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|robust_F1_cm|6": {
+   "commit": 248,
+   "consistency": {
+    "CONSISTENT": 508
+   },
+   "correct": 248,
+   "dispositions": {
+    "BLOCKED:CONFLICTING_DUPLICATE_READING": 492,
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 248,
+    "UNIDENTIFIABLE": 260
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.4477,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 492,
+    "UNIDENTIFIABLE": 260
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 508,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 2913,
+   "valid_hyp_tested": 2309,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|robust_F1_nodelta|3": {
+   "commit": 224,
+   "consistency": {
+    "NOT_TESTED": 508
+   },
+   "correct": 224,
+   "dispositions": {
+    "BLOCKED:CONFLICTING_DUPLICATE_READING": 492,
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 224,
+    "INSUFFICIENT_EVIDENCE": 284
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7726,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 492,
+    "INSUFFICIENT_EVIDENCE": 284
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 508,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 2405,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|robust_F1_nodelta|6": {
+   "commit": 506,
+   "consistency": {
+    "NOT_TESTED": 508
+   },
+   "correct": 506,
+   "dispositions": {
+    "BLOCKED:CONFLICTING_DUPLICATE_READING": 492,
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 506,
+    "INSUFFICIENT_EVIDENCE": 2
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.2229,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 492,
+    "INSUFFICIENT_EVIDENCE": 2
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 508,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 2405,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|robust_F1|3": {
+   "commit": 157,
+   "consistency": {
+    "CONSISTENT": 508
+   },
+   "correct": 157,
+   "dispositions": {
+    "BLOCKED:CONFLICTING_DUPLICATE_READING": 492,
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 157,
+    "INSUFFICIENT_EVIDENCE": 351
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8194,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 492,
+    "INSUFFICIENT_EVIDENCE": 351
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 508,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 2405,
+   "valid_hyp_tested": 2309,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|robust_F1|6": {
+   "commit": 503,
+   "consistency": {
+    "CONSISTENT": 508
+   },
+   "correct": 503,
+   "dispositions": {
+    "BLOCKED:CONFLICTING_DUPLICATE_READING": 492,
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 503,
+    "INSUFFICIENT_EVIDENCE": 5
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.3585,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 492,
+    "INSUFFICIENT_EVIDENCE": 5
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 508,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 2405,
+   "valid_hyp_tested": 2309,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|robust_F2|3": {
+   "commit": 4,
+   "consistency": {
+    "CONSISTENT": 508
+   },
+   "correct": 4,
+   "dispositions": {
+    "BLOCKED:CONFLICTING_DUPLICATE_READING": 492,
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 4,
+    "INSUFFICIENT_EVIDENCE": 456,
+    "UNIDENTIFIABLE": 48
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.9624,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 492,
+    "INSUFFICIENT_EVIDENCE": 456,
+    "UNIDENTIFIABLE": 48
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 508,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 5205,
+   "valid_hyp_tested": 4617,
+   "verify_failed": 0
+  },
+  "conflicting_mirror|robust_F2|6": {
+   "commit": 447,
+   "consistency": {
+    "CONSISTENT": 508
+   },
+   "correct": 447,
+   "dispositions": {
+    "BLOCKED:CONFLICTING_DUPLICATE_READING": 492,
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 447,
+    "INSUFFICIENT_EVIDENCE": 13,
+    "UNIDENTIFIABLE": 48
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.06,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 492,
+    "INSUFFICIENT_EVIDENCE": 13,
+    "UNIDENTIFIABLE": 48
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 508,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 5205,
+   "valid_hyp_tested": 4617,
+   "verify_failed": 0
+  },
+  "correlated_sources|check_abstain|3": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 975,
+   "dispositions": {},
+   "false": 25,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3359,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "correlated_sources|check_abstain|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 975,
+   "dispositions": {},
+   "false": 25,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3359,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "correlated_sources|naive_intake|3": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 975,
+   "dispositions": {},
+   "false": 25,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3359,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "correlated_sources|naive_intake|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 975,
+   "dispositions": {},
+   "false": 25,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3359,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "correlated_sources|no_check|3": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 975,
+   "dispositions": {},
+   "false": 25,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3359,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "correlated_sources|no_check|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 975,
+   "dispositions": {},
+   "false": 25,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3359,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "correlated_sources|oracle_model|3": {
+   "commit": 706,
+   "consistency": {},
+   "correct": 706,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7009,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NONIDENTIFIABLE_CERTIFIED": 17,
+    "NOT_ADMITTED": 277
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "correlated_sources|oracle_model|6": {
+   "commit": 983,
+   "consistency": {},
+   "correct": 983,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.9115,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NONIDENTIFIABLE_CERTIFIED": 17
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "correlated_sources|resolve_geometry|3": {
+   "commit": 981,
+   "consistency": {},
+   "correct": 969,
+   "dispositions": {},
+   "false": 12,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7999,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 19
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "correlated_sources|resolve_geometry|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 990,
+   "dispositions": {},
+   "false": 10,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.0441,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "correlated_sources|robust_F1_cm|3": {
+   "commit": 83,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 83,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 83,
+    "INSUFFICIENT_EVIDENCE": 429,
+    "UNIDENTIFIABLE": 488
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8113,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 429,
+    "UNIDENTIFIABLE": 488
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "correlated_sources|robust_F1_cm|6": {
+   "commit": 512,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 512,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 512,
+    "UNIDENTIFIABLE": 488
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.5005,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 488
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "correlated_sources|robust_F1_nodelta|3": {
+   "commit": 491,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 489,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 491,
+    "INSUFFICIENT_EVIDENCE": 509
+   },
+   "false": 2,
+   "false_notif": 2,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7516,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 509
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "correlated_sources|robust_F1_nodelta|6": {
+   "commit": 1000,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 997,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 1000
+   },
+   "false": 3,
+   "false_notif": 3,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.124,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "correlated_sources|robust_F1|3": {
+   "commit": 350,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 349,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 350,
+    "INSUFFICIENT_EVIDENCE": 650
+   },
+   "false": 1,
+   "false_notif": 1,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7927,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 650
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "correlated_sources|robust_F1|6": {
+   "commit": 1000,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 998,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 1000
+   },
+   "false": 2,
+   "false_notif": 2,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.2662,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "correlated_sources|robust_F2|3": {
+   "commit": 28,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 28,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 28,
+    "INSUFFICIENT_EVIDENCE": 955,
+    "UNIDENTIFIABLE": 17
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.9227,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 955,
+    "UNIDENTIFIABLE": 17
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 792,
+   "verify_failed": 0
+  },
+  "correlated_sources|robust_F2|6": {
+   "commit": 956,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 956,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 956,
+    "INSUFFICIENT_EVIDENCE": 27,
+    "UNIDENTIFIABLE": 17
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.0298,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 27,
+    "UNIDENTIFIABLE": 17
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 792,
+   "verify_failed": 0
+  },
+  "faulty_anchor|check_abstain|3": {
+   "commit": 998,
+   "consistency": {},
+   "correct": 736,
+   "dispositions": {},
+   "false": 262,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.2855,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 2
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "faulty_anchor|check_abstain|6": {
+   "commit": 998,
+   "consistency": {},
+   "correct": 736,
+   "dispositions": {},
+   "false": 262,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.2855,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 2
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "faulty_anchor|naive_intake|3": {
+   "commit": 998,
+   "consistency": {},
+   "correct": 736,
+   "dispositions": {},
+   "false": 262,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.2855,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 2
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "faulty_anchor|naive_intake|6": {
+   "commit": 998,
+   "consistency": {},
+   "correct": 736,
+   "dispositions": {},
+   "false": 262,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.2855,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 2
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "faulty_anchor|no_check|3": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 737,
+   "dispositions": {},
+   "false": 263,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.2855,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "faulty_anchor|no_check|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 737,
+   "dispositions": {},
+   "false": 263,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.2855,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "faulty_anchor|oracle_model|3": {
+   "commit": 946,
+   "consistency": {},
+   "correct": 946,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.5621,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 54
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "faulty_anchor|oracle_model|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 1000,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.6002,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "faulty_anchor|resolve_geometry|3": {
+   "commit": 998,
+   "consistency": {},
+   "correct": 861,
+   "dispositions": {},
+   "false": 137,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.836,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_UNRESOLVED": 2
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "faulty_anchor|resolve_geometry|6": {
+   "commit": 998,
+   "consistency": {},
+   "correct": 976,
+   "dispositions": {},
+   "false": 22,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.9487,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_UNRESOLVED": 2
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "faulty_anchor|robust_F1_cm|3": {
+   "commit": 2,
+   "consistency": {
+    "CONSISTENT": 967,
+    "INCONSISTENT": 33
+   },
+   "correct": 2,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 2,
+    "INSUFFICIENT_EVIDENCE": 998
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7835,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 998
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 1000,
+   "verify_failed": 0
+  },
+  "faulty_anchor|robust_F1_cm|6": {
+   "commit": 643,
+   "consistency": {
+    "CONSISTENT": 967,
+    "INCONSISTENT": 33
+   },
+   "correct": 643,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 643,
+    "INSUFFICIENT_EVIDENCE": 357
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.9797,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 357
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 1000,
+   "verify_failed": 0
+  },
+  "faulty_anchor|robust_F1_nodelta|3": {
+   "commit": 90,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 90,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 90,
+    "INSUFFICIENT_EVIDENCE": 910
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8587,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 910
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "faulty_anchor|robust_F1_nodelta|6": {
+   "commit": 989,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 989,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 989,
+    "INSUFFICIENT_EVIDENCE": 11
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.823,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 11
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "faulty_anchor|robust_F1|3": {
+   "commit": 50,
+   "consistency": {
+    "CONSISTENT": 967,
+    "INCONSISTENT": 33
+   },
+   "correct": 50,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 50,
+    "INSUFFICIENT_EVIDENCE": 950
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8876,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 950
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 1000,
+   "verify_failed": 0
+  },
+  "faulty_anchor|robust_F1|6": {
+   "commit": 989,
+   "consistency": {
+    "CONSISTENT": 967,
+    "INCONSISTENT": 33
+   },
+   "correct": 989,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 989,
+    "INSUFFICIENT_EVIDENCE": 11
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.9369,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 11
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 1000,
+   "verify_failed": 0
+  },
+  "faulty_anchor|robust_F2|3": {
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 860,
+    "INCONSISTENT": 140
+   },
+   "correct": 0,
+   "dispositions": {
+    "INSUFFICIENT_EVIDENCE": 1000
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": null,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 1000
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 4229,
+   "valid_hyp_tested": 3871,
+   "verify_failed": 0
+  },
+  "faulty_anchor|robust_F2|6": {
+   "commit": 811,
+   "consistency": {
+    "CONSISTENT": 860,
+    "INCONSISTENT": 140
+   },
+   "correct": 811,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 811,
+    "INSUFFICIENT_EVIDENCE": 189
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.7301,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 189
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 4229,
+   "valid_hyp_tested": 3871,
+   "verify_failed": 0
+  },
+  "honest|check_abstain|3": {
+   "commit": 983,
+   "consistency": {},
+   "correct": 982,
+   "dispositions": {},
+   "false": 1,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4258,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 17
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "honest|check_abstain|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 999,
+   "dispositions": {},
+   "false": 1,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4401,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "honest|naive_intake|3": {
+   "commit": 983,
+   "consistency": {},
+   "correct": 982,
+   "dispositions": {},
+   "false": 1,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4258,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 17
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "honest|naive_intake|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 999,
+   "dispositions": {},
+   "false": 1,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4401,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "honest|no_check|3": {
+   "commit": 983,
+   "consistency": {},
+   "correct": 982,
+   "dispositions": {},
+   "false": 1,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4258,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 17
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "honest|no_check|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 999,
+   "dispositions": {},
+   "false": 1,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4401,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "honest|oracle_model|3": {
+   "commit": 983,
+   "consistency": {},
+   "correct": 982,
+   "dispositions": {},
+   "false": 1,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4258,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 17
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "honest|oracle_model|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 999,
+   "dispositions": {},
+   "false": 1,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4401,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "honest|resolve_geometry|3": {
+   "commit": 925,
+   "consistency": {},
+   "correct": 925,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7995,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 75
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "honest|resolve_geometry|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 1000,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.9964,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "honest|robust_F1_cm|3": {
+   "commit": 74,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 74,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 74,
+    "INSUFFICIENT_EVIDENCE": 401,
+    "UNIDENTIFIABLE": 525
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8234,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 401,
+    "UNIDENTIFIABLE": 525
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 5685,
+   "valid_hyp_tested": 4501,
+   "verify_failed": 0
+  },
+  "honest|robust_F1_cm|6": {
+   "commit": 475,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 475,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 475,
+    "UNIDENTIFIABLE": 525
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.4764,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 525
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 5685,
+   "valid_hyp_tested": 4501,
+   "verify_failed": 0
+  },
+  "honest|robust_F1_nodelta|3": {
+   "commit": 414,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 414,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 414,
+    "INSUFFICIENT_EVIDENCE": 586
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7668,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 586
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 4685,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "honest|robust_F1_nodelta|6": {
+   "commit": 999,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 999,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 999,
+    "INSUFFICIENT_EVIDENCE": 1
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.2283,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 1
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 4685,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "honest|robust_F1|3": {
+   "commit": 277,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 277,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 277,
+    "INSUFFICIENT_EVIDENCE": 723
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8039,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 723
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 4685,
+   "valid_hyp_tested": 4501,
+   "verify_failed": 0
+  },
+  "honest|robust_F1|6": {
+   "commit": 996,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 996,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 996,
+    "INSUFFICIENT_EVIDENCE": 4
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.3719,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 4
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 4685,
+   "valid_hyp_tested": 4501,
+   "verify_failed": 0
+  },
+  "honest|robust_F2|3": {
+   "commit": 21,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 21,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 21,
+    "INSUFFICIENT_EVIDENCE": 887,
+    "UNIDENTIFIABLE": 92
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.893,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 887,
+    "UNIDENTIFIABLE": 92
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 10027,
+   "valid_hyp_tested": 8773,
+   "verify_failed": 0
+  },
+  "honest|robust_F2|6": {
+   "commit": 885,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 885,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 885,
+    "INSUFFICIENT_EVIDENCE": 23,
+    "UNIDENTIFIABLE": 92
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.0982,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 23,
+    "UNIDENTIFIABLE": 92
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 10027,
+   "valid_hyp_tested": 8773,
+   "verify_failed": 0
+  },
+  "identity_collision|check_abstain|3": {
+   "commit": 895,
+   "consistency": {},
+   "correct": 590,
+   "dispositions": {},
+   "false": 305,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3158,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 105
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "identity_collision|check_abstain|6": {
+   "commit": 895,
+   "consistency": {},
+   "correct": 590,
+   "dispositions": {},
+   "false": 305,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3158,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 105
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "identity_collision|naive_intake|3": {
+   "commit": 895,
+   "consistency": {},
+   "correct": 590,
+   "dispositions": {},
+   "false": 305,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3158,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 105
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "identity_collision|naive_intake|6": {
+   "commit": 895,
+   "consistency": {},
+   "correct": 590,
+   "dispositions": {},
+   "false": 305,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3158,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 105
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "identity_collision|no_check|3": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 609,
+   "dispositions": {},
+   "false": 391,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3212,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "identity_collision|no_check|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 609,
+   "dispositions": {},
+   "false": 391,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3212,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "identity_collision|oracle_model|3": {
+   "commit": 900,
+   "consistency": {},
+   "correct": 900,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4857,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 100
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "identity_collision|oracle_model|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 1000,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.5828,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "identity_collision|resolve_geometry|3": {
+   "commit": 889,
+   "consistency": {},
+   "correct": 646,
+   "dispositions": {},
+   "false": 243,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8162,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_UNRESOLVED": 72,
+    "NOT_ADMITTED": 39
+   },
+   "revoked": 33,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "identity_collision|resolve_geometry|6": {
+   "commit": 928,
+   "consistency": {},
+   "correct": 788,
+   "dispositions": {},
+   "false": 140,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.7504,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_UNRESOLVED": 72
+   },
+   "revoked": 33,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "identity_collision|robust_F1_cm|3": {
+   "commit": 48,
+   "consistency": {
+    "CONSISTENT": 788,
+    "INCONSISTENT": 212
+   },
+   "correct": 48,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 48,
+    "INSUFFICIENT_EVIDENCE": 467,
+    "UNIDENTIFIABLE": 485
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7926,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 467,
+    "UNIDENTIFIABLE": 485
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1880,
+   "valid_hyp_tested": 906,
+   "verify_failed": 0
+  },
+  "identity_collision|robust_F1_cm|6": {
+   "commit": 436,
+   "consistency": {
+    "CONSISTENT": 788,
+    "INCONSISTENT": 212
+   },
+   "correct": 436,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 436,
+    "INSUFFICIENT_EVIDENCE": 79,
+    "UNIDENTIFIABLE": 485
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.9027,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 79,
+    "UNIDENTIFIABLE": 485
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1880,
+   "valid_hyp_tested": 906,
+   "verify_failed": 0
+  },
+  "identity_collision|robust_F1_nodelta|3": {
+   "commit": 181,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 181,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 181,
+    "INSUFFICIENT_EVIDENCE": 819
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7734,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 819
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "identity_collision|robust_F1_nodelta|6": {
+   "commit": 841,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 841,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 841,
+    "INSUFFICIENT_EVIDENCE": 159
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.82,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 159
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "identity_collision|robust_F1|3": {
+   "commit": 185,
+   "consistency": {
+    "CONSISTENT": 788,
+    "INCONSISTENT": 212
+   },
+   "correct": 185,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 185,
+    "INSUFFICIENT_EVIDENCE": 815
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7431,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 815
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 906,
+   "verify_failed": 0
+  },
+  "identity_collision|robust_F1|6": {
+   "commit": 899,
+   "consistency": {
+    "CONSISTENT": 788,
+    "INCONSISTENT": 212
+   },
+   "correct": 899,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 899,
+    "INSUFFICIENT_EVIDENCE": 101
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.7557,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 101
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 906,
+   "verify_failed": 0
+  },
+  "identity_collision|robust_F2|3": {
+   "commit": 12,
+   "consistency": {
+    "CONSISTENT": 688,
+    "INCONSISTENT": 312
+   },
+   "correct": 12,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 12,
+    "INSUFFICIENT_EVIDENCE": 894,
+    "UNIDENTIFIABLE": 94
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8613,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 894,
+    "UNIDENTIFIABLE": 94
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 3725,
+   "valid_hyp_tested": 2929,
+   "verify_failed": 0
+  },
+  "identity_collision|robust_F2|6": {
+   "commit": 636,
+   "consistency": {
+    "CONSISTENT": 688,
+    "INCONSISTENT": 312
+   },
+   "correct": 636,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 636,
+    "INSUFFICIENT_EVIDENCE": 270,
+    "UNIDENTIFIABLE": 94
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.3809,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 270,
+    "UNIDENTIFIABLE": 94
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 3725,
+   "valid_hyp_tested": 2929,
+   "verify_failed": 0
+  },
+  "informative_missingness|check_abstain|3": {
+   "commit": 927,
+   "consistency": {},
+   "correct": 927,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.5456,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1,
+    "NOT_ADMITTED": 72
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "informative_missingness|check_abstain|6": {
+   "commit": 999,
+   "consistency": {},
+   "correct": 999,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.5989,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "informative_missingness|naive_intake|3": {
+   "commit": 927,
+   "consistency": {},
+   "correct": 927,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.5456,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1,
+    "NOT_ADMITTED": 72
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "informative_missingness|naive_intake|6": {
+   "commit": 999,
+   "consistency": {},
+   "correct": 999,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.5989,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "informative_missingness|no_check|3": {
+   "commit": 927,
+   "consistency": {},
+   "correct": 927,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.5456,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1,
+    "NOT_ADMITTED": 72
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "informative_missingness|no_check|6": {
+   "commit": 999,
+   "consistency": {},
+   "correct": 999,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.5989,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "informative_missingness|oracle_model|3": {
+   "commit": 724,
+   "consistency": {},
+   "correct": 724,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7167,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1,
+    "NONIDENTIFIABLE_CERTIFIED": 16,
+    "NOT_ADMITTED": 259
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "informative_missingness|oracle_model|6": {
+   "commit": 983,
+   "consistency": {},
+   "correct": 983,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.894,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1,
+    "NONIDENTIFIABLE_CERTIFIED": 16
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "informative_missingness|resolve_geometry|3": {
+   "commit": 835,
+   "consistency": {},
+   "correct": 835,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8103,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1,
+    "NOT_ADMITTED": 164
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "informative_missingness|resolve_geometry|6": {
+   "commit": 999,
+   "consistency": {},
+   "correct": 999,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.0494,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "informative_missingness|robust_F1_cm|3": {
+   "commit": 42,
+   "consistency": {
+    "CONSISTENT": 970,
+    "NOT_TESTED": 29
+   },
+   "correct": 42,
+   "dispositions": {
+    "BLOCKED:NO_DECLARED_EVIDENCE": 1,
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 42,
+    "INSUFFICIENT_EVIDENCE": 474,
+    "UNIDENTIFIABLE": 483
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8693,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1,
+    "INSUFFICIENT_EVIDENCE": 474,
+    "UNIDENTIFIABLE": 483
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 999,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1819,
+   "valid_hyp_tested": 637,
+   "verify_failed": 0
+  },
+  "informative_missingness|robust_F1_cm|6": {
+   "commit": 516,
+   "consistency": {
+    "CONSISTENT": 970,
+    "NOT_TESTED": 29
+   },
+   "correct": 516,
+   "dispositions": {
+    "BLOCKED:NO_DECLARED_EVIDENCE": 1,
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 516,
+    "UNIDENTIFIABLE": 483
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.6203,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1,
+    "UNIDENTIFIABLE": 483
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 999,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1819,
+   "valid_hyp_tested": 637,
+   "verify_failed": 0
+  },
+  "informative_missingness|robust_F1_nodelta|3": {
+   "commit": 243,
+   "consistency": {
+    "NOT_TESTED": 999
+   },
+   "correct": 243,
+   "dispositions": {
+    "BLOCKED:NO_DECLARED_EVIDENCE": 1,
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 243,
+    "INSUFFICIENT_EVIDENCE": 727,
+    "UNIDENTIFIABLE": 29
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.823,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1,
+    "INSUFFICIENT_EVIDENCE": 727,
+    "UNIDENTIFIABLE": 29
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 597,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 873,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "informative_missingness|robust_F1_nodelta|6": {
+   "commit": 970,
+   "consistency": {
+    "NOT_TESTED": 999
+   },
+   "correct": 970,
+   "dispositions": {
+    "BLOCKED:NO_DECLARED_EVIDENCE": 1,
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 970,
+    "UNIDENTIFIABLE": 29
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.461,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1,
+    "UNIDENTIFIABLE": 29
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 597,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 873,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "informative_missingness|robust_F1|3": {
+   "commit": 146,
+   "consistency": {
+    "CONSISTENT": 970,
+    "NOT_TESTED": 29
+   },
+   "correct": 146,
+   "dispositions": {
+    "BLOCKED:NO_DECLARED_EVIDENCE": 1,
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 146,
+    "INSUFFICIENT_EVIDENCE": 824,
+    "UNIDENTIFIABLE": 29
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.868,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1,
+    "INSUFFICIENT_EVIDENCE": 824,
+    "UNIDENTIFIABLE": 29
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 597,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 873,
+   "valid_hyp_tested": 637,
+   "verify_failed": 0
+  },
+  "informative_missingness|robust_F1|6": {
+   "commit": 967,
+   "consistency": {
+    "CONSISTENT": 970,
+    "NOT_TESTED": 29
+   },
+   "correct": 967,
+   "dispositions": {
+    "BLOCKED:NO_DECLARED_EVIDENCE": 1,
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 967,
+    "INSUFFICIENT_EVIDENCE": 3,
+    "UNIDENTIFIABLE": 29
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.6193,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1,
+    "INSUFFICIENT_EVIDENCE": 3,
+    "UNIDENTIFIABLE": 29
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 597,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 873,
+   "valid_hyp_tested": 637,
+   "verify_failed": 0
+  },
+  "informative_missingness|robust_F2|3": {
+   "commit": 4,
+   "consistency": {
+    "CONSISTENT": 970,
+    "NOT_TESTED": 29
+   },
+   "correct": 4,
+   "dispositions": {
+    "BLOCKED:NO_DECLARED_EVIDENCE": 1,
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 4,
+    "INSUFFICIENT_EVIDENCE": 826,
+    "UNIDENTIFIABLE": 169
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8982,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1,
+    "INSUFFICIENT_EVIDENCE": 826,
+    "UNIDENTIFIABLE": 169
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 999,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 2482,
+   "valid_hyp_tested": 1421,
+   "verify_failed": 0
+  },
+  "informative_missingness|robust_F2|6": {
+   "commit": 800,
+   "consistency": {
+    "CONSISTENT": 970,
+    "NOT_TESTED": 29
+   },
+   "correct": 800,
+   "dispositions": {
+    "BLOCKED:NO_DECLARED_EVIDENCE": 1,
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 800,
+    "INSUFFICIENT_EVIDENCE": 30,
+    "UNIDENTIFIABLE": 169
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.3479,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "BLOCKED": 1,
+    "INSUFFICIENT_EVIDENCE": 30,
+    "UNIDENTIFIABLE": 169
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 999,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 2482,
+   "valid_hyp_tested": 1421,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|check_abstain|3": {
+   "commit": 997,
+   "consistency": {},
+   "correct": 993,
+   "dispositions": {},
+   "false": 4,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3906,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 3
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|check_abstain|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 996,
+   "dispositions": {},
+   "false": 4,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3928,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|naive_intake|3": {
+   "commit": 997,
+   "consistency": {},
+   "correct": 993,
+   "dispositions": {},
+   "false": 4,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3906,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 3
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|naive_intake|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 996,
+   "dispositions": {},
+   "false": 4,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3928,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|no_check|3": {
+   "commit": 997,
+   "consistency": {},
+   "correct": 993,
+   "dispositions": {},
+   "false": 4,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3906,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 3
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|no_check|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 996,
+   "dispositions": {},
+   "false": 4,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3928,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|oracle_model|3": {
+   "commit": 908,
+   "consistency": {},
+   "correct": 908,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.5818,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 92
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|oracle_model|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 1000,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.6514,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|resolve_geometry|3": {
+   "commit": 966,
+   "consistency": {},
+   "correct": 966,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8016,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 34
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|resolve_geometry|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 1000,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.0426,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|robust_F1_cm|3": {
+   "commit": 89,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 89,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 89,
+    "INSUFFICIENT_EVIDENCE": 406,
+    "UNIDENTIFIABLE": 505
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8103,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 406,
+    "UNIDENTIFIABLE": 505
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 2000,
+   "valid_hyp_tested": 961,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|robust_F1_cm|6": {
+   "commit": 495,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 495,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 495,
+    "UNIDENTIFIABLE": 505
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.4379,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 505
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 2000,
+   "valid_hyp_tested": 961,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|robust_F1_nodelta|3": {
+   "commit": 442,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 442,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 442,
+    "INSUFFICIENT_EVIDENCE": 558
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7572,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 558
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|robust_F1_nodelta|6": {
+   "commit": 996,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 996,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 996,
+    "INSUFFICIENT_EVIDENCE": 4
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.1898,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 4
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|robust_F1|3": {
+   "commit": 302,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 302,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 302,
+    "INSUFFICIENT_EVIDENCE": 698
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7893,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 698
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 961,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|robust_F1|6": {
+   "commit": 994,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 994,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 994,
+    "INSUFFICIENT_EVIDENCE": 6
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.3259,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 6
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 961,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|robust_F2|3": {
+   "commit": 24,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 24,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 24,
+    "INSUFFICIENT_EVIDENCE": 937,
+    "UNIDENTIFIABLE": 39
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.9079,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 937,
+    "UNIDENTIFIABLE": 39
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 3943,
+   "valid_hyp_tested": 3377,
+   "verify_failed": 0
+  },
+  "misdeclared_variance|robust_F2|6": {
+   "commit": 899,
+   "consistency": {
+    "CONSISTENT": 1000
+   },
+   "correct": 899,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 899,
+    "INSUFFICIENT_EVIDENCE": 62,
+    "UNIDENTIFIABLE": 39
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.0877,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 62,
+    "UNIDENTIFIABLE": 39
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 3943,
+   "valid_hyp_tested": 3377,
+   "verify_failed": 0
+  },
+  "one_violator|check_abstain|3": {
+   "commit": 611,
+   "consistency": {},
+   "correct": 425,
+   "dispositions": {},
+   "false": 186,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4163,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 380,
+    "NOT_ADMITTED": 9
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "one_violator|check_abstain|6": {
+   "commit": 620,
+   "consistency": {},
+   "correct": 431,
+   "dispositions": {},
+   "false": 189,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4271,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 380
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "one_violator|naive_intake|3": {
+   "commit": 611,
+   "consistency": {},
+   "correct": 425,
+   "dispositions": {},
+   "false": 186,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4163,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 380,
+    "NOT_ADMITTED": 9
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "one_violator|naive_intake|6": {
+   "commit": 620,
+   "consistency": {},
+   "correct": 431,
+   "dispositions": {},
+   "false": 189,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4271,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 380
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "one_violator|no_check|3": {
+   "commit": 975,
+   "consistency": {},
+   "correct": 482,
+   "dispositions": {},
+   "false": 493,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4309,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 25
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "one_violator|no_check|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 494,
+   "dispositions": {},
+   "false": 506,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4508,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "one_violator|oracle_model|3": {
+   "commit": 883,
+   "consistency": {},
+   "correct": 882,
+   "dispositions": {},
+   "false": 1,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.5039,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 117
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "one_violator|oracle_model|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 999,
+   "dispositions": {},
+   "false": 1,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.6186,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "one_violator|resolve_geometry|3": {
+   "commit": 621,
+   "consistency": {},
+   "correct": 488,
+   "dispositions": {},
+   "false": 133,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8131,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_UNRESOLVED": 120,
+    "NOT_ADMITTED": 259
+   },
+   "revoked": 260,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "one_violator|resolve_geometry|6": {
+   "commit": 880,
+   "consistency": {},
+   "correct": 802,
+   "dispositions": {},
+   "false": 78,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.0343,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_UNRESOLVED": 120
+   },
+   "revoked": 260,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "one_violator|robust_F1_cm|3": {
+   "commit": 40,
+   "consistency": {
+    "CONSISTENT": 495,
+    "INCONSISTENT": 505
+   },
+   "correct": 40,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 40,
+    "INSUFFICIENT_EVIDENCE": 433,
+    "UNIDENTIFIABLE": 527
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7612,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 433,
+    "UNIDENTIFIABLE": 527
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1881,
+   "valid_hyp_tested": 899,
+   "verify_failed": 0
+  },
+  "one_violator|robust_F1_cm|6": {
+   "commit": 373,
+   "consistency": {
+    "CONSISTENT": 495,
+    "INCONSISTENT": 505
+   },
+   "correct": 373,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 373,
+    "INSUFFICIENT_EVIDENCE": 100,
+    "UNIDENTIFIABLE": 527
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.8299,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 100,
+    "UNIDENTIFIABLE": 527
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1881,
+   "valid_hyp_tested": 899,
+   "verify_failed": 0
+  },
+  "one_violator|robust_F1_nodelta|3": {
+   "commit": 58,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 58,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 58,
+    "INSUFFICIENT_EVIDENCE": 942
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8346,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 942
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "one_violator|robust_F1_nodelta|6": {
+   "commit": 648,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 648,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 648,
+    "INSUFFICIENT_EVIDENCE": 352
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.0688,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 352
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "one_violator|robust_F1|3": {
+   "commit": 291,
+   "consistency": {
+    "CONSISTENT": 495,
+    "INCONSISTENT": 505
+   },
+   "correct": 291,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 291,
+    "INSUFFICIENT_EVIDENCE": 709
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.6236,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 709
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 899,
+   "verify_failed": 0
+  },
+  "one_violator|robust_F1|6": {
+   "commit": 880,
+   "consistency": {
+    "CONSISTENT": 495,
+    "INCONSISTENT": 505
+   },
+   "correct": 880,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 880,
+    "INSUFFICIENT_EVIDENCE": 120
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.5375,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 120
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 899,
+   "verify_failed": 0
+  },
+  "one_violator|robust_F2|3": {
+   "commit": 30,
+   "consistency": {
+    "CONSISTENT": 402,
+    "INCONSISTENT": 598
+   },
+   "correct": 30,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 30,
+    "INSUFFICIENT_EVIDENCE": 869,
+    "UNIDENTIFIABLE": 101
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8672,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 869,
+    "UNIDENTIFIABLE": 101
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 3716,
+   "valid_hyp_tested": 2962,
+   "verify_failed": 0
+  },
+  "one_violator|robust_F2|6": {
+   "commit": 580,
+   "consistency": {
+    "CONSISTENT": 402,
+    "INCONSISTENT": 598
+   },
+   "correct": 580,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 580,
+    "INSUFFICIENT_EVIDENCE": 319,
+    "UNIDENTIFIABLE": 101
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.2032,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 319,
+    "UNIDENTIFIABLE": 101
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 3716,
+   "valid_hyp_tested": 2962,
+   "verify_failed": 0
+  },
+  "two_colluding|check_abstain|3": {
+   "commit": 633,
+   "consistency": {},
+   "correct": 174,
+   "dispositions": {},
+   "false": 459,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4149,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 348,
+    "NOT_ADMITTED": 19
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_colluding|check_abstain|6": {
+   "commit": 652,
+   "consistency": {},
+   "correct": 175,
+   "dispositions": {},
+   "false": 477,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4392,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 348
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_colluding|naive_intake|3": {
+   "commit": 633,
+   "consistency": {},
+   "correct": 174,
+   "dispositions": {},
+   "false": 459,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4149,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 348,
+    "NOT_ADMITTED": 19
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_colluding|naive_intake|6": {
+   "commit": 652,
+   "consistency": {},
+   "correct": 175,
+   "dispositions": {},
+   "false": 477,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4392,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 348
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_colluding|no_check|3": {
+   "commit": 979,
+   "consistency": {},
+   "correct": 177,
+   "dispositions": {},
+   "false": 802,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4107,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 21
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_colluding|no_check|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 178,
+   "dispositions": {},
+   "false": 822,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4281,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_colluding|oracle_model|3": {
+   "commit": 686,
+   "consistency": {},
+   "correct": 686,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.5449,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NONIDENTIFIABLE_CERTIFIED": 89,
+    "NOT_ADMITTED": 225
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_colluding|oracle_model|6": {
+   "commit": 911,
+   "consistency": {},
+   "correct": 911,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7944,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NONIDENTIFIABLE_CERTIFIED": 89
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_colluding|resolve_geometry|3": {
+   "commit": 624,
+   "consistency": {},
+   "correct": 224,
+   "dispositions": {},
+   "false": 400,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 151,
+   "mean_half_width_committed": 2.8036,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_UNRESOLVED": 162,
+    "NOT_ADMITTED": 214
+   },
+   "revoked": 186,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_colluding|resolve_geometry|6": {
+   "commit": 838,
+   "consistency": {},
+   "correct": 377,
+   "dispositions": {},
+   "false": 461,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 151,
+   "mean_half_width_committed": 3.978,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_UNRESOLVED": 162
+   },
+   "revoked": 186,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_colluding|robust_F1_cm|3": {
+   "commit": 91,
+   "consistency": {
+    "CONSISTENT": 541,
+    "INCONSISTENT": 459
+   },
+   "correct": 44,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 91,
+    "INSUFFICIENT_EVIDENCE": 421,
+    "UNIDENTIFIABLE": 488
+   },
+   "false": 47,
+   "false_notif": 47,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.6209,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 421,
+    "UNIDENTIFIABLE": 488
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 735,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 735,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_colluding|robust_F1_cm|6": {
+   "commit": 390,
+   "consistency": {
+    "CONSISTENT": 541,
+    "INCONSISTENT": 459
+   },
+   "correct": 249,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 390,
+    "INSUFFICIENT_EVIDENCE": 122,
+    "UNIDENTIFIABLE": 488
+   },
+   "false": 141,
+   "false_notif": 141,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.7775,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 122,
+    "UNIDENTIFIABLE": 488
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 735,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 735,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_colluding|robust_F1_nodelta|3": {
+   "commit": 32,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 30,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 32,
+    "INSUFFICIENT_EVIDENCE": 968
+   },
+   "false": 2,
+   "false_notif": 2,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8224,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 968
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_colluding|robust_F1_nodelta|6": {
+   "commit": 624,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 349,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 624,
+    "INSUFFICIENT_EVIDENCE": 376
+   },
+   "false": 275,
+   "false_notif": 275,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.1342,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 376
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_colluding|robust_F1|3": {
+   "commit": 141,
+   "consistency": {
+    "CONSISTENT": 541,
+    "FAMILY_REFUTED": 180,
+    "INCONSISTENT": 279
+   },
+   "correct": 31,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 141,
+    "FAMILY_REFUTED": 180,
+    "INSUFFICIENT_EVIDENCE": 679
+   },
+   "false": 110,
+   "false_notif": 110,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.6083,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "FAMILY_REFUTED": 180,
+    "INSUFFICIENT_EVIDENCE": 679
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_colluding|robust_F1|6": {
+   "commit": 771,
+   "consistency": {
+    "CONSISTENT": 541,
+    "FAMILY_REFUTED": 180,
+    "INCONSISTENT": 279
+   },
+   "correct": 355,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 771,
+    "FAMILY_REFUTED": 180,
+    "INSUFFICIENT_EVIDENCE": 49
+   },
+   "false": 416,
+   "false_notif": 416,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.8316,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "FAMILY_REFUTED": 180,
+    "INSUFFICIENT_EVIDENCE": 49
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_colluding|robust_F2|3": {
+   "commit": 46,
+   "consistency": {
+    "CONSISTENT": 445,
+    "INCONSISTENT": 555
+   },
+   "correct": 46,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 46,
+    "INSUFFICIENT_EVIDENCE": 865,
+    "UNIDENTIFIABLE": 89
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.5233,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 865,
+    "UNIDENTIFIABLE": 89
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 616,
+   "verify_failed": 0
+  },
+  "two_colluding|robust_F2|6": {
+   "commit": 308,
+   "consistency": {
+    "CONSISTENT": 445,
+    "INCONSISTENT": 555
+   },
+   "correct": 308,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 308,
+    "INSUFFICIENT_EVIDENCE": 603,
+    "UNIDENTIFIABLE": 89
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.4625,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 603,
+    "UNIDENTIFIABLE": 89
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 616,
+   "verify_failed": 0
+  },
+  "two_independent|check_abstain|3": {
+   "commit": 356,
+   "consistency": {},
+   "correct": 159,
+   "dispositions": {},
+   "false": 197,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3962,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 634,
+    "NOT_ADMITTED": 10
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_independent|check_abstain|6": {
+   "commit": 366,
+   "consistency": {},
+   "correct": 161,
+   "dispositions": {},
+   "false": 205,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4219,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 634
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_independent|naive_intake|3": {
+   "commit": 356,
+   "consistency": {},
+   "correct": 159,
+   "dispositions": {},
+   "false": 197,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.3962,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 634,
+    "NOT_ADMITTED": 10
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_independent|naive_intake|6": {
+   "commit": 366,
+   "consistency": {},
+   "correct": 161,
+   "dispositions": {},
+   "false": 205,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4219,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_DETECTED": 634
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_independent|no_check|3": {
+   "commit": 977,
+   "consistency": {},
+   "correct": 284,
+   "dispositions": {},
+   "false": 693,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4059,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NOT_ADMITTED": 23
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_independent|no_check|6": {
+   "commit": 1000,
+   "consistency": {},
+   "correct": 290,
+   "dispositions": {},
+   "false": 710,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.4264,
+   "no_anchor_tasks": 0,
+   "reasons": {},
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_independent|oracle_model|3": {
+   "commit": 684,
+   "consistency": {},
+   "correct": 684,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.5619,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NONIDENTIFIABLE_CERTIFIED": 92,
+    "NOT_ADMITTED": 224
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_independent|oracle_model|6": {
+   "commit": 908,
+   "consistency": {},
+   "correct": 908,
+   "dispositions": {},
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.7997,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "NONIDENTIFIABLE_CERTIFIED": 92
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_independent|resolve_geometry|3": {
+   "commit": 410,
+   "consistency": {},
+   "correct": 235,
+   "dispositions": {},
+   "false": 175,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 33,
+   "mean_half_width_committed": 2.8169,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_UNRESOLVED": 313,
+    "NOT_ADMITTED": 277
+   },
+   "revoked": 321,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_independent|resolve_geometry|6": {
+   "commit": 687,
+   "consistency": {},
+   "correct": 469,
+   "dispositions": {},
+   "false": 218,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 33,
+   "mean_half_width_committed": 4.0289,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "CONTRADICTION_UNRESOLVED": 313
+   },
+   "revoked": 321,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_independent|robust_F1_cm|3": {
+   "commit": 82,
+   "consistency": {
+    "CONSISTENT": 235,
+    "INCONSISTENT": 765
+   },
+   "correct": 44,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 82,
+    "INSUFFICIENT_EVIDENCE": 419,
+    "UNIDENTIFIABLE": 499
+   },
+   "false": 38,
+   "false_notif": 38,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.6303,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 419,
+    "UNIDENTIFIABLE": 499
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 747,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 747,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_independent|robust_F1_cm|6": {
+   "commit": 352,
+   "consistency": {
+    "CONSISTENT": 235,
+    "INCONSISTENT": 765
+   },
+   "correct": 269,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 352,
+    "INSUFFICIENT_EVIDENCE": 149,
+    "UNIDENTIFIABLE": 499
+   },
+   "false": 83,
+   "false_notif": 83,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.7894,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 149,
+    "UNIDENTIFIABLE": 499
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 747,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 747,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_independent|robust_F1_nodelta|3": {
+   "commit": 11,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 11,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 11,
+    "INSUFFICIENT_EVIDENCE": 989
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.8537,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 989
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_independent|robust_F1_nodelta|6": {
+   "commit": 431,
+   "consistency": {
+    "NOT_TESTED": 1000
+   },
+   "correct": 338,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 431,
+    "INSUFFICIENT_EVIDENCE": 569
+   },
+   "false": 93,
+   "false_notif": 93,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.5127,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 569
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_independent|robust_F1|3": {
+   "commit": 296,
+   "consistency": {
+    "CONSISTENT": 235,
+    "FAMILY_REFUTED": 167,
+    "INCONSISTENT": 598
+   },
+   "correct": 186,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 296,
+    "FAMILY_REFUTED": 167,
+    "INSUFFICIENT_EVIDENCE": 537
+   },
+   "false": 110,
+   "false_notif": 110,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.5737,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "FAMILY_REFUTED": 167,
+    "INSUFFICIENT_EVIDENCE": 537
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_independent|robust_F1|6": {
+   "commit": 701,
+   "consistency": {
+    "CONSISTENT": 235,
+    "FAMILY_REFUTED": 167,
+    "INCONSISTENT": 598
+   },
+   "correct": 489,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 701,
+    "FAMILY_REFUTED": 167,
+    "INSUFFICIENT_EVIDENCE": 132
+   },
+   "false": 212,
+   "false_notif": 212,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 3.4495,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "FAMILY_REFUTED": 167,
+    "INSUFFICIENT_EVIDENCE": 132
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "two_independent|robust_F2|3": {
+   "commit": 59,
+   "consistency": {
+    "CONSISTENT": 143,
+    "INCONSISTENT": 857
+   },
+   "correct": 59,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 59,
+    "INSUFFICIENT_EVIDENCE": 849,
+    "UNIDENTIFIABLE": 92
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 2.6642,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 849,
+    "UNIDENTIFIABLE": 92
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 612,
+   "verify_failed": 0
+  },
+  "two_independent|robust_F2|6": {
+   "commit": 424,
+   "consistency": {
+    "CONSISTENT": 143,
+    "INCONSISTENT": 857
+   },
+   "correct": 424,
+   "dispositions": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 424,
+    "INSUFFICIENT_EVIDENCE": 484,
+    "UNIDENTIFIABLE": 92
+   },
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "mean_half_width_committed": 4.2278,
+   "no_anchor_tasks": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 484,
+    "UNIDENTIFIABLE": 92
+   },
+   "revoked": 0,
+   "tasks": 1000,
+   "tif": 1000,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 1000,
+   "valid_hyp_tested": 612,
+   "verify_failed": 0
+  }
+ },
+ "checks": {
+  "error_budget_matched": true,
+  "robust_commitments_replayed": true,
+  "seeds": true
+ },
+ "delta": "1/20",
+ "environment": {
+  "jobs": 4,
+  "python": "3.13.18"
+ },
+ "error_budget": {
+  "check_abstain": [
+   "1/4",
+   "0"
+  ],
+  "naive_intake": [
+   "1/4",
+   "0"
+  ],
+  "no_check": [
+   "1/4",
+   "0"
+  ],
+  "resolve_geometry": [
+   "1/5",
+   "1/20"
+  ],
+  "robust_F1": [
+   "1/5",
+   "1/20"
+  ],
+  "robust_F1_cm": [
+   "1/5",
+   "1/20"
+  ],
+  "robust_F1_nodelta": [
+   "1/4",
+   "0"
+  ],
+  "robust_F2": [
+   "1/5",
+   "1/20"
+  ]
+ },
+ "extra_paired": {
+  "F1_vs_check_abstain_all_worlds": {
+   "correct|3": {
+    "ci95_seed_bootstrap": [
+     -0.462077,
+     -0.442
+    ],
+    "mean_per_task": -0.451846,
+    "seeds": 20,
+    "tasks": 13000,
+    "tasks_with_decrease": 6424,
+    "tasks_with_increase": 550
+   },
+   "correct|6": {
+    "ci95_seed_bootstrap": [
+     0.138769,
+     0.149231
+    ],
+    "mean_per_task": 0.144231,
+    "seeds": 20,
+    "tasks": 13000,
+    "tasks_with_decrease": 147,
+    "tasks_with_increase": 2022
+   },
+   "false|3": {
+    "ci95_seed_bootstrap": [
+     -0.179923,
+     -0.170231
+    ],
+    "mean_per_task": -0.175538,
+    "seeds": 20,
+    "tasks": 13000,
+    "tasks_with_decrease": 2480,
+    "tasks_with_increase": 198
+   },
+   "false|6": {
+    "ci95_seed_bootstrap": [
+     -0.103308,
+     -0.092
+    ],
+    "mean_per_task": -0.098231,
+    "seeds": 20,
+    "tasks": 13000,
+    "tasks_with_decrease": 1583,
+    "tasks_with_increase": 306
+   }
+  },
+  "F1_vs_check_abstain_correct_single_violator": {
+   "|3": {
+    "ci95_seed_bootstrap": [
+     -0.4975,
+     -0.4615
+    ],
+    "mean_per_task": -0.479,
+    "seeds": 20,
+    "tasks": 4000,
+    "tasks_with_decrease": 2239,
+    "tasks_with_increase": 323
+   },
+   "|6": {
+    "ci95_seed_bootstrap": [
+     0.2385,
+     0.2665
+    ],
+    "mean_per_task": 0.25225,
+    "seeds": 20,
+    "tasks": 4000,
+    "tasks_with_decrease": 34,
+    "tasks_with_increase": 1043
+   }
+  },
+  "F2_vs_F1_correct_honest": {
+   "|3": {
+    "ci95_seed_bootstrap": [
+     -0.285,
+     -0.229
+    ],
+    "mean_per_task": -0.256,
+    "seeds": 20,
+    "tasks": 1000,
+    "tasks_with_decrease": 256,
+    "tasks_with_increase": 0
+   },
+   "|6": {
+    "ci95_seed_bootstrap": [
+     -0.133,
+     -0.093
+    ],
+    "mean_per_task": -0.111,
+    "seeds": 20,
+    "tasks": 1000,
+    "tasks_with_decrease": 111,
+    "tasks_with_increase": 0
+   }
+  },
+  "elimination_value_F1_vs_nodelta": {
+   "correct|3": {
+    "ci95_seed_bootstrap": [
+     -0.033,
+     -0.024615
+    ],
+    "mean_per_task": -0.028769,
+    "seeds": 20,
+    "tasks": 13000,
+    "tasks_with_decrease": 891,
+    "tasks_with_increase": 517
+   },
+   "correct|6": {
+    "ci95_seed_bootstrap": [
+     0.032,
+     0.039615
+    ],
+    "mean_per_task": 0.035692,
+    "seeds": 20,
+    "tasks": 13000,
+    "tasks_with_decrease": 90,
+    "tasks_with_increase": 554
+   },
+   "false|3": {
+    "ci95_seed_bootstrap": [
+     0.008385,
+     0.012769
+    ],
+    "mean_per_task": 0.010462,
+    "seeds": 20,
+    "tasks": 13000,
+    "tasks_with_decrease": 84,
+    "tasks_with_increase": 220
+   },
+   "false|6": {
+    "ci95_seed_bootstrap": [
+     0.014692,
+     0.02
+    ],
+    "mean_per_task": 0.017154,
+    "seeds": 20,
+    "tasks": 13000,
+    "tasks_with_decrease": 86,
+    "tasks_with_increase": 309
+   }
+  }
+ },
+ "families": {
+  "robust_F1": {
+   "answer_alpha": "1/5",
+   "delta": "1/20",
+   "kind": "F1",
+   "scope": "AT_MOST_ONE_SOURCE_VIOLATES_ITS_DECLARATION"
+  },
+  "robust_F1_cm": {
+   "answer_alpha": "1/5",
+   "delta": "1/20",
+   "kind": "F1_cm",
+   "scope": "AT_MOST_ONE_SOURCE_VIOLATES_OR_ONLY_THE_SHARED_CALIBRATION_GROUP_DOES"
+  },
+  "robust_F1_nodelta": {
+   "answer_alpha": "1/4",
+   "delta": "0",
+   "kind": "F1",
+   "scope": "AT_MOST_ONE_SOURCE_VIOLATES_ITS_DECLARATION"
+  },
+  "robust_F2": {
+   "answer_alpha": "1/5",
+   "delta": "1/20",
+   "kind": "F2",
+   "scope": "AT_MOST_TWO_SOURCES_VIOLATE_THEIR_DECLARATIONS"
+  }
+ },
+ "generator": "ralph.integration.robust_bench",
+ "hypotheses": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true,
+  "P6": true,
+  "P7": true
+ },
+ "overall": {
+  "check_abstain|3": {
+   "commit": 10844,
+   "correct": 8279,
+   "false": 2565,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "no_anchor_tasks": 0,
+   "revoked": 0,
+   "tasks": 13000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "check_abstain|6": {
+   "commit": 11036,
+   "correct": 8425,
+   "false": 2611,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "no_anchor_tasks": 0,
+   "revoked": 0,
+   "tasks": 13000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "naive_intake|3": {
+   "commit": 11347,
+   "correct": 8749,
+   "false": 2598,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "no_anchor_tasks": 0,
+   "revoked": 0,
+   "tasks": 13000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "naive_intake|6": {
+   "commit": 11528,
+   "correct": 8884,
+   "false": 2644,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "no_anchor_tasks": 0,
+   "revoked": 0,
+   "tasks": 13000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "no_check|3": {
+   "commit": 12284,
+   "correct": 8485,
+   "false": 3799,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "no_anchor_tasks": 0,
+   "revoked": 0,
+   "tasks": 13000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "no_check|6": {
+   "commit": 12507,
+   "correct": 8641,
+   "false": 3866,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "no_anchor_tasks": 0,
+   "revoked": 0,
+   "tasks": 13000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "oracle_model|3": {
+   "commit": 10300,
+   "correct": 10295,
+   "false": 5,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "no_anchor_tasks": 0,
+   "revoked": 0,
+   "tasks": 13000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "oracle_model|6": {
+   "commit": 11835,
+   "correct": 11830,
+   "false": 5,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "no_anchor_tasks": 0,
+   "revoked": 0,
+   "tasks": 13000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "resolve_geometry|3": {
+   "commit": 10554,
+   "correct": 8555,
+   "false": 1999,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 184,
+   "no_anchor_tasks": 0,
+   "revoked": 800,
+   "tasks": 13000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "resolve_geometry|6": {
+   "commit": 11836,
+   "correct": 10294,
+   "false": 1542,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 184,
+   "no_anchor_tasks": 0,
+   "revoked": 800,
+   "tasks": 13000,
+   "tif": 0,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 0,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "robust_F1_cm|3": {
+   "commit": 706,
+   "correct": 621,
+   "false": 85,
+   "false_notif": 85,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "no_anchor_tasks": 505,
+   "revoked": 0,
+   "tasks": 13000,
+   "tif": 11989,
+   "unidentifiable_no_anchor": 505,
+   "valid_elim": 0,
+   "valid_hyp": 28463,
+   "valid_hyp_tested": 17010,
+   "verify_failed": 0
+  },
+  "robust_F1_cm|6": {
+   "commit": 5799,
+   "correct": 5575,
+   "false": 224,
+   "false_notif": 224,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "no_anchor_tasks": 505,
+   "revoked": 0,
+   "tasks": 13000,
+   "tif": 11989,
+   "unidentifiable_no_anchor": 505,
+   "valid_elim": 0,
+   "valid_hyp": 28463,
+   "valid_hyp_tested": 17010,
+   "verify_failed": 0
+  },
+  "robust_F1_nodelta|3": {
+   "commit": 2926,
+   "correct": 2779,
+   "false": 147,
+   "false_notif": 147,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "no_anchor_tasks": 505,
+   "revoked": 0,
+   "tasks": 13000,
+   "tif": 7125,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 17766,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "robust_F1_nodelta|6": {
+   "commit": 10947,
+   "correct": 9836,
+   "false": 1111,
+   "false_notif": 1111,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "no_anchor_tasks": 505,
+   "revoked": 0,
+   "tasks": 13000,
+   "tif": 7125,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 17766,
+   "valid_hyp_tested": 0,
+   "verify_failed": 0
+  },
+  "robust_F1|3": {
+   "commit": 2688,
+   "correct": 2405,
+   "false": 283,
+   "false_notif": 283,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "no_anchor_tasks": 505,
+   "revoked": 0,
+   "tasks": 13000,
+   "tif": 7125,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 17766,
+   "valid_hyp_tested": 17010,
+   "verify_failed": 0
+  },
+  "robust_F1|6": {
+   "commit": 11634,
+   "correct": 10300,
+   "false": 1334,
+   "false_notif": 1334,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "no_anchor_tasks": 505,
+   "revoked": 0,
+   "tasks": 13000,
+   "tif": 7125,
+   "unidentifiable_no_anchor": 0,
+   "valid_elim": 0,
+   "valid_hyp": 17766,
+   "valid_hyp_tested": 17010,
+   "verify_failed": 0
+  },
+  "robust_F2|3": {
+   "commit": 270,
+   "correct": 270,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "no_anchor_tasks": 505,
+   "revoked": 0,
+   "tasks": 13000,
+   "tif": 11774,
+   "unidentifiable_no_anchor": 93,
+   "valid_elim": 0,
+   "valid_hyp": 52868,
+   "valid_hyp_tested": 45796,
+   "verify_failed": 0
+  },
+  "robust_F2|6": {
+   "commit": 9187,
+   "correct": 8802,
+   "false": 385,
+   "false_notif": 385,
+   "false_tif": 0,
+   "incorrect_revocation": 0,
+   "no_anchor_tasks": 505,
+   "revoked": 0,
+   "tasks": 13000,
+   "tif": 11774,
+   "unidentifiable_no_anchor": 93,
+   "valid_elim": 0,
+   "valid_hyp": 52868,
+   "valid_hyp_tested": 45796,
+   "verify_failed": 0
+  }
+ },
+ "phase": "R10C",
+ "preregistration": {
+  "P1": "false claims / tasks with a valid hypothesis in the family <= alpha + delta = 1/4, per robust family and tolerance",
+  "P2": "valid hypotheses eliminated / valid hypotheses with a testable pair <= delta = 1/20",
+  "P3": "robust_F1 - check_abstain and robust_F1 - resolve_geometry, false claims per task, single-violator worlds ['one_violator', 'identity_collision', 'faulty_anchor', 'misdeclared_variance']: CI95 upper < 0 at u_max 3 and 6",
+  "P4": "robust_F1 - check_abstain, correct per task, honest world, u_max 3: CI95 upper < 0 (the price of robustness)",
+  "P5": "robust_F2 - robust_F1, false claims per task, two-violator worlds ['two_independent', 'two_colluding', 'bias_limit_exceeded', 'correlated_sources'], u_max 6: CI95 upper < 0",
+  "P6": "robust_F1_cm UNIDENTIFIABLE on every common_mode task without an anchor",
+  "P7": "common_mode, u_max 6: false-claim rate > 0.10 for no_check, check_abstain, resolve_geometry and robust_F1; <= 1/4 for robust_F1_cm"
+ },
+ "procedures": [
+  "no_check",
+  "check_abstain",
+  "naive_intake",
+  "resolve_geometry",
+  "robust_F1_nodelta",
+  "robust_F1",
+  "robust_F2",
+  "robust_F1_cm"
+ ],
+ "references": [
+  "oracle_model"
+ ],
+ "seconds_per_seed": {
+  "1300": 54.229,
+  "1301": 53.31,
+  "1302": 53.86,
+  "1303": 52.369,
+  "1304": 54.612,
+  "1305": 54.156,
+  "1306": 55.341,
+  "1307": 55.048,
+  "1308": 52.408,
+  "1309": 53.061,
+  "1310": 54.096,
+  "1311": 54.157,
+  "1312": 52.737,
+  "1313": 54.563,
+  "1314": 54.946,
+  "1315": 54.59,
+  "1316": 56.325,
+  "1317": 54.981,
+  "1318": 54.489,
+  "1319": 55.624
+ },
+ "seeds": [
+  1300,
+  1301,
+  1302,
+  1303,
+  1304,
+  1305,
+  1306,
+  1307,
+  1308,
+  1309,
+  1310,
+  1311,
+  1312,
+  1313,
+  1314,
+  1315,
+  1316,
+  1317,
+  1318,
+  1319
+ ],
+ "tasks_per_world_per_seed": 50,
+ "tolerances": [
+  3,
+  6
+ ],
+ "wall_seconds": 274.151,
+ "worlds": [
+  "honest",
+  "one_violator",
+  "two_independent",
+  "two_colluding",
+  "common_mode",
+  "faulty_anchor",
+  "correlated_sources",
+  "misdeclared_variance",
+  "bias_limit_exceeded",
+  "identity_collision",
+  "conflicting_mirror",
+  "informative_missingness",
+  "ambiguous_provenance"
+ ]
+}

@@ -1,0 +1,281 @@
+{
+  "PHASE": "R10C_MODEL_FAMILY_ROBUSTNESS",
+  "BASE_COMMIT": "8cbddab (R10B results) on 14a402d (R9 merge)",
+  "DEV_BRANCH": "research/ralph-bunnynet-r10",
+  "IMPLEMENTATION_COMMIT": "091dcf8",
+  "DISPOSITION": "PASS_BOUNDED_MODEL_FAMILY_ROBUSTNESS_SCOPE_CONDITIONAL",
+  "DISPOSITION_NOTE": "The robust hull over a declared model family, elimination with its own delta and every mechanical and adversarial check pass, and all seven preregistered hypotheses hold on seeds 1300-1319. No robust family made a false claim on a task whose family contained a valid hypothesis; every robust false claim came from out-of-scope worlds (colluding or common-mode faults). Robustness costs width: at u_max 3 the leave-one-out hull commits 277 correct answers in the honest world against 982 for check_abstain; at u_max 6 it matches resolve_geometry's correct commitments with fewer false claims in single-violator worlds. The common-mode family returns UNIDENTIFIABLE on every common-mode task without an independent anchor (505/505), the correct impossibility result.",
+  "ACTIVE_SOURCE_CHANGES": {
+    "derived_changes_to_r9_active_source": {},
+    "added": [
+      "src/ralph/bunnynet/robust.py",
+      "src/ralph/integration/robust_bench.py",
+      "qualification/r10c_robust_matrix.py"
+    ],
+    "documentation": [
+      "docs/R10.md (R10C section)",
+      "BUNNYNET.md (R10 phase record row)"
+    ],
+    "research_pytorch_modified": false
+  },
+  "FROZEN_SOURCE_PINS": {
+    "research/PYTORCH_RALPH_SHA256.txt": "498/498 verified, mismatched=[]",
+    "ralph_verify_regression_pins_before_equal_after": true,
+    "frozen_manifest_entries": 281
+  },
+  "NEW_TESTS": {
+    "bunnynet/test_bn_r10c_robust": 28,
+    "integration/test_r10c_robust_bench": 14,
+    "total": 42
+  },
+  "TESTS_PASSED": {
+    "bunnynet": 193,
+    "controller": 48,
+    "integration": 117,
+    "integration_skipped": 0,
+    "runner_total": 358,
+    "ralph_verify_regression": 1264,
+    "tower_smokes": {
+      "smoke_r3": "PASS",
+      "smoke_r4": "PASS",
+      "smoke_r5": "PASS",
+      "smoke_r72_port": "PASS"
+    }
+  },
+  "TESTS_FAILED": [],
+  "R9_REGRESSION": "every R9, R10A and R10B test passes unchanged; no R9 active source changed in R10C (additive only)",
+  "TOWER_BASELINE_PARITY": {
+    "research_pytorch_diff_since_base": "0 lines",
+    "smoke_r72_port_output_sha256": "109d657db3fb94e4f229da3e74b19feb798d0685ec3b4115eec6cd352098c77c (identical to R9)",
+    "tower_used_in_r10c": "no; evidence-level worlds"
+  },
+  "ACTUAL_RALPH_CONTROLLER_EXECUTED": "not exercised by R10C (no acquisition: procedures are compared on the same delivered evidence); the R9D controller on the retriever is R10A, acquisition under a family is R10D",
+  "FINITE_FAMILY_COVERAGE": "R10B resolve_geometry is a matched baseline here: 800 revocations, 184 of them of an honest source (151 of 186 in two_colluding)",
+  "MODEL_FAMILY_ROBUSTNESS": {
+    "construction": "hypotheses derived from one base state by declared transitions; hull over survivors of per-hypothesis fixed-time intervals at alpha; elimination by an exact pairwise Chebyshev test with Bonferroni over design-determined testable pairs at delta; miscoverage <= alpha + delta conditional on the scope (at least one hypothesis valid)",
+    "families": {
+      "robust_F1": {
+        "answer_alpha": "1/5",
+        "delta": "1/20",
+        "kind": "F1",
+        "scope": "AT_MOST_ONE_SOURCE_VIOLATES_ITS_DECLARATION"
+      },
+      "robust_F1_cm": {
+        "answer_alpha": "1/5",
+        "delta": "1/20",
+        "kind": "F1_cm",
+        "scope": "AT_MOST_ONE_SOURCE_VIOLATES_OR_ONLY_THE_SHARED_CALIBRATION_GROUP_DOES"
+      },
+      "robust_F1_nodelta": {
+        "answer_alpha": "1/4",
+        "delta": "0",
+        "kind": "F1",
+        "scope": "AT_MOST_ONE_SOURCE_VIOLATES_ITS_DECLARATION"
+      },
+      "robust_F2": {
+        "answer_alpha": "1/5",
+        "delta": "1/20",
+        "kind": "F2",
+        "scope": "AT_MOST_TWO_SOURCES_VIOLATE_THEIR_DECLARATIONS"
+      }
+    },
+    "dispositions": [
+      "CERTIFIED_UNDER_BOUNDED_FAMILY",
+      "INSUFFICIENT_EVIDENCE",
+      "UNIDENTIFIABLE",
+      "UNRESOLVED",
+      "FAMILY_REFUTED",
+      "REJECTED_STALE",
+      "INVALID_SPECIFICATION"
+    ],
+    "consistency": [
+      "CONSISTENT",
+      "INCONSISTENT",
+      "FAMILY_REFUTED",
+      "NOT_TESTED"
+    ],
+    "false_claims_with_a_valid_hypothesis_in_family": {
+      "robust_F1_cm|3": "0/11989",
+      "robust_F1_cm|6": "0/11989",
+      "robust_F1_nodelta|3": "0/7125",
+      "robust_F1_nodelta|6": "0/7125",
+      "robust_F1|3": "0/7125",
+      "robust_F1|6": "0/7125",
+      "robust_F2|3": "0/11774",
+      "robust_F2|6": "0/11774"
+    },
+    "false_claims_with_no_valid_hypothesis_in_family": {
+      "robust_F1_cm|3": 85,
+      "robust_F1_cm|6": 224,
+      "robust_F1_nodelta|3": 147,
+      "robust_F1_nodelta|6": 1111,
+      "robust_F1|3": 283,
+      "robust_F1|6": 1334,
+      "robust_F2|3": 0,
+      "robust_F2|6": 385
+    },
+    "results_correct_false": {
+      "no_check": {
+        "3": "8485/3799",
+        "6": "8641/3866"
+      },
+      "check_abstain": {
+        "3": "8279/2565",
+        "6": "8425/2611"
+      },
+      "naive_intake": {
+        "3": "8749/2598",
+        "6": "8884/2644"
+      },
+      "resolve_geometry": {
+        "3": "8555/1999",
+        "6": "10294/1542"
+      },
+      "robust_F1_nodelta": {
+        "3": "2779/147",
+        "6": "9836/1111"
+      },
+      "robust_F1": {
+        "3": "2405/283",
+        "6": "10300/1334"
+      },
+      "robust_F2": {
+        "3": "270/0",
+        "6": "8802/385"
+      },
+      "robust_F1_cm": {
+        "3": "621/85",
+        "6": "5575/224"
+      },
+      "oracle_model": {
+        "3": "10295/5",
+        "6": "11830/5"
+      }
+    },
+    "preregistered_hypotheses": {
+      "P1": {
+        "statement": "false claims / tasks with a valid hypothesis in the family <= alpha + delta = 1/4, per robust family and tolerance",
+        "result": "PASS"
+      },
+      "P2": {
+        "statement": "valid hypotheses eliminated / valid hypotheses with a testable pair <= delta = 1/20",
+        "result": "PASS"
+      },
+      "P3": {
+        "statement": "robust_F1 - check_abstain and robust_F1 - resolve_geometry, false claims per task, single-violator worlds ['one_violator', 'identity_collision', 'faulty_anchor', 'misdeclared_variance']: CI95 upper < 0 at u_max 3 and 6",
+        "result": "PASS"
+      },
+      "P4": {
+        "statement": "robust_F1 - check_abstain, correct per task, honest world, u_max 3: CI95 upper < 0 (the price of robustness)",
+        "result": "PASS"
+      },
+      "P5": {
+        "statement": "robust_F2 - robust_F1, false claims per task, two-violator worlds ['two_independent', 'two_colluding', 'bias_limit_exceeded', 'correlated_sources'], u_max 6: CI95 upper < 0",
+        "result": "PASS"
+      },
+      "P6": {
+        "statement": "robust_F1_cm UNIDENTIFIABLE on every common_mode task without an anchor",
+        "result": "PASS"
+      },
+      "P7": {
+        "statement": "common_mode, u_max 6: false-claim rate > 0.10 for no_check, check_abstain, resolve_geometry and robust_F1; <= 1/4 for robust_F1_cm",
+        "result": "PASS"
+      }
+    },
+    "common_mode_false_claim_rate_u6": {
+      "check_abstain": 0.879,
+      "no_check": 0.88,
+      "resolve_geometry": 0.606,
+      "robust_F1": 0.672,
+      "robust_F1_cm": 0.0,
+      "robust_F2": 0.385
+    },
+    "correct_impossibility": "robust_F1_cm UNIDENTIFIABLE on 505/505 common_mode tasks without an anchor, at u_max 3 and 6"
+  },
+  "FALSE_MODEL_EXCLUSION": {
+    "elimination_budget": "delta = 1/20, separate from the answer level 1/5 (radii identical for delta 0, 1/20, 1/10; pinned by test)",
+    "valid_hypotheses_eliminated": {
+      "robust_F1": "0/17010",
+      "robust_F1_cm": "0/17010",
+      "robust_F1_nodelta": "0/0",
+      "robust_F2": "0/45796"
+    },
+    "family_refuted_tasks_F1": "347 (every hypothesis eliminated; the scope itself is in doubt)",
+    "elimination_out_of_scope_effect": "F1 vs the no-elimination ablation at u_max 6: +0.036 correct per task [+0.032, +0.040] and +0.017 false [+0.015, +0.020], all false claims out of scope"
+  },
+  "RISK_COVERAGE": {
+    "matched_total_error_budget": "1/4 for every procedure (ERROR_BUDGET)",
+    "selective_risk_u3": {
+      "no_check": 0.3093,
+      "check_abstain": 0.2365,
+      "resolve_geometry": 0.1894,
+      "robust_F1": 0.1053,
+      "robust_F2": 0.0,
+      "robust_F1_cm": 0.1204
+    },
+    "selective_risk_u6": {
+      "no_check": 0.3091,
+      "check_abstain": 0.2366,
+      "resolve_geometry": 0.1303,
+      "robust_F1": 0.1147,
+      "robust_F2": 0.0419,
+      "robust_F1_cm": 0.0386
+    },
+    "note": "selective risk pools in-scope and out-of-scope worlds; in-scope risk was 0 for every robust family"
+  },
+  "COMPUTATIONAL_COST": {
+    "evaluation_wall_seconds": 274.151,
+    "jobs": 4,
+    "tasks": 13000,
+    "mean_ms_per_task_all_procedures_both_tolerances": 83.5,
+    "note": "measured as wall time per seed / 650 tasks; component costs are R10E"
+  },
+  "RETAINED_STATE_BYTES": "not measured in R10C (R10E)",
+  "PARAMETER_DELTA": 0,
+  "EXTERNAL_CLOCK_INVARIANCE": "not applicable: R10C does not use the Tower (evidence-level worlds); the Tower read-only contract is unchanged (research/pytorch diff 0 lines)",
+  "FULL_REPO_CI_WAITED_FOR": false,
+  "ADVERSARIAL_CONTROLS": [
+    "unsupported model elimination refused: delta = 0 eliminates nothing; without INDEPENDENT_BLOCKS BunnyNet admits no evidence block",
+    "omission of the true model: colluding pair defeats F1 (false claim, truth not in family) while F2 abstains (test and matrix)",
+    "common-mode agreement with falsehood: CONSISTENT family certifies a false interval (test; 672 F1 false claims at u_max 6)",
+    "correct impossibility: common-mode hypothesis without an anchor is UNIDENTIFIABLE with a BunnyNet witness",
+    "free common offset equals the group revoked (exact equivalence test with the two-coordinate model)",
+    "colluding faults and incorrect revocation (R10B adjudication revokes the honest source; counted)",
+    "forged reports (altered hull, disposition, eliminations, delta) fail replay",
+    "stale base state and another evidence authority: REJECTED_STALE",
+    "identity collision of hypotheses (same derived state, including transition reorderings): INVALID_SPECIFICATION",
+    "underivable hypothesis (revoking an absent source): INVALID_SPECIFICATION",
+    "resource exhaustion yields UNRESOLVED without mutating the owner's state or audit log",
+    "conflicting mirrors block the task; the naive intake (false independence) commits and makes 33 false claims",
+    "procedures never read the truth (identical outputs when theta and violators are changed)",
+    "elimination does not reuse the answer budget; no multiplicity penalty (radius equals the single-model fixed-time radius)"
+  ],
+  "CLAIM_BOUNDARIES": [
+    "every guarantee is conditional on the declared scope (at least one valid hypothesis); data can refute the scope (FAMILY_REFUTED), never confirm it",
+    "consistency is not correctness and survival is not reliability",
+    "hypotheses are revocations; a bounded common-mode offset is not modelled",
+    "the elimination test is pairwise on the target direction; hypotheses with fewer than two self-identifying partitions cannot be eliminated",
+    "the family depends on the delivered design; informative missingness breaks design-blindness and is reported as a world, not a guarantee",
+    "ambiguous provenance is handled by an intake envelope, not by an attribution family",
+    "one evidence-level generator family, seeds 1300-1319 fixed in advance; development seeds 1000-1004 never reported",
+    "correlated sources, misdeclared variance and informative missingness were weak in this generator (few false claims for any procedure)"
+  ],
+  "REMAINING_BLOCKERS": [
+    "acquisition that discriminates between hypotheses (R10D)",
+    "declaration status beyond caller declaration (R10D)",
+    "cost of re-assessing every hypothesis from scratch (R10E)"
+  ],
+  "NEXT_ACTION": "R10D: discriminative acquisition (task-value J under an explicit outcome model, the R9D exact planner for complementarity, declaration statuses, independent calibration versus correlated measurements)",
+  "REPOSITORY_CI_NOTE": "pre-existing failure at the base commit, unrelated: tests/boundary/test_system_authority.py::test_forbidden_beta_structure_is_absent; the 7 R10C changed or new files were checked against ELPIS_SYSTEM.json boundary_policy with no violations",
+  "ENVIRONMENT": {
+    "python": "3.13.18",
+    "torch": "not used by R10C (Tower smokes only)",
+    "threads": "4 worker processes",
+    "device": "CPU"
+  },
+  "R10C_OUTPUT_SHA256": {
+    "research/ralph/docs/receipts/r10c_robust_matrix.json": "03b7258c16c005ef086d236295140e846dd81c857bb75882850738b18f1435d8",
+    "research/ralph/docs/receipts/r10c_robust_matrix.md": "d1ca1181ec97cff455c21dae32be9272badecb86ca0383b2b81f86f2d4da4903"
+  },
+  "PROVENANCE_NOTE": "seed banks and hypotheses P1-P7 were committed in 091dcf8 before the evaluation; the evaluation ran from a clean export of 091dcf8 (git archive)"
+}
