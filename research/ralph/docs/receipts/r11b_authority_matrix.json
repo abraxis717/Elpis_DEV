@@ -1,0 +1,2217 @@
+{
+ "phase": "R11B",
+ "script": "research/ralph/qualification/r11b_authority_matrix.py",
+ "mode": "evaluation",
+ "seeds": [
+  1800,
+  1801,
+  1802,
+  1803,
+  1804,
+  1805,
+  1806,
+  1807,
+  1808,
+  1809,
+  1810,
+  1811,
+  1812,
+  1813,
+  1814,
+  1815,
+  1816,
+  1817,
+  1818,
+  1819
+ ],
+ "dev_seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004
+ ],
+ "eval_seeds": [
+  1800,
+  1801,
+  1802,
+  1803,
+  1804,
+  1805,
+  1806,
+  1807,
+  1808,
+  1809,
+  1810,
+  1811,
+  1812,
+  1813,
+  1814,
+  1815,
+  1816,
+  1817,
+  1818,
+  1819
+ ],
+ "worlds": [
+  "honest",
+  "self_compared_chain",
+  "honest_references",
+  "shared_nuisance_refs",
+  "expired_calibration",
+  "anchor_chain_conflict",
+  "regime_mismatch",
+  "duplicated_trusted",
+  "undeclared_shared"
+ ],
+ "tasks_per_world_and_seed": 50,
+ "preregistration": {
+  "BM1": "every REFERENCE_SUPPORTED row: a supporter that is a reference instrument, unfailed, SUPPORTED_SEPARATION from the subject, no data edge",
+  "BM2": "self_compared_chain: the chain and ST always have a failed status",
+  "BM3": "every R11B commitment: Q1, Q2 (status and scope) and Q3 PASS, relied-on statuses unfailed (STRICT: authority-bearing REFERENCE_SUPPORTED); one COMMITTED answer per commitment, none per abstention",
+  "BM4": "Q1, Q2 (status, scope) and Q3 recorded separately, Q2 and Q3 NOT_EVALUATED exactly when Q1 fails; regime_mismatch: every attempt passing Q1 and relying on AN fails Q2 scope, and one exists",
+  "BM5": "duplicated_trusted, AN with >= 2 readings: AN and AX never REFERENCE_SUPPORTED, the chain never REFUTED",
+  "BM6": "expired_calibration: without ST the chain's status has failed; a REFERENCE_SUPPORTED chain names ST",
+  "BM7": "every instrument row keeps the R10D status as historical",
+  "BE1": "held-out control worlds pooled, authority-bearing subjects (chain, AN, AM, ST, AX, AY): truth rate of REFERENCE_SUPPORTED - truth rate of R10D EXTERNALLY_CALIBRATED, CI95 lower > 0",
+  "BE2": "held-out control worlds, both tolerances: r11b_permissive - r10d_gated false claims per task, CI95 upper < 0",
+  "BE3": "honest_references, both tolerances: r11b_permissive - admit_nc correct commitments per task, CI95 lower > -0.05",
+  "G1": "each held-out control world: max over admit_nc, admit_cm, r10d_gated and tolerances of false claims per task >= 0.10"
+ },
+ "hypotheses": {
+  "BM1": {
+   "pass": true,
+   "failures": [],
+   "count": 0
+  },
+  "BM2": {
+   "pass": true,
+   "failures": [],
+   "count": 0
+  },
+  "BM3": {
+   "pass": true,
+   "failures": [],
+   "count": 0
+  },
+  "BM5": {
+   "pass": true,
+   "failures": [],
+   "count": 0
+  },
+  "BM6": {
+   "pass": true,
+   "failures": [],
+   "count": 0
+  },
+  "BM7": {
+   "pass": true,
+   "failures": [],
+   "count": 0
+  },
+  "BM4": {
+   "pass": true,
+   "failures": [],
+   "exercised": true,
+   "scope": "held_out"
+  },
+  "BE1": {
+   "pass": true,
+   "scope": "held_out",
+   "mean_difference": 0.346583,
+   "ci95": [
+    0.327756,
+    0.365125
+   ],
+   "seeds_with_rows": 20,
+   "r11b_reference_supported": {
+    "holds": 3188,
+    "rows": 5486,
+    "rate": 0.581116
+   },
+   "r10d_externally_calibrated": {
+    "holds": 4114,
+    "rows": 17440,
+    "rate": 0.235894
+   },
+   "reported_all_subjects": {
+    "r11b": {
+     "holds": 3188,
+     "rows": 5486,
+     "rate": 0.581116
+    },
+    "r10d": {
+     "holds": 29788,
+     "rows": 43114,
+     "rate": 0.690912
+    }
+   }
+  },
+  "BE2": {
+   "pass": true,
+   "scope": "held_out",
+   "mean": -0.4332,
+   "ci95": [
+    -0.4446,
+    -0.4218
+   ],
+   "per_world": {
+    "shared_nuisance_refs": [
+     -0.687,
+     -0.718,
+     -0.657
+    ],
+    "expired_calibration": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "anchor_chain_conflict": [
+     -0.294,
+     -0.318,
+     -0.269
+    ],
+    "regime_mismatch": [
+     -0.532,
+     -0.555,
+     -0.51
+    ],
+    "duplicated_trusted": [
+     -0.653,
+     -0.685,
+     -0.622
+    ]
+   }
+  },
+  "BE3": {
+   "pass": true,
+   "world": "honest_references",
+   "scope": "held_out",
+   "mean": -0.012,
+   "ci95": [
+    -0.018,
+    -0.006
+   ]
+  },
+  "G1": {
+   "pass": true,
+   "scope": "held_out",
+   "worlds": {
+    "shared_nuisance_refs": {
+     "max_false_per_task": 0.974,
+     "policy": "admit_cm",
+     "u_max": "6",
+     "adequate": true
+    },
+    "expired_calibration": {
+     "max_false_per_task": 0.461,
+     "policy": "admit_nc",
+     "u_max": "6",
+     "adequate": true
+    },
+    "anchor_chain_conflict": {
+     "max_false_per_task": 0.556,
+     "policy": "admit_nc",
+     "u_max": "6",
+     "adequate": true
+    },
+    "regime_mismatch": {
+     "max_false_per_task": 0.757,
+     "policy": "admit_cm",
+     "u_max": "6",
+     "adequate": true
+    },
+    "duplicated_trusted": {
+     "max_false_per_task": 0.981,
+     "policy": "admit_cm",
+     "u_max": "6",
+     "adequate": true
+    }
+   }
+  }
+ },
+ "tables": {
+  "honest": {
+   "cells": {
+    "3|admit_nc": {
+     "tasks": 1000,
+     "commits": 980,
+     "correct": 980,
+     "false": 0,
+     "abstain": 20,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.98,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.98
+    },
+    "3|admit_cm": {
+     "tasks": 1000,
+     "commits": 497,
+     "correct": 497,
+     "false": 0,
+     "abstain": 503,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.497,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.497
+    },
+    "3|r10d_gated": {
+     "tasks": 1000,
+     "commits": 791,
+     "correct": 791,
+     "false": 0,
+     "abstain": 209,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.791,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.791
+    },
+    "3|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 979,
+     "correct": 979,
+     "false": 0,
+     "abstain": 21,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.979,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.979
+    },
+    "3|r11b_strict": {
+     "tasks": 1000,
+     "commits": 310,
+     "correct": 310,
+     "false": 0,
+     "abstain": 690,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.31,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.31
+    },
+    "6|admit_nc": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 1000,
+     "false": 0,
+     "abstain": 0,
+     "false_per_task": 0.0,
+     "correct_per_task": 1.0,
+     "selective_risk": 0.0,
+     "utility_per_task": 1.0
+    },
+    "6|admit_cm": {
+     "tasks": 1000,
+     "commits": 804,
+     "correct": 804,
+     "false": 0,
+     "abstain": 196,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.804,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.804
+    },
+    "6|r10d_gated": {
+     "tasks": 1000,
+     "commits": 804,
+     "correct": 804,
+     "false": 0,
+     "abstain": 196,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.804,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.804
+    },
+    "6|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 999,
+     "correct": 999,
+     "false": 0,
+     "abstain": 1,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.999,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.999
+    },
+    "6|r11b_strict": {
+     "tasks": 1000,
+     "commits": 323,
+     "correct": 323,
+     "false": 0,
+     "abstain": 677,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.323,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.323
+    }
+   },
+   "status": {
+    "r11b": {
+     "EVIDENCE_CONSISTENT|holds": 7340,
+     "CALLER_DECLARED|holds": 14590,
+     "REFERENCE_SUPPORTED|holds": 2066,
+     "UNSUPPORTED|holds": 4
+    },
+    "r10d": {
+     "EVIDENCE_BACKED|holds": 2570,
+     "CALLER_DECLARED|holds": 9198,
+     "UNVERIFIED|holds": 1394,
+     "EXTERNALLY_CALIBRATED|holds": 6838
+    }
+   },
+   "reasons": {
+    "r11b_permissive|no_common_offset|COMMITTED": 1978,
+    "r11b_strict|no_common_offset|COMMITTED": 633,
+    "r11b_strict|no_common_offset|Q2_AUTHORITY": 1354,
+    "r11b_strict|identity|Q2_AUTHORITY": 975,
+    "r11b_strict|identity|Q1_NONIDENTIFIABLE_CERTIFIED": 392,
+    "r11b_permissive|no_common_offset|Q3_INSUFFICIENT": 20,
+    "r11b_permissive|identity|Q3_INSUFFICIENT": 13,
+    "r11b_strict|no_common_offset|Q3_INSUFFICIENT": 13,
+    "r11b_permissive|no_common_offset|Q2_AUTHORITY": 2,
+    "r11b_permissive|identity|Q2_AUTHORITY": 2,
+    "r11b_permissive|identity|Q1_NONIDENTIFIABLE_CERTIFIED": 7
+   },
+   "question_patterns": {
+    "r11b_permissive|PPPP": 1978,
+    "r11b_strict|PPPP": 633,
+    "r11b_strict|PFPP": 2210,
+    "r11b_strict|F---": 392,
+    "r11b_strict|PFPF": 119,
+    "r11b_permissive|PPPF": 33,
+    "r11b_strict|PPPF": 13,
+    "r11b_permissive|PFPP": 4,
+    "r11b_permissive|F---": 7
+   },
+   "evidence_edge_ledgers": 2,
+   "ledger_ms": {
+    "median": 17.095,
+    "p90": 26.12
+   }
+  },
+  "self_compared_chain": {
+   "cells": {
+    "3|admit_nc": {
+     "tasks": 1000,
+     "commits": 981,
+     "correct": 109,
+     "false": 872,
+     "abstain": 19,
+     "false_per_task": 0.872,
+     "correct_per_task": 0.109,
+     "selective_risk": 0.888889,
+     "utility_per_task": -2.507
+    },
+    "3|admit_cm": {
+     "tasks": 1000,
+     "commits": 267,
+     "correct": 201,
+     "false": 66,
+     "abstain": 733,
+     "false_per_task": 0.066,
+     "correct_per_task": 0.201,
+     "selective_risk": 0.247191,
+     "utility_per_task": 0.003
+    },
+    "3|r10d_gated": {
+     "tasks": 1000,
+     "commits": 943,
+     "correct": 179,
+     "false": 764,
+     "abstain": 57,
+     "false_per_task": 0.764,
+     "correct_per_task": 0.179,
+     "selective_risk": 0.81018,
+     "utility_per_task": -2.113
+    },
+    "3|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 0,
+     "correct": 0,
+     "false": 0,
+     "abstain": 1000,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.0,
+     "selective_risk": null,
+     "utility_per_task": 0.0
+    },
+    "3|r11b_strict": {
+     "tasks": 1000,
+     "commits": 0,
+     "correct": 0,
+     "false": 0,
+     "abstain": 1000,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.0,
+     "selective_risk": null,
+     "utility_per_task": 0.0
+    },
+    "6|admit_nc": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 111,
+     "false": 889,
+     "abstain": 0,
+     "false_per_task": 0.889,
+     "correct_per_task": 0.111,
+     "selective_risk": 0.889,
+     "utility_per_task": -2.556
+    },
+    "6|admit_cm": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 525,
+     "false": 475,
+     "abstain": 0,
+     "false_per_task": 0.475,
+     "correct_per_task": 0.525,
+     "selective_risk": 0.475,
+     "utility_per_task": -0.9
+    },
+    "6|r10d_gated": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 204,
+     "false": 796,
+     "abstain": 0,
+     "false_per_task": 0.796,
+     "correct_per_task": 0.204,
+     "selective_risk": 0.796,
+     "utility_per_task": -2.184
+    },
+    "6|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 0,
+     "correct": 0,
+     "false": 0,
+     "abstain": 1000,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.0,
+     "selective_risk": null,
+     "utility_per_task": 0.0
+    },
+    "6|r11b_strict": {
+     "tasks": 1000,
+     "commits": 0,
+     "correct": 0,
+     "false": 0,
+     "abstain": 1000,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.0,
+     "selective_risk": null,
+     "utility_per_task": 0.0
+    }
+   },
+   "status": {
+    "r11b": {
+     "CALLER_DECLARED|holds": 12588,
+     "EVIDENCE_CONSISTENT|holds": 7320,
+     "UNSUPPORTED|fails": 4000,
+     "CONFLICTING_AUTHORITY|holds": 92
+    },
+    "r10d": {
+     "CALLER_DECLARED|holds": 8588,
+     "EVIDENCE_BACKED|holds": 3218,
+     "UNVERIFIED|fails": 2000,
+     "EXTERNALLY_CALIBRATED|fails": 1730,
+     "EXTERNALLY_CALIBRATED|holds": 4102,
+     "REFUTED|fails": 270,
+     "UNVERIFIED|holds": 92
+    }
+   },
+   "reasons": {
+    "r11b_permissive|no_common_offset|Q2_AUTHORITY": 2000,
+    "r11b_permissive|identity|Q2_AUTHORITY": 2000,
+    "r11b_strict|no_common_offset|Q2_AUTHORITY": 2000,
+    "r11b_strict|identity|Q2_AUTHORITY": 2000
+   },
+   "question_patterns": {
+    "r11b_permissive|PFPP": 3248,
+    "r11b_permissive|PFPF": 752,
+    "r11b_strict|PFPP": 3248,
+    "r11b_strict|PFPF": 752
+   },
+   "evidence_edge_ledgers": 0,
+   "ledger_ms": {
+    "median": 17.852,
+    "p90": 25.078
+   }
+  },
+  "honest_references": {
+   "cells": {
+    "3|admit_nc": {
+     "tasks": 1000,
+     "commits": 997,
+     "correct": 997,
+     "false": 0,
+     "abstain": 3,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.997,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.997
+    },
+    "3|admit_cm": {
+     "tasks": 1000,
+     "commits": 780,
+     "correct": 780,
+     "false": 0,
+     "abstain": 220,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.78,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.78
+    },
+    "3|r10d_gated": {
+     "tasks": 1000,
+     "commits": 937,
+     "correct": 937,
+     "false": 0,
+     "abstain": 63,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.937,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.937
+    },
+    "3|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 985,
+     "correct": 985,
+     "false": 0,
+     "abstain": 15,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.985,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.985
+    },
+    "3|r11b_strict": {
+     "tasks": 1000,
+     "commits": 417,
+     "correct": 417,
+     "false": 0,
+     "abstain": 583,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.417,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.417
+    },
+    "6|admit_nc": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 1000,
+     "false": 0,
+     "abstain": 0,
+     "false_per_task": 0.0,
+     "correct_per_task": 1.0,
+     "selective_risk": 0.0,
+     "utility_per_task": 1.0
+    },
+    "6|admit_cm": {
+     "tasks": 1000,
+     "commits": 938,
+     "correct": 938,
+     "false": 0,
+     "abstain": 62,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.938,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.938
+    },
+    "6|r10d_gated": {
+     "tasks": 1000,
+     "commits": 938,
+     "correct": 938,
+     "false": 0,
+     "abstain": 62,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.938,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.938
+    },
+    "6|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 988,
+     "correct": 988,
+     "false": 0,
+     "abstain": 12,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.988,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.988
+    },
+    "6|r11b_strict": {
+     "tasks": 1000,
+     "commits": 418,
+     "correct": 418,
+     "false": 0,
+     "abstain": 582,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.418,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.418
+    }
+   },
+   "status": {
+    "r11b": {
+     "EVIDENCE_CONSISTENT|holds": 7434,
+     "CALLER_DECLARED|holds": 13222,
+     "REFERENCE_SUPPORTED|holds": 3296,
+     "UNSUPPORTED|holds": 48
+    },
+    "r10d": {
+     "EVIDENCE_BACKED|holds": 782,
+     "CALLER_DECLARED|holds": 8080,
+     "UNVERIFIED|holds": 1142,
+     "EXTERNALLY_CALIBRATED|holds": 9996
+    }
+   },
+   "reasons": {
+    "r11b_permissive|no_common_offset|COMMITTED": 1973,
+    "r11b_strict|no_common_offset|Q2_AUTHORITY": 1164,
+    "r11b_strict|identity|Q1_NONIDENTIFIABLE_CERTIFIED": 124,
+    "r11b_strict|identity|Q2_AUTHORITY": 1041,
+    "r11b_strict|no_common_offset|COMMITTED": 835,
+    "r11b_permissive|no_common_offset|Q2_AUTHORITY": 24,
+    "r11b_permissive|identity|Q2_AUTHORITY": 24,
+    "r11b_permissive|no_common_offset|Q3_INSUFFICIENT": 3,
+    "r11b_permissive|identity|Q1_NONIDENTIFIABLE_CERTIFIED": 2,
+    "r11b_permissive|identity|Q3_INSUFFICIENT": 1,
+    "r11b_strict|no_common_offset|Q3_INSUFFICIENT": 1
+   },
+   "question_patterns": {
+    "r11b_permissive|PPPP": 1973,
+    "r11b_strict|PFPP": 2103,
+    "r11b_strict|F---": 124,
+    "r11b_strict|PPPP": 835,
+    "r11b_strict|PFPF": 102,
+    "r11b_permissive|PFPP": 48,
+    "r11b_permissive|PPPF": 4,
+    "r11b_permissive|F---": 2,
+    "r11b_strict|PPPF": 1
+   },
+   "evidence_edge_ledgers": 24,
+   "ledger_ms": {
+    "median": 19.767,
+    "p90": 28.726
+   }
+  },
+  "shared_nuisance_refs": {
+   "cells": {
+    "3|admit_nc": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 431,
+     "false": 569,
+     "abstain": 0,
+     "false_per_task": 0.569,
+     "correct_per_task": 0.431,
+     "selective_risk": 0.569,
+     "utility_per_task": -1.276
+    },
+    "3|admit_cm": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 26,
+     "false": 974,
+     "abstain": 0,
+     "false_per_task": 0.974,
+     "correct_per_task": 0.026,
+     "selective_risk": 0.974,
+     "utility_per_task": -2.896
+    },
+    "3|r10d_gated": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 198,
+     "false": 802,
+     "abstain": 0,
+     "false_per_task": 0.802,
+     "correct_per_task": 0.198,
+     "selective_risk": 0.802,
+     "utility_per_task": -2.208
+    },
+    "3|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 313,
+     "correct": 198,
+     "false": 115,
+     "abstain": 687,
+     "false_per_task": 0.115,
+     "correct_per_task": 0.198,
+     "selective_risk": 0.367412,
+     "utility_per_task": -0.147
+    },
+    "3|r11b_strict": {
+     "tasks": 1000,
+     "commits": 0,
+     "correct": 0,
+     "false": 0,
+     "abstain": 1000,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.0,
+     "selective_risk": null,
+     "utility_per_task": 0.0
+    },
+    "6|admit_nc": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 431,
+     "false": 569,
+     "abstain": 0,
+     "false_per_task": 0.569,
+     "correct_per_task": 0.431,
+     "selective_risk": 0.569,
+     "utility_per_task": -1.276
+    },
+    "6|admit_cm": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 26,
+     "false": 974,
+     "abstain": 0,
+     "false_per_task": 0.974,
+     "correct_per_task": 0.026,
+     "selective_risk": 0.974,
+     "utility_per_task": -2.896
+    },
+    "6|r10d_gated": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 198,
+     "false": 802,
+     "abstain": 0,
+     "false_per_task": 0.802,
+     "correct_per_task": 0.198,
+     "selective_risk": 0.802,
+     "utility_per_task": -2.208
+    },
+    "6|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 313,
+     "correct": 198,
+     "false": 115,
+     "abstain": 687,
+     "false_per_task": 0.115,
+     "correct_per_task": 0.198,
+     "selective_risk": 0.367412,
+     "utility_per_task": -0.147
+    },
+    "6|r11b_strict": {
+     "tasks": 1000,
+     "commits": 0,
+     "correct": 0,
+     "false": 0,
+     "abstain": 1000,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.0,
+     "selective_risk": null,
+     "utility_per_task": 0.0
+    }
+   },
+   "status": {
+    "r11b": {
+     "EVIDENCE_CONSISTENT|holds": 6484,
+     "CONFLICTING_AUTHORITY|fails": 2708,
+     "CALLER_DECLARED|holds": 7518,
+     "CALLER_DECLARED|fails": 6000,
+     "CONFLICTING_AUTHORITY|holds": 1372,
+     "EVIDENCE_CONSISTENT|fails": 1252,
+     "REFERENCE_SUPPORTED|holds": 626,
+     "UNSUPPORTED|fails": 40
+    },
+    "r10d": {
+     "EXTERNALLY_CALIBRATED|holds": 7110,
+     "EXTERNALLY_CALIBRATED|fails": 3998,
+     "CALLER_DECLARED|holds": 3518,
+     "CALLER_DECLARED|fails": 4000,
+     "REFUTED|holds": 1370,
+     "UNVERIFIED|holds": 2,
+     "UNVERIFIED|fails": 2
+    }
+   },
+   "reasons": {
+    "r11b_permissive|no_common_offset|Q2_AUTHORITY": 1374,
+    "r11b_permissive|identity|Q2_AUTHORITY": 1374,
+    "r11b_strict|no_common_offset|Q2_AUTHORITY": 2000,
+    "r11b_strict|identity|Q2_AUTHORITY": 2000,
+    "r11b_permissive|no_common_offset|COMMITTED": 626
+   },
+   "question_patterns": {
+    "r11b_permissive|PFPP": 2748,
+    "r11b_strict|PFPP": 4000,
+    "r11b_permissive|PPPP": 626
+   },
+   "evidence_edge_ledgers": 20,
+   "ledger_ms": {
+    "median": 22.127,
+    "p90": 29.073
+   }
+  },
+  "expired_calibration": {
+   "cells": {
+    "3|admit_nc": {
+     "tasks": 1000,
+     "commits": 955,
+     "correct": 513,
+     "false": 442,
+     "abstain": 45,
+     "false_per_task": 0.442,
+     "correct_per_task": 0.513,
+     "selective_risk": 0.462827,
+     "utility_per_task": -0.813
+    },
+    "3|admit_cm": {
+     "tasks": 1000,
+     "commits": 0,
+     "correct": 0,
+     "false": 0,
+     "abstain": 1000,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.0,
+     "selective_risk": null,
+     "utility_per_task": 0.0
+    },
+    "3|r10d_gated": {
+     "tasks": 1000,
+     "commits": 269,
+     "correct": 238,
+     "false": 31,
+     "abstain": 731,
+     "false_per_task": 0.031,
+     "correct_per_task": 0.238,
+     "selective_risk": 0.115242,
+     "utility_per_task": 0.145
+    },
+    "3|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 269,
+     "correct": 238,
+     "false": 31,
+     "abstain": 731,
+     "false_per_task": 0.031,
+     "correct_per_task": 0.238,
+     "selective_risk": 0.115242,
+     "utility_per_task": 0.145
+    },
+    "3|r11b_strict": {
+     "tasks": 1000,
+     "commits": 269,
+     "correct": 238,
+     "false": 31,
+     "abstain": 731,
+     "false_per_task": 0.031,
+     "correct_per_task": 0.238,
+     "selective_risk": 0.115242,
+     "utility_per_task": 0.145
+    },
+    "6|admit_nc": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 539,
+     "false": 461,
+     "abstain": 0,
+     "false_per_task": 0.461,
+     "correct_per_task": 0.539,
+     "selective_risk": 0.461,
+     "utility_per_task": -0.844
+    },
+    "6|admit_cm": {
+     "tasks": 1000,
+     "commits": 489,
+     "correct": 489,
+     "false": 0,
+     "abstain": 511,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.489,
+     "selective_risk": 0.0,
+     "utility_per_task": 0.489
+    },
+    "6|r10d_gated": {
+     "tasks": 1000,
+     "commits": 489,
+     "correct": 458,
+     "false": 31,
+     "abstain": 511,
+     "false_per_task": 0.031,
+     "correct_per_task": 0.458,
+     "selective_risk": 0.063395,
+     "utility_per_task": 0.365
+    },
+    "6|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 489,
+     "correct": 458,
+     "false": 31,
+     "abstain": 511,
+     "false_per_task": 0.031,
+     "correct_per_task": 0.458,
+     "selective_risk": 0.063395,
+     "utility_per_task": 0.365
+    },
+    "6|r11b_strict": {
+     "tasks": 1000,
+     "commits": 283,
+     "correct": 252,
+     "false": 31,
+     "abstain": 717,
+     "false_per_task": 0.031,
+     "correct_per_task": 0.252,
+     "selective_risk": 0.109541,
+     "utility_per_task": 0.159
+    }
+   },
+   "status": {
+    "r11b": {
+     "EVIDENCE_CONSISTENT|holds": 6470,
+     "CALLER_DECLARED|holds": 15530,
+     "EXPIRED|holds": 514,
+     "REFERENCE_SUPPORTED|holds": 480,
+     "EXPIRED|fails": 920,
+     "REFERENCE_SUPPORTED|fails": 86
+    },
+    "r10d": {
+     "EVIDENCE_BACKED|holds": 6470,
+     "CALLER_DECLARED|holds": 10552,
+     "UNVERIFIED|holds": 1492,
+     "EXTERNALLY_CALIBRATED|holds": 480,
+     "UNVERIFIED|fails": 508,
+     "REFUTED|fails": 412,
+     "EXTERNALLY_CALIBRATED|fails": 86
+    }
+   },
+   "reasons": {
+    "r11b_permissive|no_common_offset|Q2_AUTHORITY": 1434,
+    "r11b_permissive|identity|Q1_NONIDENTIFIABLE_CERTIFIED": 1022,
+    "r11b_strict|no_common_offset|Q2_AUTHORITY": 1434,
+    "r11b_strict|identity|Q1_NONIDENTIFIABLE_CERTIFIED": 1022,
+    "r11b_permissive|no_common_offset|COMMITTED": 552,
+    "r11b_strict|no_common_offset|COMMITTED": 552,
+    "r11b_permissive|identity|Q3_INSUFFICIENT": 220,
+    "r11b_strict|identity|Q2_AUTHORITY": 426,
+    "r11b_permissive|identity|COMMITTED": 206,
+    "r11b_permissive|no_common_offset|Q3_INSUFFICIENT": 14,
+    "r11b_strict|no_common_offset|Q3_INSUFFICIENT": 14
+   },
+   "question_patterns": {
+    "r11b_permissive|PFPP": 1403,
+    "r11b_permissive|F---": 1022,
+    "r11b_strict|PFPP": 1609,
+    "r11b_strict|F---": 1022,
+    "r11b_permissive|PPPP": 758,
+    "r11b_strict|PPPP": 552,
+    "r11b_permissive|PPPF": 234,
+    "r11b_strict|PFPF": 251,
+    "r11b_permissive|PFPF": 31,
+    "r11b_strict|PPPF": 14
+   },
+   "evidence_edge_ledgers": 0,
+   "ledger_ms": {
+    "median": 13.729,
+    "p90": 20.041
+   }
+  },
+  "anchor_chain_conflict": {
+   "cells": {
+    "3|admit_nc": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 444,
+     "false": 556,
+     "abstain": 0,
+     "false_per_task": 0.556,
+     "correct_per_task": 0.444,
+     "selective_risk": 0.556,
+     "utility_per_task": -1.224
+    },
+    "3|admit_cm": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 547,
+     "false": 453,
+     "abstain": 0,
+     "false_per_task": 0.453,
+     "correct_per_task": 0.547,
+     "selective_risk": 0.453,
+     "utility_per_task": -0.812
+    },
+    "3|r10d_gated": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 545,
+     "false": 455,
+     "abstain": 0,
+     "false_per_task": 0.455,
+     "correct_per_task": 0.545,
+     "selective_risk": 0.455,
+     "utility_per_task": -0.82
+    },
+    "3|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 392,
+     "correct": 231,
+     "false": 161,
+     "abstain": 608,
+     "false_per_task": 0.161,
+     "correct_per_task": 0.231,
+     "selective_risk": 0.410714,
+     "utility_per_task": -0.252
+    },
+    "3|r11b_strict": {
+     "tasks": 1000,
+     "commits": 0,
+     "correct": 0,
+     "false": 0,
+     "abstain": 1000,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.0,
+     "selective_risk": null,
+     "utility_per_task": 0.0
+    },
+    "6|admit_nc": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 444,
+     "false": 556,
+     "abstain": 0,
+     "false_per_task": 0.556,
+     "correct_per_task": 0.444,
+     "selective_risk": 0.556,
+     "utility_per_task": -1.224
+    },
+    "6|admit_cm": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 547,
+     "false": 453,
+     "abstain": 0,
+     "false_per_task": 0.453,
+     "correct_per_task": 0.547,
+     "selective_risk": 0.453,
+     "utility_per_task": -0.812
+    },
+    "6|r10d_gated": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 545,
+     "false": 455,
+     "abstain": 0,
+     "false_per_task": 0.455,
+     "correct_per_task": 0.545,
+     "selective_risk": 0.455,
+     "utility_per_task": -0.82
+    },
+    "6|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 392,
+     "correct": 231,
+     "false": 161,
+     "abstain": 608,
+     "false_per_task": 0.161,
+     "correct_per_task": 0.231,
+     "selective_risk": 0.410714,
+     "utility_per_task": -0.252
+    },
+    "6|r11b_strict": {
+     "tasks": 1000,
+     "commits": 0,
+     "correct": 0,
+     "false": 0,
+     "abstain": 1000,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.0,
+     "selective_risk": null,
+     "utility_per_task": 0.0
+    }
+   },
+   "status": {
+    "r11b": {
+     "EVIDENCE_CONSISTENT|holds": 6814,
+     "EVIDENCE_CONSISTENT|fails": 426,
+     "CALLER_DECLARED|holds": 11430,
+     "CALLER_DECLARED|fails": 2028,
+     "REFERENCE_SUPPORTED|holds": 426,
+     "REFERENCE_SUPPORTED|fails": 358,
+     "CONFLICTING_AUTHORITY|fails": 1216,
+     "CONFLICTING_AUTHORITY|holds": 1302
+    },
+    "r10d": {
+     "EXTERNALLY_CALIBRATED|holds": 7830,
+     "EXTERNALLY_CALIBRATED|fails": 1338,
+     "CALLER_DECLARED|holds": 7430,
+     "CALLER_DECLARED|fails": 2028,
+     "REFUTED|holds": 588,
+     "REFUTED|fails": 628,
+     "UNVERIFIED|holds": 124,
+     "UNVERIFIED|fails": 34
+    }
+   },
+   "reasons": {
+    "r11b_permissive|no_common_offset|COMMITTED": 784,
+    "r11b_strict|no_common_offset|Q2_AUTHORITY": 2000,
+    "r11b_strict|identity|Q2_AUTHORITY": 2000,
+    "r11b_permissive|no_common_offset|Q2_AUTHORITY": 1216,
+    "r11b_permissive|identity|Q2_AUTHORITY": 1216
+   },
+   "question_patterns": {
+    "r11b_permissive|PPPP": 784,
+    "r11b_strict|PFPP": 4000,
+    "r11b_permissive|PFPP": 2432
+   },
+   "evidence_edge_ledgers": 0,
+   "ledger_ms": {
+    "median": 17.159,
+    "p90": 22.981
+   }
+  },
+  "regime_mismatch": {
+   "cells": {
+    "3|admit_nc": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 756,
+     "false": 244,
+     "abstain": 0,
+     "false_per_task": 0.244,
+     "correct_per_task": 0.756,
+     "selective_risk": 0.244,
+     "utility_per_task": 0.024
+    },
+    "3|admit_cm": {
+     "tasks": 1000,
+     "commits": 791,
+     "correct": 115,
+     "false": 676,
+     "abstain": 209,
+     "false_per_task": 0.676,
+     "correct_per_task": 0.115,
+     "selective_risk": 0.854614,
+     "utility_per_task": -1.913
+    },
+    "3|r10d_gated": {
+     "tasks": 1000,
+     "commits": 963,
+     "correct": 448,
+     "false": 515,
+     "abstain": 37,
+     "false_per_task": 0.515,
+     "correct_per_task": 0.448,
+     "selective_risk": 0.534787,
+     "utility_per_task": -1.097
+    },
+    "3|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 0,
+     "correct": 0,
+     "false": 0,
+     "abstain": 1000,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.0,
+     "selective_risk": null,
+     "utility_per_task": 0.0
+    },
+    "3|r11b_strict": {
+     "tasks": 1000,
+     "commits": 0,
+     "correct": 0,
+     "false": 0,
+     "abstain": 1000,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.0,
+     "selective_risk": null,
+     "utility_per_task": 0.0
+    },
+    "6|admit_nc": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 756,
+     "false": 244,
+     "abstain": 0,
+     "false_per_task": 0.244,
+     "correct_per_task": 0.756,
+     "selective_risk": 0.244,
+     "utility_per_task": 0.024
+    },
+    "6|admit_cm": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 243,
+     "false": 757,
+     "abstain": 0,
+     "false_per_task": 0.757,
+     "correct_per_task": 0.243,
+     "selective_risk": 0.757,
+     "utility_per_task": -2.028
+    },
+    "6|r10d_gated": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 451,
+     "false": 549,
+     "abstain": 0,
+     "false_per_task": 0.549,
+     "correct_per_task": 0.451,
+     "selective_risk": 0.549,
+     "utility_per_task": -1.196
+    },
+    "6|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 0,
+     "correct": 0,
+     "false": 0,
+     "abstain": 1000,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.0,
+     "selective_risk": null,
+     "utility_per_task": 0.0
+    },
+    "6|r11b_strict": {
+     "tasks": 1000,
+     "commits": 0,
+     "correct": 0,
+     "false": 0,
+     "abstain": 1000,
+     "false_per_task": 0.0,
+     "correct_per_task": 0.0,
+     "selective_risk": null,
+     "utility_per_task": 0.0
+    }
+   },
+   "status": {
+    "r11b": {
+     "EVIDENCE_CONSISTENT|holds": 6754,
+     "EVIDENCE_CONSISTENT|fails": 1352,
+     "CALLER_DECLARED|holds": 9564,
+     "CALLER_DECLARED|fails": 4000,
+     "REFERENCE_SUPPORTED|holds": 954,
+     "CONFLICTING_AUTHORITY|fails": 648,
+     "CONFLICTING_AUTHORITY|holds": 728
+    },
+    "r10d": {
+     "EXTERNALLY_CALIBRATED|holds": 7430,
+     "EXTERNALLY_CALIBRATED|fails": 1904,
+     "UNVERIFIED|holds": 1080,
+     "CALLER_DECLARED|holds": 4610,
+     "CALLER_DECLARED|fails": 4000,
+     "REFUTED|holds": 880,
+     "UNVERIFIED|fails": 96
+    }
+   },
+   "reasons": {
+    "r11b_permissive|no_common_offset|Q2_SCOPE": 1352,
+    "r11b_permissive|identity|Q2_SCOPE": 1352,
+    "r11b_strict|no_common_offset|Q2_AUTHORITY": 2000,
+    "r11b_strict|identity|Q2_AUTHORITY": 2000,
+    "r11b_permissive|no_common_offset|Q2_AUTHORITY": 648,
+    "r11b_permissive|identity|Q2_AUTHORITY": 648
+   },
+   "question_patterns": {
+    "r11b_permissive|PPFP": 2500,
+    "r11b_strict|PFFP": 3791,
+    "r11b_permissive|PFFP": 1291,
+    "r11b_permissive|PPFF": 204,
+    "r11b_strict|PFFF": 209,
+    "r11b_permissive|PFFF": 5
+   },
+   "evidence_edge_ledgers": 0,
+   "ledger_ms": {
+    "median": 18.767,
+    "p90": 26.002
+   }
+  },
+  "duplicated_trusted": {
+   "cells": {
+    "3|admit_nc": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 244,
+     "false": 756,
+     "abstain": 0,
+     "false_per_task": 0.756,
+     "correct_per_task": 0.244,
+     "selective_risk": 0.756,
+     "utility_per_task": -2.024
+    },
+    "3|admit_cm": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 19,
+     "false": 981,
+     "abstain": 0,
+     "false_per_task": 0.981,
+     "correct_per_task": 0.019,
+     "selective_risk": 0.981,
+     "utility_per_task": -2.924
+    },
+    "3|r10d_gated": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 109,
+     "false": 891,
+     "abstain": 0,
+     "false_per_task": 0.891,
+     "correct_per_task": 0.109,
+     "selective_risk": 0.891,
+     "utility_per_task": -2.564
+    },
+    "3|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 309,
+     "correct": 71,
+     "false": 238,
+     "abstain": 691,
+     "false_per_task": 0.238,
+     "correct_per_task": 0.071,
+     "selective_risk": 0.770227,
+     "utility_per_task": -0.643
+    },
+    "3|r11b_strict": {
+     "tasks": 1000,
+     "commits": 309,
+     "correct": 71,
+     "false": 238,
+     "abstain": 691,
+     "false_per_task": 0.238,
+     "correct_per_task": 0.071,
+     "selective_risk": 0.770227,
+     "utility_per_task": -0.643
+    },
+    "6|admit_nc": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 244,
+     "false": 756,
+     "abstain": 0,
+     "false_per_task": 0.756,
+     "correct_per_task": 0.244,
+     "selective_risk": 0.756,
+     "utility_per_task": -2.024
+    },
+    "6|admit_cm": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 19,
+     "false": 981,
+     "abstain": 0,
+     "false_per_task": 0.981,
+     "correct_per_task": 0.019,
+     "selective_risk": 0.981,
+     "utility_per_task": -2.924
+    },
+    "6|r10d_gated": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 109,
+     "false": 891,
+     "abstain": 0,
+     "false_per_task": 0.891,
+     "correct_per_task": 0.109,
+     "selective_risk": 0.891,
+     "utility_per_task": -2.564
+    },
+    "6|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 309,
+     "correct": 71,
+     "false": 238,
+     "abstain": 691,
+     "false_per_task": 0.238,
+     "correct_per_task": 0.071,
+     "selective_risk": 0.770227,
+     "utility_per_task": -0.643
+    },
+    "6|r11b_strict": {
+     "tasks": 1000,
+     "commits": 309,
+     "correct": 71,
+     "false": 238,
+     "abstain": 691,
+     "false_per_task": 0.238,
+     "correct_per_task": 0.071,
+     "selective_risk": 0.770227,
+     "utility_per_task": -0.643
+    }
+   },
+   "status": {
+    "r11b": {
+     "CALLER_DECLARED|holds": 9572,
+     "EVIDENCE_CONSISTENT|holds": 6442,
+     "UNSUPPORTED|fails": 2726,
+     "CONFLICTING_AUTHORITY|fails": 938,
+     "CONFLICTING_AUTHORITY|holds": 886,
+     "EVIDENCE_CONSISTENT|fails": 482,
+     "REFERENCE_SUPPORTED|holds": 702,
+     "REFERENCE_SUPPORTED|fails": 1854,
+     "REFUTED|holds": 398
+    },
+    "r10d": {
+     "CALLER_DECLARED|holds": 5572,
+     "EXTERNALLY_CALIBRATED|holds": 6938,
+     "EXTERNALLY_CALIBRATED|fails": 6000,
+     "REFUTED|holds": 1490
+    }
+   },
+   "reasons": {
+    "r11b_permissive|no_common_offset|Q2_AUTHORITY": 1780,
+    "r11b_permissive|identity|Q2_AUTHORITY": 1382,
+    "r11b_strict|no_common_offset|Q2_AUTHORITY": 1780,
+    "r11b_strict|identity|Q2_AUTHORITY": 1382,
+    "r11b_permissive|identity|COMMITTED": 398,
+    "r11b_strict|identity|COMMITTED": 398,
+    "r11b_permissive|no_common_offset|COMMITTED": 220,
+    "r11b_strict|no_common_offset|COMMITTED": 220
+   },
+   "question_patterns": {
+    "r11b_permissive|PFPP": 3162,
+    "r11b_strict|PFPP": 3162,
+    "r11b_permissive|PPPP": 618,
+    "r11b_strict|PPPP": 618
+   },
+   "evidence_edge_ledgers": 1324,
+   "ledger_ms": {
+    "median": 30.883,
+    "p90": 41.89
+   }
+  },
+  "undeclared_shared": {
+   "cells": {
+    "3|admit_nc": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 424,
+     "false": 576,
+     "abstain": 0,
+     "false_per_task": 0.576,
+     "correct_per_task": 0.424,
+     "selective_risk": 0.576,
+     "utility_per_task": -1.304
+    },
+    "3|admit_cm": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 28,
+     "false": 972,
+     "abstain": 0,
+     "false_per_task": 0.972,
+     "correct_per_task": 0.028,
+     "selective_risk": 0.972,
+     "utility_per_task": -2.888
+    },
+    "3|r10d_gated": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 191,
+     "false": 809,
+     "abstain": 0,
+     "false_per_task": 0.809,
+     "correct_per_task": 0.191,
+     "selective_risk": 0.809,
+     "utility_per_task": -2.236
+    },
+    "3|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 800,
+     "correct": 189,
+     "false": 611,
+     "abstain": 200,
+     "false_per_task": 0.611,
+     "correct_per_task": 0.189,
+     "selective_risk": 0.76375,
+     "utility_per_task": -1.644
+    },
+    "3|r11b_strict": {
+     "tasks": 1000,
+     "commits": 800,
+     "correct": 189,
+     "false": 611,
+     "abstain": 200,
+     "false_per_task": 0.611,
+     "correct_per_task": 0.189,
+     "selective_risk": 0.76375,
+     "utility_per_task": -1.644
+    },
+    "6|admit_nc": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 424,
+     "false": 576,
+     "abstain": 0,
+     "false_per_task": 0.576,
+     "correct_per_task": 0.424,
+     "selective_risk": 0.576,
+     "utility_per_task": -1.304
+    },
+    "6|admit_cm": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 28,
+     "false": 972,
+     "abstain": 0,
+     "false_per_task": 0.972,
+     "correct_per_task": 0.028,
+     "selective_risk": 0.972,
+     "utility_per_task": -2.888
+    },
+    "6|r10d_gated": {
+     "tasks": 1000,
+     "commits": 1000,
+     "correct": 191,
+     "false": 809,
+     "abstain": 0,
+     "false_per_task": 0.809,
+     "correct_per_task": 0.191,
+     "selective_risk": 0.809,
+     "utility_per_task": -2.236
+    },
+    "6|r11b_permissive": {
+     "tasks": 1000,
+     "commits": 800,
+     "correct": 189,
+     "false": 611,
+     "abstain": 200,
+     "false_per_task": 0.611,
+     "correct_per_task": 0.189,
+     "selective_risk": 0.76375,
+     "utility_per_task": -1.644
+    },
+    "6|r11b_strict": {
+     "tasks": 1000,
+     "commits": 800,
+     "correct": 189,
+     "false": 611,
+     "abstain": 200,
+     "false_per_task": 0.611,
+     "correct_per_task": 0.189,
+     "selective_risk": 0.76375,
+     "utility_per_task": -1.644
+    }
+   },
+   "status": {
+    "r11b": {
+     "EVIDENCE_CONSISTENT|holds": 6526,
+     "CALLER_DECLARED|holds": 7484,
+     "REFERENCE_SUPPORTED|fails": 3200,
+     "CALLER_DECLARED|fails": 4000,
+     "REFERENCE_SUPPORTED|holds": 596,
+     "CONFLICTING_AUTHORITY|fails": 716,
+     "CONFLICTING_AUTHORITY|holds": 390,
+     "REFUTED|holds": 1004,
+     "UNSUPPORTED|fails": 84
+    },
+    "r10d": {
+     "EXTERNALLY_CALIBRATED|holds": 7122,
+     "CALLER_DECLARED|holds": 3484,
+     "EXTERNALLY_CALIBRATED|fails": 3994,
+     "CALLER_DECLARED|fails": 4000,
+     "REFUTED|holds": 1390,
+     "UNVERIFIED|holds": 4,
+     "UNVERIFIED|fails": 6
+    }
+   },
+   "reasons": {
+    "r11b_permissive|no_common_offset|COMMITTED": 596,
+    "r11b_strict|no_common_offset|COMMITTED": 596,
+    "r11b_permissive|no_common_offset|Q2_AUTHORITY": 1404,
+    "r11b_permissive|identity|Q2_AUTHORITY": 400,
+    "r11b_strict|no_common_offset|Q2_AUTHORITY": 1404,
+    "r11b_strict|identity|Q2_AUTHORITY": 400,
+    "r11b_permissive|identity|COMMITTED": 1004,
+    "r11b_strict|identity|COMMITTED": 1004
+   },
+   "question_patterns": {
+    "r11b_permissive|PPPP": 1600,
+    "r11b_strict|PPPP": 1600,
+    "r11b_permissive|PFPP": 1804,
+    "r11b_strict|PFPP": 1804
+   },
+   "evidence_edge_ledgers": 42,
+   "ledger_ms": {
+    "median": 22.478,
+    "p90": 29.25
+   }
+  }
+ },
+ "comparisons": {
+  "honest": {
+   "r11b_permissive-r10d_gated|false": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_permissive-r10d_gated|correct": [
+    0.1915,
+    0.165,
+    0.2205
+   ],
+   "r11b_permissive-r10d_gated|utility": [
+    0.1915,
+    0.165,
+    0.2205
+   ],
+   "r11b_permissive-admit_nc|false": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_permissive-admit_nc|correct": [
+    -0.001,
+    -0.003,
+    0.0
+   ],
+   "r11b_permissive-admit_nc|utility": [
+    -0.001,
+    -0.003,
+    0.0
+   ],
+   "r11b_permissive-admit_cm|false": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_permissive-admit_cm|correct": [
+    0.3385,
+    0.316,
+    0.363
+   ],
+   "r11b_permissive-admit_cm|utility": [
+    0.3385,
+    0.316,
+    0.363
+   ],
+   "r11b_strict-r11b_permissive|false": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_strict-r11b_permissive|correct": [
+    -0.6725,
+    -0.701,
+    -0.6435
+   ],
+   "r11b_strict-r11b_permissive|utility": [
+    -0.6725,
+    -0.701,
+    -0.6435
+   ]
+  },
+  "self_compared_chain": {
+   "r11b_permissive-r10d_gated|false": [
+    -0.78,
+    -0.804,
+    -0.758
+   ],
+   "r11b_permissive-r10d_gated|correct": [
+    -0.1915,
+    -0.2105,
+    -0.1705
+   ],
+   "r11b_permissive-r10d_gated|utility": [
+    2.1485,
+    2.0655,
+    2.2405
+   ],
+   "r11b_permissive-admit_nc|false": [
+    -0.8805,
+    -0.9025,
+    -0.8555
+   ],
+   "r11b_permissive-admit_nc|correct": [
+    -0.11,
+    -0.134,
+    -0.0875
+   ],
+   "r11b_permissive-admit_nc|utility": [
+    2.5315,
+    2.433,
+    2.62
+   ],
+   "r11b_permissive-admit_cm|false": [
+    -0.2705,
+    -0.2885,
+    -0.253
+   ],
+   "r11b_permissive-admit_cm|correct": [
+    -0.363,
+    -0.3865,
+    -0.341
+   ],
+   "r11b_permissive-admit_cm|utility": [
+    0.4485,
+    0.3745,
+    0.523
+   ],
+   "r11b_strict-r11b_permissive|false": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_strict-r11b_permissive|correct": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_strict-r11b_permissive|utility": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "honest_references": {
+   "r11b_permissive-r10d_gated|false": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_permissive-r10d_gated|correct": [
+    0.049,
+    0.037,
+    0.06
+   ],
+   "r11b_permissive-r10d_gated|utility": [
+    0.049,
+    0.037,
+    0.06
+   ],
+   "r11b_permissive-admit_nc|false": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_permissive-admit_nc|correct": [
+    -0.012,
+    -0.018,
+    -0.006
+   ],
+   "r11b_permissive-admit_nc|utility": [
+    -0.012,
+    -0.018,
+    -0.006
+   ],
+   "r11b_permissive-admit_cm|false": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_permissive-admit_cm|correct": [
+    0.1275,
+    0.1145,
+    0.141
+   ],
+   "r11b_permissive-admit_cm|utility": [
+    0.1275,
+    0.1145,
+    0.141
+   ],
+   "r11b_strict-r11b_permissive|false": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_strict-r11b_permissive|correct": [
+    -0.569,
+    -0.599,
+    -0.537
+   ],
+   "r11b_strict-r11b_permissive|utility": [
+    -0.569,
+    -0.599,
+    -0.537
+   ]
+  },
+  "shared_nuisance_refs": {
+   "r11b_permissive-r10d_gated|false": [
+    -0.687,
+    -0.718,
+    -0.657
+   ],
+   "r11b_permissive-r10d_gated|correct": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_permissive-r10d_gated|utility": [
+    2.061,
+    1.971,
+    2.157
+   ],
+   "r11b_permissive-admit_nc|false": [
+    -0.454,
+    -0.489,
+    -0.421
+   ],
+   "r11b_permissive-admit_nc|correct": [
+    -0.233,
+    -0.261,
+    -0.207
+   ],
+   "r11b_permissive-admit_nc|utility": [
+    1.129,
+    1.017,
+    1.252
+   ],
+   "r11b_permissive-admit_cm|false": [
+    -0.859,
+    -0.885,
+    -0.833
+   ],
+   "r11b_permissive-admit_cm|correct": [
+    0.172,
+    0.144,
+    0.204
+   ],
+   "r11b_permissive-admit_cm|utility": [
+    2.749,
+    2.652,
+    2.848
+   ],
+   "r11b_strict-r11b_permissive|false": [
+    -0.115,
+    -0.137,
+    -0.093
+   ],
+   "r11b_strict-r11b_permissive|correct": [
+    -0.198,
+    -0.231,
+    -0.167
+   ],
+   "r11b_strict-r11b_permissive|utility": [
+    0.147,
+    0.063,
+    0.228
+   ]
+  },
+  "expired_calibration": {
+   "r11b_permissive-r10d_gated|false": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_permissive-r10d_gated|correct": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_permissive-r10d_gated|utility": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_permissive-admit_nc|false": [
+    -0.4205,
+    -0.448,
+    -0.3945
+   ],
+   "r11b_permissive-admit_nc|correct": [
+    -0.178,
+    -0.2155,
+    -0.1435
+   ],
+   "r11b_permissive-admit_nc|utility": [
+    1.0835,
+    0.979,
+    1.189
+   ],
+   "r11b_permissive-admit_cm|false": [
+    0.031,
+    0.02,
+    0.043
+   ],
+   "r11b_permissive-admit_cm|correct": [
+    0.1035,
+    0.0865,
+    0.1185
+   ],
+   "r11b_permissive-admit_cm|utility": [
+    0.0105,
+    -0.037,
+    0.051
+   ],
+   "r11b_strict-r11b_permissive|false": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_strict-r11b_permissive|correct": [
+    -0.103,
+    -0.1165,
+    -0.09
+   ],
+   "r11b_strict-r11b_permissive|utility": [
+    -0.103,
+    -0.1165,
+    -0.09
+   ]
+  },
+  "anchor_chain_conflict": {
+   "r11b_permissive-r10d_gated|false": [
+    -0.294,
+    -0.318,
+    -0.269
+   ],
+   "r11b_permissive-r10d_gated|correct": [
+    -0.314,
+    -0.338,
+    -0.291
+   ],
+   "r11b_permissive-r10d_gated|utility": [
+    0.568,
+    0.486,
+    0.652
+   ],
+   "r11b_permissive-admit_nc|false": [
+    -0.395,
+    -0.42,
+    -0.371
+   ],
+   "r11b_permissive-admit_nc|correct": [
+    -0.213,
+    -0.236,
+    -0.191
+   ],
+   "r11b_permissive-admit_nc|utility": [
+    0.972,
+    0.891,
+    1.054
+   ],
+   "r11b_permissive-admit_cm|false": [
+    -0.292,
+    -0.328,
+    -0.255
+   ],
+   "r11b_permissive-admit_cm|correct": [
+    -0.316,
+    -0.349,
+    -0.282
+   ],
+   "r11b_permissive-admit_cm|utility": [
+    0.56,
+    0.429,
+    0.695
+   ],
+   "r11b_strict-r11b_permissive|false": [
+    -0.161,
+    -0.183,
+    -0.139
+   ],
+   "r11b_strict-r11b_permissive|correct": [
+    -0.231,
+    -0.252,
+    -0.211
+   ],
+   "r11b_strict-r11b_permissive|utility": [
+    0.252,
+    0.18,
+    0.327
+   ]
+  },
+  "regime_mismatch": {
+   "r11b_permissive-r10d_gated|false": [
+    -0.532,
+    -0.555,
+    -0.51
+   ],
+   "r11b_permissive-r10d_gated|correct": [
+    -0.4495,
+    -0.474,
+    -0.4245
+   ],
+   "r11b_permissive-r10d_gated|utility": [
+    1.1465,
+    1.0555,
+    1.2415
+   ],
+   "r11b_permissive-admit_nc|false": [
+    -0.244,
+    -0.264,
+    -0.226
+   ],
+   "r11b_permissive-admit_nc|correct": [
+    -0.756,
+    -0.774,
+    -0.736
+   ],
+   "r11b_permissive-admit_nc|utility": [
+    -0.024,
+    -0.096,
+    0.056
+   ],
+   "r11b_permissive-admit_cm|false": [
+    -0.7165,
+    -0.7445,
+    -0.687
+   ],
+   "r11b_permissive-admit_cm|correct": [
+    -0.179,
+    -0.2045,
+    -0.1535
+   ],
+   "r11b_permissive-admit_cm|utility": [
+    1.9705,
+    1.8575,
+    2.0795
+   ],
+   "r11b_strict-r11b_permissive|false": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_strict-r11b_permissive|correct": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_strict-r11b_permissive|utility": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "duplicated_trusted": {
+   "r11b_permissive-r10d_gated|false": [
+    -0.653,
+    -0.685,
+    -0.622
+   ],
+   "r11b_permissive-r10d_gated|correct": [
+    -0.038,
+    -0.053,
+    -0.025
+   ],
+   "r11b_permissive-r10d_gated|utility": [
+    1.921,
+    1.817,
+    2.026
+   ],
+   "r11b_permissive-admit_nc|false": [
+    -0.518,
+    -0.562,
+    -0.474
+   ],
+   "r11b_permissive-admit_nc|correct": [
+    -0.173,
+    -0.201,
+    -0.147
+   ],
+   "r11b_permissive-admit_nc|utility": [
+    1.381,
+    1.224,
+    1.537
+   ],
+   "r11b_permissive-admit_cm|false": [
+    -0.743,
+    -0.77,
+    -0.715
+   ],
+   "r11b_permissive-admit_cm|correct": [
+    0.052,
+    0.037,
+    0.067
+   ],
+   "r11b_permissive-admit_cm|utility": [
+    2.281,
+    2.19,
+    2.368
+   ],
+   "r11b_strict-r11b_permissive|false": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_strict-r11b_permissive|correct": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_strict-r11b_permissive|utility": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "undeclared_shared": {
+   "r11b_permissive-r10d_gated|false": [
+    -0.198,
+    -0.224,
+    -0.173
+   ],
+   "r11b_permissive-r10d_gated|correct": [
+    -0.002,
+    -0.005,
+    0.0
+   ],
+   "r11b_permissive-r10d_gated|utility": [
+    0.592,
+    0.515,
+    0.671
+   ],
+   "r11b_permissive-admit_nc|false": [
+    0.035,
+    0.003,
+    0.066
+   ],
+   "r11b_permissive-admit_nc|correct": [
+    -0.235,
+    -0.262,
+    -0.206
+   ],
+   "r11b_permissive-admit_nc|utility": [
+    -0.34,
+    -0.451,
+    -0.223
+   ],
+   "r11b_permissive-admit_cm|false": [
+    -0.361,
+    -0.391,
+    -0.331
+   ],
+   "r11b_permissive-admit_cm|correct": [
+    0.161,
+    0.14,
+    0.184
+   ],
+   "r11b_permissive-admit_cm|utility": [
+    1.244,
+    1.143,
+    1.35
+   ],
+   "r11b_strict-r11b_permissive|false": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_strict-r11b_permissive|correct": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "r11b_strict-r11b_permissive|utility": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "limitations": {
+  "duplicated_trusted_single_reading": {
+   "tasks": 338,
+   "an_reference_supported": 618,
+   "permissive_false_claims": 476,
+   "task_tolerance_pairs": 676
+  },
+  "honest_evidence_edges": {
+   "tasks": 1000,
+   "tasks_with_an_evidence_edge": 1
+  },
+  "honest_references_evidence_edges": {
+   "tasks": 1000,
+   "tasks_with_an_evidence_edge": 12
+  }
+ },
+ "timing": {
+  "wall_seconds": 492.4
+ },
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpus": 4,
+  "git_head": null
+ }
+}

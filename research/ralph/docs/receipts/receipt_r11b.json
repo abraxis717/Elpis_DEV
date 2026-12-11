@@ -1,0 +1,158 @@
+{
+  "PHASE": "R11B_EPISTEMIC_AUTHORITY_AND_MODEL_SCOPE",
+  "BASE_COMMIT": "b6bb925b19cd5ddb5543112bdc7b6f72440982f0",
+  "DEV_BRANCH": "research/ralph-bunnynet-r11",
+  "IMPLEMENTATION_COMMIT": "01ae8af",
+  "DISPOSITION": "PASS_BOUNDED_AUTHORITY_LEDGER_MIXED_RESULTS",
+  "DISPOSITION_NOTE": "All 11 preregistered hypotheses held on the held-out seeds 1800-1819 (BM1-BM7 mechanical, BE1-BE3 empirical, G1 stressor adequacy). Mechanically, every commitment answered validity, support (status and scope) and sufficiency yes and was BunnyNet's own re-verified commitment, the self-compared chain was never credited, and a copy seen in at least two aligned readings counted once. Scientifically the result is mixed. False claims fell against R10D gating in four of five control worlds and were equal in the fifth. But REFERENCE_SUPPORTED was false in 42% of control-world rows. In duplicated_trusted, an undeclared copy seen in a single reading counted as an independent authority, so both gate levels still claimed falsely on 0.238 of tasks (all 476 false claims came from single-reading tasks). Out of scope, false provenance declarations made R11B worse than no gate. The gate abstains rather than search for an admissible subset of the evidence (regime_mismatch, self_compared_chain: no commitments).",
+  "ACTIVE_SOURCE_CHANGES": {
+    "added": [
+      "src/ralph/authority.py",
+      "src/ralph/integration/authority_bench.py",
+      "qualification/r11b_authority_matrix.py"
+    ],
+    "modified": [],
+    "documentation": [
+      "docs/R11.md (R11B section)",
+      "BUNNYNET.md (R11 phase record, R11B row)",
+      "docs/receipts/r11b_authority_matrix.json",
+      "docs/receipts/r11b_authority_matrix.md",
+      "docs/receipts/receipt_r11b.json"
+    ],
+    "research_pytorch_modified": false
+  },
+  "FROZEN_SOURCE_PINS": {
+    "research/PYTORCH_RALPH_SHA256.txt": "498/498 verified, mismatched=[]",
+    "ralph_verify_regression_pins_before_equal_after": true,
+    "frozen_manifest_entries": 281
+  },
+  "NEW_TESTS": {
+    "controller/test_r11b_authority": 36,
+    "integration/test_r11b_authority_bench": 10,
+    "total": 46
+  },
+  "TESTS_PASSED": {
+    "bunnynet": 218,
+    "controller": 145,
+    "integration": 180,
+    "integration_skipped": 0,
+    "runner_total": 543,
+    "ralph_verify_regression": 1264,
+    "ralph_verify_regression_status": "PASS_BOUNDED_REGRESSION",
+    "tower_smokes": {
+      "smoke_r3": "PASS",
+      "smoke_r4": "PASS",
+      "smoke_r5": "PASS",
+      "smoke_r72_port": "PASS"
+    }
+  },
+  "TESTS_FAILED": [],
+  "R10_REGRESSION": "every R9, R10 and R11A test passes unchanged (497 of 497 before the 46 new tests); no existing source file was modified",
+  "DIRECT_DISPATCH": "NOT_IN_R11B_SCOPE (R11A; unchanged)",
+  "DECLARATION_AUTHORITY": "authority ledger extending the R10D declaration ledger (no second provenance system): statuses CALLER_DECLARED, UNSUPPORTED, EVIDENCE_CONSISTENT, REFERENCE_SUPPORTED, REFUTED, EXPIRED, CONFLICTING_AUTHORITY, UNKNOWN, with R10D's status kept as historical on every row (BM7). Dependency graph with declared, common-nuisance and evidence (MIRRORED) edges; data edges carry no evidential weight and KNOWN_DEPENDENT subjects form one authority unit. Held-out control worlds: REFERENCE_SUPPORTED true on 0.581 of authority-bearing rows against 0.236 for R10D's EXTERNALLY_CALIBRATED (BE1 +0.347 [0.328, 0.365]); by world 626/626 shared_nuisance_refs, 954/954 regime_mismatch, 480/566 expired_calibration, 426/784 anchor_chain_conflict, 702/2,556 duplicated_trusted. An undeclared copy seen in a single reading is credited as independent (control 6 fails in that regime; BM5 covers >= 2 readings only). Authority is conditional on declared provenance: false provenance declarations (undeclared_shared, out of scope) made REFERENCE_SUPPORTED false in 3,200 of 3,796 rows.",
+  "MODEL_SCOPE_SUPPORT": "three questions recorded separately for every attempt: Q1 validity (BunnyNet identifies and bounds the estimator under the stated assumptions), Q2 support (status of every relied-on declaration, and the task regime within its declared scope), Q3 sufficiency (BunnyNet ADMITTED at the tolerance); Q2 and Q3 NOT_EVALUATED when Q1 fails (BM4). Every commitment answered all three yes and was one COMMITTED BunnyNet answer (BM3); regime_mismatch: every Q1-passing attempt relying on AN failed Q2 scope. The gate refuses only; it never admits what BunnyNet refuses and does not weaken commit_answer re-verification. It does not search for an admissible evidence subset.",
+  "CORRELATED_EVIDENCE_STRESS": "NOT_IN_R11B_SCOPE (R11C)",
+  "MULTIDIMENSIONAL_INFERENCE": "NOT_IN_R11B_SCOPE (R11C)",
+  "OUTCOME_CONDITIONED_DELIBERATION": "NOT_IN_R11B_SCOPE (R11D)",
+  "PLANNER_INCREMENTAL_UTILITY": "NOT_IN_R11B_SCOPE (R11D)",
+  "PLANNER_COST": "NOT_IN_R11B_SCOPE (no planner in R11B); ledger cost per uncached computation 13.7-30.9 ms median, p90 up to 41.9 ms",
+  "REFERENCE_BACKED_EVIDENCE": "NOT_IN_R11B_SCOPE (R11E); every R11B result is synthetic",
+  "LATENT_STATE_SUFFICIENCY": "NOT_IN_R11B_SCOPE (R11F)",
+  "LATENT_ACTION_CONTRACT": "NOT_IN_R11B_SCOPE (R11F)",
+  "TOWER_SOURCE_UNCHANGED": {
+    "research_pytorch_diff_vs_base_b6bb925": "0 lines",
+    "research_pytorch_diff_vs_14a402d": "0 lines",
+    "smoke_r72_port_output_sha256": "109d657db3fb94e4f229da3e74b19feb798d0685ec3b4115eec6cd352098c77c"
+  },
+  "PARAMETER_DELTA": 0,
+  "EXTERNAL_CLOCK_INVARIANCE": "NOT_EXERCISED_IN_R11B: the R11B bench makes no Tower select; the R11A M9 result stands and the four Tower smokes pass unchanged",
+  "FULL_REPO_CI_WAITED_FOR": false,
+  "PREREGISTERED_HYPOTHESES": {
+    "BM1": {
+      "statement": "every REFERENCE_SUPPORTED row: a supporter that is a reference instrument, unfailed, SUPPORTED_SEPARATION from the subject, no data edge",
+      "result": "PASS"
+    },
+    "BM2": {
+      "statement": "self_compared_chain: the chain and ST always have a failed status",
+      "result": "PASS"
+    },
+    "BM3": {
+      "statement": "every R11B commitment: Q1, Q2 (status and scope) and Q3 PASS, relied-on statuses unfailed (STRICT: authority-bearing REFERENCE_SUPPORTED); one COMMITTED answer per commitment, none per abstention",
+      "result": "PASS"
+    },
+    "BM4": {
+      "statement": "Q1, Q2 (status, scope) and Q3 recorded separately, Q2 and Q3 NOT_EVALUATED exactly when Q1 fails; regime_mismatch: every attempt passing Q1 and relying on AN fails Q2 scope, and one exists",
+      "result": "PASS"
+    },
+    "BM5": {
+      "statement": "duplicated_trusted, AN with >= 2 readings: AN and AX never REFERENCE_SUPPORTED, the chain never REFUTED",
+      "result": "PASS"
+    },
+    "BM6": {
+      "statement": "expired_calibration: without ST the chain's status has failed; a REFERENCE_SUPPORTED chain names ST",
+      "result": "PASS"
+    },
+    "BM7": {
+      "statement": "every instrument row keeps the R10D status as historical",
+      "result": "PASS"
+    },
+    "BE1": {
+      "statement": "held-out control worlds pooled, authority-bearing subjects (chain, AN, AM, ST, AX, AY): truth rate of REFERENCE_SUPPORTED - truth rate of R10D EXTERNALLY_CALIBRATED, CI95 lower > 0",
+      "result": "PASS",
+      "value": "+0.347 [0.328, 0.365]; REFERENCE_SUPPORTED 3,188/5,486 = 0.581 vs R10D EXTERNALLY_CALIBRATED 4,114/17,440 = 0.236 on authority-bearing subjects; over all subjects R10D 29,788/43,114 = 0.691"
+    },
+    "BE2": {
+      "statement": "held-out control worlds, both tolerances: r11b_permissive - r10d_gated false claims per task, CI95 upper < 0",
+      "result": "PASS",
+      "value": "-0.433 [-0.445, -0.422]; per world shared_nuisance_refs -0.687, expired_calibration 0.000, anchor_chain_conflict -0.294, regime_mismatch -0.532, duplicated_trusted -0.653"
+    },
+    "BE3": {
+      "statement": "honest_references, both tolerances: r11b_permissive - admit_nc correct commitments per task, CI95 lower > -0.05",
+      "result": "PASS",
+      "value": "-0.012 [-0.018, -0.006]"
+    },
+    "G1": {
+      "statement": "each held-out control world: max over admit_nc, admit_cm, r10d_gated and tolerances of false claims per task >= 0.10",
+      "result": "PASS",
+      "value": "max unguarded false claims per task 0.461 (expired_calibration) to 0.981 (duplicated_trusted)"
+    }
+  },
+  "CONTROLS_EXERCISED": {
+    "R11-C03": "unsupported independence never becomes REFERENCE_SUPPORTED (tests: declared independence without provenance support; BM1)",
+    "R11-C04": "a declared shared calibration is one authority unit (shared_nuisance_refs: no REFERENCE_SUPPORTED row false; strict gate abstains); an undeclared one is out of scope (undeclared_shared)",
+    "R11-C05": "consistency is not correctness: EVIDENCE_CONSISTENT is distinct from REFERENCE_SUPPORTED, and REFERENCE_SUPPORTED was false in 2,298 of 5,486 control rows",
+    "R11-C06": "scope support is recorded separately from mathematical admission (Q2 scope vs Q1; BM4)",
+    "R11-C19": "stale readings, tampered contexts, forged ledger cache entries, forged and stale certificates rejected (tests)",
+    "R11-C20": "rejected attempts leave the committed state unchanged (tests)",
+    "R11-C23": "deterministic replay: tests, and the full evaluation re-run from the same export",
+    "R11-C25": "no reference-backed claim: every result is synthetic"
+  },
+  "CLAIM_BOUNDARIES": [
+    "REFERENCE_SUPPORTED means a reference with supported separation did not contradict the declaration at alpha 1/5; it is conditional on the declared roots, complete and true declared provenance and the reference's own bias bound and validity; its truth rate in held-out control worlds was 0.581",
+    "the dependency graph detects declared edges and copies that leave >= 2 identical aligned readings; it does not detect a copy seen in one reading, a transformed copy, an undeclared shared origin or calibration shared through an undeclared intermediate",
+    "Q1 and Q3 are BunnyNet's; R11B can only refuse, and transaction verification is unchanged",
+    "R11B gates the given estimator; it does not search for an admissible evidence subset",
+    "the regime is declared by the caller, not inferred",
+    "one synthetic generator family over the R10D instruments; 20 seeds of one generator are not 20 problem classes; no real evidence",
+    "BE1 compares authority-bearing subjects only (restricted before the freeze, after the development preview); over all subjects R10D's label was true more often (0.691 vs 0.581)"
+  ],
+  "REMAINING_BLOCKERS": [
+    "undeclared duplication visible in a single reading becomes authority (duplicated_trusted: 0.238 false claims per task at both gate levels)",
+    "false provenance declarations are undetectable by construction (out of scope); R11B was worse than no gate there",
+    "the strict gate keeps about a third of the honest answers",
+    "no real or reference-backed evidence (R11E)"
+  ],
+  "NEXT_ACTION": "R11C: correlated evidence and multidimensional identifiability",
+  "REPOSITORY_CI_NOTE": "full repository CI not waited for. Pre-existing failure at the base commit, unrelated and unchanged: tests/boundary/test_system_authority.py::test_forbidden_beta_structure_is_absent (1 failed, 14 passed; it concerns research/pytorch/src/elpis_tower/components, which R11 does not touch). The R11B files were checked against ELPIS_SYSTEM.json boundary_policy: no violations; no sys.path manipulation",
+  "ENVIRONMENT": {
+    "python": "3.13.18",
+    "jobs": 4,
+    "device": "CPU",
+    "cpus": 4
+  },
+  "R11B_OUTPUT_SHA256": {
+    "research/ralph/docs/receipts/r11b_authority_matrix.json": "ab9b9284f657acfd4cc232bc28777568fc80b567f6c3d3c7f550316f5e663171",
+    "research/ralph/docs/receipts/r11b_authority_matrix.md": "ee479cdbaa6eab24b8ac1ec4845c080bcc97f9bafe6f2d5d24bf9a21dbf629c6"
+  },
+  "PROVENANCE_NOTE": "the implementation, worlds, splits, seed bank 1800-1819 and hypotheses BM1-BM7, BE1-BE3 and G1 were committed in 01ae8af before any held-out seed ran; development used seeds 1000-1004 and the two development worlds only. The evaluation ran from a clean git archive export of 01ae8af (tree 5ce518252d746eb8e62ac2d082bbb304b35bff3b), so the output's git_head field is null. Four changes were made during development, before the freeze: the three questions restructured to validity, support (status and scope) and sufficiency; a sealed ledger cache replacing a caller-supplied dictionary (forgery path); the attribution rule for a lapsed or circular chain; BE1 restricted to authority-bearing subjects. The whole evaluation was run a second time from the same export: every field of the output was identical except the 18 timing fields (ledger milliseconds per world and the wall time), and all 11 hypotheses gave the same results."
+}
