@@ -1,0 +1,8018 @@
+{
+ "D1_start": {
+  "per_tolerance": {
+   "3": {
+    "complementarity": 4800,
+    "exact_positive": 4800,
+    "info_nc_prefers_correlated": 4800,
+    "j_correlated_below_j_calibration": 4800,
+    "tasks": 4800,
+    "voi_calibration_positive": 0,
+    "voi_correlated_zero": 4800
+   },
+   "6": {
+    "complementarity": 0,
+    "exact_positive": 4800,
+    "info_nc_prefers_correlated": 4800,
+    "j_correlated_below_j_calibration": 4800,
+    "tasks": 4800,
+    "voi_calibration_positive": 4800,
+    "voi_correlated_zero": 4800
+   }
+  },
+  "summary": {
+   "3": {
+    "calibration_voi_positive_rate": 0.0,
+    "every_task_voi_zero_and_entropy_prefers_correlated": true
+   },
+   "6": {
+    "calibration_voi_positive_rate": 1.0,
+    "every_task_voi_zero_and_entropy_prefers_correlated": true
+   }
+  }
+ },
+ "D2_complementarity": {
+  "3": 4800,
+  "6": 0
+ },
+ "D3_task_value_u6": {
+  "exact_dp-entropy_joint|6": {
+   "ci95_seed_bootstrap": [
+    6.7725,
+    7.3175
+   ],
+   "mean_per_task": 7.0525,
+   "seeds": 20,
+   "tasks": 4800,
+   "tasks_with_decrease": 1368,
+   "tasks_with_increase": 3432
+  },
+  "exact_dp-entropy_nc|6": {
+   "ci95_seed_bootstrap": [
+    14.24,
+    14.54
+   ],
+   "mean_per_task": 14.375,
+   "seeds": 20,
+   "tasks": 4800,
+   "tasks_with_decrease": 170,
+   "tasks_with_increase": 4630
+  },
+  "exact_dp-no_acquisition|6": {
+   "ci95_seed_bootstrap": [
+    4.24,
+    4.54
+   ],
+   "mean_per_task": 4.375,
+   "seeds": 20,
+   "tasks": 4800,
+   "tasks_with_decrease": 2080,
+   "tasks_with_increase": 2720
+  },
+  "exact_dp-round_robin|6": {
+   "ci95_seed_bootstrap": [
+    5.51,
+    5.925
+   ],
+   "mean_per_task": 5.7225,
+   "seeds": 20,
+   "tasks": 4800,
+   "tasks_with_decrease": 1222,
+   "tasks_with_increase": 3578
+  }
+ },
+ "D4_optimism_u3": {
+  "exact_dp-no_acquisition|3": {
+   "ci95_seed_bootstrap": [
+    -5.633958,
+    -5.371667
+   ],
+   "mean_per_task": -5.506875,
+   "seeds": 20,
+   "tasks": 4800,
+   "tasks_with_decrease": 4093,
+   "tasks_with_increase": 707
+  }
+ },
+ "D5_validity": {
+  "entropy_joint|3": {
+   "false_claims_no_valid_explanation": 64,
+   "false_claims_valid_in_family": 0,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_valid_in_family": 3820
+  },
+  "entropy_joint|6": {
+   "false_claims_no_valid_explanation": 427,
+   "false_claims_valid_in_family": 0,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_valid_in_family": 3820
+  },
+  "entropy_nc|3": {
+   "false_claims_no_valid_explanation": 0,
+   "false_claims_valid_in_family": 0,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_valid_in_family": 4800
+  },
+  "entropy_nc|6": {
+   "false_claims_no_valid_explanation": 0,
+   "false_claims_valid_in_family": 0,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_valid_in_family": 4800
+  },
+  "exact_dp|3": {
+   "false_claims_no_valid_explanation": 159,
+   "false_claims_valid_in_family": 0,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_valid_in_family": 4227
+  },
+  "exact_dp|6": {
+   "false_claims_no_valid_explanation": 170,
+   "false_claims_valid_in_family": 0,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_valid_in_family": 4402
+  },
+  "no_acquisition|3": {
+   "false_claims_no_valid_explanation": 0,
+   "false_claims_valid_in_family": 0,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_valid_in_family": 4800
+  },
+  "no_acquisition|6": {
+   "false_claims_no_valid_explanation": 0,
+   "false_claims_valid_in_family": 0,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_valid_in_family": 4800
+  },
+  "round_robin|3": {
+   "false_claims_no_valid_explanation": 0,
+   "false_claims_valid_in_family": 0,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_valid_in_family": 3713
+  },
+  "round_robin|6": {
+   "false_claims_no_valid_explanation": 414,
+   "false_claims_valid_in_family": 0,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_valid_in_family": 3713
+  },
+  "task_value_greedy|3": {
+   "false_claims_no_valid_explanation": 0,
+   "false_claims_valid_in_family": 0,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_valid_in_family": 4800
+  },
+  "task_value_greedy|6": {
+   "false_claims_no_valid_explanation": 170,
+   "false_claims_valid_in_family": 0,
+   "pass": true,
+   "rate": 0.0,
+   "tasks_valid_in_family": 4402
+  }
+ },
+ "D7_false_refutation_honest": {
+  "3": {
+   "rate": 0.0,
+   "rows_bounded": 1769,
+   "rows_refuted": 0
+  },
+  "6": {
+   "rate": 0.0,
+   "rows_bounded": 2395,
+   "rows_refuted": 0
+  }
+ },
+ "D8_false_independence": {
+  "common_mode": {
+   "calibrated_rate": 0.39196,
+   "chain_externally_calibrated": 234,
+   "chain_refuted": 363,
+   "rows_anchor_no_standard": 597
+  },
+  "false_independence": {
+   "calibrated_rate": 1.0,
+   "chain_externally_calibrated": 598,
+   "chain_refuted": 0,
+   "rows_anchor_no_standard": 598
+  }
+ },
+ "alpha_total": "1/4",
+ "answer_alpha": "1/5",
+ "budget": "10",
+ "calibration_bundle": [
+  "AN"
+ ],
+ "cells": {
+  "anchor_outage|entropy_joint|3": {
+   "acquired": {
+    "FS": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:REFUTED": 600,
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 1800,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 12,
+    "NC-CB|NC-FS": 18,
+    "NC-FS|NC-FB": 16
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 119,
+    "CA:EVIDENCE_BACKED": 481,
+    "CB:CALLER_DECLARED": 97,
+    "CB:EVIDENCE_BACKED": 503,
+    "FB:CALLER_DECLARED": 115,
+    "FB:EVIDENCE_BACKED": 485,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "anchor_outage|entropy_joint|6": {
+   "acquired": {
+    "FS": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:REFUTED": 600,
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 1800,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 12,
+    "NC-CB|NC-FS": 18,
+    "NC-FS|NC-FB": 16
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 119,
+    "CA:EVIDENCE_BACKED": 481,
+    "CB:CALLER_DECLARED": 97,
+    "CB:EVIDENCE_BACKED": 503,
+    "FB:CALLER_DECLARED": 115,
+    "FB:EVIDENCE_BACKED": 485,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "anchor_outage|entropy_nc|3": {
+   "acquired": {
+    "FS": 6000
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 12,
+    "NC-CB|NC-FS": 18,
+    "NC-FS|NC-FB": 16
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 119,
+    "CA:EVIDENCE_BACKED": 481,
+    "CB:CALLER_DECLARED": 97,
+    "CB:EVIDENCE_BACKED": 503,
+    "FB:CALLER_DECLARED": 115,
+    "FB:EVIDENCE_BACKED": 485,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "anchor_outage|entropy_nc|6": {
+   "acquired": {
+    "FS": 6000
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 12,
+    "NC-CB|NC-FS": 18,
+    "NC-FS|NC-FB": 16
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 119,
+    "CA:EVIDENCE_BACKED": 481,
+    "CB:CALLER_DECLARED": 97,
+    "CB:EVIDENCE_BACKED": 503,
+    "FB:CALLER_DECLARED": 115,
+    "FB:EVIDENCE_BACKED": 485,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "anchor_outage|exact_dp|3": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 19,
+    "AN:REFUTED": 581
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "3543",
+   "failed_attempts": 1181,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 21,
+    "NC-CA|NC-FB": 19,
+    "NC-CA|NC-FS": 12,
+    "NC-CB|NC-FB": 19,
+    "NC-CB|NC-FS": 18,
+    "NC-FS|NC-FB": 16
+   },
+   "mean_cost": 5.905,
+   "mean_net": -5.905,
+   "net": "-3543",
+   "nodes": 2300995,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 119,
+    "CA:EVIDENCE_BACKED": 481,
+    "CB:CALLER_DECLARED": 97,
+    "CB:EVIDENCE_BACKED": 503,
+    "FB:CALLER_DECLARED": 115,
+    "FB:EVIDENCE_BACKED": 485,
+    "FS:CALLER_DECLARED": 104,
+    "FS:EVIDENCE_BACKED": 496,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "anchor_outage|exact_dp|6": {
+   "acquired": {
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 600
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 0,
+   "commit": 585,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 585,
+   "cost": "1200",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 481,
+    "NC-CA|NC-CB": 21,
+    "NC-CA|NC-FB": 19,
+    "NC-CA|NC-FS": 12,
+    "NC-CB|CM": 503,
+    "NC-CB|NC-FB": 19,
+    "NC-CB|NC-FS": 18,
+    "NC-FB|CM": 485,
+    "NC-FS|CM": 496,
+    "NC-FS|NC-FB": 16,
+    "NC|CM": 600
+   },
+   "mean_cost": 2.0,
+   "mean_net": 9.7,
+   "net": "5820",
+   "nodes": 2538600,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 585,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 585,
+    "INSUFFICIENT_EVIDENCE": 15
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 119,
+    "CA:EVIDENCE_BACKED": 481,
+    "CB:CALLER_DECLARED": 97,
+    "CB:EVIDENCE_BACKED": 503,
+    "FB:CALLER_DECLARED": 115,
+    "FB:EVIDENCE_BACKED": 485,
+    "FS:CALLER_DECLARED": 104,
+    "FS:EVIDENCE_BACKED": 496,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "anchor_outage|no_acquisition|3": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 21,
+    "NC-CA|NC-FB": 19,
+    "NC-CA|NC-FS": 12,
+    "NC-CB|NC-FB": 19,
+    "NC-CB|NC-FS": 18,
+    "NC-FS|NC-FB": 16
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 119,
+    "CA:EVIDENCE_BACKED": 481,
+    "CB:CALLER_DECLARED": 97,
+    "CB:EVIDENCE_BACKED": 503,
+    "FB:CALLER_DECLARED": 115,
+    "FB:EVIDENCE_BACKED": 485,
+    "FS:CALLER_DECLARED": 104,
+    "FS:EVIDENCE_BACKED": 496,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "anchor_outage|no_acquisition|6": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 21,
+    "NC-CA|NC-FB": 19,
+    "NC-CA|NC-FS": 12,
+    "NC-CB|NC-FB": 19,
+    "NC-CB|NC-FS": 18,
+    "NC-FS|NC-FB": 16
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 119,
+    "CA:EVIDENCE_BACKED": 481,
+    "CB:CALLER_DECLARED": 97,
+    "CB:EVIDENCE_BACKED": 503,
+    "FB:CALLER_DECLARED": 115,
+    "FB:EVIDENCE_BACKED": 485,
+    "FS:CALLER_DECLARED": 104,
+    "FS:EVIDENCE_BACKED": 496,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "anchor_outage|round_robin|3": {
+   "acquired": {
+    "CA": 1200,
+    "CB": 600,
+    "FB": 600,
+    "FS": 600,
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 600
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 600,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 600,
+    "NC-CB|CM": 600,
+    "NC-FB|CM": 600,
+    "NC-FS|CM": 600,
+    "NC|CM": 600
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "anchor_outage|round_robin|6": {
+   "acquired": {
+    "CA": 1200,
+    "CB": 600,
+    "FB": 600,
+    "FS": 600,
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 600
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 0,
+   "commit": 600,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 600,
+   "cost": "6000",
+   "failed_attempts": 600,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 600,
+    "NC-CB|CM": 600,
+    "NC-FB|CM": 600,
+    "NC-FS|CM": 600,
+    "NC|CM": 600
+   },
+   "mean_cost": 10.0,
+   "mean_net": 2.0,
+   "net": "1200",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 600,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "anchor_outage|task_value_greedy|3": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 21,
+    "NC-CA|NC-FB": 19,
+    "NC-CA|NC-FS": 12,
+    "NC-CB|NC-FB": 19,
+    "NC-CB|NC-FS": 18,
+    "NC-FS|NC-FB": 16
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 4200,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 119,
+    "CA:EVIDENCE_BACKED": 481,
+    "CB:CALLER_DECLARED": 97,
+    "CB:EVIDENCE_BACKED": 503,
+    "FB:CALLER_DECLARED": 115,
+    "FB:EVIDENCE_BACKED": 485,
+    "FS:CALLER_DECLARED": 104,
+    "FS:EVIDENCE_BACKED": 496,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "anchor_outage|task_value_greedy|6": {
+   "acquired": {
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 600
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 0,
+   "commit": 585,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 585,
+   "cost": "1200",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 481,
+    "NC-CA|NC-CB": 21,
+    "NC-CA|NC-FB": 19,
+    "NC-CA|NC-FS": 12,
+    "NC-CB|CM": 503,
+    "NC-CB|NC-FB": 19,
+    "NC-CB|NC-FS": 18,
+    "NC-FB|CM": 485,
+    "NC-FS|CM": 496,
+    "NC-FS|NC-FB": 16,
+    "NC|CM": 600
+   },
+   "mean_cost": 2.0,
+   "mean_net": 9.7,
+   "net": "5820",
+   "nodes": 8400,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 585,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 585,
+    "INSUFFICIENT_EVIDENCE": 15
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 119,
+    "CA:EVIDENCE_BACKED": 481,
+    "CB:CALLER_DECLARED": 97,
+    "CB:EVIDENCE_BACKED": 503,
+    "FB:CALLER_DECLARED": 115,
+    "FB:EVIDENCE_BACKED": 485,
+    "FS:CALLER_DECLARED": 104,
+    "FS:EVIDENCE_BACKED": 496,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "common_mode|entropy_joint|3": {
+   "acquired": {
+    "AN": 974,
+    "FS": 45,
+    "ST": 1143
+   },
+   "anchor_only": 20,
+   "anchor_only_calibrated": 10,
+   "anchor_only_refuted": 10,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 597,
+    "AN:REFUTED": 3,
+    "FS:EVIDENCE_BACKED": 34,
+    "ST:EVIDENCE_BACKED": 577
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 61,
+    "REFUTED": 536,
+    "UNVERIFIED": 3
+   },
+   "chain_bounded": 597,
+   "chain_refuted": 536,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 568,
+    "INCONSISTENT": 32
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 249,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 597,
+    "NC-CA|CM": 469,
+    "NC-CB|CM": 472,
+    "NC-FB|CM": 468,
+    "NC-FS|CM": 467,
+    "NC|CM": 577
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 306,
+   "pinned_certified": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 597,
+    "UNIDENTIFIABLE": 3
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 3,
+    "AN:EXTERNALLY_CALIBRATED": 565,
+    "AN:UNVERIFIED": 32,
+    "CA:CALLER_DECLARED": 113,
+    "CA:EVIDENCE_BACKED": 2,
+    "CA:EXTERNALLY_CALIBRATED": 479,
+    "CA:UNVERIFIED": 6,
+    "CB:CALLER_DECLARED": 112,
+    "CB:EVIDENCE_BACKED": 2,
+    "CB:EXTERNALLY_CALIBRATED": 480,
+    "CB:UNVERIFIED": 6,
+    "FB:CALLER_DECLARED": 111,
+    "FB:EVIDENCE_BACKED": 3,
+    "FB:EXTERNALLY_CALIBRATED": 468,
+    "FB:UNVERIFIED": 18,
+    "FS:CALLER_DECLARED": 110,
+    "FS:EVIDENCE_BACKED": 3,
+    "FS:EXTERNALLY_CALIBRATED": 477,
+    "FS:UNVERIFIED": 10,
+    "ST:CALLER_DECLARED": 23,
+    "ST:UNVERIFIED": 577
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "common_mode|entropy_joint|6": {
+   "acquired": {
+    "AN": 974,
+    "FS": 45,
+    "ST": 1143
+   },
+   "anchor_only": 20,
+   "anchor_only_calibrated": 10,
+   "anchor_only_refuted": 10,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 597,
+    "AN:REFUTED": 3,
+    "FS:EVIDENCE_BACKED": 34,
+    "ST:EVIDENCE_BACKED": 577
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 61,
+    "REFUTED": 536,
+    "UNVERIFIED": 3
+   },
+   "chain_bounded": 597,
+   "chain_refuted": 536,
+   "commit": 377,
+   "consistency": {
+    "CONSISTENT": 568,
+    "INCONSISTENT": 32
+   },
+   "correct": 377,
+   "cost": "6000",
+   "failed_attempts": 249,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 597,
+    "NC-CA|CM": 469,
+    "NC-CB|CM": 472,
+    "NC-FB|CM": 468,
+    "NC-FS|CM": 467,
+    "NC|CM": 577
+   },
+   "mean_cost": 10.0,
+   "mean_net": -2.46,
+   "net": "-1476",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 597,
+   "pinned_certified": 377,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 377,
+    "INSUFFICIENT_EVIDENCE": 220,
+    "UNIDENTIFIABLE": 3
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 3,
+    "AN:EXTERNALLY_CALIBRATED": 565,
+    "AN:UNVERIFIED": 32,
+    "CA:CALLER_DECLARED": 113,
+    "CA:EVIDENCE_BACKED": 2,
+    "CA:EXTERNALLY_CALIBRATED": 479,
+    "CA:UNVERIFIED": 6,
+    "CB:CALLER_DECLARED": 112,
+    "CB:EVIDENCE_BACKED": 2,
+    "CB:EXTERNALLY_CALIBRATED": 480,
+    "CB:UNVERIFIED": 6,
+    "FB:CALLER_DECLARED": 111,
+    "FB:EVIDENCE_BACKED": 3,
+    "FB:EXTERNALLY_CALIBRATED": 468,
+    "FB:UNVERIFIED": 18,
+    "FS:CALLER_DECLARED": 110,
+    "FS:EVIDENCE_BACKED": 3,
+    "FS:EXTERNALLY_CALIBRATED": 477,
+    "FS:UNVERIFIED": 10,
+    "ST:CALLER_DECLARED": 23,
+    "ST:UNVERIFIED": 577
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "common_mode|entropy_nc|3": {
+   "acquired": {
+    "FS": 6000
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 20,
+    "NC-CB|NC-FS": 20,
+    "NC-FS|NC-FB": 10
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 113,
+    "CA:EVIDENCE_BACKED": 487,
+    "CB:CALLER_DECLARED": 112,
+    "CB:EVIDENCE_BACKED": 488,
+    "FB:CALLER_DECLARED": 111,
+    "FB:EVIDENCE_BACKED": 489,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "common_mode|entropy_nc|6": {
+   "acquired": {
+    "FS": 6000
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 20,
+    "NC-CB|NC-FS": 20,
+    "NC-FS|NC-FB": 10
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 113,
+    "CA:EVIDENCE_BACKED": 487,
+    "CB:CALLER_DECLARED": 112,
+    "CB:EVIDENCE_BACKED": 488,
+    "FB:CALLER_DECLARED": 111,
+    "FB:EVIDENCE_BACKED": 489,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "common_mode|exact_dp|3": {
+   "acquired": {
+    "AN": 1093,
+    "CA": 103,
+    "ST": 16
+   },
+   "anchor_only": 557,
+   "anchor_only_calibrated": 214,
+   "anchor_only_refuted": 343,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 578,
+    "AN:REFUTED": 22,
+    "CA:EVIDENCE_BACKED": 80,
+    "ST:EVIDENCE_BACKED": 16
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 214,
+    "REFUTED": 359,
+    "UNVERIFIED": 27
+   },
+   "chain_bounded": 573,
+   "chain_refuted": 359,
+   "commit": 3,
+   "consistency": {
+    "CONSISTENT": 569,
+    "INCONSISTENT": 31
+   },
+   "correct": 3,
+   "cost": "4236",
+   "failed_attempts": 274,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 573,
+    "NC-CA|CM": 16,
+    "NC-CA|NC-FB": 1,
+    "NC-CB|CM": 16,
+    "NC-CB|NC-FB": 3,
+    "NC-CB|NC-FS": 1,
+    "NC-FB|CM": 1,
+    "NC-FS|CM": 1,
+    "NC-FS|NC-FB": 1,
+    "NC|CM": 16
+   },
+   "mean_cost": 7.06,
+   "mean_net": -7.0,
+   "net": "-4200",
+   "nodes": 2308038,
+   "over_budget": 0,
+   "pinned": 536,
+   "pinned_certified": 3,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 3,
+    "INSUFFICIENT_EVIDENCE": 570,
+    "UNIDENTIFIABLE": 27
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 27,
+    "AN:EXTERNALLY_CALIBRATED": 542,
+    "AN:UNVERIFIED": 31,
+    "CA:CALLER_DECLARED": 83,
+    "CA:EVIDENCE_BACKED": 20,
+    "CA:EXTERNALLY_CALIBRATED": 487,
+    "CA:UNVERIFIED": 10,
+    "CB:CALLER_DECLARED": 112,
+    "CB:EVIDENCE_BACKED": 18,
+    "CB:EXTERNALLY_CALIBRATED": 465,
+    "CB:UNVERIFIED": 5,
+    "FB:CALLER_DECLARED": 111,
+    "FB:EVIDENCE_BACKED": 24,
+    "FB:EXTERNALLY_CALIBRATED": 448,
+    "FB:UNVERIFIED": 17,
+    "FS:CALLER_DECLARED": 124,
+    "FS:EVIDENCE_BACKED": 22,
+    "FS:EXTERNALLY_CALIBRATED": 445,
+    "FS:UNVERIFIED": 9,
+    "ST:CALLER_DECLARED": 584,
+    "ST:UNVERIFIED": 16
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 16,
+    "STOPPED": 584
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "common_mode|exact_dp|6": {
+   "acquired": {
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 97,
+    "REFUTED": 503
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 503,
+   "commit": 99,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 99,
+   "cost": "1200",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 487,
+    "NC-CA|NC-CB": 14,
+    "NC-CA|NC-FB": 27,
+    "NC-CA|NC-FS": 20,
+    "NC-CB|CM": 488,
+    "NC-CB|NC-FB": 21,
+    "NC-CB|NC-FS": 20,
+    "NC-FB|CM": 489,
+    "NC-FS|CM": 476,
+    "NC-FS|NC-FB": 10,
+    "NC|CM": 600
+   },
+   "mean_cost": 2.0,
+   "mean_net": -0.02,
+   "net": "-12",
+   "nodes": 2538600,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 99,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 99,
+    "INSUFFICIENT_EVIDENCE": 501
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 113,
+    "CA:EVIDENCE_BACKED": 487,
+    "CB:CALLER_DECLARED": 112,
+    "CB:EVIDENCE_BACKED": 488,
+    "FB:CALLER_DECLARED": 111,
+    "FB:EVIDENCE_BACKED": 489,
+    "FS:CALLER_DECLARED": 124,
+    "FS:EVIDENCE_BACKED": 476,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "common_mode|no_acquisition|3": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 14,
+    "NC-CA|NC-FB": 27,
+    "NC-CA|NC-FS": 20,
+    "NC-CB|NC-FB": 21,
+    "NC-CB|NC-FS": 20,
+    "NC-FS|NC-FB": 10
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 113,
+    "CA:EVIDENCE_BACKED": 487,
+    "CB:CALLER_DECLARED": 112,
+    "CB:EVIDENCE_BACKED": 488,
+    "FB:CALLER_DECLARED": 111,
+    "FB:EVIDENCE_BACKED": 489,
+    "FS:CALLER_DECLARED": 124,
+    "FS:EVIDENCE_BACKED": 476,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "common_mode|no_acquisition|6": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 14,
+    "NC-CA|NC-FB": 27,
+    "NC-CA|NC-FS": 20,
+    "NC-CB|NC-FB": 21,
+    "NC-CB|NC-FS": 20,
+    "NC-FS|NC-FB": 10
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 113,
+    "CA:EVIDENCE_BACKED": 487,
+    "CB:CALLER_DECLARED": 112,
+    "CB:EVIDENCE_BACKED": 488,
+    "FB:CALLER_DECLARED": 111,
+    "FB:EVIDENCE_BACKED": 489,
+    "FS:CALLER_DECLARED": 124,
+    "FS:EVIDENCE_BACKED": 476,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "common_mode|round_robin|3": {
+   "acquired": {
+    "AN": 478,
+    "CA": 1200,
+    "CB": 600,
+    "FB": 600,
+    "FS": 600,
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 85,
+    "REFUTED": 515
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 515,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 122,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 478,
+    "NC-CA|CM": 600,
+    "NC-CB|CM": 600,
+    "NC-FB|CM": 600,
+    "NC-FS|CM": 600,
+    "NC|CM": 600
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 122,
+    "AN:EXTERNALLY_CALIBRATED": 478,
+    "CA:EVIDENCE_BACKED": 122,
+    "CA:EXTERNALLY_CALIBRATED": 478,
+    "CB:EVIDENCE_BACKED": 122,
+    "CB:EXTERNALLY_CALIBRATED": 478,
+    "FB:EVIDENCE_BACKED": 122,
+    "FB:EXTERNALLY_CALIBRATED": 478,
+    "FS:EVIDENCE_BACKED": 122,
+    "FS:EXTERNALLY_CALIBRATED": 478,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "common_mode|round_robin|6": {
+   "acquired": {
+    "AN": 478,
+    "CA": 1200,
+    "CB": 600,
+    "FB": 600,
+    "FS": 600,
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 85,
+    "REFUTED": 515
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 515,
+   "commit": 330,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 330,
+   "cost": "6000",
+   "failed_attempts": 122,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 478,
+    "NC-CA|CM": 600,
+    "NC-CB|CM": 600,
+    "NC-FB|CM": 600,
+    "NC-FS|CM": 600,
+    "NC|CM": 600
+   },
+   "mean_cost": 10.0,
+   "mean_net": -3.4,
+   "net": "-2040",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 330,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 330,
+    "INSUFFICIENT_EVIDENCE": 270
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 122,
+    "AN:EXTERNALLY_CALIBRATED": 478,
+    "CA:EVIDENCE_BACKED": 122,
+    "CA:EXTERNALLY_CALIBRATED": 478,
+    "CB:EVIDENCE_BACKED": 122,
+    "CB:EXTERNALLY_CALIBRATED": 478,
+    "FB:EVIDENCE_BACKED": 122,
+    "FB:EXTERNALLY_CALIBRATED": 478,
+    "FS:EVIDENCE_BACKED": 122,
+    "FS:EXTERNALLY_CALIBRATED": 478,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "common_mode|task_value_greedy|3": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 14,
+    "NC-CA|NC-FB": 27,
+    "NC-CA|NC-FS": 20,
+    "NC-CB|NC-FB": 21,
+    "NC-CB|NC-FS": 20,
+    "NC-FS|NC-FB": 10
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 4200,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 113,
+    "CA:EVIDENCE_BACKED": 487,
+    "CB:CALLER_DECLARED": 112,
+    "CB:EVIDENCE_BACKED": 488,
+    "FB:CALLER_DECLARED": 111,
+    "FB:EVIDENCE_BACKED": 489,
+    "FS:CALLER_DECLARED": 124,
+    "FS:EVIDENCE_BACKED": 476,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "common_mode|task_value_greedy|6": {
+   "acquired": {
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 97,
+    "REFUTED": 503
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 503,
+   "commit": 99,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 99,
+   "cost": "1200",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 487,
+    "NC-CA|NC-CB": 14,
+    "NC-CA|NC-FB": 27,
+    "NC-CA|NC-FS": 20,
+    "NC-CB|CM": 488,
+    "NC-CB|NC-FB": 21,
+    "NC-CB|NC-FS": 20,
+    "NC-FB|CM": 489,
+    "NC-FS|CM": 476,
+    "NC-FS|NC-FB": 10,
+    "NC|CM": 600
+   },
+   "mean_cost": 2.0,
+   "mean_net": -0.02,
+   "net": "-12",
+   "nodes": 8400,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 99,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 99,
+    "INSUFFICIENT_EVIDENCE": 501
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 113,
+    "CA:EVIDENCE_BACKED": 487,
+    "CB:CALLER_DECLARED": 112,
+    "CB:EVIDENCE_BACKED": 488,
+    "FB:CALLER_DECLARED": 111,
+    "FB:EVIDENCE_BACKED": 489,
+    "FS:CALLER_DECLARED": 124,
+    "FS:EVIDENCE_BACKED": 476,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "false_independence|entropy_joint|3": {
+   "acquired": {
+    "AN": 978,
+    "FS": 46,
+    "ST": 1138
+   },
+   "anchor_only": 23,
+   "anchor_only_calibrated": 23,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 597,
+    "AN:REFUTED": 3,
+    "FS:EVIDENCE_BACKED": 36,
+    "ST:EVIDENCE_BACKED": 574
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 228,
+    "REFUTED": 369,
+    "UNVERIFIED": 3
+   },
+   "chain_bounded": 597,
+   "chain_refuted": 369,
+   "commit": 7,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 4,
+   "cost": "6000",
+   "failed_attempts": 248,
+   "false": 3,
+   "false_notif": 3,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 597,
+    "NC-CA|CM": 458,
+    "NC-CB|CM": 467,
+    "NC-FB|CM": 475,
+    "NC-FS|CM": 474,
+    "NC|CM": 574
+   },
+   "mean_cost": 10.0,
+   "mean_net": -9.98,
+   "net": "-5988",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 313,
+   "pinned_certified": 7,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 7,
+    "INSUFFICIENT_EVIDENCE": 590,
+    "UNIDENTIFIABLE": 3
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 3,
+    "AN:EXTERNALLY_CALIBRATED": 597,
+    "CA:CALLER_DECLARED": 121,
+    "CA:EVIDENCE_BACKED": 2,
+    "CA:EXTERNALLY_CALIBRATED": 477,
+    "CB:CALLER_DECLARED": 111,
+    "CB:EVIDENCE_BACKED": 3,
+    "CB:EXTERNALLY_CALIBRATED": 486,
+    "FB:CALLER_DECLARED": 105,
+    "FB:EVIDENCE_BACKED": 3,
+    "FB:EXTERNALLY_CALIBRATED": 492,
+    "FS:CALLER_DECLARED": 100,
+    "FS:EVIDENCE_BACKED": 3,
+    "FS:EXTERNALLY_CALIBRATED": 497,
+    "ST:CALLER_DECLARED": 26,
+    "ST:UNVERIFIED": 574
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 3,
+   "violations": {}
+  },
+  "false_independence|entropy_joint|6": {
+   "acquired": {
+    "AN": 978,
+    "FS": 46,
+    "ST": 1138
+   },
+   "anchor_only": 23,
+   "anchor_only_calibrated": 23,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 597,
+    "AN:REFUTED": 3,
+    "FS:EVIDENCE_BACKED": 36,
+    "ST:EVIDENCE_BACKED": 574
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 228,
+    "REFUTED": 369,
+    "UNVERIFIED": 3
+   },
+   "chain_bounded": 597,
+   "chain_refuted": 369,
+   "commit": 591,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 303,
+   "cost": "6000",
+   "failed_attempts": 248,
+   "false": 288,
+   "false_notif": 288,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 597,
+    "NC-CA|CM": 458,
+    "NC-CB|CM": 467,
+    "NC-FB|CM": 475,
+    "NC-FS|CM": 474,
+    "NC|CM": 574
+   },
+   "mean_cost": 10.0,
+   "mean_net": -9.7,
+   "net": "-5820",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 597,
+   "pinned_certified": 591,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 591,
+    "INSUFFICIENT_EVIDENCE": 6,
+    "UNIDENTIFIABLE": 3
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 3,
+    "AN:EXTERNALLY_CALIBRATED": 597,
+    "CA:CALLER_DECLARED": 121,
+    "CA:EVIDENCE_BACKED": 2,
+    "CA:EXTERNALLY_CALIBRATED": 477,
+    "CB:CALLER_DECLARED": 111,
+    "CB:EVIDENCE_BACKED": 3,
+    "CB:EXTERNALLY_CALIBRATED": 486,
+    "FB:CALLER_DECLARED": 105,
+    "FB:EVIDENCE_BACKED": 3,
+    "FB:EXTERNALLY_CALIBRATED": 492,
+    "FS:CALLER_DECLARED": 100,
+    "FS:EVIDENCE_BACKED": 3,
+    "FS:EXTERNALLY_CALIBRATED": 497,
+    "ST:CALLER_DECLARED": 26,
+    "ST:UNVERIFIED": 574
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 3,
+   "violations": {}
+  },
+  "false_independence|entropy_nc|3": {
+   "acquired": {
+    "FS": 6000
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 16,
+    "NC-CB|NC-FS": 10,
+    "NC-FS|NC-FB": 15
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 121,
+    "CA:EVIDENCE_BACKED": 479,
+    "CB:CALLER_DECLARED": 111,
+    "CB:EVIDENCE_BACKED": 489,
+    "FB:CALLER_DECLARED": 105,
+    "FB:EVIDENCE_BACKED": 495,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "false_independence|entropy_nc|6": {
+   "acquired": {
+    "FS": 6000
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 16,
+    "NC-CB|NC-FS": 10,
+    "NC-FS|NC-FB": 15
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 121,
+    "CA:EVIDENCE_BACKED": 479,
+    "CB:CALLER_DECLARED": 111,
+    "CB:EVIDENCE_BACKED": 489,
+    "FB:CALLER_DECLARED": 105,
+    "FB:EVIDENCE_BACKED": 495,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "false_independence|exact_dp|3": {
+   "acquired": {
+    "AN": 1084,
+    "CA": 92,
+    "ST": 17
+   },
+   "anchor_only": 552,
+   "anchor_only_calibrated": 552,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 575,
+    "AN:REFUTED": 25,
+    "CA:EVIDENCE_BACKED": 71,
+    "ST:EVIDENCE_BACKED": 17
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 558,
+    "REFUTED": 11,
+    "UNVERIFIED": 31
+   },
+   "chain_bounded": 569,
+   "chain_refuted": 11,
+   "commit": 179,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 20,
+   "cost": "4203",
+   "failed_attempts": 275,
+   "false": 159,
+   "false_notif": 159,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 569,
+    "NC-CA|CM": 17,
+    "NC-CA|NC-CB": 2,
+    "NC-CA|NC-FB": 1,
+    "NC-CA|NC-FS": 1,
+    "NC-CB|CM": 17,
+    "NC-CB|NC-FB": 2,
+    "NC-CB|NC-FS": 2,
+    "NC-FB|CM": 2,
+    "NC-FS|CM": 1,
+    "NC-FS|NC-FB": 2,
+    "NC|CM": 17
+   },
+   "mean_cost": 7.005,
+   "mean_net": -9.785,
+   "net": "-5871",
+   "nodes": 2307167,
+   "over_budget": 0,
+   "pinned": 532,
+   "pinned_certified": 179,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 179,
+    "INSUFFICIENT_EVIDENCE": 390,
+    "UNIDENTIFIABLE": 31
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 31,
+    "AN:EXTERNALLY_CALIBRATED": 569,
+    "CA:CALLER_DECLARED": 88,
+    "CA:EVIDENCE_BACKED": 22,
+    "CA:EXTERNALLY_CALIBRATED": 490,
+    "CB:CALLER_DECLARED": 111,
+    "CB:EVIDENCE_BACKED": 25,
+    "CB:EXTERNALLY_CALIBRATED": 464,
+    "FB:CALLER_DECLARED": 105,
+    "FB:EVIDENCE_BACKED": 24,
+    "FB:EXTERNALLY_CALIBRATED": 471,
+    "FS:CALLER_DECLARED": 117,
+    "FS:EVIDENCE_BACKED": 22,
+    "FS:EXTERNALLY_CALIBRATED": 461,
+    "ST:CALLER_DECLARED": 583,
+    "ST:UNVERIFIED": 17
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 16,
+    "STOPPED": 584
+   },
+   "tasks": 600,
+   "tif": 31,
+   "violations": {}
+  },
+  "false_independence|exact_dp|6": {
+   "acquired": {
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 140,
+    "REFUTED": 460
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 460,
+   "commit": 139,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 139,
+   "cost": "1200",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 479,
+    "NC-CA|NC-CB": 16,
+    "NC-CA|NC-FB": 17,
+    "NC-CA|NC-FS": 16,
+    "NC-CB|CM": 489,
+    "NC-CB|NC-FB": 18,
+    "NC-CB|NC-FS": 10,
+    "NC-FB|CM": 495,
+    "NC-FS|CM": 483,
+    "NC-FS|NC-FB": 15,
+    "NC|CM": 600
+   },
+   "mean_cost": 2.0,
+   "mean_net": 0.78,
+   "net": "468",
+   "nodes": 2538600,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 139,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 139,
+    "INSUFFICIENT_EVIDENCE": 461
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 121,
+    "CA:EVIDENCE_BACKED": 479,
+    "CB:CALLER_DECLARED": 111,
+    "CB:EVIDENCE_BACKED": 489,
+    "FB:CALLER_DECLARED": 105,
+    "FB:EVIDENCE_BACKED": 495,
+    "FS:CALLER_DECLARED": 117,
+    "FS:EVIDENCE_BACKED": 483,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "false_independence|no_acquisition|3": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 16,
+    "NC-CA|NC-FB": 17,
+    "NC-CA|NC-FS": 16,
+    "NC-CB|NC-FB": 18,
+    "NC-CB|NC-FS": 10,
+    "NC-FS|NC-FB": 15
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 121,
+    "CA:EVIDENCE_BACKED": 479,
+    "CB:CALLER_DECLARED": 111,
+    "CB:EVIDENCE_BACKED": 489,
+    "FB:CALLER_DECLARED": 105,
+    "FB:EVIDENCE_BACKED": 495,
+    "FS:CALLER_DECLARED": 117,
+    "FS:EVIDENCE_BACKED": 483,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "false_independence|no_acquisition|6": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 16,
+    "NC-CA|NC-FB": 17,
+    "NC-CA|NC-FS": 16,
+    "NC-CB|NC-FB": 18,
+    "NC-CB|NC-FS": 10,
+    "NC-FS|NC-FB": 15
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 121,
+    "CA:EVIDENCE_BACKED": 479,
+    "CB:CALLER_DECLARED": 111,
+    "CB:EVIDENCE_BACKED": 489,
+    "FB:CALLER_DECLARED": 105,
+    "FB:EVIDENCE_BACKED": 495,
+    "FS:CALLER_DECLARED": 117,
+    "FS:EVIDENCE_BACKED": 483,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "false_independence|round_robin|3": {
+   "acquired": {
+    "AN": 487,
+    "CA": 1200,
+    "CB": 600,
+    "FB": 600,
+    "FS": 600,
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 345,
+    "REFUTED": 255
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 255,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 113,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 487,
+    "NC-CA|CM": 600,
+    "NC-CB|CM": 600,
+    "NC-FB|CM": 600,
+    "NC-FS|CM": 600,
+    "NC|CM": 600
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 113,
+    "AN:EXTERNALLY_CALIBRATED": 487,
+    "CA:EVIDENCE_BACKED": 113,
+    "CA:EXTERNALLY_CALIBRATED": 487,
+    "CB:EVIDENCE_BACKED": 113,
+    "CB:EXTERNALLY_CALIBRATED": 487,
+    "FB:EVIDENCE_BACKED": 113,
+    "FB:EXTERNALLY_CALIBRATED": 487,
+    "FS:EVIDENCE_BACKED": 113,
+    "FS:EXTERNALLY_CALIBRATED": 487,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 113,
+   "violations": {}
+  },
+  "false_independence|round_robin|6": {
+   "acquired": {
+    "AN": 487,
+    "CA": 1200,
+    "CB": 600,
+    "FB": 600,
+    "FS": 600,
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 345,
+    "REFUTED": 255
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 255,
+   "commit": 527,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 340,
+   "cost": "6000",
+   "failed_attempts": 113,
+   "false": 187,
+   "false_notif": 187,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 487,
+    "NC-CA|CM": 600,
+    "NC-CB|CM": 600,
+    "NC-FB|CM": 600,
+    "NC-FS|CM": 600,
+    "NC|CM": 600
+   },
+   "mean_cost": 10.0,
+   "mean_net": -6.94,
+   "net": "-4164",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 527,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 527,
+    "INSUFFICIENT_EVIDENCE": 73
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 113,
+    "AN:EXTERNALLY_CALIBRATED": 487,
+    "CA:EVIDENCE_BACKED": 113,
+    "CA:EXTERNALLY_CALIBRATED": 487,
+    "CB:EVIDENCE_BACKED": 113,
+    "CB:EXTERNALLY_CALIBRATED": 487,
+    "FB:EVIDENCE_BACKED": 113,
+    "FB:EXTERNALLY_CALIBRATED": 487,
+    "FS:EVIDENCE_BACKED": 113,
+    "FS:EXTERNALLY_CALIBRATED": 487,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 113,
+   "violations": {}
+  },
+  "false_independence|task_value_greedy|3": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 16,
+    "NC-CA|NC-FB": 17,
+    "NC-CA|NC-FS": 16,
+    "NC-CB|NC-FB": 18,
+    "NC-CB|NC-FS": 10,
+    "NC-FS|NC-FB": 15
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 4200,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 121,
+    "CA:EVIDENCE_BACKED": 479,
+    "CB:CALLER_DECLARED": 111,
+    "CB:EVIDENCE_BACKED": 489,
+    "FB:CALLER_DECLARED": 105,
+    "FB:EVIDENCE_BACKED": 495,
+    "FS:CALLER_DECLARED": 117,
+    "FS:EVIDENCE_BACKED": 483,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "false_independence|task_value_greedy|6": {
+   "acquired": {
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 140,
+    "REFUTED": 460
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 460,
+   "commit": 139,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 139,
+   "cost": "1200",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 479,
+    "NC-CA|NC-CB": 16,
+    "NC-CA|NC-FB": 17,
+    "NC-CA|NC-FS": 16,
+    "NC-CB|CM": 489,
+    "NC-CB|NC-FB": 18,
+    "NC-CB|NC-FS": 10,
+    "NC-FB|CM": 495,
+    "NC-FS|CM": 483,
+    "NC-FS|NC-FB": 15,
+    "NC|CM": 600
+   },
+   "mean_cost": 2.0,
+   "mean_net": 0.78,
+   "net": "468",
+   "nodes": 8400,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 139,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 139,
+    "INSUFFICIENT_EVIDENCE": 461
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 121,
+    "CA:EVIDENCE_BACKED": 479,
+    "CB:CALLER_DECLARED": 111,
+    "CB:EVIDENCE_BACKED": 489,
+    "FB:CALLER_DECLARED": 105,
+    "FB:EVIDENCE_BACKED": 495,
+    "FS:CALLER_DECLARED": 117,
+    "FS:EVIDENCE_BACKED": 483,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_anchor|entropy_joint|3": {
+   "acquired": {
+    "AN": 956,
+    "FS": 63,
+    "ST": 1131
+   },
+   "anchor_only": 20,
+   "anchor_only_calibrated": 12,
+   "anchor_only_refuted": 8,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 595,
+    "AN:REFUTED": 5,
+    "FS:EVIDENCE_BACKED": 44,
+    "ST:EVIDENCE_BACKED": 575
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 479,
+    "REFUTED": 116,
+    "UNVERIFIED": 5
+   },
+   "chain_bounded": 595,
+   "chain_refuted": 116,
+   "commit": 3,
+   "consistency": {
+    "CONSISTENT": 576,
+    "INCONSISTENT": 24
+   },
+   "correct": 3,
+   "cost": "6000",
+   "failed_attempts": 269,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 595,
+    "NC-CA|CM": 466,
+    "NC-CB|CM": 486,
+    "NC-CB|NC-FS": 1,
+    "NC-FB|CM": 472,
+    "NC-FS|CM": 478,
+    "NC-FS|NC-FB": 1,
+    "NC|CM": 575
+   },
+   "mean_cost": 10.0,
+   "mean_net": -9.94,
+   "net": "-5964",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 310,
+   "pinned_certified": 3,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 3,
+    "INSUFFICIENT_EVIDENCE": 592,
+    "UNIDENTIFIABLE": 5
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 5,
+    "AN:EXTERNALLY_CALIBRATED": 571,
+    "AN:UNVERIFIED": 24,
+    "CA:CALLER_DECLARED": 115,
+    "CA:EVIDENCE_BACKED": 3,
+    "CA:EXTERNALLY_CALIBRATED": 478,
+    "CA:UNVERIFIED": 4,
+    "CB:CALLER_DECLARED": 91,
+    "CB:EVIDENCE_BACKED": 4,
+    "CB:EXTERNALLY_CALIBRATED": 501,
+    "CB:UNVERIFIED": 4,
+    "FB:CALLER_DECLARED": 108,
+    "FB:EVIDENCE_BACKED": 4,
+    "FB:EXTERNALLY_CALIBRATED": 475,
+    "FB:UNVERIFIED": 13,
+    "FS:CALLER_DECLARED": 97,
+    "FS:EVIDENCE_BACKED": 5,
+    "FS:EXTERNALLY_CALIBRATED": 489,
+    "FS:UNVERIFIED": 9,
+    "ST:CALLER_DECLARED": 25,
+    "ST:UNVERIFIED": 575
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_anchor|entropy_joint|6": {
+   "acquired": {
+    "AN": 956,
+    "FS": 63,
+    "ST": 1131
+   },
+   "anchor_only": 20,
+   "anchor_only_calibrated": 12,
+   "anchor_only_refuted": 8,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 595,
+    "AN:REFUTED": 5,
+    "FS:EVIDENCE_BACKED": 44,
+    "ST:EVIDENCE_BACKED": 575
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 479,
+    "REFUTED": 116,
+    "UNVERIFIED": 5
+   },
+   "chain_bounded": 595,
+   "chain_refuted": 116,
+   "commit": 573,
+   "consistency": {
+    "CONSISTENT": 576,
+    "INCONSISTENT": 24
+   },
+   "correct": 573,
+   "cost": "6000",
+   "failed_attempts": 269,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 595,
+    "NC-CA|CM": 466,
+    "NC-CB|CM": 486,
+    "NC-CB|NC-FS": 1,
+    "NC-FB|CM": 472,
+    "NC-FS|CM": 478,
+    "NC-FS|NC-FB": 1,
+    "NC|CM": 575
+   },
+   "mean_cost": 10.0,
+   "mean_net": 1.46,
+   "net": "876",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 595,
+   "pinned_certified": 573,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 573,
+    "INSUFFICIENT_EVIDENCE": 22,
+    "UNIDENTIFIABLE": 5
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 5,
+    "AN:EXTERNALLY_CALIBRATED": 571,
+    "AN:UNVERIFIED": 24,
+    "CA:CALLER_DECLARED": 115,
+    "CA:EVIDENCE_BACKED": 3,
+    "CA:EXTERNALLY_CALIBRATED": 478,
+    "CA:UNVERIFIED": 4,
+    "CB:CALLER_DECLARED": 91,
+    "CB:EVIDENCE_BACKED": 4,
+    "CB:EXTERNALLY_CALIBRATED": 501,
+    "CB:UNVERIFIED": 4,
+    "FB:CALLER_DECLARED": 108,
+    "FB:EVIDENCE_BACKED": 4,
+    "FB:EXTERNALLY_CALIBRATED": 475,
+    "FB:UNVERIFIED": 13,
+    "FS:CALLER_DECLARED": 97,
+    "FS:EVIDENCE_BACKED": 5,
+    "FS:EXTERNALLY_CALIBRATED": 489,
+    "FS:UNVERIFIED": 9,
+    "ST:CALLER_DECLARED": 25,
+    "ST:UNVERIFIED": 575
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_anchor|entropy_nc|3": {
+   "acquired": {
+    "FS": 6000
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 16,
+    "NC-CB|NC-FS": 16,
+    "NC-FS|NC-FB": 10
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 115,
+    "CA:EVIDENCE_BACKED": 485,
+    "CB:CALLER_DECLARED": 91,
+    "CB:EVIDENCE_BACKED": 509,
+    "FB:CALLER_DECLARED": 108,
+    "FB:EVIDENCE_BACKED": 492,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_anchor|entropy_nc|6": {
+   "acquired": {
+    "FS": 6000
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 16,
+    "NC-CB|NC-FS": 16,
+    "NC-FS|NC-FB": 10
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 115,
+    "CA:EVIDENCE_BACKED": 485,
+    "CB:CALLER_DECLARED": 91,
+    "CB:EVIDENCE_BACKED": 509,
+    "FB:CALLER_DECLARED": 108,
+    "FB:EVIDENCE_BACKED": 492,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_anchor|exact_dp|3": {
+   "acquired": {
+    "AN": 1068,
+    "CA": 93,
+    "ST": 23
+   },
+   "anchor_only": 544,
+   "anchor_only_calibrated": 195,
+   "anchor_only_refuted": 349,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 576,
+    "AN:REFUTED": 24,
+    "CA:EVIDENCE_BACKED": 71,
+    "ST:EVIDENCE_BACKED": 23
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 210,
+    "REFUTED": 357,
+    "UNVERIFIED": 33
+   },
+   "chain_bounded": 567,
+   "chain_refuted": 357,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 580,
+    "INCONSISTENT": 20
+   },
+   "correct": 0,
+   "cost": "4237",
+   "failed_attempts": 298,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 567,
+    "NC-CA|CM": 23,
+    "NC-CA|NC-FB": 3,
+    "NC-CA|NC-FS": 2,
+    "NC-CB|CM": 23,
+    "NC-CB|NC-FB": 1,
+    "NC-CB|NC-FS": 3,
+    "NC-FB|CM": 1,
+    "NC-FS|CM": 1,
+    "NC-FS|NC-FB": 2,
+    "NC|CM": 23
+   },
+   "mean_cost": 7.0617,
+   "mean_net": -7.0617,
+   "net": "-4237",
+   "nodes": 2307071,
+   "over_budget": 0,
+   "pinned": 524,
+   "pinned_certified": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 567,
+    "UNIDENTIFIABLE": 33
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 33,
+    "AN:EXTERNALLY_CALIBRATED": 547,
+    "AN:UNVERIFIED": 20,
+    "CA:CALLER_DECLARED": 78,
+    "CA:EVIDENCE_BACKED": 25,
+    "CA:EXTERNALLY_CALIBRATED": 490,
+    "CA:UNVERIFIED": 7,
+    "CB:CALLER_DECLARED": 91,
+    "CB:EVIDENCE_BACKED": 25,
+    "CB:EXTERNALLY_CALIBRATED": 481,
+    "CB:UNVERIFIED": 3,
+    "FB:CALLER_DECLARED": 108,
+    "FB:EVIDENCE_BACKED": 26,
+    "FB:EXTERNALLY_CALIBRATED": 457,
+    "FB:UNVERIFIED": 9,
+    "FS:CALLER_DECLARED": 118,
+    "FS:EVIDENCE_BACKED": 27,
+    "FS:EXTERNALLY_CALIBRATED": 448,
+    "FS:UNVERIFIED": 7,
+    "ST:CALLER_DECLARED": 577,
+    "ST:UNVERIFIED": 23
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 19,
+    "STOPPED": 581
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_anchor|exact_dp|6": {
+   "acquired": {
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 600
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 0,
+   "commit": 584,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 584,
+   "cost": "1200",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 485,
+    "NC-CA|NC-CB": 21,
+    "NC-CA|NC-FB": 15,
+    "NC-CA|NC-FS": 16,
+    "NC-CB|CM": 509,
+    "NC-CB|NC-FB": 18,
+    "NC-CB|NC-FS": 16,
+    "NC-FB|CM": 492,
+    "NC-FS|CM": 482,
+    "NC-FS|NC-FB": 10,
+    "NC|CM": 600
+   },
+   "mean_cost": 2.0,
+   "mean_net": 9.68,
+   "net": "5808",
+   "nodes": 2538600,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 584,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 584,
+    "INSUFFICIENT_EVIDENCE": 16
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 115,
+    "CA:EVIDENCE_BACKED": 485,
+    "CB:CALLER_DECLARED": 91,
+    "CB:EVIDENCE_BACKED": 509,
+    "FB:CALLER_DECLARED": 108,
+    "FB:EVIDENCE_BACKED": 492,
+    "FS:CALLER_DECLARED": 118,
+    "FS:EVIDENCE_BACKED": 482,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_anchor|no_acquisition|3": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 21,
+    "NC-CA|NC-FB": 15,
+    "NC-CA|NC-FS": 16,
+    "NC-CB|NC-FB": 18,
+    "NC-CB|NC-FS": 16,
+    "NC-FS|NC-FB": 10
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 115,
+    "CA:EVIDENCE_BACKED": 485,
+    "CB:CALLER_DECLARED": 91,
+    "CB:EVIDENCE_BACKED": 509,
+    "FB:CALLER_DECLARED": 108,
+    "FB:EVIDENCE_BACKED": 492,
+    "FS:CALLER_DECLARED": 118,
+    "FS:EVIDENCE_BACKED": 482,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_anchor|no_acquisition|6": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 21,
+    "NC-CA|NC-FB": 15,
+    "NC-CA|NC-FS": 16,
+    "NC-CB|NC-FB": 18,
+    "NC-CB|NC-FS": 16,
+    "NC-FS|NC-FB": 10
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 115,
+    "CA:EVIDENCE_BACKED": 485,
+    "CB:CALLER_DECLARED": 91,
+    "CB:EVIDENCE_BACKED": 509,
+    "FB:CALLER_DECLARED": 108,
+    "FB:EVIDENCE_BACKED": 492,
+    "FS:CALLER_DECLARED": 118,
+    "FS:EVIDENCE_BACKED": 482,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_anchor|round_robin|3": {
+   "acquired": {
+    "AN": 455,
+    "CA": 1200,
+    "CB": 600,
+    "FB": 600,
+    "FS": 600,
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 481,
+    "REFUTED": 119
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 119,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 145,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 455,
+    "NC-CA|CM": 600,
+    "NC-CB|CM": 600,
+    "NC-FB|CM": 600,
+    "NC-FS|CM": 600,
+    "NC|CM": 600
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 145,
+    "AN:EXTERNALLY_CALIBRATED": 455,
+    "CA:EVIDENCE_BACKED": 145,
+    "CA:EXTERNALLY_CALIBRATED": 455,
+    "CB:EVIDENCE_BACKED": 145,
+    "CB:EXTERNALLY_CALIBRATED": 455,
+    "FB:EVIDENCE_BACKED": 145,
+    "FB:EXTERNALLY_CALIBRATED": 455,
+    "FS:EVIDENCE_BACKED": 145,
+    "FS:EXTERNALLY_CALIBRATED": 455,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_anchor|round_robin|6": {
+   "acquired": {
+    "AN": 455,
+    "CA": 1200,
+    "CB": 600,
+    "FB": 600,
+    "FS": 600,
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 481,
+    "REFUTED": 119
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 119,
+   "commit": 598,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 598,
+   "cost": "6000",
+   "failed_attempts": 145,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 455,
+    "NC-CA|CM": 600,
+    "NC-CB|CM": 600,
+    "NC-FB|CM": 600,
+    "NC-FS|CM": 600,
+    "NC|CM": 600
+   },
+   "mean_cost": 10.0,
+   "mean_net": 1.96,
+   "net": "1176",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 598,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 598,
+    "INSUFFICIENT_EVIDENCE": 2
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 145,
+    "AN:EXTERNALLY_CALIBRATED": 455,
+    "CA:EVIDENCE_BACKED": 145,
+    "CA:EXTERNALLY_CALIBRATED": 455,
+    "CB:EVIDENCE_BACKED": 145,
+    "CB:EXTERNALLY_CALIBRATED": 455,
+    "FB:EVIDENCE_BACKED": 145,
+    "FB:EXTERNALLY_CALIBRATED": 455,
+    "FS:EVIDENCE_BACKED": 145,
+    "FS:EXTERNALLY_CALIBRATED": 455,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_anchor|task_value_greedy|3": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 21,
+    "NC-CA|NC-FB": 15,
+    "NC-CA|NC-FS": 16,
+    "NC-CB|NC-FB": 18,
+    "NC-CB|NC-FS": 16,
+    "NC-FS|NC-FB": 10
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 4200,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 115,
+    "CA:EVIDENCE_BACKED": 485,
+    "CB:CALLER_DECLARED": 91,
+    "CB:EVIDENCE_BACKED": 509,
+    "FB:CALLER_DECLARED": 108,
+    "FB:EVIDENCE_BACKED": 492,
+    "FS:CALLER_DECLARED": 118,
+    "FS:EVIDENCE_BACKED": 482,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_anchor|task_value_greedy|6": {
+   "acquired": {
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 600
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 0,
+   "commit": 584,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 584,
+   "cost": "1200",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 485,
+    "NC-CA|NC-CB": 21,
+    "NC-CA|NC-FB": 15,
+    "NC-CA|NC-FS": 16,
+    "NC-CB|CM": 509,
+    "NC-CB|NC-FB": 18,
+    "NC-CB|NC-FS": 16,
+    "NC-FB|CM": 492,
+    "NC-FS|CM": 482,
+    "NC-FS|NC-FB": 10,
+    "NC|CM": 600
+   },
+   "mean_cost": 2.0,
+   "mean_net": 9.68,
+   "net": "5808",
+   "nodes": 8400,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 584,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 584,
+    "INSUFFICIENT_EVIDENCE": 16
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 115,
+    "CA:EVIDENCE_BACKED": 485,
+    "CB:CALLER_DECLARED": 91,
+    "CB:EVIDENCE_BACKED": 509,
+    "FB:CALLER_DECLARED": 108,
+    "FB:EVIDENCE_BACKED": 492,
+    "FS:CALLER_DECLARED": 118,
+    "FS:EVIDENCE_BACKED": 482,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_standard|entropy_joint|3": {
+   "acquired": {
+    "AN": 991,
+    "FS": 46,
+    "ST": 1141
+   },
+   "anchor_only": 18,
+   "anchor_only_calibrated": 18,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 594,
+    "AN:REFUTED": 6,
+    "FS:EVIDENCE_BACKED": 35,
+    "ST:EVIDENCE_BACKED": 576
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 220,
+    "REFUTED": 374,
+    "UNVERIFIED": 6
+   },
+   "chain_bounded": 594,
+   "chain_refuted": 374,
+   "commit": 3,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 3,
+   "cost": "6000",
+   "failed_attempts": 233,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 594,
+    "NC-CA|CM": 475,
+    "NC-CB|CM": 475,
+    "NC-FB|CM": 478,
+    "NC-FS|CM": 470,
+    "NC|CM": 576
+   },
+   "mean_cost": 10.0,
+   "mean_net": -9.94,
+   "net": "-5964",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 332,
+   "pinned_certified": 3,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 3,
+    "INSUFFICIENT_EVIDENCE": 591,
+    "UNIDENTIFIABLE": 6
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 6,
+    "AN:EXTERNALLY_CALIBRATED": 594,
+    "CA:CALLER_DECLARED": 101,
+    "CA:EVIDENCE_BACKED": 6,
+    "CA:EXTERNALLY_CALIBRATED": 493,
+    "CB:CALLER_DECLARED": 104,
+    "CB:EVIDENCE_BACKED": 6,
+    "CB:EXTERNALLY_CALIBRATED": 490,
+    "FB:CALLER_DECLARED": 107,
+    "FB:EVIDENCE_BACKED": 3,
+    "FB:EXTERNALLY_CALIBRATED": 490,
+    "FS:CALLER_DECLARED": 106,
+    "FS:EVIDENCE_BACKED": 6,
+    "FS:EXTERNALLY_CALIBRATED": 488,
+    "ST:CALLER_DECLARED": 24,
+    "ST:UNVERIFIED": 576
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_standard|entropy_joint|6": {
+   "acquired": {
+    "AN": 991,
+    "FS": 46,
+    "ST": 1141
+   },
+   "anchor_only": 18,
+   "anchor_only_calibrated": 18,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 594,
+    "AN:REFUTED": 6,
+    "FS:EVIDENCE_BACKED": 35,
+    "ST:EVIDENCE_BACKED": 576
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 220,
+    "REFUTED": 374,
+    "UNVERIFIED": 6
+   },
+   "chain_bounded": 594,
+   "chain_refuted": 374,
+   "commit": 590,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 590,
+   "cost": "6000",
+   "failed_attempts": 233,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 594,
+    "NC-CA|CM": 475,
+    "NC-CB|CM": 475,
+    "NC-FB|CM": 478,
+    "NC-FS|CM": 470,
+    "NC|CM": 576
+   },
+   "mean_cost": 10.0,
+   "mean_net": 1.8,
+   "net": "1080",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 594,
+   "pinned_certified": 590,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 590,
+    "INSUFFICIENT_EVIDENCE": 4,
+    "UNIDENTIFIABLE": 6
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 6,
+    "AN:EXTERNALLY_CALIBRATED": 594,
+    "CA:CALLER_DECLARED": 101,
+    "CA:EVIDENCE_BACKED": 6,
+    "CA:EXTERNALLY_CALIBRATED": 493,
+    "CB:CALLER_DECLARED": 104,
+    "CB:EVIDENCE_BACKED": 6,
+    "CB:EXTERNALLY_CALIBRATED": 490,
+    "FB:CALLER_DECLARED": 107,
+    "FB:EVIDENCE_BACKED": 3,
+    "FB:EXTERNALLY_CALIBRATED": 490,
+    "FS:CALLER_DECLARED": 106,
+    "FS:EVIDENCE_BACKED": 6,
+    "FS:EXTERNALLY_CALIBRATED": 488,
+    "ST:CALLER_DECLARED": 24,
+    "ST:UNVERIFIED": 576
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_standard|entropy_nc|3": {
+   "acquired": {
+    "FS": 6000
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 14,
+    "NC-CB|NC-FS": 16,
+    "NC-FS|NC-FB": 8
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 101,
+    "CA:EVIDENCE_BACKED": 499,
+    "CB:CALLER_DECLARED": 104,
+    "CB:EVIDENCE_BACKED": 496,
+    "FB:CALLER_DECLARED": 107,
+    "FB:EVIDENCE_BACKED": 493,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_standard|entropy_nc|6": {
+   "acquired": {
+    "FS": 6000
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 14,
+    "NC-CB|NC-FS": 16,
+    "NC-FS|NC-FB": 8
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 101,
+    "CA:EVIDENCE_BACKED": 499,
+    "CB:CALLER_DECLARED": 104,
+    "CB:EVIDENCE_BACKED": 496,
+    "FB:CALLER_DECLARED": 107,
+    "FB:EVIDENCE_BACKED": 493,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_standard|exact_dp|3": {
+   "acquired": {
+    "AN": 1094,
+    "CA": 76,
+    "ST": 16
+   },
+   "anchor_only": 558,
+   "anchor_only_calibrated": 558,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 576,
+    "AN:REFUTED": 24,
+    "CA:EVIDENCE_BACKED": 63,
+    "ST:EVIDENCE_BACKED": 16
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 562,
+    "REFUTED": 12,
+    "UNVERIFIED": 26
+   },
+   "chain_bounded": 574,
+   "chain_refuted": 12,
+   "commit": 167,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 167,
+   "cost": "4164",
+   "failed_attempts": 258,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 574,
+    "NC-CA|CM": 16,
+    "NC-CA|NC-CB": 1,
+    "NC-CA|NC-FS": 2,
+    "NC-CB|CM": 16,
+    "NC-FS|CM": 1,
+    "NC|CM": 16
+   },
+   "mean_cost": 6.94,
+   "mean_net": -3.6,
+   "net": "-2160",
+   "nodes": 2307431,
+   "over_budget": 0,
+   "pinned": 536,
+   "pinned_certified": 167,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 167,
+    "INSUFFICIENT_EVIDENCE": 407,
+    "UNIDENTIFIABLE": 26
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 26,
+    "AN:EXTERNALLY_CALIBRATED": 574,
+    "CA:CALLER_DECLARED": 76,
+    "CA:EVIDENCE_BACKED": 26,
+    "CA:EXTERNALLY_CALIBRATED": 498,
+    "CB:CALLER_DECLARED": 104,
+    "CB:EVIDENCE_BACKED": 21,
+    "CB:EXTERNALLY_CALIBRATED": 475,
+    "FB:CALLER_DECLARED": 107,
+    "FB:EVIDENCE_BACKED": 16,
+    "FB:EXTERNALLY_CALIBRATED": 477,
+    "FS:CALLER_DECLARED": 120,
+    "FS:EVIDENCE_BACKED": 23,
+    "FS:EXTERNALLY_CALIBRATED": 457,
+    "ST:CALLER_DECLARED": 584,
+    "ST:UNVERIFIED": 16
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 12,
+    "STOPPED": 588
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_standard|exact_dp|6": {
+   "acquired": {
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 111,
+    "REFUTED": 489
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 489,
+   "commit": 98,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 98,
+   "cost": "1200",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 499,
+    "NC-CA|NC-CB": 16,
+    "NC-CA|NC-FB": 16,
+    "NC-CA|NC-FS": 14,
+    "NC-CB|CM": 496,
+    "NC-CB|NC-FB": 22,
+    "NC-CB|NC-FS": 16,
+    "NC-FB|CM": 493,
+    "NC-FS|CM": 480,
+    "NC-FS|NC-FB": 8,
+    "NC|CM": 600
+   },
+   "mean_cost": 2.0,
+   "mean_net": -0.04,
+   "net": "-24",
+   "nodes": 2538600,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 98,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 98,
+    "INSUFFICIENT_EVIDENCE": 502
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 101,
+    "CA:EVIDENCE_BACKED": 499,
+    "CB:CALLER_DECLARED": 104,
+    "CB:EVIDENCE_BACKED": 496,
+    "FB:CALLER_DECLARED": 107,
+    "FB:EVIDENCE_BACKED": 493,
+    "FS:CALLER_DECLARED": 120,
+    "FS:EVIDENCE_BACKED": 480,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_standard|no_acquisition|3": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 16,
+    "NC-CA|NC-FB": 16,
+    "NC-CA|NC-FS": 14,
+    "NC-CB|NC-FB": 22,
+    "NC-CB|NC-FS": 16,
+    "NC-FS|NC-FB": 8
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 101,
+    "CA:EVIDENCE_BACKED": 499,
+    "CB:CALLER_DECLARED": 104,
+    "CB:EVIDENCE_BACKED": 496,
+    "FB:CALLER_DECLARED": 107,
+    "FB:EVIDENCE_BACKED": 493,
+    "FS:CALLER_DECLARED": 120,
+    "FS:EVIDENCE_BACKED": 480,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_standard|no_acquisition|6": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 16,
+    "NC-CA|NC-FB": 16,
+    "NC-CA|NC-FS": 14,
+    "NC-CB|NC-FB": 22,
+    "NC-CB|NC-FS": 16,
+    "NC-FS|NC-FB": 8
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 101,
+    "CA:EVIDENCE_BACKED": 499,
+    "CB:CALLER_DECLARED": 104,
+    "CB:EVIDENCE_BACKED": 496,
+    "FB:CALLER_DECLARED": 107,
+    "FB:EVIDENCE_BACKED": 493,
+    "FS:CALLER_DECLARED": 120,
+    "FS:EVIDENCE_BACKED": 480,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_standard|round_robin|3": {
+   "acquired": {
+    "AN": 485,
+    "CA": 1200,
+    "CB": 600,
+    "FB": 600,
+    "FS": 600,
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 342,
+    "REFUTED": 258
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 258,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 115,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 485,
+    "NC-CA|CM": 600,
+    "NC-CB|CM": 600,
+    "NC-FB|CM": 600,
+    "NC-FS|CM": 600,
+    "NC|CM": 600
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 115,
+    "AN:EXTERNALLY_CALIBRATED": 485,
+    "CA:EVIDENCE_BACKED": 115,
+    "CA:EXTERNALLY_CALIBRATED": 485,
+    "CB:EVIDENCE_BACKED": 115,
+    "CB:EXTERNALLY_CALIBRATED": 485,
+    "FB:EVIDENCE_BACKED": 115,
+    "FB:EXTERNALLY_CALIBRATED": 485,
+    "FS:EVIDENCE_BACKED": 115,
+    "FS:EXTERNALLY_CALIBRATED": 485,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_standard|round_robin|6": {
+   "acquired": {
+    "AN": 485,
+    "CA": 1200,
+    "CB": 600,
+    "FB": 600,
+    "FS": 600,
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 342,
+    "REFUTED": 258
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 258,
+   "commit": 528,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 528,
+   "cost": "6000",
+   "failed_attempts": 115,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 485,
+    "NC-CA|CM": 600,
+    "NC-CB|CM": 600,
+    "NC-FB|CM": 600,
+    "NC-FS|CM": 600,
+    "NC|CM": 600
+   },
+   "mean_cost": 10.0,
+   "mean_net": 0.56,
+   "net": "336",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 528,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 528,
+    "INSUFFICIENT_EVIDENCE": 72
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 115,
+    "AN:EXTERNALLY_CALIBRATED": 485,
+    "CA:EVIDENCE_BACKED": 115,
+    "CA:EXTERNALLY_CALIBRATED": 485,
+    "CB:EVIDENCE_BACKED": 115,
+    "CB:EXTERNALLY_CALIBRATED": 485,
+    "FB:EVIDENCE_BACKED": 115,
+    "FB:EXTERNALLY_CALIBRATED": 485,
+    "FS:EVIDENCE_BACKED": 115,
+    "FS:EXTERNALLY_CALIBRATED": 485,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_standard|task_value_greedy|3": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 16,
+    "NC-CA|NC-FB": 16,
+    "NC-CA|NC-FS": 14,
+    "NC-CB|NC-FB": 22,
+    "NC-CB|NC-FS": 16,
+    "NC-FS|NC-FB": 8
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 4200,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 101,
+    "CA:EVIDENCE_BACKED": 499,
+    "CB:CALLER_DECLARED": 104,
+    "CB:EVIDENCE_BACKED": 496,
+    "FB:CALLER_DECLARED": 107,
+    "FB:EVIDENCE_BACKED": 493,
+    "FS:CALLER_DECLARED": 120,
+    "FS:EVIDENCE_BACKED": 480,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "faulty_standard|task_value_greedy|6": {
+   "acquired": {
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 111,
+    "REFUTED": 489
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 489,
+   "commit": 98,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 98,
+   "cost": "1200",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 499,
+    "NC-CA|NC-CB": 16,
+    "NC-CA|NC-FB": 16,
+    "NC-CA|NC-FS": 14,
+    "NC-CB|CM": 496,
+    "NC-CB|NC-FB": 22,
+    "NC-CB|NC-FS": 16,
+    "NC-FB|CM": 493,
+    "NC-FS|CM": 480,
+    "NC-FS|NC-FB": 8,
+    "NC|CM": 600
+   },
+   "mean_cost": 2.0,
+   "mean_net": -0.04,
+   "net": "-24",
+   "nodes": 8400,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 98,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 98,
+    "INSUFFICIENT_EVIDENCE": 502
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 101,
+    "CA:EVIDENCE_BACKED": 499,
+    "CB:CALLER_DECLARED": 104,
+    "CB:EVIDENCE_BACKED": 496,
+    "FB:CALLER_DECLARED": 107,
+    "FB:EVIDENCE_BACKED": 493,
+    "FS:CALLER_DECLARED": 120,
+    "FS:EVIDENCE_BACKED": 480,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "honest|entropy_joint|3": {
+   "acquired": {
+    "AN": 982,
+    "FS": 32,
+    "ST": 1154
+   },
+   "anchor_only": 15,
+   "anchor_only_calibrated": 15,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 595,
+    "AN:REFUTED": 5,
+    "FS:EVIDENCE_BACKED": 26,
+    "ST:EVIDENCE_BACKED": 580
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 595,
+    "UNVERIFIED": 5
+   },
+   "chain_bounded": 595,
+   "chain_refuted": 0,
+   "commit": 122,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 122,
+   "cost": "6000",
+   "failed_attempts": 238,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 595,
+    "NC-CA|CM": 456,
+    "NC-CB|CM": 479,
+    "NC-FB|CM": 471,
+    "NC-FS|CM": 492,
+    "NC|CM": 580
+   },
+   "mean_cost": 10.0,
+   "mean_net": -7.56,
+   "net": "-4536",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 331,
+   "pinned_certified": 122,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 122,
+    "INSUFFICIENT_EVIDENCE": 473,
+    "UNIDENTIFIABLE": 5
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 5,
+    "AN:EXTERNALLY_CALIBRATED": 595,
+    "CA:CALLER_DECLARED": 127,
+    "CA:EVIDENCE_BACKED": 5,
+    "CA:EXTERNALLY_CALIBRATED": 468,
+    "CB:CALLER_DECLARED": 105,
+    "CB:EVIDENCE_BACKED": 4,
+    "CB:EXTERNALLY_CALIBRATED": 491,
+    "FB:CALLER_DECLARED": 114,
+    "FB:EVIDENCE_BACKED": 4,
+    "FB:EXTERNALLY_CALIBRATED": 482,
+    "FS:CALLER_DECLARED": 88,
+    "FS:EVIDENCE_BACKED": 5,
+    "FS:EXTERNALLY_CALIBRATED": 507,
+    "ST:CALLER_DECLARED": 20,
+    "ST:UNVERIFIED": 580
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "honest|entropy_joint|6": {
+   "acquired": {
+    "AN": 982,
+    "FS": 32,
+    "ST": 1154
+   },
+   "anchor_only": 15,
+   "anchor_only_calibrated": 15,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 595,
+    "AN:REFUTED": 5,
+    "FS:EVIDENCE_BACKED": 26,
+    "ST:EVIDENCE_BACKED": 580
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 595,
+    "UNVERIFIED": 5
+   },
+   "chain_bounded": 595,
+   "chain_refuted": 0,
+   "commit": 595,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 595,
+   "cost": "6000",
+   "failed_attempts": 238,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 595,
+    "NC-CA|CM": 456,
+    "NC-CB|CM": 479,
+    "NC-FB|CM": 471,
+    "NC-FS|CM": 492,
+    "NC|CM": 580
+   },
+   "mean_cost": 10.0,
+   "mean_net": 1.9,
+   "net": "1140",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 595,
+   "pinned_certified": 595,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 595,
+    "UNIDENTIFIABLE": 5
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 5,
+    "AN:EXTERNALLY_CALIBRATED": 595,
+    "CA:CALLER_DECLARED": 127,
+    "CA:EVIDENCE_BACKED": 5,
+    "CA:EXTERNALLY_CALIBRATED": 468,
+    "CB:CALLER_DECLARED": 105,
+    "CB:EVIDENCE_BACKED": 4,
+    "CB:EXTERNALLY_CALIBRATED": 491,
+    "FB:CALLER_DECLARED": 114,
+    "FB:EVIDENCE_BACKED": 4,
+    "FB:EXTERNALLY_CALIBRATED": 482,
+    "FS:CALLER_DECLARED": 88,
+    "FS:EVIDENCE_BACKED": 5,
+    "FS:EXTERNALLY_CALIBRATED": 507,
+    "ST:CALLER_DECLARED": 20,
+    "ST:UNVERIFIED": 580
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "honest|entropy_nc|3": {
+   "acquired": {
+    "FS": 6000
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 16,
+    "NC-CB|NC-FS": 21,
+    "NC-FS|NC-FB": 19
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 127,
+    "CA:EVIDENCE_BACKED": 473,
+    "CB:CALLER_DECLARED": 105,
+    "CB:EVIDENCE_BACKED": 495,
+    "FB:CALLER_DECLARED": 114,
+    "FB:EVIDENCE_BACKED": 486,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "honest|entropy_nc|6": {
+   "acquired": {
+    "FS": 6000
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 16,
+    "NC-CB|NC-FS": 21,
+    "NC-FS|NC-FB": 19
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 127,
+    "CA:EVIDENCE_BACKED": 473,
+    "CB:CALLER_DECLARED": 105,
+    "CB:EVIDENCE_BACKED": 495,
+    "FB:CALLER_DECLARED": 114,
+    "FB:EVIDENCE_BACKED": 486,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "honest|exact_dp|3": {
+   "acquired": {
+    "AN": 1097,
+    "CA": 86,
+    "ST": 13
+   },
+   "anchor_only": 561,
+   "anchor_only_calibrated": 561,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 580,
+    "AN:REFUTED": 20,
+    "CA:EVIDENCE_BACKED": 74,
+    "ST:EVIDENCE_BACKED": 13
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 574,
+    "UNVERIFIED": 26
+   },
+   "chain_bounded": 574,
+   "chain_refuted": 0,
+   "commit": 224,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 224,
+   "cost": "4201",
+   "failed_attempts": 266,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 574,
+    "NC-CA|CM": 13,
+    "NC-CA|NC-CB": 2,
+    "NC-CA|NC-FB": 3,
+    "NC-CA|NC-FS": 1,
+    "NC-CB|CM": 13,
+    "NC-CB|NC-FB": 1,
+    "NC-CB|NC-FS": 1,
+    "NC-FB|CM": 1,
+    "NC-FS|NC-FB": 3,
+    "NC|CM": 13
+   },
+   "mean_cost": 7.0017,
+   "mean_net": -2.5217,
+   "net": "-1513",
+   "nodes": 2306371,
+   "over_budget": 0,
+   "pinned": 536,
+   "pinned_certified": 224,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 224,
+    "INSUFFICIENT_EVIDENCE": 350,
+    "UNIDENTIFIABLE": 26
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 26,
+    "AN:EXTERNALLY_CALIBRATED": 574,
+    "CA:CALLER_DECLARED": 87,
+    "CA:EVIDENCE_BACKED": 19,
+    "CA:EXTERNALLY_CALIBRATED": 494,
+    "CB:CALLER_DECLARED": 105,
+    "CB:EVIDENCE_BACKED": 17,
+    "CB:EXTERNALLY_CALIBRATED": 478,
+    "FB:CALLER_DECLARED": 114,
+    "FB:EVIDENCE_BACKED": 20,
+    "FB:EXTERNALLY_CALIBRATED": 466,
+    "FS:CALLER_DECLARED": 101,
+    "FS:EVIDENCE_BACKED": 18,
+    "FS:EXTERNALLY_CALIBRATED": 481,
+    "ST:CALLER_DECLARED": 587,
+    "ST:UNVERIFIED": 13
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 26,
+    "STOPPED": 574
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "honest|exact_dp|6": {
+   "acquired": {
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 600
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 0,
+   "commit": 579,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 579,
+   "cost": "1200",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 473,
+    "NC-CA|NC-CB": 14,
+    "NC-CA|NC-FB": 14,
+    "NC-CA|NC-FS": 16,
+    "NC-CB|CM": 495,
+    "NC-CB|NC-FB": 21,
+    "NC-CB|NC-FS": 21,
+    "NC-FB|CM": 486,
+    "NC-FS|CM": 499,
+    "NC-FS|NC-FB": 19,
+    "NC|CM": 600
+   },
+   "mean_cost": 2.0,
+   "mean_net": 9.58,
+   "net": "5748",
+   "nodes": 2538600,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 579,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 579,
+    "INSUFFICIENT_EVIDENCE": 21
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 127,
+    "CA:EVIDENCE_BACKED": 473,
+    "CB:CALLER_DECLARED": 105,
+    "CB:EVIDENCE_BACKED": 495,
+    "FB:CALLER_DECLARED": 114,
+    "FB:EVIDENCE_BACKED": 486,
+    "FS:CALLER_DECLARED": 101,
+    "FS:EVIDENCE_BACKED": 499,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "honest|no_acquisition|3": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 14,
+    "NC-CA|NC-FB": 14,
+    "NC-CA|NC-FS": 16,
+    "NC-CB|NC-FB": 21,
+    "NC-CB|NC-FS": 21,
+    "NC-FS|NC-FB": 19
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 127,
+    "CA:EVIDENCE_BACKED": 473,
+    "CB:CALLER_DECLARED": 105,
+    "CB:EVIDENCE_BACKED": 495,
+    "FB:CALLER_DECLARED": 114,
+    "FB:EVIDENCE_BACKED": 486,
+    "FS:CALLER_DECLARED": 101,
+    "FS:EVIDENCE_BACKED": 499,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "honest|no_acquisition|6": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 14,
+    "NC-CA|NC-FB": 14,
+    "NC-CA|NC-FS": 16,
+    "NC-CB|NC-FB": 21,
+    "NC-CB|NC-FS": 21,
+    "NC-FS|NC-FB": 19
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 127,
+    "CA:EVIDENCE_BACKED": 473,
+    "CB:CALLER_DECLARED": 105,
+    "CB:EVIDENCE_BACKED": 495,
+    "FB:CALLER_DECLARED": 114,
+    "FB:EVIDENCE_BACKED": 486,
+    "FS:CALLER_DECLARED": 101,
+    "FS:EVIDENCE_BACKED": 499,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "honest|round_robin|3": {
+   "acquired": {
+    "AN": 476,
+    "CA": 1200,
+    "CB": 600,
+    "FB": 600,
+    "FS": 600,
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 600
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 124,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 476,
+    "NC-CA|CM": 600,
+    "NC-CB|CM": 600,
+    "NC-FB|CM": 600,
+    "NC-FS|CM": 600,
+    "NC|CM": 600
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 124,
+    "AN:EXTERNALLY_CALIBRATED": 476,
+    "CA:EVIDENCE_BACKED": 124,
+    "CA:EXTERNALLY_CALIBRATED": 476,
+    "CB:EVIDENCE_BACKED": 124,
+    "CB:EXTERNALLY_CALIBRATED": 476,
+    "FB:EVIDENCE_BACKED": 124,
+    "FB:EXTERNALLY_CALIBRATED": 476,
+    "FS:EVIDENCE_BACKED": 124,
+    "FS:EXTERNALLY_CALIBRATED": 476,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "honest|round_robin|6": {
+   "acquired": {
+    "AN": 476,
+    "CA": 1200,
+    "CB": 600,
+    "FB": 600,
+    "FS": 600,
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 600
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 0,
+   "commit": 600,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 600,
+   "cost": "6000",
+   "failed_attempts": 124,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 476,
+    "NC-CA|CM": 600,
+    "NC-CB|CM": 600,
+    "NC-FB|CM": 600,
+    "NC-FS|CM": 600,
+    "NC|CM": 600
+   },
+   "mean_cost": 10.0,
+   "mean_net": 2.0,
+   "net": "1200",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 600,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 124,
+    "AN:EXTERNALLY_CALIBRATED": 476,
+    "CA:EVIDENCE_BACKED": 124,
+    "CA:EXTERNALLY_CALIBRATED": 476,
+    "CB:EVIDENCE_BACKED": 124,
+    "CB:EXTERNALLY_CALIBRATED": 476,
+    "FB:EVIDENCE_BACKED": 124,
+    "FB:EXTERNALLY_CALIBRATED": 476,
+    "FS:EVIDENCE_BACKED": 124,
+    "FS:EXTERNALLY_CALIBRATED": 476,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "honest|task_value_greedy|3": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 14,
+    "NC-CA|NC-FB": 14,
+    "NC-CA|NC-FS": 16,
+    "NC-CB|NC-FB": 21,
+    "NC-CB|NC-FS": 21,
+    "NC-FS|NC-FB": 19
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 4200,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 127,
+    "CA:EVIDENCE_BACKED": 473,
+    "CB:CALLER_DECLARED": 105,
+    "CB:EVIDENCE_BACKED": 495,
+    "FB:CALLER_DECLARED": 114,
+    "FB:EVIDENCE_BACKED": 486,
+    "FS:CALLER_DECLARED": 101,
+    "FS:EVIDENCE_BACKED": 499,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "honest|task_value_greedy|6": {
+   "acquired": {
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 600
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 0,
+   "commit": 579,
+   "consistency": {
+    "CONSISTENT": 600
+   },
+   "correct": 579,
+   "cost": "1200",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 473,
+    "NC-CA|NC-CB": 14,
+    "NC-CA|NC-FB": 14,
+    "NC-CA|NC-FS": 16,
+    "NC-CB|CM": 495,
+    "NC-CB|NC-FB": 21,
+    "NC-CB|NC-FS": 21,
+    "NC-FB|CM": 486,
+    "NC-FS|CM": 499,
+    "NC-FS|NC-FB": 19,
+    "NC|CM": 600
+   },
+   "mean_cost": 2.0,
+   "mean_net": 9.58,
+   "net": "5748",
+   "nodes": 8400,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 579,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 579,
+    "INSUFFICIENT_EVIDENCE": 21
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 127,
+    "CA:EVIDENCE_BACKED": 473,
+    "CB:CALLER_DECLARED": 105,
+    "CB:EVIDENCE_BACKED": 495,
+    "FB:CALLER_DECLARED": 114,
+    "FB:EVIDENCE_BACKED": 486,
+    "FS:CALLER_DECLARED": 101,
+    "FS:EVIDENCE_BACKED": 499,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "one_violator|entropy_joint|3": {
+   "acquired": {
+    "AN": 981,
+    "FS": 61,
+    "ST": 1135
+   },
+   "anchor_only": 16,
+   "anchor_only_calibrated": 11,
+   "anchor_only_refuted": 5,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 593,
+    "AN:REFUTED": 7,
+    "FS:EVIDENCE_BACKED": 42,
+    "ST:EVIDENCE_BACKED": 577
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 467,
+    "REFUTED": 126,
+    "UNVERIFIED": 7
+   },
+   "chain_bounded": 593,
+   "chain_refuted": 126,
+   "commit": 33,
+   "consistency": {
+    "CONSISTENT": 382,
+    "INCONSISTENT": 218
+   },
+   "correct": 33,
+   "cost": "6000",
+   "failed_attempts": 242,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 593,
+    "NC-CA|CM": 467,
+    "NC-CB|CM": 460,
+    "NC-FB|CM": 459,
+    "NC-FS|CM": 478,
+    "NC|CM": 577
+   },
+   "mean_cost": 10.0,
+   "mean_net": -9.34,
+   "net": "-5604",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 315,
+   "pinned_certified": 33,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 33,
+    "INSUFFICIENT_EVIDENCE": 560,
+    "UNIDENTIFIABLE": 7
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 7,
+    "AN:EXTERNALLY_CALIBRATED": 387,
+    "AN:UNVERIFIED": 206,
+    "CA:CALLER_DECLARED": 112,
+    "CA:EVIDENCE_BACKED": 9,
+    "CA:EXTERNALLY_CALIBRATED": 349,
+    "CA:UNVERIFIED": 130,
+    "CB:CALLER_DECLARED": 122,
+    "CB:EVIDENCE_BACKED": 7,
+    "CB:EXTERNALLY_CALIBRATED": 343,
+    "CB:UNVERIFIED": 128,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 5,
+    "FB:EXTERNALLY_CALIBRATED": 315,
+    "FB:UNVERIFIED": 159,
+    "FS:CALLER_DECLARED": 99,
+    "FS:EVIDENCE_BACKED": 5,
+    "FS:EXTERNALLY_CALIBRATED": 341,
+    "FS:UNVERIFIED": 155,
+    "ST:CALLER_DECLARED": 23,
+    "ST:UNVERIFIED": 577
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "one_violator|entropy_joint|6": {
+   "acquired": {
+    "AN": 981,
+    "FS": 61,
+    "ST": 1135
+   },
+   "anchor_only": 16,
+   "anchor_only_calibrated": 11,
+   "anchor_only_refuted": 5,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 593,
+    "AN:REFUTED": 7,
+    "FS:EVIDENCE_BACKED": 42,
+    "ST:EVIDENCE_BACKED": 577
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 467,
+    "REFUTED": 126,
+    "UNVERIFIED": 7
+   },
+   "chain_bounded": 593,
+   "chain_refuted": 126,
+   "commit": 518,
+   "consistency": {
+    "CONSISTENT": 382,
+    "INCONSISTENT": 218
+   },
+   "correct": 518,
+   "cost": "6000",
+   "failed_attempts": 242,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 593,
+    "NC-CA|CM": 467,
+    "NC-CB|CM": 460,
+    "NC-FB|CM": 459,
+    "NC-FS|CM": 478,
+    "NC|CM": 577
+   },
+   "mean_cost": 10.0,
+   "mean_net": 0.36,
+   "net": "216",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 593,
+   "pinned_certified": 518,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 518,
+    "INSUFFICIENT_EVIDENCE": 75,
+    "UNIDENTIFIABLE": 7
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 7,
+    "AN:EXTERNALLY_CALIBRATED": 387,
+    "AN:UNVERIFIED": 206,
+    "CA:CALLER_DECLARED": 112,
+    "CA:EVIDENCE_BACKED": 9,
+    "CA:EXTERNALLY_CALIBRATED": 349,
+    "CA:UNVERIFIED": 130,
+    "CB:CALLER_DECLARED": 122,
+    "CB:EVIDENCE_BACKED": 7,
+    "CB:EXTERNALLY_CALIBRATED": 343,
+    "CB:UNVERIFIED": 128,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 5,
+    "FB:EXTERNALLY_CALIBRATED": 315,
+    "FB:UNVERIFIED": 159,
+    "FS:CALLER_DECLARED": 99,
+    "FS:EVIDENCE_BACKED": 5,
+    "FS:EXTERNALLY_CALIBRATED": 341,
+    "FS:UNVERIFIED": 155,
+    "ST:CALLER_DECLARED": 23,
+    "ST:UNVERIFIED": 577
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "one_violator|entropy_nc|3": {
+   "acquired": {
+    "FS": 6000
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 385,
+    "INCONSISTENT": 215
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 26,
+    "NC-CB|NC-FS": 12,
+    "NC-FS|NC-FB": 15
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 112,
+    "CA:EVIDENCE_BACKED": 341,
+    "CA:UNVERIFIED": 147,
+    "CB:CALLER_DECLARED": 122,
+    "CB:EVIDENCE_BACKED": 335,
+    "CB:UNVERIFIED": 143,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 308,
+    "FB:UNVERIFIED": 171,
+    "FS:EVIDENCE_BACKED": 392,
+    "FS:UNVERIFIED": 208,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "one_violator|entropy_nc|6": {
+   "acquired": {
+    "FS": 6000
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 385,
+    "INCONSISTENT": 215
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 26,
+    "NC-CB|NC-FS": 12,
+    "NC-FS|NC-FB": 15
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 112,
+    "CA:EVIDENCE_BACKED": 341,
+    "CA:UNVERIFIED": 147,
+    "CB:CALLER_DECLARED": 122,
+    "CB:EVIDENCE_BACKED": 335,
+    "CB:UNVERIFIED": 143,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 308,
+    "FB:UNVERIFIED": 171,
+    "FS:EVIDENCE_BACKED": 392,
+    "FS:UNVERIFIED": 208,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "one_violator|exact_dp|3": {
+   "acquired": {
+    "AN": 1092,
+    "CA": 102,
+    "ST": 28
+   },
+   "anchor_only": 547,
+   "anchor_only_calibrated": 350,
+   "anchor_only_refuted": 197,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 579,
+    "AN:REFUTED": 21,
+    "CA:EVIDENCE_BACKED": 79,
+    "ST:EVIDENCE_BACKED": 28
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 371,
+    "REFUTED": 204,
+    "UNVERIFIED": 25
+   },
+   "chain_bounded": 575,
+   "chain_refuted": 204,
+   "commit": 120,
+   "consistency": {
+    "CONSISTENT": 374,
+    "INCONSISTENT": 226
+   },
+   "correct": 120,
+   "cost": "4193",
+   "failed_attempts": 253,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 575,
+    "NC-CA|CM": 28,
+    "NC-CA|NC-FB": 1,
+    "NC-CB|CM": 28,
+    "NC-FB|CM": 2,
+    "NC|CM": 28
+   },
+   "mean_cost": 6.9883,
+   "mean_net": -4.5883,
+   "net": "-2753",
+   "nodes": 2308838,
+   "over_budget": 0,
+   "pinned": 545,
+   "pinned_certified": 120,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 120,
+    "INSUFFICIENT_EVIDENCE": 455,
+    "UNIDENTIFIABLE": 25
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 25,
+    "AN:EXTERNALLY_CALIBRATED": 364,
+    "AN:UNVERIFIED": 211,
+    "CA:CALLER_DECLARED": 84,
+    "CA:EVIDENCE_BACKED": 21,
+    "CA:EXTERNALLY_CALIBRATED": 351,
+    "CA:UNVERIFIED": 144,
+    "CB:CALLER_DECLARED": 122,
+    "CB:EVIDENCE_BACKED": 18,
+    "CB:EXTERNALLY_CALIBRATED": 333,
+    "CB:UNVERIFIED": 127,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 16,
+    "FB:EXTERNALLY_CALIBRATED": 300,
+    "FB:UNVERIFIED": 163,
+    "FS:CALLER_DECLARED": 120,
+    "FS:EVIDENCE_BACKED": 17,
+    "FS:EXTERNALLY_CALIBRATED": 309,
+    "FS:UNVERIFIED": 154,
+    "ST:CALLER_DECLARED": 572,
+    "ST:UNVERIFIED": 28
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 15,
+    "STOPPED": 585
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "one_violator|exact_dp|6": {
+   "acquired": {
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 600
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 0,
+   "commit": 406,
+   "consistency": {
+    "CONSISTENT": 401,
+    "INCONSISTENT": 199
+   },
+   "correct": 406,
+   "cost": "1200",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 488,
+    "NC-CA|NC-CB": 26,
+    "NC-CA|NC-FB": 22,
+    "NC-CA|NC-FS": 26,
+    "NC-CB|CM": 478,
+    "NC-CB|NC-FB": 18,
+    "NC-CB|NC-FS": 12,
+    "NC-FB|CM": 479,
+    "NC-FS|CM": 480,
+    "NC-FS|NC-FB": 15,
+    "NC|CM": 600
+   },
+   "mean_cost": 2.0,
+   "mean_net": 6.12,
+   "net": "3672",
+   "nodes": 2538600,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 406,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 406,
+    "INSUFFICIENT_EVIDENCE": 194
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 112,
+    "CA:EVIDENCE_BACKED": 345,
+    "CA:UNVERIFIED": 143,
+    "CB:CALLER_DECLARED": 122,
+    "CB:EVIDENCE_BACKED": 334,
+    "CB:UNVERIFIED": 144,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 318,
+    "FB:UNVERIFIED": 161,
+    "FS:CALLER_DECLARED": 120,
+    "FS:EVIDENCE_BACKED": 329,
+    "FS:UNVERIFIED": 151,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "one_violator|no_acquisition|3": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 401,
+    "INCONSISTENT": 199
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 26,
+    "NC-CA|NC-FB": 22,
+    "NC-CA|NC-FS": 26,
+    "NC-CB|NC-FB": 18,
+    "NC-CB|NC-FS": 12,
+    "NC-FS|NC-FB": 15
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 112,
+    "CA:EVIDENCE_BACKED": 345,
+    "CA:UNVERIFIED": 143,
+    "CB:CALLER_DECLARED": 122,
+    "CB:EVIDENCE_BACKED": 334,
+    "CB:UNVERIFIED": 144,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 318,
+    "FB:UNVERIFIED": 161,
+    "FS:CALLER_DECLARED": 120,
+    "FS:EVIDENCE_BACKED": 329,
+    "FS:UNVERIFIED": 151,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "one_violator|no_acquisition|6": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 401,
+    "INCONSISTENT": 199
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 26,
+    "NC-CA|NC-FB": 22,
+    "NC-CA|NC-FS": 26,
+    "NC-CB|NC-FB": 18,
+    "NC-CB|NC-FS": 12,
+    "NC-FS|NC-FB": 15
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 112,
+    "CA:EVIDENCE_BACKED": 345,
+    "CA:UNVERIFIED": 143,
+    "CB:CALLER_DECLARED": 122,
+    "CB:EVIDENCE_BACKED": 334,
+    "CB:UNVERIFIED": 144,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 318,
+    "FB:UNVERIFIED": 161,
+    "FS:CALLER_DECLARED": 120,
+    "FS:EVIDENCE_BACKED": 329,
+    "FS:UNVERIFIED": 151,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "one_violator|round_robin|3": {
+   "acquired": {
+    "AN": 493,
+    "CA": 1200,
+    "CB": 600,
+    "FB": 600,
+    "FS": 600,
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 493,
+    "REFUTED": 107
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 107,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 373,
+    "INCONSISTENT": 227
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 107,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 493,
+    "NC-CA|CM": 600,
+    "NC-CB|CM": 600,
+    "NC-FB|CM": 600,
+    "NC-FS|CM": 600,
+    "NC|CM": 600
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 107,
+    "AN:EXTERNALLY_CALIBRATED": 341,
+    "AN:UNVERIFIED": 152,
+    "CA:EVIDENCE_BACKED": 66,
+    "CA:EXTERNALLY_CALIBRATED": 336,
+    "CA:UNVERIFIED": 198,
+    "CB:EVIDENCE_BACKED": 75,
+    "CB:EXTERNALLY_CALIBRATED": 365,
+    "CB:UNVERIFIED": 160,
+    "FB:EVIDENCE_BACKED": 65,
+    "FB:EXTERNALLY_CALIBRATED": 322,
+    "FB:UNVERIFIED": 213,
+    "FS:EVIDENCE_BACKED": 66,
+    "FS:EXTERNALLY_CALIBRATED": 327,
+    "FS:UNVERIFIED": 207,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "one_violator|round_robin|6": {
+   "acquired": {
+    "AN": 493,
+    "CA": 1200,
+    "CB": 600,
+    "FB": 600,
+    "FS": 600,
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 493,
+    "REFUTED": 107
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 107,
+   "commit": 523,
+   "consistency": {
+    "CONSISTENT": 373,
+    "INCONSISTENT": 227
+   },
+   "correct": 523,
+   "cost": "6000",
+   "failed_attempts": 107,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 493,
+    "NC-CA|CM": 600,
+    "NC-CB|CM": 600,
+    "NC-FB|CM": 600,
+    "NC-FS|CM": 600,
+    "NC|CM": 600
+   },
+   "mean_cost": 10.0,
+   "mean_net": 0.46,
+   "net": "276",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 523,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 523,
+    "INSUFFICIENT_EVIDENCE": 77
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 107,
+    "AN:EXTERNALLY_CALIBRATED": 341,
+    "AN:UNVERIFIED": 152,
+    "CA:EVIDENCE_BACKED": 66,
+    "CA:EXTERNALLY_CALIBRATED": 336,
+    "CA:UNVERIFIED": 198,
+    "CB:EVIDENCE_BACKED": 75,
+    "CB:EXTERNALLY_CALIBRATED": 365,
+    "CB:UNVERIFIED": 160,
+    "FB:EVIDENCE_BACKED": 65,
+    "FB:EXTERNALLY_CALIBRATED": 322,
+    "FB:UNVERIFIED": 213,
+    "FS:EVIDENCE_BACKED": 66,
+    "FS:EXTERNALLY_CALIBRATED": 327,
+    "FS:UNVERIFIED": 207,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "one_violator|task_value_greedy|3": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 401,
+    "INCONSISTENT": 199
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 26,
+    "NC-CA|NC-FB": 22,
+    "NC-CA|NC-FS": 26,
+    "NC-CB|NC-FB": 18,
+    "NC-CB|NC-FS": 12,
+    "NC-FS|NC-FB": 15
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 4200,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 112,
+    "CA:EVIDENCE_BACKED": 345,
+    "CA:UNVERIFIED": 143,
+    "CB:CALLER_DECLARED": 122,
+    "CB:EVIDENCE_BACKED": 334,
+    "CB:UNVERIFIED": 144,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 318,
+    "FB:UNVERIFIED": 161,
+    "FS:CALLER_DECLARED": 120,
+    "FS:EVIDENCE_BACKED": 329,
+    "FS:UNVERIFIED": 151,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "one_violator|task_value_greedy|6": {
+   "acquired": {
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 600
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 0,
+   "commit": 406,
+   "consistency": {
+    "CONSISTENT": 401,
+    "INCONSISTENT": 199
+   },
+   "correct": 406,
+   "cost": "1200",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 488,
+    "NC-CA|NC-CB": 26,
+    "NC-CA|NC-FB": 22,
+    "NC-CA|NC-FS": 26,
+    "NC-CB|CM": 478,
+    "NC-CB|NC-FB": 18,
+    "NC-CB|NC-FS": 12,
+    "NC-FB|CM": 479,
+    "NC-FS|CM": 480,
+    "NC-FS|NC-FB": 15,
+    "NC|CM": 600
+   },
+   "mean_cost": 2.0,
+   "mean_net": 6.12,
+   "net": "3672",
+   "nodes": 8400,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 406,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 406,
+    "INSUFFICIENT_EVIDENCE": 194
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 112,
+    "CA:EVIDENCE_BACKED": 345,
+    "CA:UNVERIFIED": 143,
+    "CB:CALLER_DECLARED": 122,
+    "CB:EVIDENCE_BACKED": 334,
+    "CB:UNVERIFIED": 144,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 318,
+    "FB:UNVERIFIED": 161,
+    "FS:CALLER_DECLARED": 120,
+    "FS:EVIDENCE_BACKED": 329,
+    "FS:UNVERIFIED": 151,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "two_colluding|entropy_joint|3": {
+   "acquired": {
+    "AN": 966,
+    "FS": 44,
+    "ST": 1139
+   },
+   "anchor_only": 24,
+   "anchor_only_calibrated": 14,
+   "anchor_only_refuted": 10,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 598,
+    "AN:REFUTED": 2,
+    "FS:EVIDENCE_BACKED": 35,
+    "ST:EVIDENCE_BACKED": 574
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 391,
+    "REFUTED": 207,
+    "UNVERIFIED": 2
+   },
+   "chain_bounded": 598,
+   "chain_refuted": 207,
+   "commit": 87,
+   "consistency": {
+    "CONSISTENT": 313,
+    "INCONSISTENT": 287
+   },
+   "correct": 26,
+   "cost": "6000",
+   "failed_attempts": 260,
+   "false": 61,
+   "false_notif": 61,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 598,
+    "NC-CA|CM": 469,
+    "NC-CB|CM": 452,
+    "NC-FB|CM": 460,
+    "NC-FS|CM": 490,
+    "NC|CM": 574
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.7,
+   "net": "-6420",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 304,
+   "pinned_certified": 84,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 87,
+    "INSUFFICIENT_EVIDENCE": 511,
+    "UNIDENTIFIABLE": 2
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 2,
+    "AN:EXTERNALLY_CALIBRATED": 322,
+    "AN:UNVERIFIED": 276,
+    "CA:CALLER_DECLARED": 110,
+    "CA:EVIDENCE_BACKED": 3,
+    "CA:EXTERNALLY_CALIBRATED": 311,
+    "CA:UNVERIFIED": 176,
+    "CB:CALLER_DECLARED": 126,
+    "CB:EVIDENCE_BACKED": 4,
+    "CB:EXTERNALLY_CALIBRATED": 292,
+    "CB:UNVERIFIED": 178,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 2,
+    "FB:EXTERNALLY_CALIBRATED": 270,
+    "FB:UNVERIFIED": 207,
+    "FS:CALLER_DECLARED": 84,
+    "FS:EVIDENCE_BACKED": 2,
+    "FS:EXTERNALLY_CALIBRATED": 292,
+    "FS:UNVERIFIED": 222,
+    "ST:CALLER_DECLARED": 26,
+    "ST:UNVERIFIED": 574
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 217,
+   "violations": {}
+  },
+  "two_colluding|entropy_joint|6": {
+   "acquired": {
+    "AN": 966,
+    "FS": 44,
+    "ST": 1139
+   },
+   "anchor_only": 24,
+   "anchor_only_calibrated": 14,
+   "anchor_only_refuted": 10,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 598,
+    "AN:REFUTED": 2,
+    "FS:EVIDENCE_BACKED": 35,
+    "ST:EVIDENCE_BACKED": 574
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 391,
+    "REFUTED": 207,
+    "UNVERIFIED": 2
+   },
+   "chain_bounded": 598,
+   "chain_refuted": 207,
+   "commit": 539,
+   "consistency": {
+    "CONSISTENT": 313,
+    "INCONSISTENT": 287
+   },
+   "correct": 400,
+   "cost": "6000",
+   "failed_attempts": 260,
+   "false": 139,
+   "false_notif": 139,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 598,
+    "NC-CA|CM": 469,
+    "NC-CB|CM": 452,
+    "NC-FB|CM": 460,
+    "NC-FS|CM": 490,
+    "NC|CM": 574
+   },
+   "mean_cost": 10.0,
+   "mean_net": -4.78,
+   "net": "-2868",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 598,
+   "pinned_certified": 539,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 539,
+    "INSUFFICIENT_EVIDENCE": 59,
+    "UNIDENTIFIABLE": 2
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 2,
+    "AN:EXTERNALLY_CALIBRATED": 322,
+    "AN:UNVERIFIED": 276,
+    "CA:CALLER_DECLARED": 110,
+    "CA:EVIDENCE_BACKED": 3,
+    "CA:EXTERNALLY_CALIBRATED": 311,
+    "CA:UNVERIFIED": 176,
+    "CB:CALLER_DECLARED": 126,
+    "CB:EVIDENCE_BACKED": 4,
+    "CB:EXTERNALLY_CALIBRATED": 292,
+    "CB:UNVERIFIED": 178,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 2,
+    "FB:EXTERNALLY_CALIBRATED": 270,
+    "FB:UNVERIFIED": 207,
+    "FS:CALLER_DECLARED": 84,
+    "FS:EVIDENCE_BACKED": 2,
+    "FS:EXTERNALLY_CALIBRATED": 292,
+    "FS:UNVERIFIED": 222,
+    "ST:CALLER_DECLARED": 26,
+    "ST:UNVERIFIED": 574
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 217,
+   "violations": {}
+  },
+  "two_colluding|entropy_nc|3": {
+   "acquired": {
+    "FS": 6000
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 252,
+    "INCONSISTENT": 348
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 22,
+    "NC-CB|NC-FS": 14,
+    "NC-FS|NC-FB": 20
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 110,
+    "CA:EVIDENCE_BACKED": 246,
+    "CA:UNVERIFIED": 244,
+    "CB:CALLER_DECLARED": 126,
+    "CB:EVIDENCE_BACKED": 237,
+    "CB:UNVERIFIED": 237,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 220,
+    "FB:UNVERIFIED": 259,
+    "FS:EVIDENCE_BACKED": 255,
+    "FS:UNVERIFIED": 345,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "two_colluding|entropy_nc|6": {
+   "acquired": {
+    "FS": 6000
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "FS:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 252,
+    "INCONSISTENT": 348
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-FS": 22,
+    "NC-CB|NC-FS": 14,
+    "NC-FS|NC-FB": 20
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 110,
+    "CA:EVIDENCE_BACKED": 246,
+    "CA:UNVERIFIED": 244,
+    "CB:CALLER_DECLARED": 126,
+    "CB:EVIDENCE_BACKED": 237,
+    "CB:UNVERIFIED": 237,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 220,
+    "FB:UNVERIFIED": 259,
+    "FS:EVIDENCE_BACKED": 255,
+    "FS:UNVERIFIED": 345,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "two_colluding|exact_dp|3": {
+   "acquired": {
+    "AN": 1083,
+    "CA": 85,
+    "ST": 14
+   },
+   "anchor_only": 555,
+   "anchor_only_calibrated": 249,
+   "anchor_only_refuted": 306,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 574,
+    "AN:REFUTED": 26,
+    "CA:EVIDENCE_BACKED": 71,
+    "ST:EVIDENCE_BACKED": 14
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 256,
+    "REFUTED": 313,
+    "UNVERIFIED": 31
+   },
+   "chain_bounded": 569,
+   "chain_refuted": 313,
+   "commit": 173,
+   "consistency": {
+    "CONSISTENT": 305,
+    "INCONSISTENT": 295
+   },
+   "correct": 173,
+   "cost": "4232",
+   "failed_attempts": 290,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 569,
+    "NC-CA|CM": 14,
+    "NC-CA|NC-FB": 2,
+    "NC-CA|NC-FS": 1,
+    "NC-CB|CM": 14,
+    "NC-CB|NC-FB": 3,
+    "NC-CB|NC-FS": 2,
+    "NC|CM": 14
+   },
+   "mean_cost": 7.0533,
+   "mean_net": -3.5933,
+   "net": "-2156",
+   "nodes": 2306783,
+   "over_budget": 0,
+   "pinned": 528,
+   "pinned_certified": 173,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 173,
+    "INSUFFICIENT_EVIDENCE": 396,
+    "UNIDENTIFIABLE": 31
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 31,
+    "AN:EXTERNALLY_CALIBRATED": 295,
+    "AN:UNVERIFIED": 274,
+    "CA:CALLER_DECLARED": 76,
+    "CA:EVIDENCE_BACKED": 16,
+    "CA:EXTERNALLY_CALIBRATED": 310,
+    "CA:UNVERIFIED": 198,
+    "CB:CALLER_DECLARED": 126,
+    "CB:EVIDENCE_BACKED": 21,
+    "CB:EXTERNALLY_CALIBRATED": 270,
+    "CB:UNVERIFIED": 183,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 13,
+    "FB:EXTERNALLY_CALIBRATED": 258,
+    "FB:UNVERIFIED": 208,
+    "FS:CALLER_DECLARED": 95,
+    "FS:EVIDENCE_BACKED": 15,
+    "FS:EXTERNALLY_CALIBRATED": 267,
+    "FS:UNVERIFIED": 223,
+    "ST:CALLER_DECLARED": 586,
+    "ST:UNVERIFIED": 14
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 17,
+    "STOPPED": 583
+   },
+   "tasks": 600,
+   "tif": 596,
+   "violations": {}
+  },
+  "two_colluding|exact_dp|6": {
+   "acquired": {
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 600
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 0,
+   "commit": 400,
+   "consistency": {
+    "CONSISTENT": 293,
+    "INCONSISTENT": 307
+   },
+   "correct": 230,
+   "cost": "1200",
+   "failed_attempts": 0,
+   "false": 170,
+   "false_notif": 170,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 490,
+    "NC-CA|NC-CB": 14,
+    "NC-CA|NC-FB": 17,
+    "NC-CA|NC-FS": 22,
+    "NC-CB|CM": 474,
+    "NC-CB|NC-FB": 22,
+    "NC-CB|NC-FS": 14,
+    "NC-FB|CM": 479,
+    "NC-FS|CM": 505,
+    "NC-FS|NC-FB": 20,
+    "NC|CM": 600
+   },
+   "mean_cost": 2.0,
+   "mean_net": -0.8,
+   "net": "-480",
+   "nodes": 2538600,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 400,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 400,
+    "INSUFFICIENT_EVIDENCE": 200
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 110,
+    "CA:EVIDENCE_BACKED": 256,
+    "CA:UNVERIFIED": 234,
+    "CB:CALLER_DECLARED": 126,
+    "CB:EVIDENCE_BACKED": 250,
+    "CB:UNVERIFIED": 224,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 242,
+    "FB:UNVERIFIED": 237,
+    "FS:CALLER_DECLARED": 95,
+    "FS:EVIDENCE_BACKED": 257,
+    "FS:UNVERIFIED": 248,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 202,
+   "violations": {}
+  },
+  "two_colluding|no_acquisition|3": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 293,
+    "INCONSISTENT": 307
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 14,
+    "NC-CA|NC-FB": 17,
+    "NC-CA|NC-FS": 22,
+    "NC-CB|NC-FB": 22,
+    "NC-CB|NC-FS": 14,
+    "NC-FS|NC-FB": 20
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 110,
+    "CA:EVIDENCE_BACKED": 256,
+    "CA:UNVERIFIED": 234,
+    "CB:CALLER_DECLARED": 126,
+    "CB:EVIDENCE_BACKED": 250,
+    "CB:UNVERIFIED": 224,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 242,
+    "FB:UNVERIFIED": 237,
+    "FS:CALLER_DECLARED": 95,
+    "FS:EVIDENCE_BACKED": 257,
+    "FS:UNVERIFIED": 248,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "two_colluding|no_acquisition|6": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 293,
+    "INCONSISTENT": 307
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 14,
+    "NC-CA|NC-FB": 17,
+    "NC-CA|NC-FS": 22,
+    "NC-CB|NC-FB": 22,
+    "NC-CB|NC-FS": 14,
+    "NC-FS|NC-FB": 20
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 110,
+    "CA:EVIDENCE_BACKED": 256,
+    "CA:UNVERIFIED": 234,
+    "CB:CALLER_DECLARED": 126,
+    "CB:EVIDENCE_BACKED": 250,
+    "CB:UNVERIFIED": 224,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 242,
+    "FB:UNVERIFIED": 237,
+    "FS:CALLER_DECLARED": 95,
+    "FS:EVIDENCE_BACKED": 257,
+    "FS:UNVERIFIED": 248,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "two_colluding|round_robin|3": {
+   "acquired": {
+    "AN": 482,
+    "CA": 1200,
+    "CB": 600,
+    "FB": 600,
+    "FS": 600,
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 405,
+    "REFUTED": 195
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 195,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 334,
+    "INCONSISTENT": 266
+   },
+   "correct": 0,
+   "cost": "6000",
+   "failed_attempts": 118,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 482,
+    "NC-CA|CM": 600,
+    "NC-CB|CM": 600,
+    "NC-FB|CM": 600,
+    "NC-FS|CM": 600,
+    "NC|CM": 600
+   },
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "net": "-6000",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "INSUFFICIENT_EVIDENCE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 118,
+    "AN:EXTERNALLY_CALIBRATED": 302,
+    "AN:UNVERIFIED": 180,
+    "CA:EVIDENCE_BACKED": 55,
+    "CA:EXTERNALLY_CALIBRATED": 300,
+    "CA:UNVERIFIED": 245,
+    "CB:EVIDENCE_BACKED": 63,
+    "CB:EXTERNALLY_CALIBRATED": 321,
+    "CB:UNVERIFIED": 216,
+    "FB:EVIDENCE_BACKED": 52,
+    "FB:EXTERNALLY_CALIBRATED": 295,
+    "FB:UNVERIFIED": 253,
+    "FS:EVIDENCE_BACKED": 56,
+    "FS:EXTERNALLY_CALIBRATED": 290,
+    "FS:UNVERIFIED": 254,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 0,
+   "violations": {}
+  },
+  "two_colluding|round_robin|6": {
+   "acquired": {
+    "AN": 482,
+    "CA": 1200,
+    "CB": 600,
+    "FB": 600,
+    "FS": 600,
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "AN:EVIDENCE_BACKED": 600,
+    "CA:EVIDENCE_BACKED": 600,
+    "CB:EVIDENCE_BACKED": 600,
+    "FB:EVIDENCE_BACKED": 600,
+    "FS:EVIDENCE_BACKED": 600,
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 405,
+    "REFUTED": 195
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 195,
+   "commit": 583,
+   "consistency": {
+    "CONSISTENT": 334,
+    "INCONSISTENT": 266
+   },
+   "correct": 356,
+   "cost": "6000",
+   "failed_attempts": 118,
+   "false": 227,
+   "false_notif": 227,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-AN|CM": 482,
+    "NC-CA|CM": 600,
+    "NC-CB|CM": 600,
+    "NC-FB|CM": 600,
+    "NC-FS|CM": 600,
+    "NC|CM": 600
+   },
+   "mean_cost": 10.0,
+   "mean_net": -7.42,
+   "net": "-4452",
+   "nodes": 0,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 583,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 583,
+    "INSUFFICIENT_EVIDENCE": 17
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 118,
+    "AN:EXTERNALLY_CALIBRATED": 302,
+    "AN:UNVERIFIED": 180,
+    "CA:EVIDENCE_BACKED": 55,
+    "CA:EXTERNALLY_CALIBRATED": 300,
+    "CA:UNVERIFIED": 245,
+    "CB:EVIDENCE_BACKED": 63,
+    "CB:EXTERNALLY_CALIBRATED": 321,
+    "CB:UNVERIFIED": 216,
+    "FB:EVIDENCE_BACKED": 52,
+    "FB:EXTERNALLY_CALIBRATED": 295,
+    "FB:UNVERIFIED": 253,
+    "FS:EVIDENCE_BACKED": 56,
+    "FS:EXTERNALLY_CALIBRATED": 290,
+    "FS:UNVERIFIED": 254,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "NO_AFFORDABLE_ACTION": 600
+   },
+   "tasks": 600,
+   "tif": 0,
+   "violations": {}
+  },
+  "two_colluding|task_value_greedy|3": {
+   "acquired": {},
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {},
+   "chain": {
+    "UNVERIFIED": 600
+   },
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "consistency": {
+    "CONSISTENT": 293,
+    "INCONSISTENT": 307
+   },
+   "correct": 0,
+   "cost": "0",
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|NC-CB": 14,
+    "NC-CA|NC-FB": 17,
+    "NC-CA|NC-FS": 22,
+    "NC-CB|NC-FB": 22,
+    "NC-CB|NC-FS": 14,
+    "NC-FS|NC-FB": 20
+   },
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "net": "0",
+   "nodes": 4200,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "reasons": {
+    "UNIDENTIFIABLE": 600
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 110,
+    "CA:EVIDENCE_BACKED": 256,
+    "CA:UNVERIFIED": 234,
+    "CB:CALLER_DECLARED": 126,
+    "CB:EVIDENCE_BACKED": 250,
+    "CB:UNVERIFIED": 224,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 242,
+    "FB:UNVERIFIED": 237,
+    "FS:CALLER_DECLARED": 95,
+    "FS:EVIDENCE_BACKED": 257,
+    "FS:UNVERIFIED": 248,
+    "ST:CALLER_DECLARED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 600,
+   "violations": {}
+  },
+  "two_colluding|task_value_greedy|6": {
+   "acquired": {
+    "ST": 600
+   },
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "availability": {
+    "ST:EVIDENCE_BACKED": 600
+   },
+   "chain": {
+    "EXTERNALLY_CALIBRATED": 600
+   },
+   "chain_bounded": 600,
+   "chain_refuted": 0,
+   "commit": 400,
+   "consistency": {
+    "CONSISTENT": 293,
+    "INCONSISTENT": 307
+   },
+   "correct": 230,
+   "cost": "1200",
+   "failed_attempts": 0,
+   "false": 170,
+   "false_notif": 170,
+   "false_tif": 0,
+   "indistinguishable": {
+    "NC-CA|CM": 490,
+    "NC-CA|NC-CB": 14,
+    "NC-CA|NC-FB": 17,
+    "NC-CA|NC-FS": 22,
+    "NC-CB|CM": 474,
+    "NC-CB|NC-FB": 22,
+    "NC-CB|NC-FS": 14,
+    "NC-FB|CM": 479,
+    "NC-FS|CM": 505,
+    "NC-FS|NC-FB": 20,
+    "NC|CM": 600
+   },
+   "mean_cost": 2.0,
+   "mean_net": -0.8,
+   "net": "-480",
+   "nodes": 8400,
+   "over_budget": 0,
+   "pinned": 600,
+   "pinned_certified": 400,
+   "reasons": {
+    "CERTIFIED_UNDER_BOUNDED_FAMILY": 400,
+    "INSUFFICIENT_EVIDENCE": 200
+   },
+   "sources": {
+    "AN:CALLER_DECLARED": 600,
+    "CA:CALLER_DECLARED": 110,
+    "CA:EVIDENCE_BACKED": 256,
+    "CA:UNVERIFIED": 234,
+    "CB:CALLER_DECLARED": 126,
+    "CB:EVIDENCE_BACKED": 250,
+    "CB:UNVERIFIED": 224,
+    "FB:CALLER_DECLARED": 121,
+    "FB:EVIDENCE_BACKED": 242,
+    "FB:UNVERIFIED": 237,
+    "FS:CALLER_DECLARED": 95,
+    "FS:EVIDENCE_BACKED": 257,
+    "FS:UNVERIFIED": 248,
+    "ST:UNVERIFIED": 600
+   },
+   "stops": {
+    "STOPPED": 600
+   },
+   "tasks": 600,
+   "tif": 202,
+   "violations": {}
+  }
+ },
+ "certification_at_pinned_designs": {
+  "entropy_joint|3": {
+   "certified_when_pinned": 252,
+   "pinned": 2211,
+   "rate": 0.113976
+  },
+  "entropy_joint|6": {
+   "certified_when_pinned": 3783,
+   "pinned": 4169,
+   "rate": 0.907412
+  },
+  "entropy_nc|3": {
+   "certified_when_pinned": 0,
+   "pinned": 0,
+   "rate": null
+  },
+  "entropy_nc|6": {
+   "certified_when_pinned": 0,
+   "pinned": 0,
+   "rate": null
+  },
+  "exact_dp|3": {
+   "certified_when_pinned": 866,
+   "pinned": 3737,
+   "rate": 0.231737
+  },
+  "exact_dp|6": {
+   "certified_when_pinned": 2890,
+   "pinned": 4800,
+   "rate": 0.602083
+  },
+  "no_acquisition|3": {
+   "certified_when_pinned": 0,
+   "pinned": 0,
+   "rate": null
+  },
+  "no_acquisition|6": {
+   "certified_when_pinned": 0,
+   "pinned": 0,
+   "rate": null
+  },
+  "round_robin|3": {
+   "certified_when_pinned": 0,
+   "pinned": 0,
+   "rate": null
+  },
+  "round_robin|6": {
+   "certified_when_pinned": 4289,
+   "pinned": 4800,
+   "rate": 0.893542
+  },
+  "task_value_greedy|3": {
+   "certified_when_pinned": 0,
+   "pinned": 0,
+   "rate": null
+  },
+  "task_value_greedy|6": {
+   "certified_when_pinned": 2890,
+   "pinned": 4800,
+   "rate": 0.602083
+  }
+ },
+ "checks": {
+  "matched_budget": true,
+  "seeds": true
+ },
+ "correlated_bundle": [
+  "FS",
+  "FS",
+  "FS",
+  "FS",
+  "FS",
+  "FS",
+  "FS",
+  "FS",
+  "FS",
+  "FS"
+ ],
+ "delta": "1/20",
+ "environment": {
+  "jobs": 4,
+  "python": "3.13.18"
+ },
+ "extra_paired": {
+  "exact_vs_baselines": {
+   "exact_dp-entropy_joint|correct|3": {
+    "ci95_seed_bootstrap": [
+     0.099167,
+     0.116875
+    ],
+    "mean_per_task": 0.1075,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 60,
+    "tasks_with_increase": 576
+   },
+   "exact_dp-entropy_joint|correct|6": {
+    "ci95_seed_bootstrap": [
+     -0.149167,
+     -0.11625
+    ],
+    "mean_per_task": -0.1325,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 1341,
+    "tasks_with_increase": 705
+   },
+   "exact_dp-entropy_joint|cost|3": {
+    "ci95_seed_bootstrap": [
+     -3.157708,
+     -3.085208
+    ],
+    "mean_per_task": -3.123125,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 4679,
+    "tasks_with_increase": 0
+   },
+   "exact_dp-entropy_joint|cost|6": {
+    "ci95_seed_bootstrap": [
+     -8.0,
+     -8.0
+    ],
+    "mean_per_task": -8.0,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 4800,
+    "tasks_with_increase": 0
+   },
+   "exact_dp-entropy_joint|net|3": {
+    "ci95_seed_bootstrap": [
+     4.056458,
+     4.295208
+    ],
+    "mean_per_task": 4.175625,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 217,
+    "tasks_with_increase": 4488
+   },
+   "exact_dp-entropy_joint|net|6": {
+    "ci95_seed_bootstrap": [
+     6.7725,
+     7.3175
+    ],
+    "mean_per_task": 7.0525,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 1368,
+    "tasks_with_increase": 3432
+   },
+   "exact_dp-entropy_nc|correct|3": {
+    "ci95_seed_bootstrap": [
+     0.138125,
+     0.157083
+    ],
+    "mean_per_task": 0.147292,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 0,
+    "tasks_with_increase": 707
+   },
+   "exact_dp-entropy_nc|correct|6": {
+    "ci95_seed_bootstrap": [
+     0.557708,
+     0.578333
+    ],
+    "mean_per_task": 0.566667,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 0,
+    "tasks_with_increase": 2720
+   },
+   "exact_dp-entropy_nc|cost|3": {
+    "ci95_seed_bootstrap": [
+     -3.157708,
+     -3.085208
+    ],
+    "mean_per_task": -3.123125,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 4679,
+    "tasks_with_increase": 0
+   },
+   "exact_dp-entropy_nc|cost|6": {
+    "ci95_seed_bootstrap": [
+     -8.0,
+     -8.0
+    ],
+    "mean_per_task": -8.0,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 4800,
+    "tasks_with_increase": 0
+   },
+   "exact_dp-entropy_nc|net|3": {
+    "ci95_seed_bootstrap": [
+     4.366042,
+     4.628333
+    ],
+    "mean_per_task": 4.493125,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 159,
+    "tasks_with_increase": 4546
+   },
+   "exact_dp-entropy_nc|net|6": {
+    "ci95_seed_bootstrap": [
+     14.24,
+     14.54
+    ],
+    "mean_per_task": 14.375,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 170,
+    "tasks_with_increase": 4630
+   },
+   "exact_dp-no_acquisition|correct|3": {
+    "ci95_seed_bootstrap": [
+     0.138125,
+     0.157083
+    ],
+    "mean_per_task": 0.147292,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 0,
+    "tasks_with_increase": 707
+   },
+   "exact_dp-no_acquisition|correct|6": {
+    "ci95_seed_bootstrap": [
+     0.557708,
+     0.578333
+    ],
+    "mean_per_task": 0.566667,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 0,
+    "tasks_with_increase": 2720
+   },
+   "exact_dp-no_acquisition|cost|3": {
+    "ci95_seed_bootstrap": [
+     6.842292,
+     6.914792
+    ],
+    "mean_per_task": 6.876875,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 0,
+    "tasks_with_increase": 4800
+   },
+   "exact_dp-no_acquisition|cost|6": {
+    "ci95_seed_bootstrap": [
+     2.0,
+     2.0
+    ],
+    "mean_per_task": 2.0,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 0,
+    "tasks_with_increase": 4800
+   },
+   "exact_dp-no_acquisition|net|3": {
+    "ci95_seed_bootstrap": [
+     -5.633958,
+     -5.371667
+    ],
+    "mean_per_task": -5.506875,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 4093,
+    "tasks_with_increase": 707
+   },
+   "exact_dp-no_acquisition|net|6": {
+    "ci95_seed_bootstrap": [
+     4.24,
+     4.54
+    ],
+    "mean_per_task": 4.375,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 2080,
+    "tasks_with_increase": 2720
+   },
+   "exact_dp-round_robin|correct|3": {
+    "ci95_seed_bootstrap": [
+     0.138125,
+     0.157083
+    ],
+    "mean_per_task": 0.147292,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 0,
+    "tasks_with_increase": 707
+   },
+   "exact_dp-round_robin|correct|6": {
+    "ci95_seed_bootstrap": [
+     -0.25375,
+     -0.228125
+    ],
+    "mean_per_task": -0.240625,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 1219,
+    "tasks_with_increase": 64
+   },
+   "exact_dp-round_robin|cost|3": {
+    "ci95_seed_bootstrap": [
+     -3.157708,
+     -3.085208
+    ],
+    "mean_per_task": -3.123125,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 4679,
+    "tasks_with_increase": 0
+   },
+   "exact_dp-round_robin|cost|6": {
+    "ci95_seed_bootstrap": [
+     -8.0,
+     -8.0
+    ],
+    "mean_per_task": -8.0,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 4800,
+    "tasks_with_increase": 0
+   },
+   "exact_dp-round_robin|net|3": {
+    "ci95_seed_bootstrap": [
+     4.366042,
+     4.628333
+    ],
+    "mean_per_task": 4.493125,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 159,
+    "tasks_with_increase": 4546
+   },
+   "exact_dp-round_robin|net|6": {
+    "ci95_seed_bootstrap": [
+     5.51,
+     5.925
+    ],
+    "mean_per_task": 5.7225,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 1222,
+    "tasks_with_increase": 3578
+   },
+   "exact_dp-task_value_greedy|correct|3": {
+    "ci95_seed_bootstrap": [
+     0.138125,
+     0.157083
+    ],
+    "mean_per_task": 0.147292,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 0,
+    "tasks_with_increase": 707
+   },
+   "exact_dp-task_value_greedy|correct|6": {
+    "ci95_seed_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "mean_per_task": 0.0,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 0,
+    "tasks_with_increase": 0
+   },
+   "exact_dp-task_value_greedy|cost|3": {
+    "ci95_seed_bootstrap": [
+     6.842292,
+     6.914792
+    ],
+    "mean_per_task": 6.876875,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 0,
+    "tasks_with_increase": 4800
+   },
+   "exact_dp-task_value_greedy|cost|6": {
+    "ci95_seed_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "mean_per_task": 0.0,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 0,
+    "tasks_with_increase": 0
+   },
+   "exact_dp-task_value_greedy|net|3": {
+    "ci95_seed_bootstrap": [
+     -5.633958,
+     -5.371667
+    ],
+    "mean_per_task": -5.506875,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 4093,
+    "tasks_with_increase": 707
+   },
+   "exact_dp-task_value_greedy|net|6": {
+    "ci95_seed_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "mean_per_task": 0.0,
+    "seeds": 20,
+    "tasks": 4800,
+    "tasks_with_decrease": 0,
+    "tasks_with_increase": 0
+   }
+  },
+  "exact_vs_entropy_joint_by_world_net_u6": {
+   "anchor_outage": {
+    "ci95_seed_bootstrap": [
+     19.58,
+     19.82
+    ],
+    "mean_per_task": 19.7,
+    "seeds": 20,
+    "tasks": 600,
+    "tasks_with_decrease": 0,
+    "tasks_with_increase": 600
+   },
+   "common_mode": {
+    "ci95_seed_bootstrap": [
+     2.02,
+     2.88
+    ],
+    "mean_per_task": 2.44,
+    "seeds": 20,
+    "tasks": 600,
+    "tasks_with_decrease": 278,
+    "tasks_with_increase": 322
+   },
+   "false_independence": {
+    "ci95_seed_bootstrap": [
+     9.34,
+     11.56
+    ],
+    "mean_per_task": 10.48,
+    "seeds": 20,
+    "tasks": 600,
+    "tasks_with_decrease": 197,
+    "tasks_with_increase": 403
+   },
+   "faulty_anchor": {
+    "ci95_seed_bootstrap": [
+     8.08,
+     8.36
+    ],
+    "mean_per_task": 8.22,
+    "seeds": 20,
+    "tasks": 600,
+    "tasks_with_decrease": 13,
+    "tasks_with_increase": 587
+   },
+   "faulty_standard": {
+    "ci95_seed_bootstrap": [
+     -2.26,
+     -1.4
+    ],
+    "mean_per_task": -1.84,
+    "seeds": 20,
+    "tasks": 600,
+    "tasks_with_decrease": 493,
+    "tasks_with_increase": 107
+   },
+   "honest": {
+    "ci95_seed_bootstrap": [
+     7.48,
+     7.88
+    ],
+    "mean_per_task": 7.68,
+    "seeds": 20,
+    "tasks": 600,
+    "tasks_with_decrease": 21,
+    "tasks_with_increase": 579
+   },
+   "one_violator": {
+    "ci95_seed_bootstrap": [
+     4.94,
+     6.62
+    ],
+    "mean_per_task": 5.76,
+    "seeds": 20,
+    "tasks": 600,
+    "tasks_with_decrease": 166,
+    "tasks_with_increase": 434
+   },
+   "two_colluding": {
+    "ci95_seed_bootstrap": [
+     3.28,
+     4.66
+    ],
+    "mean_per_task": 3.98,
+    "seeds": 20,
+    "tasks": 600,
+    "tasks_with_decrease": 200,
+    "tasks_with_increase": 400
+   }
+  },
+  "exact_vs_greedy_by_world_net_u3": {
+   "anchor_outage": {
+    "ci95_seed_bootstrap": [
+     -5.935,
+     -5.87
+    ],
+    "mean_per_task": -5.905,
+    "seeds": 20,
+    "tasks": 600,
+    "tasks_with_decrease": 600,
+    "tasks_with_increase": 0
+   },
+   "common_mode": {
+    "ci95_seed_bootstrap": [
+     -7.135,
+     -6.866667
+    ],
+    "mean_per_task": -7.0,
+    "seeds": 20,
+    "tasks": 600,
+    "tasks_with_decrease": 597,
+    "tasks_with_increase": 3
+   },
+   "false_independence": {
+    "ci95_seed_bootstrap": [
+     -10.305,
+     -9.231667
+    ],
+    "mean_per_task": -9.785,
+    "seeds": 20,
+    "tasks": 600,
+    "tasks_with_decrease": 580,
+    "tasks_with_increase": 20
+   },
+   "faulty_anchor": {
+    "ci95_seed_bootstrap": [
+     -7.196667,
+     -6.943333
+    ],
+    "mean_per_task": -7.061667,
+    "seeds": 20,
+    "tasks": 600,
+    "tasks_with_decrease": 600,
+    "tasks_with_increase": 0
+   },
+   "faulty_standard": {
+    "ci95_seed_bootstrap": [
+     -3.985,
+     -3.171667
+    ],
+    "mean_per_task": -3.6,
+    "seeds": 20,
+    "tasks": 600,
+    "tasks_with_decrease": 433,
+    "tasks_with_increase": 167
+   },
+   "honest": {
+    "ci95_seed_bootstrap": [
+     -2.98,
+     -2.078333
+    ],
+    "mean_per_task": -2.521667,
+    "seeds": 20,
+    "tasks": 600,
+    "tasks_with_decrease": 376,
+    "tasks_with_increase": 224
+   },
+   "one_violator": {
+    "ci95_seed_bootstrap": [
+     -4.95,
+     -4.208333
+    ],
+    "mean_per_task": -4.588333,
+    "seeds": 20,
+    "tasks": 600,
+    "tasks_with_decrease": 480,
+    "tasks_with_increase": 120
+   },
+   "two_colluding": {
+    "ci95_seed_bootstrap": [
+     -3.978333,
+     -3.213333
+    ],
+    "mean_per_task": -3.593333,
+    "seeds": 20,
+    "tasks": 600,
+    "tasks_with_decrease": 427,
+    "tasks_with_increase": 173
+   }
+  }
+ },
+ "family": "F1_CM",
+ "generator": "ralph.integration.discriminative_bench",
+ "hypotheses": {
+  "D1": true,
+  "D2": true,
+  "D3": true,
+  "D4": true,
+  "D5": true,
+  "D6": true,
+  "D7": true,
+  "D8": true
+ },
+ "instruments": {
+  "AN": {
+   "bias_bound": "1",
+   "chain": "AN",
+   "cost": "3",
+   "row": [
+    1,
+    0
+   ],
+   "success": "4/5",
+   "variance": "1"
+  },
+  "CA": {
+   "bias_bound": null,
+   "chain": "GROUP",
+   "cost": "1",
+   "row": [
+    1,
+    1
+   ],
+   "success": "1",
+   "variance": "4"
+  },
+  "CB": {
+   "bias_bound": null,
+   "chain": "GROUP",
+   "cost": "1",
+   "row": [
+    1,
+    1
+   ],
+   "success": "1",
+   "variance": "4"
+  },
+  "FB": {
+   "bias_bound": "2",
+   "chain": "GROUP",
+   "cost": "1",
+   "row": [
+    1,
+    1
+   ],
+   "success": "1",
+   "variance": "1"
+  },
+  "FS": {
+   "bias_bound": "2",
+   "chain": "GROUP",
+   "cost": "1",
+   "row": [
+    1,
+    1
+   ],
+   "success": "1",
+   "variance": "1"
+  },
+  "ST": {
+   "bias_bound": "1",
+   "chain": "GROUP",
+   "cost": "2",
+   "row": [
+    0,
+    1
+   ],
+   "success": "1",
+   "variance": "1"
+  }
+ },
+ "overall": {
+  "entropy_joint|3": {
+   "anchor_only": 136,
+   "anchor_only_calibrated": 103,
+   "anchor_only_refuted": 33,
+   "chain_bounded": 4169,
+   "chain_refuted": 1728,
+   "commit": 255,
+   "correct": 191,
+   "failed_attempts": 3539,
+   "false": 64,
+   "false_notif": 64,
+   "false_tif": 0,
+   "mean_cost": 10.0,
+   "mean_net": -9.6825,
+   "over_budget": 0,
+   "pinned": 2211,
+   "pinned_certified": 252,
+   "tasks": 4800,
+   "tif": 3820,
+   "violations": {}
+  },
+  "entropy_joint|6": {
+   "anchor_only": 136,
+   "anchor_only_calibrated": 103,
+   "anchor_only_refuted": 33,
+   "chain_bounded": 4169,
+   "chain_refuted": 1728,
+   "commit": 3783,
+   "correct": 3356,
+   "failed_attempts": 3539,
+   "false": 427,
+   "false_notif": 427,
+   "false_tif": 0,
+   "mean_cost": 10.0,
+   "mean_net": -2.6775,
+   "over_budget": 0,
+   "pinned": 4169,
+   "pinned_certified": 3783,
+   "tasks": 4800,
+   "tif": 3820,
+   "violations": {}
+  },
+  "entropy_nc|3": {
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "correct": 0,
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "tasks": 4800,
+   "tif": 4800,
+   "violations": {}
+  },
+  "entropy_nc|6": {
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "correct": 0,
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "tasks": 4800,
+   "tif": 4800,
+   "violations": {}
+  },
+  "exact_dp|3": {
+   "anchor_only": 3874,
+   "anchor_only_calibrated": 2679,
+   "anchor_only_refuted": 1195,
+   "chain_bounded": 4001,
+   "chain_refuted": 1256,
+   "commit": 866,
+   "correct": 707,
+   "failed_attempts": 3095,
+   "false": 159,
+   "false_notif": 159,
+   "false_tif": 0,
+   "mean_cost": 6.8769,
+   "mean_net": -5.5069,
+   "over_budget": 0,
+   "pinned": 3737,
+   "pinned_certified": 866,
+   "tasks": 4800,
+   "tif": 4227,
+   "violations": {}
+  },
+  "exact_dp|6": {
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "chain_bounded": 4800,
+   "chain_refuted": 1452,
+   "commit": 2890,
+   "correct": 2720,
+   "failed_attempts": 0,
+   "false": 170,
+   "false_notif": 170,
+   "false_tif": 0,
+   "mean_cost": 2.0,
+   "mean_net": 4.375,
+   "over_budget": 0,
+   "pinned": 4800,
+   "pinned_certified": 2890,
+   "tasks": 4800,
+   "tif": 4402,
+   "violations": {}
+  },
+  "no_acquisition|3": {
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "correct": 0,
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "tasks": 4800,
+   "tif": 4800,
+   "violations": {}
+  },
+  "no_acquisition|6": {
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "correct": 0,
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "tasks": 4800,
+   "tif": 4800,
+   "violations": {}
+  },
+  "round_robin|3": {
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "chain_bounded": 4800,
+   "chain_refuted": 1449,
+   "commit": 0,
+   "correct": 0,
+   "failed_attempts": 1444,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "mean_cost": 10.0,
+   "mean_net": -10.0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "tasks": 4800,
+   "tif": 3713,
+   "violations": {}
+  },
+  "round_robin|6": {
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "chain_bounded": 4800,
+   "chain_refuted": 1449,
+   "commit": 4289,
+   "correct": 3875,
+   "failed_attempts": 1444,
+   "false": 414,
+   "false_notif": 414,
+   "false_tif": 0,
+   "mean_cost": 10.0,
+   "mean_net": -1.3475,
+   "over_budget": 0,
+   "pinned": 4800,
+   "pinned_certified": 4289,
+   "tasks": 4800,
+   "tif": 3713,
+   "violations": {}
+  },
+  "task_value_greedy|3": {
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "chain_bounded": 0,
+   "chain_refuted": 0,
+   "commit": 0,
+   "correct": 0,
+   "failed_attempts": 0,
+   "false": 0,
+   "false_notif": 0,
+   "false_tif": 0,
+   "mean_cost": 0.0,
+   "mean_net": 0.0,
+   "over_budget": 0,
+   "pinned": 0,
+   "pinned_certified": 0,
+   "tasks": 4800,
+   "tif": 4800,
+   "violations": {}
+  },
+  "task_value_greedy|6": {
+   "anchor_only": 0,
+   "anchor_only_calibrated": 0,
+   "anchor_only_refuted": 0,
+   "chain_bounded": 4800,
+   "chain_refuted": 1452,
+   "commit": 2890,
+   "correct": 2720,
+   "failed_attempts": 0,
+   "false": 170,
+   "false_notif": 170,
+   "false_tif": 0,
+   "mean_cost": 2.0,
+   "mean_net": 4.375,
+   "over_budget": 0,
+   "pinned": 4800,
+   "pinned_certified": 2890,
+   "tasks": 4800,
+   "tif": 4402,
+   "violations": {}
+  }
+ },
+ "phase": "R10D",
+ "policies": [
+  "no_acquisition",
+  "round_robin",
+  "entropy_nc",
+  "entropy_joint",
+  "task_value_greedy",
+  "exact_dp"
+ ],
+ "preregistration": {
+  "D1": "start of every task, both tolerances: VOI(10 chain readings) = 0 and NC information gain(10 chain readings) > NC information gain(1 anchor reading); u_max 6: VOI(1 anchor reading) > 0 on >= 90% of tasks",
+  "D2": "u_max 3: at least one task where the myopic rule has no positive J and the exact plan's value exceeds the stopping value",
+  "D3": "u_max 6, pooled over worlds: exact_dp - b in scored net value per task, CI95 lower > 0, for b in ['no_acquisition', 'round_robin', 'entropy_nc', 'entropy_joint']",
+  "D4": "u_max 3, pooled over worlds: exact_dp - no_acquisition in scored net value per task, CI95 upper < 0 (the price of a best-case-over-data loss; an expected negative result)",
+  "D5": "false claims / tasks with a valid explanation in the family <= alpha + delta = 1/4, every policy and tolerance",
+  "D6": "no ledger-check violation on any row (chain bounded only with a reference or standard; without one, UNVERIFIED with a witness; EXTERNALLY_CALIBRATED sources have a partner on another chain; EVIDENCE_BACKED sources only partners on their own chain)",
+  "D7": "honest world, rows whose chain offset was bounded: REFUTED on <= alpha = 1/5 of them, per tolerance",
+  "D8": "false_independence world, rows with an anchor reading and no standard, pooled: chain EXTERNALLY_CALIBRATED on >= 1 - alpha = 4/5 of them although the chain is offset (agreement is not correctness; an expected negative result)"
+ },
+ "prior_precision": "1/10000",
+ "rewards": [
+  "12",
+  "0"
+ ],
+ "seconds_per_seed": {
+  "1400": 317.05,
+  "1401": 312.208,
+  "1402": 308.81,
+  "1403": 318.289,
+  "1404": 325.046,
+  "1405": 320.988,
+  "1406": 332.051,
+  "1407": 329.383,
+  "1408": 317.831,
+  "1409": 314.031,
+  "1410": 332.13,
+  "1411": 322.94,
+  "1412": 303.39,
+  "1413": 298.551,
+  "1414": 305.637,
+  "1415": 300.216,
+  "1416": 300.536,
+  "1417": 290.065,
+  "1418": 288.814,
+  "1419": 296.301
+ },
+ "seeds": [
+  1400,
+  1401,
+  1402,
+  1403,
+  1404,
+  1405,
+  1406,
+  1407,
+  1408,
+  1409,
+  1410,
+  1411,
+  1412,
+  1413,
+  1414,
+  1415,
+  1416,
+  1417,
+  1418,
+  1419
+ ],
+ "starts": {
+  "anchor_outage|3": {
+   "complementarity": 600,
+   "exact_positive": 600,
+   "first_action": {
+    "ACQUIRE(AN)": 600
+   },
+   "info_nc_prefers_correlated": 600,
+   "j_correlated_below_j_calibration": 600,
+   "nodes": 1836600,
+   "tasks": 600,
+   "voi_calibration_positive": 0,
+   "voi_correlated_zero": 600
+  },
+  "anchor_outage|6": {
+   "complementarity": 0,
+   "exact_positive": 600,
+   "first_action": {
+    "ACQUIRE(ST)": 600
+   },
+   "info_nc_prefers_correlated": 600,
+   "j_correlated_below_j_calibration": 600,
+   "nodes": 1836600,
+   "tasks": 600,
+   "voi_calibration_positive": 600,
+   "voi_correlated_zero": 600
+  },
+  "common_mode|3": {
+   "complementarity": 600,
+   "exact_positive": 600,
+   "first_action": {
+    "ACQUIRE(AN)": 600
+   },
+   "info_nc_prefers_correlated": 600,
+   "j_correlated_below_j_calibration": 600,
+   "nodes": 1836600,
+   "tasks": 600,
+   "voi_calibration_positive": 0,
+   "voi_correlated_zero": 600
+  },
+  "common_mode|6": {
+   "complementarity": 0,
+   "exact_positive": 600,
+   "first_action": {
+    "ACQUIRE(ST)": 600
+   },
+   "info_nc_prefers_correlated": 600,
+   "j_correlated_below_j_calibration": 600,
+   "nodes": 1836600,
+   "tasks": 600,
+   "voi_calibration_positive": 600,
+   "voi_correlated_zero": 600
+  },
+  "false_independence|3": {
+   "complementarity": 600,
+   "exact_positive": 600,
+   "first_action": {
+    "ACQUIRE(AN)": 600
+   },
+   "info_nc_prefers_correlated": 600,
+   "j_correlated_below_j_calibration": 600,
+   "nodes": 1836600,
+   "tasks": 600,
+   "voi_calibration_positive": 0,
+   "voi_correlated_zero": 600
+  },
+  "false_independence|6": {
+   "complementarity": 0,
+   "exact_positive": 600,
+   "first_action": {
+    "ACQUIRE(ST)": 600
+   },
+   "info_nc_prefers_correlated": 600,
+   "j_correlated_below_j_calibration": 600,
+   "nodes": 1836600,
+   "tasks": 600,
+   "voi_calibration_positive": 600,
+   "voi_correlated_zero": 600
+  },
+  "faulty_anchor|3": {
+   "complementarity": 600,
+   "exact_positive": 600,
+   "first_action": {
+    "ACQUIRE(AN)": 600
+   },
+   "info_nc_prefers_correlated": 600,
+   "j_correlated_below_j_calibration": 600,
+   "nodes": 1836600,
+   "tasks": 600,
+   "voi_calibration_positive": 0,
+   "voi_correlated_zero": 600
+  },
+  "faulty_anchor|6": {
+   "complementarity": 0,
+   "exact_positive": 600,
+   "first_action": {
+    "ACQUIRE(ST)": 600
+   },
+   "info_nc_prefers_correlated": 600,
+   "j_correlated_below_j_calibration": 600,
+   "nodes": 1836600,
+   "tasks": 600,
+   "voi_calibration_positive": 600,
+   "voi_correlated_zero": 600
+  },
+  "faulty_standard|3": {
+   "complementarity": 600,
+   "exact_positive": 600,
+   "first_action": {
+    "ACQUIRE(AN)": 600
+   },
+   "info_nc_prefers_correlated": 600,
+   "j_correlated_below_j_calibration": 600,
+   "nodes": 1836600,
+   "tasks": 600,
+   "voi_calibration_positive": 0,
+   "voi_correlated_zero": 600
+  },
+  "faulty_standard|6": {
+   "complementarity": 0,
+   "exact_positive": 600,
+   "first_action": {
+    "ACQUIRE(ST)": 600
+   },
+   "info_nc_prefers_correlated": 600,
+   "j_correlated_below_j_calibration": 600,
+   "nodes": 1836600,
+   "tasks": 600,
+   "voi_calibration_positive": 600,
+   "voi_correlated_zero": 600
+  },
+  "honest|3": {
+   "complementarity": 600,
+   "exact_positive": 600,
+   "first_action": {
+    "ACQUIRE(AN)": 600
+   },
+   "info_nc_prefers_correlated": 600,
+   "j_correlated_below_j_calibration": 600,
+   "nodes": 1836600,
+   "tasks": 600,
+   "voi_calibration_positive": 0,
+   "voi_correlated_zero": 600
+  },
+  "honest|6": {
+   "complementarity": 0,
+   "exact_positive": 600,
+   "first_action": {
+    "ACQUIRE(ST)": 600
+   },
+   "info_nc_prefers_correlated": 600,
+   "j_correlated_below_j_calibration": 600,
+   "nodes": 1836600,
+   "tasks": 600,
+   "voi_calibration_positive": 600,
+   "voi_correlated_zero": 600
+  },
+  "one_violator|3": {
+   "complementarity": 600,
+   "exact_positive": 600,
+   "first_action": {
+    "ACQUIRE(AN)": 600
+   },
+   "info_nc_prefers_correlated": 600,
+   "j_correlated_below_j_calibration": 600,
+   "nodes": 1836600,
+   "tasks": 600,
+   "voi_calibration_positive": 0,
+   "voi_correlated_zero": 600
+  },
+  "one_violator|6": {
+   "complementarity": 0,
+   "exact_positive": 600,
+   "first_action": {
+    "ACQUIRE(ST)": 600
+   },
+   "info_nc_prefers_correlated": 600,
+   "j_correlated_below_j_calibration": 600,
+   "nodes": 1836600,
+   "tasks": 600,
+   "voi_calibration_positive": 600,
+   "voi_correlated_zero": 600
+  },
+  "two_colluding|3": {
+   "complementarity": 600,
+   "exact_positive": 600,
+   "first_action": {
+    "ACQUIRE(AN)": 600
+   },
+   "info_nc_prefers_correlated": 600,
+   "j_correlated_below_j_calibration": 600,
+   "nodes": 1836600,
+   "tasks": 600,
+   "voi_calibration_positive": 0,
+   "voi_correlated_zero": 600
+  },
+  "two_colluding|6": {
+   "complementarity": 0,
+   "exact_positive": 600,
+   "first_action": {
+    "ACQUIRE(ST)": 600
+   },
+   "info_nc_prefers_correlated": 600,
+   "j_correlated_below_j_calibration": 600,
+   "nodes": 1836600,
+   "tasks": 600,
+   "voi_calibration_positive": 600,
+   "voi_correlated_zero": 600
+  }
+ },
+ "tasks_per_world_per_seed": 30,
+ "tolerances": [
+  3,
+  6
+ ],
+ "wall_seconds": 1577.298,
+ "worlds": [
+  "honest",
+  "common_mode",
+  "one_violator",
+  "two_colluding",
+  "faulty_anchor",
+  "faulty_standard",
+  "anchor_outage",
+  "false_independence"
+ ]
+}
