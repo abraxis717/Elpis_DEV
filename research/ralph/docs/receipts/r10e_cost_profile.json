@@ -1,0 +1,653 @@
+{
+ "controller": [
+  {
+   "ms": 1.9551,
+   "nodes": 5,
+   "peak_kib": 41.6,
+   "workload": "r9d_acquisition_k2"
+  },
+  {
+   "ms": 5.9366,
+   "nodes": 35,
+   "peak_kib": 126.4,
+   "workload": "r9d_acquisition_k4"
+  },
+  {
+   "ms": 28.6807,
+   "nodes": 215,
+   "peak_kib": 408.8,
+   "workload": "r9d_acquisition_k6"
+  },
+  {
+   "ms": 94.536,
+   "nodes": 1295,
+   "peak_kib": 1443.9,
+   "workload": "r9d_acquisition_k8"
+  },
+  {
+   "ms": 372.4827,
+   "nodes": 3061,
+   "peak_kib": 11942.3,
+   "workload": "r10d_calibration_u3"
+  },
+  {
+   "ms": 418.3971,
+   "nodes": 3061,
+   "peak_kib": 11963.2,
+   "workload": "r10d_calibration_u6"
+  }
+ ],
+ "environment": {
+  "implementation": "CPython",
+  "python": "3.13.18"
+ },
+ "part": "baseline profile before optimization",
+ "phase": "R10E",
+ "repeats": 7,
+ "retrieval": {
+  "archive_bytes": 47616,
+  "ms_median": 0.8383,
+  "ms_p90": 0.9546,
+  "peak_kib_python": 82.6,
+  "selects": 100,
+  "status": "MEASURED",
+  "torch": "2.9.1+cpu"
+ },
+ "scalar": [
+  {
+   "admission": "ADMITTED",
+   "canonical_chars": 1088,
+   "construct_split_ms": {
+    "commit": 1.1312,
+    "propose": 1.1516,
+    "structural_only": 0.7188
+   },
+   "ms": {
+    "cert.admit": 0.3556,
+    "cert.commit_answer": 0.3628,
+    "construct": 2.7078,
+    "hash.canonical": 0.1114,
+    "hash.digest": 0.1072,
+    "provenance.bias_terms": 0.0554,
+    "provenance.digest": 0.055,
+    "reconstruct.derive_loo": 0.5549,
+    "reconstruct.per_source_rebuild": 4.1099,
+    "reconstruct.single_partition": 0.7376,
+    "revoke.live": 0.5645,
+    "robust.assess": 2.5867,
+    "robust.verify": 2.6652,
+    "solve.assess": 0.1993,
+    "solve.combined": 0.0401,
+    "solve.projection": 0.04,
+    "solve.solve": 0.0357
+   },
+   "n_sources": 4,
+   "peak_kib": {
+    "cert.admit": 12.7,
+    "cert.commit_answer": 8.7,
+    "construct": 47.9,
+    "hash.canonical": 6.4,
+    "hash.digest": 6.4,
+    "provenance.bias_terms": 2.9,
+    "provenance.digest": 5.1,
+    "reconstruct.derive_loo": 13.9,
+    "reconstruct.per_source_rebuild": 50.4,
+    "reconstruct.single_partition": 14.1,
+    "revoke.live": 13.3,
+    "robust.assess": 35.4,
+    "robust.verify": 35.4,
+    "solve.assess": 7.3,
+    "solve.combined": 2.6,
+    "solve.projection": 2.8,
+    "solve.solve": 1.5
+   },
+   "readings_per_source": 1,
+   "retained": {
+    "audit_log_entries": 8,
+    "bytes_by_component": {
+     "admission_certificate": 1198,
+     "audit_log": 256,
+     "deduplication": 40,
+     "model_family": 545,
+     "partition_other": 180,
+     "provenance": 242,
+     "revocation": 36,
+     "robust_report": 1154,
+     "state_other": 474,
+     "state_total": 1088,
+     "statistical_core": 116
+    },
+    "representation_bytes": 1088,
+    "retained_blocks": 0,
+    "statistical_core_scalars": 12
+   },
+   "robust": "CERTIFIED_UNDER_BOUNDED_FAMILY",
+   "transitions": 8
+  },
+  {
+   "admission": "ADMITTED",
+   "canonical_chars": 1705,
+   "construct_split_ms": {
+    "commit": 3.0391,
+    "propose": 3.109,
+    "structural_only": 1.9515
+   },
+   "ms": {
+    "cert.admit": 0.3606,
+    "cert.commit_answer": 0.3643,
+    "construct": 6.4732,
+    "hash.canonical": 0.184,
+    "hash.digest": 0.2209,
+    "provenance.bias_terms": 0.0707,
+    "provenance.digest": 0.0663,
+    "reconstruct.derive_loo": 1.1073,
+    "reconstruct.per_source_rebuild": 5.6767,
+    "reconstruct.single_partition": 0.8548,
+    "revoke.live": 0.5793,
+    "robust.assess": 4.9028,
+    "robust.verify": 5.3977,
+    "solve.assess": 0.2276,
+    "solve.combined": 0.0472,
+    "solve.projection": 0.0391,
+    "solve.solve": 0.0379
+   },
+   "n_sources": 8,
+   "peak_kib": {
+    "cert.admit": 14.6,
+    "cert.commit_answer": 10.5,
+    "construct": 82.4,
+    "hash.canonical": 7.1,
+    "hash.digest": 7.1,
+    "provenance.bias_terms": 4.2,
+    "provenance.digest": 5.8,
+    "reconstruct.derive_loo": 26.0,
+    "reconstruct.per_source_rebuild": 84.0,
+    "reconstruct.single_partition": 21.9,
+    "revoke.live": 14.6,
+    "robust.assess": 72.8,
+    "robust.verify": 72.8,
+    "solve.assess": 9.1,
+    "solve.combined": 3.2,
+    "solve.projection": 2.8,
+    "solve.solve": 1.5
+   },
+   "readings_per_source": 1,
+   "retained": {
+    "audit_log_entries": 16,
+    "bytes_by_component": {
+     "admission_certificate": 1194,
+     "audit_log": 519,
+     "deduplication": 80,
+     "model_family": 877,
+     "partition_other": 360,
+     "provenance": 484,
+     "revocation": 72,
+     "robust_report": 1732,
+     "state_other": 479,
+     "state_total": 1705,
+     "statistical_core": 230
+    },
+    "representation_bytes": 1705,
+    "retained_blocks": 0,
+    "statistical_core_scalars": 24
+   },
+   "robust": "CERTIFIED_UNDER_BOUNDED_FAMILY",
+   "transitions": 16
+  },
+  {
+   "admission": "ADMITTED",
+   "canonical_chars": 2940,
+   "construct_split_ms": {
+    "commit": 8.6703,
+    "propose": 8.7055,
+    "structural_only": 6.0405
+   },
+   "ms": {
+    "cert.admit": 0.3728,
+    "cert.commit_answer": 0.3529,
+    "construct": 26.6568,
+    "hash.canonical": 0.4264,
+    "hash.digest": 0.4698,
+    "provenance.bias_terms": 0.1658,
+    "provenance.digest": 0.1499,
+    "reconstruct.derive_loo": 4.4289,
+    "reconstruct.per_source_rebuild": 10.5649,
+    "reconstruct.single_partition": 1.6749,
+    "revoke.live": 0.9518,
+    "robust.assess": 26.4169,
+    "robust.verify": 19.1169,
+    "solve.assess": 0.2452,
+    "solve.combined": 0.1013,
+    "solve.projection": 0.0294,
+    "solve.solve": 0.0252
+   },
+   "n_sources": 16,
+   "peak_kib": {
+    "cert.admit": 18.6,
+    "cert.commit_answer": 14.7,
+    "construct": 143.4,
+    "hash.canonical": 8.7,
+    "hash.digest": 8.7,
+    "provenance.bias_terms": 6.9,
+    "provenance.digest": 7.1,
+    "reconstruct.derive_loo": 65.1,
+    "reconstruct.per_source_rebuild": 140.4,
+    "reconstruct.single_partition": 37.2,
+    "revoke.live": 18.7,
+    "robust.assess": 179.9,
+    "robust.verify": 179.9,
+    "solve.assess": 13.2,
+    "solve.combined": 4.3,
+    "solve.projection": 2.8,
+    "solve.solve": 1.5
+   },
+   "readings_per_source": 1,
+   "retained": {
+    "audit_log_entries": 32,
+    "bytes_by_component": {
+     "admission_certificate": 1195,
+     "audit_log": 1047,
+     "deduplication": 160,
+     "model_family": 1541,
+     "partition_other": 720,
+     "provenance": 968,
+     "revocation": 144,
+     "robust_report": 2990,
+     "state_other": 487,
+     "state_total": 2940,
+     "statistical_core": 461
+    },
+    "representation_bytes": 2940,
+    "retained_blocks": 0,
+    "statistical_core_scalars": 48
+   },
+   "robust": "CERTIFIED_UNDER_BOUNDED_FAMILY",
+   "transitions": 32
+  },
+  {
+   "admission": "ADMITTED",
+   "canonical_chars": 5407,
+   "construct_split_ms": {
+    "commit": 30.4644,
+    "propose": 30.7,
+    "structural_only": 22.1128
+   },
+   "ms": {
+    "cert.admit": 0.6401,
+    "cert.commit_answer": 0.6662,
+    "construct": 59.8213,
+    "hash.canonical": 0.6376,
+    "hash.digest": 0.6418,
+    "provenance.bias_terms": 0.2316,
+    "provenance.digest": 0.2033,
+    "reconstruct.derive_loo": 15.9257,
+    "reconstruct.per_source_rebuild": 20.6923,
+    "reconstruct.single_partition": 3.1896,
+    "revoke.live": 1.6303,
+    "robust.assess": 106.5915,
+    "robust.verify": 97.2617,
+    "solve.assess": 0.4676,
+    "solve.combined": 0.1245,
+    "solve.projection": 0.0475,
+    "solve.solve": 0.0453
+   },
+   "n_sources": 32,
+   "peak_kib": {
+    "cert.admit": 26.9,
+    "cert.commit_answer": 24.2,
+    "construct": 234.6,
+    "hash.canonical": 13.0,
+    "hash.digest": 13.0,
+    "provenance.bias_terms": 12.7,
+    "provenance.digest": 9.7,
+    "reconstruct.derive_loo": 204.7,
+    "reconstruct.per_source_rebuild": 244.3,
+    "reconstruct.single_partition": 66.6,
+    "revoke.live": 26.1,
+    "robust.assess": 378.3,
+    "robust.verify": 378.3,
+    "solve.assess": 21.7,
+    "solve.combined": 6.5,
+    "solve.projection": 2.8,
+    "solve.solve": 1.5
+   },
+   "readings_per_source": 1,
+   "retained": {
+    "audit_log_entries": 64,
+    "bytes_by_component": {
+     "admission_certificate": 1197,
+     "audit_log": 2103,
+     "deduplication": 320,
+     "model_family": 2869,
+     "partition_other": 1440,
+     "provenance": 1936,
+     "revocation": 288,
+     "robust_report": 5414,
+     "state_other": 503,
+     "state_total": 5407,
+     "statistical_core": 920
+    },
+    "representation_bytes": 5407,
+    "retained_blocks": 0,
+    "statistical_core_scalars": 96
+   },
+   "robust": "CERTIFIED_UNDER_BOUNDED_FAMILY",
+   "transitions": 64
+  },
+  {
+   "admission": "ADMITTED",
+   "canonical_chars": 1895,
+   "construct_split_ms": {
+    "commit": 7.8394,
+    "propose": 7.7003,
+    "structural_only": 4.9551
+   },
+   "ms": {
+    "cert.admit": 0.2846,
+    "cert.commit_answer": 0.2523,
+    "construct": 18.0521,
+    "hash.canonical": 0.1719,
+    "hash.digest": 0.181,
+    "provenance.bias_terms": 0.0575,
+    "provenance.digest": 0.0883,
+    "reconstruct.derive_loo": 0.5559,
+    "reconstruct.per_source_rebuild": 6.7642,
+    "reconstruct.single_partition": 0.5398,
+    "revoke.live": 0.5588,
+    "robust.assess": 2.1087,
+    "robust.verify": 2.2423,
+    "solve.assess": 0.1523,
+    "solve.combined": 0.0272,
+    "solve.projection": 0.0283,
+    "solve.solve": 0.026
+   },
+   "n_sources": 4,
+   "peak_kib": {
+    "cert.admit": 12.7,
+    "cert.commit_answer": 8.6,
+    "construct": 101.5,
+    "hash.canonical": 7.3,
+    "hash.digest": 7.3,
+    "provenance.bias_terms": 2.9,
+    "provenance.digest": 5.8,
+    "reconstruct.derive_loo": 16.4,
+    "reconstruct.per_source_rebuild": 99.2,
+    "reconstruct.single_partition": 14.9,
+    "revoke.live": 14.8,
+    "robust.assess": 39.0,
+    "robust.verify": 39.0,
+    "solve.assess": 7.3,
+    "solve.combined": 2.6,
+    "solve.projection": 2.8,
+    "solve.solve": 1.5
+   },
+   "readings_per_source": 4,
+   "retained": {
+    "audit_log_entries": 20,
+    "bytes_by_component": {
+     "admission_certificate": 1196,
+     "audit_log": 651,
+     "deduplication": 148,
+     "model_family": 545,
+     "partition_other": 180,
+     "provenance": 938,
+     "revocation": 36,
+     "robust_report": 1154,
+     "state_other": 475,
+     "state_total": 1895,
+     "statistical_core": 118
+    },
+    "representation_bytes": 1895,
+    "retained_blocks": 0,
+    "statistical_core_scalars": 12
+   },
+   "robust": "CERTIFIED_UNDER_BOUNDED_FAMILY",
+   "transitions": 20
+  },
+  {
+   "admission": "ADMITTED",
+   "canonical_chars": 3319,
+   "construct_split_ms": {
+    "commit": 12.2429,
+    "propose": 12.6158,
+    "structural_only": 7.9704
+   },
+   "ms": {
+    "cert.admit": 0.4389,
+    "cert.commit_answer": 0.4165,
+    "construct": 25.9761,
+    "hash.canonical": 0.3342,
+    "hash.digest": 0.4491,
+    "provenance.bias_terms": 0.1325,
+    "provenance.digest": 0.212,
+    "reconstruct.derive_loo": 2.0328,
+    "reconstruct.per_source_rebuild": 19.8715,
+    "reconstruct.single_partition": 1.4773,
+    "revoke.live": 0.9424,
+    "robust.assess": 6.941,
+    "robust.verify": 6.9948,
+    "solve.assess": 0.305,
+    "solve.combined": 0.0519,
+    "solve.projection": 0.0362,
+    "solve.solve": 0.0328
+   },
+   "n_sources": 8,
+   "peak_kib": {
+    "cert.admit": 14.7,
+    "cert.commit_answer": 10.6,
+    "construct": 183.0,
+    "hash.canonical": 8.8,
+    "hash.digest": 8.8,
+    "provenance.bias_terms": 4.3,
+    "provenance.digest": 7.0,
+    "reconstruct.derive_loo": 37.1,
+    "reconstruct.per_source_rebuild": 164.2,
+    "reconstruct.single_partition": 23.4,
+    "revoke.live": 18.7,
+    "robust.assess": 85.9,
+    "robust.verify": 85.9,
+    "solve.assess": 9.3,
+    "solve.combined": 3.2,
+    "solve.projection": 2.8,
+    "solve.solve": 1.5
+   },
+   "readings_per_source": 4,
+   "retained": {
+    "audit_log_entries": 40,
+    "bytes_by_component": {
+     "admission_certificate": 1196,
+     "audit_log": 1311,
+     "deduplication": 296,
+     "model_family": 877,
+     "partition_other": 360,
+     "provenance": 1876,
+     "revocation": 72,
+     "robust_report": 1739,
+     "state_other": 479,
+     "state_total": 3319,
+     "statistical_core": 236
+    },
+    "representation_bytes": 3319,
+    "retained_blocks": 0,
+    "statistical_core_scalars": 24
+   },
+   "robust": "CERTIFIED_UNDER_BOUNDED_FAMILY",
+   "transitions": 40
+  },
+  {
+   "admission": "ADMITTED",
+   "canonical_chars": 6166,
+   "construct_split_ms": {
+    "commit": 43.1447,
+    "propose": 43.1007,
+    "structural_only": 29.4242
+   },
+   "ms": {
+    "cert.admit": 0.4579,
+    "cert.commit_answer": 0.4264,
+    "construct": 83.6074,
+    "hash.canonical": 0.5697,
+    "hash.digest": 0.5744,
+    "provenance.bias_terms": 0.1698,
+    "provenance.digest": 0.2858,
+    "reconstruct.derive_loo": 8.1048,
+    "reconstruct.per_source_rebuild": 28.5408,
+    "reconstruct.single_partition": 1.9711,
+    "revoke.live": 2.4194,
+    "robust.assess": 44.8146,
+    "robust.verify": 28.0792,
+    "solve.assess": 0.3227,
+    "solve.combined": 0.0629,
+    "solve.projection": 0.0286,
+    "solve.solve": 0.0245
+   },
+   "n_sources": 16,
+   "peak_kib": {
+    "cert.admit": 18.8,
+    "cert.commit_answer": 15.0,
+    "construct": 332.2,
+    "hash.canonical": 13.8,
+    "hash.digest": 13.8,
+    "provenance.bias_terms": 7.2,
+    "provenance.digest": 9.4,
+    "reconstruct.derive_loo": 113.8,
+    "reconstruct.per_source_rebuild": 234.4,
+    "reconstruct.single_partition": 40.3,
+    "revoke.live": 27.0,
+    "robust.assess": 230.9,
+    "robust.verify": 230.9,
+    "solve.assess": 13.5,
+    "solve.combined": 4.3,
+    "solve.projection": 2.8,
+    "solve.solve": 1.5
+   },
+   "readings_per_source": 4,
+   "retained": {
+    "audit_log_entries": 80,
+    "bytes_by_component": {
+     "admission_certificate": 1198,
+     "audit_log": 2631,
+     "deduplication": 592,
+     "model_family": 1541,
+     "partition_other": 720,
+     "provenance": 3752,
+     "revocation": 144,
+     "robust_report": 2989,
+     "state_other": 487,
+     "state_total": 6166,
+     "statistical_core": 471
+    },
+    "representation_bytes": 6166,
+    "retained_blocks": 0,
+    "statistical_core_scalars": 48
+   },
+   "robust": "CERTIFIED_UNDER_BOUNDED_FAMILY",
+   "transitions": 80
+  },
+  {
+   "admission": "ADMITTED",
+   "canonical_chars": 11863,
+   "construct_split_ms": {
+    "commit": 143.2959,
+    "propose": 144.2343,
+    "structural_only": 100.1146
+   },
+   "ms": {
+    "cert.admit": 0.7559,
+    "cert.commit_answer": 0.7005,
+    "construct": 343.8082,
+    "hash.canonical": 1.1101,
+    "hash.digest": 1.2132,
+    "provenance.bias_terms": 0.3526,
+    "provenance.digest": 0.5595,
+    "reconstruct.derive_loo": 33.7952,
+    "reconstruct.per_source_rebuild": 66.7772,
+    "reconstruct.single_partition": 3.8982,
+    "revoke.live": 4.7636,
+    "robust.assess": 120.4602,
+    "robust.verify": 118.5088,
+    "solve.assess": 0.5891,
+    "solve.combined": 0.1198,
+    "solve.projection": 0.0366,
+    "solve.solve": 0.033
+   },
+   "n_sources": 32,
+   "peak_kib": {
+    "cert.admit": 26.9,
+    "cert.commit_answer": 24.2,
+    "construct": 455.0,
+    "hash.canonical": 25.6,
+    "hash.digest": 25.6,
+    "provenance.bias_terms": 12.7,
+    "provenance.digest": 16.6,
+    "reconstruct.derive_loo": 406.2,
+    "reconstruct.per_source_rebuild": 349.4,
+    "reconstruct.single_partition": 72.9,
+    "revoke.live": 45.2,
+    "robust.assess": 580.3,
+    "robust.verify": 580.3,
+    "solve.assess": 21.7,
+    "solve.combined": 6.6,
+    "solve.projection": 2.8,
+    "solve.solve": 1.5
+   },
+   "readings_per_source": 4,
+   "retained": {
+    "audit_log_entries": 160,
+    "bytes_by_component": {
+     "admission_certificate": 1198,
+     "audit_log": 5332,
+     "deduplication": 1184,
+     "model_family": 2869,
+     "partition_other": 1440,
+     "provenance": 7504,
+     "revocation": 288,
+     "robust_report": 5456,
+     "state_other": 504,
+     "state_total": 11863,
+     "statistical_core": 943
+    },
+    "representation_bytes": 11863,
+    "retained_blocks": 0,
+    "statistical_core_scalars": 96
+   },
+   "robust": "CERTIFIED_UNDER_BOUNDED_FAMILY",
+   "transitions": 160
+  }
+ ],
+ "sizes": [
+  [
+   4,
+   1
+  ],
+  [
+   8,
+   1
+  ],
+  [
+   16,
+   1
+  ],
+  [
+   32,
+   1
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   8,
+   4
+  ],
+  [
+   16,
+   4
+  ],
+  [
+   32,
+   4
+  ]
+ ],
+ "wall_seconds": 47.727
+}
