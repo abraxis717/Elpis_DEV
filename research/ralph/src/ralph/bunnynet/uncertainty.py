@@ -26,6 +26,12 @@ pi_up^2 = 987/100 > pi^2, so sum_t alpha_t < alpha. That yields simultaneous
 coverage over looks by the union bound, *conditional on every look's interval being
 valid under its own assumptions*. It is not presented as an unconditional
 anytime-valid guarantee.
+
+FINITE_FAMILY (R10B) admits one member of a finite family of candidate estimators whose
+allocations alpha_j were fixed before the data look (``family_contract.FamilyContract``):
+k_j^2 = 1/alpha_j, and the union bound gives miscoverage <= sum_j alpha_j <= alpha_total for the
+data-dependently selected member, conditional on that member's validity. A member with a zero
+allocation can be admitted only by a zero-variance estimator (checked by the epistemic governor).
 """
 from __future__ import annotations
 
@@ -37,6 +43,7 @@ from statistics import NormalDist
 from .contracts import (Disposition, GAUSSIAN_NOISE, KNOWN_COVARIANCE, ZERO_MEAN_NOISE,
                         nonnegative)
 from .exact import ONE, ZERO, SpecificationError, q
+from .family_contract import ALLOCATED, ZERO_VARIANCE, FamilyContract
 from .resources import Meter, meter_or_default
 
 PI_SQUARED_UPPER = Fraction(987, 100)  # pi^2 = 9.8696044... < 9.87
@@ -90,6 +97,8 @@ class CoverageSpec:
     look: int = 1
     adaptive: bool = False
     gaussian_k: Fraction | None = None
+    family: FamilyContract | None = None  # FINITE_FAMILY only (R10B)
+    member: str | None = None  # FINITE_FAMILY only: the selected member
 
     def __post_init__(self):
         if self.kind not in ("CHEBYSHEV", "GAUSSIAN"):
@@ -98,8 +107,19 @@ class CoverageSpec:
         if not 0 < a < 1:
             raise SpecificationError("coverage.alpha", "must lie in (0, 1)")
         object.__setattr__(self, "alpha", a)
-        if self.monitoring not in ("FIXED_TIME", "UNION_SCHEDULE"):
-            raise SpecificationError("coverage.monitoring", "FIXED_TIME or UNION_SCHEDULE")
+        if self.monitoring not in ("FIXED_TIME", "UNION_SCHEDULE", "FINITE_FAMILY"):
+            raise SpecificationError("coverage.monitoring", "FIXED_TIME, UNION_SCHEDULE or FINITE_FAMILY")
+        if self.monitoring == "FINITE_FAMILY":
+            if not isinstance(self.family, FamilyContract) or not isinstance(self.member, str) or not self.member:
+                raise SpecificationError("coverage.family", "FINITE_FAMILY needs a FamilyContract and a member name")
+            if self.kind != "CHEBYSHEV":
+                raise SpecificationError("coverage.kind", "finite families are implemented for CHEBYSHEV only")
+            if self.alpha != self.family.alpha_total:
+                raise SpecificationError("coverage.alpha", "must equal the family's alpha_total")
+            if self.look != 1:
+                raise SpecificationError("coverage.look", "a finite family is admitted at its single data look")
+        elif self.family is not None or self.member is not None:
+            raise SpecificationError("coverage.family", "only for FINITE_FAMILY")
         if type(self.look) is not int or self.look < 1:
             raise SpecificationError("coverage.look", "positive int")
         if type(self.adaptive) is not bool:
@@ -115,7 +135,10 @@ class CoverageSpec:
             raise SpecificationError("coverage.gaussian_k", "only for GAUSSIAN")
 
     def canonical(self) -> str:
-        return f"Coverage({self.kind},{self.alpha},{self.monitoring},{self.look},{self.adaptive},{self.gaussian_k})"
+        base = f"Coverage({self.kind},{self.alpha},{self.monitoring},{self.look},{self.adaptive},{self.gaussian_k}"
+        if self.family is None:  # the R9 encoding, unchanged
+            return base + ")"
+        return base + f",{self.family.digest()},{self.member})"
 
 
 def scheduled_alpha(alpha: Fraction, t: int) -> Fraction:
@@ -141,6 +164,8 @@ class CoverageDecision:
 def coverage_multiplier(spec: CoverageSpec, declared: frozenset) -> CoverageDecision:
     if not isinstance(spec, CoverageSpec):
         return CoverageDecision(Disposition.INVALID_SPECIFICATION, reason="CoverageSpec required")
+    if spec.monitoring == "FINITE_FAMILY":
+        return _family_multiplier(spec, declared)
     if spec.monitoring == "FIXED_TIME":
         if spec.look > 1 or spec.adaptive:
             return CoverageDecision(Disposition.UNSUPPORTED_ASSUMPTION,
@@ -163,6 +188,25 @@ def coverage_multiplier(spec: CoverageSpec, declared: frozenset) -> CoverageDeci
         return CoverageDecision(Disposition.NOT_ADMITTED, reason=f"declared k {spec.gaussian_k} below Gaussian quantile {quantile!r}")
     return CoverageDecision(Disposition.ADMITTED, spec.gaussian_k * spec.gaussian_k, alpha_t,
                             "GAUSSIAN_QUANTILE_FLOAT_VERIFIED_WITH_MARGIN:" + scope)
+
+
+def _family_multiplier(spec: CoverageSpec, declared: frozenset) -> CoverageDecision:
+    """k_j^2 = 1/alpha_j for the selected member of a valid finite family (R10B)."""
+    bad = spec.family.violations()
+    if bad:
+        return CoverageDecision(Disposition.INVALID_SPECIFICATION, reason="family contract: " + "; ".join(bad))
+    member = spec.family.member(spec.member)
+    if member is None:
+        return CoverageDecision(Disposition.INVALID_SPECIFICATION, reason=f"member {spec.member!r} is not in the family")
+    missing = {ZERO_MEAN_NOISE, KNOWN_COVARIANCE} - set(declared)
+    if missing:
+        return CoverageDecision(Disposition.UNSUPPORTED_ASSUMPTION, reason=f"missing assumptions {sorted(missing)}")
+    if member.status not in (ALLOCATED, ZERO_VARIANCE):
+        return CoverageDecision(Disposition.NOT_ADMITTED, reason=f"member {member.name} is excluded: {member.status}")
+    scope = f"FINITE_FAMILY_UNION_CONDITIONAL_ON_MEMBER_VALIDITY:{spec.family.allocation_rule}:{member.name}"
+    if member.alpha == 0:
+        return CoverageDecision(Disposition.ADMITTED, ZERO, ZERO, "EXACT_ZERO_VARIANCE_ONLY:" + scope)
+    return CoverageDecision(Disposition.ADMITTED, ONE / member.alpha, member.alpha, "CHEBYSHEV_EXACT_RATIONAL:" + scope)
 
 
 @dataclass(frozen=True)

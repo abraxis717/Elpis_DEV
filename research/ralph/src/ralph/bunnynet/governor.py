@@ -40,7 +40,7 @@ from .revision import assess_revision
 from .sufficient_state import (EvidenceBlock, StreamState, SufficientStats, UnsupportedCorrelation,
                                empty_stats, model_projection, stats_add)
 from .uncertainty import CoverageSpec, admit_radius, coverage_multiplier
-from .verification import Certificate, TrustedVerifier
+from .verification import VERIFIER_VERSION, Certificate, TrustedVerifier
 
 D = Disposition
 
@@ -394,6 +394,16 @@ class EpistemicGovernor:
             a = as_vec(query.target, "query.target", length=len(L[0]))
             u_max = nonnegative(query.u_max, "query.u_max")
             bq = nonnegative(query.quantization_bound, "query.quantization_bound")
+            spec = query.coverage
+            if isinstance(spec, CoverageSpec) and spec.monitoring == "FINITE_FAMILY":
+                # R10B: the query and the live state must be the contract's, before anything is computed
+                bad = spec.family.binding_violations(spec.member, state_digest=state.digest(),
+                                                     assumptions=state.assumptions, model=query.model, target=a,
+                                                     u_max=u_max, verifier_version=VERIFIER_VERSION)
+                if bad:
+                    stale = any("live state" in b for b in bad)
+                    return AdmissionReport(D.REJECTED_STALE if stale else D.INVALID_SPECIFICATION,
+                                           "family binding: " + "; ".join(bad), **base)
             G, h, _ = model_projection(state.combined(), L, meter)
             if is_zero_vec(a):
                 # tau = 0 for every theta: the zero estimator is exact (V = 0, no bias, no coverage needed).
@@ -434,6 +444,10 @@ class EpistemicGovernor:
             cov = coverage_multiplier(query.coverage, state.assumptions)
             if cov.disposition is not D.ADMITTED:
                 return AdmissionReport(cov.disposition, cov.reason, resources=tuple(meter.report().items()), **common)
+            if cov.k_squared == 0 and V != 0:  # R10B: only FINITE_FAMILY zero allowances reach here
+                return AdmissionReport(D.NOT_ADMITTED, "a zero allowance admits only a zero-variance estimator",
+                                       coverage_claim=cov.claim, k_squared=cov.k_squared,
+                                       resources=tuple(meter.report().items()), **common)
             dec = admit_radius(u_max, rational, tuple(sqrt_terms), cov.k_squared, V, meter)
             return AdmissionReport(dec.disposition, dec.obligation, coverage_claim=cov.claim, k_squared=cov.k_squared,
                                    radius_lower=dec.radius_lower, radius_upper=dec.radius_upper, method=dec.method,
