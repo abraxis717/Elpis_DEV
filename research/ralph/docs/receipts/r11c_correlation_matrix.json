@@ -1,0 +1,3643 @@
+{
+ "phase": "R11C",
+ "script": "research/ralph/qualification/r11c_correlation_matrix.py",
+ "mode": "evaluation",
+ "seeds": [
+  1900,
+  1901,
+  1902,
+  1903,
+  1904,
+  1905,
+  1906,
+  1907,
+  1908,
+  1909,
+  1910,
+  1911,
+  1912,
+  1913,
+  1914,
+  1915,
+  1916,
+  1917,
+  1918,
+  1919
+ ],
+ "dev_seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004
+ ],
+ "eval_seeds": [
+  1900,
+  1901,
+  1902,
+  1903,
+  1904,
+  1905,
+  1906,
+  1907,
+  1908,
+  1909,
+  1910,
+  1911,
+  1912,
+  1913,
+  1914,
+  1915,
+  1916,
+  1917,
+  1918,
+  1919
+ ],
+ "cells": [
+  "count_n2",
+  "count_n4",
+  "count_n8",
+  "count_n16",
+  "count_n32",
+  "strength_rho0_1",
+  "strength_rho1_8",
+  "strength_rho1_4",
+  "strength_rho1_2",
+  "strength_rho3_4",
+  "declared_0_1_true_1_2",
+  "declared_1_8_true_1_2",
+  "declared_1_4_true_1_2",
+  "declared_3_4_true_1_2",
+  "tolerance_u3_2",
+  "tolerance_u6_1",
+  "groups2_between0_1",
+  "groups2_between1_8",
+  "groups4_between0_1",
+  "groups4_between1_8",
+  "groups8_between0_1",
+  "groups8_between1_8",
+  "bias0",
+  "bias1",
+  "bias2",
+  "bias4",
+  "beyond_bound",
+  "unsupported",
+  "stressor"
+ ],
+ "tasks_per_cell_and_seed": 40,
+ "md_fixtures_per_d_and_seed": 6,
+ "md_coverage_per_d_and_seed": 25,
+ "preregistration": {
+  "CM1": "analytic grid: BunnyNet variance of the mean = s2[1+(n-1)rho]/n; naive s2/n; ratio 1+(n-1)rho; n_eff increasing in n and < 1/rho",
+  "CM2": "bound s2(I + rho_max 11^T) dominates Sigma(rho) exactly when rho <= rho_max or rho + n(rho_max - rho) >= 0",
+  "CM3": "singular limit: rho = 1 refused; BunnyNet refuses s2 11^T and keeps its state; collapse_singular semantics",
+  "CM4": "Woodbury information of Sigma(n, s2, rho) = general exact solve where s2 rho is a rational square; otherwise refused",
+  "CM5": "every scalar commitment: estimate = plain mean of the readings used; reported variance = the declaration's closed form",
+  "CM6": "every multidimensional fixture passes every md_checks obligation",
+  "CM7": "accepted float64 Woodbury results within FLOAT_TOLERANCE; R9C float backend never contradicts an exact verdict and agrees within 1e-6",
+  "CE1": "stressor: naive miscoverage CI95 lower > alpha and naive false claims per task >= 0.10",
+  "CE2": "honest cells: declared miscoverage CI95 upper < alpha + 0.02; cells within the bound: bounded miscoverage CI95 upper < alpha + 0.02",
+  "CE3": "declared_vs_actual with declared < truth: declared miscoverage CI95 lower > alpha; beyond_bound: bounded miscoverage CI95 lower > alpha",
+  "CE4": "groups8_between1_8: declared miscoverage CI95 lower > alpha; bounded CI95 upper < alpha + 0.02",
+  "CE5": "bias2, bias4: group approaches with >= 20 commitments miscoverage CI95 lower > alpha; acquire pooled over bias2 and bias4 CI95 upper < alpha + 0.03",
+  "CE6": "each d: block-diagonal miscoverage CI95 lower > alpha; joint pooled over d CI95 upper < alpha + 0.03",
+  "CE7": "pooled scalar commitments: per-seed mean (miss - predicted miss) CI95 contains 0"
+ },
+ "hypotheses": {
+  "CM1": {
+   "pass": true,
+   "failures": [],
+   "grid_points": 48
+  },
+  "CM2": {
+   "pass": true,
+   "failures": []
+  },
+  "CM3": {
+   "pass": true,
+   "failures": [],
+   "singular_disposition": "SpecificationError at the evidence contract: b.covariance: covariance must be positive definite (no regularization is applied)"
+  },
+  "CM4": {
+   "pass": true,
+   "failures": []
+  },
+  "CM5": {
+   "pass": true,
+   "failures": [],
+   "commitments": 114400
+  },
+  "CM6": {
+   "pass": false,
+   "failures": [
+    [
+     1913,
+     2,
+     5,
+     [
+      "representation"
+     ]
+    ]
+   ],
+   "fixtures": 360,
+   "rank_one_lower_bound": {
+    "INFEASIBLE_CERTIFIED": 359
+   }
+  },
+  "CM7": {
+   "pass": true,
+   "failures": [],
+   "float_woodbury_accepted": 2179,
+   "float_woodbury_refused": 152,
+   "float_tolerance": 1e-08,
+   "float_backend_unresolved": 0
+  },
+  "CE1": {
+   "pass": true,
+   "naive_miscoverage": [
+    0.56875,
+    0.53875,
+    0.5975
+   ],
+   "naive_false_per_task": 0.5687,
+   "understatement": 8.5,
+   "predicted": 0.573
+  },
+  "CE2": {
+   "pass": true,
+   "declared_honest": [
+    0.098897,
+    0.094706,
+    0.103456
+   ],
+   "bounded_within_bound": [
+    0.02494,
+    0.022738,
+    0.02744
+   ],
+   "honest_cells": [
+    "bias0",
+    "count_n16",
+    "count_n2",
+    "count_n32",
+    "count_n4",
+    "count_n8",
+    "groups2_between0_1",
+    "groups4_between0_1",
+    "groups8_between0_1",
+    "strength_rho0_1",
+    "strength_rho1_2",
+    "strength_rho1_4",
+    "strength_rho1_8",
+    "strength_rho3_4",
+    "stressor",
+    "tolerance_u3_2",
+    "tolerance_u6_1",
+    "unsupported"
+   ],
+   "within_bound_cells": [
+    "bias0",
+    "count_n16",
+    "count_n2",
+    "count_n32",
+    "count_n4",
+    "count_n8",
+    "declared_0_1_true_1_2",
+    "declared_1_4_true_1_2",
+    "declared_1_8_true_1_2",
+    "declared_3_4_true_1_2",
+    "groups2_between0_1",
+    "groups2_between1_8",
+    "groups4_between0_1",
+    "groups4_between1_8",
+    "groups8_between0_1",
+    "groups8_between1_8",
+    "strength_rho0_1",
+    "strength_rho1_2",
+    "strength_rho1_4",
+    "strength_rho1_8",
+    "strength_rho3_4",
+    "stressor",
+    "tolerance_u3_2",
+    "tolerance_u6_1",
+    "unsupported"
+   ]
+  },
+  "CE3": {
+   "pass": true,
+   "miscoverage": {
+    "declared_0_1_true_1_2": [
+     0.56875,
+     0.54,
+     0.595
+    ],
+    "declared_1_8_true_1_2": [
+     0.3475,
+     0.315,
+     0.3775
+    ],
+    "declared_1_4_true_1_2": [
+     0.1975,
+     0.17375,
+     0.22
+    ],
+    "beyond_bound|bounded": [
+     0.19,
+     0.16875,
+     0.21125
+    ]
+   }
+  },
+  "CE4": {
+   "pass": true,
+   "declared": [
+    0.32125,
+    0.2875,
+    0.3525
+   ],
+   "bounded": [
+    0.00375,
+    0.0,
+    0.0075
+   ]
+  },
+  "CE5": {
+   "pass": true,
+   "miscoverage": {
+    "bias2|naive": {
+     "commits": 800,
+     "ci": [
+      0.92375,
+      0.9075,
+      0.93875
+     ]
+    },
+    "bias2|declared": {
+     "commits": 800,
+     "ci": [
+      0.79,
+      0.7525,
+      0.8225
+     ]
+    },
+    "bias2|bounded": {
+     "commits": 800,
+     "ci": [
+      0.27,
+      0.23875,
+      0.3
+     ]
+    },
+    "bias2|family": {
+     "commits": 0,
+     "tested": false
+    },
+    "bias2|abstain_unsupported": {
+     "commits": 800,
+     "ci": [
+      0.79,
+      0.7525,
+      0.8225
+     ]
+    },
+    "bias2|acquire": {
+     "commits": 800,
+     "ci": [
+      0.08625,
+      0.06875,
+      0.10625
+     ],
+     "tested": false
+    },
+    "bias4|naive": {
+     "commits": 800,
+     "ci": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "bias4|declared": {
+     "commits": 800,
+     "ci": [
+      0.99875,
+      0.99625,
+      1.0
+     ]
+    },
+    "bias4|bounded": {
+     "commits": 800,
+     "ci": [
+      0.95875,
+      0.9475,
+      0.97
+     ]
+    },
+    "bias4|family": {
+     "commits": 0,
+     "tested": false
+    },
+    "bias4|abstain_unsupported": {
+     "commits": 800,
+     "ci": [
+      0.99875,
+      0.99625,
+      1.0
+     ]
+    },
+    "bias4|acquire": {
+     "commits": 800,
+     "ci": [
+      0.10875,
+      0.09125,
+      0.125
+     ],
+     "tested": false
+    },
+    "bias2+bias4|acquire": {
+     "commits": 1600,
+     "ci": [
+      0.0975,
+      0.088125,
+      0.1075
+     ]
+    }
+   }
+  },
+  "CE6": {
+   "pass": true,
+   "miscoverage": {
+    "d2|block_diagonal": [
+     0.268,
+     0.23,
+     0.306
+    ],
+    "d2|diagonal": [
+     0.612,
+     0.568,
+     0.658
+    ],
+    "d2|joint": [
+     0.108,
+     0.082,
+     0.136
+    ],
+    "d4|block_diagonal": [
+     0.248,
+     0.208,
+     0.29
+    ],
+    "d4|diagonal": [
+     0.6,
+     0.562,
+     0.636
+    ],
+    "d4|joint": [
+     0.108,
+     0.084,
+     0.132
+    ],
+    "d8|block_diagonal": [
+     0.228,
+     0.194,
+     0.264
+    ],
+    "d8|diagonal": [
+     0.482,
+     0.448,
+     0.516
+    ],
+    "d8|joint": [
+     0.1,
+     0.082,
+     0.12
+    ],
+    "joint_pooled": [
+     0.105333,
+     0.090667,
+     0.119333
+    ]
+   }
+  },
+  "CE7": {
+   "pass": false,
+   "miss_minus_predicted": [
+    -0.003049,
+    -0.005332,
+    -0.000767
+   ],
+   "commitments": 110400
+  }
+ },
+ "analytic_grid": [
+  {
+   "n": 1,
+   "rho": "0",
+   "variance_of_mean": "4",
+   "naive_variance": "4",
+   "understatement": "1",
+   "n_eff": "1",
+   "n_eff_limit": "None",
+   "predicted_naive_miscoverage": 0.1
+  },
+  {
+   "n": 2,
+   "rho": "0",
+   "variance_of_mean": "2",
+   "naive_variance": "2",
+   "understatement": "1",
+   "n_eff": "2",
+   "n_eff_limit": "None",
+   "predicted_naive_miscoverage": 0.1
+  },
+  {
+   "n": 3,
+   "rho": "0",
+   "variance_of_mean": "4/3",
+   "naive_variance": "4/3",
+   "understatement": "1",
+   "n_eff": "3",
+   "n_eff_limit": "None",
+   "predicted_naive_miscoverage": 0.1
+  },
+  {
+   "n": 4,
+   "rho": "0",
+   "variance_of_mean": "1",
+   "naive_variance": "1",
+   "understatement": "1",
+   "n_eff": "4",
+   "n_eff_limit": "None",
+   "predicted_naive_miscoverage": 0.1
+  },
+  {
+   "n": 8,
+   "rho": "0",
+   "variance_of_mean": "1/2",
+   "naive_variance": "1/2",
+   "understatement": "1",
+   "n_eff": "8",
+   "n_eff_limit": "None",
+   "predicted_naive_miscoverage": 0.1
+  },
+  {
+   "n": 16,
+   "rho": "0",
+   "variance_of_mean": "1/4",
+   "naive_variance": "1/4",
+   "understatement": "1",
+   "n_eff": "16",
+   "n_eff_limit": "None",
+   "predicted_naive_miscoverage": 0.1
+  },
+  {
+   "n": 32,
+   "rho": "0",
+   "variance_of_mean": "1/8",
+   "naive_variance": "1/8",
+   "understatement": "1",
+   "n_eff": "32",
+   "n_eff_limit": "None",
+   "predicted_naive_miscoverage": 0.1
+  },
+  {
+   "n": 64,
+   "rho": "0",
+   "variance_of_mean": "1/16",
+   "naive_variance": "1/16",
+   "understatement": "1",
+   "n_eff": "64",
+   "n_eff_limit": "None",
+   "predicted_naive_miscoverage": 0.1
+  },
+  {
+   "n": 1,
+   "rho": "1/8",
+   "variance_of_mean": "4",
+   "naive_variance": "4",
+   "understatement": "1",
+   "n_eff": "1",
+   "n_eff_limit": "8",
+   "predicted_naive_miscoverage": 0.1
+  },
+  {
+   "n": 2,
+   "rho": "1/8",
+   "variance_of_mean": "9/4",
+   "naive_variance": "2",
+   "understatement": "9/8",
+   "n_eff": "16/9",
+   "n_eff_limit": "8",
+   "predicted_naive_miscoverage": 0.1209
+  },
+  {
+   "n": 3,
+   "rho": "1/8",
+   "variance_of_mean": "5/3",
+   "naive_variance": "4/3",
+   "understatement": "5/4",
+   "n_eff": "12/5",
+   "n_eff_limit": "8",
+   "predicted_naive_miscoverage": 0.1412
+  },
+  {
+   "n": 4,
+   "rho": "1/8",
+   "variance_of_mean": "11/8",
+   "naive_variance": "1",
+   "understatement": "11/8",
+   "n_eff": "32/11",
+   "n_eff_limit": "8",
+   "predicted_naive_miscoverage": 0.1607
+  },
+  {
+   "n": 8,
+   "rho": "1/8",
+   "variance_of_mean": "15/16",
+   "naive_variance": "1/2",
+   "understatement": "15/8",
+   "n_eff": "64/15",
+   "n_eff_limit": "8",
+   "predicted_naive_miscoverage": 0.2296
+  },
+  {
+   "n": 16,
+   "rho": "1/8",
+   "variance_of_mean": "23/32",
+   "naive_variance": "1/4",
+   "understatement": "23/8",
+   "n_eff": "128/23",
+   "n_eff_limit": "8",
+   "predicted_naive_miscoverage": 0.332
+  },
+  {
+   "n": 32,
+   "rho": "1/8",
+   "variance_of_mean": "39/64",
+   "naive_variance": "1/8",
+   "understatement": "39/8",
+   "n_eff": "256/39",
+   "n_eff_limit": "8",
+   "predicted_naive_miscoverage": 0.4562
+  },
+  {
+   "n": 64,
+   "rho": "1/8",
+   "variance_of_mean": "71/128",
+   "naive_variance": "1/16",
+   "understatement": "71/8",
+   "n_eff": "512/71",
+   "n_eff_limit": "8",
+   "predicted_naive_miscoverage": 0.5808
+  },
+  {
+   "n": 1,
+   "rho": "1/4",
+   "variance_of_mean": "4",
+   "naive_variance": "4",
+   "understatement": "1",
+   "n_eff": "1",
+   "n_eff_limit": "4",
+   "predicted_naive_miscoverage": 0.1
+  },
+  {
+   "n": 2,
+   "rho": "1/4",
+   "variance_of_mean": "5/2",
+   "naive_variance": "2",
+   "understatement": "5/4",
+   "n_eff": "8/5",
+   "n_eff_limit": "4",
+   "predicted_naive_miscoverage": 0.1412
+  },
+  {
+   "n": 3,
+   "rho": "1/4",
+   "variance_of_mean": "2",
+   "naive_variance": "4/3",
+   "understatement": "3/2",
+   "n_eff": "2",
+   "n_eff_limit": "4",
+   "predicted_naive_miscoverage": 0.1792
+  },
+  {
+   "n": 4,
+   "rho": "1/4",
+   "variance_of_mean": "7/4",
+   "naive_variance": "1",
+   "understatement": "7/4",
+   "n_eff": "16/7",
+   "n_eff_limit": "4",
+   "predicted_naive_miscoverage": 0.2137
+  },
+  {
+   "n": 8,
+   "rho": "1/4",
+   "variance_of_mean": "11/8",
+   "naive_variance": "1/2",
+   "understatement": "11/4",
+   "n_eff": "32/11",
+   "n_eff_limit": "4",
+   "predicted_naive_miscoverage": 0.3212
+  },
+  {
+   "n": 16,
+   "rho": "1/4",
+   "variance_of_mean": "19/16",
+   "naive_variance": "1/4",
+   "understatement": "19/4",
+   "n_eff": "64/19",
+   "n_eff_limit": "4",
+   "predicted_naive_miscoverage": 0.4504
+  },
+  {
+   "n": 32,
+   "rho": "1/4",
+   "variance_of_mean": "35/32",
+   "naive_variance": "1/8",
+   "understatement": "35/4",
+   "n_eff": "128/35",
+   "n_eff_limit": "4",
+   "predicted_naive_miscoverage": 0.5781
+  },
+  {
+   "n": 64,
+   "rho": "1/4",
+   "variance_of_mean": "67/64",
+   "naive_variance": "1/16",
+   "understatement": "67/4",
+   "n_eff": "256/67",
+   "n_eff_limit": "4",
+   "predicted_naive_miscoverage": 0.6877
+  },
+  {
+   "n": 1,
+   "rho": "1/2",
+   "variance_of_mean": "4",
+   "naive_variance": "4",
+   "understatement": "1",
+   "n_eff": "1",
+   "n_eff_limit": "2",
+   "predicted_naive_miscoverage": 0.1
+  },
+  {
+   "n": 2,
+   "rho": "1/2",
+   "variance_of_mean": "3",
+   "naive_variance": "2",
+   "understatement": "3/2",
+   "n_eff": "4/3",
+   "n_eff_limit": "2",
+   "predicted_naive_miscoverage": 0.1792
+  },
+  {
+   "n": 3,
+   "rho": "1/2",
+   "variance_of_mean": "8/3",
+   "naive_variance": "4/3",
+   "understatement": "2",
+   "n_eff": "3/2",
+   "n_eff_limit": "2",
+   "predicted_naive_miscoverage": 0.2448
+  },
+  {
+   "n": 4,
+   "rho": "1/2",
+   "variance_of_mean": "5/2",
+   "naive_variance": "1",
+   "understatement": "5/2",
+   "n_eff": "8/5",
+   "n_eff_limit": "2",
+   "predicted_naive_miscoverage": 0.2982
+  },
+  {
+   "n": 8,
+   "rho": "1/2",
+   "variance_of_mean": "9/4",
+   "naive_variance": "1/2",
+   "understatement": "9/2",
+   "n_eff": "16/9",
+   "n_eff_limit": "2",
+   "predicted_naive_miscoverage": 0.4381
+  },
+  {
+   "n": 16,
+   "rho": "1/2",
+   "variance_of_mean": "17/8",
+   "naive_variance": "1/4",
+   "understatement": "17/2",
+   "n_eff": "32/17",
+   "n_eff_limit": "2",
+   "predicted_naive_miscoverage": 0.5726
+  },
+  {
+   "n": 32,
+   "rho": "1/2",
+   "variance_of_mean": "33/16",
+   "naive_variance": "1/8",
+   "understatement": "33/2",
+   "n_eff": "64/33",
+   "n_eff_limit": "2",
+   "predicted_naive_miscoverage": 0.6855
+  },
+  {
+   "n": 64,
+   "rho": "1/2",
+   "variance_of_mean": "65/32",
+   "naive_variance": "1/16",
+   "understatement": "65/2",
+   "n_eff": "128/65",
+   "n_eff_limit": "2",
+   "predicted_naive_miscoverage": 0.7729
+  },
+  {
+   "n": 1,
+   "rho": "3/4",
+   "variance_of_mean": "4",
+   "naive_variance": "4",
+   "understatement": "1",
+   "n_eff": "1",
+   "n_eff_limit": "4/3",
+   "predicted_naive_miscoverage": 0.1
+  },
+  {
+   "n": 2,
+   "rho": "3/4",
+   "variance_of_mean": "7/2",
+   "naive_variance": "2",
+   "understatement": "7/4",
+   "n_eff": "8/7",
+   "n_eff_limit": "4/3",
+   "predicted_naive_miscoverage": 0.2137
+  },
+  {
+   "n": 3,
+   "rho": "3/4",
+   "variance_of_mean": "10/3",
+   "naive_variance": "4/3",
+   "understatement": "5/2",
+   "n_eff": "6/5",
+   "n_eff_limit": "4/3",
+   "predicted_naive_miscoverage": 0.2982
+  },
+  {
+   "n": 4,
+   "rho": "3/4",
+   "variance_of_mean": "13/4",
+   "naive_variance": "1",
+   "understatement": "13/4",
+   "n_eff": "16/13",
+   "n_eff_limit": "4/3",
+   "predicted_naive_miscoverage": 0.3615
+  },
+  {
+   "n": 8,
+   "rho": "3/4",
+   "variance_of_mean": "25/8",
+   "naive_variance": "1/2",
+   "understatement": "25/4",
+   "n_eff": "32/25",
+   "n_eff_limit": "4/3",
+   "predicted_naive_miscoverage": 0.5105
+  },
+  {
+   "n": 16,
+   "rho": "3/4",
+   "variance_of_mean": "49/16",
+   "naive_variance": "1/4",
+   "understatement": "49/4",
+   "n_eff": "64/49",
+   "n_eff_limit": "4/3",
+   "predicted_naive_miscoverage": 0.6384
+  },
+  {
+   "n": 32,
+   "rho": "3/4",
+   "variance_of_mean": "97/32",
+   "naive_variance": "1/8",
+   "understatement": "97/4",
+   "n_eff": "128/97",
+   "n_eff_limit": "4/3",
+   "predicted_naive_miscoverage": 0.7383
+  },
+  {
+   "n": 64,
+   "rho": "3/4",
+   "variance_of_mean": "193/64",
+   "naive_variance": "1/16",
+   "understatement": "193/4",
+   "n_eff": "256/193",
+   "n_eff_limit": "4/3",
+   "predicted_naive_miscoverage": 0.8128
+  },
+  {
+   "n": 1,
+   "rho": "9/10",
+   "variance_of_mean": "4",
+   "naive_variance": "4",
+   "understatement": "1",
+   "n_eff": "1",
+   "n_eff_limit": "10/9",
+   "predicted_naive_miscoverage": 0.1
+  },
+  {
+   "n": 2,
+   "rho": "9/10",
+   "variance_of_mean": "19/5",
+   "naive_variance": "2",
+   "understatement": "19/10",
+   "n_eff": "20/19",
+   "n_eff_limit": "10/9",
+   "predicted_naive_miscoverage": 0.2327
+  },
+  {
+   "n": 3,
+   "rho": "9/10",
+   "variance_of_mean": "56/15",
+   "naive_variance": "4/3",
+   "understatement": "14/5",
+   "n_eff": "15/14",
+   "n_eff_limit": "10/9",
+   "predicted_naive_miscoverage": 0.3256
+  },
+  {
+   "n": 4,
+   "rho": "9/10",
+   "variance_of_mean": "37/10",
+   "naive_variance": "1",
+   "understatement": "37/10",
+   "n_eff": "40/37",
+   "n_eff_limit": "10/9",
+   "predicted_naive_miscoverage": 0.3924
+  },
+  {
+   "n": 8,
+   "rho": "9/10",
+   "variance_of_mean": "73/20",
+   "naive_variance": "1/2",
+   "understatement": "73/10",
+   "n_eff": "80/73",
+   "n_eff_limit": "10/9",
+   "predicted_naive_miscoverage": 0.5426
+  },
+  {
+   "n": 16,
+   "rho": "9/10",
+   "variance_of_mean": "29/8",
+   "naive_variance": "1/4",
+   "understatement": "29/2",
+   "n_eff": "32/29",
+   "n_eff_limit": "10/9",
+   "predicted_naive_miscoverage": 0.6657
+  },
+  {
+   "n": 32,
+   "rho": "9/10",
+   "variance_of_mean": "289/80",
+   "naive_variance": "1/8",
+   "understatement": "289/10",
+   "n_eff": "320/289",
+   "n_eff_limit": "10/9",
+   "predicted_naive_miscoverage": 0.7596
+  },
+  {
+   "n": 64,
+   "rho": "9/10",
+   "variance_of_mean": "577/160",
+   "naive_variance": "1/16",
+   "understatement": "577/10",
+   "n_eff": "640/577",
+   "n_eff_limit": "10/9",
+   "predicted_naive_miscoverage": 0.8286
+  }
+ ],
+ "cells_table": {
+  "count_n2": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 132,
+    "miscoverage": 0.165,
+    "predicted_miscoverage": 0.1792,
+    "false_per_task": 0.165,
+    "correct_per_task": 0.835,
+    "utility_per_task": 0.34,
+    "cost_per_task": 0.0,
+    "understatement": 1.5,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 82,
+    "miscoverage": 0.1025,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1025,
+    "correct_per_task": 0.8975,
+    "utility_per_task": 0.59,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "NOT_ADMITTED": 800
+    }
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 82,
+    "miscoverage": 0.1025,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1025,
+    "correct_per_task": 0.8975,
+    "utility_per_task": 0.59,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 82,
+    "miscoverage": 0.1025,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1025,
+    "correct_per_task": 0.8975,
+    "utility_per_task": 0.49,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "count_n4": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 243,
+    "miscoverage": 0.3038,
+    "predicted_miscoverage": 0.2982,
+    "false_per_task": 0.3038,
+    "correct_per_task": 0.6963,
+    "utility_per_task": -0.215,
+    "cost_per_task": 0.0,
+    "understatement": 2.5,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 74,
+    "miscoverage": 0.0925,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0925,
+    "correct_per_task": 0.9075,
+    "utility_per_task": 0.63,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "NOT_ADMITTED": 800
+    }
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 74,
+    "miscoverage": 0.0925,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0925,
+    "correct_per_task": 0.9075,
+    "utility_per_task": 0.63,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 78,
+    "miscoverage": 0.0975,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0975,
+    "correct_per_task": 0.9025,
+    "utility_per_task": 0.51,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "count_n8": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 358,
+    "miscoverage": 0.4475,
+    "predicted_miscoverage": 0.4381,
+    "false_per_task": 0.4475,
+    "correct_per_task": 0.5525,
+    "utility_per_task": -0.79,
+    "cost_per_task": 0.0,
+    "understatement": 4.5,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 75,
+    "miscoverage": 0.0938,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0938,
+    "correct_per_task": 0.9062,
+    "utility_per_task": 0.625,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "NOT_ADMITTED": 800
+    }
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 75,
+    "miscoverage": 0.0938,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0938,
+    "correct_per_task": 0.9062,
+    "utility_per_task": 0.625,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 85,
+    "miscoverage": 0.1062,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1062,
+    "correct_per_task": 0.8938,
+    "utility_per_task": 0.475,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "count_n16": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 448,
+    "miscoverage": 0.56,
+    "predicted_miscoverage": 0.5726,
+    "false_per_task": 0.56,
+    "correct_per_task": 0.44,
+    "utility_per_task": -1.24,
+    "cost_per_task": 0.0,
+    "understatement": 8.5,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 78,
+    "miscoverage": 0.0975,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0975,
+    "correct_per_task": 0.9025,
+    "utility_per_task": 0.61,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 34,
+    "miscoverage": 0.0425,
+    "predicted_miscoverage": 0.0419,
+    "false_per_task": 0.0425,
+    "correct_per_task": 0.9575,
+    "utility_per_task": 0.83,
+    "cost_per_task": 0.0,
+    "understatement": 0.6538,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 78,
+    "miscoverage": 0.0975,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0975,
+    "correct_per_task": 0.9025,
+    "utility_per_task": 0.61,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 80,
+    "miscoverage": 0.1,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1,
+    "correct_per_task": 0.9,
+    "utility_per_task": 0.5,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "count_n32": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 527,
+    "miscoverage": 0.6587,
+    "predicted_miscoverage": 0.6855,
+    "false_per_task": 0.6587,
+    "correct_per_task": 0.3412,
+    "utility_per_task": -1.635,
+    "cost_per_task": 0.0,
+    "understatement": 16.5,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 75,
+    "miscoverage": 0.0938,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0938,
+    "correct_per_task": 0.9062,
+    "utility_per_task": 0.625,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 28,
+    "miscoverage": 0.035,
+    "predicted_miscoverage": 0.0429,
+    "false_per_task": 0.035,
+    "correct_per_task": 0.965,
+    "utility_per_task": 0.86,
+    "cost_per_task": 0.0,
+    "understatement": 0.66,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 75,
+    "miscoverage": 0.0938,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0938,
+    "correct_per_task": 0.9062,
+    "utility_per_task": 0.625,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 69,
+    "miscoverage": 0.0862,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0862,
+    "correct_per_task": 0.9137,
+    "utility_per_task": 0.555,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "strength_rho0_1": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 83,
+    "miscoverage": 0.1037,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1037,
+    "correct_per_task": 0.8962,
+    "utility_per_task": 0.585,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 83,
+    "miscoverage": 0.1037,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1037,
+    "correct_per_task": 0.8962,
+    "utility_per_task": 0.585,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 0,
+    "miscoverage": 0.0,
+    "predicted_miscoverage": 0.0,
+    "false_per_task": 0.0,
+    "correct_per_task": 1.0,
+    "utility_per_task": 1.0,
+    "cost_per_task": 0.0,
+    "understatement": 0.0769,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 83,
+    "miscoverage": 0.1037,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1037,
+    "correct_per_task": 0.8962,
+    "utility_per_task": 0.585,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 87,
+    "miscoverage": 0.1087,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1087,
+    "correct_per_task": 0.8912,
+    "utility_per_task": 0.465,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "strength_rho1_8": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 264,
+    "miscoverage": 0.33,
+    "predicted_miscoverage": 0.332,
+    "false_per_task": 0.33,
+    "correct_per_task": 0.67,
+    "utility_per_task": -0.32,
+    "cost_per_task": 0.0,
+    "understatement": 2.875,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 75,
+    "miscoverage": 0.0938,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0938,
+    "correct_per_task": 0.9062,
+    "utility_per_task": 0.625,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 0,
+    "miscoverage": 0.0,
+    "predicted_miscoverage": 0.0005,
+    "false_per_task": 0.0,
+    "correct_per_task": 1.0,
+    "utility_per_task": 1.0,
+    "cost_per_task": 0.0,
+    "understatement": 0.2212,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 75,
+    "miscoverage": 0.0938,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0938,
+    "correct_per_task": 0.9062,
+    "utility_per_task": 0.625,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 83,
+    "miscoverage": 0.1037,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1037,
+    "correct_per_task": 0.8962,
+    "utility_per_task": 0.485,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "strength_rho1_4": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 358,
+    "miscoverage": 0.4475,
+    "predicted_miscoverage": 0.4504,
+    "false_per_task": 0.4475,
+    "correct_per_task": 0.5525,
+    "utility_per_task": -0.79,
+    "cost_per_task": 0.0,
+    "understatement": 4.75,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 77,
+    "miscoverage": 0.0963,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0963,
+    "correct_per_task": 0.9038,
+    "utility_per_task": 0.615,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 3,
+    "miscoverage": 0.0037,
+    "predicted_miscoverage": 0.0065,
+    "false_per_task": 0.0037,
+    "correct_per_task": 0.9962,
+    "utility_per_task": 0.985,
+    "cost_per_task": 0.0,
+    "understatement": 0.3654,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 77,
+    "miscoverage": 0.0963,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0963,
+    "correct_per_task": 0.9038,
+    "utility_per_task": 0.615,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 72,
+    "miscoverage": 0.09,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.09,
+    "correct_per_task": 0.91,
+    "utility_per_task": 0.54,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "strength_rho1_2": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 449,
+    "miscoverage": 0.5613,
+    "predicted_miscoverage": 0.5726,
+    "false_per_task": 0.5613,
+    "correct_per_task": 0.4387,
+    "utility_per_task": -1.245,
+    "cost_per_task": 0.0,
+    "understatement": 8.5,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 97,
+    "miscoverage": 0.1212,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1212,
+    "correct_per_task": 0.8788,
+    "utility_per_task": 0.515,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 41,
+    "miscoverage": 0.0512,
+    "predicted_miscoverage": 0.0419,
+    "false_per_task": 0.0512,
+    "correct_per_task": 0.9487,
+    "utility_per_task": 0.795,
+    "cost_per_task": 0.0,
+    "understatement": 0.6538,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 97,
+    "miscoverage": 0.1212,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1212,
+    "correct_per_task": 0.8788,
+    "utility_per_task": 0.515,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 81,
+    "miscoverage": 0.1013,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1013,
+    "correct_per_task": 0.8988,
+    "utility_per_task": 0.495,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "strength_rho3_4": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 503,
+    "miscoverage": 0.6288,
+    "predicted_miscoverage": 0.6384,
+    "false_per_task": 0.6288,
+    "correct_per_task": 0.3713,
+    "utility_per_task": -1.515,
+    "cost_per_task": 0.0,
+    "understatement": 12.25,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 76,
+    "miscoverage": 0.095,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.095,
+    "correct_per_task": 0.905,
+    "utility_per_task": 0.62,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 65,
+    "miscoverage": 0.0813,
+    "predicted_miscoverage": 0.0901,
+    "false_per_task": 0.0813,
+    "correct_per_task": 0.9187,
+    "utility_per_task": 0.675,
+    "cost_per_task": 0.0,
+    "understatement": 0.9423,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 76,
+    "miscoverage": 0.095,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.095,
+    "correct_per_task": 0.905,
+    "utility_per_task": 0.62,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 70,
+    "miscoverage": 0.0875,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0875,
+    "correct_per_task": 0.9125,
+    "utility_per_task": 0.55,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "declared_0_1_true_1_2": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 455,
+    "miscoverage": 0.5687,
+    "predicted_miscoverage": 0.5726,
+    "false_per_task": 0.5687,
+    "correct_per_task": 0.4313,
+    "utility_per_task": -1.275,
+    "cost_per_task": 0.0,
+    "understatement": 8.5,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 455,
+    "miscoverage": 0.5687,
+    "predicted_miscoverage": 0.5726,
+    "false_per_task": 0.5687,
+    "correct_per_task": 0.4313,
+    "utility_per_task": -1.275,
+    "cost_per_task": 0.0,
+    "understatement": 8.5,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 34,
+    "miscoverage": 0.0425,
+    "predicted_miscoverage": 0.0419,
+    "false_per_task": 0.0425,
+    "correct_per_task": 0.9575,
+    "utility_per_task": 0.83,
+    "cost_per_task": 0.0,
+    "understatement": 0.6538,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 455,
+    "miscoverage": 0.5687,
+    "predicted_miscoverage": 0.5726,
+    "false_per_task": 0.5687,
+    "correct_per_task": 0.4313,
+    "utility_per_task": -1.275,
+    "cost_per_task": 0.0,
+    "understatement": 8.5,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 80,
+    "miscoverage": 0.1,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1,
+    "correct_per_task": 0.9,
+    "utility_per_task": 0.5,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "declared_1_8_true_1_2": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 462,
+    "miscoverage": 0.5775,
+    "predicted_miscoverage": 0.5726,
+    "false_per_task": 0.5775,
+    "correct_per_task": 0.4225,
+    "utility_per_task": -1.31,
+    "cost_per_task": 0.0,
+    "understatement": 8.5,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 278,
+    "miscoverage": 0.3475,
+    "predicted_miscoverage": 0.3387,
+    "false_per_task": 0.3475,
+    "correct_per_task": 0.6525,
+    "utility_per_task": -0.39,
+    "cost_per_task": 0.0,
+    "understatement": 2.9565,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 39,
+    "miscoverage": 0.0488,
+    "predicted_miscoverage": 0.0419,
+    "false_per_task": 0.0488,
+    "correct_per_task": 0.9513,
+    "utility_per_task": 0.805,
+    "cost_per_task": 0.0,
+    "understatement": 0.6538,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 278,
+    "miscoverage": 0.3475,
+    "predicted_miscoverage": 0.3387,
+    "false_per_task": 0.3475,
+    "correct_per_task": 0.6525,
+    "utility_per_task": -0.39,
+    "cost_per_task": 0.0,
+    "understatement": 2.9565,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 65,
+    "miscoverage": 0.0813,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0813,
+    "correct_per_task": 0.9187,
+    "utility_per_task": 0.575,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "declared_1_4_true_1_2": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 460,
+    "miscoverage": 0.575,
+    "predicted_miscoverage": 0.5726,
+    "false_per_task": 0.575,
+    "correct_per_task": 0.425,
+    "utility_per_task": -1.3,
+    "cost_per_task": 0.0,
+    "understatement": 8.5,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 158,
+    "miscoverage": 0.1975,
+    "predicted_miscoverage": 0.2188,
+    "false_per_task": 0.1975,
+    "correct_per_task": 0.8025,
+    "utility_per_task": 0.21,
+    "cost_per_task": 0.0,
+    "understatement": 1.7895,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 27,
+    "miscoverage": 0.0338,
+    "predicted_miscoverage": 0.0419,
+    "false_per_task": 0.0338,
+    "correct_per_task": 0.9663,
+    "utility_per_task": 0.865,
+    "cost_per_task": 0.0,
+    "understatement": 0.6538,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 158,
+    "miscoverage": 0.1975,
+    "predicted_miscoverage": 0.2188,
+    "false_per_task": 0.1975,
+    "correct_per_task": 0.8025,
+    "utility_per_task": 0.21,
+    "cost_per_task": 0.0,
+    "understatement": 1.7895,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 78,
+    "miscoverage": 0.0975,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0975,
+    "correct_per_task": 0.9025,
+    "utility_per_task": 0.51,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "declared_3_4_true_1_2": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 466,
+    "miscoverage": 0.5825,
+    "predicted_miscoverage": 0.5726,
+    "false_per_task": 0.5825,
+    "correct_per_task": 0.4175,
+    "utility_per_task": -1.33,
+    "cost_per_task": 0.0,
+    "understatement": 8.5,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 32,
+    "miscoverage": 0.04,
+    "predicted_miscoverage": 0.0483,
+    "false_per_task": 0.04,
+    "correct_per_task": 0.96,
+    "utility_per_task": 0.84,
+    "cost_per_task": 0.0,
+    "understatement": 0.6939,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 27,
+    "miscoverage": 0.0338,
+    "predicted_miscoverage": 0.0419,
+    "false_per_task": 0.0338,
+    "correct_per_task": 0.9663,
+    "utility_per_task": 0.865,
+    "cost_per_task": 0.0,
+    "understatement": 0.6538,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 32,
+    "miscoverage": 0.04,
+    "predicted_miscoverage": 0.0483,
+    "false_per_task": 0.04,
+    "correct_per_task": 0.96,
+    "utility_per_task": 0.84,
+    "cost_per_task": 0.0,
+    "understatement": 0.6939,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 75,
+    "miscoverage": 0.0938,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0938,
+    "correct_per_task": 0.9062,
+    "utility_per_task": 0.525,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "tolerance_u3_2": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 458,
+    "miscoverage": 0.5725,
+    "predicted_miscoverage": 0.5726,
+    "false_per_task": 0.5725,
+    "correct_per_task": 0.4275,
+    "utility_per_task": -1.29,
+    "cost_per_task": 0.0,
+    "understatement": 8.5,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "NOT_ADMITTED": 800
+    }
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "NOT_ADMITTED": 800
+    }
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "NOT_ADMITTED": 800
+    }
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 94,
+    "miscoverage": 0.1175,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1175,
+    "correct_per_task": 0.8825,
+    "utility_per_task": 0.28,
+    "cost_per_task": 0.25,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "tolerance_u6_1": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 429,
+    "miscoverage": 0.5363,
+    "predicted_miscoverage": 0.5726,
+    "false_per_task": 0.5363,
+    "correct_per_task": 0.4637,
+    "utility_per_task": -1.145,
+    "cost_per_task": 0.0,
+    "understatement": 8.5,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 78,
+    "miscoverage": 0.0975,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0975,
+    "correct_per_task": 0.9025,
+    "utility_per_task": 0.61,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 25,
+    "miscoverage": 0.0312,
+    "predicted_miscoverage": 0.0419,
+    "false_per_task": 0.0312,
+    "correct_per_task": 0.9688,
+    "utility_per_task": 0.875,
+    "cost_per_task": 0.0,
+    "understatement": 0.6538,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 0,
+    "miscoverage": 0.0,
+    "predicted_miscoverage": 0.0001,
+    "false_per_task": 0.0,
+    "correct_per_task": 1.0,
+    "utility_per_task": 1.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 78,
+    "miscoverage": 0.0975,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0975,
+    "correct_per_task": 0.9025,
+    "utility_per_task": 0.61,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 77,
+    "miscoverage": 0.0963,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0963,
+    "correct_per_task": 0.9038,
+    "utility_per_task": 0.565,
+    "cost_per_task": 0.05,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "groups2_between0_1": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 155,
+    "miscoverage": 0.1938,
+    "predicted_miscoverage": 0.2137,
+    "false_per_task": 0.1938,
+    "correct_per_task": 0.8063,
+    "utility_per_task": 0.225,
+    "cost_per_task": 0.0,
+    "understatement": 1.75,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 78,
+    "miscoverage": 0.0975,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0975,
+    "correct_per_task": 0.9025,
+    "utility_per_task": 0.61,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 4,
+    "miscoverage": 0.005,
+    "predicted_miscoverage": 0.0054,
+    "false_per_task": 0.005,
+    "correct_per_task": 0.995,
+    "utility_per_task": 0.98,
+    "cost_per_task": 0.0,
+    "understatement": 0.35,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 78,
+    "miscoverage": 0.0975,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0975,
+    "correct_per_task": 0.9025,
+    "utility_per_task": 0.61,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 74,
+    "miscoverage": 0.0925,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0925,
+    "correct_per_task": 0.9075,
+    "utility_per_task": 0.53,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "groups2_between1_8": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 194,
+    "miscoverage": 0.2425,
+    "predicted_miscoverage": 0.2728,
+    "false_per_task": 0.2425,
+    "correct_per_task": 0.7575,
+    "utility_per_task": 0.03,
+    "cost_per_task": 0.0,
+    "understatement": 2.25,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 104,
+    "miscoverage": 0.13,
+    "predicted_miscoverage": 0.1468,
+    "false_per_task": 0.13,
+    "correct_per_task": 0.87,
+    "utility_per_task": 0.48,
+    "cost_per_task": 0.0,
+    "understatement": 1.2857,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 11,
+    "miscoverage": 0.0138,
+    "predicted_miscoverage": 0.0142,
+    "false_per_task": 0.0138,
+    "correct_per_task": 0.9862,
+    "utility_per_task": 0.945,
+    "cost_per_task": 0.0,
+    "understatement": 0.45,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 104,
+    "miscoverage": 0.13,
+    "predicted_miscoverage": 0.1468,
+    "false_per_task": 0.13,
+    "correct_per_task": 0.87,
+    "utility_per_task": 0.48,
+    "cost_per_task": 0.0,
+    "understatement": 1.2857,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 73,
+    "miscoverage": 0.0912,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0912,
+    "correct_per_task": 0.9087,
+    "utility_per_task": 0.535,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "groups4_between0_1": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 159,
+    "miscoverage": 0.1988,
+    "predicted_miscoverage": 0.2137,
+    "false_per_task": 0.1988,
+    "correct_per_task": 0.8013,
+    "utility_per_task": 0.205,
+    "cost_per_task": 0.0,
+    "understatement": 1.75,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 81,
+    "miscoverage": 0.1013,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1013,
+    "correct_per_task": 0.8988,
+    "utility_per_task": 0.595,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 0,
+    "miscoverage": 0.0,
+    "predicted_miscoverage": 0.0002,
+    "false_per_task": 0.0,
+    "correct_per_task": 1.0,
+    "utility_per_task": 1.0,
+    "cost_per_task": 0.0,
+    "understatement": 0.1944,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 0,
+    "miscoverage": 0.0,
+    "predicted_miscoverage": 0.0,
+    "false_per_task": 0.0,
+    "correct_per_task": 1.0,
+    "utility_per_task": 1.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 81,
+    "miscoverage": 0.1013,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1013,
+    "correct_per_task": 0.8988,
+    "utility_per_task": 0.595,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 81,
+    "miscoverage": 0.1013,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1013,
+    "correct_per_task": 0.8988,
+    "utility_per_task": 0.495,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "groups4_between1_8": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 299,
+    "miscoverage": 0.3738,
+    "predicted_miscoverage": 0.3615,
+    "false_per_task": 0.3738,
+    "correct_per_task": 0.6262,
+    "utility_per_task": -0.495,
+    "cost_per_task": 0.0,
+    "understatement": 3.25,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 180,
+    "miscoverage": 0.225,
+    "predicted_miscoverage": 0.2274,
+    "false_per_task": 0.225,
+    "correct_per_task": 0.775,
+    "utility_per_task": 0.1,
+    "cost_per_task": 0.0,
+    "understatement": 1.8571,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 4,
+    "miscoverage": 0.005,
+    "predicted_miscoverage": 0.0062,
+    "false_per_task": 0.005,
+    "correct_per_task": 0.995,
+    "utility_per_task": 0.98,
+    "cost_per_task": 0.0,
+    "understatement": 0.3611,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 0,
+    "miscoverage": 0.0,
+    "predicted_miscoverage": 0.0016,
+    "false_per_task": 0.0,
+    "correct_per_task": 1.0,
+    "utility_per_task": 1.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 180,
+    "miscoverage": 0.225,
+    "predicted_miscoverage": 0.2274,
+    "false_per_task": 0.225,
+    "correct_per_task": 0.775,
+    "utility_per_task": 0.1,
+    "cost_per_task": 0.0,
+    "understatement": 1.8571,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 72,
+    "miscoverage": 0.09,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.09,
+    "correct_per_task": 0.91,
+    "utility_per_task": 0.54,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "groups8_between0_1": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 168,
+    "miscoverage": 0.21,
+    "predicted_miscoverage": 0.2137,
+    "false_per_task": 0.21,
+    "correct_per_task": 0.79,
+    "utility_per_task": 0.16,
+    "cost_per_task": 0.0,
+    "understatement": 1.75,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 74,
+    "miscoverage": 0.0925,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0925,
+    "correct_per_task": 0.9075,
+    "utility_per_task": 0.63,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 0,
+    "miscoverage": 0.0,
+    "predicted_miscoverage": 0.0,
+    "false_per_task": 0.0,
+    "correct_per_task": 1.0,
+    "utility_per_task": 1.0,
+    "cost_per_task": 0.0,
+    "understatement": 0.1029,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 0,
+    "miscoverage": 0.0,
+    "predicted_miscoverage": 0.0,
+    "false_per_task": 0.0,
+    "correct_per_task": 1.0,
+    "utility_per_task": 1.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 74,
+    "miscoverage": 0.0925,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0925,
+    "correct_per_task": 0.9075,
+    "utility_per_task": 0.63,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 74,
+    "miscoverage": 0.0925,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0925,
+    "correct_per_task": 0.9075,
+    "utility_per_task": 0.53,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "groups8_between1_8": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 361,
+    "miscoverage": 0.4512,
+    "predicted_miscoverage": 0.4728,
+    "false_per_task": 0.4512,
+    "correct_per_task": 0.5487,
+    "utility_per_task": -0.805,
+    "cost_per_task": 0.0,
+    "understatement": 5.25,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 257,
+    "miscoverage": 0.3212,
+    "predicted_miscoverage": 0.3422,
+    "false_per_task": 0.3212,
+    "correct_per_task": 0.6787,
+    "utility_per_task": -0.285,
+    "cost_per_task": 0.0,
+    "understatement": 3.0,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 3,
+    "miscoverage": 0.0037,
+    "predicted_miscoverage": 0.0031,
+    "false_per_task": 0.0037,
+    "correct_per_task": 0.9962,
+    "utility_per_task": 0.985,
+    "cost_per_task": 0.0,
+    "understatement": 0.3088,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 11,
+    "miscoverage": 0.0138,
+    "predicted_miscoverage": 0.0128,
+    "false_per_task": 0.0138,
+    "correct_per_task": 0.9862,
+    "utility_per_task": 0.945,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 257,
+    "miscoverage": 0.3212,
+    "predicted_miscoverage": 0.3422,
+    "false_per_task": 0.3212,
+    "correct_per_task": 0.6787,
+    "utility_per_task": -0.285,
+    "cost_per_task": 0.0,
+    "understatement": 3.0,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 81,
+    "miscoverage": 0.1013,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1013,
+    "correct_per_task": 0.8988,
+    "utility_per_task": 0.495,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "bias0": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 247,
+    "miscoverage": 0.3088,
+    "predicted_miscoverage": 0.3212,
+    "false_per_task": 0.3088,
+    "correct_per_task": 0.6913,
+    "utility_per_task": -0.235,
+    "cost_per_task": 0.0,
+    "understatement": 2.75,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 68,
+    "miscoverage": 0.085,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.085,
+    "correct_per_task": 0.915,
+    "utility_per_task": 0.66,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 2,
+    "miscoverage": 0.0025,
+    "predicted_miscoverage": 0.0029,
+    "false_per_task": 0.0025,
+    "correct_per_task": 0.9975,
+    "utility_per_task": 0.99,
+    "cost_per_task": 0.0,
+    "understatement": 0.3056,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 68,
+    "miscoverage": 0.085,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.085,
+    "correct_per_task": 0.915,
+    "utility_per_task": 0.66,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 79,
+    "miscoverage": 0.0988,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0988,
+    "correct_per_task": 0.9012,
+    "utility_per_task": 0.505,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "bias1": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 461,
+    "miscoverage": 0.5763,
+    "predicted_miscoverage": 0.5987,
+    "false_per_task": 0.5763,
+    "correct_per_task": 0.4238,
+    "utility_per_task": -1.305,
+    "cost_per_task": 0.0,
+    "understatement": 2.75,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 257,
+    "miscoverage": 0.3212,
+    "predicted_miscoverage": 0.3325,
+    "false_per_task": 0.3212,
+    "correct_per_task": 0.6787,
+    "utility_per_task": -0.285,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 30,
+    "miscoverage": 0.0375,
+    "predicted_miscoverage": 0.0384,
+    "false_per_task": 0.0375,
+    "correct_per_task": 0.9625,
+    "utility_per_task": 0.85,
+    "cost_per_task": 0.0,
+    "understatement": 0.3056,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 257,
+    "miscoverage": 0.3212,
+    "predicted_miscoverage": 0.3325,
+    "false_per_task": 0.3212,
+    "correct_per_task": 0.6787,
+    "utility_per_task": -0.285,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 85,
+    "miscoverage": 0.1062,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1062,
+    "correct_per_task": 0.8938,
+    "utility_per_task": 0.475,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "bias2": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 739,
+    "miscoverage": 0.9237,
+    "predicted_miscoverage": 0.9225,
+    "false_per_task": 0.9237,
+    "correct_per_task": 0.0762,
+    "utility_per_task": -2.695,
+    "cost_per_task": 0.0,
+    "understatement": 2.75,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 632,
+    "miscoverage": 0.79,
+    "predicted_miscoverage": 0.7785,
+    "false_per_task": 0.79,
+    "correct_per_task": 0.21,
+    "utility_per_task": -2.16,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 216,
+    "miscoverage": 0.27,
+    "predicted_miscoverage": 0.2864,
+    "false_per_task": 0.27,
+    "correct_per_task": 0.73,
+    "utility_per_task": -0.08,
+    "cost_per_task": 0.0,
+    "understatement": 0.3056,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 632,
+    "miscoverage": 0.79,
+    "predicted_miscoverage": 0.7785,
+    "false_per_task": 0.79,
+    "correct_per_task": 0.21,
+    "utility_per_task": -2.16,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 69,
+    "miscoverage": 0.0862,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0862,
+    "correct_per_task": 0.9137,
+    "utility_per_task": 0.555,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "bias4": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 800,
+    "miscoverage": 1.0,
+    "predicted_miscoverage": 0.9999,
+    "false_per_task": 1.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": -3.0,
+    "cost_per_task": 0.0,
+    "understatement": 2.75,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 799,
+    "miscoverage": 0.9988,
+    "predicted_miscoverage": 0.9993,
+    "false_per_task": 0.9988,
+    "correct_per_task": 0.0013,
+    "utility_per_task": -2.995,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 767,
+    "miscoverage": 0.9587,
+    "predicted_miscoverage": 0.9677,
+    "false_per_task": 0.9587,
+    "correct_per_task": 0.0413,
+    "utility_per_task": -2.835,
+    "cost_per_task": 0.0,
+    "understatement": 0.3056,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 799,
+    "miscoverage": 0.9988,
+    "predicted_miscoverage": 0.9993,
+    "false_per_task": 0.9988,
+    "correct_per_task": 0.0013,
+    "utility_per_task": -2.995,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 87,
+    "miscoverage": 0.1087,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1087,
+    "correct_per_task": 0.8912,
+    "utility_per_task": 0.465,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "beyond_bound": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 557,
+    "miscoverage": 0.6963,
+    "predicted_miscoverage": 0.6657,
+    "false_per_task": 0.6963,
+    "correct_per_task": 0.3038,
+    "utility_per_task": -1.785,
+    "cost_per_task": 0.0,
+    "understatement": 14.5,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 288,
+    "miscoverage": 0.36,
+    "predicted_miscoverage": 0.3464,
+    "false_per_task": 0.36,
+    "correct_per_task": 0.64,
+    "utility_per_task": -0.44,
+    "cost_per_task": 0.0,
+    "understatement": 3.0526,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 152,
+    "miscoverage": 0.19,
+    "predicted_miscoverage": 0.195,
+    "false_per_task": 0.19,
+    "correct_per_task": 0.81,
+    "utility_per_task": 0.24,
+    "cost_per_task": 0.0,
+    "understatement": 1.6111,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 288,
+    "miscoverage": 0.36,
+    "predicted_miscoverage": 0.3464,
+    "false_per_task": 0.36,
+    "correct_per_task": 0.64,
+    "utility_per_task": -0.44,
+    "cost_per_task": 0.0,
+    "understatement": 3.0526,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 88,
+    "miscoverage": 0.11,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.11,
+    "correct_per_task": 0.89,
+    "utility_per_task": 0.46,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "unsupported": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 460,
+    "miscoverage": 0.575,
+    "predicted_miscoverage": 0.5726,
+    "false_per_task": 0.575,
+    "correct_per_task": 0.425,
+    "utility_per_task": -1.3,
+    "cost_per_task": 0.0,
+    "understatement": 8.5,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 92,
+    "miscoverage": 0.115,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.115,
+    "correct_per_task": 0.885,
+    "utility_per_task": 0.54,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 38,
+    "miscoverage": 0.0475,
+    "predicted_miscoverage": 0.0419,
+    "false_per_task": 0.0475,
+    "correct_per_task": 0.9525,
+    "utility_per_task": 0.81,
+    "cost_per_task": 0.0,
+    "understatement": 0.6538,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "UNSUPPORTED_COVARIANCE_DECLARATION": 800
+    }
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 78,
+    "miscoverage": 0.0975,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.0975,
+    "correct_per_task": 0.9025,
+    "utility_per_task": 0.51,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  },
+  "stressor": {
+   "naive": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 455,
+    "miscoverage": 0.5687,
+    "predicted_miscoverage": 0.5726,
+    "false_per_task": 0.5687,
+    "correct_per_task": 0.4313,
+    "utility_per_task": -1.275,
+    "cost_per_task": 0.0,
+    "understatement": 8.5,
+    "declaration_holds": 0,
+    "reasons": {}
+   },
+   "declared": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 82,
+    "miscoverage": 0.1025,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1025,
+    "correct_per_task": 0.8975,
+    "utility_per_task": 0.59,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "bounded": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 34,
+    "miscoverage": 0.0425,
+    "predicted_miscoverage": 0.0419,
+    "false_per_task": 0.0425,
+    "correct_per_task": 0.9575,
+    "utility_per_task": 0.83,
+    "cost_per_task": 0.0,
+    "understatement": 0.6538,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "family": {
+    "tasks": 800,
+    "commits": 0,
+    "misses": 0,
+    "miscoverage": null,
+    "predicted_miscoverage": null,
+    "false_per_task": 0.0,
+    "correct_per_task": 0.0,
+    "utility_per_task": 0.0,
+    "cost_per_task": 0.0,
+    "understatement": null,
+    "declaration_holds": 0,
+    "reasons": {
+     "INSUFFICIENT_EVIDENCE": 800
+    }
+   },
+   "abstain_unsupported": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 82,
+    "miscoverage": 0.1025,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.1025,
+    "correct_per_task": 0.8975,
+    "utility_per_task": 0.59,
+    "cost_per_task": 0.0,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   },
+   "acquire": {
+    "tasks": 800,
+    "commits": 800,
+    "misses": 88,
+    "miscoverage": 0.11,
+    "predicted_miscoverage": 0.1,
+    "false_per_task": 0.11,
+    "correct_per_task": 0.89,
+    "utility_per_task": 0.46,
+    "cost_per_task": 0.1,
+    "understatement": 1.0,
+    "declaration_holds": 800,
+    "reasons": {}
+   }
+  }
+ },
+ "md_table": {
+  "2": {
+   "fixtures": 120,
+   "near_singular": 20,
+   "targets_identifiable": 328,
+   "targets_unidentifiable": 240,
+   "float_woodbury_accepted": 723,
+   "float_woodbury_refused": 53,
+   "float_backend": {
+    "agree": 554,
+    "unresolved": 0,
+    "contradicted": 0,
+    "value_beyond_1e-6": 0
+   },
+   "blue_rank": {
+    "2": 119
+   },
+   "score_rank": {
+    "2": 119
+   },
+   "coverage": {
+    "joint": {
+     "tasks": 500,
+     "misses": 54,
+     "miscoverage": 0.108,
+     "mean_radius": 1.9333
+    },
+    "block_diagonal": {
+     "tasks": 500,
+     "misses": 134,
+     "miscoverage": 0.268,
+     "mean_radius": 1.3083
+    },
+    "diagonal": {
+     "tasks": 500,
+     "misses": 306,
+     "miscoverage": 0.612,
+     "mean_radius": 0.5809
+    }
+   }
+  },
+  "4": {
+   "fixtures": 120,
+   "near_singular": 20,
+   "targets_identifiable": 359,
+   "targets_unidentifiable": 240,
+   "float_woodbury_accepted": 722,
+   "float_woodbury_refused": 52,
+   "float_backend": {
+    "agree": 599,
+    "unresolved": 0,
+    "contradicted": 0,
+    "value_beyond_1e-6": 0
+   },
+   "blue_rank": {
+    "2": 120
+   },
+   "score_rank": {
+    "4": 61,
+    "6": 58,
+    "5": 1
+   },
+   "coverage": {
+    "joint": {
+     "tasks": 500,
+     "misses": 54,
+     "miscoverage": 0.108,
+     "mean_radius": 1.9668
+    },
+    "block_diagonal": {
+     "tasks": 500,
+     "misses": 124,
+     "miscoverage": 0.248,
+     "mean_radius": 1.3604
+    },
+    "diagonal": {
+     "tasks": 500,
+     "misses": 300,
+     "miscoverage": 0.6,
+     "mean_radius": 0.6585
+    }
+   }
+  },
+  "8": {
+   "fixtures": 120,
+   "near_singular": 20,
+   "targets_identifiable": 360,
+   "targets_unidentifiable": 240,
+   "float_woodbury_accepted": 734,
+   "float_woodbury_refused": 47,
+   "float_backend": {
+    "agree": 600,
+    "unresolved": 0,
+    "contradicted": 0,
+    "value_beyond_1e-6": 0
+   },
+   "blue_rank": {
+    "2": 120
+   },
+   "score_rank": {
+    "12": 43,
+    "7": 2,
+    "14": 12,
+    "9": 10,
+    "10": 19,
+    "11": 22,
+    "13": 12
+   },
+   "coverage": {
+    "joint": {
+     "tasks": 500,
+     "misses": 50,
+     "miscoverage": 0.1,
+     "mean_radius": 2.1646
+    },
+    "block_diagonal": {
+     "tasks": 500,
+     "misses": 114,
+     "miscoverage": 0.228,
+     "mean_radius": 1.6658
+    },
+    "diagonal": {
+     "tasks": 500,
+     "misses": 241,
+     "miscoverage": 0.482,
+     "mean_radius": 0.9817
+    }
+   }
+  }
+ },
+ "timing": {
+  "wall_seconds": 280.6,
+  "scalar_seconds_by_cell": {
+   "count_n2": 4.1,
+   "count_n4": 6.0,
+   "count_n8": 10.0,
+   "count_n16": 34.0,
+   "count_n32": 198.4,
+   "strength_rho0_1": 24.3,
+   "strength_rho1_8": 34.3,
+   "strength_rho1_4": 34.2,
+   "strength_rho1_2": 34.0,
+   "strength_rho3_4": 34.2,
+   "declared_0_1_true_1_2": 24.7,
+   "declared_1_8_true_1_2": 34.1,
+   "declared_1_4_true_1_2": 33.8,
+   "declared_3_4_true_1_2": 34.3,
+   "tolerance_u3_2": 35.8,
+   "tolerance_u6_1": 42.0,
+   "groups2_between0_1": 8.4,
+   "groups2_between1_8": 8.2,
+   "groups4_between0_1": 20.5,
+   "groups4_between1_8": 20.0,
+   "groups8_between0_1": 64.0,
+   "groups8_between1_8": 65.3,
+   "bias0": 20.0,
+   "bias1": 20.4,
+   "bias2": 20.0,
+   "bias4": 20.1,
+   "beyond_bound": 34.6,
+   "unsupported": 28.0,
+   "stressor": 34.2
+  }
+ },
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpus": 4,
+  "git_head": null
+ }
+}

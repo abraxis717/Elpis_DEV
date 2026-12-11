@@ -135,6 +135,14 @@ class Multidimensional(unittest.TestCase):
         with self.assertRaises(ValueError):
             md_fixture(1000, 1, 0)
 
+    def test_fixtures_carry_two_identifiable_targets(self):
+        """Post-qualification repair (R11C CM6): the shared-representation obligation needs two identifiable
+        targets, so a fixture never has fewer."""
+        for seed in DEV:
+            for d in MD_DIMS:
+                for index in range(8):
+                    self.assertGreaterEqual(len(md_fixture(seed, d, index).identifiable), 2, (seed, d, index))
+
     def test_c23_fixtures_replay(self):
         self.assertEqual(md_fixture(1001, 4, 2), md_fixture(1001, 4, 2))
         self.assertEqual(md_coverage_task(1001, 4, 2), md_coverage_task(1001, 4, 2))

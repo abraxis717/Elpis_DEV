@@ -1,0 +1,199 @@
+{
+  "PHASE": "R11C_CORRELATED_EVIDENCE_AND_MULTIDIMENSIONAL_IDENTIFIABILITY",
+  "BASE_COMMIT": "b6bb925b19cd5ddb5543112bdc7b6f72440982f0",
+  "DEV_BRANCH": "research/ralph-bunnynet-r11",
+  "IMPLEMENTATION_COMMIT": "263428f",
+  "DISPOSITION": "BOUNDED_CORRELATION_STRESS_MIXED_RESULTS_CM6_CE7_FAILED",
+  "DISPOSITION_NOTE": "12 of 14 preregistered hypotheses held on the held-out seeds 1900-1919. Two failed and are reported as failures. CM6 (mechanical): one of 360 multidimensional fixtures had one identifiable target, so its shared-representation obligation, which needs two, was not evaluated; every evaluated obligation held on all 360 fixtures, and the fixture generator was repaired and checked post hoc on a fresh bank (seeds 1920-1939, 360 of 360), which does not change the R11C result. CE7 (empirical): misses were 0.0030 [0.0008, 0.0053] per commitment fewer than the exact Gaussian prediction, a diffuse conservative deviation with no mechanism found. Stressor adequacy (CE1) held: naive independence missed 0.569 against alpha 0.10, which repairs the adequacy failure of R10F's G1 as a test. It does not make any procedure robust to correlation: coverage held only under a correct covariance declaration, a bound that held without shared bias, or independent unbiased calibration, and shared bias defeated every approach that answers from the correlated readings.",
+  "MECHANICAL_ADMISSION": "boundary checks pass (573 runner tests, 1,264-test regression, 498/498 pins, four Tower smokes, research/pytorch unchanged); preregistered mechanical hypotheses CM1-CM5 and CM7 PASS, CM6 FAIL on one unevaluated obligation (no exactness violation observed)",
+  "SCIENTIFIC_ADMISSION": "mixed: the correlated-evidence failure is now observable and measured, and the conditions under which each approach keeps coverage are mapped; no approach is robust to correlation without a correct declaration, a valid bound or independent calibration; CE7 failed",
+  "ACTIVE_SOURCE_CHANGES": {
+    "added": [
+      "src/ralph/correlation.py",
+      "src/ralph/integration/correlation_bench.py",
+      "qualification/r11c_correlation_matrix.py",
+      "qualification/r11c_posthoc_md_repair.py"
+    ],
+    "modified_after_evaluation": [
+      "src/ralph/integration/correlation_bench.py: md_fixture adds identifiable targets from a separate random stream when fewer than two exist (post hoc; 359 of the 360 evaluation fixtures are bit-identical)"
+    ],
+    "modified": [],
+    "documentation": [
+      "docs/R11.md (R11C section)",
+      "BUNNYNET.md (R11C row)",
+      "docs/receipts/r11c_correlation_matrix.json",
+      "docs/receipts/r11c_correlation_matrix.md",
+      "docs/receipts/r11c_posthoc_md_repair.json",
+      "docs/receipts/receipt_r11c.json"
+    ],
+    "research_pytorch_modified": false
+  },
+  "FROZEN_SOURCE_PINS": {
+    "research/PYTORCH_RALPH_SHA256.txt": "498/498 verified, mismatched=[]",
+    "ralph_verify_regression_pins_before_equal_after": true,
+    "frozen_manifest_entries": 281
+  },
+  "NEW_TESTS": {
+    "controller/test_r11c_correlation": 17,
+    "integration/test_r11c_correlation_bench": 13,
+    "total": 30,
+    "note": "one integration test (two identifiable targets per fixture) was added with the post-hoc repair"
+  },
+  "TESTS_PASSED": {
+    "bunnynet": 218,
+    "controller": 162,
+    "integration": 193,
+    "integration_skipped": 0,
+    "runner_total": 573,
+    "ralph_verify_regression": 1264,
+    "ralph_verify_regression_status": "PASS_BOUNDED_REGRESSION",
+    "tower_smokes": {
+      "smoke_r3": "PASS",
+      "smoke_r4": "PASS",
+      "smoke_r5": "PASS",
+      "smoke_r72_port": "PASS"
+    }
+  },
+  "TESTS_FAILED": [],
+  "R10_REGRESSION": "every R9, R10, R11A and R11B test passes unchanged (543 of 543 before the 30 new tests); no pre-existing source file was modified",
+  "DIRECT_DISPATCH": "NOT_IN_R11C_SCOPE (R11A; unchanged)",
+  "DECLARATION_AUTHORITY": "NOT_IN_R11C_SCOPE (R11B; unchanged). R11C's abstain_unsupported reads only whether the cell's declaration carries a calibration record",
+  "MODEL_SCOPE_SUPPORT": "NOT_IN_R11C_SCOPE (R11B; unchanged)",
+  "CORRELATED_EVIDENCE_STRESS": "29 preregistered scalar cells, six approaches on the same truth-free views, Gaussian coverage k 1.645 at alpha 1/10. Stressor (n 16, rho 1/2, u 3): naive miscoverage 0.569 [0.539, 0.598], analytic 0.573. Naive miscoverage grows with the observation count at rho 1/2 (0.165, 0.304, 0.448, 0.560, 0.659 for n 2-32). Correct declarations 0.099; misdeclared rho 0/1/8/1/4 against 1/2: 0.569/0.348/0.198; between-group independence misdeclared 0.321; bounded 0.025 within its bound, 0.190 beyond it, abstains where its variance misses the tolerance; shared bias 2/4: every approach answering from the readings 0.270-1.000; acquire (independent anchors, cost 1/20 each) 0.081-0.117 in every cell at 0.10-0.25 per task; the Chebyshev model family answered in 5 of 29 cells and its slack absorbed a scope violation (0.014). Analytic grid exact (CM1); bound dominance criterion exact (CM2); singular limit refused and kept separate (CM3).",
+  "MULTIDIMENSIONAL_INFERENCE": "360 fixtures at d 2/4/8 (60 near-singular): batch equality, exact identifiability against the rank criterion (1,047 identifiable, 720 unidentifiable targets, every witness verified), exact and refused revocation, refused cross-partition correlation, revision equal to the X L route, refused extra direction, forward-only extension, commuting competing models, low-rank Woodbury equal to the general solve, all on 360 of 360; shared-representation witnesses (BLUE span feasible at rank 2, lower rank rejected, rank one infeasible certified, score-span competitor up to 14 rows) on 359 (CM6 FAIL, see note). d-dimensional coverage with a factor shared across blocks: block-diagonal 0.228-0.268, diagonal 0.482-0.612, joint 0.100-0.108.",
+  "OUTCOME_CONDITIONED_DELIBERATION": "NOT_IN_R11C_SCOPE (R11D)",
+  "PLANNER_INCREMENTAL_UTILITY": "NOT_IN_R11C_SCOPE (R11D)",
+  "PLANNER_COST": "NOT_IN_R11C_SCOPE (no planner in R11C); anchor acquisition cost 1/20 per anchor, 0.10-0.25 per task",
+  "REFERENCE_BACKED_EVIDENCE": "NOT_IN_R11C_SCOPE (R11E); every R11C result is synthetic",
+  "LATENT_STATE_SUFFICIENCY": "NOT_IN_R11C_SCOPE (R11F)",
+  "LATENT_ACTION_CONTRACT": "NOT_IN_R11C_SCOPE (R11F)",
+  "TOWER_SOURCE_UNCHANGED": {
+    "research_pytorch_diff_vs_base_b6bb925": "0 lines",
+    "research_pytorch_diff_vs_14a402d": "0 lines",
+    "smoke_r72_port_output_sha256": "109d657db3fb94e4f229da3e74b19feb798d0685ec3b4115eec6cd352098c77c"
+  },
+  "PARAMETER_DELTA": 0,
+  "EXTERNAL_CLOCK_INVARIANCE": "NOT_EXERCISED_IN_R11C: the R11C bench makes no Tower select; the R11A M9 result stands and the four Tower smokes pass unchanged",
+  "FULL_REPO_CI_WAITED_FOR": false,
+  "PREREGISTERED_HYPOTHESES": {
+    "CM1": {
+      "statement": "analytic grid: BunnyNet variance of the mean = s2[1+(n-1)rho]/n; naive s2/n; ratio 1+(n-1)rho; n_eff increasing in n and < 1/rho",
+      "result": "PASS"
+    },
+    "CM2": {
+      "statement": "bound s2(I + rho_max 11^T) dominates Sigma(rho) exactly when rho <= rho_max or rho + n(rho_max - rho) >= 0",
+      "result": "PASS"
+    },
+    "CM3": {
+      "statement": "singular limit: rho = 1 refused; BunnyNet refuses s2 11^T and keeps its state; collapse_singular semantics",
+      "result": "PASS"
+    },
+    "CM4": {
+      "statement": "Woodbury information of Sigma(n, s2, rho) = general exact solve where s2 rho is a rational square; otherwise refused",
+      "result": "PASS"
+    },
+    "CM5": {
+      "statement": "every scalar commitment: estimate = plain mean of the readings used; reported variance = the declaration's closed form",
+      "result": "PASS",
+      "value": "114,400 scalar commitments"
+    },
+    "CM6": {
+      "statement": "every multidimensional fixture passes every md_checks obligation",
+      "result": "FAIL",
+      "value": "359 of 360 fixtures; fixture 1913/d2/5 had one identifiable target, so its shared-representation obligation (two targets) was not evaluated; every other obligation held on all 360"
+    },
+    "CM7": {
+      "statement": "accepted float64 Woodbury results within FLOAT_TOLERANCE; R9C float backend never contradicts an exact verdict and agrees within 1e-6",
+      "result": "PASS",
+      "value": "2,179 binary64 Woodbury results accepted within 1e-8, 152 refused, none beyond tolerance; R9C float backend agreed on 1,753 verdicts, contradicted none, unresolved none"
+    },
+    "CE1": {
+      "statement": "stressor: naive miscoverage CI95 lower > alpha and naive false claims per task >= 0.10",
+      "result": "PASS",
+      "value": "naive miscoverage 0.569 [0.539, 0.598] (analytic 0.573); 0.569 false claims per task; understatement factor 8.5"
+    },
+    "CE2": {
+      "statement": "honest cells: declared miscoverage CI95 upper < alpha + 0.02; cells within the bound: bounded miscoverage CI95 upper < alpha + 0.02",
+      "result": "PASS",
+      "value": "declared over honest cells 0.099 [0.095, 0.103]; bounded within its bound 0.025 [0.023, 0.027]"
+    },
+    "CE3": {
+      "statement": "declared_vs_actual with declared < truth: declared miscoverage CI95 lower > alpha; beyond_bound: bounded miscoverage CI95 lower > alpha",
+      "result": "PASS",
+      "value": "declared rho 0, 1/8, 1/4 against a true 1/2: 0.569 [0.540, 0.595], 0.348 [0.315, 0.378], 0.198 [0.174, 0.220]; beyond_bound bounded 0.190 [0.169, 0.211]"
+    },
+    "CE4": {
+      "statement": "groups8_between1_8: declared miscoverage CI95 lower > alpha; bounded CI95 upper < alpha + 0.02",
+      "result": "PASS",
+      "value": "declared (between-group independence; truth 1/8) 0.321 [0.288, 0.353]; bounded 0.004 [0.000, 0.008]"
+    },
+    "CE5": {
+      "statement": "bias2, bias4: group approaches with >= 20 commitments miscoverage CI95 lower > alpha; acquire pooled over bias2 and bias4 CI95 upper < alpha + 0.03",
+      "result": "PASS",
+      "value": "bias2/bias4: naive 0.924/1.000, declared 0.790/0.999, bounded 0.270 [0.239, 0.300]/0.959, abstain_unsupported 0.790/0.999, family no commitment; acquire pooled 0.098 [0.088, 0.108] (per cell 0.086 and 0.109)"
+    },
+    "CE6": {
+      "statement": "each d: block-diagonal miscoverage CI95 lower > alpha; joint pooled over d CI95 upper < alpha + 0.03",
+      "result": "PASS",
+      "value": "block_diagonal d2 0.268 [0.230, 0.306], d4 0.248 [0.208, 0.290], d8 0.228 [0.194, 0.264]; diagonal 0.612, 0.600, 0.482; joint 0.108, 0.108, 0.100, pooled 0.105 [0.091, 0.119]"
+    },
+    "CE7": {
+      "statement": "pooled scalar commitments: per-seed mean (miss - predicted miss) CI95 contains 0",
+      "result": "FAIL",
+      "value": "miss - predicted miss -0.0030 [-0.0053, -0.0008] over 110,400 commitments (fewer misses than predicted)"
+    }
+  },
+  "POST_HOC": {
+    "CM6_repair_check": {
+      "script": "qualification/r11c_posthoc_md_repair.py",
+      "repaired_evaluation_fixture": "1913/d2/5: every obligation PASS (two identifiable targets)",
+      "fresh_bank": "seeds 1920-1939: 360 of 360 fixtures pass every obligation; binary64 accepted 2210, refused 143",
+      "status": "does not change the preregistered CM6 FAIL"
+    },
+    "CE7_diagnosis": "deviation diffuse: negative for all five approaches (binomial z -0.77 to -1.92), no cell and approach beyond |z| 2.0 in 800 commitments; the true-variance formula re-derives exactly and the prediction uses the committed radius; no mechanism found; the pool counts declared and abstain_unsupported twice in 28 cells"
+  },
+  "CONTROLS_EXERCISED": {
+    "R11-C07": "equicorrelated variance equals the analytic form through BunnyNet's exact solve on the whole grid (CM1, unit tests)",
+    "R11-C08": "the false-independence stressor shows the coverage failure (CE1: 0.569 against alpha 0.10)",
+    "R11-C09": "correct covariance keeps the guarantee (CE2 0.099; CE6 joint 0.105)",
+    "R11-C10": "multidimensional results equal the exact references (CM6 obligations on 360 fixtures, one unevaluated; CM4 Woodbury)",
+    "R11-C11": "unidentifiable directions stay unresolved: 720 unidentifiable targets certified with verified witnesses; a new direction stays unidentifiable until evidence on it arrives",
+    "R11-C16": "misspecification measured: CE3, CE4, CE5, CE6",
+    "R11-C18": "approaches receive truth-free views (CorrView, MDCoverageView); a static test confirms that only the generator and scoring read the truth",
+    "R11-C20": "rejected transitions preserve state: the singular covariance (CM3), refused revocation and the refused extra direction leave the state digest unchanged",
+    "R11-C23": "deterministic replay: tests, and the full evaluation re-run from the same export (identical except 23 timing fields)",
+    "R11-C25": "no reference-backed claim: every result is synthetic"
+  },
+  "CLAIM_BOUNDARIES": [
+    "synthetic Gaussian evidence from one generator family; Gaussian coverage rests on the declared GAUSSIAN_NOISE and KNOWN_COVARIANCE assumptions, which hold by construction; 20 seeds of one generator are not 20 problem classes; no real evidence",
+    "G1 is repaired as a test, not as robustness: coverage held only under a correct covariance declaration, a bound that held without shared bias, or independent unbiased calibration",
+    "the bounded declaration bounds the variance of nonnegative-weight estimators (here the plain mean); it does not Loewner-dominate a general covariance within the same entrywise bound",
+    "equal group sizes make every equicorrelated or two-level GLS estimator the plain mean; unequal designs were not tested",
+    "acquire's robustness rests on anchors that are independent and unbiased by construction",
+    "abstention on unsupported declarations was measured only for its cost",
+    "the binary64 tolerance is an estimate checked against the exact oracle where the qualification checked it, not a proof",
+    "the multidimensional fixtures check exactness with arbitrary rational noise; d-dimensional coverage was tested for the shared-factor design only",
+    "CM6 and CE7 failed as preregistered; the CM6 repair was checked post hoc and does not change the R11C result"
+  ],
+  "REMAINING_BLOCKERS": [
+    "correct inference under correlation needs a correct declaration, a valid bound or independent calibration; none of these can be established from the correlated readings alone",
+    "a shared systematic bias is invisible inside the correlated readings; only independent calibration detected or corrected it here",
+    "CE7 failed with no mechanism found",
+    "no real or reference-backed evidence (R11E)"
+  ],
+  "NEXT_ACTION": "R11D: outcome-conditioned deliberation",
+  "REPOSITORY_CI_NOTE": "full repository CI not waited for. Pre-existing failure at the base commit, unrelated and unchanged: tests/boundary/test_system_authority.py::test_forbidden_beta_structure_is_absent (1 failed, 14 passed; it concerns research/pytorch/src/elpis_tower/components, which R11 does not touch). The R11C files were checked against ELPIS_SYSTEM.json boundary_policy: no violations; no sys.path manipulation; numpy stays inside R9C's numerical backend",
+  "ENVIRONMENT": {
+    "python": "3.13.18",
+    "jobs": 4,
+    "device": "CPU",
+    "cpus": 4,
+    "evaluation_wall_seconds": 280.6
+  },
+  "R11C_OUTPUT_SHA256": {
+    "research/ralph/docs/receipts/r11c_correlation_matrix.json": "88623ffa7eff3c09972184528a92826bbab54014155da76a1103d89011fe4e53",
+    "research/ralph/docs/receipts/r11c_correlation_matrix.md": "d85353cf77a0b398f17378e64c305fbb1db52f893f7ea1194349e41422e73251",
+    "research/ralph/docs/receipts/r11c_posthoc_md_repair.json": "6a8b650e1a1b6bdb7285b72c834b4cd7ddd18d02c72ceb0bc3d5c2853bcd0278"
+  },
+  "PROVENANCE_NOTE": "the implementation, cells, approaches, seed bank 1900-1919 and hypotheses CM1-CM7 and CE1-CE7 were committed in 263428f before any held-out seed ran; development used seeds 1000-1004 only. The evaluation ran from a clean git archive export of 263428f (tree 539e00b7e554963452799c34ed78175dbcbc8c8b), so the output's git_head field is null. A second run from the same export reproduced every output field except 23 timing fields. Two changes were made during development, before the freeze: the binary64 Woodbury path rewritten without numpy (RALPH's boundary test), and CE5's acquisition arm pooled over bias2 and bias4 with margin 0.03 (a per-cell margin of 0.02 had about 0.47 power per cell at exact calibration). After the evaluation, the fixture generator was repaired for CM6 and checked on the fresh seed bank 1920-1939; the preregistered results are unchanged."
+}

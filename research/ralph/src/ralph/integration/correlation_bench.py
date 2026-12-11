@@ -511,6 +511,16 @@ def md_fixture(seed: int, d: int, index: int) -> MDFixture:
         L = tuple(tuple(F(rng.randint(-1, 1)) for _ in range(p)) for _ in range(d))
         if rank(L) == p:
             break
+    if len(ident) < 2:
+        # Post-qualification repair (R11C CM6, evaluation fixture 1913/d2/5): the shared-representation
+        # obligation needs two identifiable targets, and three random row combinations can leave fewer.
+        # A separate stream adds them, so every fixture that already had two is unchanged.
+        extra = random.Random(f"R11C:MD:{seed}:{d}:{index}:targets")
+        while len(ident) < 2:
+            coeffs = [F(extra.randint(-2, 2)) for _ in rows]
+            a = tuple(sum((c * x[j] for c, x in zip(coeffs, rows)), ZERO) for j in range(d))
+            if any(a) and a not in ident:
+                ident.append(a)
     return MDFixture(seed, d, index, near, tuple(blocks), tuple(parts), tuple(lowrank), tuple(ident),
                      tuple(unident), L, ("cA", "cB", "sB"), "mx")
 
