@@ -1,0 +1,232 @@
+{
+  "PHASE": "R10E_INCREMENTAL_INFERENCE_AND_COST",
+  "BASE_COMMIT": "755a1ff (R10D results) on 14a402d (R9 merge)",
+  "DEV_BRANCH": "research/ralph-bunnynet-r10",
+  "IMPLEMENTATION_COMMIT": "e34637a (baseline profile fafe4c1, measured in 3d596c2 before any optimization)",
+  "DISPOSITION": "PASS_BOUNDED_INCREMENTAL_INFERENCE_MIXED_RESULTS",
+  "DISPOSITION_NOTE": "Measured first: the general path's cost is canonical re-serialization and derivation of every hypothesis from scratch, not the solver. Persistent per-task state, leave-one-source-out by downdate, an exactly keyed verification cache of trusted general re-derivations and a d = 1 scalar specialization with general BunnyNet as oracle give zero mismatches over 6,000 monitored arrivals, 160 final-state verifications, per-source statistics, every leave-one-out state and 320 planner episodes (seeds 1500-1519). At n = 32 the streaming monitor is 11.8x (m = 1) and 36.9x (m = 4) faster; persistence alone gives 1.6-3.2x, the rest is the specialization. Mixed: the cache only helps repeated verification of an unchanged state; the persistent planner saves 20% of nodes and 3% of time; memory grows with the evidence (provenance 63% of the state bytes); compaction is exact but its loss record (370 bytes per source) costs more than it saves at four blocks per source (155 bytes).",
+  "ACTIVE_SOURCE_CHANGES": {
+    "derived_changes_to_r9_active_source": {},
+    "added": [
+      "src/ralph/bunnynet/incremental.py",
+      "qualification/r10e_cost_profile.py",
+      "qualification/r10e_incremental_matrix.py"
+    ],
+    "documentation": [
+      "docs/R10.md (R10E section)",
+      "BUNNYNET.md (R10 phase record row)"
+    ],
+    "research_pytorch_modified": false
+  },
+  "FROZEN_SOURCE_PINS": {
+    "research/PYTORCH_RALPH_SHA256.txt": "498/498 verified, mismatched=[]",
+    "ralph_verify_regression_pins_before_equal_after": true,
+    "frozen_manifest_entries": 281
+  },
+  "NEW_TESTS": {
+    "bunnynet/test_bn_r10e_incremental": 25,
+    "total": 25
+  },
+  "TESTS_PASSED": {
+    "bunnynet": 218,
+    "controller": 78,
+    "integration": 128,
+    "integration_skipped": 0,
+    "runner_total": 424,
+    "ralph_verify_regression": 1264,
+    "ralph_verify_regression_status": "PASS_BOUNDED_REGRESSION",
+    "tower_smokes": {
+      "smoke_r3": "PASS",
+      "smoke_r4": "PASS",
+      "smoke_r5": "PASS",
+      "smoke_r72_port": "PASS"
+    }
+  },
+  "TESTS_FAILED": [],
+  "R9_REGRESSION": "every R9, R10A, R10B, R10C and R10D test passes unchanged; no existing active source changed in R10E (additive only)",
+  "TOWER_BASELINE_PARITY": {
+    "research_pytorch_diff_since_base": "0 lines",
+    "smoke_r72_port_output_sha256": "109d657db3fb94e4f229da3e74b19feb798d0685ec3b4115eec6cd352098c77c (identical to R9)",
+    "tower_used_in_r10e": "cost profile only: Session.select timed on DEV seed 1000's R9F archive under the read-only contract"
+  },
+  "ACTUAL_RALPH_CONTROLLER_EXECUTED": "yes: controller.ExactPolicy (the R9D operator) and incremental.PersistentExactPolicy on the same 320 R10D calibration episodes, with identical steps and final beliefs",
+  "FINITE_FAMILY_COVERAGE": "not changed by R10E; the specialization reuses BunnyNet's coverage_multiplier and admit_radius",
+  "MODEL_FAMILY_ROBUSTNESS": "not changed by R10E: every robust report equals the general robust_assess report, digest for digest (E1)",
+  "FALSE_MODEL_EXCLUSION": "not changed by R10E (the elimination test is computed once per Bonferroni level, with equal results)",
+  "RISK_COVERAGE": "not changed by R10E: no decision of any procedure changed",
+  "COMPUTATIONAL_COST": {
+    "baseline_profile_n32_m4_ms": {
+      "construct": 343.808,
+      "robust_assess": 120.46,
+      "verify_robust": 118.509,
+      "per_source_rebuild": 66.777,
+      "derive_loo": 33.795,
+      "assess": 0.589,
+      "solve": 0.033,
+      "digest": 1.213
+    },
+    "stream_speedup_n32": {
+      "m1": "11.8x [11.0, 13.4]",
+      "m4": "36.9x [34.5, 38.8]"
+    },
+    "stream_persistence_only_n32": {
+      "m1": "1.8x [1.6, 1.9]",
+      "m4": "2.7x [2.6, 2.8]"
+    },
+    "stream_specialization_only_n32": {
+      "m1": "6.6x [5.9, 7.6]",
+      "m4": "13.4x [12.6, 14.2]"
+    },
+    "robust_family_speedup_n32": {
+      "m1": "23.9x [21.2, 32.9]",
+      "m4": "33.8x [24.1, 39.1]"
+    },
+    "verify_cold_over_warm_n32": {
+      "m1": "152.3x [97.0, 242.5]",
+      "m4": "243.7x [138.4, 374.2]"
+    },
+    "verify_first_derivation_ms_n32_m4": 126.6643,
+    "per_source_speedup_n32": {
+      "m1": "219.9x [106.4, 250.3]",
+      "m4": "541.5x [393.7, 679.5]"
+    },
+    "leave_one_out_speedup_n32": {
+      "m1": "102.8x [86.8, 143.0]",
+      "m4": "198.0x [133.2, 314.9]"
+    },
+    "transient_peak_kib_n32": {
+      "32|1": {
+        "incremental_reassess": 61.25,
+        "rebuild_and_general": 237.0
+      },
+      "32|4": {
+        "incremental_reassess": 78.8,
+        "rebuild_and_general": 443.6
+      }
+    },
+    "planner": {
+      "episodes": 320,
+      "fresh_nodes": 1229854,
+      "persistent_nodes": 979520,
+      "time_ratio_median": 1.032
+    },
+    "evaluation_wall_seconds": 403.373,
+    "jobs": 4,
+    "note": "wall clock in one CPython worker per seed; machine-dependent; ratios within one worker"
+  },
+  "RETAINED_STATE_BYTES": {
+    "bytes_per_reading_median": {
+      "16|1": 157.46666666666667,
+      "16|4": 90.24603174603175,
+      "32|1": 157.85483870967744,
+      "32|4": 90.64960629921259,
+      "4|1": 148.16666666666669,
+      "4|4": 88.16666666666667,
+      "8|1": 157.21428571428572,
+      "8|4": 87.90322580645162
+    },
+    "by_component_n32_m4": {
+      "audit": 5332.0,
+      "compaction_records": 0.0,
+      "deduplication": 1184.0,
+      "kept_ids": 0.0,
+      "memo": 11622.5,
+      "model_family": 3381.0,
+      "partition_other": 1440.0,
+      "provenance": 7632.0,
+      "revocation": 288.0,
+      "sealed": 0.0,
+      "state_other": 504.0,
+      "state_total": 12126.5,
+      "statistical_core": 1078.5,
+      "verification_cache": 21135.0
+    },
+    "owner_n32_m4": {
+      "audit_log_entries": 160.0,
+      "memo_entries": 32.0,
+      "memo_text_bytes": 11622.5,
+      "retained_raw_blocks": 0.0,
+      "scalar_part_entries": 32.0,
+      "state_canonical_bytes": 12126.5,
+      "verification_cache_bytes": 21135.0,
+      "verification_cache_entries": 1.0
+    },
+    "compaction_n32_m4": {
+      "as_predicted": 20,
+      "record_bytes_median": 11834.0,
+      "state_bytes_after_median": 7166.5,
+      "state_bytes_before_median": 12126.5
+    },
+    "constant_memory_claim": false
+  },
+  "PARAMETER_DELTA": 0,
+  "EXTERNAL_CLOCK_INVARIANCE": "unchanged: R10E reads the Tower only in the cost profile, through Session.select under the R9F clock-checked read-only contract; research/pytorch diff 0 lines",
+  "FULL_REPO_CI_WAITED_FOR": false,
+  "PREREGISTERED_HYPOTHESES": {
+    "E1": {
+      "statement": "zero mismatches between every incremental path and the general path (state and report digests at every stream step, per-source statistics, verification outcomes warm and cold, planner steps)",
+      "result": "PASS"
+    },
+    "E2": {
+      "statement": "n = 32, m = 1 and m = 4: median over seeds of baseline / incremental streaming-monitor time >= 5",
+      "result": "PASS"
+    },
+    "E3": {
+      "statement": "n = 32, m = 1 and m = 4: median over seeds of robust_assess / scalar specialization time on the final state >= 5",
+      "result": "PASS"
+    },
+    "E4": {
+      "statement": "n = 32, m = 1 and m = 4: median over seeds of cold verify_robust / warm cache verification time >= 10",
+      "result": "PASS"
+    },
+    "E5": {
+      "statement": "planner episodes: identical steps and final beliefs, and zero new nodes in every planning call after the first (the node ratio is reported, not thresholded)",
+      "result": "PASS"
+    },
+    "E6": {
+      "statement": "retained canonical state bytes strictly increase with every reading on every stream (no constant memory)",
+      "result": "PASS"
+    },
+    "E7": {
+      "statement": "end of every stream, every source compacted: m = 4, report statements unchanged, old report stale, re-delivery to a sealed source refused, state bytes decrease; m = 1, every compaction refused, state unchanged",
+      "result": "PASS"
+    }
+  },
+  "ADVERSARIAL_CONTROLS": [
+    "incremental versus full-recomputation parity: state and report digests on three paths at all 6,000 arrivals (E1); unit tests on random tasks",
+    "stale verification-cache rejection: stale and forged reports rejected warm and cold (E1); a forced sha256 index collision is a miss; a report issued before compaction is stale",
+    "resource exhaustion without partial mutation: refused ingestion batches and a refused compaction batch leave digest and audit log unchanged",
+    "information loss through source compaction: capability records; a sealed source refuses re-delivery, and the seal is necessary (an old block would otherwise change W); out-of-scope compaction refused without mutation",
+    "duplicate identity: duplicate and compacted block ids refused; correlations declared with compacted blocks refused",
+    "specialization oracle: check=True raises on any report-digest difference; a deliberately wrong specialization is caught",
+    "true reusable-controller execution: ExactPolicy and PersistentExactPolicy on 320 episodes"
+  ],
+  "CLAIM_BOUNDARIES": [
+    "times are wall clock in one CPython process on this machine for one workload shape (d = 1, sole-source partitions, the leave-one-out family)",
+    "shared partitions, correlated groups, RHO bounds and d > 1 run the general path at the general path's cost; no factorization cache for d > 1",
+    "the verification cache is trusted in-process state, not a transferable certificate",
+    "no constant-memory claim: only the statistical core is bounded; compaction moves bytes into an explicit loss record and gives up block-level revision, per-block provenance, within-source dispersion and (sealed) deduplication by block id",
+    "the persistent planner changes the R10D planner's time by about 3%",
+    "R10E changes cost, not inference: no decision of any procedure changed"
+  ],
+  "REMAINING_BLOCKERS": [
+    "a factorization cache or specialization for d > 1 and for shared or correlated partitions",
+    "a compaction record cheaper than the blocks it replaces at small block counts",
+    "evaluation on materially different worlds (R10F)"
+  ],
+  "NEXT_ACTION": "R10F: independent qualification on new generator families with preregistered development and held-out worlds, matched budgets, selective risk and measured cost",
+  "REPOSITORY_CI_NOTE": "pre-existing failure at the base commit, unrelated: tests/boundary/test_system_authority.py::test_forbidden_beta_structure_is_absent; the R10E files were checked against ELPIS_SYSTEM.json boundary_policy: no violations in RALPH src and tests; qualification/r10e_cost_profile.py imports torch lazily under --tower only, as r10a_fair_matrix.py does (the forbidden-import rule applies to the repository's src/)",
+  "ENVIRONMENT": {
+    "python": "3.13.18",
+    "torch": "2.9.1+cpu",
+    "threads": "4 worker processes",
+    "device": "CPU"
+  },
+  "R10E_OUTPUT_SHA256": {
+    "research/ralph/docs/receipts/r10e_cost_profile.json": "e433b90863567969ca966a840c10a26a3dfb36adf8bbb60f4b4a87c9068fdd20",
+    "research/ralph/docs/receipts/r10e_cost_profile.md": "4b3a9c9dd86b3128c1b2b95dcdbb19c04928c21ae9721ec351aff2e8fd9f018e",
+    "research/ralph/docs/receipts/r10e_incremental_matrix.json": "1129db0aaa05958551d6fc8494304b05414b2fccafa89199b6d38ca621eb5c6c",
+    "research/ralph/docs/receipts/r10e_incremental_matrix.md": "3578e71cc6b2888fee453ad6194ac6d1c0d99148f7bd01c7e2e2467ba826c2a4"
+  },
+  "PROVENANCE_NOTE": "the cost profile was committed (fafe4c1) and measured (3d596c2) before any optimization; seed banks and hypotheses E1-E7 were committed in e34637a before the evaluation; the evaluation ran from a clean export of e34637a (git archive)"
+}
