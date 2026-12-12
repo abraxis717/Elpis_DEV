@@ -1,0 +1,271 @@
+{
+ "design_features_cross_check": {
+  "certified": 89,
+  "certified_iff_design_features_loss_zero_mismatches": [],
+  "differ": [
+   {
+    "r11d_blind_value": "1063/128",
+    "route": "ADAPTIVE",
+    "task": "F2206",
+    "v_obs_design_features": "529/64"
+   }
+  ],
+  "tasks": 120,
+  "v_obs_design_features_equals_r11d_blind_value": 119
+ },
+ "f2206": {
+  "certified_states_with_commit_value_below_abstention": 24,
+  "encoders": {
+   "DESIGN_FEATURES": {
+    "loss": "19/32",
+    "loss_with_commit_check": "71/128",
+    "v_obs": "529/64",
+    "v_obs_with_commit_check": "1063/128"
+   }
+  },
+  "parameters": {
+   "diagnostics": [
+    [
+     "CA",
+     "2",
+     [
+      "R1",
+      "R2"
+     ]
+    ]
+   ],
+   "faults": [
+    -4,
+    4
+   ],
+   "prior": [
+    [
+     "NONE",
+     "1/2"
+    ],
+    [
+     "R1",
+     "1/6"
+    ],
+    [
+     "R2",
+     "1/6"
+    ],
+    [
+     "R3",
+     "1/6"
+    ]
+   ],
+   "scope": "AT_MOST_ONE",
+   "sources": [
+    [
+     "LV",
+     "2",
+     "1"
+    ],
+    [
+     "R1",
+     "1/2",
+     "1/2"
+    ],
+    [
+     "R2",
+     "1/2",
+     "1/2"
+    ],
+    [
+     "R3",
+     "1/2",
+     "1/2"
+    ]
+   ]
+  },
+  "r11d_blind_value": "1063/128",
+  "states": 1932,
+  "task": "F2206",
+  "v_star": "567/64"
+ },
+ "lf5_a2217": {
+  "encoders": {
+   "CONTRACT_SUMMARY": {
+    "loss": "1/192",
+    "loss_with_commit_check": "1/192",
+    "v_obs": "737/128",
+    "v_obs_with_commit_check": "737/128"
+   },
+   "DESIGN_FEATURES": {
+    "loss": "293/384",
+    "loss_with_commit_check": "293/384",
+    "v_obs": "5",
+    "v_obs_with_commit_check": "5"
+   },
+   "ESTIMATE_INTERVAL_BUDGET": {
+    "loss": "1/192",
+    "loss_with_commit_check": "1/192",
+    "v_obs": "737/128",
+    "v_obs_with_commit_check": "737/128"
+   },
+   "FIXED_FEATURES": {
+    "loss": "1/192",
+    "loss_with_commit_check": "1/192",
+    "v_obs": "737/128",
+    "v_obs_with_commit_check": "737/128"
+   },
+   "SUFFICIENT_STATISTICS": {
+    "loss": "0",
+    "loss_with_commit_check": "0",
+    "v_obs": "2213/384",
+    "v_obs_with_commit_check": "2213/384"
+   }
+  },
+  "mirrored_pairs_fixed_features": [
+   [
+    {
+     "attempts": [
+      [
+       "ACQUIRE(E2)",
+       "DELIVERED"
+      ],
+      [
+       "ACQUIRE(E1)",
+       "DELIVERED"
+      ]
+     ],
+     "fixed_features_head": [
+      "0",
+      "7690437079/1073741824",
+      "2",
+      "0"
+     ],
+     "on_reference_policy_path": true,
+     "optimal": [
+      "ACQUIRE(E1)",
+      "ACQUIRE(E2)"
+     ],
+     "q": {
+      "ACQUIRE(E1)": "83/12",
+      "ACQUIRE(E2)": "83/12",
+      "DIAGNOSE(DG)": "6",
+      "STOP": "0"
+     },
+     "readings": {
+      "E1": [
+       0
+      ],
+      "E2": [
+       4
+      ]
+     },
+     "separated_by_sufficient_statistics": true,
+     "spent": "2"
+    },
+    {
+     "attempts": [
+      [
+       "ACQUIRE(E2)",
+       "DELIVERED"
+      ],
+      [
+       "ACQUIRE(E1)",
+       "DELIVERED"
+      ]
+     ],
+     "fixed_features_head": [
+      "0",
+      "7690437079/1073741824",
+      "2",
+      "0"
+     ],
+     "on_reference_policy_path": true,
+     "optimal": [
+      "DIAGNOSE(DG)"
+     ],
+     "q": {
+      "ACQUIRE(E1)": "35/6",
+      "ACQUIRE(E2)": "35/6",
+      "DIAGNOSE(DG)": "6",
+      "STOP": "0"
+     },
+     "readings": {
+      "E1": [
+       4
+      ],
+      "E2": [
+       0
+      ]
+     },
+     "separated_by_sufficient_statistics": true,
+     "spent": "2"
+    }
+   ]
+  ],
+  "parameters": {
+   "diagnostics": [
+    [
+     "DG",
+     "4",
+     [
+      "E1",
+      "E2"
+     ]
+    ]
+   ],
+   "faults": [
+    -2,
+    6
+   ],
+   "prior": [
+    [
+     "E1",
+     "2/3"
+    ],
+    [
+     "E2",
+     "1/3"
+    ]
+   ],
+   "scope": "EXACTLY_ONE",
+   "sources": [
+    [
+     "E1",
+     "1/2",
+     "1"
+    ],
+    [
+     "E2",
+     "1/2",
+     "1"
+    ]
+   ]
+  },
+  "prefix_note": "each pair shares its action sequence; after its first action a history holds one reading, whose canonical value is 0, so the one-reading prefixes are the same exact state and the encoding is identical at every step",
+  "states": 9711,
+  "task": "A2217",
+  "v_star": "2213/384"
+ },
+ "matrix_schema": "R11F_LATENT_MATRIX_V1",
+ "matrix_seeds": [
+  2200,
+  2201,
+  2202,
+  2203,
+  2204,
+  2205,
+  2206,
+  2207,
+  2208,
+  2209,
+  2210,
+  2211,
+  2212,
+  2213,
+  2214,
+  2215,
+  2216,
+  2217,
+  2218,
+  2219
+ ],
+ "post_hoc": true,
+ "schema": "R11F_POSTHOC_ANALYSIS_V1"
+}

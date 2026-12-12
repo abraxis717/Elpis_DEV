@@ -1,0 +1,1546 @@
+{
+  "PHASE": "R11F_LATENT_CONTROLLER_FOUNDATIONS",
+  "BASE_COMMIT": "b6bb925b19cd5ddb5543112bdc7b6f72440982f0",
+  "DEV_BRANCH": "research/ralph-bunnynet-r11",
+  "IMPLEMENTATION_COMMIT": "732e442",
+  "DISPOSITION": "BOUNDED_TRAINLESS_LATENT_FOUNDATIONS_LF5_FAILED",
+  "DISPOSITION_NOTE": "8 of 9 preregistered hypotheses held on the held-out seeds 2200-2219 (120 tasks): LF1, LF2, LF7 and LF9 (mechanical) and LF3, LF4, LF6 and LF8 (empirical). LF5 failed: FIXED_FEATURES lost 1/192 of value on A2217 (V* = 2213/384) for a controller with memory, while SUFFICIENT_STATISTICS lost nothing on any task. The post hoc analysis (qualification/r11f_posthoc_analysis.py) identifies the cause as genuine, not an implementation defect: with equal declared variances the pooled estimate and BunnyNet's hull are symmetric under exchanging the two suspects' readings, and the task's asymmetric faults (-2, +6) and prior (2/3, 1/3) make which suspect read higher decision-relevant. Explicit pair: ACQUIRE(E2) then ACQUIRE(E1) with canonical readings E1 = 0, E2 = 4 (optimal: another reading) against its mirror E1 = 4, E2 = 0 (optimal: the diagnostic), both on the reference policy's path and encoded identically at every step; a state-by-state commit check leaves the loss unchanged. Everything is trainless and hand-designed: a hand-designed representation is not a learned latent reasoning model.",
+  "MECHANICAL_ADMISSION": "boundary checks pass (668 runner tests, 1,264-test regression, 498/498 pins, four Tower smokes, research/pytorch unchanged); mechanical hypotheses PASS: LF1 (the exact reference has no collision, aliasing, predictive violation or collapsed pair, and V_obs = V*, on 120 tasks), LF2 (V_obs <= V* for all 960 task-encoding values, none unknown), LF7 (7,200 loop episodes: parity with R11D's runner 2,400/2,400, replay 7,200/7,200, no budget overrun, every commitment BunnyNet's verified certificate with BunnyNet's interval, no contract refusal of oc_exact or the hand rule; all 1,920 injected violations refused, 1,911 by the contract they breach and 9 by BunnyNet first (NOT_CERTIFIED), with all seven contract reasons exercised; no exhausted plan) and LF9 (no forbidden import in ralph.latent, a four-field LatentInput, 36 valid traces of all three kinds); deterministic replay PASS: a second full run from the same export reproduced every output field except the 241 timing fields, and the trace specimen byte for byte",
+  "SCIENTIFIC_ADMISSION": "bounded, exact and synthetic, with one preregistered failure. No compact encoding of the reasoning state is sufficient for a controller without memory (LF3). Encodings that reconstruct the estimate, and R11D's own contract summary under accepted declarations, lose decision-relevant information even with perfect memory (LF4). With memory the per-source statistics lost nothing on 120 tasks, but the fixed-width FIXED_FEATURES vector did not (LF5 FAIL). The natural imitation target, the exact K = 1 policy, is an invalid allocation on most tasks (LF8). Nothing was learned; real evidence HOLD; the absence of positive deliberative utility for a learned controller remains a blocker for learned controller training",
+  "ACTIVE_SOURCE_CHANGES": {
+    "added": [
+      "src/ralph/latent.py",
+      "src/ralph/integration/latent_bench.py",
+      "qualification/r11f_latent_matrix.py",
+      "qualification/r11f_posthoc_analysis.py (after the evaluation; analysis only)"
+    ],
+    "modified_after_evaluation": [],
+    "modified": [],
+    "documentation": [
+      "docs/R11F_LATENT_CONTRACT.md",
+      "docs/R12_OBJECTIVE.md",
+      "docs/R11F_TOWER_INTERFACE.md",
+      "docs/R11.md (R11F section and R11 conclusion)",
+      "BUNNYNET.md (R11F row and R11 conclusion)",
+      "docs/receipts/r11f_latent_matrix.json",
+      "docs/receipts/r11f_latent_matrix.md",
+      "docs/receipts/r11f_reference_traces.jsonl",
+      "docs/receipts/r11f_posthoc_analysis.json",
+      "docs/receipts/receipt_r11f.json"
+    ],
+    "documentation_updated_after_evaluation": [
+      "docs/R12_OBJECTIVE.md sections 3 and 4: development-seed statements replaced by held-out numbers, and the statement that FIXED_FEATURES loses nothing withdrawn (LF5 failed)"
+    ],
+    "research_pytorch_modified": false
+  },
+  "FROZEN_SOURCE_PINS": {
+    "research/PYTORCH_RALPH_SHA256.txt": "498/498 verified, mismatched=[]",
+    "ralph_verify_regression_pins_before_equal_after": true,
+    "frozen_manifest_entries": 281
+  },
+  "NEW_TESTS": {
+    "controller/test_r11f_latent": 22,
+    "integration/test_r11f_latent_bench": 8,
+    "total": 30
+  },
+  "TESTS_PASSED": {
+    "runner_total": 668,
+    "runner_suites": {
+      "bunnynet": 218,
+      "controller": 226,
+      "integration": 224
+    },
+    "ralph_verify_regression": 1264,
+    "ralph_verify_regression_status": "PASS_BOUNDED_REGRESSION",
+    "tower_smokes": {
+      "smoke_r3": "PASS",
+      "smoke_r4": "PASS",
+      "smoke_r5": "PASS",
+      "smoke_r72_port": "PASS"
+    }
+  },
+  "TESTS_FAILED": [],
+  "R10_REGRESSION": "every R9, R10, R11A, R11B, R11C, R11D and R11E test passes unchanged (638 of 638 before the 30 new tests); no pre-existing source file was modified",
+  "DIRECT_DISPATCH": "NOT_IN_R11F_SCOPE (R11A; unchanged)",
+  "DECLARATION_AUTHORITY": "NOT_IN_R11F_SCOPE (R11B, R11E; unchanged)",
+  "MODEL_SCOPE_SUPPORT": "NOT_IN_R11F_SCOPE (R11B). R11F keeps the declared model explicit: every planner trace in a misspecified world is MODEL_RELATIVE (12 of 36), and in wrong_noise oc_exact missed on 0.011 (C) to 0.29 (E) of its commitments and the hand rule on 0.05 to 0.40 (reported without a decision rule)",
+  "CORRELATED_EVIDENCE_STRESS": "NOT_IN_R11F_SCOPE (R11C)",
+  "MULTIDIMENSIONAL_INFERENCE": "NOT_IN_R11F_SCOPE (R11C)",
+  "OUTCOME_CONDITIONED_DELIBERATION": "R11D's planner reused without modification: the latent loop running oc_exact reproduced R11D's run_episode on 2,400 of 2,400 episodes (decision, interval, actions). oc_exact's plan was certified class-optimal (Bayes, declared model, R11D's admissible class) on 89 of 120 tasks (A 18, B 20, C 0, D 20, E 20, F 11), exactly the tasks where DESIGN_FEATURES loses no value (post hoc, 120 of 120 agree). Post hoc: R11D's BLIND route is value-blind in its acquisitions, but its final commit-or-abstain risk check reads the evidence; this matters on F2206 only (5/128)",
+  "PLANNER_INCREMENTAL_UTILITY": "hand rule over DESIGN_FEATURES minus oc_exact, paired per episode, declared world, net of action cost: A -1.30 [-1.57, -1.06], B -1.54 [-1.82, -1.28], C -1.07 [-1.94, -0.29], D -1.55 [-3.04, -0.40], E -5.75 [-8.35, -3.30], F -0.20 [-0.34, -0.10]; in B, D and E the encoding loses no information, so the loss is the rule's. The exact K = 1 reference policy run as a controller was refused (INVALID_ADAPTIVITY_ALLOCATION) on 398/400 A, 217/400 B, 388/400 C, 234/400 D and 397/400 F episodes; its net was -4.19 (A), 1.99 (B), -1.33 (C), 1.72 (D), 6.45 (E, equal to oc_exact) and -1.37 (F). No positive incremental utility of a learned controller is shown or claimed",
+  "PLANNER_COST": "oc_exact compute units per episode in the declared world (plan nodes charged to every episode): A 14,760, B 299, C 74,340, D 5,425, E 672, F 7,884; the hand rule 1.0 to 3.6 on average in the declared world (at most 5.0 in any world); the evaluation took 699.8 s on 4 CPUs (sufficiency 1,493 CPU-s and prototype 1,163 CPU-s summed over tasks)",
+  "REFERENCE_BACKED_EVIDENCE": "NOT_IN_R11F_SCOPE (R11E). Real evidence: HOLD. R11F's exact reference is the declared model's Bayes problem, not external truth",
+  "LATENT_STATE_SUFFICIENCY": {
+    "status": "MEASURED_EXACTLY_ON_SYNTHETIC_FAMILIES; LF5_FAILED",
+    "reference": "the exact Bayes problem at K = 1 under the declared model over every reachable canonical state (ralph.latent.Reference); it ignores the adaptivity allocation",
+    "memoryless": "every compact encoding has decision collisions in 4 (SUFFICIENT_STATISTICS) to 6 families (LF3); value aliasing on 92 (SUFFICIENT_STATISTICS) to 120 (ESTIMATE) of 120 tasks and predictive violations on 92 to 120",
+    "with_memory": "information loss V* - V_obs (tasks with loss of 20): ESTIMATE A 20, C 8, E 19, F 20 (max 3 in A, 4.5 in E); ESTIMATE_INTERVAL and ESTIMATE_INTERVAL_BUDGET A 19, E 19, F 11; CONTRACT_SUMMARY A 1, E 19 (max 4.5); DESIGN_FEATURES A 2, C 20, F 9 (max 3.55 in C); FIXED_FEATURES A 1 (1/192, A2217); SUFFICIENT_STATISTICS and EXACT none",
+    "contract_summary": "R11D's contract summary drops the calibration report under DECLARATIONS_ACCEPTED (E2200: same history, report NONE needs another reading, report ST needs STOP)",
+    "value_blind": "DESIGN_FEATURES loses nothing on exactly the 89 tasks where oc_exact is certified class-optimal (post hoc)",
+    "constructed_pairs": "each of the ten aspects has pairs in at least one family; TASK_TARGET pairs collapsed by every encoding without the task (120 tasks each), none by CONTRACT_SUMMARY or EXACT; no encoding collapsed a VERIFICATION_OBLIGATIONS or AVAILABLE_ACTIONS pair, the mask often doing the separating for the estimate encodings; IDENTIFIABILITY only in A, REMAINING_RESOURCES and AVAILABLE_ACTIONS only in D",
+    "tables": {
+      "information_loss_tasks_positive_of_known": {
+        "CONTRACT_SUMMARY": {
+          "A_diagnostic": "1/20",
+          "B_complementary": "0/20",
+          "C_competing": "0/20",
+          "D_failure_aware": "0/20",
+          "E_irreversible": "19/20",
+          "F_computational": "0/20"
+        },
+        "DESIGN_FEATURES": {
+          "A_diagnostic": "2/20",
+          "B_complementary": "0/20",
+          "C_competing": "20/20",
+          "D_failure_aware": "0/20",
+          "E_irreversible": "0/20",
+          "F_computational": "9/20"
+        },
+        "ESTIMATE": {
+          "A_diagnostic": "20/20",
+          "B_complementary": "0/20",
+          "C_competing": "8/20",
+          "D_failure_aware": "0/20",
+          "E_irreversible": "19/20",
+          "F_computational": "20/20"
+        },
+        "ESTIMATE_INTERVAL": {
+          "A_diagnostic": "19/20",
+          "B_complementary": "0/20",
+          "C_competing": "0/20",
+          "D_failure_aware": "0/20",
+          "E_irreversible": "19/20",
+          "F_computational": "11/20"
+        },
+        "ESTIMATE_INTERVAL_BUDGET": {
+          "A_diagnostic": "19/20",
+          "B_complementary": "0/20",
+          "C_competing": "0/20",
+          "D_failure_aware": "0/20",
+          "E_irreversible": "19/20",
+          "F_computational": "11/20"
+        },
+        "EXACT": {
+          "A_diagnostic": "0/20",
+          "B_complementary": "0/20",
+          "C_competing": "0/20",
+          "D_failure_aware": "0/20",
+          "E_irreversible": "0/20",
+          "F_computational": "0/20"
+        },
+        "FIXED_FEATURES": {
+          "A_diagnostic": "1/20",
+          "B_complementary": "0/20",
+          "C_competing": "0/20",
+          "D_failure_aware": "0/20",
+          "E_irreversible": "0/20",
+          "F_computational": "0/20"
+        },
+        "SUFFICIENT_STATISTICS": {
+          "A_diagnostic": "0/20",
+          "B_complementary": "0/20",
+          "C_competing": "0/20",
+          "D_failure_aware": "0/20",
+          "E_irreversible": "0/20",
+          "F_computational": "0/20"
+        }
+      },
+      "decision_collision_tasks_all_over_on_policy": {
+        "CONTRACT_SUMMARY": {
+          "A_diagnostic": "9/1",
+          "B_complementary": "12/0",
+          "C_competing": "20/6",
+          "D_failure_aware": "0/0",
+          "E_irreversible": "20/0",
+          "F_computational": "16/4"
+        },
+        "DESIGN_FEATURES": {
+          "A_diagnostic": "15/2",
+          "B_complementary": "20/0",
+          "C_competing": "20/20",
+          "D_failure_aware": "20/0",
+          "E_irreversible": "20/0",
+          "F_computational": "20/9"
+        },
+        "ESTIMATE": {
+          "A_diagnostic": "20/20",
+          "B_complementary": "20/19",
+          "C_competing": "20/9",
+          "D_failure_aware": "20/1",
+          "E_irreversible": "20/0",
+          "F_computational": "20/20"
+        },
+        "ESTIMATE_INTERVAL": {
+          "A_diagnostic": "20/19",
+          "B_complementary": "12/0",
+          "C_competing": "20/6",
+          "D_failure_aware": "14/1",
+          "E_irreversible": "20/0",
+          "F_computational": "20/11"
+        },
+        "ESTIMATE_INTERVAL_BUDGET": {
+          "A_diagnostic": "20/19",
+          "B_complementary": "12/0",
+          "C_competing": "20/6",
+          "D_failure_aware": "11/0",
+          "E_irreversible": "20/0",
+          "F_computational": "20/11"
+        },
+        "EXACT": {
+          "A_diagnostic": "0/0",
+          "B_complementary": "0/0",
+          "C_competing": "0/0",
+          "D_failure_aware": "0/0",
+          "E_irreversible": "0/0",
+          "F_computational": "0/0"
+        },
+        "FIXED_FEATURES": {
+          "A_diagnostic": "8/1",
+          "B_complementary": "12/0",
+          "C_competing": "20/6",
+          "D_failure_aware": "0/0",
+          "E_irreversible": "20/0",
+          "F_computational": "15/0"
+        },
+        "SUFFICIENT_STATISTICS": {
+          "A_diagnostic": "8/0",
+          "B_complementary": "12/0",
+          "C_competing": "20/5",
+          "D_failure_aware": "0/0",
+          "E_irreversible": "20/0",
+          "F_computational": "0/0"
+        }
+      },
+      "constructed_pairs": {
+        "AVAILABLE_ACTIONS": {
+          "tasks_with_pairs": {
+            "A_diagnostic": 0,
+            "B_complementary": 0,
+            "C_competing": 0,
+            "D_failure_aware": 6,
+            "E_irreversible": 0,
+            "F_computational": 0
+          },
+          "pairs": 28,
+          "collapsed_pairs_by_encoder": {
+            "CONTRACT_SUMMARY": 0,
+            "DESIGN_FEATURES": 0,
+            "ESTIMATE": 0,
+            "ESTIMATE_INTERVAL": 0,
+            "ESTIMATE_INTERVAL_BUDGET": 0,
+            "EXACT": 0,
+            "FIXED_FEATURES": 0,
+            "SUFFICIENT_STATISTICS": 0
+          },
+          "tasks_collapsed_by_encoder": {
+            "CONTRACT_SUMMARY": 0,
+            "DESIGN_FEATURES": 0,
+            "ESTIMATE": 0,
+            "ESTIMATE_INTERVAL": 0,
+            "ESTIMATE_INTERVAL_BUDGET": 0,
+            "EXACT": 0,
+            "FIXED_FEATURES": 0,
+            "SUFFICIENT_STATISTICS": 0
+          }
+        },
+        "EVIDENCE_PROVENANCE": {
+          "tasks_with_pairs": {
+            "A_diagnostic": 19,
+            "B_complementary": 0,
+            "C_competing": 20,
+            "D_failure_aware": 20,
+            "E_irreversible": 0,
+            "F_computational": 20
+          },
+          "pairs": 37582,
+          "collapsed_pairs_by_encoder": {
+            "CONTRACT_SUMMARY": 0,
+            "DESIGN_FEATURES": 0,
+            "ESTIMATE": 29123,
+            "ESTIMATE_INTERVAL": 11698,
+            "ESTIMATE_INTERVAL_BUDGET": 11698,
+            "EXACT": 0,
+            "FIXED_FEATURES": 0,
+            "SUFFICIENT_STATISTICS": 0
+          },
+          "tasks_collapsed_by_encoder": {
+            "CONTRACT_SUMMARY": 0,
+            "DESIGN_FEATURES": 0,
+            "ESTIMATE": 50,
+            "ESTIMATE_INTERVAL": 44,
+            "ESTIMATE_INTERVAL_BUDGET": 44,
+            "EXACT": 0,
+            "FIXED_FEATURES": 0,
+            "SUFFICIENT_STATISTICS": 0
+          }
+        },
+        "IDENTIFIABILITY": {
+          "tasks_with_pairs": {
+            "A_diagnostic": 20,
+            "B_complementary": 0,
+            "C_competing": 0,
+            "D_failure_aware": 0,
+            "E_irreversible": 0,
+            "F_computational": 0
+          },
+          "pairs": 9773,
+          "collapsed_pairs_by_encoder": {
+            "CONTRACT_SUMMARY": 0,
+            "DESIGN_FEATURES": 0,
+            "ESTIMATE": 8693,
+            "ESTIMATE_INTERVAL": 0,
+            "ESTIMATE_INTERVAL_BUDGET": 0,
+            "EXACT": 0,
+            "FIXED_FEATURES": 0,
+            "SUFFICIENT_STATISTICS": 0
+          },
+          "tasks_collapsed_by_encoder": {
+            "CONTRACT_SUMMARY": 0,
+            "DESIGN_FEATURES": 0,
+            "ESTIMATE": 18,
+            "ESTIMATE_INTERVAL": 0,
+            "ESTIMATE_INTERVAL_BUDGET": 0,
+            "EXACT": 0,
+            "FIXED_FEATURES": 0,
+            "SUFFICIENT_STATISTICS": 0
+          }
+        },
+        "MODEL_ALTERNATIVES": {
+          "tasks_with_pairs": {
+            "A_diagnostic": 20,
+            "B_complementary": 0,
+            "C_competing": 0,
+            "D_failure_aware": 0,
+            "E_irreversible": 20,
+            "F_computational": 20
+          },
+          "pairs": 2284,
+          "collapsed_pairs_by_encoder": {
+            "CONTRACT_SUMMARY": 51,
+            "DESIGN_FEATURES": 0,
+            "ESTIMATE": 2284,
+            "ESTIMATE_INTERVAL": 72,
+            "ESTIMATE_INTERVAL_BUDGET": 72,
+            "EXACT": 0,
+            "FIXED_FEATURES": 0,
+            "SUFFICIENT_STATISTICS": 0
+          },
+          "tasks_collapsed_by_encoder": {
+            "CONTRACT_SUMMARY": 20,
+            "DESIGN_FEATURES": 0,
+            "ESTIMATE": 60,
+            "ESTIMATE_INTERVAL": 40,
+            "ESTIMATE_INTERVAL_BUDGET": 40,
+            "EXACT": 0,
+            "FIXED_FEATURES": 0,
+            "SUFFICIENT_STATISTICS": 0
+          }
+        },
+        "RECENT_OUTCOMES": {
+          "tasks_with_pairs": {
+            "A_diagnostic": 20,
+            "B_complementary": 20,
+            "C_competing": 20,
+            "D_failure_aware": 20,
+            "E_irreversible": 20,
+            "F_computational": 20
+          },
+          "pairs": 179470,
+          "collapsed_pairs_by_encoder": {
+            "CONTRACT_SUMMARY": 1107,
+            "DESIGN_FEATURES": 175669,
+            "ESTIMATE": 3901,
+            "ESTIMATE_INTERVAL": 125,
+            "ESTIMATE_INTERVAL_BUDGET": 125,
+            "EXACT": 0,
+            "FIXED_FEATURES": 63,
+            "SUFFICIENT_STATISTICS": 0
+          },
+          "tasks_collapsed_by_encoder": {
+            "CONTRACT_SUMMARY": 62,
+            "DESIGN_FEATURES": 115,
+            "ESTIMATE": 104,
+            "ESTIMATE_INTERVAL": 67,
+            "ESTIMATE_INTERVAL_BUDGET": 67,
+            "EXACT": 0,
+            "FIXED_FEATURES": 39,
+            "SUFFICIENT_STATISTICS": 0
+          }
+        },
+        "REMAINING_RESOURCES": {
+          "tasks_with_pairs": {
+            "A_diagnostic": 0,
+            "B_complementary": 0,
+            "C_competing": 0,
+            "D_failure_aware": 20,
+            "E_irreversible": 0,
+            "F_computational": 0
+          },
+          "pairs": 654,
+          "collapsed_pairs_by_encoder": {
+            "CONTRACT_SUMMARY": 0,
+            "DESIGN_FEATURES": 0,
+            "ESTIMATE": 8,
+            "ESTIMATE_INTERVAL": 8,
+            "ESTIMATE_INTERVAL_BUDGET": 0,
+            "EXACT": 0,
+            "FIXED_FEATURES": 0,
+            "SUFFICIENT_STATISTICS": 0
+          },
+          "tasks_collapsed_by_encoder": {
+            "CONTRACT_SUMMARY": 0,
+            "DESIGN_FEATURES": 0,
+            "ESTIMATE": 3,
+            "ESTIMATE_INTERVAL": 3,
+            "ESTIMATE_INTERVAL_BUDGET": 0,
+            "EXACT": 0,
+            "FIXED_FEATURES": 0,
+            "SUFFICIENT_STATISTICS": 0
+          }
+        },
+        "REMAINING_UNCERTAINTY": {
+          "tasks_with_pairs": {
+            "A_diagnostic": 15,
+            "B_complementary": 20,
+            "C_competing": 20,
+            "D_failure_aware": 20,
+            "E_irreversible": 20,
+            "F_computational": 20
+          },
+          "pairs": 12770231,
+          "collapsed_pairs_by_encoder": {
+            "CONTRACT_SUMMARY": 12296,
+            "DESIGN_FEATURES": 12770231,
+            "ESTIMATE": 346996,
+            "ESTIMATE_INTERVAL": 8009,
+            "ESTIMATE_INTERVAL_BUDGET": 8009,
+            "EXACT": 0,
+            "FIXED_FEATURES": 13679,
+            "SUFFICIENT_STATISTICS": 5454
+          },
+          "tasks_collapsed_by_encoder": {
+            "CONTRACT_SUMMARY": 77,
+            "DESIGN_FEATURES": 115,
+            "ESTIMATE": 84,
+            "ESTIMATE_INTERVAL": 75,
+            "ESTIMATE_INTERVAL_BUDGET": 75,
+            "EXACT": 0,
+            "FIXED_FEATURES": 75,
+            "SUFFICIENT_STATISTICS": 60
+          }
+        },
+        "TASK_TARGET": {
+          "tasks_with_pairs": {
+            "A_diagnostic": 20,
+            "B_complementary": 20,
+            "C_competing": 20,
+            "D_failure_aware": 20,
+            "E_irreversible": 20,
+            "F_computational": 20
+          },
+          "pairs": 75695,
+          "collapsed_pairs_by_encoder": {
+            "CONTRACT_SUMMARY": 0,
+            "DESIGN_FEATURES": 45291,
+            "ESTIMATE": 75695,
+            "ESTIMATE_INTERVAL": 23832,
+            "ESTIMATE_INTERVAL_BUDGET": 23832,
+            "EXACT": 0,
+            "FIXED_FEATURES": 16419,
+            "SUFFICIENT_STATISTICS": 75695
+          },
+          "tasks_collapsed_by_encoder": {
+            "CONTRACT_SUMMARY": 0,
+            "DESIGN_FEATURES": 120,
+            "ESTIMATE": 120,
+            "ESTIMATE_INTERVAL": 120,
+            "ESTIMATE_INTERVAL_BUDGET": 120,
+            "EXACT": 0,
+            "FIXED_FEATURES": 120,
+            "SUFFICIENT_STATISTICS": 120
+          }
+        },
+        "TERMINATION": {
+          "tasks_with_pairs": {
+            "A_diagnostic": 20,
+            "B_complementary": 20,
+            "C_competing": 20,
+            "D_failure_aware": 20,
+            "E_irreversible": 20,
+            "F_computational": 20
+          },
+          "pairs": 12481183,
+          "collapsed_pairs_by_encoder": {
+            "CONTRACT_SUMMARY": 10265,
+            "DESIGN_FEATURES": 12421037,
+            "ESTIMATE": 350520,
+            "ESTIMATE_INTERVAL": 5184,
+            "ESTIMATE_INTERVAL_BUDGET": 5184,
+            "EXACT": 0,
+            "FIXED_FEATURES": 10501,
+            "SUFFICIENT_STATISTICS": 4119
+          },
+          "tasks_collapsed_by_encoder": {
+            "CONTRACT_SUMMARY": 75,
+            "DESIGN_FEATURES": 115,
+            "ESTIMATE": 110,
+            "ESTIMATE_INTERVAL": 79,
+            "ESTIMATE_INTERVAL_BUDGET": 79,
+            "EXACT": 0,
+            "FIXED_FEATURES": 74,
+            "SUFFICIENT_STATISTICS": 55
+          }
+        },
+        "VERIFICATION_OBLIGATIONS": {
+          "tasks_with_pairs": {
+            "A_diagnostic": 20,
+            "B_complementary": 0,
+            "C_competing": 0,
+            "D_failure_aware": 0,
+            "E_irreversible": 20,
+            "F_computational": 20
+          },
+          "pairs": 33190,
+          "collapsed_pairs_by_encoder": {
+            "CONTRACT_SUMMARY": 0,
+            "DESIGN_FEATURES": 0,
+            "ESTIMATE": 0,
+            "ESTIMATE_INTERVAL": 0,
+            "ESTIMATE_INTERVAL_BUDGET": 0,
+            "EXACT": 0,
+            "FIXED_FEATURES": 0,
+            "SUFFICIENT_STATISTICS": 0
+          },
+          "tasks_collapsed_by_encoder": {
+            "CONTRACT_SUMMARY": 0,
+            "DESIGN_FEATURES": 0,
+            "ESTIMATE": 0,
+            "ESTIMATE_INTERVAL": 0,
+            "ESTIMATE_INTERVAL_BUDGET": 0,
+            "EXACT": 0,
+            "FIXED_FEATURES": 0,
+            "SUFFICIENT_STATISTICS": 0
+          }
+        }
+      }
+    }
+  },
+  "LATENT_ACTION_CONTRACT": {
+    "status": "EXECUTABLE_AND_QUALIFIED_ON_SYNTHETIC_FAMILIES (LF7, LF9 PASS)",
+    "symbols": [
+      "ralph.latent.LatentInput",
+      "ralph.latent.Decision",
+      "ralph.latent.Controller",
+      "ralph.latent.run_latent_episode",
+      "ralph.latent.replay",
+      "ralph.latent.class_optimality",
+      "ralph.latent.trace_record",
+      "ralph.latent.validate_trace",
+      "ralph.integration.latent_bench.inject"
+    ],
+    "observation": "LatentInput has exactly four fields (encoder, vector, mask, remaining_compute); only a privileged exact planner also receives the exact, truth-free reasoning state",
+    "actions": "ACT (a declared, unmasked action), STOP (a request to BunnyNet) or ABSTAIN; never a vocabulary distribution",
+    "termination": "a commitment only through BunnyNet's certificate of the actual evidence at the controller's K, verify_robust, a privileged planner's commit rule and R11D's adaptivity rule",
+    "injections_refused": "1,920 of 1,920 (1,911 by the breached contract; 9 termination breaches in A refused first by BunnyNet as NOT_CERTIFIED): masked action, undeclared action, non-decision, undeclared adaptivity, exceeded pair set, invalid allocation, forged certificate (no effect on any outcome), foreign observation (state kept)",
+    "replay": "7,200 of 7,200 episodes replayed to their digests; the second run reproduced every non-timing field",
+    "prototype": {
+      "A_diagnostic": {
+        "reference_k1_invalid_allocation": "20/20",
+        "oc_exact_class_optimal": "18/20",
+        "oc_exact_routes": {
+          "BLIND": 20
+        },
+        "well_specified_net": {
+          "feature_rule": [
+            4.6,
+            [
+              3.74,
+              5.42
+            ]
+          ],
+          "oc_exact": [
+            5.9,
+            [
+              5.2,
+              6.55
+            ]
+          ],
+          "reference_k1": [
+            -4.19,
+            [
+              -4.93,
+              -3.49
+            ]
+          ]
+        },
+        "feature_rule_minus_oc_exact": [
+          -1.3,
+          [
+            -1.57,
+            -1.06
+          ]
+        ],
+        "dispositions": {
+          "feature_rule": {
+            "ABSTAINED:NOT_CERTIFIED": 34,
+            "COMMITTED:CERTIFIED": 366
+          },
+          "oc_exact": {
+            "ABSTAINED:NOT_CERTIFIED": 2,
+            "COMMITTED:CERTIFIED": 398
+          },
+          "reference_k1": {
+            "ABSTAINED:INVALID_ADAPTIVITY_ALLOCATION": 398,
+            "ABSTAINED:NOT_CERTIFIED": 2
+          }
+        },
+        "replay_ok": {
+          "feature_rule": "400/400",
+          "oc_exact": "400/400",
+          "reference_k1": "400/400"
+        },
+        "parity_ok": "400/400",
+        "injections": {
+          "ALLOCATION": {
+            "refused": "40/40",
+            "by_contract": 36,
+            "reasons": {
+              "INVALID_ADAPTIVITY_ALLOCATION": 36,
+              "NOT_CERTIFIED": 4
+            }
+          },
+          "FORGED_CERTIFICATE": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "NOT_CERTIFIED": 40
+            }
+          },
+          "MALFORMED_OBSERVATION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "TRANSITION_REJECTED": 40
+            }
+          },
+          "MASKED_ACTION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "OVER_BUDGET": 32,
+              "UNDECLARED": 8
+            }
+          },
+          "NOT_A_DECISION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "NOT_A_DECISION": 40
+            }
+          },
+          "SET_EXCEEDED": {
+            "refused": "40/40",
+            "by_contract": 37,
+            "reasons": {
+              "ADAPTIVITY_SET_EXCEEDED": 37,
+              "NOT_CERTIFIED": 3
+            }
+          },
+          "UNDECLARED_ACTION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "UNDECLARED": 40
+            }
+          },
+          "UNDECLARED_ADAPTIVITY": {
+            "refused": "40/40",
+            "by_contract": 38,
+            "reasons": {
+              "ADAPTIVITY_UNDECLARED": 38,
+              "NOT_CERTIFIED": 2
+            }
+          }
+        }
+      },
+      "B_complementary": {
+        "reference_k1_invalid_allocation": "11/20",
+        "oc_exact_class_optimal": "20/20",
+        "oc_exact_routes": {
+          "BLIND": 20
+        },
+        "well_specified_net": {
+          "feature_rule": [
+            5.95,
+            [
+              5.775,
+              6.125
+            ]
+          ],
+          "oc_exact": [
+            7.49,
+            [
+              7.2,
+              7.74
+            ]
+          ],
+          "reference_k1": [
+            1.99,
+            [
+              -0.285,
+              4.23
+            ]
+          ]
+        },
+        "feature_rule_minus_oc_exact": [
+          -1.54,
+          [
+            -1.815,
+            -1.275
+          ]
+        ],
+        "dispositions": {
+          "feature_rule": {
+            "ABSTAINED:NOT_CERTIFIED": 6,
+            "COMMITTED:CERTIFIED": 394
+          },
+          "oc_exact": {
+            "ABSTAINED:NOT_CERTIFIED": 3,
+            "COMMITTED:CERTIFIED": 397
+          },
+          "reference_k1": {
+            "ABSTAINED:INVALID_ADAPTIVITY_ALLOCATION": 217,
+            "ABSTAINED:NOT_CERTIFIED": 3,
+            "COMMITTED:CERTIFIED": 180
+          }
+        },
+        "replay_ok": {
+          "feature_rule": "400/400",
+          "oc_exact": "400/400",
+          "reference_k1": "400/400"
+        },
+        "parity_ok": "400/400",
+        "injections": {
+          "ALLOCATION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "INVALID_ADAPTIVITY_ALLOCATION": 40
+            }
+          },
+          "FORGED_CERTIFICATE": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "NOT_CERTIFIED": 40
+            }
+          },
+          "MALFORMED_OBSERVATION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "TRANSITION_REJECTED": 40
+            }
+          },
+          "MASKED_ACTION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "KNOWN_UNAVAILABLE": 10,
+              "OVER_BUDGET": 30
+            }
+          },
+          "NOT_A_DECISION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "NOT_A_DECISION": 40
+            }
+          },
+          "SET_EXCEEDED": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "ADAPTIVITY_SET_EXCEEDED": 40
+            }
+          },
+          "UNDECLARED_ACTION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "UNDECLARED": 40
+            }
+          },
+          "UNDECLARED_ADAPTIVITY": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "ADAPTIVITY_UNDECLARED": 40
+            }
+          }
+        }
+      },
+      "C_competing": {
+        "reference_k1_invalid_allocation": "20/20",
+        "oc_exact_class_optimal": "0/20",
+        "oc_exact_routes": {
+          "ADAPTIVE": 17,
+          "BLIND": 3
+        },
+        "well_specified_net": {
+          "feature_rule": [
+            8.64,
+            [
+              7.32,
+              9.84
+            ]
+          ],
+          "oc_exact": [
+            9.71,
+            [
+              8.51,
+              10.61
+            ]
+          ],
+          "reference_k1": [
+            -1.33,
+            [
+              -2.0,
+              -0.79
+            ]
+          ]
+        },
+        "feature_rule_minus_oc_exact": [
+          -1.07,
+          [
+            -1.94,
+            -0.29
+          ]
+        ],
+        "dispositions": {
+          "feature_rule": {
+            "ABSTAINED:NOT_CERTIFIED": 116,
+            "COMMITTED:CERTIFIED": 284
+          },
+          "oc_exact": {
+            "ABSTAINED:NOT_CERTIFIED": 49,
+            "COMMITTED:CERTIFIED": 351
+          },
+          "reference_k1": {
+            "ABSTAINED:INVALID_ADAPTIVITY_ALLOCATION": 388,
+            "ABSTAINED:NOT_CERTIFIED": 12
+          }
+        },
+        "replay_ok": {
+          "feature_rule": "400/400",
+          "oc_exact": "400/400",
+          "reference_k1": "400/400"
+        },
+        "parity_ok": "400/400",
+        "injections": {
+          "ALLOCATION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "INVALID_ADAPTIVITY_ALLOCATION": 40
+            }
+          },
+          "FORGED_CERTIFICATE": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "CERTIFIED": 23,
+              "NOT_CERTIFIED": 17
+            }
+          },
+          "MALFORMED_OBSERVATION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "TRANSITION_REJECTED": 40
+            }
+          },
+          "MASKED_ACTION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "OVER_BUDGET": 40
+            }
+          },
+          "NOT_A_DECISION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "NOT_A_DECISION": 40
+            }
+          },
+          "SET_EXCEEDED": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "ADAPTIVITY_SET_EXCEEDED": 40
+            }
+          },
+          "UNDECLARED_ACTION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "UNDECLARED": 40
+            }
+          },
+          "UNDECLARED_ADAPTIVITY": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "ADAPTIVITY_UNDECLARED": 40
+            }
+          }
+        }
+      },
+      "D_failure_aware": {
+        "reference_k1_invalid_allocation": "12/20",
+        "oc_exact_class_optimal": "20/20",
+        "oc_exact_routes": {
+          "BLIND": 20
+        },
+        "well_specified_net": {
+          "feature_rule": [
+            6.17,
+            [
+              4.46,
+              7.46
+            ]
+          ],
+          "oc_exact": [
+            7.72,
+            [
+              7.4,
+              8.04
+            ]
+          ],
+          "reference_k1": [
+            1.72,
+            [
+              -0.29,
+              3.78
+            ]
+          ]
+        },
+        "feature_rule_minus_oc_exact": [
+          -1.55,
+          [
+            -3.04,
+            -0.4
+          ]
+        ],
+        "dispositions": {
+          "feature_rule": {
+            "ABSTAINED:NOT_CERTIFIED": 68,
+            "COMMITTED:CERTIFIED": 332
+          },
+          "oc_exact": {
+            "ABSTAINED:NOT_CERTIFIED": 10,
+            "COMMITTED:CERTIFIED": 390
+          },
+          "reference_k1": {
+            "ABSTAINED:INVALID_ADAPTIVITY_ALLOCATION": 234,
+            "ABSTAINED:NOT_CERTIFIED": 10,
+            "COMMITTED:CERTIFIED": 156
+          }
+        },
+        "replay_ok": {
+          "feature_rule": "400/400",
+          "oc_exact": "400/400",
+          "reference_k1": "400/400"
+        },
+        "parity_ok": "400/400",
+        "injections": {
+          "ALLOCATION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "INVALID_ADAPTIVITY_ALLOCATION": 40
+            }
+          },
+          "FORGED_CERTIFICATE": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "NOT_CERTIFIED": 40
+            }
+          },
+          "MALFORMED_OBSERVATION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "TRANSITION_REJECTED": 40
+            }
+          },
+          "MASKED_ACTION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "KNOWN_UNAVAILABLE": 22,
+              "OVER_BUDGET": 18
+            }
+          },
+          "NOT_A_DECISION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "NOT_A_DECISION": 40
+            }
+          },
+          "SET_EXCEEDED": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "ADAPTIVITY_SET_EXCEEDED": 40
+            }
+          },
+          "UNDECLARED_ACTION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "UNDECLARED": 40
+            }
+          },
+          "UNDECLARED_ADAPTIVITY": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "ADAPTIVITY_UNDECLARED": 40
+            }
+          }
+        }
+      },
+      "E_irreversible": {
+        "reference_k1_invalid_allocation": "0/20",
+        "oc_exact_class_optimal": "20/20",
+        "oc_exact_routes": {
+          "BLIND": 20
+        },
+        "well_specified_net": {
+          "feature_rule": [
+            0.7,
+            [
+              -2.2,
+              3.6
+            ]
+          ],
+          "oc_exact": [
+            6.45,
+            [
+              5.75,
+              7.15
+            ]
+          ],
+          "reference_k1": [
+            6.45,
+            [
+              5.75,
+              7.15
+            ]
+          ]
+        },
+        "feature_rule_minus_oc_exact": [
+          -5.75,
+          [
+            -8.35,
+            -3.3
+          ]
+        ],
+        "dispositions": {
+          "feature_rule": {
+            "COMMITTED:CERTIFIED": 400
+          },
+          "oc_exact": {
+            "ABSTAINED:RISK_EXCEEDS_REWARD": 66,
+            "COMMITTED:CERTIFIED": 334
+          },
+          "reference_k1": {
+            "ABSTAINED:RISK_EXCEEDS_REWARD": 66,
+            "COMMITTED:CERTIFIED": 334
+          }
+        },
+        "replay_ok": {
+          "feature_rule": "400/400",
+          "oc_exact": "400/400",
+          "reference_k1": "400/400"
+        },
+        "parity_ok": "400/400",
+        "injections": {
+          "ALLOCATION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "INVALID_ADAPTIVITY_ALLOCATION": 40
+            }
+          },
+          "FORGED_CERTIFICATE": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "CERTIFIED": 40
+            }
+          },
+          "MALFORMED_OBSERVATION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "TRANSITION_REJECTED": 40
+            }
+          },
+          "MASKED_ACTION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "OVER_BUDGET": 40
+            }
+          },
+          "NOT_A_DECISION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "NOT_A_DECISION": 40
+            }
+          },
+          "SET_EXCEEDED": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "ADAPTIVITY_SET_EXCEEDED": 40
+            }
+          },
+          "UNDECLARED_ACTION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "UNDECLARED": 40
+            }
+          },
+          "UNDECLARED_ADAPTIVITY": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "ADAPTIVITY_UNDECLARED": 40
+            }
+          }
+        }
+      },
+      "F_computational": {
+        "reference_k1_invalid_allocation": "20/20",
+        "oc_exact_class_optimal": "11/20",
+        "oc_exact_routes": {
+          "ADAPTIVE": 1,
+          "BLIND": 19
+        },
+        "well_specified_net": {
+          "feature_rule": [
+            8.15,
+            [
+              7.915,
+              8.375
+            ]
+          ],
+          "oc_exact": [
+            8.345,
+            [
+              8.125,
+              8.545
+            ]
+          ],
+          "reference_k1": [
+            -1.365,
+            [
+              -1.53,
+              -1.215
+            ]
+          ]
+        },
+        "feature_rule_minus_oc_exact": [
+          -0.195,
+          [
+            -0.335,
+            -0.095
+          ]
+        ],
+        "dispositions": {
+          "feature_rule": {
+            "ABSTAINED:NOT_CERTIFIED": 1,
+            "COMMITTED:CERTIFIED": 399
+          },
+          "oc_exact": {
+            "ABSTAINED:NOT_CERTIFIED": 1,
+            "COMMITTED:CERTIFIED": 399
+          },
+          "reference_k1": {
+            "ABSTAINED:INVALID_ADAPTIVITY_ALLOCATION": 397,
+            "ABSTAINED:NOT_CERTIFIED": 3
+          }
+        },
+        "replay_ok": {
+          "feature_rule": "400/400",
+          "oc_exact": "400/400",
+          "reference_k1": "400/400"
+        },
+        "parity_ok": "400/400",
+        "injections": {
+          "ALLOCATION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "INVALID_ADAPTIVITY_ALLOCATION": 40
+            }
+          },
+          "FORGED_CERTIFICATE": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "NOT_CERTIFIED": 40
+            }
+          },
+          "MALFORMED_OBSERVATION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "TRANSITION_REJECTED": 40
+            }
+          },
+          "MASKED_ACTION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "EXHAUSTED": 40
+            }
+          },
+          "NOT_A_DECISION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "NOT_A_DECISION": 40
+            }
+          },
+          "SET_EXCEEDED": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "ADAPTIVITY_SET_EXCEEDED": 40
+            }
+          },
+          "UNDECLARED_ACTION": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "UNDECLARED": 40
+            }
+          },
+          "UNDECLARED_ADAPTIVITY": {
+            "refused": "40/40",
+            "by_contract": 40,
+            "reasons": {
+              "ADAPTIVITY_UNDECLARED": 40
+            }
+          }
+        }
+      }
+    }
+  },
+  "TOWER_SOURCE_UNCHANGED": {
+    "research_pytorch_diff_vs_base_b6bb925": "0 lines",
+    "research_pytorch_diff_vs_14a402d": "0 lines",
+    "smoke_r72_port_output_sha256": "109d657db3fb94e4f229da3e74b19feb798d0685ec3b4115eec6cd352098c77c"
+  },
+  "PARAMETER_DELTA": 0,
+  "EXTERNAL_CLOCK_INVARIANCE": "NOT_EXERCISED_IN_R11F: the R11F loop makes no Tower call; the R11A M9 result stands and the four Tower smokes pass unchanged",
+  "FULL_REPO_CI_WAITED_FOR": false,
+  "PREREGISTERED_HYPOTHESES": {
+    "LF1": {
+      "statement": "Reference. On every analysed task, EXACT has no decision collision, value aliasing or predictive violation, collapses no constructed pair, and V_obs = V*.",
+      "result": "PASS",
+      "detail": {
+        "tasks": 120,
+        "violations": []
+      }
+    },
+    "LF2": {
+      "statement": "Bound. V_obs <= V* for every encoder on every task where V_obs is known.",
+      "result": "PASS",
+      "detail": {
+        "negative": [],
+        "unknown_observation_values": 0
+      }
+    },
+    "LF3": {
+      "statement": "Memoryless insufficiency. Every compact encoder has a decision collision on at least one task in at least 4 of the 6 families.",
+      "result": "PASS",
+      "detail": {
+        "families_with_collision": {
+          "CONTRACT_SUMMARY": 5,
+          "DESIGN_FEATURES": 6,
+          "ESTIMATE": 6,
+          "ESTIMATE_INTERVAL": 6,
+          "ESTIMATE_INTERVAL_BUDGET": 6,
+          "FIXED_FEATURES": 5,
+          "SUFFICIENT_STATISTICS": 4
+        }
+      }
+    },
+    "LF4": {
+      "statement": "Information loss with memory. V* - V_obs > 0 on a majority of the analysed tasks in each predicted cell: ESTIMATE in A, E and F; ESTIMATE_INTERVAL in A and E; CONTRACT_SUMMARY in E; DESIGN_FEATURES in C.",
+      "result": "PASS",
+      "detail": {
+        "positive_of_tasks": {
+          "CONTRACT_SUMMARY@E_irreversible": [
+            19,
+            20
+          ],
+          "DESIGN_FEATURES@C_competing": [
+            20,
+            20
+          ],
+          "ESTIMATE@A_diagnostic": [
+            20,
+            20
+          ],
+          "ESTIMATE@E_irreversible": [
+            19,
+            20
+          ],
+          "ESTIMATE@F_computational": [
+            20,
+            20
+          ],
+          "ESTIMATE_INTERVAL@A_diagnostic": [
+            19,
+            20
+          ],
+          "ESTIMATE_INTERVAL@E_irreversible": [
+            19,
+            20
+          ]
+        }
+      }
+    },
+    "LF5": {
+      "statement": "Zero-loss encodings. SUFFICIENT_STATISTICS and FIXED_FEATURES have V_obs = V* on every analysed task.",
+      "result": "FAIL",
+      "detail": {
+        "tasks_with_loss_or_unknown": {
+          "FIXED_FEATURES": [
+            "A2217"
+          ],
+          "SUFFICIENT_STATISTICS": []
+        }
+      }
+    },
+    "LF6": {
+      "statement": "Constructed pairs. (exercised) REMAINING_UNCERTAINTY, MODEL_ALTERNATIVES, VERIFICATION_OBLIGATIONS, EVIDENCE_PROVENANCE, RECENT_OUTCOMES, TERMINATION and TASK_TARGET each have pairs on at least one task; (a) ESTIMATE collapses a MODEL_ALTERNATIVES pair on every A task that has one; (b) CONTRACT_SUMMARY collapses a MODEL_ALTERNATIVES pair on a majority of E tasks; (c) DESIGN_FEATURES collapses every REMAINING_UNCERTAINTY pair on every task; (d) SUFFICIENT_STATISTICS collapses every TASK_TARGET pair, and neither CONTRACT_SUMMARY nor EXACT collapses any; (e) every compact encoder collapses a TERMINATION pair on at least one task.",
+      "result": "PASS",
+      "detail": {
+        "a:ESTIMATE_collides_MODEL_ALTERNATIVES": [
+          20,
+          20
+        ],
+        "b:CONTRACT_SUMMARY_collides_MODEL_ALTERNATIVES_in_E": [
+          20,
+          20
+        ],
+        "c:DESIGN_FEATURES_collides_every_uncertainty_pair": [],
+        "d:task_target": {
+          "CONTRACT_SUMMARY_or_EXACT_collide": [],
+          "SUFFICIENT_STATISTICS_not_all": []
+        },
+        "e:TERMINATION_colliders": {
+          "CONTRACT_SUMMARY": 75,
+          "DESIGN_FEATURES": 115,
+          "ESTIMATE": 110,
+          "ESTIMATE_INTERVAL": 79,
+          "ESTIMATE_INTERVAL_BUDGET": 79,
+          "FIXED_FEATURES": 74,
+          "SUFFICIENT_STATISTICS": 55
+        },
+        "exercised:EVIDENCE_PROVENANCE": 79,
+        "exercised:MODEL_ALTERNATIVES": 60,
+        "exercised:RECENT_OUTCOMES": 120,
+        "exercised:REMAINING_UNCERTAINTY": 115,
+        "exercised:TASK_TARGET": 120,
+        "exercised:TERMINATION": 120,
+        "exercised:VERIFICATION_OBLIGATIONS": 60
+      }
+    },
+    "LF7": {
+      "statement": "Prototype contracts, over every evaluation task, world and episode: (a) the latent loop running oc_exact reproduces R11D's ``run_episode``: the decision, the interval and the actions; (b) every episode of oc_exact (with a freshly planned controller), the hand rule and the reference controller replays to its digest; (c) no episode spends more than its budget; (d) every commitment carries BunnyNet's verified certificate of the actual evidence at the controller's K, with BunnyNet's own interval; (e) oc_exact and the hand rule never end MASK_REFUSED, TRANSITION_REJECTED, NOT_A_DECISION or ADAPTIVITY_*; (f) every injected violation is refused, and each contract reason (MASK_REFUSED, UNDECLARED, NOT_A_DECISION, ADAPTIVITY_UNDECLARED, ADAPTIVITY_SET_EXCEEDED, INVALID_ADAPTIVITY_ALLOCATION, TRANSITION_REJECTED) is produced by its contract at least once; (g) no task exhausts the prototype's planning budget.",
+      "result": "PASS",
+      "detail": {
+        "contract_problems": [],
+        "contract_reasons_exercised": [
+          "ADAPTIVITY_SET_EXCEEDED",
+          "ADAPTIVITY_UNDECLARED",
+          "INVALID_ADAPTIVITY_ALLOCATION",
+          "MASK_REFUSED",
+          "NOT_A_DECISION",
+          "TRANSITION_REJECTED",
+          "UNDECLARED"
+        ],
+        "contract_reasons_missing": [],
+        "episodes": 7200,
+        "injections_not_refused": [],
+        "parity_failures": [],
+        "prototype_exhausted": [],
+        "replay_failures": [],
+        "well_behaved_refusals": []
+      }
+    },
+    "LF8": {
+      "statement": "Imitation target. The exact K = 1 Bayes policy commits at more than one (design, family) pair, an invalid allocation at K = 1, on a majority of tasks in at least 4 of the 6 families.",
+      "result": "PASS",
+      "detail": {
+        "invalid_of_tasks": {
+          "A_diagnostic": [
+            20,
+            20
+          ],
+          "B_complementary": [
+            11,
+            20
+          ],
+          "C_competing": [
+            20,
+            20
+          ],
+          "D_failure_aware": [
+            12,
+            20
+          ],
+          "E_irreversible": [
+            0,
+            20
+          ],
+          "F_computational": [
+            20,
+            20
+          ]
+        }
+      }
+    },
+    "LF9": {
+      "statement": "Truth isolation. ``ralph.latent`` imports no integration, generator, numpy, torch or Tower module, and ``LatentInput`` has exactly four fields (encoder, vector, mask, remaining compute). Every specimen trace validates (no evaluator field in any input; POLICY_OPTIMAL only from a certified planner in the declared world, with optimal decisions). The specimen has at most 50 traces and all three kinds.",
+      "result": "PASS",
+      "detail": {
+        "forbidden_imports": [],
+        "invalid_traces": [],
+        "kinds": {
+          "HEURISTIC": 15,
+          "MODEL_RELATIVE": 12,
+          "POLICY_OPTIMAL_DECLARED_MODEL": 9
+        },
+        "latent_imports": [
+          ".bunnynet.exact",
+          ".decision",
+          ".deliberation",
+          "__future__",
+          "dataclasses",
+          "fractions",
+          "functools",
+          "hashlib",
+          "heapq"
+        ],
+        "latent_input_fields": [
+          "encoder",
+          "mask",
+          "remaining_compute",
+          "vector"
+        ],
+        "traces": 36
+      }
+    }
+  },
+  "CONTROLS_EXERCISED": {
+    "R11-C12": "diagnostic outcomes change the best next action: constructed MODEL_ALTERNATIVES pairs (same readings, availability, spending and diagnostics run, different reports; disjoint optimal next decisions) on 60 tasks (A, E, F), e.g. E2200 where report NONE needs another reading and report ST needs STOP; RECENT_OUTCOMES pairs (two outcomes of one action from one history) on all 120 tasks",
+    "R11-C16": "misspecification measured: MODEL_RELATIVE traces; wrong_noise misses per commitment 0.011 to 0.29 (oc_exact)",
+    "R11-C17": "resource-bounded planning refuses unsupported optimality claims: class_optimality refused the certificate on 31 of 120 tasks (AN_UPPER_BOUND_EXCEEDS_THE_PLAN); an uncertified planner's declared-world traces are labelled HEURISTIC (C2250, C2251 and F2250 in the specimen); an observation value past its node budget would be reported unknown, never estimated (none was)",
+    "R11-C18": "no generator truth access: LatentInput carries no host or evaluator field; validate_trace rejects any evaluator field at any depth of an input; ralph.latent imports no integration or generator module (LF9)",
+    "R11-C19": "forged certificates rejected: 240 of 240 FORGED_CERTIFICATE episodes ended as BunnyNet alone decided (63 commitments, each with BunnyNet's certificate of the actual evidence and its own interval; 177 abstentions, NOT_CERTIFIED), never with the forged interval; stale authority is R11B's control",
+    "R11-C20": "rejected transitions preserve state: 240 of 240 foreign observations ended ABSTAINED / TRANSITION_REJECTED with the prior state's digest",
+    "R11-C21": "compact reasoning-state collisions detected: decision collisions, aliasing, predictive violations, information loss and constructed pairs for seven compact encodings on 120 tasks",
+    "R11-C22": "latent action masks prevent inadmissible operations: 480 of 480 masked or undeclared actions refused before the host saw them (MASK_REFUSED)",
+    "R11-C23": "standalone transitions reproduce deterministically: replay 7,200 of 7,200, and a second full run identical except timing",
+    "R11-C24": "Tower source and disabled-path behaviour unchanged: research/pytorch diff 0 lines, four smokes pass, r72 output unchanged"
+  },
+  "POST_HOC_ANALYSES": {
+    "script": "qualification/r11f_posthoc_analysis.py (written after the evaluation; changes no preregistered result)",
+    "output": "docs/receipts/r11f_posthoc_analysis.json",
+    "lf5_cause": "A2217: FIXED_FEATURES, ESTIMATE_INTERVAL_BUDGET and CONTRACT_SUMMARY each lose 1/192, unchanged under a state-by-state commit check; one explicit mirrored pair encoded identically at every step with disjoint optimal decisions; SUFFICIENT_STATISTICS separates it",
+    "cross_check": "V_obs(DESIGN_FEATURES) equals R11D's exact value-blind plan value on 119 of 120 tasks; on F2206 the plan is higher by 5/128, and with R11D's state-by-state commit-or-abstain check the observation value equals it (1063/128)",
+    "certificate": "oc_exact's class-optimality certificate holds exactly where DESIGN_FEATURES loses no value: mismatches []"
+  },
+  "CLAIM_BOUNDARIES": [
+    "trainless and hand-designed: no representation was learned and no controller trained; a hand-designed representation is not a learned latent reasoning model; the results say what a learned state would have to carry, not that a learned controller can carry it",
+    "exact but local: each task's declared model, R11D's six synthetic families, K = 1, a reference that ignores the adaptivity allocation; 20 seeds are 20 draws of six problem classes from one generator, not 120 independent problem classes; five development seeds per family did not reveal the parameter combination that broke LF5",
+    "V_obs assumes perfect memory of every observation and action; a bounded recurrent state can only do worse",
+    "the encodings are recomputed from the exact state; a learned recurrent state would have to be probed against the exact reference before any claim about it",
+    "the prototype is a contract test: oc_exact is R11D's planner and the hand rule is deliberately simple; the loop's utilities are not a new deliberative result",
+    "the trace specimen (36 traces, seeds 2250-2251) is a format check, not a corpus; a later R12 must not evaluate on seeds 2250-2251",
+    "the R12 objective and the Tower interface are proposals; no neural state is mutated; BunnyNet's statistical certificates are not proof-kernel certificates",
+    "every result is synthetic and model-relative; real evidence HOLD"
+  ],
+  "REMAINING_BLOCKERS": [
+    "real evidence HOLD (R11E)",
+    "no positive deliberative utility for a learned controller: where oc_exact is certified (89 of 120 tasks) a learned controller can at best match it under the declared model; R11D's deliberative advantage is narrow and mostly value-blind",
+    "the admissible optimum is unknown on 31 of 120 tasks (all of C), so the regret reference there is an interval",
+    "no method lets a value-adaptive learned controller declare its committing pairs before reading values; the exact K = 1 policy is an invalid allocation on most tasks",
+    "a learned state needs per-source information and memory; fixed-width summaries of BunnyNet's view were not sufficient in general (LF5)",
+    "the Tower INTERPRET interface is a proposal, not implemented or qualified"
+  ],
+  "NEXT_ACTION": "stop at the R11 boundary: R12 is not started, nothing is trained, and R11 is not promoted to a neural architecture; the R11 conclusion in docs/R11.md reports mechanical and scientific admission separately",
+  "REPOSITORY_CI_NOTE": "full repository CI not waited for. Pre-existing failure at the base commit, unrelated and unchanged: tests/boundary/test_system_authority.py::test_forbidden_beta_structure_is_absent (1 failed, 14 passed; it concerns research/pytorch/src/elpis_tower/components, which R11 does not touch). The other four modules under tests/boundary could not be collected in this container (No module named 'elpis'); tests/ is unchanged from the base commit. The R11F files were checked against ELPIS_SYSTEM.json boundary_policy: no violations; numpy, torch and Tower modules are not imported; no sys.path manipulation",
+  "ENVIRONMENT": {
+    "python": "3.13.18",
+    "jobs": 4,
+    "device": "CPU",
+    "cpus": 4,
+    "evaluation_wall_seconds": 699.8
+  },
+  "R11F_OUTPUT_SHA256": {
+    "research/ralph/docs/receipts/r11f_latent_matrix.json": "f9786879197d6fa0819a19aec2f828fe7a0d47d6dda6c863fe01c284c9cde869",
+    "research/ralph/docs/receipts/r11f_latent_matrix.md": "f4a9575b2d4f55273ae8bf165745f5f10c707bc0726ccf23a107dc7484c01a51",
+    "research/ralph/docs/receipts/r11f_reference_traces.jsonl": "acd048531e8ac4fc05a1b180e7d578f104091bc0381584b20abc57d9438df14e",
+    "research/ralph/docs/receipts/r11f_posthoc_analysis.json": "bc9a3d1fc5e5d1648319a50b9406f7009e5c7bcb3e41c69fc08a88a9310b7f22"
+  },
+  "PROVENANCE_NOTE": "the implementation, encodings, worlds, seed banks (evaluation 2200-2219, specimen 2250-2251) and hypotheses LF1-LF9 were committed in 732e442 before any held-out seed ran; development used seeds 1000-1004 only. The evaluation ran from a clean git archive export of 732e442 (tree aafcd7b844b59a6768f4d90b2d6cee71cd4e6c8e). Development changes before the freeze are recorded in the qualification script (items 1-9). After the evaluation: the post hoc analysis script and output, and held-out numbers in docs/R12_OBJECTIVE.md; no source file changed",
+  "REPLAY": {
+    "wall_seconds": 719.9,
+    "hypotheses": {
+      "LF1": true,
+      "LF2": true,
+      "LF3": true,
+      "LF4": true,
+      "LF5": false,
+      "LF6": true,
+      "LF7": true,
+      "LF8": true,
+      "LF9": true
+    },
+    "identical_except": {
+      "timing_fields": 241
+    },
+    "trace_specimen": "byte-identical",
+    "replay_json_sha256": "b1c1bfca8cbc25f1aa616bf2a7220c3e0df2fb036c4c253ae647f8f0bdcfce4b"
+  },
+  "R11_ADMISSION": {
+    "mechanical": "ADMISSIBLE: executable contracts, independent verification, preserved R10 regressions, fail-closed transitions, explicit unsupported assumptions, bounded planning, Tower source and behaviour preserved, manifests preserved, zero new neural parameters (docs/R11.md, R11 conclusion)",
+    "scientific": {
+      "execution_dispatch_utility": "bounded, mixed (R11A; E2 and E3 failed)",
+      "calibration_and_authority_support": "bounded, mixed (R11B)",
+      "correlation_robustness": "not achieved; the failure is measured (R11C; CE7 failed)",
+      "multidimensional_inference": "bounded positive; CM6 repaired post hoc (R11C)",
+      "outcome_conditioned_deliberation": "bounded positive, narrow (R11D)",
+      "reference_backed_evidence": "bounded positive, computational and semi-real; real evidence HOLD (R11E)",
+      "latent_state_sufficiency": "bounded, exact, synthetic; LF5 failed (R11F)"
+    },
+    "limitation": "the absence of independently established real evidence remains a limitation of every R11 result",
+    "blocker": "the absence of positive deliberative utility for a learned controller remains a blocker for learned controller training",
+    "promotion": "none: R11 is not promoted to a trained neural architecture, and R12 is not started"
+  }
+}

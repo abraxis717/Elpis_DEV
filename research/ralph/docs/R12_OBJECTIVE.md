@@ -82,28 +82,40 @@ Three further training-time checks are required:
 
 ## 3. Why imitating the current planner is not assumed to work
 
-R11F measured four reasons. The numbers are in [R11.md](R11.md#r11f-latent-controller-foundations).
+R11F measured four reasons on 120 held-out tasks (seeds 2200–2219). The numbers are in
+[R11.md](R11.md#r11f-latent-controller-foundations).
 
 1. **The natural imitation target is not an admissible controller.** The exact K = 1 Bayes policy, the unrestricted
-   optimum and the obvious "teacher", commits at more than one (design, family) pair on most tasks of most families
-   (LF8). Under the adaptivity rule its commitments are refused. A student that imitated it faithfully would inherit
-   an invalid allocation.
+   optimum and the obvious "teacher", commits at more than one (design, family) pair on 20 of 20 tasks in A, C and F,
+   11 in B and 12 in D; only in E is it a valid allocation (LF8). Under the adaptivity rule its commitments are
+   refused: run as a controller, it was refused in 398 of 400 A episodes, 388 C and 397 F. A student that imitated it
+   faithfully would inherit an invalid allocation.
 2. **The admissible optimum is not always known.** R11D's `oc_exact` plan carries R11F's class-optimality certificate
-   only on some tasks. Where it falls short of an unrestricted upper bound, its traces are labelled HEURISTIC, and the
-   regret reference is an interval, not a number.
+   on 89 of 120 tasks, and on none in C. Where it falls short of an unrestricted upper bound, its traces are labelled
+   HEURISTIC, and the regret reference is an interval, not a number.
 3. **The planner is model-relative.** Under misspecification R11D's planners commit wrongly (in A under
    family_omits_truth, in 736 of 800 episodes). Imitation copies the model's errors along with its decisions.
 4. **The planner's advantage is narrow.** R11D found that the deliberative advantage is mostly value-blind contingent
    planning. The value of conditioning on readings was positive in one family (C), small, and captured by a depth-1
-   lookahead at about 6% of the compute. R11F's sufficiency results agree: the value-blind encoding loses no
-   decision-relevant information in the families where the optimal plan is value-blind. A learned controller's only
-   prospective benefit over the exact planner is amortized compute, and R11D's break-even prices bound that benefit.
+   lookahead at about 6% of the compute. R11F's sufficiency results agree: the value-blind encoding (DESIGN_FEATURES)
+   lost no value on exactly the 89 tasks where `oc_exact` is certified class-optimal, and it lost value on every C
+   task. Where the plan is certified, a learned controller can at best match it under the declared model. Its
+   prospective benefit there is amortized compute, and R11D's break-even prices bound that benefit. A learned
+   controller trained on misspecified worlds might degrade less than a model-relative planner, but nothing in R11
+   measures that.
 
-R11F also measured what a learned state would need. Compact encodings that reconstruct the estimate (ESTIMATE,
-ESTIMATE_INTERVAL) lose decision-relevant information even for a controller with perfect memory. R11D's own contract
-summary loses the calibration report under accepted declarations (E). Only encodings at least as informative as the
-per-source statistics plus reports, availability and budget (SUFFICIENT_STATISTICS, FIXED_FEATURES) lose nothing,
-and only for a recurrent controller with memory: as memoryless observations they still collide.
+R11F also measured what a learned state would need:
+- Compact encodings that reconstruct the estimate (ESTIMATE, ESTIMATE_INTERVAL) lose decision-relevant information
+  even for a controller with perfect memory: ESTIMATE on 67 of 120 tasks, ESTIMATE_INTERVAL on 49.
+- R11D's own contract summary loses the calibration report under accepted declarations (19 of 20 E tasks).
+- The per-source statistics with reports, availability and spending (SUFFICIENT_STATISTICS) lost nothing on any of
+  the 120 tasks, but only for a recurrent controller with memory: as a memoryless observation they still collide.
+- FIXED_FEATURES, a fixed-width vector of BunnyNet's view, the pooled estimate and the value-blind design features,
+  lost value on one task (A2217). There, which of two equal-variance suspects read higher decided the next action,
+  and the pooled estimate cannot tell. Its preregistered sufficiency (LF5) failed.
+
+A learned state must therefore carry per-source information and memory, and it must be probed against the exact
+reference rather than assumed sufficient because it reconstructs BunnyNet's view.
 
 ## 4. Preconditions for R12 training (blockers carried out of R11)
 
@@ -114,9 +126,9 @@ R12 training should not begin until each of these is resolved, or explicitly acc
    positive deliberative utility remains a blocker for learned controller training.
 2. **Real evidence.** The real-evidence obligation is HOLD (R11E). Every R11 result is synthetic or computational
    and model-relative.
-3. **A qualified regret reference.** On tasks without a class-optimality certificate, the admissible optimum is
-   unknown. Either an exact constrained solver or a reported bound gap is needed before regret can be a training
-   signal there.
+3. **A qualified regret reference.** On tasks without a class-optimality certificate (31 of 120 held-out tasks,
+   including all of C), the admissible optimum is unknown. Either an exact constrained solver or a reported bound gap
+   is needed before regret can be a training signal there.
 4. **An allocation method.** A value-adaptive learned controller needs a way to declare its committing pairs from the
    specification before reading values. No such method exists. A value-blind learned controller needs none.
 5. **Tower interface qualification.** The typed interface of
