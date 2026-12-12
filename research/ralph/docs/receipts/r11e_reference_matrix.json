@@ -1,0 +1,3883 @@
+{
+ "phase": "R11E",
+ "script": "research/ralph/qualification/r11e_reference_matrix.py",
+ "mode": "evaluation",
+ "seeds": [
+  2100,
+  2101,
+  2102,
+  2103,
+  2104,
+  2105,
+  2106,
+  2107,
+  2108,
+  2109,
+  2110,
+  2111,
+  2112,
+  2113,
+  2114,
+  2115,
+  2116,
+  2117,
+  2118,
+  2119
+ ],
+ "dev_seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004
+ ],
+ "eval_seeds": [
+  2100,
+  2101,
+  2102,
+  2103,
+  2104,
+  2105,
+  2106,
+  2107,
+  2108,
+  2109,
+  2110,
+  2111,
+  2112,
+  2113,
+  2114,
+  2115,
+  2116,
+  2117,
+  2118,
+  2119
+ ],
+ "cells": [
+  "calibrated_poly",
+  "calibrated_exp",
+  "gaussian_skewed",
+  "plugin_small",
+  "fault_scaled",
+  "fault_quadrature",
+  "fault_stale",
+  "fault_mirrored",
+  "reference_coarse"
+ ],
+ "tasks_per_cell_and_seed": 100,
+ "cell_specs": {
+  "calibrated_poly": {
+   "kind": "POLY",
+   "panel": [
+    [
+     "MC1",
+     "MC",
+     16
+    ],
+    [
+     "MC2",
+     "MC",
+     32
+    ],
+    [
+     "AV1",
+     "AV",
+     8
+    ]
+   ],
+   "skewed": false,
+   "references": [
+    "FINE"
+   ]
+  },
+  "calibrated_exp": {
+   "kind": "EXP",
+   "panel": [
+    [
+     "MC1",
+     "MC",
+     16
+    ],
+    [
+     "MC2",
+     "MC",
+     32
+    ]
+   ],
+   "skewed": false,
+   "references": [
+    "FINE"
+   ]
+  },
+  "gaussian_skewed": {
+   "kind": "POLY",
+   "panel": [
+    [
+     "MC1",
+     "MC",
+     4
+    ],
+    [
+     "MC2",
+     "MC",
+     4
+    ]
+   ],
+   "skewed": true,
+   "references": [
+    "FINE"
+   ]
+  },
+  "plugin_small": {
+   "kind": "POLY",
+   "panel": [
+    [
+     "PL1",
+     "PL",
+     4
+    ],
+    [
+     "PL2",
+     "PL",
+     4
+    ],
+    [
+     "PL3",
+     "PL",
+     8
+    ]
+   ],
+   "skewed": false,
+   "references": [
+    "FINE"
+   ]
+  },
+  "fault_scaled": {
+   "kind": "POLY",
+   "panel": [
+    [
+     "MC1",
+     "MC",
+     64
+    ],
+    [
+     "MC2",
+     "MC",
+     256
+    ],
+    [
+     "SC1",
+     "SC",
+     256
+    ]
+   ],
+   "skewed": false,
+   "references": [
+    "FINE"
+   ]
+  },
+  "fault_quadrature": {
+   "kind": "POLY",
+   "panel": [
+    [
+     "MC1",
+     "MC",
+     64
+    ],
+    [
+     "MC2",
+     "MC",
+     256
+    ],
+    [
+     "RL1",
+     "RL",
+     4
+    ]
+   ],
+   "skewed": false,
+   "references": [
+    "FINE"
+   ]
+  },
+  "fault_stale": {
+   "kind": "POLY",
+   "panel": [
+    [
+     "MC1",
+     "MC",
+     64
+    ],
+    [
+     "MC2",
+     "MC",
+     256
+    ],
+    [
+     "ST1",
+     "ST",
+     256
+    ]
+   ],
+   "skewed": false,
+   "references": [
+    "FINE"
+   ]
+  },
+  "fault_mirrored": {
+   "kind": "POLY",
+   "panel": [
+    [
+     "MC1",
+     "MC",
+     64
+    ],
+    [
+     "MR1",
+     "MR",
+     64
+    ],
+    [
+     "MR2",
+     "MR",
+     64
+    ],
+    [
+     "MR3",
+     "MR",
+     64
+    ],
+    [
+     "MR4",
+     "MR",
+     64
+    ],
+    [
+     "MR5",
+     "MR",
+     64
+    ],
+    [
+     "MR6",
+     "MR",
+     64
+    ],
+    [
+     "MR7",
+     "MR",
+     64
+    ]
+   ],
+   "skewed": false,
+   "references": [
+    "FINE"
+   ]
+  },
+  "reference_coarse": {
+   "kind": "EXP",
+   "panel": [
+    [
+     "MC1",
+     "MC",
+     16
+    ],
+    [
+     "MC2",
+     "MC",
+     32
+    ]
+   ],
+   "skewed": false,
+   "references": [
+    "FINE",
+    "COARSE",
+    "APPROXIMATE"
+   ]
+  }
+ },
+ "preregistration": {
+  "RE1": "every FINE and COARSE record admissible against the procedures under test; APPROXIMATE refused with exactly APPROXIMATE_REFERENCE_IS_NOT_A_LABEL; planted records refused: decision procedure as reference (REFERENCE_IS_UNDER_TEST), BunnyNet admission as cross-check (CROSS_CHECK_IS_UNDER_TEST), superseded quantity (STALE_OR_FOREIGN_QUANTITY)",
+  "RE2": "cross-checks agree (Boole == antiderivative exactly; limit bounds intersect the certified enclosure) and the FINE reference resolves every commitment",
+  "RE3": "zero libm violations: every binary64 exp evaluation within 2^-48 relative of exp at the exact argument",
+  "RE4": "calibrated_poly, calibrated_exp, gaussian_skewed: naive miss CI95 upper < alpha; robust and checked CI95 upper < alpha + delta; checked commits on >= 99% of tasks",
+  "RE5": "fault_scaled, fault_quadrature, fault_stale, fault_mirrored, plugin_small: naive miss CI95 lower > alpha",
+  "RE6": "(a) robust CI95 upper < alpha + delta in fault_scaled, fault_quadrature, fault_stale; (b) robust CI95 lower > alpha + delta in fault_mirrored; (c) checked CI95 upper < alpha + delta in every fault cell and plugin_small",
+  "RE7": "reference_coarse: (a) no resolved COARSE label differs from the FINE label; (b) the APPROXIMATE value used as exact mislabels at least one commitment",
+  "RE8": "each fault cell: checked minus the stronger of naive and gaussian (per cell, after the fact), paired utility per task, CI95 lower > 0"
+ },
+ "hypotheses": {
+  "RE1": {
+   "pass": true,
+   "failures": [],
+   "tasks": 18000
+  },
+  "RE2": {
+   "pass": true,
+   "cross_check_failures": [],
+   "fine_unresolved": {}
+  },
+  "RE3": {
+   "pass": true,
+   "evaluations": 192000,
+   "violations": 0,
+   "worst_relative_upper_bound": 2.207417388964748e-16
+  },
+  "RE4": {
+   "pass": true,
+   "detail": {
+    "calibrated_poly|naive": {
+     "miss": 0.0005,
+     "ci95": [
+      0.0,
+      0.0015
+     ],
+     "holds": true
+    },
+    "calibrated_poly|robust": {
+     "miss": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "holds": true
+    },
+    "calibrated_poly|checked": {
+     "miss": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "holds": true
+    },
+    "calibrated_exp|naive": {
+     "miss": 0.0015,
+     "ci95": [
+      0.0,
+      0.003
+     ],
+     "holds": true
+    },
+    "calibrated_exp|robust": {
+     "miss": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "holds": true
+    },
+    "calibrated_exp|checked": {
+     "miss": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "holds": true
+    },
+    "gaussian_skewed|naive": {
+     "miss": 0.0035,
+     "ci95": [
+      0.001,
+      0.006
+     ],
+     "holds": true
+    },
+    "gaussian_skewed|robust": {
+     "miss": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "holds": true
+    },
+    "gaussian_skewed|checked": {
+     "miss": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "holds": true
+    },
+    "calibrated_poly|checked_commit_rate": {
+     "rate": 1.0,
+     "holds": true
+    },
+    "calibrated_exp|checked_commit_rate": {
+     "rate": 1.0,
+     "holds": true
+    },
+    "gaussian_skewed|checked_commit_rate": {
+     "rate": 1.0,
+     "holds": true
+    }
+   }
+  },
+  "RE5": {
+   "pass": true,
+   "detail": {
+    "fault_scaled|naive": {
+     "miss": 0.3055,
+     "ci95": [
+      0.29,
+      0.322
+     ],
+     "holds": true
+    },
+    "fault_quadrature|naive": {
+     "miss": 0.772,
+     "ci95": [
+      0.7505,
+      0.7935
+     ],
+     "holds": true
+    },
+    "fault_stale|naive": {
+     "miss": 0.8895,
+     "ci95": [
+      0.8775,
+      0.902
+     ],
+     "holds": true
+    },
+    "fault_mirrored|naive": {
+     "miss": 0.277,
+     "ci95": [
+      0.2585,
+      0.297
+     ],
+     "holds": true
+    },
+    "plugin_small|naive": {
+     "miss": 0.204,
+     "ci95": [
+      0.187,
+      0.222
+     ],
+     "holds": true
+    }
+   }
+  },
+  "RE6": {
+   "pass": true,
+   "a": {
+    "pass": true,
+    "detail": {
+     "fault_scaled|robust": {
+      "miss": 0.0005,
+      "ci95": [
+       0.0,
+       0.0015
+      ],
+      "holds": true
+     },
+     "fault_quadrature|robust": {
+      "miss": 0.001,
+      "ci95": [
+       0.0,
+       0.0025
+      ],
+      "holds": true
+     },
+     "fault_stale|robust": {
+      "miss": 0.0025,
+      "ci95": [
+       0.0005,
+       0.005
+      ],
+      "holds": true
+     }
+    }
+   },
+   "b": {
+    "pass": true,
+    "detail": {
+     "fault_mirrored|robust": {
+      "miss": 0.2395,
+      "ci95": [
+       0.2225,
+       0.257
+      ],
+      "holds": true
+     }
+    }
+   },
+   "c": {
+    "pass": true,
+    "detail": {
+     "fault_scaled|checked": {
+      "miss": 0.0005,
+      "ci95": [
+       0.0,
+       0.0015
+      ],
+      "holds": true
+     },
+     "fault_quadrature|checked": {
+      "miss": 0.001,
+      "ci95": [
+       0.0,
+       0.0025
+      ],
+      "holds": true
+     },
+     "fault_stale|checked": {
+      "miss": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "holds": true
+     },
+     "fault_mirrored|checked": {
+      "miss": 0.001,
+      "ci95": [
+       0.0,
+       0.0025
+      ],
+      "holds": true
+     },
+     "plugin_small|checked": {
+      "miss": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "holds": true
+     }
+    }
+   }
+  },
+  "RE7": {
+   "pass": true,
+   "coarse_contradictions": {
+    "naive": 0,
+    "gaussian": 0,
+    "robust": 0,
+    "checked": 0
+   },
+   "approximate_as_exact_mismatches": {
+    "naive": 0,
+    "gaussian": 41,
+    "robust": 0,
+    "checked": 0
+   },
+   "coarse_unresolved": {
+    "naive": 16,
+    "gaussian": 303,
+    "robust": 0,
+    "checked": 0
+   }
+  },
+  "RE8": {
+   "pass": true,
+   "detail": {
+    "fault_scaled": {
+     "strongest_baseline": "naive",
+     "mean": 1.22,
+     "ci95": [
+      1.16,
+      1.286
+     ],
+     "holds": true
+    },
+    "fault_quadrature": {
+     "strongest_baseline": "naive",
+     "mean": 3.084,
+     "ci95": [
+      2.998,
+      3.168
+     ],
+     "holds": true
+    },
+    "fault_stale": {
+     "strongest_baseline": "naive",
+     "mean": 3.558,
+     "ci95": [
+      3.51,
+      3.608
+     ],
+     "holds": true
+    },
+    "fault_mirrored": {
+     "strongest_baseline": "naive",
+     "mean": 1.104,
+     "ci95": [
+      1.032,
+      1.184
+     ],
+     "holds": true
+    }
+   }
+  }
+ },
+ "cells_table": {
+  "calibrated_poly": {
+   "naive": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 1,
+    "unresolved": 0,
+    "miss_per_task": 0.0005,
+    "miscoverage_among_commits": 0.0005,
+    "miss_ci95": [
+     0.0005,
+     0.0,
+     0.0015
+    ],
+    "utility_per_task": 0.998,
+    "median_width": 0.3919355285809533,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "gaussian": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 204,
+    "unresolved": 0,
+    "miss_per_task": 0.102,
+    "miscoverage_among_commits": 0.102,
+    "miss_ci95": [
+     0.102,
+     0.0895,
+     0.116
+    ],
+    "utility_per_task": 0.592,
+    "median_width": 0.2038827749494137,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "robust": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 0,
+    "unresolved": 0,
+    "miss_per_task": 0.0,
+    "miscoverage_among_commits": 0.0,
+    "miss_ci95": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "utility_per_task": 1.0,
+    "median_width": 0.9270814281809436,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "checked": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 0,
+    "unresolved": 0,
+    "miss_per_task": 0.0,
+    "miscoverage_among_commits": 0.0,
+    "miss_ci95": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "utility_per_task": 1.0,
+    "median_width": 0.9270814281809436,
+    "abstention_reasons": {},
+    "dropped": {}
+   }
+  },
+  "calibrated_exp": {
+   "naive": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 3,
+    "unresolved": 0,
+    "miss_per_task": 0.0015,
+    "miscoverage_among_commits": 0.0015,
+    "miss_ci95": [
+     0.0015,
+     0.0,
+     0.003
+    ],
+    "utility_per_task": 0.994,
+    "median_width": 0.4491061562080977,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "gaussian": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 218,
+    "unresolved": 0,
+    "miss_per_task": 0.109,
+    "miscoverage_among_commits": 0.109,
+    "miss_ci95": [
+     0.109,
+     0.0995,
+     0.1195
+    ],
+    "utility_per_task": 0.564,
+    "median_width": 0.23362263101304756,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "robust": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 0,
+    "unresolved": 0,
+    "miss_per_task": 0.0,
+    "miscoverage_among_commits": 0.0,
+    "miss_ci95": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "utility_per_task": 1.0,
+    "median_width": 1.0259403359810602,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "checked": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 0,
+    "unresolved": 0,
+    "miss_per_task": 0.0,
+    "miscoverage_among_commits": 0.0,
+    "miss_ci95": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "utility_per_task": 1.0,
+    "median_width": 1.0259403359810602,
+    "abstention_reasons": {},
+    "dropped": {}
+   }
+  },
+  "gaussian_skewed": {
+   "naive": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 7,
+    "unresolved": 0,
+    "miss_per_task": 0.0035,
+    "miscoverage_among_commits": 0.0035,
+    "miss_ci95": [
+     0.0035,
+     0.001,
+     0.006
+    ],
+    "utility_per_task": 0.986,
+    "median_width": 4.770278351999551,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "gaussian": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 168,
+    "unresolved": 0,
+    "miss_per_task": 0.084,
+    "miscoverage_among_commits": 0.084,
+    "miss_ci95": [
+     0.084,
+     0.07,
+     0.098
+    ],
+    "utility_per_task": 0.664,
+    "median_width": 2.48147339744399,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "robust": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 0,
+    "unresolved": 0,
+    "miss_per_task": 0.0,
+    "miscoverage_among_commits": 0.0,
+    "miss_ci95": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "utility_per_task": 1.0,
+    "median_width": 7.846774263216288,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "checked": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 0,
+    "unresolved": 0,
+    "miss_per_task": 0.0,
+    "miscoverage_among_commits": 0.0,
+    "miss_ci95": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "utility_per_task": 1.0,
+    "median_width": 7.846774263216288,
+    "abstention_reasons": {},
+    "dropped": {}
+   }
+  },
+  "plugin_small": {
+   "naive": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 408,
+    "unresolved": 0,
+    "miss_per_task": 0.204,
+    "miscoverage_among_commits": 0.204,
+    "miss_ci95": [
+     0.204,
+     0.187,
+     0.222
+    ],
+    "utility_per_task": 0.184,
+    "median_width": 1.1537418242083894,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "gaussian": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 812,
+    "unresolved": 0,
+    "miss_per_task": 0.406,
+    "miscoverage_among_commits": 0.406,
+    "miss_ci95": [
+     0.406,
+     0.3865,
+     0.425
+    ],
+    "utility_per_task": -0.624,
+    "median_width": 0.600170353390709,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "robust": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 37,
+    "unresolved": 0,
+    "miss_per_task": 0.0185,
+    "miscoverage_among_commits": 0.0185,
+    "miss_ci95": [
+     0.0185,
+     0.012,
+     0.0255
+    ],
+    "utility_per_task": 0.926,
+    "median_width": 2.1747367332912395,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "checked": {
+    "tasks": 2000,
+    "commits": 0,
+    "incorrect": 0,
+    "unresolved": 0,
+    "miss_per_task": 0.0,
+    "miscoverage_among_commits": null,
+    "miss_ci95": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "utility_per_task": 0.0,
+    "median_width": null,
+    "abstention_reasons": {
+     "NO_ADMISSIBLE_EVIDENCE": 2000
+    },
+    "dropped": {
+     "UNSUPPORTED_DECLARATION": 2000
+    }
+   }
+  },
+  "fault_scaled": {
+   "naive": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 611,
+    "unresolved": 0,
+    "miss_per_task": 0.3055,
+    "miscoverage_among_commits": 0.3055,
+    "miss_ci95": [
+     0.3055,
+     0.29,
+     0.322
+    ],
+    "utility_per_task": -0.222,
+    "median_width": 0.2413631555136495,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "gaussian": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 1590,
+    "unresolved": 0,
+    "miss_per_task": 0.795,
+    "miscoverage_among_commits": 0.795,
+    "miss_ci95": [
+     0.795,
+     0.778,
+     0.81
+    ],
+    "utility_per_task": -2.18,
+    "median_width": 0.12555582826297815,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "robust": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 1,
+    "unresolved": 0,
+    "miss_per_task": 0.0005,
+    "miscoverage_among_commits": 0.0005,
+    "miss_ci95": [
+     0.0005,
+     0.0,
+     0.0015
+    ],
+    "utility_per_task": 0.998,
+    "median_width": 0.5132539760777386,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "checked": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 1,
+    "unresolved": 0,
+    "miss_per_task": 0.0005,
+    "miscoverage_among_commits": 0.0005,
+    "miss_ci95": [
+     0.0005,
+     0.0,
+     0.0015
+    ],
+    "utility_per_task": 0.998,
+    "median_width": 0.5132539760777386,
+    "abstention_reasons": {},
+    "dropped": {}
+   }
+  },
+  "fault_quadrature": {
+   "naive": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 1544,
+    "unresolved": 0,
+    "miss_per_task": 0.772,
+    "miscoverage_among_commits": 0.772,
+    "miss_ci95": [
+     0.772,
+     0.7505,
+     0.7935
+    ],
+    "utility_per_task": -2.088,
+    "median_width": 0.24088886875475815,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "gaussian": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 1853,
+    "unresolved": 0,
+    "miss_per_task": 0.9265,
+    "miscoverage_among_commits": 0.9265,
+    "miss_ci95": [
+     0.9265,
+     0.9135,
+     0.939
+    ],
+    "utility_per_task": -2.706,
+    "median_width": 0.12530910681653354,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "robust": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 2,
+    "unresolved": 0,
+    "miss_per_task": 0.001,
+    "miscoverage_among_commits": 0.001,
+    "miss_ci95": [
+     0.001,
+     0.0,
+     0.0025
+    ],
+    "utility_per_task": 0.996,
+    "median_width": 0.6175469548117521,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "checked": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 2,
+    "unresolved": 0,
+    "miss_per_task": 0.001,
+    "miscoverage_among_commits": 0.001,
+    "miss_ci95": [
+     0.001,
+     0.0,
+     0.0025
+    ],
+    "utility_per_task": 0.996,
+    "median_width": 0.6175469548117521,
+    "abstention_reasons": {},
+    "dropped": {}
+   }
+  },
+  "fault_stale": {
+   "naive": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 1779,
+    "unresolved": 0,
+    "miss_per_task": 0.8895,
+    "miscoverage_among_commits": 0.8895,
+    "miss_ci95": [
+     0.8895,
+     0.8775,
+     0.902
+    ],
+    "utility_per_task": -2.558,
+    "median_width": 0.1919923663379692,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "gaussian": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 1869,
+    "unresolved": 0,
+    "miss_per_task": 0.9345,
+    "miscoverage_among_commits": 0.9345,
+    "miss_ci95": [
+     0.9345,
+     0.924,
+     0.946
+    ],
+    "utility_per_task": -2.738,
+    "median_width": 0.09987340662841818,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "robust": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 5,
+    "unresolved": 0,
+    "miss_per_task": 0.0025,
+    "miscoverage_among_commits": 0.0025,
+    "miss_ci95": [
+     0.0025,
+     0.0005,
+     0.005
+    ],
+    "utility_per_task": 0.99,
+    "median_width": 0.3569046824867284,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "checked": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 0,
+    "unresolved": 0,
+    "miss_per_task": 0.0,
+    "miscoverage_among_commits": 0.0,
+    "miss_ci95": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "utility_per_task": 1.0,
+    "median_width": 0.7311113523423156,
+    "abstention_reasons": {},
+    "dropped": {
+     "STALE_OR_FOREIGN_QUANTITY": 2000
+    }
+   }
+  },
+  "fault_mirrored": {
+   "naive": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 554,
+    "unresolved": 0,
+    "miss_per_task": 0.277,
+    "miscoverage_among_commits": 0.277,
+    "miss_ci95": [
+     0.277,
+     0.2585,
+     0.297
+    ],
+    "utility_per_task": -0.108,
+    "median_width": 0.2560042859884272,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "gaussian": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 1146,
+    "unresolved": 0,
+    "miss_per_task": 0.573,
+    "miscoverage_among_commits": 0.573,
+    "miss_ci95": [
+     0.573,
+     0.5515,
+     0.596
+    ],
+    "utility_per_task": -1.292,
+    "median_width": 0.13317206637336815,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "robust": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 479,
+    "unresolved": 0,
+    "miss_per_task": 0.2395,
+    "miscoverage_among_commits": 0.2395,
+    "miss_ci95": [
+     0.2395,
+     0.2225,
+     0.257
+    ],
+    "utility_per_task": 0.042,
+    "median_width": 0.2736800936326821,
+    "abstention_reasons": {},
+    "dropped": {}
+   },
+   "checked": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 2,
+    "unresolved": 0,
+    "miss_per_task": 0.001,
+    "miscoverage_among_commits": 0.001,
+    "miss_ci95": [
+     0.001,
+     0.0,
+     0.0025
+    ],
+    "utility_per_task": 0.996,
+    "median_width": 0.7240894665409485,
+    "abstention_reasons": {},
+    "dropped": {
+     "MIRRORED": 2000
+    }
+   }
+  },
+  "reference_coarse": {
+   "naive": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 4,
+    "unresolved": 0,
+    "miss_per_task": 0.002,
+    "miscoverage_among_commits": 0.002,
+    "miss_ci95": [
+     0.002,
+     0.0005,
+     0.004
+    ],
+    "utility_per_task": 0.992,
+    "median_width": 0.9010269675496382,
+    "abstention_reasons": {},
+    "dropped": {},
+    "coarse_unresolved": 16,
+    "coarse_contradictions": 0,
+    "approximate_as_exact_mismatches": 0
+   },
+   "gaussian": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 209,
+    "unresolved": 0,
+    "miss_per_task": 0.1045,
+    "miscoverage_among_commits": 0.1045,
+    "miss_ci95": [
+     0.1045,
+     0.094,
+     0.1155
+    ],
+    "utility_per_task": 0.582,
+    "median_width": 0.4687094306387485,
+    "abstention_reasons": {},
+    "dropped": {},
+    "coarse_unresolved": 303,
+    "coarse_contradictions": 0,
+    "approximate_as_exact_mismatches": 41
+   },
+   "robust": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 0,
+    "unresolved": 0,
+    "miss_per_task": 0.0,
+    "miscoverage_among_commits": 0.0,
+    "miss_ci95": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "utility_per_task": 1.0,
+    "median_width": 1.5606244867856596,
+    "abstention_reasons": {},
+    "dropped": {},
+    "coarse_unresolved": 0,
+    "coarse_contradictions": 0,
+    "approximate_as_exact_mismatches": 0
+   },
+   "checked": {
+    "tasks": 2000,
+    "commits": 2000,
+    "incorrect": 0,
+    "unresolved": 0,
+    "miss_per_task": 0.0,
+    "miscoverage_among_commits": 0.0,
+    "miss_ci95": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "utility_per_task": 1.0,
+    "median_width": 1.5606244867856596,
+    "abstention_reasons": {},
+    "dropped": {},
+    "coarse_unresolved": 0,
+    "coarse_contradictions": 0,
+    "approximate_as_exact_mismatches": 0
+   }
+  }
+ },
+ "width_ratios_to_naive": {
+  "calibrated_poly": {
+   "gaussian": 0.5202,
+   "robust": 1.9149,
+   "checked": 1.9149
+  },
+  "calibrated_exp": {
+   "gaussian": 0.5202,
+   "robust": 1.7321,
+   "checked": 1.7321
+  },
+  "gaussian_skewed": {
+   "gaussian": 0.5202,
+   "robust": 1.6262,
+   "checked": 1.6262
+  },
+  "plugin_small": {
+   "gaussian": 0.5202,
+   "robust": 1.6902,
+   "checked": null
+  },
+  "fault_scaled": {
+   "gaussian": 0.5202,
+   "robust": 2.0881,
+   "checked": 2.0881
+  },
+  "fault_quadrature": {
+   "gaussian": 0.5202,
+   "robust": 2.4826,
+   "checked": 2.4826
+  },
+  "fault_stale": {
+   "gaussian": 0.5202,
+   "robust": 1.4503,
+   "checked": 3.0075
+  },
+  "fault_mirrored": {
+   "gaussian": 0.5202,
+   "robust": 1.069,
+   "checked": 2.8284
+  },
+  "reference_coarse": {
+   "gaussian": 0.5202,
+   "robust": 1.7321,
+   "checked": 1.7321
+  }
+ },
+ "paired_utility_vs_naive": {
+  "calibrated_poly": {
+   "gaussian": {
+    "mean": -0.406,
+    "ci95": [
+     -0.462,
+     -0.356
+    ]
+   },
+   "robust": {
+    "mean": 0.002,
+    "ci95": [
+     0.0,
+     0.006
+    ]
+   },
+   "checked": {
+    "mean": 0.002,
+    "ci95": [
+     0.0,
+     0.006
+    ]
+   }
+  },
+  "calibrated_exp": {
+   "gaussian": {
+    "mean": -0.43,
+    "ci95": [
+     -0.47,
+     -0.392
+    ]
+   },
+   "robust": {
+    "mean": 0.006,
+    "ci95": [
+     0.0,
+     0.012
+    ]
+   },
+   "checked": {
+    "mean": 0.006,
+    "ci95": [
+     0.0,
+     0.012
+    ]
+   }
+  },
+  "gaussian_skewed": {
+   "gaussian": {
+    "mean": -0.322,
+    "ci95": [
+     -0.378,
+     -0.264
+    ]
+   },
+   "robust": {
+    "mean": 0.014,
+    "ci95": [
+     0.004,
+     0.024
+    ]
+   },
+   "checked": {
+    "mean": 0.014,
+    "ci95": [
+     0.004,
+     0.024
+    ]
+   }
+  },
+  "plugin_small": {
+   "gaussian": {
+    "mean": -0.808,
+    "ci95": [
+     -0.884,
+     -0.746
+    ]
+   },
+   "robust": {
+    "mean": 0.742,
+    "ci95": [
+     0.676,
+     0.812
+    ]
+   },
+   "checked": {
+    "mean": -0.184,
+    "ci95": [
+     -0.252,
+     -0.112
+    ]
+   }
+  },
+  "fault_scaled": {
+   "gaussian": {
+    "mean": -1.958,
+    "ci95": [
+     -2.024,
+     -1.884
+    ]
+   },
+   "robust": {
+    "mean": 1.22,
+    "ci95": [
+     1.16,
+     1.286
+    ]
+   },
+   "checked": {
+    "mean": 1.22,
+    "ci95": [
+     1.16,
+     1.286
+    ]
+   }
+  },
+  "fault_quadrature": {
+   "gaussian": {
+    "mean": -0.618,
+    "ci95": [
+     -0.692,
+     -0.538
+    ]
+   },
+   "robust": {
+    "mean": 3.084,
+    "ci95": [
+     2.998,
+     3.168
+    ]
+   },
+   "checked": {
+    "mean": 3.084,
+    "ci95": [
+     2.998,
+     3.168
+    ]
+   }
+  },
+  "fault_stale": {
+   "gaussian": {
+    "mean": -0.18,
+    "ci95": [
+     -0.21,
+     -0.15
+    ]
+   },
+   "robust": {
+    "mean": 3.548,
+    "ci95": [
+     3.498,
+     3.6
+    ]
+   },
+   "checked": {
+    "mean": 3.558,
+    "ci95": [
+     3.51,
+     3.608
+    ]
+   }
+  },
+  "fault_mirrored": {
+   "gaussian": {
+    "mean": -1.184,
+    "ci95": [
+     -1.248,
+     -1.12
+    ]
+   },
+   "robust": {
+    "mean": 0.15,
+    "ci95": [
+     0.114,
+     0.188
+    ]
+   },
+   "checked": {
+    "mean": 1.104,
+    "ci95": [
+     1.032,
+     1.184
+    ]
+   }
+  },
+  "reference_coarse": {
+   "gaussian": {
+    "mean": -0.41,
+    "ci95": [
+     -0.454,
+     -0.366
+    ]
+   },
+   "robust": {
+    "mean": 0.008,
+    "ci95": [
+     0.002,
+     0.016
+    ]
+   },
+   "checked": {
+    "mean": 0.008,
+    "ci95": [
+     0.002,
+     0.016
+    ]
+   }
+  }
+ },
+ "incorrect_tasks": {
+  "calibrated_poly": {
+   "robust": [],
+   "checked": []
+  },
+  "calibrated_exp": {
+   "robust": [],
+   "checked": []
+  },
+  "gaussian_skewed": {
+   "robust": [],
+   "checked": []
+  },
+  "plugin_small": {
+   "robust": [
+    [
+     2100,
+     20
+    ],
+    [
+     2101,
+     0
+    ],
+    [
+     2102,
+     33
+    ],
+    [
+     2102,
+     37
+    ],
+    [
+     2103,
+     18
+    ],
+    [
+     2103,
+     19
+    ],
+    [
+     2103,
+     26
+    ],
+    [
+     2103,
+     91
+    ],
+    [
+     2104,
+     65
+    ],
+    [
+     2104,
+     74
+    ],
+    [
+     2104,
+     77
+    ],
+    [
+     2104,
+     82
+    ],
+    [
+     2105,
+     7
+    ],
+    [
+     2105,
+     14
+    ],
+    [
+     2105,
+     25
+    ],
+    [
+     2105,
+     38
+    ],
+    [
+     2105,
+     50
+    ],
+    [
+     2106,
+     18
+    ],
+    [
+     2106,
+     35
+    ],
+    [
+     2106,
+     80
+    ],
+    [
+     2107,
+     8
+    ],
+    [
+     2108,
+     24
+    ],
+    [
+     2108,
+     42
+    ],
+    [
+     2108,
+     97
+    ],
+    [
+     2109,
+     36
+    ],
+    [
+     2111,
+     5
+    ],
+    [
+     2111,
+     16
+    ],
+    [
+     2111,
+     85
+    ],
+    [
+     2112,
+     35
+    ],
+    [
+     2113,
+     3
+    ],
+    [
+     2113,
+     64
+    ],
+    [
+     2114,
+     2
+    ],
+    [
+     2116,
+     70
+    ],
+    [
+     2116,
+     72
+    ],
+    [
+     2119,
+     7
+    ],
+    [
+     2119,
+     8
+    ],
+    [
+     2119,
+     65
+    ]
+   ],
+   "checked": []
+  },
+  "fault_scaled": {
+   "robust": [
+    [
+     2113,
+     10
+    ]
+   ],
+   "checked": [
+    [
+     2113,
+     10
+    ]
+   ]
+  },
+  "fault_quadrature": {
+   "robust": [
+    [
+     2106,
+     98
+    ],
+    [
+     2114,
+     30
+    ]
+   ],
+   "checked": [
+    [
+     2106,
+     98
+    ],
+    [
+     2114,
+     30
+    ]
+   ]
+  },
+  "fault_stale": {
+   "robust": [
+    [
+     2105,
+     10
+    ],
+    [
+     2112,
+     90
+    ],
+    [
+     2117,
+     15
+    ],
+    [
+     2117,
+     85
+    ],
+    [
+     2119,
+     55
+    ]
+   ],
+   "checked": []
+  },
+  "fault_mirrored": {
+   "robust": [
+    [
+     2100,
+     2
+    ],
+    [
+     2100,
+     4
+    ],
+    [
+     2100,
+     9
+    ],
+    [
+     2100,
+     19
+    ],
+    [
+     2100,
+     23
+    ],
+    [
+     2100,
+     28
+    ],
+    [
+     2100,
+     29
+    ],
+    [
+     2100,
+     32
+    ],
+    [
+     2100,
+     36
+    ],
+    [
+     2100,
+     37
+    ],
+    [
+     2100,
+     44
+    ],
+    [
+     2100,
+     45
+    ],
+    [
+     2100,
+     48
+    ],
+    [
+     2100,
+     53
+    ],
+    [
+     2100,
+     54
+    ],
+    [
+     2100,
+     57
+    ],
+    [
+     2100,
+     58
+    ],
+    [
+     2100,
+     68
+    ],
+    [
+     2100,
+     70
+    ],
+    [
+     2100,
+     72
+    ],
+    [
+     2100,
+     76
+    ],
+    [
+     2100,
+     79
+    ],
+    [
+     2100,
+     85
+    ],
+    [
+     2100,
+     88
+    ],
+    [
+     2100,
+     94
+    ],
+    [
+     2101,
+     1
+    ],
+    [
+     2101,
+     11
+    ],
+    [
+     2101,
+     12
+    ],
+    [
+     2101,
+     15
+    ],
+    [
+     2101,
+     18
+    ],
+    [
+     2101,
+     26
+    ],
+    [
+     2101,
+     27
+    ],
+    [
+     2101,
+     28
+    ],
+    [
+     2101,
+     34
+    ],
+    [
+     2101,
+     40
+    ],
+    [
+     2101,
+     44
+    ],
+    [
+     2101,
+     51
+    ],
+    [
+     2101,
+     53
+    ],
+    [
+     2101,
+     64
+    ],
+    [
+     2101,
+     74
+    ],
+    [
+     2101,
+     75
+    ],
+    [
+     2101,
+     80
+    ],
+    [
+     2101,
+     82
+    ],
+    [
+     2101,
+     87
+    ],
+    [
+     2101,
+     88
+    ],
+    [
+     2101,
+     94
+    ],
+    [
+     2101,
+     95
+    ],
+    [
+     2102,
+     0
+    ],
+    [
+     2102,
+     2
+    ],
+    [
+     2102,
+     5
+    ],
+    [
+     2102,
+     6
+    ],
+    [
+     2102,
+     28
+    ],
+    [
+     2102,
+     30
+    ],
+    [
+     2102,
+     35
+    ],
+    [
+     2102,
+     40
+    ],
+    [
+     2102,
+     47
+    ],
+    [
+     2102,
+     55
+    ],
+    [
+     2102,
+     65
+    ],
+    [
+     2102,
+     71
+    ],
+    [
+     2102,
+     75
+    ],
+    [
+     2102,
+     76
+    ],
+    [
+     2102,
+     82
+    ],
+    [
+     2102,
+     90
+    ],
+    [
+     2102,
+     94
+    ],
+    [
+     2102,
+     97
+    ],
+    [
+     2103,
+     0
+    ],
+    [
+     2103,
+     4
+    ],
+    [
+     2103,
+     10
+    ],
+    [
+     2103,
+     11
+    ],
+    [
+     2103,
+     13
+    ],
+    [
+     2103,
+     15
+    ],
+    [
+     2103,
+     17
+    ],
+    [
+     2103,
+     21
+    ],
+    [
+     2103,
+     24
+    ],
+    [
+     2103,
+     27
+    ],
+    [
+     2103,
+     31
+    ],
+    [
+     2103,
+     32
+    ],
+    [
+     2103,
+     34
+    ],
+    [
+     2103,
+     47
+    ],
+    [
+     2103,
+     48
+    ],
+    [
+     2103,
+     49
+    ],
+    [
+     2103,
+     52
+    ],
+    [
+     2103,
+     55
+    ],
+    [
+     2103,
+     56
+    ],
+    [
+     2103,
+     65
+    ],
+    [
+     2103,
+     66
+    ],
+    [
+     2103,
+     70
+    ],
+    [
+     2103,
+     74
+    ],
+    [
+     2103,
+     75
+    ],
+    [
+     2103,
+     76
+    ],
+    [
+     2103,
+     77
+    ],
+    [
+     2103,
+     78
+    ],
+    [
+     2103,
+     79
+    ],
+    [
+     2103,
+     82
+    ],
+    [
+     2103,
+     83
+    ],
+    [
+     2103,
+     91
+    ],
+    [
+     2103,
+     92
+    ],
+    [
+     2103,
+     93
+    ],
+    [
+     2104,
+     7
+    ],
+    [
+     2104,
+     10
+    ],
+    [
+     2104,
+     17
+    ],
+    [
+     2104,
+     22
+    ],
+    [
+     2104,
+     26
+    ],
+    [
+     2104,
+     31
+    ],
+    [
+     2104,
+     32
+    ],
+    [
+     2104,
+     33
+    ],
+    [
+     2104,
+     40
+    ],
+    [
+     2104,
+     41
+    ],
+    [
+     2104,
+     43
+    ],
+    [
+     2104,
+     46
+    ],
+    [
+     2104,
+     47
+    ],
+    [
+     2104,
+     53
+    ],
+    [
+     2104,
+     55
+    ],
+    [
+     2104,
+     63
+    ],
+    [
+     2104,
+     65
+    ],
+    [
+     2104,
+     67
+    ],
+    [
+     2104,
+     74
+    ],
+    [
+     2104,
+     75
+    ],
+    [
+     2104,
+     79
+    ],
+    [
+     2104,
+     82
+    ],
+    [
+     2104,
+     90
+    ],
+    [
+     2104,
+     96
+    ],
+    [
+     2105,
+     2
+    ],
+    [
+     2105,
+     3
+    ],
+    [
+     2105,
+     5
+    ],
+    [
+     2105,
+     7
+    ],
+    [
+     2105,
+     8
+    ],
+    [
+     2105,
+     15
+    ],
+    [
+     2105,
+     18
+    ],
+    [
+     2105,
+     22
+    ],
+    [
+     2105,
+     30
+    ],
+    [
+     2105,
+     33
+    ],
+    [
+     2105,
+     45
+    ],
+    [
+     2105,
+     49
+    ],
+    [
+     2105,
+     61
+    ],
+    [
+     2105,
+     63
+    ],
+    [
+     2105,
+     64
+    ],
+    [
+     2105,
+     66
+    ],
+    [
+     2105,
+     79
+    ],
+    [
+     2105,
+     88
+    ],
+    [
+     2105,
+     89
+    ],
+    [
+     2105,
+     90
+    ],
+    [
+     2105,
+     91
+    ],
+    [
+     2105,
+     92
+    ],
+    [
+     2105,
+     95
+    ],
+    [
+     2105,
+     96
+    ],
+    [
+     2105,
+     99
+    ],
+    [
+     2106,
+     8
+    ],
+    [
+     2106,
+     13
+    ],
+    [
+     2106,
+     19
+    ],
+    [
+     2106,
+     23
+    ],
+    [
+     2106,
+     26
+    ],
+    [
+     2106,
+     28
+    ],
+    [
+     2106,
+     37
+    ],
+    [
+     2106,
+     38
+    ],
+    [
+     2106,
+     46
+    ],
+    [
+     2106,
+     48
+    ],
+    [
+     2106,
+     55
+    ],
+    [
+     2106,
+     56
+    ],
+    [
+     2106,
+     57
+    ],
+    [
+     2106,
+     62
+    ],
+    [
+     2106,
+     65
+    ],
+    [
+     2106,
+     66
+    ],
+    [
+     2106,
+     70
+    ],
+    [
+     2106,
+     78
+    ],
+    [
+     2106,
+     84
+    ],
+    [
+     2106,
+     86
+    ],
+    [
+     2106,
+     98
+    ],
+    [
+     2107,
+     0
+    ],
+    [
+     2107,
+     3
+    ],
+    [
+     2107,
+     10
+    ],
+    [
+     2107,
+     11
+    ],
+    [
+     2107,
+     16
+    ],
+    [
+     2107,
+     20
+    ],
+    [
+     2107,
+     21
+    ],
+    [
+     2107,
+     22
+    ],
+    [
+     2107,
+     23
+    ],
+    [
+     2107,
+     25
+    ],
+    [
+     2107,
+     27
+    ],
+    [
+     2107,
+     31
+    ],
+    [
+     2107,
+     32
+    ],
+    [
+     2107,
+     43
+    ],
+    [
+     2107,
+     45
+    ],
+    [
+     2107,
+     46
+    ],
+    [
+     2107,
+     48
+    ],
+    [
+     2107,
+     56
+    ],
+    [
+     2107,
+     64
+    ],
+    [
+     2107,
+     68
+    ],
+    [
+     2107,
+     69
+    ],
+    [
+     2107,
+     71
+    ],
+    [
+     2107,
+     75
+    ],
+    [
+     2107,
+     82
+    ],
+    [
+     2107,
+     84
+    ],
+    [
+     2107,
+     85
+    ],
+    [
+     2107,
+     92
+    ],
+    [
+     2107,
+     99
+    ],
+    [
+     2108,
+     0
+    ],
+    [
+     2108,
+     2
+    ],
+    [
+     2108,
+     8
+    ],
+    [
+     2108,
+     11
+    ],
+    [
+     2108,
+     12
+    ],
+    [
+     2108,
+     17
+    ],
+    [
+     2108,
+     23
+    ],
+    [
+     2108,
+     29
+    ],
+    [
+     2108,
+     49
+    ],
+    [
+     2108,
+     62
+    ],
+    [
+     2108,
+     64
+    ],
+    [
+     2108,
+     65
+    ],
+    [
+     2108,
+     67
+    ],
+    [
+     2108,
+     73
+    ],
+    [
+     2108,
+     80
+    ],
+    [
+     2108,
+     84
+    ],
+    [
+     2108,
+     87
+    ],
+    [
+     2108,
+     88
+    ],
+    [
+     2108,
+     97
+    ],
+    [
+     2108,
+     99
+    ],
+    [
+     2109,
+     9
+    ],
+    [
+     2109,
+     15
+    ],
+    [
+     2109,
+     19
+    ],
+    [
+     2109,
+     20
+    ],
+    [
+     2109,
+     24
+    ],
+    [
+     2109,
+     26
+    ],
+    [
+     2109,
+     27
+    ],
+    [
+     2109,
+     28
+    ],
+    [
+     2109,
+     31
+    ],
+    [
+     2109,
+     35
+    ],
+    [
+     2109,
+     38
+    ],
+    [
+     2109,
+     40
+    ],
+    [
+     2109,
+     41
+    ],
+    [
+     2109,
+     43
+    ],
+    [
+     2109,
+     49
+    ],
+    [
+     2109,
+     54
+    ],
+    [
+     2109,
+     60
+    ],
+    [
+     2109,
+     62
+    ],
+    [
+     2109,
+     64
+    ],
+    [
+     2109,
+     70
+    ],
+    [
+     2109,
+     74
+    ],
+    [
+     2109,
+     77
+    ],
+    [
+     2109,
+     87
+    ],
+    [
+     2109,
+     88
+    ],
+    [
+     2109,
+     89
+    ],
+    [
+     2109,
+     92
+    ],
+    [
+     2109,
+     96
+    ],
+    [
+     2110,
+     0
+    ],
+    [
+     2110,
+     4
+    ],
+    [
+     2110,
+     9
+    ],
+    [
+     2110,
+     14
+    ],
+    [
+     2110,
+     19
+    ],
+    [
+     2110,
+     22
+    ],
+    [
+     2110,
+     25
+    ],
+    [
+     2110,
+     29
+    ],
+    [
+     2110,
+     34
+    ],
+    [
+     2110,
+     36
+    ],
+    [
+     2110,
+     37
+    ],
+    [
+     2110,
+     42
+    ],
+    [
+     2110,
+     45
+    ],
+    [
+     2110,
+     52
+    ],
+    [
+     2110,
+     54
+    ],
+    [
+     2110,
+     59
+    ],
+    [
+     2110,
+     60
+    ],
+    [
+     2110,
+     63
+    ],
+    [
+     2110,
+     71
+    ],
+    [
+     2110,
+     75
+    ],
+    [
+     2110,
+     82
+    ],
+    [
+     2110,
+     83
+    ],
+    [
+     2110,
+     84
+    ],
+    [
+     2110,
+     93
+    ],
+    [
+     2110,
+     97
+    ],
+    [
+     2111,
+     4
+    ],
+    [
+     2111,
+     5
+    ],
+    [
+     2111,
+     9
+    ],
+    [
+     2111,
+     13
+    ],
+    [
+     2111,
+     24
+    ],
+    [
+     2111,
+     28
+    ],
+    [
+     2111,
+     30
+    ],
+    [
+     2111,
+     32
+    ],
+    [
+     2111,
+     35
+    ],
+    [
+     2111,
+     43
+    ],
+    [
+     2111,
+     44
+    ],
+    [
+     2111,
+     46
+    ],
+    [
+     2111,
+     52
+    ],
+    [
+     2111,
+     55
+    ],
+    [
+     2111,
+     58
+    ],
+    [
+     2111,
+     68
+    ],
+    [
+     2111,
+     77
+    ],
+    [
+     2111,
+     78
+    ],
+    [
+     2111,
+     79
+    ],
+    [
+     2111,
+     81
+    ],
+    [
+     2111,
+     87
+    ],
+    [
+     2111,
+     88
+    ],
+    [
+     2111,
+     91
+    ],
+    [
+     2111,
+     93
+    ],
+    [
+     2111,
+     94
+    ],
+    [
+     2111,
+     96
+    ],
+    [
+     2111,
+     97
+    ],
+    [
+     2111,
+     99
+    ],
+    [
+     2112,
+     1
+    ],
+    [
+     2112,
+     5
+    ],
+    [
+     2112,
+     8
+    ],
+    [
+     2112,
+     15
+    ],
+    [
+     2112,
+     17
+    ],
+    [
+     2112,
+     19
+    ],
+    [
+     2112,
+     21
+    ],
+    [
+     2112,
+     25
+    ],
+    [
+     2112,
+     28
+    ],
+    [
+     2112,
+     38
+    ],
+    [
+     2112,
+     46
+    ],
+    [
+     2112,
+     47
+    ],
+    [
+     2112,
+     51
+    ],
+    [
+     2112,
+     55
+    ],
+    [
+     2112,
+     56
+    ],
+    [
+     2112,
+     61
+    ],
+    [
+     2112,
+     63
+    ],
+    [
+     2112,
+     64
+    ],
+    [
+     2112,
+     67
+    ],
+    [
+     2112,
+     70
+    ],
+    [
+     2112,
+     71
+    ],
+    [
+     2112,
+     74
+    ],
+    [
+     2112,
+     76
+    ],
+    [
+     2112,
+     82
+    ],
+    [
+     2112,
+     90
+    ],
+    [
+     2112,
+     92
+    ],
+    [
+     2112,
+     93
+    ],
+    [
+     2112,
+     94
+    ],
+    [
+     2112,
+     97
+    ],
+    [
+     2113,
+     1
+    ],
+    [
+     2113,
+     4
+    ],
+    [
+     2113,
+     7
+    ],
+    [
+     2113,
+     10
+    ],
+    [
+     2113,
+     11
+    ],
+    [
+     2113,
+     12
+    ],
+    [
+     2113,
+     16
+    ],
+    [
+     2113,
+     25
+    ],
+    [
+     2113,
+     26
+    ],
+    [
+     2113,
+     29
+    ],
+    [
+     2113,
+     32
+    ],
+    [
+     2113,
+     33
+    ],
+    [
+     2113,
+     35
+    ],
+    [
+     2113,
+     44
+    ],
+    [
+     2113,
+     46
+    ],
+    [
+     2113,
+     57
+    ],
+    [
+     2113,
+     58
+    ],
+    [
+     2113,
+     60
+    ],
+    [
+     2113,
+     65
+    ],
+    [
+     2113,
+     69
+    ],
+    [
+     2113,
+     77
+    ],
+    [
+     2113,
+     81
+    ],
+    [
+     2113,
+     98
+    ],
+    [
+     2114,
+     1
+    ],
+    [
+     2114,
+     6
+    ],
+    [
+     2114,
+     7
+    ],
+    [
+     2114,
+     14
+    ],
+    [
+     2114,
+     23
+    ],
+    [
+     2114,
+     28
+    ],
+    [
+     2114,
+     29
+    ],
+    [
+     2114,
+     34
+    ],
+    [
+     2114,
+     35
+    ],
+    [
+     2114,
+     37
+    ],
+    [
+     2114,
+     43
+    ],
+    [
+     2114,
+     46
+    ],
+    [
+     2114,
+     54
+    ],
+    [
+     2114,
+     56
+    ],
+    [
+     2114,
+     58
+    ],
+    [
+     2114,
+     65
+    ],
+    [
+     2114,
+     67
+    ],
+    [
+     2114,
+     82
+    ],
+    [
+     2114,
+     83
+    ],
+    [
+     2114,
+     88
+    ],
+    [
+     2114,
+     89
+    ],
+    [
+     2114,
+     92
+    ],
+    [
+     2114,
+     95
+    ],
+    [
+     2114,
+     96
+    ],
+    [
+     2115,
+     0
+    ],
+    [
+     2115,
+     10
+    ],
+    [
+     2115,
+     11
+    ],
+    [
+     2115,
+     16
+    ],
+    [
+     2115,
+     21
+    ],
+    [
+     2115,
+     23
+    ],
+    [
+     2115,
+     31
+    ],
+    [
+     2115,
+     38
+    ],
+    [
+     2115,
+     41
+    ],
+    [
+     2115,
+     43
+    ],
+    [
+     2115,
+     51
+    ],
+    [
+     2115,
+     55
+    ],
+    [
+     2115,
+     63
+    ],
+    [
+     2115,
+     69
+    ],
+    [
+     2115,
+     77
+    ],
+    [
+     2115,
+     97
+    ],
+    [
+     2116,
+     4
+    ],
+    [
+     2116,
+     6
+    ],
+    [
+     2116,
+     8
+    ],
+    [
+     2116,
+     9
+    ],
+    [
+     2116,
+     14
+    ],
+    [
+     2116,
+     21
+    ],
+    [
+     2116,
+     32
+    ],
+    [
+     2116,
+     33
+    ],
+    [
+     2116,
+     34
+    ],
+    [
+     2116,
+     37
+    ],
+    [
+     2116,
+     38
+    ],
+    [
+     2116,
+     47
+    ],
+    [
+     2116,
+     52
+    ],
+    [
+     2116,
+     53
+    ],
+    [
+     2116,
+     60
+    ],
+    [
+     2116,
+     70
+    ],
+    [
+     2116,
+     71
+    ],
+    [
+     2116,
+     73
+    ],
+    [
+     2116,
+     76
+    ],
+    [
+     2116,
+     79
+    ],
+    [
+     2116,
+     80
+    ],
+    [
+     2116,
+     83
+    ],
+    [
+     2116,
+     84
+    ],
+    [
+     2116,
+     88
+    ],
+    [
+     2116,
+     89
+    ],
+    [
+     2117,
+     1
+    ],
+    [
+     2117,
+     8
+    ],
+    [
+     2117,
+     12
+    ],
+    [
+     2117,
+     16
+    ],
+    [
+     2117,
+     17
+    ],
+    [
+     2117,
+     20
+    ],
+    [
+     2117,
+     29
+    ],
+    [
+     2117,
+     39
+    ],
+    [
+     2117,
+     40
+    ],
+    [
+     2117,
+     41
+    ],
+    [
+     2117,
+     49
+    ],
+    [
+     2117,
+     51
+    ],
+    [
+     2117,
+     52
+    ],
+    [
+     2117,
+     54
+    ],
+    [
+     2117,
+     58
+    ],
+    [
+     2117,
+     64
+    ],
+    [
+     2117,
+     68
+    ],
+    [
+     2117,
+     70
+    ],
+    [
+     2117,
+     73
+    ],
+    [
+     2117,
+     75
+    ],
+    [
+     2117,
+     81
+    ],
+    [
+     2117,
+     87
+    ],
+    [
+     2117,
+     91
+    ],
+    [
+     2117,
+     99
+    ],
+    [
+     2118,
+     3
+    ],
+    [
+     2118,
+     6
+    ],
+    [
+     2118,
+     9
+    ],
+    [
+     2118,
+     14
+    ],
+    [
+     2118,
+     18
+    ],
+    [
+     2118,
+     27
+    ],
+    [
+     2118,
+     37
+    ],
+    [
+     2118,
+     38
+    ],
+    [
+     2118,
+     46
+    ],
+    [
+     2118,
+     52
+    ],
+    [
+     2118,
+     56
+    ],
+    [
+     2118,
+     69
+    ],
+    [
+     2118,
+     71
+    ],
+    [
+     2118,
+     72
+    ],
+    [
+     2118,
+     79
+    ],
+    [
+     2118,
+     85
+    ],
+    [
+     2118,
+     89
+    ],
+    [
+     2118,
+     90
+    ],
+    [
+     2119,
+     7
+    ],
+    [
+     2119,
+     8
+    ],
+    [
+     2119,
+     11
+    ],
+    [
+     2119,
+     12
+    ],
+    [
+     2119,
+     15
+    ],
+    [
+     2119,
+     18
+    ],
+    [
+     2119,
+     28
+    ],
+    [
+     2119,
+     30
+    ],
+    [
+     2119,
+     31
+    ],
+    [
+     2119,
+     32
+    ],
+    [
+     2119,
+     36
+    ],
+    [
+     2119,
+     37
+    ],
+    [
+     2119,
+     38
+    ],
+    [
+     2119,
+     54
+    ],
+    [
+     2119,
+     57
+    ],
+    [
+     2119,
+     58
+    ],
+    [
+     2119,
+     63
+    ],
+    [
+     2119,
+     70
+    ],
+    [
+     2119,
+     71
+    ],
+    [
+     2119,
+     72
+    ],
+    [
+     2119,
+     74
+    ],
+    [
+     2119,
+     80
+    ],
+    [
+     2119,
+     85
+    ],
+    [
+     2119,
+     89
+    ]
+   ],
+   "checked": [
+    [
+     2111,
+     58
+    ],
+    [
+     2114,
+     29
+    ]
+   ]
+  },
+  "reference_coarse": {
+   "robust": [],
+   "checked": []
+  }
+ },
+ "reference_widths": {
+  "EXP_cross": 0.00360793869523878,
+  "EXP": 1.4086208629198997e-38,
+  "POLY_cross": 0.0,
+  "POLY": 0.0
+ },
+ "reference_records": {
+  "procedures_under_test": [
+   [
+    "ralph.integration.reference_bench.mc_mean",
+    "5516b8857841d840b209b42f868b7af3aace3e4a8ea173117fac5d9f68ae43ec"
+   ],
+   [
+    "ralph.integration.reference_bench.mc_antithetic",
+    "86c62ca1ec9a18865e90d756afe6014f7f9bf7542f5c6e6e2188f50dbcb6149a"
+   ],
+   [
+    "ralph.integration.reference_bench.mc_plugin",
+    "ec020a999b0cb3b59b216d3c5b78f8fcbefc6f43d36c8add171657d0d7bce034"
+   ],
+   [
+    "ralph.integration.reference_bench.riemann_left",
+    "184f3e8b113c374086d4a8f3fd1ca35943b304cd5347dd45724ecfea42df2edf"
+   ],
+   [
+    "ralph.integration.reference_bench.declare_mc",
+    "5e1387fc91add7f3604c84ec2196ac66e831cb9505cac80ff739182fde8e4b5f"
+   ],
+   [
+    "ralph.integration.reference_bench.declare_antithetic",
+    "43a5a9c093ec62d04d0f2b1b6e366c938780414a95054898c4cd56fbfed87089"
+   ],
+   [
+    "ralph.integration.reference_bench.approach_naive",
+    "725dd28351c3b681cae86a2522dfd03c1f8147bfd60950b41d006b7aa8421cef"
+   ],
+   [
+    "ralph.integration.reference_bench.approach_gaussian",
+    "65a557d8e50e05856657d508e58a2e6a76c051e49661748be8f63ce800a56c56"
+   ],
+   [
+    "ralph.integration.reference_bench.approach_robust",
+    "33731d21f07150133d73a0fa9c66b5ee9a1b9c19d5e3ba58561ea7dbd52b7327"
+   ],
+   [
+    "ralph.integration.reference_bench.approach_checked",
+    "1738a12b24f277aae7bee256a2ee009079036aa68002398c24664910730070c4"
+   ],
+   [
+    "ralph.integration.reference_bench._admit",
+    "ab6a6a9e4fcf66af195aa56c8625a0a5561e2b3d0a1e1affa31f8308ee757243"
+   ],
+   [
+    "ralph.bunnynet.robust.robust_assess",
+    "e55f51bc51bcdae083216991a669f7b52d625e369fa2927e6a8839ceaf10da9d"
+   ],
+   [
+    "ralph.bunnynet.governor.BunnyNet.admit",
+    "c101c495f68f332b7e3adbd1700b8fd42518d3e1e49df5107f65fa3a4bd683e0"
+   ]
+  ],
+  "POLY|FINE": {
+   "quantity_definition": "integral_0^1 sum_k c_k x^k dx; c = (-2, -1, 4, -1)",
+   "quantity": "29c78317f1de4c7f093a54da2ded6dd4e19be3f4334f4a7c89ab86b42da67868",
+   "sources": "the procedures under test (above)",
+   "reference": [
+    "ralph.integration.reference_bench.poly_reference",
+    "0c49cbdceb386931bec4531fb62d4e8d160dee752aad7af3d6cf5a1d89e957fc"
+   ],
+   "independence": "symbolic integration of the coefficient vector; no sampling, no floating point, no BunnyNet",
+   "procedure": "antiderivative at 1 minus at 0 in exact rationals",
+   "kind": "EXACT",
+   "lower": "-17/12",
+   "upper": "-17/12",
+   "width": 0.0,
+   "shared": [
+    "the quantity's definition (coefficients or rate)",
+    "Python's fractions and int arithmetic"
+   ],
+   "scope": "R11E POLY quantities",
+   "coverage": null,
+   "cross_checks": [
+    [
+     "ralph.integration.reference_bench.poly_boole",
+     "2c00f4f1a0960404451c6c2e946870b0137aef583a251d4b25af16fc73e69c12",
+     0.0
+    ]
+   ],
+   "problems": []
+  },
+  "EXP|FINE": {
+   "quantity_definition": "integral_0^1 exp(1/2 x) dx",
+   "quantity": "9122aae34185567d8f571a994e859a7bf4b0f7b18bd6e6b85a90295ab9678865",
+   "sources": "the procedures under test (above)",
+   "reference": [
+    "ralph.integration.reference_bench.exp_reference",
+    "45cbe3e14b58021b9171c739680871216df9be0439984b2c6ee702fdf6ea6dc2"
+   ],
+   "independence": "series with a rigorous remainder bound in exact rationals; no sampling, no libm, no BunnyNet",
+   "procedure": "Taylor series of (e^c - 1)/c to degree 40 with Lagrange remainder",
+   "kind": "CERTIFIED",
+   "lower": "3670908274725398285859427261671728245822158684622211397378751/282934169151228444",
+   "upper": "267242122400008995210566304649701816295853152240496989729173073/2059760751420943",
+   "width": 9.709865568708809e-64,
+   "shared": [
+    "the quantity's definition (coefficients or rate)",
+    "Python's fractions and int arithmetic",
+    "the Taylor series of exp as mathematics (the EXP declarations bound e^c with exp_enclosure, a separate routine from the reference's series)"
+   ],
+   "scope": "R11E EXP quantities",
+   "coverage": null,
+   "cross_checks": [
+    [
+     "ralph.integration.reference_bench.exp_limit_bounds",
+     "d7181e4bb580dadc1e9426c3e91da5eac9a6481c2dc5c3a2fe91b789e3f31b2e",
+     0.00020125992277033908
+    ]
+   ],
+   "problems": []
+  },
+  "EXP|COARSE": {
+   "quantity_definition": "integral_0^1 exp(1/2 x) dx",
+   "quantity": "9122aae34185567d8f571a994e859a7bf4b0f7b18bd6e6b85a90295ab9678865",
+   "sources": "the procedures under test (above)",
+   "reference": [
+    "ralph.integration.reference_bench.exp_reference",
+    "45cbe3e14b58021b9171c739680871216df9be0439984b2c6ee702fdf6ea6dc2"
+   ],
+   "independence": "series with a rigorous remainder bound in exact rationals; no sampling, no libm, no BunnyNet",
+   "procedure": "Taylor series of (e^c - 1)/c to degree 4 with Lagrange remainder",
+   "kind": "CERTIFIED",
+   "lower": "2491/1920",
+   "upper": "1993/1536",
+   "width": 0.00013020833333333333,
+   "shared": [
+    "the quantity's definition (coefficients or rate)",
+    "Python's fractions and int arithmetic",
+    "the Taylor series of exp as mathematics (the EXP declarations bound e^c with exp_enclosure, a separate routine from the reference's series)"
+   ],
+   "scope": "R11E EXP quantities",
+   "coverage": null,
+   "cross_checks": [
+    [
+     "ralph.integration.reference_bench.exp_limit_bounds",
+     "d7181e4bb580dadc1e9426c3e91da5eac9a6481c2dc5c3a2fe91b789e3f31b2e",
+     0.00020125992277033908
+    ]
+   ],
+   "problems": []
+  },
+  "EXP|APPROXIMATE": {
+   "quantity_definition": "integral_0^1 exp(1/2 x) dx",
+   "quantity": "9122aae34185567d8f571a994e859a7bf4b0f7b18bd6e6b85a90295ab9678865",
+   "sources": "the procedures under test (above)",
+   "reference": [
+    "ralph.integration.reference_bench.exp_partial_sum",
+    "f6c9695fc5397057288862b7c1bf8eb5e6e68c503b4d4dd72c71685bcc821784"
+   ],
+   "independence": "truncated series; no sampling, no floating point",
+   "procedure": "Taylor partial sum, no remainder",
+   "kind": "APPROXIMATE",
+   "lower": "2491/1920",
+   "upper": "2491/1920",
+   "width": 0.0,
+   "shared": [
+    "the quantity's definition (coefficients or rate)",
+    "Python's fractions and int arithmetic",
+    "the Taylor series of exp as mathematics (the EXP declarations bound e^c with exp_enclosure, a separate routine from the reference's series)"
+   ],
+   "scope": "R11E EXP quantities",
+   "coverage": null,
+   "cross_checks": [],
+   "problems": [
+    "APPROXIMATE_REFERENCE_IS_NOT_A_LABEL"
+   ]
+  }
+ },
+ "real_evidence": {
+  "status": "HOLD",
+  "reason": "no independently sourced measured quantity with documented reference authority is in the repository; R11E's references are computational (exact or certified) and its faults are injected (semi-real). Natural-world observational validation has not been performed.",
+  "contract": "research/ralph/docs/R11E_REFERENCE_CONTRACT.md"
+ },
+ "seconds_by_cell": {
+  "calibrated_poly": 32.2,
+  "calibrated_exp": 65.6,
+  "gaussian_skewed": 20.1,
+  "plugin_small": 22.1,
+  "fault_scaled": 38.2,
+  "fault_quadrature": 34.3,
+  "fault_stale": 35.4,
+  "fault_mirrored": 62.2,
+  "reference_coarse": 68.2
+ },
+ "wall_seconds": 95.9,
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpus": 4,
+  "git_head": null
+ }
+}

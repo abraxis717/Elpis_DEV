@@ -1,0 +1,663 @@
+{
+  "PHASE": "R11E_REFERENCE_BACKED_EVIDENCE",
+  "BASE_COMMIT": "b6bb925b19cd5ddb5543112bdc7b6f72440982f0",
+  "DEV_BRANCH": "research/ralph-bunnynet-r11",
+  "IMPLEMENTATION_COMMIT": "b52b1eb",
+  "DISPOSITION": "PASS_BOUNDED_COMPUTATIONAL_REFERENCE_QUALIFICATION_REAL_EVIDENCE_HOLD",
+  "DISPOSITION_NOTE": "All 8 preregistered hypotheses held on the held-out seeds 2100-2119 (RE1-RE8; 18,000 tasks, four approaches each). The references (EXACT antiderivatives cross-checked by Boole's rule; CERTIFIED Taylor enclosures cross-checked by the classical limit bounds) share no code with the procedures under test, the decision procedures or BunnyNet, agreed with their cross-checks and resolved every commitment. Valid ANALYTIC declarations kept Chebyshev coverage with slack; the Gaussian declaration has no authority and missed at about the nominal rate; every injected fault defeated naive Chebyshev (0.28 to 0.89 misses per task); the robust hull protected inside its at-most-one scope and failed outside it (mirrored copies: 0.240); the protocol's evidence checks closed the stale and mirrored gaps by identity, and protected in plugin_small only by abstaining on every task. The real-evidence obligation is HOLD: no independently sourced measured quantity with documented reference authority exists in the repository.",
+  "MECHANICAL_ADMISSION": "boundary checks pass (638 runner tests, 1,264-test regression, 498/498 pins, four Tower smokes, research/pytorch unchanged); mechanical hypotheses RE1 (protocol admissibility and planted refusals), RE2 (reference agreement and resolution) and RE3 (zero libm violations in 192,000 evaluations) PASS; deterministic replay PASS: a second full run from the same export reproduced every output field except the 10 timing fields (one markdown dictionary printed its keys in worker-completion order, with identical values)",
+  "SCIENTIFIC_ADMISSION": "bounded positive for computational reference-backed and semi-real (injected-fault) qualification: protection by the robust hull holds within its declared scope and fails outside it, and the evidence checks protect only against faults that leave a trace in identity or declaration basis. Real evidence: HOLD. The absence of independently established real evidence remains a limitation of every R11 result",
+  "ACTIVE_SOURCE_CHANGES": {
+    "added": [
+      "src/ralph/reference.py",
+      "src/ralph/integration/reference_bench.py",
+      "qualification/r11e_reference_matrix.py"
+    ],
+    "modified_after_evaluation": [],
+    "modified": [],
+    "documentation": [
+      "docs/R11E_REFERENCE_CONTRACT.md",
+      "docs/R11.md (R11E section)",
+      "BUNNYNET.md (R11E row)",
+      "docs/receipts/r11e_reference_matrix.json",
+      "docs/receipts/r11e_reference_matrix.md",
+      "docs/receipts/receipt_r11e.json"
+    ],
+    "research_pytorch_modified": false
+  },
+  "FROZEN_SOURCE_PINS": {
+    "research/PYTORCH_RALPH_SHA256.txt": "498/498 verified, mismatched=[]",
+    "ralph_verify_regression_pins_before_equal_after": true,
+    "frozen_manifest_entries": 281
+  },
+  "NEW_TESTS": {
+    "controller/test_r11e_reference": 14,
+    "integration/test_r11e_reference_bench": 13,
+    "total": 27
+  },
+  "TESTS_PASSED": {
+    "runner_total": 638,
+    "ralph_verify_regression": 1264,
+    "ralph_verify_regression_status": "PASS_BOUNDED_REGRESSION",
+    "tower_smokes": {
+      "smoke_r3": "PASS",
+      "smoke_r4": "PASS",
+      "smoke_r5": "PASS",
+      "smoke_r72_port": "PASS"
+    }
+  },
+  "TESTS_FAILED": [],
+  "R10_REGRESSION": "every R9, R10, R11A, R11B, R11C and R11D test passes unchanged (611 of 611 before the 27 new tests); no pre-existing source file was modified",
+  "DIRECT_DISPATCH": "NOT_IN_R11E_SCOPE (R11A; unchanged)",
+  "DECLARATION_AUTHORITY": "exercised on genuine procedures: ANALYTIC declarations (upper bounds on the mean squared error as implemented, derived without the reference) held with slack (naive misses 0.0005 to 0.0035 per task against alpha 0.10); PLUG_IN declarations (own sample variance at 4 and 8 draws) failed (naive 0.204); the GAUSSIAN_NOISE declaration has no authority here and missed at about the nominal rate in the calibrated cells (0.084 to 0.109, CI upper above alpha in two cells) and 0.57 to 0.93 under the faults",
+  "MODEL_SCOPE_SUPPORT": "the robust hull's family 'at most one procedure violates its declaration' is a scope: inside it (one violating procedure) robust missed 0.0005 to 0.0025; outside it (seven mirrored copies) it missed 0.240 [0.223, 0.257], above alpha + delta, as predicted (RE6)",
+  "CORRELATED_EVIDENCE_STRESS": "mirrored evidence (seven copies of one reading under other source names, each declared independent): naive 0.277, gaussian 0.573, robust 0.240, checked 0.001 (copies merged by the identity check on 2,000 of 2,000 tasks); a perturbed copy would pass that check (claim boundary). The R11C covariance results are unchanged",
+  "MULTIDIMENSIONAL_INFERENCE": "NOT_IN_R11E_SCOPE (R11C); R11E quantities are scalar",
+  "OUTCOME_CONDITIONED_DELIBERATION": "NOT_IN_R11E_SCOPE (R11D)",
+  "PLANNER_INCREMENTAL_UTILITY": "NOT_IN_R11E_SCOPE (no planner in R11E). Paired utility of the approaches (+1 correct, -3 incorrect, 0 abstention or unresolved; width ignored): checked minus naive +1.22 (scaled), +3.08 (quadrature), +3.56 (stale), +1.10 (mirrored), each CI above 0 (RE8); in plugin_small checked minus naive -0.18 [-0.25, -0.11] (abstention on every task) while robust minus naive +0.74",
+  "PLANNER_COST": "NOT_IN_R11E_SCOPE; the evaluation took 95.9 s on 4 CPUs",
+  "REFERENCE_BACKED_EVIDENCE": {
+    "status": "COMPUTATIONAL_REFERENCE_BACKED_AND_SEMI_REAL_QUALIFICATION_PASS; REAL_EVIDENCE_HOLD",
+    "references": "POLY: EXACT antiderivative in exact rationals, cross-checked by Boole's rule (exact for degree <= 5); EXP: CERTIFIED degree-40 Taylor enclosure (largest width 1.4e-38), cross-checked by (1 + c/m)^m <= e^c <= (1 - c/m)^-m at m = 4096 (largest width 0.0036); no reference shares code with a procedure under test, a decision procedure or BunnyNet; every record lists the shared dependencies",
+    "protocol": "18,000 FINE and 2,000 COARSE records admissible against the identities of the 13 procedures under test; APPROXIMATE refused on each of its 2,000 tasks with exactly APPROXIMATE_REFERENCE_IS_NOT_A_LABEL; planted records (decision procedure as reference, BunnyNet admission as cross-check, superseded quantity) refused on every task",
+    "labels": "CORRECT / INCORRECT / UNRESOLVED_BY_REFERENCE; the FINE reference resolved every commitment; the COARSE certified reference never contradicted FINE and left 16 naive and 303 gaussian commitments unresolved; the APPROXIMATE partial sum used as exact changed 41 gaussian labels",
+    "misses_per_task_ci95": {
+      "calibrated_poly": {
+        "naive": [
+          0.0005,
+          0.0,
+          0.0015
+        ],
+        "gaussian": [
+          0.102,
+          0.0895,
+          0.116
+        ],
+        "robust": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "checked": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "calibrated_exp": {
+        "naive": [
+          0.0015,
+          0.0,
+          0.003
+        ],
+        "gaussian": [
+          0.109,
+          0.0995,
+          0.1195
+        ],
+        "robust": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "checked": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "gaussian_skewed": {
+        "naive": [
+          0.0035,
+          0.001,
+          0.006
+        ],
+        "gaussian": [
+          0.084,
+          0.07,
+          0.098
+        ],
+        "robust": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "checked": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "plugin_small": {
+        "naive": [
+          0.204,
+          0.187,
+          0.222
+        ],
+        "gaussian": [
+          0.406,
+          0.3865,
+          0.425
+        ],
+        "robust": [
+          0.0185,
+          0.012,
+          0.0255
+        ],
+        "checked": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "fault_scaled": {
+        "naive": [
+          0.3055,
+          0.29,
+          0.322
+        ],
+        "gaussian": [
+          0.795,
+          0.778,
+          0.81
+        ],
+        "robust": [
+          0.0005,
+          0.0,
+          0.0015
+        ],
+        "checked": [
+          0.0005,
+          0.0,
+          0.0015
+        ]
+      },
+      "fault_quadrature": {
+        "naive": [
+          0.772,
+          0.7505,
+          0.7935
+        ],
+        "gaussian": [
+          0.9265,
+          0.9135,
+          0.939
+        ],
+        "robust": [
+          0.001,
+          0.0,
+          0.0025
+        ],
+        "checked": [
+          0.001,
+          0.0,
+          0.0025
+        ]
+      },
+      "fault_stale": {
+        "naive": [
+          0.8895,
+          0.8775,
+          0.902
+        ],
+        "gaussian": [
+          0.9345,
+          0.924,
+          0.946
+        ],
+        "robust": [
+          0.0025,
+          0.0005,
+          0.005
+        ],
+        "checked": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "fault_mirrored": {
+        "naive": [
+          0.277,
+          0.2585,
+          0.297
+        ],
+        "gaussian": [
+          0.573,
+          0.5515,
+          0.596
+        ],
+        "robust": [
+          0.2395,
+          0.2225,
+          0.257
+        ],
+        "checked": [
+          0.001,
+          0.0,
+          0.0025
+        ]
+      },
+      "reference_coarse": {
+        "naive": [
+          0.002,
+          0.0005,
+          0.004
+        ],
+        "gaussian": [
+          0.1045,
+          0.094,
+          0.1155
+        ],
+        "robust": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "checked": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "real_evidence": {
+      "status": "HOLD",
+      "reason": "no independently sourced measured quantity with documented reference authority is in the repository; R11E's references are computational (exact or certified) and its faults are injected (semi-real). Natural-world observational validation has not been performed.",
+      "contract": "research/ralph/docs/R11E_REFERENCE_CONTRACT.md"
+    }
+  },
+  "LATENT_STATE_SUFFICIENCY": "NOT_IN_R11E_SCOPE (R11F)",
+  "LATENT_ACTION_CONTRACT": "NOT_IN_R11E_SCOPE (R11F)",
+  "TOWER_SOURCE_UNCHANGED": {
+    "research_pytorch_diff_vs_base_b6bb925": "0 lines",
+    "research_pytorch_diff_vs_14a402d": "0 lines",
+    "smoke_r72_port_output_sha256": "109d657db3fb94e4f229da3e74b19feb798d0685ec3b4115eec6cd352098c77c"
+  },
+  "PARAMETER_DELTA": 0,
+  "EXTERNAL_CLOCK_INVARIANCE": "NOT_EXERCISED_IN_R11E: the R11E bench makes no Tower select; the R11A M9 result stands and the four Tower smokes pass unchanged",
+  "FULL_REPO_CI_WAITED_FOR": false,
+  "PREREGISTERED_HYPOTHESES": {
+    "RE1": {
+      "statement": "every FINE and COARSE record admissible against the procedures under test; APPROXIMATE refused with exactly APPROXIMATE_REFERENCE_IS_NOT_A_LABEL; planted records refused: decision procedure as reference (REFERENCE_IS_UNDER_TEST), BunnyNet admission as cross-check (CROSS_CHECK_IS_UNDER_TEST), superseded quantity (STALE_OR_FOREIGN_QUANTITY)",
+      "result": "PASS",
+      "detail": {
+        "failures": [],
+        "tasks": 18000
+      }
+    },
+    "RE2": {
+      "statement": "cross-checks agree (Boole == antiderivative exactly; limit bounds intersect the certified enclosure) and the FINE reference resolves every commitment",
+      "result": "PASS",
+      "detail": {
+        "cross_check_failures": [],
+        "fine_unresolved": {}
+      }
+    },
+    "RE3": {
+      "statement": "zero libm violations: every binary64 exp evaluation within 2^-48 relative of exp at the exact argument",
+      "result": "PASS",
+      "detail": {
+        "evaluations": 192000,
+        "violations": 0,
+        "worst_relative_upper_bound": 2.207417388964748e-16
+      }
+    },
+    "RE4": {
+      "statement": "calibrated_poly, calibrated_exp, gaussian_skewed: naive miss CI95 upper < alpha; robust and checked CI95 upper < alpha + delta; checked commits on >= 99% of tasks",
+      "result": "PASS",
+      "detail": {
+        "detail": {
+          "calibrated_poly|naive": {
+            "miss": 0.0005,
+            "ci95": [
+              0.0,
+              0.0015
+            ],
+            "holds": true
+          },
+          "calibrated_poly|robust": {
+            "miss": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "holds": true
+          },
+          "calibrated_poly|checked": {
+            "miss": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "holds": true
+          },
+          "calibrated_exp|naive": {
+            "miss": 0.0015,
+            "ci95": [
+              0.0,
+              0.003
+            ],
+            "holds": true
+          },
+          "calibrated_exp|robust": {
+            "miss": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "holds": true
+          },
+          "calibrated_exp|checked": {
+            "miss": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "holds": true
+          },
+          "gaussian_skewed|naive": {
+            "miss": 0.0035,
+            "ci95": [
+              0.001,
+              0.006
+            ],
+            "holds": true
+          },
+          "gaussian_skewed|robust": {
+            "miss": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "holds": true
+          },
+          "gaussian_skewed|checked": {
+            "miss": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "holds": true
+          },
+          "calibrated_poly|checked_commit_rate": {
+            "rate": 1.0,
+            "holds": true
+          },
+          "calibrated_exp|checked_commit_rate": {
+            "rate": 1.0,
+            "holds": true
+          },
+          "gaussian_skewed|checked_commit_rate": {
+            "rate": 1.0,
+            "holds": true
+          }
+        }
+      }
+    },
+    "RE5": {
+      "statement": "fault_scaled, fault_quadrature, fault_stale, fault_mirrored, plugin_small: naive miss CI95 lower > alpha",
+      "result": "PASS",
+      "detail": {
+        "detail": {
+          "fault_scaled|naive": {
+            "miss": 0.3055,
+            "ci95": [
+              0.29,
+              0.322
+            ],
+            "holds": true
+          },
+          "fault_quadrature|naive": {
+            "miss": 0.772,
+            "ci95": [
+              0.7505,
+              0.7935
+            ],
+            "holds": true
+          },
+          "fault_stale|naive": {
+            "miss": 0.8895,
+            "ci95": [
+              0.8775,
+              0.902
+            ],
+            "holds": true
+          },
+          "fault_mirrored|naive": {
+            "miss": 0.277,
+            "ci95": [
+              0.2585,
+              0.297
+            ],
+            "holds": true
+          },
+          "plugin_small|naive": {
+            "miss": 0.204,
+            "ci95": [
+              0.187,
+              0.222
+            ],
+            "holds": true
+          }
+        }
+      }
+    },
+    "RE6": {
+      "statement": "(a) robust CI95 upper < alpha + delta in fault_scaled, fault_quadrature, fault_stale; (b) robust CI95 lower > alpha + delta in fault_mirrored; (c) checked CI95 upper < alpha + delta in every fault cell and plugin_small",
+      "result": "PASS",
+      "detail": {
+        "a": {
+          "pass": true,
+          "detail": {
+            "fault_scaled|robust": {
+              "miss": 0.0005,
+              "ci95": [
+                0.0,
+                0.0015
+              ],
+              "holds": true
+            },
+            "fault_quadrature|robust": {
+              "miss": 0.001,
+              "ci95": [
+                0.0,
+                0.0025
+              ],
+              "holds": true
+            },
+            "fault_stale|robust": {
+              "miss": 0.0025,
+              "ci95": [
+                0.0005,
+                0.005
+              ],
+              "holds": true
+            }
+          }
+        },
+        "b": {
+          "pass": true,
+          "detail": {
+            "fault_mirrored|robust": {
+              "miss": 0.2395,
+              "ci95": [
+                0.2225,
+                0.257
+              ],
+              "holds": true
+            }
+          }
+        },
+        "c": {
+          "pass": true,
+          "detail": {
+            "fault_scaled|checked": {
+              "miss": 0.0005,
+              "ci95": [
+                0.0,
+                0.0015
+              ],
+              "holds": true
+            },
+            "fault_quadrature|checked": {
+              "miss": 0.001,
+              "ci95": [
+                0.0,
+                0.0025
+              ],
+              "holds": true
+            },
+            "fault_stale|checked": {
+              "miss": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "holds": true
+            },
+            "fault_mirrored|checked": {
+              "miss": 0.001,
+              "ci95": [
+                0.0,
+                0.0025
+              ],
+              "holds": true
+            },
+            "plugin_small|checked": {
+              "miss": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "holds": true
+            }
+          }
+        }
+      }
+    },
+    "RE7": {
+      "statement": "reference_coarse: (a) no resolved COARSE label differs from the FINE label; (b) the APPROXIMATE value used as exact mislabels at least one commitment",
+      "result": "PASS",
+      "detail": {
+        "coarse_contradictions": {
+          "naive": 0,
+          "gaussian": 0,
+          "robust": 0,
+          "checked": 0
+        },
+        "approximate_as_exact_mismatches": {
+          "naive": 0,
+          "gaussian": 41,
+          "robust": 0,
+          "checked": 0
+        },
+        "coarse_unresolved": {
+          "naive": 16,
+          "gaussian": 303,
+          "robust": 0,
+          "checked": 0
+        }
+      }
+    },
+    "RE8": {
+      "statement": "each fault cell: checked minus the stronger of naive and gaussian (per cell, after the fact), paired utility per task, CI95 lower > 0",
+      "result": "PASS",
+      "detail": {
+        "detail": {
+          "fault_scaled": {
+            "strongest_baseline": "naive",
+            "mean": 1.22,
+            "ci95": [
+              1.16,
+              1.286
+            ],
+            "holds": true
+          },
+          "fault_quadrature": {
+            "strongest_baseline": "naive",
+            "mean": 3.084,
+            "ci95": [
+              2.998,
+              3.168
+            ],
+            "holds": true
+          },
+          "fault_stale": {
+            "strongest_baseline": "naive",
+            "mean": 3.558,
+            "ci95": [
+              3.51,
+              3.608
+            ],
+            "holds": true
+          },
+          "fault_mirrored": {
+            "strongest_baseline": "naive",
+            "mean": 1.104,
+            "ci95": [
+              1.032,
+              1.184
+            ],
+            "holds": true
+          }
+        }
+      }
+    }
+  },
+  "CONTROLS_EXERCISED": {
+    "R11-C05": "consistency is not correctness: seven mirrored copies are perfectly consistent; nothing is eliminated and robust still misses 0.240",
+    "R11-C08": "false independence produces a coverage failure: mirrored copies declared independent (naive 0.277)",
+    "R11-C18": "no generator truth access: the approaches see truth-free readings; a test runs them with every reference routine patched to raise",
+    "R11-C19": "stale authority rejected: a stale result carrying another quantity's digest is dropped (2,000 of 2,000 tasks); records checked against a superseded definition are refused (STALE_OR_FOREIGN_QUANTITY)",
+    "R11-C23": "deterministic replay: the full evaluation re-run from the same export reproduced every output field except the 10 timing fields",
+    "R11-C25": "reference-backed claims match authority: labels come only from EXACT or CERTIFIED references; APPROXIMATE cannot label; a coarser certified reference leaves labels unresolved and never contradicts the finer one; approximate-as-exact mislabels 41 commitments"
+  },
+  "CLAIM_BOUNDARIES": [
+    "computational reference-backed qualification plus semi-real qualification under injected faults; not natural-world observational validation; real evidence HOLD",
+    "two quantity classes (integrals of integer polynomials and of exponentials), each from one generator, in nine cells; 20 seeds x 100 tasks are 2,000 draws per cell, not independent problem classes",
+    "the declarations rest on PSEUDO_RANDOM_AS_IID (a model of the Mersenne Twister grid, checked statistically, not proved) and LIBM_RELATIVE_BOUND (checked by a rigorous enclosure on every evaluation)",
+    "four fault kinds, injected by this repository and tuned on the development seeds to be visible next to the noise; the evidence checks detect only faults that leave a trace in quantity identity, exact value identity or declaration basis; a stale result relabelled as current, or a perturbed copy, would pass them",
+    "the utility counts correctness and ignores width: robust and checked intervals were 1.07 to 3.0 times naive's width",
+    "every label rests on an EXACT or CERTIFIED reference; no CALIBRATED reference was used",
+    "nothing learned; the Tower is not touched"
+  ],
+  "REMAINING_BLOCKERS": [
+    "real evidence HOLD: no independently sourced measured quantity with documented reference authority; the requirements, ingestion contract and dataset specification are in docs/R11E_REFERENCE_CONTRACT.md",
+    "protection outside a declared scope came from identity checks that a relabelled or perturbed fault would defeat, or from abstention",
+    "the deliberative-utility blocker from R11D is unchanged"
+  ],
+  "NEXT_ACTION": "R11F: latent controller foundations",
+  "REPOSITORY_CI_NOTE": "full repository CI not waited for. Pre-existing failure at the base commit, unrelated and unchanged: tests/boundary/test_system_authority.py::test_forbidden_beta_structure_is_absent (1 failed, 14 passed; it concerns research/pytorch/src/elpis_tower/components, which R11 does not touch). The R11E files were checked against ELPIS_SYSTEM.json boundary_policy: no violations; no sys.path manipulation; no numpy, torch or Tower import",
+  "ENVIRONMENT": {
+    "python": "3.13.18",
+    "jobs": 4,
+    "device": "CPU",
+    "cpus": 4,
+    "evaluation_wall_seconds": 95.9
+  },
+  "R11E_OUTPUT_SHA256": {
+    "research/ralph/docs/receipts/r11e_reference_matrix.json": "13c27a74d701989f2bfec389d484215fe1fa02197b4bceba694c78492c18b4f9",
+    "research/ralph/docs/receipts/r11e_reference_matrix.md": "2ff3a7bc4f1a41d7a77dc86ea5b97b0e844bae909954a2b1e456ba2a9d821d58"
+  },
+  "PROVENANCE_NOTE": "the implementation, cells, approaches, seed bank 2100-2119 and hypotheses RE1-RE8 were committed in b52b1eb before any held-out seed ran; development used seeds 1000-1004 only. The evaluation ran from a clean git archive export of b52b1eb (tree 2d1684f5df8901fd4a0fd6bf042fa7d5208f5b6d). Development changes, all before the freeze and recorded in the qualification script: the fault cells moved to 64- and 256-draw honest procedures, a 256-draw scaled generator and a 4-point Riemann sum declared as a 256-draw estimate (two faults had been invisible to naive Chebyshev); the stale fault always refers to a different quantity; the libm check uses a rigorous upper bound; after a 40-task development run failed RE6(b) (robust mirrored 0.225, CI [0.115, 0.335] over five seeds, explained as sampling variation by stream checks), tasks per cell and seed were raised from 40 to 100. No cell, approach or threshold was changed after that run.",
+  "REPLAY": {
+    "wall_seconds": 95.1,
+    "hypotheses": {
+      "RE1": true,
+      "RE2": true,
+      "RE3": true,
+      "RE4": true,
+      "RE5": true,
+      "RE6": true,
+      "RE7": true,
+      "RE8": true
+    },
+    "identical_except": {
+      "timing_fields": 10,
+      "markdown_dictionary_key_order": "largest reference widths (worker-completion order; identical values)"
+    },
+    "replay_json_sha256": "f1a655d92a8d6032a061acb52ce087967064fe3225ba439f9666dae986ba665f",
+    "replay_md_sha256": "d974ea3e3ae11e9acd8e0de3359b54eab6840eb05fa25dc8542cba5b46e7533b"
+  }
+}
