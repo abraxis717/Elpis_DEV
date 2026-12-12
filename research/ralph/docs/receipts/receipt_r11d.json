@@ -1,0 +1,432 @@
+{
+  "PHASE": "R11D_OUTCOME_CONDITIONED_DELIBERATION",
+  "BASE_COMMIT": "b6bb925b19cd5ddb5543112bdc7b6f72440982f0",
+  "DEV_BRANCH": "research/ralph-bunnynet-r11",
+  "IMPLEMENTATION_COMMIT": "b809975",
+  "DISPOSITION": "PASS_BOUNDED_OUTCOME_CONDITIONED_DELIBERATION_NARROW_INCREMENTAL_UTILITY",
+  "DISPOSITION_NOTE": "All 10 preregistered hypotheses held on the held-out seeds 2000-2019 (H1-H8, H9a, H9b). Planning beat the strongest heuristic net of compute in families A, D and F (H1). That advantage comes almost entirely from contingent planning over deliveries and diagnostic reports, which the exact value-blind plan (design_exact) already has: oc_exact equalled design_exact's value in A, B, D and E. Conditioning on reading values paid net of compute in one family, C (+0.37 [0.03, 0.71] over design_exact), where a depth-1 value-adaptive lookahead (greedy) captured nearly all of it at about 6% of the compute and beat the exact planner at the primary price. R10D's optimistic design loss was reproduced on fresh seeds (-5.46 per task) and removed by scoring leaves with the actual admission.",
+  "MECHANICAL_ADMISSION": "boundary checks pass (611 runner tests, 1,264-test regression, 498/498 pins, four Tower smokes, research/pytorch unchanged); mechanical hypotheses H3 (exact consequence identities), H5, H6 (resource bounds) and H8 (rectangularity chain) PASS; deterministic replay PASS: a second full run from the same export reproduced every decision, count, value, interval and hypothesis; only 1,006 timing fields and 22 of 66 tracemalloc peaks differed",
+  "SCIENTIFIC_ADMISSION": "bounded positive: held-out incremental utility after compute exists against the strongest heuristic in three of six synthetic families and, for conditioning on reading values, in one family against the value-blind exact plan; in that family a cheap value-adaptive lookahead obtains it more cheaply. All evidence is synthetic; misspecification produced wrong commitments for the planners as well",
+  "ACTIVE_SOURCE_CHANGES": {
+    "added": [
+      "src/ralph/deliberation.py",
+      "src/ralph/integration/deliberation_bench.py",
+      "qualification/r11d_deliberation_matrix.py"
+    ],
+    "modified_after_evaluation": [],
+    "modified": [],
+    "documentation": [
+      "docs/R11.md (R11D section)",
+      "BUNNYNET.md (R11D row)",
+      "docs/receipts/r11d_deliberation_matrix.json",
+      "docs/receipts/r11d_deliberation_matrix.md",
+      "docs/receipts/receipt_r11d.json"
+    ],
+    "research_pytorch_modified": false
+  },
+  "FROZEN_SOURCE_PINS": {
+    "research/PYTORCH_RALPH_SHA256.txt": "498/498 verified, mismatched=[]",
+    "ralph_verify_regression_pins_before_equal_after": true,
+    "frozen_manifest_entries": 281
+  },
+  "NEW_TESTS": {
+    "controller/test_r11d_deliberation": 28,
+    "integration/test_r11d_deliberation_bench": 10,
+    "total": 38
+  },
+  "TESTS_PASSED": {
+    "runner_total": 611,
+    "ralph_verify_regression": 1264,
+    "ralph_verify_regression_status": "PASS_BOUNDED_REGRESSION",
+    "tower_smokes": {
+      "smoke_r3": "PASS",
+      "smoke_r4": "PASS",
+      "smoke_r5": "PASS",
+      "smoke_r72_port": "PASS"
+    }
+  },
+  "TESTS_FAILED": [],
+  "R10_REGRESSION": "every R9, R10, R11A, R11B and R11C test passes unchanged (573 of 573 before the 38 new tests); no pre-existing source file was modified",
+  "DIRECT_DISPATCH": "NOT_IN_R11D_SCOPE (R11A; unchanged). In R11D, no_acquisition and the value-blind heuristics never call a planner (zero plan units)",
+  "DECLARATION_AUTHORITY": "NOT_IN_R11D_SCOPE (R11B; unchanged). The reasoning state's authority component records per source what supports its declaration and its availability (UNKNOWN, AVAILABLE, KNOWN_UNAVAILABLE, FAILED_TRANSIENT, EXHAUSTED)",
+  "MODEL_SCOPE_SUPPORT": "R11-C06 exercised in family E: BunnyNet admits the stale-prone source's single reading under DECLARATIONS_ACCEPTED, and committing at once missed in 151 of 800 episodes (all outside the scope); the planners verified first and missed in 2 of 800",
+  "CORRELATED_EVIDENCE_STRESS": "NOT_IN_R11D_SCOPE (R11C); the unmodeled_dependence world (two sources share an offset) is a misspecification world here",
+  "MULTIDIMENSIONAL_INFERENCE": "NOT_IN_R11D_SCOPE (R11C); R11D is scalar",
+  "OUTCOME_CONDITIONED_DELIBERATION": "explicit eight-component reasoning state with one checked transition; declared outcome model with no theta prior (Pitman conditioning); leaves scored by BunnyNet's actual robust admission (an exact replica in planning, BunnyNet itself at every commitment, verify_robust on the live state); Bayes and rectangular robust recursions, the exact fixed-scenario Pareto oracle, the adaptivity allocation over (design, family) pairs with an online refusal; eleven policies on six families and eight worlds. C12 on 20 of 20 A tasks, C13 on 17 of 20 B tasks; planned equals exact value for design_exact and oc_exact on every task; Monte Carlo from the separate generator within 4 SE everywhere; V_R <= V_P <= V_B on 92 tasks (V_R < V_P strictly on 7 F tasks, at most 0.28; 28 tasks over the oracle's budget)",
+  "PLANNER_INCREMENTAL_UTILITY": "oc_exact minus the strongest heuristic (chosen after the fact), exact net value at 1e-6 per unit: A +3.67 [3.06, 4.46], B +0.03 [-0.01, 0.07], C -0.79 [-0.96, -0.62] (greedy), D +0.53 [0.27, 0.81], E -0.01, F +1.49 [1.24, 1.75]. oc_exact minus design_exact: price 0 C +0.84 [0.56, 1.13], F +0.14 [0.04, 0.25], else 0; net C +0.37 [0.03, 0.71], else <= +0.04 with CIs including or below 0. Robust planning: E always abstains (0 against 6.45), C 6.55 against 9.01",
+  "PLANNER_COST": "oc_exact plan units (nodes + 50 per admission evaluation) per task: B 8,039 to C 878,223 (7.9 s mean, 16.4 s max); greedy 512 to 56,562; peak planning memory up to 235 MiB (robust, C); break-even prices against the strongest heuristic A 2.8e-5, F 9.0e-6, D 8.6e-6, B 4.7e-6, C 3.6e-8; at 1e-5 per unit the advantage holds only in A (+2.44). Resource bounds: at 50 nodes every exhausted run abstained with no action; bounded's certified root bounds contained the exact value on 120 of 120 tasks, positive gap on 76",
+  "REFERENCE_BACKED_EVIDENCE": "NOT_IN_R11D_SCOPE (R11E); every R11D result is synthetic",
+  "LATENT_STATE_SUFFICIENCY": "NOT_IN_R11D_SCOPE (R11F); the reasoning state's key is tested for sufficiency against the planner's value in the unit tests",
+  "LATENT_ACTION_CONTRACT": "NOT_IN_R11D_SCOPE (R11F); R11D's action masks with reasons and transition rejection are the contract R11F starts from",
+  "TOWER_SOURCE_UNCHANGED": {
+    "research_pytorch_diff_vs_base_b6bb925": "0 lines",
+    "research_pytorch_diff_vs_14a402d": "0 lines",
+    "smoke_r72_port_output_sha256": "109d657db3fb94e4f229da3e74b19feb798d0685ec3b4115eec6cd352098c77c"
+  },
+  "PARAMETER_DELTA": 0,
+  "EXTERNAL_CLOCK_INVARIANCE": "NOT_EXERCISED_IN_R11D: the R11D bench makes no Tower select; the R11A M9 result stands and the four Tower smokes pass unchanged",
+  "FULL_REPO_CI_WAITED_FOR": false,
+  "PREREGISTERED_HYPOTHESES": {
+    "H1": {
+      "statement": "per family, well-specified, exact net value at PRICE: oc_exact - strongest heuristic (chosen after the fact among HEURISTICS), paired per task, seed-bootstrap CI95 lower > 0; H1 holds if at least one family supports it",
+      "result": "PASS",
+      "detail": {
+        "A_diagnostic": {
+          "strongest": "fixed_sequence",
+          "oc_minus_strongest": {
+            "ci95": [
+              3.061357,
+              4.455258
+            ],
+            "mean": 3.671429,
+            "n": 20,
+            "negative": 0,
+            "positive": 20
+          },
+          "supports": true
+        },
+        "B_complementary": {
+          "strongest": "direct_threshold",
+          "oc_minus_strongest": {
+            "ci95": [
+              -0.007502,
+              0.06698
+            ],
+            "mean": 0.029461,
+            "n": 20,
+            "negative": 17,
+            "positive": 3
+          },
+          "supports": false
+        },
+        "C_competing": {
+          "strongest": "greedy",
+          "oc_minus_strongest": {
+            "ci95": [
+              -0.959512,
+              -0.624587
+            ],
+            "mean": -0.791974,
+            "n": 20,
+            "negative": 19,
+            "positive": 1
+          },
+          "supports": false
+        },
+        "D_failure_aware": {
+          "strongest": "greedy",
+          "oc_minus_strongest": {
+            "ci95": [
+              0.269723,
+              0.809483
+            ],
+            "mean": 0.527288,
+            "n": 20,
+            "negative": 8,
+            "positive": 12
+          },
+          "supports": true
+        },
+        "E_irreversible": {
+          "strongest": "greedy",
+          "oc_minus_strongest": {
+            "ci95": [
+              -0.016762,
+              -0.011235
+            ],
+            "mean": -0.013985,
+            "n": 20,
+            "negative": 20,
+            "positive": 0
+          },
+          "supports": false
+        },
+        "F_computational": {
+          "strongest": "fixed_sequence",
+          "oc_minus_strongest": {
+            "ci95": [
+              1.239438,
+              1.748
+            ],
+            "mean": 1.49351,
+            "n": 20,
+            "negative": 0,
+            "positive": 20
+          },
+          "supports": true
+        }
+      }
+    },
+    "H2": {
+      "statement": "(a) R10D bench on seeds 2000-2019: exact_dp - no_acquisition scored net at u_max 3, CI95 upper < 0; (b) r10d_design_necessary planned - exact value, pooled per seed, CI95 lower > 0; (c) design_exact value >= r10d_design_necessary value on every task",
+      "result": "PASS"
+    },
+    "H3": {
+      "statement": "(a) planned == exact value for design_exact and oc_exact, planned <= exact value for greedy, bounded and robust, on every task; (b) well-specified: |Monte Carlo mean - mean exact value| <= 4 SE per family and policy",
+      "result": "PASS"
+    },
+    "H4": {
+      "statement": "well-specified: scope-valid incorrect commitments <= 1/4 of scope-valid episodes, every family and policy; zero ADAPTIVITY_SET_EXCEEDED; zero episodes over budget in any world",
+      "result": "PASS"
+    },
+    "H5": {
+      "statement": "every applicable world ran for every task and policy (mechanical); expectations reported, not gated",
+      "result": "PASS"
+    },
+    "H6": {
+      "statement": "node budget 50: design_exact, oc_exact, robust, bounded complete or RESOURCE_EXHAUSTED with abstention and no action, zero commitments under exhaustion; bounded's root bounds contain the exact value at its K",
+      "result": "PASS"
+    },
+    "H7": {
+      "statement": "family A: >= 1 task where the exact plan diagnoses first and branches on the report; family B: >= 1 task where the exact plan's first action has one-step value <= 0 and exact value > stopping",
+      "result": "PASS"
+    },
+    "H8": {
+      "statement": "V_R <= V_P <= V_B on every task where the Pareto oracle fits 5000 nodes and a front of 2000",
+      "result": "PASS"
+    },
+    "H9a": {
+      "statement": "per family, well-specified, exact value at price 0: oc_exact - design_exact (conditioning on reading values over the exact value-blind contingent plan), paired per task, CI95 lower > 0; holds if at least one family supports it",
+      "result": "PASS",
+      "detail": {
+        "A_diagnostic": {
+          "price0": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 20,
+            "negative": 0,
+            "positive": 0
+          },
+          "adaptive_route_tasks": 0,
+          "strict_gain_tasks": 0,
+          "supports_a": false
+        },
+        "B_complementary": {
+          "price0": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 20,
+            "negative": 0,
+            "positive": 0
+          },
+          "adaptive_route_tasks": 0,
+          "strict_gain_tasks": 0,
+          "supports_a": false
+        },
+        "C_competing": {
+          "price0": {
+            "ci95": [
+              0.56224,
+              1.125781
+            ],
+            "mean": 0.84401,
+            "n": 20,
+            "negative": 0,
+            "positive": 15
+          },
+          "adaptive_route_tasks": 15,
+          "strict_gain_tasks": 15,
+          "supports_a": true
+        },
+        "D_failure_aware": {
+          "price0": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 20,
+            "negative": 0,
+            "positive": 0
+          },
+          "adaptive_route_tasks": 0,
+          "strict_gain_tasks": 0,
+          "supports_a": false
+        },
+        "E_irreversible": {
+          "price0": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 20,
+            "negative": 0,
+            "positive": 0
+          },
+          "adaptive_route_tasks": 0,
+          "strict_gain_tasks": 0,
+          "supports_a": false
+        },
+        "F_computational": {
+          "price0": {
+            "ci95": [
+              0.039583,
+              0.251563
+            ],
+            "mean": 0.138997,
+            "n": 20,
+            "negative": 0,
+            "positive": 6
+          },
+          "adaptive_route_tasks": 6,
+          "strict_gain_tasks": 6,
+          "supports_a": true
+        }
+      }
+    },
+    "H9b": {
+      "statement": "as H9a, net of compute at PRICE; holds if at least one family supports it",
+      "result": "PASS",
+      "detail": {
+        "A_diagnostic": {
+          "price": {
+            "ci95": [
+              -0.134516,
+              -0.024062
+            ],
+            "mean": -0.07307,
+            "n": 20,
+            "negative": 20,
+            "positive": 0
+          },
+          "supports_b": false
+        },
+        "B_complementary": {
+          "price": {
+            "ci95": [
+              -0.004576,
+              -0.003724
+            ],
+            "mean": -0.004149,
+            "n": 20,
+            "negative": 20,
+            "positive": 0
+          },
+          "supports_b": false
+        },
+        "C_competing": {
+          "price": {
+            "ci95": [
+              0.031849,
+              0.7072
+            ],
+            "mean": 0.366504,
+            "n": 20,
+            "negative": 8,
+            "positive": 12
+          },
+          "supports_b": true
+        },
+        "D_failure_aware": {
+          "price": {
+            "ci95": [
+              -0.042251,
+              -0.034407
+            ],
+            "mean": -0.038026,
+            "n": 20,
+            "negative": 20,
+            "positive": 0
+          },
+          "supports_b": false
+        },
+        "E_irreversible": {
+          "price": {
+            "ci95": [
+              -0.009718,
+              -0.006857
+            ],
+            "mean": -0.008282,
+            "n": 20,
+            "negative": 20,
+            "positive": 0
+          },
+          "supports_b": false
+        },
+        "F_computational": {
+          "price": {
+            "ci95": [
+              -0.061461,
+              0.159473
+            ],
+            "mean": 0.04174,
+            "n": 20,
+            "negative": 14,
+            "positive": 6
+          },
+          "supports_b": false
+        }
+      }
+    }
+  },
+  "CONTROLS_EXERCISED": {
+    "R11-C06": "scope support is not admission: family E (above)",
+    "R11-C12": "diagnostic outcomes change the next action: 20 of 20 A tasks (H7)",
+    "R11-C13": "complementarity creates multistep value: 17 of 20 B tasks (H7)",
+    "R11-C14": "the optimistic design loss failure reproduced: R10D bench -5.46 [-5.77, -5.13]; planned minus actual +4.69 [4.10, 5.32] (H2)",
+    "R11-C15": "the objective evaluates actual consequences: planned == exact value, Monte Carlo within 4 SE (H3)",
+    "R11-C16": "misspecification measured in seven worlds; incorrect commitments by planners in wrong_noise, unmodeled_dependence and family_omits_truth (H5)",
+    "R11-C17": "resource-bounded planning refuses unsupported optimality: RESOURCE_EXHAUSTED abstention, bounded's certified bounds and gap (H6)",
+    "R11-C18": "no generator truth access: policies see reasoning states only; a static test checks the host's public surface and the policies' imports",
+    "R11-C19": "forged and altered admission reports fail verify_robust; off-subject and repeated reports are rejected (unit tests)",
+    "R11-C20": "rejected transitions preserve state (unit tests; states are immutable)",
+    "R11-C22": "action masks with reasons; the runner refuses a masked choice (MASK_REFUSED) (unit tests)",
+    "R11-C23": "deterministic replay: tests, and the full evaluation re-run from the same export (PASS: a second full run from the same export reproduced every decision, count, value, interval and hypothesis; only 1,006 timing fields and 22 of 66 tracemalloc peaks differed)"
+  },
+  "CLAIM_BOUNDARIES": [
+    "six synthetic families declared in this repository, each a single generator; 20 seeds of a family are 20 tasks of one problem class; no real evidence",
+    "values are exact under the declared rewards, costs, noise, scenarios and availability, and model-relative; under misspecification the planners committed wrongly, in A under family_omits_truth in 736 of 800 episodes",
+    "the robust value is a rectangular lower bound on the fixed-scenario max-min value, not an equality; the Pareto oracle is exact on small instances only and over budget on every C task",
+    "the adaptivity allocation counts committing pairs over the whole policy tree (conservative); restricted plans are valid allocations, not constrained optima",
+    "the compute price is a declared exchange rate; net-value conclusions hold at the stated prices and the break-even prices are part of the result",
+    "positive incremental utility of conditioning on reading values after compute was found in one family (C) with a lower bound of +0.03, and a depth-1 lookahead captured nearly all of it at about 6% of the compute",
+    "deterministic hand-specified operators; nothing learned; the Tower is not touched"
+  ],
+  "REMAINING_BLOCKERS": [
+    "the deliberative advantage found here is mostly value-blind contingent planning; the value of conditioning on readings is narrow (one family) and cheaply approximated by a one-step lookahead, which weakens the case for an expensive learned value-adaptive controller",
+    "every result is synthetic and model-relative; misspecification is measured, not survived",
+    "no real or reference-backed evidence (R11E)"
+  ],
+  "NEXT_ACTION": "R11E: reference-backed evidence qualification",
+  "REPOSITORY_CI_NOTE": "full repository CI not waited for. Pre-existing failure at the base commit, unrelated and unchanged: tests/boundary/test_system_authority.py::test_forbidden_beta_structure_is_absent (1 failed, 14 passed; it concerns research/pytorch/src/elpis_tower/components, which R11 does not touch). The R11D files were checked against ELPIS_SYSTEM.json boundary_policy: no violations; no sys.path manipulation; no numpy, torch or Tower import",
+  "ENVIRONMENT": {
+    "python": "3.13.18",
+    "jobs": 4,
+    "device": "CPU",
+    "cpus": 4,
+    "evaluation_wall_seconds": 597.6
+  },
+  "R11D_OUTPUT_SHA256": {
+    "research/ralph/docs/receipts/r11d_deliberation_matrix.json": "32bbf563d62180babc8da47eac12e60f5ca357164f3b15873f5e81a441ddc62f",
+    "research/ralph/docs/receipts/r11d_deliberation_matrix.md": "42b7832a5e7693dd67a3c38c18efe6b5e358833ca55de61be5c242cf89726cc7"
+  },
+  "PROVENANCE_NOTE": "the implementation, families, worlds, policies, seed bank 2000-2019 and hypotheses H1-H8, H9a and H9b were committed in b809975 before any held-out seed ran; development used seeds 1000-1004 only. The evaluation ran from a clean git archive export of b809975 (tree 804f2b3390ea2ddaeeaa2ac580af83ef9410190a). A second run from the same export (628.3 s) reproduced every output field except 1,006 timing fields (seconds, plan seconds, online milliseconds, wall) and 22 of 66 tracemalloc peak-memory measurements, which depend on what the worker process allocated before; every decision, count, value, interval and hypothesis was identical. Five changes were made during development, before the freeze, and are recorded in the qualification script: memoization (latency only), BEST_VALUE K for greedy and bounded, the Pareto oracle's probability accumulation (found by H8 on dev), compute accounting for exhausted plans and policy-tree walks, and the added H9.",
+  "REPLAY": {
+    "wall_seconds": 628.3,
+    "hypotheses": {
+      "H1": true,
+      "H2": true,
+      "H3": true,
+      "H4": true,
+      "H5": true,
+      "H6": true,
+      "H7": true,
+      "H8": true,
+      "H9a": true,
+      "H9b": true
+    },
+    "identical_except": {
+      "timing_fields": 1006,
+      "tracemalloc_peak_bytes": "22 of 66"
+    },
+    "replay_json_sha256": "242e0a899f69b08b3ca2c5da9e69cd62bde206c1731f67427a5a8f0b7b3d44f2",
+    "replay_md_sha256": "784604f1aabf013f3c15c9e3b7f9f7668c56cf74103e0aa1d0f67a66f8f54bf8"
+  }
+}
