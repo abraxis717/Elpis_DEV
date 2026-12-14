@@ -1,0 +1,928 @@
+{
+ "schema_version": "cba.r22.sidecar.v0",
+ "scope": "RESEARCH_DESIGN_ONLY",
+ "source_pins": {
+  "REGISTRY_SHA256": "9ff29262b9a04afa07319ceb0990df5ce2a5b4f99c8ac84f30261cf88774f246",
+  "CANONICAL_SOURCE_SHA256": "d672e208f819e63c0a481d458971a819ef49da69240d670bb7ecde80bad4b598"
+ },
+ "records": [
+  {
+   "id": "R22.OBA.04.unconditionalPrediction",
+   "record_type": "candidate_claim",
+   "authority_class": "FORMAL_SPECIFICATION",
+   "review_status": "UNRATIFIED_CANDIDATE",
+   "targets": [
+    "CANON.OBA.04.broughtDown"
+   ],
+   "witnesses": [
+    {
+     "node_id": "bsb3:verse:OBA:1:4",
+     "reference": "OBA 1:4",
+     "source_text_sha256": "9b9d12e8febc84b9e7df209035366cd6ad882924c09a80f22278a7ce83c389c3"
+    }
+   ],
+   "formula": {
+    "op": "and",
+    "left": {
+     "op": "atom",
+     "predicate": "cba.oba.v1.predicts_event",
+     "args": [
+      {
+       "const": "canon.OBA.oracle"
+      },
+      {
+       "const": "canon.OBA.event.04.broughtDown"
+      },
+      {
+       "const": "canon.OBA.oracleHorizon"
+      }
+     ]
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "atom",
+      "predicate": "cba.oba.v1.content_action",
+      "args": [
+       {
+        "const": "canon.OBA.oracle"
+       },
+       {
+        "const": "canon.OBA.event.04.broughtDown"
+       },
+       {
+        "const": "canon.OBA.action.bringDown"
+       }
+      ]
+     },
+     "right": {
+      "op": "and",
+      "left": {
+       "op": "atom",
+       "predicate": "cba.oba.v1.content_divine_actor",
+       "args": [
+        {
+         "const": "canon.OBA.oracle"
+        },
+        {
+         "const": "canon.OBA.event.04.broughtDown"
+        },
+        {
+         "const": "canon.OBA.LORD"
+        }
+       ]
+      },
+      "right": {
+       "op": "and",
+       "left": {
+        "op": "atom",
+        "predicate": "cba.oba.v1.content_group_patient",
+        "args": [
+         {
+          "const": "canon.OBA.oracle"
+         },
+         {
+          "const": "canon.OBA.event.04.broughtDown"
+         },
+         {
+          "const": "canon.OBA.Edom"
+         }
+        ]
+       },
+       "right": {
+        "op": "atom",
+        "predicate": "cba.r22.v1.concessive_case",
+        "args": [
+         {
+          "const": "canon.OBA.oracle"
+         },
+         {
+          "const": "canon.OBA.event.04.broughtDown"
+         },
+         {
+          "const": "canon.OBA.eagleStarsExaltation"
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "new_vocabulary": [
+    {
+     "id": "cba.r22.v1.concessive_case",
+     "kind": "predicate",
+     "sorts": [
+      "context",
+      "event",
+      "disposition"
+     ],
+     "roles": [
+      "discourse",
+      "predicted_event",
+      "concessive_case"
+     ],
+     "description": "\"even if\" relation: the predicted event is stated to hold even in the imagined case; the imagined case is NOT asserted"
+    }
+   ],
+   "lean": {
+    "before": [
+     "CBA.Kernel.Fixtures.oba04_reference",
+     "CBA.Kernel.Fixtures.oba04_prediction_not_entailed"
+    ],
+    "after": [
+     "CBA.Kernel.Fixtures.oba04_after_accepted",
+     "CBA.Kernel.Fixtures.oba04_after_entails_prediction",
+     "CBA.Kernel.Fixtures.oba04_after_excludes_countermodel"
+    ],
+    "controls": [
+     "CBA.Kernel.Fixtures.oba04_prediction_not_entailed"
+    ]
+   },
+   "limitations": "Alternative candidate reading of a concessive (\"though you soar like the eagle ... from there I will bring you down\"). The historical claim stays as is; this record does not ratify either reading, assert fulfilment, or date it.",
+   "provenance": {
+    "method": "R22 external research prototype; formula authored by hand, checked by the Lean kernel",
+    "author_role": "external reviewer (not a ratifier)",
+    "ratified_by": null
+   }
+  },
+  {
+   "id": "R22.1CO.15.13-17.chain",
+   "record_type": "derived_claim",
+   "authority_class": "FORMAL_SPECIFICATION",
+   "review_status": "UNRATIFIED_CANDIDATE",
+   "targets": [
+    "CBA.CorinthiansFirst01.15.resurrectionConditional",
+    "CBA.CorinthiansFirst01.15.worthlessConditional",
+    "CBA.CorinthiansFirst01.15.futilityConditional"
+   ],
+   "witnesses": [
+    {
+     "node_id": "bsb3:verse:1CO:15:13",
+     "reference": "1CO 15:13",
+     "source_text_sha256": "3f8fa8e8d6fb8f5252e26386f2b63601187f0ede378c39fa0207c2bf0435fe49"
+    },
+    {
+     "node_id": "bsb3:verse:1CO:15:14",
+     "reference": "1CO 15:14",
+     "source_text_sha256": "e9229bd48681de776bdeee7928fc034a4976e5694b9fee76b0bc1aa865fd10b6"
+    },
+    {
+     "node_id": "bsb3:verse:1CO:15:16",
+     "reference": "1CO 15:16",
+     "source_text_sha256": "34530a7e58295d779337aa4b6ecb2dd7760f0ac75196c5987d6f5d80d3c0874f"
+    },
+    {
+     "node_id": "bsb3:verse:1CO:15:17",
+     "reference": "1CO 15:17",
+     "source_text_sha256": "3536481fa4ed3721cde4c6ce6546ec85bdb972f54c9fd28f394b8050e22c54db"
+    }
+   ],
+   "formula": {
+    "op": "implies",
+    "left": {
+     "op": "not",
+     "body": {
+      "op": "atom",
+      "predicate": "CBA.CorinthiansFirst01.resurrectionOfDeadInArgument",
+      "args": [
+       {
+        "const": "CBA.CorinthiansFirst01.1CO"
+       }
+      ]
+     }
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "atom",
+      "predicate": "CBA.CorinthiansFirst01.preachingWorthlessInArgument",
+      "args": [
+       {
+        "const": "CBA.CorinthiansFirst01.1CO"
+       },
+       {
+        "const": "CBA.CorinthiansFirst01.group.Paul_and_associates"
+       }
+      ]
+     },
+     "right": {
+      "op": "and",
+      "left": {
+       "op": "atom",
+       "predicate": "CBA.CorinthiansFirst01.faithWorthlessInArgument",
+       "args": [
+        {
+         "const": "CBA.CorinthiansFirst01.1CO"
+        },
+        {
+         "const": "CBA.CorinthiansFirst01.group.Corinthian_addressees"
+        }
+       ]
+      },
+      "right": {
+       "op": "and",
+       "left": {
+        "op": "atom",
+        "predicate": "CBA.CorinthiansFirst01.faithFutileInArgument",
+        "args": [
+         {
+          "const": "CBA.CorinthiansFirst01.1CO"
+         },
+         {
+          "const": "CBA.CorinthiansFirst01.group.Corinthian_addressees"
+         }
+        ]
+       },
+       "right": {
+        "op": "atom",
+        "predicate": "CBA.CorinthiansFirst01.stillInSinsInArgument",
+        "args": [
+         {
+          "const": "CBA.CorinthiansFirst01.1CO"
+         },
+         {
+          "const": "CBA.CorinthiansFirst01.group.Corinthian_addressees"
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "certificate": {
+    "lean_declaration": "CBA.Kernel.Fixtures.cert1Co15",
+    "premises": [
+     "CBA.CorinthiansFirst01.15.resurrectionConditional",
+     "CBA.CorinthiansFirst01.15.worthlessConditional",
+     "CBA.CorinthiansFirst01.15.futilityConditional"
+    ]
+   },
+   "lean": {
+    "before": [],
+    "after": [
+     "CBA.Kernel.Fixtures.chain_accepted",
+     "CBA.Kernel.Fixtures.cert1Co15",
+     "CBA.Kernel.Fixtures.cert1Co15_historical"
+    ],
+    "controls": [
+     "Mut11_CertificateWithoutPremise",
+     "Mut02_ReverseImplication"
+    ]
+   },
+   "limitations": "Entailment from the three registry conditionals, which remain hypotheses. Nothing is asserted about resurrection, preaching, faith or any person; the derived conditional inherits the premises' status.",
+   "provenance": {
+    "method": "R22 external research prototype; formula authored by hand, checked by the Lean kernel",
+    "author_role": "external reviewer (not a ratifier)",
+    "ratified_by": null
+   }
+  },
+  {
+   "id": "R22.1CO.15.20.christRaised",
+   "record_type": "candidate_claim",
+   "authority_class": "FORMAL_SPECIFICATION",
+   "review_status": "UNRATIFIED_CANDIDATE",
+   "targets": [],
+   "witnesses": [
+    {
+     "node_id": "bsb3:verse:1CO:15:20",
+     "reference": "1CO 15:20",
+     "source_text_sha256": "fa9981569667a8b14193b2bda54ae3c3afdc452ba2a7db1161970bee93d0837d"
+    }
+   ],
+   "formula": {
+    "op": "atom",
+    "predicate": "CBA.CorinthiansFirst01.ChristRaisedInArgument",
+    "args": [
+     {
+      "const": "CBA.CorinthiansFirst01.1CO"
+     },
+     {
+      "const": "CBA.CorinthiansFirst01.divineReferent.Christ"
+     }
+    ]
+   },
+   "lean": {
+    "before": [],
+    "after": [
+     "CBA.Kernel.Fixtures.P20"
+    ],
+    "controls": []
+   },
+   "limitations": "Structured candidate for the argumentative premise of 15:20 (in the registry only inside an opaque block claim). Scoped to the argument context 1CO; a representation of what the text asserts, not a proof of it.",
+   "provenance": {
+    "method": "R22 external research prototype; formula authored by hand, checked by the Lean kernel",
+    "author_role": "external reviewer (not a ratifier)",
+    "ratified_by": null
+   }
+  },
+  {
+   "id": "R22.1CO.15.13+20.modusTollens",
+   "record_type": "derived_claim",
+   "authority_class": "FORMAL_SPECIFICATION",
+   "review_status": "UNRATIFIED_CANDIDATE",
+   "targets": [
+    "CBA.CorinthiansFirst01.15.resurrectionConditional"
+   ],
+   "witnesses": [
+    {
+     "node_id": "bsb3:verse:1CO:15:13",
+     "reference": "1CO 15:13",
+     "source_text_sha256": "3f8fa8e8d6fb8f5252e26386f2b63601187f0ede378c39fa0207c2bf0435fe49"
+    },
+    {
+     "node_id": "bsb3:verse:1CO:15:20",
+     "reference": "1CO 15:20",
+     "source_text_sha256": "fa9981569667a8b14193b2bda54ae3c3afdc452ba2a7db1161970bee93d0837d"
+    }
+   ],
+   "formula": {
+    "op": "not",
+    "body": {
+     "op": "not",
+     "body": {
+      "op": "atom",
+      "predicate": "CBA.CorinthiansFirst01.resurrectionOfDeadInArgument",
+      "args": [
+       {
+        "const": "CBA.CorinthiansFirst01.1CO"
+       }
+      ]
+     }
+    }
+   },
+   "certificate": {
+    "lean_declaration": "CBA.Kernel.Fixtures.certModusTollens",
+    "premises": [
+     "CBA.CorinthiansFirst01.15.resurrectionConditional",
+     "R22.1CO.15.20.christRaised"
+    ],
+    "conclusion_note": "constructive conclusion is the double negation; removing it needs classical logic, which the lineage axiom policy (no Classical.choice) does not admit"
+   },
+   "lean": {
+    "before": [],
+    "after": [
+     "CBA.Kernel.Fixtures.certModusTollens"
+    ],
+    "controls": []
+   },
+   "limitations": "Reconstructs the argumentative step only. Premises are hypotheses; no premise becomes an axiom.",
+   "provenance": {
+    "method": "R22 external research prototype; formula authored by hand, checked by the Lean kernel",
+    "author_role": "external reviewer (not a ratifier)",
+    "ratified_by": null
+   }
+  },
+  {
+   "id": "R22.MAT.8.2.leperConditionalContent",
+   "record_type": "content_act",
+   "authority_class": "FORMAL_SPECIFICATION",
+   "review_status": "UNRATIFIED_CANDIDATE",
+   "targets": [
+    "R21.MAT.8.2.request"
+   ],
+   "witnesses": [
+    {
+     "node_id": "bsb3:verse:MAT:8:2",
+     "reference": "MAT 8:2",
+     "source_text_sha256": "d877275e4566e7644cba6421c0d616b5443716ac7c177946b193b870d9d87840"
+    }
+   ],
+   "content": {
+    "act": {
+     "speaker": {
+      "key": "R21.MAT.8.leper",
+      "sort": "person"
+     },
+     "force": "assert",
+     "context": {
+      "key": "R21.MAT8.leperSpeech",
+      "sort": "context"
+     },
+     "content": {
+      "prop": {
+       "op": "implies",
+       "left": {
+        "op": "atom",
+        "predicate": "cba.r22.content.v1.willing",
+        "args": [
+         {
+          "const": "R21.MAT.Jesus"
+         },
+         {
+          "const": "R21.action.cleanseLeper"
+         }
+        ]
+       },
+       "right": {
+        "op": "atom",
+        "predicate": "cba.r22.content.v1.able",
+        "args": [
+         {
+          "const": "R21.MAT.Jesus"
+         },
+         {
+          "const": "R21.action.cleanseLeper"
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "new_vocabulary": [
+    {
+     "id": "cba.r22.content.v1.willing",
+     "kind": "predicate",
+     "sorts": [
+      "person",
+      "action"
+     ],
+     "roles": [
+      "agent",
+      "action"
+     ],
+     "description": "content-level: agent is willing to perform action (used only inside quoted content)"
+    },
+    {
+     "id": "cba.r22.content.v1.able",
+     "kind": "predicate",
+     "sorts": [
+      "person",
+      "action"
+     ],
+     "roles": [
+      "agent",
+      "action"
+     ],
+     "description": "content-level: agent is able to perform action (used only inside quoted content)"
+    }
+   ],
+   "lean": {
+    "before": [
+     "CBA.Kernel.Fixtures.mat8_noncomposition"
+    ],
+    "after": [
+     "CBA.Kernel.Fixtures.certMat8",
+     "CBA.Kernel.Fixtures.mat8_no_attribution"
+    ],
+    "controls": []
+   },
+   "limitations": "Reified content of the leper's words; the act is attributed, not endorsed. The adapter from CBA.GospelR21.content_willing/content_capable to the shared content vocabulary is itself a candidate.",
+   "provenance": {
+    "method": "R22 external research prototype; formula authored by hand, checked by the Lean kernel",
+    "author_role": "external reviewer (not a ratifier)",
+    "ratified_by": null
+   }
+  },
+  {
+   "id": "R22.MAT.8.3.willingContent",
+   "record_type": "content_act",
+   "authority_class": "FORMAL_SPECIFICATION",
+   "review_status": "UNRATIFIED_CANDIDATE",
+   "targets": [
+    "R21.MAT.8.3.willing"
+   ],
+   "witnesses": [
+    {
+     "node_id": "bsb3:verse:MAT:8:3",
+     "reference": "MAT 8:3",
+     "source_text_sha256": "65f03291f7340f76df742116eaf15267f50dcfd9c395bbcda3758a484a127b90"
+    }
+   ],
+   "content": {
+    "act": {
+     "speaker": {
+      "key": "R21.MAT.Jesus",
+      "sort": "person"
+     },
+     "force": "assert",
+     "context": {
+      "key": "R21.Matthew",
+      "sort": "context"
+     },
+     "content": {
+      "prop": {
+       "op": "atom",
+       "predicate": "cba.r22.content.v1.willing",
+       "args": [
+        {
+         "const": "R21.MAT.Jesus"
+        },
+        {
+         "const": "R21.action.cleanseLeper"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "lean": {
+    "before": [
+     "CBA.Kernel.Fixtures.mat8_noncomposition"
+    ],
+    "after": [
+     "CBA.Kernel.Fixtures.certMat8",
+     "CBA.Kernel.Fixtures.mat8_no_attribution"
+    ],
+    "controls": []
+   },
+   "limitations": "Reified content of the reported reply; no generalized willingness for other actions.",
+   "provenance": {
+    "method": "R22 external research prototype; formula authored by hand, checked by the Lean kernel",
+    "author_role": "external reviewer (not a ratifier)",
+    "ratified_by": null
+   }
+  },
+  {
+   "id": "R22.MAT.8.2-3.contentCertificate",
+   "record_type": "derived_content",
+   "authority_class": "FORMAL_SPECIFICATION",
+   "review_status": "UNRATIFIED_CANDIDATE",
+   "targets": [
+    "R21.MAT.8.2.request",
+    "R21.MAT.8.3.willing"
+   ],
+   "witnesses": [
+    {
+     "node_id": "bsb3:verse:MAT:8:2",
+     "reference": "MAT 8:2",
+     "source_text_sha256": "d877275e4566e7644cba6421c0d616b5443716ac7c177946b193b870d9d87840"
+    },
+    {
+     "node_id": "bsb3:verse:MAT:8:3",
+     "reference": "MAT 8:3",
+     "source_text_sha256": "65f03291f7340f76df742116eaf15267f50dcfd9c395bbcda3758a484a127b90"
+    }
+   ],
+   "formula": {
+    "op": "atom",
+    "predicate": "cba.r22.content.v1.able",
+    "args": [
+     {
+      "const": "R21.MAT.Jesus"
+     },
+     {
+      "const": "R21.action.cleanseLeper"
+     }
+    ]
+   },
+   "certificate": {
+    "lean_declaration": "CBA.Kernel.Fixtures.certMat8",
+    "premises": [
+     "R22.MAT.8.2.leperConditionalContent",
+     "R22.MAT.8.3.willingContent"
+    ],
+    "conclusion_note": "content-level entailment only: no speaker is represented as asserting the conclusion (mat8_no_attribution)"
+   },
+   "lean": {
+    "before": [
+     "CBA.Kernel.Fixtures.mat8_noncomposition"
+    ],
+    "after": [
+     "CBA.Kernel.Fixtures.certMat8",
+     "CBA.Kernel.Fixtures.mat8_no_attribution"
+    ],
+    "controls": []
+   },
+   "limitations": "Shows that the two contents compose; it does not create an act, an attribution, or a truth claim.",
+   "provenance": {
+    "method": "R22 external research prototype; formula authored by hand, checked by the Lean kernel",
+    "author_role": "external reviewer (not a ratifier)",
+    "ratified_by": null
+   }
+  },
+  {
+   "id": "R22.GC.16.distinctFeedings",
+   "record_type": "distinctness_candidate",
+   "authority_class": "FORMAL_SPECIFICATION",
+   "review_status": "UNRATIFIED_CANDIDATE",
+   "targets": [
+    "CBA.GospelContinuation1417.14.satisfaction",
+    "CBA.GospelContinuation1417.15.satisfaction",
+    "CBA.GospelContinuation1417.16.priorEpisodes"
+   ],
+   "witnesses": [
+    {
+     "node_id": "bsb3:verse:MAT:16:9",
+     "reference": "MAT 16:9",
+     "source_text_sha256": "9e63c1bf6fcb5c5a2db871e5574f58ef2d2db2716448bdf39b8bd263c37a1a00"
+    },
+    {
+     "node_id": "bsb3:verse:MAT:16:10",
+     "reference": "MAT 16:10",
+     "source_text_sha256": "bb50cfa5e3bbc9e9fe3c346bdef32761d521bc6c95e42ca543ba9bcf1994725f"
+    }
+   ],
+   "formula": {
+    "op": "not",
+    "body": {
+     "op": "eq",
+     "left": {
+      "const": "CBA.GospelContinuation1417.event.feeding14"
+     },
+     "right": {
+      "const": "CBA.GospelContinuation1417.event.feeding15"
+     }
+    }
+   },
+   "lean": {
+    "before": [
+     "CBA.Kernel.Fixtures.feedings_collapse"
+    ],
+    "after": [
+     "CBA.Kernel.Fixtures.distinct_accepted",
+     "CBA.Kernel.Fixtures.feedings_distinct",
+     "CBA.Kernel.Fixtures.distinct_excludes_collapse",
+     "CBA.Kernel.Fixtures.twoMen_excludes_collapse"
+    ],
+    "controls": [
+     "Mut09_DistinctFromNothing",
+     "Mut01_SwapSameSortArgs"
+    ]
+   },
+   "limitations": "Source-warranted distinctness of two textual episode referents (16:9 and 16:10 name both). No global unique-name assumption is introduced.",
+   "provenance": {
+    "method": "R22 external research prototype; formula authored by hand, checked by the Lean kernel",
+    "author_role": "external reviewer (not a ratifier)",
+    "ratified_by": null
+   }
+  },
+  {
+   "id": "R22.M5.A44A.addresseeExists",
+   "record_type": "scope_fact",
+   "authority_class": "FORMAL_SPECIFICATION",
+   "review_status": "UNRATIFIED_CANDIDATE",
+   "targets": [
+    "M5.A44A"
+   ],
+   "witnesses": [
+    {
+     "node_id": "bsb3:verse:MAT:5:44",
+     "reference": "MAT 5:44",
+     "source_text_sha256": "708b1944622b4b2b410362ca95217aa6a0f49d23b40bc6264366bad5b9126bcc"
+    }
+   ],
+   "formula": {
+    "op": "exists",
+    "var": "a",
+    "sort": "person",
+    "body": {
+     "op": "atom",
+     "predicate": "legacy.AdversaryInterpretation.addressed",
+     "args": [
+      "a"
+     ]
+    }
+   },
+   "lean": {
+    "before": [
+     "CBA.Kernel.Fixtures.m5a44a_vacuous"
+    ],
+    "after": [
+     "CBA.Kernel.Fixtures.addressee_accepted",
+     "CBA.Kernel.Fixtures.m5a44a_instance"
+    ],
+    "controls": [
+     "Mut03_DropGuard"
+    ]
+   },
+   "limitations": "Asserts only that the reported teaching has some textual addressee (\"I tell you\"); it identifies no real person and authorizes no application.",
+   "provenance": {
+    "method": "R22 external research prototype; formula authored by hand, checked by the Lean kernel",
+    "author_role": "external reviewer (not a ratifier)",
+    "ratified_by": null
+   }
+  },
+  {
+   "id": "R22.JON.3.4.warningContent",
+   "record_type": "content_act",
+   "authority_class": "FORMAL_SPECIFICATION",
+   "review_status": "UNRATIFIED_CANDIDATE",
+   "targets": [
+    "CANON.JON.3.4.warning",
+    "CANON.JON.3.10.relent"
+   ],
+   "witnesses": [
+    {
+     "node_id": "bsb3:verse:JON:3:4",
+     "reference": "JON 3:4",
+     "source_text_sha256": "a938149d247ce7177605646d4ed06153c9123f3cb2c2c2dd830a230555a37aa5"
+    },
+    {
+     "node_id": "bsb3:verse:JON:3:10",
+     "reference": "JON 3:10",
+     "source_text_sha256": "2da15325df9f4c823a92e2938c440dddeff4927b0b1f3376ee001e618bc4dd86"
+    }
+   ],
+   "content": {
+    "act": {
+     "speaker": {
+      "key": "canon.JON.Jonah",
+      "sort": "person"
+     },
+     "force": "warn",
+     "context": {
+      "key": "canon.JON.narrative",
+      "sort": "context"
+     },
+     "content": {
+      "prop": {
+       "op": "atom",
+       "predicate": "cba.r22.content.v1.overturned_within",
+       "args": [
+        {
+         "const": "canon.JON.Nineveh"
+        },
+        {
+         "const": "canon.JON.fortyDays"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "new_vocabulary": [
+    {
+     "id": "cba.r22.content.v1.overturned_within",
+     "kind": "predicate",
+     "sorts": [
+      "place",
+      "quantity"
+     ],
+     "roles": [
+      "place",
+      "time_limit"
+     ],
+     "description": "content-level: the place is overturned within the limit"
+    }
+   ],
+   "lean": {
+    "before": [],
+    "after": [
+     "CBA.Kernel.Fixtures.jonah_warning_consistent"
+    ],
+    "controls": []
+   },
+   "limitations": "A warning act with reified content; the content is neither asserted nor predicted as fact. No if-repent condition is inserted.",
+   "provenance": {
+    "method": "R22 external research prototype; formula authored by hand, checked by the Lean kernel",
+    "author_role": "external reviewer (not a ratifier)",
+    "ratified_by": null
+   }
+  },
+  {
+   "id": "R22.MAT.9.34.accusationReport",
+   "record_type": "content_act",
+   "authority_class": "FORMAL_SPECIFICATION",
+   "review_status": "UNRATIFIED_CANDIDATE",
+   "targets": [
+    "R21.MAT.9.34.accusation"
+   ],
+   "witnesses": [
+    {
+     "node_id": "bsb3:verse:MAT:9:34",
+     "reference": "MAT 9:34",
+     "source_text_sha256": "7c00ac154f2c3bd422e53358f19ab68db4bb3b4e186006c96caca5b157c513ea"
+    }
+   ],
+   "content": {
+    "act": {
+     "speaker": {
+      "key": "R21.MAT.narrator",
+      "sort": "person"
+     },
+     "force": "report",
+     "context": {
+      "key": "R21.Matthew",
+      "sort": "context"
+     },
+     "content": {
+      "act": {
+       "speaker": {
+        "key": "R21.MAT.9.Pharisees",
+        "sort": "group"
+       },
+       "force": "assert",
+       "context": {
+        "key": "R21.Matthew",
+        "sort": "context"
+       },
+       "content": {
+        "prop": {
+         "op": "atom",
+         "predicate": "cba.r22.content.v1.expels_through_demon_prince",
+         "args": [
+          {
+           "const": "R21.MAT.Jesus"
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "new_vocabulary": [
+    {
+     "id": "cba.r22.content.v1.expels_through_demon_prince",
+     "kind": "predicate",
+     "sorts": [
+      "person"
+     ],
+     "roles": [
+      "agent"
+     ],
+     "description": "content-level: the accused content of MAT 9:34"
+    }
+   ],
+   "lean": {
+    "before": [],
+    "after": [
+     "CBA.Kernel.Fixtures.mat934_report_not_endorsement"
+    ],
+    "controls": [
+     "Mut08_ReportIsEndorsement",
+     "Mut04_SameSignaturePredicate",
+     "Mut05_ConstantSubstitution",
+     "Mut07_WrongIdentifier"
+    ]
+   },
+   "limitations": "Nested quotation: the narrator reports an accusation; neither the narrator nor the formalization endorses it.",
+   "provenance": {
+    "method": "R22 external research prototype; formula authored by hand, checked by the Lean kernel",
+    "author_role": "external reviewer (not a ratifier)",
+    "ratified_by": null
+   }
+  },
+  {
+   "id": "R22.ROM.14.21.comparativePreference",
+   "record_type": "content_preference",
+   "authority_class": "FORMAL_SPECIFICATION",
+   "review_status": "UNRATIFIED_CANDIDATE",
+   "targets": [
+    "CBA.Romans01.14.preferAbstain"
+   ],
+   "witnesses": [
+    {
+     "node_id": "bsb3:verse:ROM:14:21",
+     "reference": "ROM 14:21",
+     "source_text_sha256": "c4d72b848996762ec4e7bcbd0194d5986168f35fd0aab094e9c801b078c52709"
+    }
+   ],
+   "speaker": {
+    "key": "CBA.Thess01.Paul",
+    "sort": "person"
+   },
+   "context": {
+    "key": "CBA.Romans01.ROM",
+    "sort": "context"
+   },
+   "preferred": {
+    "prop": {
+     "op": "atom",
+     "predicate": "cba.r22.content.v1.abstains",
+     "args": []
+    }
+   },
+   "dispreferred": {
+    "prop": {
+     "op": "atom",
+     "predicate": "cba.r22.content.v1.eats_causing_stumbling",
+     "args": []
+    }
+   },
+   "new_vocabulary": [
+    {
+     "id": "cba.r22.content.v1.abstains",
+     "kind": "predicate",
+     "sorts": [],
+     "roles": [],
+     "opaque": true,
+     "description": "SCHEMATIC placeholder; a faithful version needs quantification into the act (open content)"
+    },
+    {
+     "id": "cba.r22.content.v1.eats_causing_stumbling",
+     "kind": "predicate",
+     "sorts": [],
+     "roles": [],
+     "opaque": true,
+     "description": "SCHEMATIC placeholder; see above"
+    }
+   ],
+   "lean": {
+    "before": [],
+    "after": [
+     "CBA.Kernel.Fixtures.rom1421_preference_not_prohibition"
+    ],
+    "controls": []
+   },
+   "limitations": "Comparative preference (\"it is good not to ...\"), kept distinct from prohibition. Schematic contents; the registry key CBA.Thess01.Paul is the one the Romans module itself uses for Paul.",
+   "provenance": {
+    "method": "R22 external research prototype; formula authored by hand, checked by the Lean kernel",
+    "author_role": "external reviewer (not a ratifier)",
+    "ratified_by": null
+   }
+  }
+ ]
+}

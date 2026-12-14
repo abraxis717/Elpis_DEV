@@ -1,0 +1,308 @@
+{
+ "status": "PASS",
+ "exit_code": 0,
+ "generated_utc": "2026-12-14T15:16:26Z",
+ "scope": "RESEARCH_DESIGN_ONLY. All sidecar formulas are FORMAL_SPECIFICATION / UNRATIFIED_CANDIDATE; nothing here ratifies, applies or enforces an interpretation.",
+ "command": "tools/build_all.sh <ARCHIVE_ROOT> <WORK_DIR>",
+ "toolchain": {
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+  "python": "3.13.18"
+ },
+ "integrity": {
+  "ok": true,
+  "export_members_checked": 436,
+  "export_members_bad": 0,
+  "pins": {
+   "MANIFEST_SHA256": true,
+   "REGISTRY_SHA256": true,
+   "R20_TO_CONTINUATION_DELTA_SHA256": true,
+   "CANONICAL_SOURCE_SHA256": true,
+   "FRAMEWORK_COMPILER_SHA256": true,
+   "AUTHORIZATION_SHA256": true,
+   "GOVERNANCE_DISPOSITION_SHA256": true
+  },
+  "lean_binary_matches_LEANHASH": true
+ },
+ "lineage": {
+  "modules_compiled_ok": 35,
+  "modules_failed": [],
+  "negative_controls_failing_as_required": 10,
+  "negative_controls_unexpectedly_compiling": [],
+  "print_axioms_entries": 11514,
+  "axiom_sets": {
+   "propext": 71,
+   "Quot.sound, propext": 6,
+   "(none)": 11437
+  }
+ },
+ "kernel": {
+  "modules": {
+   "Syntax": {
+    "rc": 0,
+    "secs": 0,
+    "warnings": 0
+   },
+   "Raw": {
+    "rc": 0,
+    "secs": 3,
+    "warnings": 0
+   },
+   "Bridge": {
+    "rc": 0,
+    "secs": 0,
+    "warnings": 0
+   },
+   "Erase": {
+    "rc": 0,
+    "secs": 2,
+    "warnings": 0
+   },
+   "Models": {
+    "rc": 0,
+    "secs": 1,
+    "warnings": 0
+   },
+   "Content": {
+    "rc": 0,
+    "secs": 1,
+    "warnings": 0
+   },
+   "Identity": {
+    "rc": 0,
+    "secs": 1,
+    "warnings": 0
+   },
+   "Evidence": {
+    "rc": 0,
+    "secs": 2,
+    "warnings": 0
+   },
+   "Structure": {
+    "rc": 0,
+    "secs": 1,
+    "warnings": 0
+   },
+   "Bridges/Sample0001": {
+    "rc": 0,
+    "secs": 3,
+    "warnings": 0
+   },
+   "Fixtures": {
+    "rc": 0,
+    "secs": 6,
+    "warnings": 0
+   }
+  },
+  "source_scan_outside_comments": {
+   "files": 24,
+   "sorry": 0,
+   "admit": 0,
+   "axiom_declarations": 0
+  }
+ },
+ "fixture_bridge_determinism": "SAME",
+ "corpus_bridges": {
+  "registry_claims": 2877,
+  "claims_with_historical_declaration": 2803,
+  "claims_without_declaration_in_export": 74,
+  "missing_declaration_prefixes": [
+   "CG1"
+  ],
+  "validated_theorems_generated": 2803,
+  "parts": 15,
+  "parts_ok": 15,
+  "validated_theorems_checked": 2803,
+  "error_lines": 0,
+  "axiom_sets": {
+   "propext": 2803
+  },
+  "wall_secs_per_part": {
+   "Part0003": 38,
+   "Part0002": 41,
+   "Part0001": 43,
+   "Part0004": 57,
+   "Part0005": 42,
+   "Part0007": 42,
+   "Part0006": 53,
+   "Part0008": 37,
+   "Part0009": 41,
+   "Part0011": 34,
+   "Part0010": 43,
+   "Part0012": 37,
+   "Part0015": 4,
+   "Part0013": 36,
+   "Part0014": 47
+  },
+  "generated_part_sha256": {
+   "Part0003": "c262e3bc5568d2c111a4f9b630688ef98647eee5cba712c37c10a9cee9239ef7",
+   "Part0002": "d1b92e006f11a8f99069047876f956b49b1cd349266faadd4932fb8fd08db21f",
+   "Part0001": "04bfcc516adb294f45f3f472cb0837f747dcdf8d7df6b9470616c7a75a89def4",
+   "Part0004": "307551e4242eb59ada6d4abed4e5a9da21df1dfcd04d57524a63ef3083e44735",
+   "Part0005": "1c38c3961f37797ffe01250c5e458274e71c53a671800da87a83d1fa1a42262f",
+   "Part0007": "3a25b38c56379a1772e0ae593082020ff0cda6117b2191997c65c4398dcceb43",
+   "Part0006": "9dfc347d586fdecfb09d6078886c6e4ff76a83512371ae86afd929cd840ac0cf",
+   "Part0008": "0757b5366f9f452859038a41827487b3b705d8d6f14927783b6d39d4a4b67055",
+   "Part0009": "ba53a5c09b7d5c96772c6e7be5878c71772d13a23fa37f43a42213b125450353",
+   "Part0011": "873abb582a553f940a88ebaced4e4addc2a14689dcc16585e1afd2ee633d8f0e",
+   "Part0010": "b87a37a305e1e2280bb0bd8a260d6fcac81f11ec82e4f020f9ec9dad74299c3f",
+   "Part0012": "6c2d4078b63d33dedc0663f163b2d2a4b3222df7ba9a19459c53cee1a6e2ecf1",
+   "Part0015": "7567fba9343f9b5cfc90ec415013e05a550ff98fd913bb1721239763f02360c0",
+   "Part0013": "d394935acda35b55fb0f5b7eba2748fe25949d402c98a52d2496a2e1ee9f2ad9",
+   "Part0014": "cf284e78e96af33bb07fab68e2c6ba8ba7e8a59ceaf41e816c3b30e8e4aa1c9b"
+  }
+ },
+ "mutation_controls": {
+  "total": 12,
+  "failing_as_required": 12,
+  "results": {
+   "Mut01_SwapSameSortArgs": {
+    "rc": 1,
+    "first_error": "error: Application type mismatch: The argument"
+   },
+   "Mut02_ReverseImplication": {
+    "rc": 1,
+    "first_error": "error: Application type mismatch: The argument"
+   },
+   "Mut03_DropGuard": {
+    "rc": 1,
+    "first_error": "error: Application type mismatch: The argument"
+   },
+   "Mut04_SameSignaturePredicate": {
+    "rc": 1,
+    "first_error": "error: Application type mismatch: The argument"
+   },
+   "Mut05_ConstantSubstitution": {
+    "rc": 1,
+    "first_error": "error: Application type mismatch: The argument"
+   },
+   "Mut06_BinderSort": {
+    "rc": 1,
+    "first_error": "error: Application type mismatch: The argument"
+   },
+   "Mut07_WrongIdentifier": {
+    "rc": 1,
+    "first_error": "error: Application type mismatch: The argument"
+   },
+   "Mut08_ReportIsEndorsement": {
+    "rc": 1,
+    "first_error": "error: Type mismatch"
+   },
+   "Mut09_DistinctFromNothing": {
+    "rc": 1,
+    "first_error": "error: Type mismatch"
+   },
+   "Mut10_FDEImplication": {
+    "rc": 1,
+    "first_error": "error: Tactic `decide` proved that the proposition"
+   },
+   "Mut11_CertificateWithoutPremise": {
+    "rc": 1,
+    "first_error": "error: Application type mismatch: The argument"
+   },
+   "Mut12_ShadowedBinder": {
+    "rc": 1,
+    "first_error": "error: Not a definitional equality: the left-hand side"
+   }
+  }
+ },
+ "kernel_axiom_audit": {
+  "declarations": 666,
+  "axiom_sets": {
+   "(none)": 566,
+   "propext": 95,
+   "Quot.sound, propext": 5
+  },
+  "axioms_used": [
+   "Quot.sound",
+   "propext"
+  ],
+  "forbidden_present": [],
+  "outside_policy": []
+ },
+ "axiom_policy": {
+  "allowed": [
+   "propext",
+   "Quot.sound"
+  ],
+  "checks": {
+   "lineage": "entries=11514 minimum=1 outside_policy={} ok=True",
+   "corpus_bridges": "entries=2803 minimum=2803 outside_policy={} ok=True",
+   "kernel": "entries=666 minimum=1 outside_policy={} ok=True"
+  }
+ },
+ "fixture_file_check": {
+  "records": 12,
+  "new_vocabulary": 7,
+  "errors": [],
+  "ok": true
+ },
+ "fixture_file_mutation_controls": {
+  "ok": true,
+  "total": 7,
+  "rejected": 7,
+  "first_errors": {
+   "m_witness_hash": "R22.GC.16.distinctFeedings: witness MAT 16:9 does not match source/verses.jsonl",
+   "m_speaker_sort": "R22.MAT.9.34.accusationReport: key R21.MAT.9.Pharisees with sort person (registry: group)",
+   "m_self_ratified": "R22.M5.A44A.addresseeExists: ratified_by must be null",
+   "m_target_renamed": "R22.OBA.04.unconditionalPrediction: target CANON.OBA.04.broughtDownRenamed not a registry claim",
+   "m_vocab_namespace": "R22.OBA.04.unconditionalPrediction: vocabulary id cba.oba.v1.concessive_case outside cba.r22.",
+   "m_free_variable": "R22.M5.A44A.addresseeExists: free variable b",
+   "m_lean_name": "R22.1CO.15.13-17.chain: Lean declaration CBA.Kernel.Fixtures.cert1Co15_typo not found in the axiom audit"
+  }
+ },
+ "data_outputs_sha256": {
+  "CONSOLIDATION_CANDIDATES.json": "9052f12d6ac5417bbe84e6d1b5c35b9d3a2cb75338560eec930cb503f9bb67cf",
+  "CORPUS_METRICS.json": "8e65a41c387f32bc76d75ecf4836c19e865b267c041fab1c701d4920545bf08a",
+  "EVENT_KEY_REUSE.json": "1a3f7937afef9602ac71a776da90fc2d3b1b107ebb8c342e72a437d3db0dd652",
+  "FIXTURE_CHECK.json": "8adc74534311261963532df08a0f97882ba5a8a6410e662d1b3082fa46acc019",
+  "FIXTURE_MUTATIONS.json": "90a3a802acce6ee171ed1c6cbffb91c7c5539f75d6650f70f10d7e3af7a81992",
+  "PIN_CHECK.json": "e0b6148c1813c456c68bf18cc47a1b7d18956185f2c6e9da5466599c3b96c6e1",
+  "REGISTRY_STATS.json": "2e8b574260796a852f9aef762a90745e8bcadeb5404a749e013f736b9243a029",
+  "SAMPLE_AUDIT.json": "9fd03c47770fbb600ce7c54d68aba004044f0788b9e3e30144a4378ec976b2c7",
+  "SAMPLE_AUDIT_SUMMARY.json": "0e2682608ac7ae00e07e95e32f97b970d823671a07b868ebf7d7bd4fc96f7e25"
+ },
+ "package_inputs_sha256": {
+  "fixtures/R22_SIDECAR_FIXTURES.json": "762a45fdfdd7d8f3ada143057f17719ce9aed29698383126c317489cde8ca6d3",
+  "lean/Audit/AxiomAudit.lean": "150b6a44d563a195b404ef567be71712aefb02be508a6177bf4c520f4491f98d",
+  "lean/CBAKernel/Bridge.lean": "78806bfd40512abca5285398babbc7ff424d55885db1d37fc70facb4dde8b08c",
+  "lean/CBAKernel/Bridges/Sample0001.lean": "a15c445aa1fae529905de245a6c50fcc4aa0660fcc4dcfaff2c3109872daa779",
+  "lean/CBAKernel/Bridges/Sample_INDEX.json": "46fbba18a5e4f405a5da70efd62c5b38edab58ec934202fd5f44460604c8e485",
+  "lean/CBAKernel/Content.lean": "94285586396618a3376de9a542856a9b1f6a51e6dcad4a2d20f7ae736a3aee97",
+  "lean/CBAKernel/Erase.lean": "84a23a4f94d2ee257ffedd5e3bb5c8bc57e08789c644c83d717a32b07258d345",
+  "lean/CBAKernel/Evidence.lean": "fc1ec2b928a7a21e1e3ada868da790df518c6faef5f2e97572746e9ddce8ffef",
+  "lean/CBAKernel/Fixtures.lean": "4a95a96915852a2399ad64ed6a32a66f40a2685b88dcbba8a9ef3f910b1ec70b",
+  "lean/CBAKernel/Identity.lean": "ca3e45124eaab9bae2b3466e20c75a99f6085fe57e36d10a75b4dd8842fea893",
+  "lean/CBAKernel/Models.lean": "2b88763701112bdae2d42fa3b1ad852267d1e464964efdf3dbd87a6fd0a21e92",
+  "lean/CBAKernel/Raw.lean": "99651e5b5346b9541cbc4226c9d8ecf2be500059abb9c4c170c7fa720e474565",
+  "lean/CBAKernel/Structure.lean": "4143f61f3d071a72ea32bc76cc593be43b9fcb2451eae72faf305869a7397973",
+  "lean/CBAKernel/Syntax.lean": "3bc674974ba1dba7972004c70696c24ea6f567ae7565b4329fefcb43386479fe",
+  "lean/Mutations/Mut01_SwapSameSortArgs.lean": "10fa5a9ddd389582becf1fc01bd4dd6ff2312ea5229165d3fd40e9a99a15502c",
+  "lean/Mutations/Mut02_ReverseImplication.lean": "7430c07815aeb319a3d437553c230b375464fb8e17d058935a2efcf628a17a7b",
+  "lean/Mutations/Mut03_DropGuard.lean": "310440c984f13b1905cdfc76033e91a93d155230cb1bf512175dd8ff44d09e9f",
+  "lean/Mutations/Mut04_SameSignaturePredicate.lean": "8b9e72998d37f223bbac058f01e40928dceb9e6b221e68255c550a35346db1e3",
+  "lean/Mutations/Mut05_ConstantSubstitution.lean": "58a5918901543734f119d4eb120c2b2e7552313a11d005ebb3cc730b742286be",
+  "lean/Mutations/Mut06_BinderSort.lean": "0788d8c798886d626c17fa35a42d2603d55f0bf348419843d977cf0699fe8a96",
+  "lean/Mutations/Mut07_WrongIdentifier.lean": "212c780ab16b091d9923fb462f4afb5aee35102910ea6b57f333bad9fa224799",
+  "lean/Mutations/Mut08_ReportIsEndorsement.lean": "0a00ad21d0ddd841e9471b9a12753280248153c6088c65c7cea8ae526afb80dd",
+  "lean/Mutations/Mut09_DistinctFromNothing.lean": "63fb0f963ff446992e008cca766b4e6eea436edc9c69907d104231281dc89732",
+  "lean/Mutations/Mut10_FDEImplication.lean": "8083289ab8d2f3e1a1c101ad6550cb38a37b277cf573e045d3b8015573d83389",
+  "lean/Mutations/Mut11_CertificateWithoutPremise.lean": "95be387515e14dc1daffc536641ba6329ff43e3a7a49ba778d5379f0df753b25",
+  "lean/Mutations/Mut12_ShadowedBinder.lean": "dd6dda1ac4e86c39727c7579f6bf80e8c2b3270ddd1f48b6767f6ba401e373ae",
+  "schemas/r22_sidecar.schema.json": "086289edcb50961dad25273dbbb574daf291299002a3d1b6ae93a6ad1e9db098",
+  "tools/axiom_policy.py": "a61c9f5777f4329408e17761d63bf6d7b29e927d632bc8934d17fc284af22569",
+  "tools/build_all.sh": "bb637b0e77c09061b5c1129c2de989f5ff3cc3f427d11bee2fb42714e996c560",
+  "tools/build_lineage.sh": "79f58d6ff5bc0c324a4ff031a3108d6d7e7b1db6a2bf79ead12d4f5e6d0be60b",
+  "tools/check_fixtures.py": "e700def6f1c658505d09c05b95f5d2271d2d1663e685d2048af2d275f273ddcd",
+  "tools/compile_bridges.sh": "15ea4ff80189530963445e116ffa625bd33e5a23b841386862058b3a79002051",
+  "tools/consolidation.py": "cb1b09d780f30d8f7f2c1f2df1b2de8740ce05eaa2f3f6e4c7b64a279ef639ab",
+  "tools/corpus_metrics.py": "0925da91b087ac0c09bad60d498a7246a94a2b2f252553342de8fc1554680eb6",
+  "tools/event_reuse.py": "ff221ada53555836734989cc98ab10925ab7771bd2f77b738cc81805b999b0fd",
+  "tools/fixture_mutations.py": "ceb2de9f15e328936d8dc6ed50b73ed25518d330b5a0c44a7e63b773dc72abb3",
+  "tools/gen_bridges.py": "cb2241b1f54a0823513474eeda036ff958b7fb77b63faf4c98db208437b9f95c",
+  "tools/receipt.py": "9d859a594fc4e91e3dc10376f539ee0ac22e73231026448f78dcb4e1ca69a7ca",
+  "tools/registry_stats.py": "d5017ba4e24bb136a95f76d8f7d4a02714e83291ae32466ee2019c71fab0fe07",
+  "tools/sample_audit.py": "5862bb4aaa53b0fcc797196c4a7fb0ac773c57bc1240bab41c860e4df35f7c86",
+  "tools/verify_pins.py": "2e26b9805f9a96c7f8aa61d7e4b710946f3feeb5fdf98a848f267032cdd8d516"
+ }
+}

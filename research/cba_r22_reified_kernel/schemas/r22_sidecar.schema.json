@@ -1,0 +1,106 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "cba.r22.sidecar.v0",
+ "title": "CBA R22 append-only sidecar record (research prototype)",
+ "description": "A sidecar record ADDS a candidate formal object next to the qualified R21c lineage. It never renames, deletes or redefines a historical claim, predicate or constant identifier; historical objects are referenced only through `targets`. Every record is FORMAL_SPECIFICATION / UNRATIFIED_CANDIDATE; no record is executable policy, and no record may be ratified by its author.",
+ "type": "object",
+ "required": ["schema_version", "scope", "records"],
+ "properties": {
+  "schema_version": {"const": "cba.r22.sidecar.v0"},
+  "scope": {"const": "RESEARCH_DESIGN_ONLY"},
+  "source_pins": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}},
+  "records": {"type": "array", "items": {"$ref": "#/$defs/record"}}
+ },
+ "$defs": {
+  "sort": {"enum": ["person", "divineReferent", "group", "action", "event", "time", "place", "context",
+                    "commandment", "disposition", "promise", "utterance", "proposition", "object", "role",
+                    "covenant", "obligation", "intention", "consequence", "quantity", "relationship",
+                    "genealogy", "textUnit"]},
+  "term": {"oneOf": [{"type": "string", "description": "bound variable name"},
+                     {"type": "object", "required": ["const"], "additionalProperties": false,
+                      "properties": {"const": {"type": "string"}}}]},
+  "formula": {
+   "description": "CBA-1.0 serialized formula AST, unchanged (the R22 kernel elaborates exactly this format).",
+   "type": "object", "required": ["op"],
+   "oneOf": [
+    {"properties": {"op": {"const": "atom"}, "predicate": {"type": "string"},
+                    "args": {"type": "array", "items": {"$ref": "#/$defs/term"}}}, "required": ["predicate", "args"]},
+    {"properties": {"op": {"enum": ["forall", "exists"]}, "var": {"type": "string"}, "sort": {"$ref": "#/$defs/sort"},
+                    "body": {"$ref": "#/$defs/formula"}}, "required": ["var", "sort", "body"]},
+    {"properties": {"op": {"const": "not"}, "body": {"$ref": "#/$defs/formula"}}, "required": ["body"]},
+    {"properties": {"op": {"enum": ["and", "or", "implies", "iff"]}, "left": {"$ref": "#/$defs/formula"},
+                    "right": {"$ref": "#/$defs/formula"}}, "required": ["left", "right"]},
+    {"properties": {"op": {"const": "eq"}, "left": {"$ref": "#/$defs/term"}, "right": {"$ref": "#/$defs/term"}},
+     "required": ["left", "right"]}
+   ]
+  },
+  "key": {"type": "object", "required": ["key", "sort"], "additionalProperties": false,
+          "properties": {"key": {"type": "string"}, "sort": {"$ref": "#/$defs/sort"}}},
+  "force": {"enum": ["report", "assert", "question", "prescribe", "permit", "prohibit", "warn", "promise",
+                     "predict", "hypothesize", "purpose", "endorse"]},
+  "content": {
+   "description": "Quoted content: a closed formula, or an act whose content is again content (nesting = quotation).",
+   "oneOf": [
+    {"type": "object", "required": ["prop"], "additionalProperties": false,
+     "properties": {"prop": {"$ref": "#/$defs/formula"}}},
+    {"type": "object", "required": ["act"], "additionalProperties": false,
+     "properties": {"act": {"type": "object", "required": ["speaker", "force", "context", "content"],
+       "properties": {"speaker": {"$ref": "#/$defs/key"}, "force": {"$ref": "#/$defs/force"},
+                      "context": {"$ref": "#/$defs/key"}, "content": {"$ref": "#/$defs/content"}}}}}
+   ]
+  },
+  "witness": {"type": "object", "required": ["node_id", "reference", "source_text_sha256"],
+              "properties": {"node_id": {"type": "string"}, "reference": {"type": "string"},
+                             "source_text_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+  "vocabulary_entry": {
+   "type": "object", "required": ["id", "kind", "description"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^cba\\.r22\\."},
+    "kind": {"enum": ["predicate", "constant"]},
+    "sorts": {"type": "array", "items": {"$ref": "#/$defs/sort"}},
+    "roles": {"type": "array", "items": {"type": "string"},
+              "description": "named argument roles, same length as sorts (stable vocabulary requirement)"},
+    "sort": {"$ref": "#/$defs/sort"},
+    "description": {"type": "string"},
+    "opaque": {"type": "boolean", "description": "true if the entry is a schematic placeholder (nullary/opaque)"}
+   }
+  },
+  "lean_refs": {"type": "object", "properties": {
+    "before": {"type": "array", "items": {"type": "string"}},
+    "after": {"type": "array", "items": {"type": "string"}},
+    "controls": {"type": "array", "items": {"type": "string"},
+                 "description": "mutation files (lean/Mutations/*.lean, must FAIL) or countermodel theorems"}}},
+  "record": {
+   "type": "object",
+   "required": ["id", "record_type", "authority_class", "review_status", "targets", "witnesses", "limitations",
+                "provenance", "lean"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^R22\\."},
+    "record_type": {"enum": ["candidate_claim", "derived_claim", "scope_fact", "distinctness_candidate",
+                             "coreference_candidate", "vocabulary_adapter", "content_act", "content_preference",
+                             "derived_content"]},
+    "authority_class": {"const": "FORMAL_SPECIFICATION"},
+    "review_status": {"const": "UNRATIFIED_CANDIDATE"},
+    "targets": {"type": "array", "items": {"type": "string"},
+                "description": "historical registry identifiers referred to; never modified"},
+    "witnesses": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/witness"}},
+    "formula": {"$ref": "#/$defs/formula"},
+    "content": {"$ref": "#/$defs/content"},
+    "preferred": {"$ref": "#/$defs/content"},
+    "dispreferred": {"$ref": "#/$defs/content"},
+    "speaker": {"$ref": "#/$defs/key"},
+    "context": {"$ref": "#/$defs/key"},
+    "certificate": {"type": "object", "required": ["lean_declaration", "premises"],
+                    "properties": {"lean_declaration": {"type": "string"},
+                                   "premises": {"type": "array", "items": {"type": "string"}},
+                                   "conclusion_note": {"type": "string"}}},
+    "new_vocabulary": {"type": "array", "items": {"$ref": "#/$defs/vocabulary_entry"}},
+    "lean": {"$ref": "#/$defs/lean_refs"},
+    "limitations": {"type": "string"},
+    "provenance": {"type": "object", "required": ["method", "author_role", "ratified_by"],
+                   "properties": {"method": {"type": "string"}, "author_role": {"type": "string"},
+                                  "ratified_by": {"type": "null"}}}
+   }
+  }
+ }
+}

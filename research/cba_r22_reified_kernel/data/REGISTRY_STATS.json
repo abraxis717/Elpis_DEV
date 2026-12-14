@@ -1,0 +1,421 @@
+{
+ "claims": 2877,
+ "predicates": 2489,
+ "constants": 1554,
+ "used_predicates": 2482,
+ "unused_predicates": 7,
+ "one_claim_predicates": 2176,
+ "one_claim_predicate_fraction": 0.8767,
+ "predicate_claim_count_hist": {
+  "1": 2176,
+  "2": 145,
+  "3": 55,
+  "4": 31,
+  "5": 16,
+  "6": 9,
+  "7": 13,
+  "8": 8,
+  "9": 3,
+  "10": 26
+ },
+ "used_constants": 1534,
+ "one_claim_constants": 1094,
+ "total_atoms": 4459,
+ "nullary_atoms": 1198,
+ "op_mix": {
+  "forall": 1106,
+  "implies": 833,
+  "atom": 4459,
+  "and": 752,
+  "not": 88,
+  "exists": 13,
+  "eq": 5,
+  "or": 2
+ },
+ "max_depth_hist": {
+  "0": 1931,
+  "1": 85,
+  "2": 390,
+  "3": 187,
+  "4": 173,
+  "5": 75,
+  "6": 28,
+  "7": 4,
+  "8": 1,
+  "9": 2,
+  "11": 1
+ },
+ "single_atom_claims": 1931,
+ "single_ground_atom_claims": 1931,
+ "claims_with_binder": 815,
+ "claims_with_eq": 5,
+ "claims_with_implies_or_iff": 820,
+ "claims_with_not": 76,
+ "claims_with_bound_var_reuse": 808,
+ "claims_with_context_sorted_predicate": 1432,
+ "by_kind": {
+  "directive": 613,
+  "reportedSpeech": 553,
+  "theologicalAssertion": 470,
+  "assertion": 225,
+  "prohibition": 167,
+  "narrative": 112,
+  "analogy": 111,
+  "prophecy": 78,
+  "purpose": 68,
+  "prayer": 56,
+  "exhortation": 55,
+  "earlierAttributedTeaching": 48,
+  "question": 45,
+  "warning": 44,
+  "blessing": 38,
+  "parable": 38,
+  "promise": 33,
+  "rhetoricalComparison": 32,
+  "wisdom": 21,
+  "exemplar": 20,
+  "praise": 17,
+  "precedent": 11,
+  "genealogy": 8,
+  "legalProvision": 6,
+  "textualRelation": 6,
+  "permission": 2
+ },
+ "by_depth": {
+  "structured": 1642,
+  "opaque": 1235
+ },
+ "pred_roles": {
+  "opaque": 1169,
+  "descriptive": 480,
+  "attribution": 292,
+  "prescription": 151,
+  "legacy_scoped": 105,
+  "contextual": 99,
+  "theological": 61,
+  "prohibition": 56,
+  "intention": 51,
+  "consequence": 16,
+  "temporal": 6,
+  "permission": 3
+ },
+ "pred_arity_hist": {
+  "0": 1198,
+  "1": 202,
+  "2": 356,
+  "3": 409,
+  "4": 230,
+  "5": 76,
+  "6": 18
+ },
+ "pred_sort_freq": {
+  "person": 1519,
+  "context": 953,
+  "group": 288,
+  "action": 156,
+  "event": 144,
+  "object": 107,
+  "divineReferent": 75,
+  "proposition": 75,
+  "disposition": 63,
+  "place": 29,
+  "role": 28,
+  "textUnit": 24,
+  "utterance": 19,
+  "time": 16,
+  "commandment": 12,
+  "obligation": 11,
+  "intention": 10,
+  "quantity": 7,
+  "consequence": 5,
+  "relationship": 5,
+  "covenant": 3
+ },
+ "const_sort_freq": {
+  "action": 599,
+  "person": 174,
+  "group": 170,
+  "event": 131,
+  "disposition": 116,
+  "proposition": 82,
+  "context": 60,
+  "place": 36,
+  "object": 32,
+  "role": 32,
+  "divineReferent": 26,
+  "intention": 26,
+  "textUnit": 18,
+  "relationship": 12,
+  "obligation": 9,
+  "utterance": 7,
+  "time": 7,
+  "quantity": 6,
+  "consequence": 6,
+  "commandment": 4,
+  "covenant": 1
+ },
+ "top_predicates": [
+  [
+   "cba.rel.v1.person_addressed",
+   496
+  ],
+  [
+   "CBA.Philippians01.prescribedAction",
+   149
+  ],
+  [
+   "CBA.Philippians01.prescribedDirectedAction",
+   112
+  ],
+  [
+   "CBA.Foundations01.addressed",
+   62
+  ],
+  [
+   "CBA.Pastoral01.statedRole",
+   58
+  ],
+  [
+   "CBA.Philippians01.prohibitedAction",
+   51
+  ],
+  [
+   "CBA.Relations01.ROM12.addressed",
+   44
+  ],
+  [
+   "CBA.James01.prescribedAction",
+   32
+  ],
+  [
+   "cba.oba.v1.content_action",
+   30
+  ],
+  [
+   "CBA.Philippians01.reportedContent",
+   30
+  ],
+  [
+   "CBA.Pastoral01.roleQualificationRequired",
+   26
+  ],
+  [
+   "cba.oba.v1.content_group_patient",
+   22
+  ],
+  [
+   "CBA.GospelR21.narrated_performed",
+   21
+  ],
+  [
+   "cba.oba.v1.predicts_event",
+   20
+  ],
+  [
+   "CBA.GospelR21.event_patient",
+   20
+  ],
+  [
+   "CBA.PeterJude01.attributedGroupAction",
+   19
+  ],
+  [
+   "CBA.EphCol01.prohibitedDirectedAction",
+   19
+  ],
+  [
+   "cba.oba.v1.content_group_actor",
+   16
+  ],
+  [
+   "CBA.Foundations01.GAL5.namedActOfFlesh",
+   15
+  ],
+  [
+   "CBA.Pastoral01.roleQualificationExcluded",
+   15
+  ],
+  [
+   "CBA.EphCol01.attributedPersonalAction",
+   12
+  ],
+  [
+   "CBA.EphCol01.statedRelation",
+   12
+  ],
+  [
+   "CBA.JohnFirst01.brother_relation",
+   11
+  ],
+  [
+   "CBA.GospelR21.narrated_collective_action",
+   11
+  ],
+  [
+   "CBA.Sermon01.engagesInPractice",
+   10
+  ]
+ ],
+ "kind_role_top": [
+  [
+   "directive/prescription",
+   528
+  ],
+  [
+   "directive/contextual",
+   475
+  ],
+  [
+   "theologicalAssertion/opaque",
+   374
+  ],
+  [
+   "reportedSpeech/attribution",
+   343
+  ],
+  [
+   "reportedSpeech/opaque",
+   205
+  ],
+  [
+   "directive/descriptive",
+   181
+  ],
+  [
+   "assertion/descriptive",
+   161
+  ],
+  [
+   "prohibition/prohibition",
+   161
+  ],
+  [
+   "prohibition/contextual",
+   157
+  ],
+  [
+   "theologicalAssertion/descriptive",
+   112
+  ],
+  [
+   "prophecy/attribution",
+   108
+  ],
+  [
+   "narrative/descriptive",
+   89
+  ],
+  [
+   "analogy/opaque",
+   88
+  ],
+  [
+   "theologicalAssertion/theological",
+   80
+  ],
+  [
+   "assertion/opaque",
+   72
+  ],
+  [
+   "directive/opaque",
+   72
+  ],
+  [
+   "theologicalAssertion/contextual",
+   55
+  ],
+  [
+   "prohibition/descriptive",
+   50
+  ],
+  [
+   "assertion/contextual",
+   50
+  ],
+  [
+   "assertion/attribution",
+   46
+  ],
+  [
+   "purpose/opaque",
+   41
+  ],
+  [
+   "blessing/legacy_scoped",
+   39
+  ],
+  [
+   "exhortation/opaque",
+   37
+  ],
+  [
+   "earlierAttributedTeaching/opaque",
+   37
+  ],
+  [
+   "prayer/opaque",
+   35
+  ],
+  [
+   "warning/opaque",
+   34
+  ],
+  [
+   "question/opaque",
+   31
+  ],
+  [
+   "directive/legacy_scoped",
+   30
+  ],
+  [
+   "prophecy/opaque",
+   28
+  ],
+  [
+   "narrative/attribution",
+   28
+  ],
+  [
+   "parable/descriptive",
+   27
+  ],
+  [
+   "purpose/intention",
+   24
+  ],
+  [
+   "promise/opaque",
+   23
+  ],
+  [
+   "narrative/contextual",
+   23
+  ],
+  [
+   "rhetoricalComparison/opaque",
+   21
+  ],
+  [
+   "reportedSpeech/descriptive",
+   20
+  ],
+  [
+   "analogy/descriptive",
+   19
+  ],
+  [
+   "precedent/legacy_scoped",
+   18
+  ],
+  [
+   "blessing/opaque",
+   17
+  ],
+  [
+   "wisdom/descriptive",
+   16
+  ]
+ ]
+}
