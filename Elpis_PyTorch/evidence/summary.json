@@ -10,7 +10,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4",
+  "commit": "60f6e870288dc22b5029f55b14e26e0d27e1e39f",
   "dirty": true
  },
  "suites": [
@@ -19,10 +19,10 @@
    "phase": "predecessor",
    "status": "PASS_WITH_BLOCKED_GATES",
    "returncode": 0,
-   "checks_total": 7,
-   "checks_passed": 7,
-   "blocked": 8,
-   "seconds": 26.5,
+   "checks_total": 9,
+   "checks_passed": 9,
+   "blocked": 6,
+   "seconds": 24.8,
    "receipt": "evidence/predecessor/predecessor_regression.json"
   },
   {
@@ -33,12 +33,23 @@
    "checks_total": 4,
    "checks_passed": 4,
    "blocked": 0,
-   "seconds": 1.6,
+   "seconds": 1.8,
    "receipt": "evidence/R0/q0_conservation.json"
+  },
+  {
+   "suite": "q1_dependency_closure",
+   "phase": "R1",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 31,
+   "checks_passed": 31,
+   "blocked": 0,
+   "seconds": 7.8,
+   "receipt": "evidence/R1/q1_dependency_closure.json"
   }
  ],
  "failed": [],
- "checks_total": 11,
- "checks_passed": 11,
- "blocked_gates": 8
+ "checks_total": 44,
+ "checks_passed": 44,
+ "blocked_gates": 6
 }

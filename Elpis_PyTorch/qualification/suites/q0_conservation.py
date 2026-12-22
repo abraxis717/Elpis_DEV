@@ -17,6 +17,7 @@ from harness import ROOT, Suite, run_main, sha256_file  # noqa: E402
 BASELINE = "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
 # destination path (manifest form) -> why it may differ from the baseline
 ALLOWED_CHANGES: dict[str, str] = {
+    "Elpis_PyTorch/pyproject.toml": "R1: unified installable distribution (ooda_dev had no packaging metadata)",
 }
 
 

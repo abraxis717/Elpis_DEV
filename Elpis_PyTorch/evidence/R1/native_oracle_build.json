@@ -1,0 +1,30 @@
+{
+ "sources": {
+  "temporal_policy.h": "36a77913fe255023efb2897f656f265d67680da895347aa22eb3b6b324b2bf91",
+  "temporal_policy.c": "78b86993be03521ff1c66cde6aeec52da8af44215664b09836721a776437a121",
+  "temporal_policy_simd.c": "b29539fabb620cc033808a1f3c85ee2b2a2928d1a0e6e760530c4b7f6c3a00d7",
+  "reuse.py": "6893c7411bb1ebcafbd816e5c0a4b09e93007d1b30d74b9b0b1605bde3fb475d",
+  "admission_reuse.py": "1067e9f3c93c9ae62cb3444dc553dc60caca163a96442e9a1efa4bb16906eac5"
+ },
+ "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+ "flags": [
+  "-std=c11",
+  "-Wall",
+  "-Wextra",
+  "-Werror",
+  "-pedantic",
+  "-ffp-contract=off",
+  "-fno-fast-math",
+  "-pthread",
+  "-DCOORD_MODE=3",
+  "-mavx2",
+  "-O3",
+  "-march=native",
+  "-shared",
+  "-fPIC"
+ ],
+ "binding_fixture.so": "a7699bd2f8f700b2f278b968473a8e18b927a523a6ec33df69ff1bf5aaa99e2b",
+ "libtemp_scalar.so": "67552c56c660650e51408e5b4a54d874c7633edffdfe0f6b3fac64fbc97ac8b6",
+ "historical_binding_fixture_pin": "2339162894370682 (binary absent; not reproduced)",
+ "scope": "TEMP policy translation unit only"
+}

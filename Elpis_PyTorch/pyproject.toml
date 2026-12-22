@@ -1,17 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+# Unified distribution: one install provides every PyTorch package of this tree.
+# Do not also install Tower/ or OODA/ on their own into the same environment.
 [project]
-name = "elpis-torch"
-version = "0.1.0"
-description = "Elpis Torch R0: CGC-native decoder-only transformer with a gated-delta ERSA token mixer (RESEARCH_ONLY)"
+name = "elpis-pytorch"
+version = "0.2.0.dev0"
+description = "Elpis PyTorch unified tower: OODA lineage, Tower components and research predecessors (development, not production)"
 requires-python = ">=3.11,<3.13"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE", "LICENSES/*"]
 classifiers = ["Research only :: no runtime authority, no language-capability claim"]
-dependencies = []
+dependencies = ["torch>=2.8", "numpy"]
 
-[project.optional-dependencies]
-torch = ["torch>=2.2"]
+[tool.setuptools.packages.find]
+where = ["src", "Tower/src", "OODA/src", "OODA/Hermes/src"]
+include = ["elpis_unified*", "elpis_torch*", "elpis_tower*", "elpis_ooda*", "ooda_dev*"]
+namespaces = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "Tower/src", "OODA/src", "OODA/Hermes/src"]
 addopts = "-q -p no:cacheprovider"

@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -42,6 +43,8 @@ BLOCKED_SIGNATURES = [
      "native TEMP library absent: {0}"),
     ("W5C4D4_R1", re.compile(r"No module named '(ooda_dev)'"),
      "sealed runner with hardcoded /mnt/primesauce roots; {0} not at that path"),
+    ("W5C4D4_R1", re.compile(r"No such file or directory: '(/mnt/primesauce/[^']+)'"),
+     "sealed runner with hardcoded /mnt/primesauce roots; {0} absent"),
 ]
 
 
@@ -81,8 +84,20 @@ def run_one(name: str) -> dict:
             "checks": check_count(output) if status == "PASS" else None, "native_oracle": oracle}
 
 
+def ensure_oracle(suite: Suite) -> None:
+    if ORACLE_ROOT.is_dir():
+        return
+    if not shutil.which("cc"):
+        suite.note("no C compiler: native TEMP oracle not built")
+        return
+    sys.path.insert(0, str(ROOT / "tools"))
+    from build_native_oracle import build
+    build(ROOT / "build" / "native_oracle")
+
+
 def main() -> int:
     suite = Suite("predecessor_regression", "predecessor")
+    ensure_oracle(suite)
     results = [run_one(name) for name in SUITES]
     for r in results:
         label = f"{r['suite']}: {r['status']}"

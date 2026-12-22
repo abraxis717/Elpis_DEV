@@ -2,10 +2,10 @@
  "suite": "predecessor_regression",
  "phase": "predecessor",
  "result": "PASS_WITH_BLOCKED_GATES",
- "utc": "2026-12-22T22:12:38+00:00",
+ "utc": "2026-12-22T22:18:00+00:00",
  "seed": null,
- "checks_total": 7,
- "checks_passed": 7,
+ "checks_total": 9,
+ "checks_passed": 9,
  "checks_failed": 0,
  "failed": [],
  "blocked": [
@@ -15,14 +15,9 @@
    "reason": "missing asset Elpis_Experiments/ELPIS_AAC_DEV/research/HARP_R8B_QUERY_ALIGNED_HIERARCHY_20261216T141704Z.ha6p0ca3/prefix8.pt"
   },
   {
-   "gate": "TEMP_DIFF_QUAL",
-   "status": "BLOCKED",
-   "reason": "native TEMP library absent: binding_fixture.so"
-  },
-  {
    "gate": "W5C4D4_R1",
    "status": "BLOCKED",
-   "reason": "sealed runner with hardcoded /mnt/primesauce roots; ooda_dev not at that path"
+   "reason": "sealed runner with hardcoded /mnt/primesauce roots; /mnt/primesauce/Elpis_PyTorch/OODA/CHECKPOINTS.json absent"
   },
   {
    "gate": "W5C4D4_R2",
@@ -33,11 +28,6 @@
    "gate": "BACKBONE_QUAL",
    "status": "BLOCKED",
    "reason": "missing asset Elpis_Experiments/ELPIS_AAC_DEV/research/HARP_R8B_QUERY_ALIGNED_HIERARCHY_20261216T141704Z.ha6p0ca3/prefix8.pt"
-  },
-  {
-   "gate": "TEMP_EXT_DIFF_QUAL",
-   "status": "BLOCKED",
-   "reason": "native TEMP library absent: binding_fixture.so"
   },
   {
    "gate": "ARMS_QUAL",
@@ -70,17 +60,17 @@
    },
    {
     "suite": "TEMP_DIFF_QUAL",
-    "status": "BLOCKED",
-    "returncode": 1,
-    "reason": "native TEMP library absent: binding_fixture.so",
+    "status": "PASS",
+    "returncode": 0,
+    "reason": "",
     "checks": null,
-    "native_oracle": false
+    "native_oracle": true
    },
    {
     "suite": "W5C4D4_R1",
     "status": "BLOCKED",
     "returncode": 1,
-    "reason": "sealed runner with hardcoded /mnt/primesauce roots; ooda_dev not at that path",
+    "reason": "sealed runner with hardcoded /mnt/primesauce roots; /mnt/primesauce/Elpis_PyTorch/OODA/CHECKPOINTS.json absent",
     "checks": null,
     "native_oracle": false
    },
@@ -126,11 +116,11 @@
    },
    {
     "suite": "TEMP_EXT_DIFF_QUAL",
-    "status": "BLOCKED",
-    "returncode": 1,
-    "reason": "native TEMP library absent: binding_fixture.so",
-    "checks": null,
-    "native_oracle": false
+    "status": "PASS",
+    "returncode": 0,
+    "reason": "",
+    "checks": 1599,
+    "native_oracle": true
    },
    {
     "suite": "EXPERT_BANK_QUAL",
@@ -173,10 +163,10 @@
     "native_oracle": false
    }
   ],
-  "pass": 7,
-  "blocked": 8,
+  "pass": 9,
+  "blocked": 6,
   "fail": 0,
-  "assertions_in_passing_suites": 264
+  "assertions_in_passing_suites": 1863
  },
  "notes": [
   "suites are the conserved UCB originals, unmodified"
@@ -192,13 +182,21 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4",
+  "commit": "60f6e870288dc22b5029f55b14e26e0d27e1e39f",
   "dirty": true
  },
  "checks": [
   {
    "ok": true,
    "check": "SOPHONTIC_OPS_QUAL: PASS",
+   "detail": {
+    "returncode": 0,
+    "reason": ""
+   }
+  },
+  {
+   "ok": true,
+   "check": "TEMP_DIFF_QUAL: PASS",
    "detail": {
     "returncode": 0,
     "reason": ""
@@ -223,6 +221,14 @@
   {
    "ok": true,
    "check": "INTERFACE_QUAL: PASS",
+   "detail": {
+    "returncode": 0,
+    "reason": ""
+   }
+  },
+  {
+   "ok": true,
+   "check": "TEMP_EXT_DIFF_QUAL: PASS",
    "detail": {
     "returncode": 0,
     "reason": ""
