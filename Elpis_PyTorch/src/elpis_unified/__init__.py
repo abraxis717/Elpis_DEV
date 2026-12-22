@@ -20,6 +20,7 @@ _EXPORTS = {
     "save_tower": "checkpoint",
     "load_tower": "checkpoint",
     "parameter_inventory": "inventory",
+    "TowerSession": "session",
 }
 
 

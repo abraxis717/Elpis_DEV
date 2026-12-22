@@ -44,6 +44,70 @@ class _AddressModel:
         self.addressing, self.embed = addressing, embed
 
 
+class IncrementalAddressProvider(AddressProvider):
+    """AddressProvider whose page bank grows by encoding only the appended pages."""
+
+    def extend(self, pages: torch.Tensor) -> None:
+        bank = self.model.addressing.encode_pages(pages, self.table)
+        self.bank = torch.cat((self.bank, bank), 0)
+        self.ids = torch.arange(len(self.bank), device=self.bank.device, dtype=torch.long) * PAGE
+        self.end += pages.numel()
+        self.stamp = self._stamp()
+
+
+class ResidentEvidence:
+    """Address bank and trigram index over a session's resident pages.
+
+    Built once at initial admission and afterwards extended with appended pages
+    only. It is derived from the current weights and address layout, so the
+    owning session rebuilds it after an address-epoch change and refuses it
+    after a weight-generation change.
+    """
+
+    def __init__(self, refiner: "EvidenceRefiner", byte_weight: torch.Tensor, pages: torch.Tensor):
+        self.pages = pages
+        self.count = len(pages)
+        self.pages_encoded = len(pages)
+        self.query = torch.zeros(1, 1, dtype=torch.long)
+        self.view = ByteView(byte_weight, refiner.special)
+        archive = pages.reshape(1, -1).long()
+        self.index = Index(archive, CONTEXT_CAPACITIES[-1])
+        self.provider = IncrementalAddressProvider(_AddressModel(refiner.addressing, self.view), archive,
+                                                   lambda: self.query, self._read, self._lexical)
+
+    def _read(self, lo: int, n: int) -> torch.Tensor:
+        return self.pages.reshape(-1)[lo:lo + n].long()[None]
+
+    def _lexical(self, q, visited):
+        ids, _ = self.index.select(q, torch.empty((1, 0), dtype=torch.long))
+        if visited:
+            ids = ids[~torch.isin(ids, torch.tensor(list(visited), dtype=torch.long))]
+        return ids
+
+    def extend(self, pages: torch.Tensor) -> int:
+        """``pages`` is the full resident page tensor; only rows past ``count`` are encoded."""
+        new = pages[self.count:]
+        self.pages = pages
+        if len(new):
+            flat = new.reshape(1, -1).long()
+            self.index.append(flat)
+            self.provider.extend(flat)
+            self.count = len(pages)
+            self.pages_encoded += len(new)
+        return len(new)
+
+    def evict(self, pages: torch.Tensor, count: int) -> None:
+        """Drop the oldest ``count`` pages. Page encodings are position-free, so the
+        retained bank rows are reused; only the byte trigram index is rebuilt."""
+        p = self.provider
+        p.bank = p.bank[count:].clone()
+        p.ids = torch.arange(len(p.bank), device=p.bank.device, dtype=torch.long) * PAGE
+        p.end = pages.numel()
+        p.stamp = p._stamp()
+        self.pages, self.count = pages, len(pages)
+        self.index = Index(pages.reshape(1, -1).long(), CONTEXT_CAPACITIES[-1])
+
+
 class EvidenceRefiner(nn.Module):
     def __init__(self, config: EvidenceRefinerConfig):
         super().__init__()
@@ -94,6 +158,10 @@ class EvidenceRefiner(nn.Module):
         provider = AddressProvider(_AddressModel(self.addressing, view), archive, lambda: query.cpu(),
                                    lambda lo, n: archive[:, lo:lo + n], lexical)
         end = archive.shape[1] if position is None else position
-        z, trace = self.interpretation(h[:, None, :], view, provider, end, hops=hops or self.hops,
+        return self.interpret(h, view, provider, end, hops=hops, control=control, stop_policy=stop_policy)
+
+    def interpret(self, h, view, provider, position: int, *, hops=None, control=None, stop_policy=None):
+        """Bounded evidence hops over an already built address provider."""
+        z, trace = self.interpretation(h[:, None, :], view, provider, position, hops=hops or self.hops,
                                        soft=torch.is_grad_enabled(), control=control, stop_policy=stop_policy)
         return z[:, 0], trace

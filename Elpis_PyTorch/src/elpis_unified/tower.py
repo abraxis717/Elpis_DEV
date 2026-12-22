@@ -27,6 +27,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from elpis_ooda.runtime import Core, need
+from ooda_dev.apra import refine_state
 from ooda_dev.harp import Observe
 from ooda_dev.model import OODAModel
 
@@ -165,6 +166,29 @@ class UnifiedTower(OODAModel):
 
     def decide(self, h: torch.Tensor, profile: str = 'one', code: torch.Tensor | None = None) -> torch.Tensor:
         return self.core.read(self.latent(h, profile, code))
+
+    # ------------------------------------------------- inference decision surface
+    def modulated(self) -> bool:
+        """True when optional learned modulation makes the traced plan inapplicable."""
+        return False
+
+    def plan_eligible(self, profile: str, code) -> bool:
+        return self.plan is not None and profile == 'one' and code is None and not self.modulated()
+
+    def decision(self, h, profile='one', code=None, *, allow_plan: bool = True):
+        """Canonical decision; the traced plan serves ('one', no code) exactly as in OODAModel."""
+        if allow_plan and self.plan_eligible(profile, code):
+            self._guard()
+            return self.plan.decision(h)
+        return self.core.decision(h, profile, code)
+
+    def refined_logits(self, h, evidence):
+        """Anchored APRA evidence refinement (ooda_dev.apra) through tied Decode."""
+        return self.act(refine_state(self.core, h, evidence))
+
+    def act(self, z):
+        """Decode preparation and readout of a refined latent."""
+        return self.read(z)
 
     # ------------------------------------------------------- APRA evidence hops
     def evidence_refine(self, h, archive, query, **kwargs):

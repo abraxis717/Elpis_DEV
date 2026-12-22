@@ -1,5 +1,5 @@
 {
- "modules": 99,
+ "modules": 100,
  "package_edges": {
   "elpis_unified": [
    "elpis_ooda",
@@ -30,6 +30,7 @@
   "dataclasses",
   "datetime",
   "enum",
+  "functools",
   "hashlib",
   "importlib",
   "json",
@@ -116,12 +117,21 @@
    "elpis_tower.interfaces.model_config",
    "elpis_unified.config"
   ],
+  "elpis_unified.session": [
+   "elpis_ooda.runtime",
+   "elpis_unified.evidence",
+   "ooda_dev.carrier",
+   "ooda_dev.decode",
+   "ooda_dev.scheduler",
+   "ooda_dev.session"
+  ],
   "elpis_unified.tower": [
    "elpis_ooda.runtime",
    "elpis_unified.config",
    "elpis_unified.evidence",
    "elpis_unified.geometry",
    "elpis_unified.lexical",
+   "ooda_dev.apra",
    "ooda_dev.harp",
    "ooda_dev.model"
   ],
