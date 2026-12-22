@@ -2,25 +2,63 @@
  "schema": "elpis-pytorch-dev-state/1",
  "programme": "ELPIS_PYTORCH_TOWER_DEV",
  "branch": "pytorch/claude-dev",
- "baseline": {"branch": "pytorch-dev", "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"},
- "active_phase": "R0",
- "completed_phases": [],
- "phase_status": {
-  "R0": "IN_PROGRESS", "R1": "NOT_EXECUTED", "R2": "NOT_EXECUTED", "R3": "NOT_EXECUTED", "R4": "NOT_EXECUTED",
-  "R5": "NOT_EXECUTED", "R6": "NOT_EXECUTED", "R7": "NOT_EXECUTED", "R8": "NOT_EXECUTED", "R9": "NOT_EXECUTED"
+ "baseline": {
+  "branch": "pytorch-dev",
+  "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "latest_implementation_commit": null,
+ "active_phase": "R2",
+ "completed_phases": [
+  "R0",
+  "R1"
+ ],
+ "phase_status": {
+  "R0": "PASS",
+  "R1": "PASS",
+  "R2": "IN_PROGRESS",
+  "R3": "NOT_EXECUTED",
+  "R4": "NOT_EXECUTED",
+  "R5": "NOT_EXECUTED",
+  "R6": "NOT_EXECUTED",
+  "R7": "NOT_EXECUTED",
+  "R8": "NOT_EXECUTED",
+  "R9": "NOT_EXECUTED"
+ },
+ "latest_implementation_commit": "5ddd33057bf03adb0ee408844b25ea5920d4b797",
  "components": {
-  "HARP": "BASELINE_ONLY", "ERSA": "BASELINE_ONLY", "APRA": "BASELINE_ONLY", "DECODE": "BASELINE_ONLY",
-  "OODA": "BASELINE_ONLY", "SOPHONTIC": "PREDECESSOR_PASS", "TBCC": "REFERENCE_ONLY", "TEMP": "PREDECESSOR_PYTORCH_UNVERIFIED_AGAINST_NATIVE_HERE",
-  "CHRONOS": "BLOCKED", "EXPERT_BANK": "PREDECESSOR_PASS", "MOE": "BASELINE_ONLY", "TRAINING": "BASELINE_ONLY"
+  "HARP": "BASELINE_ONLY",
+  "ERSA": "BASELINE_ONLY",
+  "APRA": "BASELINE_ONLY",
+  "DECODE": "BASELINE_ONLY",
+  "OODA": "BASELINE_ONLY",
+  "SOPHONTIC": "PREDECESSOR_PASS",
+  "TBCC": "REFERENCE_ONLY",
+  "TEMP": "PREDECESSOR_DIFF_PASS_AGAINST_REBUILT_POLICY_ORACLE",
+  "CHRONOS": "BLOCKED",
+  "EXPERT_BANK": "PREDECESSOR_PASS",
+  "MOE": "BASELINE_ONLY",
+  "TRAINING": "BASELINE_ONLY"
  },
  "predecessor_baseline": {
   "note": "UCB suites run unmodified on the untouched baseline with torch 2.8.0+cu128 / Python 3.11 (CPU)",
-  "pass": ["SOPHONTIC_OPS_QUAL", "TYPED_STATE_QUAL", "SOPHONTIC_RETENTION_QUAL", "INTERFACE_QUAL",
-           "EXPERT_BANK_QUAL", "DEPENDENCE_QUAL", "BOUNDED_TRAINING_QUAL"],
-  "blocked": ["DEPENDENCY_CLOSURE_QUAL", "TEMP_DIFF_QUAL", "TEMP_EXT_DIFF_QUAL", "W5C4D4_R1", "W5C4D4_R2",
-              "BACKBONE_QUAL", "ARMS_QUAL", "CHRONOS_QUAL"]
+  "pass": [
+   "SOPHONTIC_OPS_QUAL",
+   "TYPED_STATE_QUAL",
+   "SOPHONTIC_RETENTION_QUAL",
+   "INTERFACE_QUAL",
+   "EXPERT_BANK_QUAL",
+   "DEPENDENCE_QUAL",
+   "BOUNDED_TRAINING_QUAL"
+  ],
+  "blocked": [
+   "DEPENDENCY_CLOSURE_QUAL",
+   "TEMP_DIFF_QUAL",
+   "TEMP_EXT_DIFF_QUAL",
+   "W5C4D4_R1",
+   "W5C4D4_R2",
+   "BACKBONE_QUAL",
+   "ARMS_QUAL",
+   "CHRONOS_QUAL"
+  ]
  },
  "outstanding_dependencies": [
   "OODA checkpoint r4a_unified.pt (sha256 6f59e37a...) and r4c_one_only.pt (0191d15b...)",
@@ -31,6 +69,18 @@
   "Sophontic P2C3E authority (semantic_train.py ae282f3a...)",
   "OODA/CHECKPOINTS.json is absent from OODA/ (present only in UCB/dependencies/)"
  ],
- "unexecuted_tests": ["all qualification suites under qualification/ (not yet written)"],
- "limitations": {"numerical": [], "performance": ["no latency measured yet; CPU only, no GPU"]}
+ "unexecuted_tests": [
+  "UCB DEPENDENCY_CLOSURE/W5C4D4_R2/BACKBONE/ARMS (prefix8.pt)",
+  "UCB W5C4D4_R1 (sealed /mnt/primesauce workspace)",
+  "UCB CHRONOS_QUAL (Chronos3 tree, CPY runtime)",
+  "suites for R2-R9 (not yet written)"
+ ],
+ "limitations": {
+  "numerical": [
+   "byte indices (lexical base, trigram index, resident carrier) are CPU-only by contract; CUDA path unexercised"
+  ],
+  "performance": [
+   "no latency measured yet; CPU only, no GPU"
+  ]
+ }
 }
