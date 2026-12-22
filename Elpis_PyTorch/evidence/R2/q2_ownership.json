@@ -1,0 +1,288 @@
+{
+ "suite": "q2_ownership",
+ "phase": "R2",
+ "result": "PASS_WITH_BLOCKED_GATES",
+ "utc": "2026-12-22T22:26:10+00:00",
+ "seed": 40001,
+ "checks_total": 47,
+ "checks_passed": 47,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [
+  {
+   "gate": "cuda_device_placement",
+   "status": "BLOCKED",
+   "reason": "no CUDA device in this environment"
+  }
+ ],
+ "metrics": {
+  "default_parameters": 652972,
+  "default_components": {
+   "core": {
+    "parameters": 627852,
+    "trainable": 627852
+   },
+   "harp": {
+    "parameters": 24992,
+    "trainable": 24992
+   },
+   "geometry": {
+    "parameters": 128,
+    "trainable": 128
+   }
+  },
+  "full_parameters": 1257083,
+  "full_components": {
+   "core": {
+    "parameters": 627852,
+    "trainable": 627852
+   },
+   "harp": {
+    "parameters": 24992,
+    "trainable": 24992
+   },
+   "geometry": {
+    "parameters": 128,
+    "trainable": 128
+   },
+   "evidence": {
+    "parameters": 436751,
+    "trainable": 436750
+   },
+   "lexical": {
+    "parameters": 167360,
+    "trainable": 167360
+   }
+  },
+  "forward_vs_OODAModel_max_abs_error": 7.152557373046875e-07,
+  "float32_vs_float64_max_abs": 8.167282570803458e-07
+ },
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "5d9aeb50c08806bc3374715348813a3a35b66f37",
+  "dirty": true
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "unified tower instantiates as one nn.Module that is the OODAModel (default and full)"
+  },
+  {
+   "ok": true,
+   "check": "default: no parameter registered twice",
+   "detail": {
+    "duplicates": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "default: no two parameters share storage"
+  },
+  {
+   "ok": true,
+   "check": "default: component totals cover every parameter exactly once"
+  },
+  {
+   "ok": true,
+   "check": "default: state_dict holds learned parameters only (operator tables are non-persistent)"
+  },
+  {
+   "ok": true,
+   "check": "full: no parameter registered twice",
+   "detail": {
+    "duplicates": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "full: no two parameters share storage"
+  },
+  {
+   "ok": true,
+   "check": "full: component totals cover every parameter exactly once"
+  },
+  {
+   "ok": true,
+   "check": "full: state_dict holds learned parameters only (operator tables are non-persistent)"
+  },
+  {
+   "ok": true,
+   "check": "core.* keys are exactly the qualified Core keys"
+  },
+  {
+   "ok": true,
+   "check": "harp.* keys are exactly the qualified Observe keys"
+  },
+  {
+   "ok": true,
+   "check": "same seed, same weights"
+  },
+  {
+   "ok": true,
+   "check": "different seed, different weights"
+  },
+  {
+   "ok": true,
+   "check": "enabling optional components leaves core/harp/geometry initialization unchanged"
+  },
+  {
+   "ok": true,
+   "check": "construction does not perturb the caller RNG"
+  },
+  {
+   "ok": true,
+   "check": "strict round trip preserves the state"
+  },
+  {
+   "ok": true,
+   "check": "configuration round trip"
+  },
+  {
+   "ok": true,
+   "check": "reloaded tower reproduces outputs bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "tampered tensor rejected"
+  },
+  {
+   "ok": true,
+   "check": "missing key rejected by strict loading"
+  },
+  {
+   "ok": true,
+   "check": "full state rejected by a default tower (unexpected keys)"
+  },
+  {
+   "ok": true,
+   "check": "pin-verified OODA checkpoint loads strictly into tower.core (synthetic fixture)"
+  },
+  {
+   "ok": true,
+   "check": "altered checkpoint file rejected"
+  },
+  {
+   "ok": true,
+   "check": "prefix8-format HARP state loads with the historical exclusion set (synthetic fixture)"
+  },
+  {
+   "ok": true,
+   "check": "HARP state not matching the historical prefix8 pin is rejected"
+  },
+  {
+   "ok": true,
+   "check": "decide == Core.decision bitwise (profile one, code False)"
+  },
+  {
+   "ok": true,
+   "check": "decide == Core.decision bitwise (profile one, code True)"
+  },
+  {
+   "ok": true,
+   "check": "decide == Core.decision bitwise (profile fixed, code False)"
+  },
+  {
+   "ok": true,
+   "check": "decide == Core.decision bitwise (profile fixed, code True)"
+  },
+  {
+   "ok": true,
+   "check": "cached HARP hierarchy readout == Observe.forward bitwise"
+  },
+  {
+   "ok": true,
+   "check": "chunked forward matches OODAModel.forward (per-position recurrence)",
+   "detail": {
+    "error": 7.152557373046875e-07
+   }
+  },
+  {
+   "ok": true,
+   "check": "per-byte forward matches OODAModel.forward"
+  },
+  {
+   "ok": true,
+   "check": "hierarchy scores keep the OODAModel structure and values"
+  },
+  {
+   "ok": true,
+   "check": "recurrent state matches after the forward"
+  },
+  {
+   "ok": true,
+   "check": "qualified OODASession on the tower is bitwise identical to it on a plain OODAModel",
+   "detail": {
+    "issued": 8
+   }
+  },
+  {
+   "ok": true,
+   "check": "identical committed position and commit count"
+  },
+  {
+   "ok": true,
+   "check": "conserved UCB CognitiveBackbone runs as an execution surface over the unified tower"
+  },
+  {
+   "ok": true,
+   "check": "the surface registers no parameter beyond the tower"
+  },
+  {
+   "ok": true,
+   "check": "default: single device and dtype"
+  },
+  {
+   "ok": true,
+   "check": "full: single device and dtype"
+  },
+  {
+   "ok": true,
+   "check": "float64 move covers parameters and buffers"
+  },
+  {
+   "ok": true,
+   "check": "float64 execution agrees with float32",
+   "detail": {
+    "drift": 8.167282570803458e-07
+   }
+  },
+  {
+   "ok": true,
+   "check": "float32 -> float64 -> float32 restores exact weights"
+  },
+  {
+   "ok": true,
+   "check": "full configuration executes a batch on CPU (lexical fusion, HARP retrieval)"
+  },
+  {
+   "ok": true,
+   "check": "APRA evidence recurrence executes over an exact byte archive",
+   "detail": {
+    "path": [
+     64,
+     128,
+     32,
+     288
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "misaligned archive rejected"
+  },
+  {
+   "ok": true,
+   "check": "unknown configuration field rejected"
+  }
+ ]
+}

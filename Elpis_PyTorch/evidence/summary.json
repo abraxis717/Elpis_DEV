@@ -10,7 +10,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "60f6e870288dc22b5029f55b14e26e0d27e1e39f",
+  "commit": "5d9aeb50c08806bc3374715348813a3a35b66f37",
   "dirty": true
  },
  "suites": [
@@ -22,7 +22,7 @@
    "checks_total": 9,
    "checks_passed": 9,
    "blocked": 6,
-   "seconds": 24.8,
+   "seconds": 29.8,
    "receipt": "evidence/predecessor/predecessor_regression.json"
   },
   {
@@ -33,7 +33,7 @@
    "checks_total": 4,
    "checks_passed": 4,
    "blocked": 0,
-   "seconds": 1.8,
+   "seconds": 2.1,
    "receipt": "evidence/R0/q0_conservation.json"
   },
   {
@@ -44,12 +44,23 @@
    "checks_total": 31,
    "checks_passed": 31,
    "blocked": 0,
-   "seconds": 7.8,
+   "seconds": 9.3,
    "receipt": "evidence/R1/q1_dependency_closure.json"
+  },
+  {
+   "suite": "q2_ownership",
+   "phase": "R2",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "returncode": 0,
+   "checks_total": 47,
+   "checks_passed": 47,
+   "blocked": 1,
+   "seconds": 4.1,
+   "receipt": "evidence/R2/q2_ownership.json"
   }
  ],
  "failed": [],
- "checks_total": 44,
- "checks_passed": 44,
- "blocked_gates": 6
+ "checks_total": 91,
+ "checks_passed": 91,
+ "blocked_gates": 7
 }

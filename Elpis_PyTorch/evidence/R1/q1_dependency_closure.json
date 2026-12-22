@@ -2,7 +2,7 @@
  "suite": "q1_dependency_closure",
  "phase": "R1",
  "result": "PASS",
- "utc": "2026-12-22T22:18:11+00:00",
+ "utc": "2026-12-22T22:26:06+00:00",
  "seed": null,
  "checks_total": 31,
  "checks_passed": 31,
@@ -10,9 +10,13 @@
  "failed": [],
  "blocked": [],
  "metrics": {
-  "modules_imported": 92,
+  "modules_imported": 99,
   "package_edges": {
-   "elpis_unified": [],
+   "elpis_unified": [
+    "elpis_ooda",
+    "elpis_tower",
+    "ooda_dev"
+   ],
    "elpis_tower": [],
    "elpis_ooda": [
     "elpis_tower"
@@ -77,7 +81,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "60f6e870288dc22b5029f55b14e26e0d27e1e39f",
+  "commit": "5d9aeb50c08806bc3374715348813a3a35b66f37",
   "dirty": true
  },
  "checks": [

@@ -1,7 +1,11 @@
 {
- "modules": 92,
+ "modules": 99,
  "package_edges": {
-  "elpis_unified": [],
+  "elpis_unified": [
+   "elpis_ooda",
+   "elpis_tower",
+   "ooda_dev"
+  ],
   "elpis_tower": [],
   "elpis_ooda": [
    "elpis_tower"
@@ -20,12 +24,14 @@
  ],
  "stdlib": [
   "collections",
+  "contextlib",
   "copy",
   "ctypes",
   "dataclasses",
   "datetime",
   "enum",
   "hashlib",
+  "importlib",
   "json",
   "math",
   "os",
@@ -89,6 +95,35 @@
    "elpis_torch.config",
    "elpis_torch.data",
    "elpis_torch.model"
+  ],
+  "elpis_unified.checkpoint": [
+   "elpis_unified.config",
+   "elpis_unified.tower"
+  ],
+  "elpis_unified.evidence": [
+   "elpis_tower.components.addressing",
+   "elpis_tower.components.apra",
+   "elpis_tower.components.harp",
+   "elpis_tower.config",
+   "elpis_unified.config"
+  ],
+  "elpis_unified.geometry": [
+   "elpis_unified.config"
+  ],
+  "elpis_unified.lexical": [
+   "elpis_tower.components.ngram",
+   "elpis_tower.components.ple",
+   "elpis_tower.interfaces.model_config",
+   "elpis_unified.config"
+  ],
+  "elpis_unified.tower": [
+   "elpis_ooda.runtime",
+   "elpis_unified.config",
+   "elpis_unified.evidence",
+   "elpis_unified.geometry",
+   "elpis_unified.lexical",
+   "ooda_dev.harp",
+   "ooda_dev.model"
   ],
   "elpis_tower.architectures.dense": [
    "elpis_tower.architectures.language",
@@ -269,6 +304,10 @@
   ]
  },
  "lazy_module_edges": {
+  "elpis_unified.checkpoint": [
+   "elpis_ooda.checkpoint",
+   "ooda_dev.checkpoint"
+  ],
   "elpis_tower.architectures.hybrid.tower": [
    "elpis_tower.training.objectives"
   ],
