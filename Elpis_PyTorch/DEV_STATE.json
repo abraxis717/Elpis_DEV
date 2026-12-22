@@ -6,31 +6,32 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "R3",
+ "active_phase": "R4",
  "completed_phases": [
   "R0",
   "R1",
-  "R2"
+  "R2",
+  "R3"
  ],
  "phase_status": {
   "R0": "PASS",
   "R1": "PASS",
   "R2": "PASS",
-  "R3": "IN_PROGRESS",
-  "R4": "NOT_EXECUTED",
+  "R3": "PASS",
+  "R4": "IN_PROGRESS",
   "R5": "NOT_EXECUTED",
   "R6": "NOT_EXECUTED",
   "R7": "NOT_EXECUTED",
   "R8": "NOT_EXECUTED",
   "R9": "NOT_EXECUTED"
  },
- "latest_implementation_commit": "c743298029092f513c120e272d7def534f036d9e",
+ "latest_implementation_commit": "458ab07a5d1e79d1f7a767910d033b93458ea909",
  "components": {
-  "HARP": "OWNED_PARITY_PASS",
+  "HARP": "SESSION_PASS",
   "ERSA": "OWNED_PARITY_PASS",
   "APRA": "OWNED_PARITY_PASS",
-  "DECODE": "OWNED_PARITY_PASS",
-  "OODA": "BASELINE_ONLY",
+  "DECODE": "SESSION_PASS",
+  "OODA": "PASS",
   "SOPHONTIC": "PREDECESSOR_PASS",
   "TBCC": "REFERENCE_ONLY",
   "TEMP": "PREDECESSOR_DIFF_PASS_AGAINST_REBUILT_POLICY_ORACLE",
@@ -62,13 +63,7 @@
   ]
  },
  "outstanding_dependencies": [
-  "OODA checkpoint r4a_unified.pt (sha256 6f59e37a...) and r4c_one_only.pt (0191d15b...)",
-  "HARP prefix8.pt (534a9183...)",
-  "SciFact corpus scifact.zip (536e1444...)",
-  "Chronos3-tiny checkpoint and config (cb2bcc4c..., 987951c2...), native model source, CPY runtime",
-  "native TEMP binding_fixture.so (only the self-contained policy translation unit is available in source)",
-  "Sophontic P2C3E authority (semantic_train.py ae282f3a...)",
-  "OODA/CHECKPOINTS.json is absent from OODA/ (present only in UCB/dependencies/)"
+  "W5C4D4 historical counts (scifact corpus, prefix8 weights unpublished)"
  ],
  "unexecuted_tests": [
   "CUDA device placement (no GPU)"
