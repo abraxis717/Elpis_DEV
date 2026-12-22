@@ -10,7 +10,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "d49db81315c53f6d39fa0846f5eb73907bafe560",
+  "commit": "cc63172028b5c3edae38677e8cb4ddf2ebbbe676",
   "dirty": true
  },
  "suites": [
@@ -22,7 +22,7 @@
    "checks_total": 9,
    "checks_passed": 9,
    "blocked": 6,
-   "seconds": 27.1,
+   "seconds": 22.4,
    "receipt": "evidence/predecessor/predecessor_regression.json"
   },
   {
@@ -33,7 +33,7 @@
    "checks_total": 4,
    "checks_passed": 4,
    "blocked": 0,
-   "seconds": 1.7,
+   "seconds": 1.8,
    "receipt": "evidence/R0/q0_conservation.json"
   },
   {
@@ -44,7 +44,7 @@
    "checks_total": 31,
    "checks_passed": 31,
    "blocked": 0,
-   "seconds": 7.7,
+   "seconds": 7.2,
    "receipt": "evidence/R1/q1_dependency_closure.json"
   },
   {
@@ -66,12 +66,23 @@
    "checks_total": 50,
    "checks_passed": 50,
    "blocked": 1,
-   "seconds": 15.2,
+   "seconds": 17.6,
    "receipt": "evidence/R3/q3_execution.json"
+  },
+  {
+   "suite": "q4_gradients",
+   "phase": "R4",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 35,
+   "checks_passed": 35,
+   "blocked": 0,
+   "seconds": 13.0,
+   "receipt": "evidence/R4/q4_gradients.json"
   }
  ],
  "failed": [],
- "checks_total": 141,
- "checks_passed": 141,
+ "checks_total": 176,
+ "checks_passed": 176,
  "blocked_gates": 8
 }

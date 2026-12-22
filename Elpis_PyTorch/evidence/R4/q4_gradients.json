@@ -1,0 +1,493 @@
+{
+ "suite": "q4_gradients",
+ "phase": "R4",
+ "result": "PASS",
+ "utc": "2026-12-22T22:41:59+00:00",
+ "seed": 40001,
+ "checks_total": 35,
+ "checks_passed": 35,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {
+  "default_gradient_norm_range": {
+   "core.backbone": [
+    0.0001885539822978899,
+    1.8949049711227417
+   ],
+   "harp.pos": [
+    0.002205472905188799,
+    0.002205472905188799
+   ],
+   "harp.byte_pos": [
+    0.00027262995718047023,
+    0.00027262995718047023
+   ],
+   "harp.embed": [
+    0.0004982278915122151,
+    0.0004982278915122151
+   ],
+   "harp.page_att": [
+    0.00024741669767536223,
+    0.004261549562215805
+   ],
+   "harp.page_norm": [
+    0.0005018786760047078,
+    0.0005018786760047078
+   ],
+   "harp.page_ff": [
+    0.002441181568428874,
+    0.004317870829254389
+   ],
+   "harp.query_proj": [
+    0.0009407529141753912,
+    0.0009407529141753912
+   ],
+   "harp.code_proj": [
+    0.00641495268791914,
+    0.00641495268791914
+   ],
+   "geometry.code": [
+    0.02145645022392273,
+    0.02145645022392273
+   ]
+  },
+  "default_parameter_counts": {
+   "total": 652972,
+   "trainable": 487724,
+   "active_tensors": 487724,
+   "active_elements": 482572
+  },
+  "default_first_batch": {
+   "loss": 5.587141990661621,
+   "positions": 384,
+   "byte_ce": 5.587141990661621,
+   "byte_accuracy": 0.005208333333333333,
+   "bits_per_byte": 8.060542042670011
+  },
+  "full_gradient_norm_range": {
+   "core.backbone": [
+    0.00018681614892557263,
+    22.43784523010254
+   ],
+   "harp.pos": [
+    0.0022636603098362684,
+    0.0022636603098362684
+   ],
+   "harp.byte_pos": [
+    0.00027962937019765377,
+    0.00027962937019765377
+   ],
+   "harp.embed": [
+    0.0005112651269882917,
+    0.0005112651269882917
+   ],
+   "harp.page_att": [
+    0.00024349197337869555,
+    0.00427517294883728
+   ],
+   "harp.page_norm": [
+    0.0004928151611238718,
+    0.0004928151611238718
+   ],
+   "harp.page_ff": [
+    0.002438272349536419,
+    0.004273748025298119
+   ],
+   "harp.query_proj": [
+    0.0009712917963042855,
+    0.0009712917963042855
+   ],
+   "harp.code_proj": [
+    0.006407252978533506,
+    0.006407252978533506
+   ],
+   "geometry.code": [
+    0.011888319626450539,
+    0.011888319626450539
+   ],
+   "evidence.interpretation": [
+    2.7847357841892517e-07,
+    1.0055363178253174
+   ],
+   "evidence.addressing": [
+    0.03626573458313942,
+    131.4280242919922
+   ],
+   "lexical.ple": [
+    0.016550332307815552,
+    2.863189220428467
+   ]
+  },
+  "full_parameter_counts": {
+   "total": 1257083,
+   "trainable": 1090804,
+   "active_tensors": 1090804,
+   "active_elements": 987012
+  },
+  "full_first_batch": {
+   "loss": 12.519898891448975,
+   "positions": 384,
+   "byte_ce": 5.584856986999512,
+   "byte_accuracy": 0.005208333333333333,
+   "bits_per_byte": 8.057245479218274,
+   "evidence_ce": 5.3673255443573,
+   "evidence_accuracy": 0.0,
+   "path_recall": 0.5,
+   "retrieval_ce": 3.1354334354400635
+  },
+  "default_optimization": {
+   "start": {
+    "loss": 5.573736906051636,
+    "positions": 384,
+    "byte_ce": 5.573736826578776,
+    "byte_accuracy": 0.0026041666666666665,
+    "bits_per_byte": 8.041202478925388
+   },
+   "end": {
+    "loss": 0.02145400270819664,
+    "positions": 384,
+    "byte_ce": 0.02145400270819664,
+    "byte_accuracy": 1.0,
+    "bits_per_byte": 0.030951583314333685
+   },
+   "rss_mb": [
+    787.5625,
+    787.5625
+   ],
+   "live_tensors": [
+    2566,
+    2566
+   ]
+  },
+  "full_optimization": {
+   "start": {
+    "loss": 11.17578411102295,
+    "positions": 384,
+    "byte_ce": 5.571409225463867,
+    "byte_accuracy": 0.0026041666666666665,
+    "bits_per_byte": 8.037844460339741,
+    "evidence_ce": 5.604374647140503,
+    "evidence_accuracy": 0.0,
+    "path_recall": 0.0
+   },
+   "end": {
+    "loss": 0.02124183624982834,
+    "positions": 384,
+    "byte_ce": 0.02003045069674651,
+    "byte_accuracy": 1.0,
+    "bits_per_byte": 0.02889783188696707,
+    "evidence_ce": 0.0012113855336792767,
+    "evidence_accuracy": 1.0,
+    "path_recall": 1.0
+   },
+   "rss_mb": [
+    787.62890625,
+    787.62890625
+   ],
+   "live_tensors": [
+    2880,
+    2880
+   ]
+  },
+  "frozen_policy": {
+   "core.correction.": "lineage: frozen unless joint (fixed-profile) training",
+   "core.backbone.writer.": "lineage: legacy page writer, not on the unified path",
+   "core.backbone.qatt.": "lineage: legacy orient attention, not on the unified path",
+   "evidence.interpretation.head.local_bias": "native joint reranking bias, absent here",
+   "evidence.interpretation.head.select_scale": "scales a prior that is zero in this recurrence",
+   "evidence.special": "rows reached only as masked padding tokens",
+   "evidence.interpretation.support.": "diagnostic head without supervision",
+   "evidence.interpretation.stop.": "diagnostic head without supervision"
+  },
+  "torch_threads": 4,
+  "pid_rss_mb": 787.62890625
+ },
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "cc63172028b5c3edae38677e8cb4ddf2ebbbe676",
+  "dirty": true
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "default: every parameter is either trainable or frozen with a stated reason",
+   "detail": {
+    "frozen": {
+     "core.backbone.writer.0.weight": "lineage: legacy page writer, not on the unified path",
+     "core.backbone.writer.0.bias": "lineage: legacy page writer, not on the unified path",
+     "core.backbone.writer.1.weight": "lineage: legacy page writer, not on the unified path",
+     "core.backbone.writer.1.bias": "lineage: legacy page writer, not on the unified path",
+     "core.backbone.qatt.weight": "lineage: legacy orient attention, not on the unified path",
+     "core.correction.0.weight": "lineage: frozen unless joint (fixed-profile) training",
+     "core.correction.1.weight": "lineage: frozen unless joint (fixed-profile) training",
+     "core.correction.1.bias": "lineage: frozen unless joint (fixed-profile) training",
+     "core.correction.3.weight": "lineage: frozen unless joint (fixed-profile) training"
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "default: optimizers own exactly the trainable parameters, each once"
+  },
+  {
+   "ok": true,
+   "check": "default: the sparse optimizer owns exactly the PLE row table"
+  },
+  {
+   "ok": true,
+   "check": "default: every trainable tensor receives a finite, non-zero gradient",
+   "detail": {
+    "missing": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "default: frozen parameters accumulate no gradient"
+  },
+  {
+   "ok": true,
+   "check": "default: one optimizer step changes every trainable tensor",
+   "detail": {
+    "unchanged": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "default: frozen parameters are bitwise conserved over several steps"
+  },
+  {
+   "ok": true,
+   "check": "default: deterministic operator tables are buffers and are not learned"
+  },
+  {
+   "ok": true,
+   "check": "full: every parameter is either trainable or frozen with a stated reason",
+   "detail": {
+    "frozen": {
+     "core.backbone.writer.0.weight": "lineage: legacy page writer, not on the unified path",
+     "core.backbone.writer.0.bias": "lineage: legacy page writer, not on the unified path",
+     "core.backbone.writer.1.weight": "lineage: legacy page writer, not on the unified path",
+     "core.backbone.writer.1.bias": "lineage: legacy page writer, not on the unified path",
+     "core.backbone.qatt.weight": "lineage: legacy orient attention, not on the unified path",
+     "core.correction.0.weight": "lineage: frozen unless joint (fixed-profile) training",
+     "core.correction.1.weight": "lineage: frozen unless joint (fixed-profile) training",
+     "core.correction.1.bias": "lineage: frozen unless joint (fixed-profile) training",
+     "core.correction.3.weight": "lineage: frozen unless joint (fixed-profile) training",
+     "evidence.special": "rows reached only as masked padding tokens",
+     "evidence.interpretation.head.local_bias": "native joint reranking bias, absent here",
+     "evidence.interpretation.head.select_scale": "scales a prior that is zero in this recurrence",
+     "evidence.interpretation.support.weight": "diagnostic head without supervision",
+     "evidence.interpretation.support.bias": "diagnostic head without supervision",
+     "evidence.interpretation.stop.weight": "diagnostic head without supervision",
+     "evidence.interpretation.stop.bias": "diagnostic head without supervision"
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "full: optimizers own exactly the trainable parameters, each once"
+  },
+  {
+   "ok": true,
+   "check": "full: the sparse optimizer owns exactly the PLE row table"
+  },
+  {
+   "ok": true,
+   "check": "full: every trainable tensor receives a finite, non-zero gradient",
+   "detail": {
+    "missing": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "full: frozen parameters accumulate no gradient"
+  },
+  {
+   "ok": true,
+   "check": "full: one optimizer step changes every trainable tensor",
+   "detail": {
+    "unchanged": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "sparse updates touch only rows that received gradient",
+   "detail": {
+    "changed": 2560,
+    "touched": 2560
+   }
+  },
+  {
+   "ok": true,
+   "check": "full: frozen parameters are bitwise conserved over several steps"
+  },
+  {
+   "ok": true,
+   "check": "full: deterministic operator tables are buffers and are not learned"
+  },
+  {
+   "ok": true,
+   "check": "joint (fixed-profile) training unfreezes and trains core.correction",
+   "detail": {
+    "grads": {
+     "core.correction.0.weight": 0.000703447381965816,
+     "core.correction.1.weight": 0.024916181340813637,
+     "core.correction.1.bias": 0.001997089944779873,
+     "core.correction.3.weight": 0.02085106633603573
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "late-position loss reaches first-chunk inputs through the recurrent state",
+   "detail": {
+    "first_chunk_grad": 3.7269161111908033e-05
+   }
+  },
+  {
+   "ok": true,
+   "check": "truncation boundary drops the graph"
+  },
+  {
+   "ok": true,
+   "check": "no gradient crosses the explicit truncation boundary"
+  },
+  {
+   "ok": true,
+   "check": "windowing does not change the numerical state",
+   "detail": {
+    "error": 7.152557373046875e-07
+   }
+  },
+  {
+   "ok": true,
+   "check": "training forward takes the hard inference path (straight-through gradient only)",
+   "detail": {
+    "gap": 2.9802322387695312e-08
+   }
+  },
+  {
+   "ok": true,
+   "check": "the page proposal bank receives gradient through the selection without a retrieval loss"
+  },
+  {
+   "ok": true,
+   "check": "the trainer restores the caller determinism setting after each step"
+  },
+  {
+   "ok": true,
+   "check": "default: resumed training is bitwise identical to uninterrupted training",
+   "detail": {
+    "losses": [
+     5.5768210887908936,
+     5.251246452331543,
+     4.900265693664551,
+     4.57329249382019,
+     4.21105432510376,
+     3.8326269388198853
+    ],
+    "expected": [
+     5.5768210887908936,
+     5.251246452331543,
+     4.900265693664551,
+     4.57329249382019,
+     4.21105432510376,
+     3.8326269388198853
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "default: altered checkpoint rejected"
+  },
+  {
+   "ok": true,
+   "check": "full: resumed training is bitwise identical to uninterrupted training",
+   "detail": {
+    "losses": [
+     12.593959331512451,
+     12.168138980865479,
+     12.157708644866943,
+     12.102422714233398,
+     11.76192855834961,
+     11.778000831604004
+    ],
+    "expected": [
+     12.593959331512451,
+     12.168138980865479,
+     12.157708644866943,
+     12.102422714233398,
+     11.76192855834961,
+     11.778000831604004
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "full: altered checkpoint rejected"
+  },
+  {
+   "ok": true,
+   "check": "default: controlled optimization reduces the fixed-batch loss",
+   "detail": {
+    "start": 5.573736826578776,
+    "end": 0.02145400270819664
+   }
+  },
+  {
+   "ok": true,
+   "check": "default: repeated steps retain no growing graph or tensors",
+   "detail": {
+    "tensors": [
+     2566,
+     2566
+    ],
+    "rss_mb": [
+     787.5625,
+     787.5625
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "default: a trained tower seals into a working inference session"
+  },
+  {
+   "ok": true,
+   "check": "full: controlled optimization reduces the fixed-batch loss",
+   "detail": {
+    "start": 5.571409225463867,
+    "end": 0.02003045069674651
+   }
+  },
+  {
+   "ok": true,
+   "check": "full: repeated steps retain no growing graph or tensors",
+   "detail": {
+    "tensors": [
+     2880,
+     2880
+    ],
+    "rss_mb": [
+     787.62890625,
+     787.62890625
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "full: a trained tower seals into a working inference session"
+  }
+ ]
+}

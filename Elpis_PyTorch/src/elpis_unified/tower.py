@@ -195,22 +195,37 @@ class UnifiedTower(OODAModel):
         need(self.evidence is not None, 'evidence refiner not configured')
         return self.evidence.refine(h, self.core.backbone.embed.weight, archive, query, **kwargs)
 
+    # ------------------------------------------------- geometric conditioning
+    def condition(self, state, signal: torch.Tensor):
+        """Apply one bounded publication to the recurrent state (protected replacement)."""
+        state.cells = [self.geometry(state.cells[0], signal)]
+        return state
+
     # ---------------------------------------------------- differentiable forward
-    def forward(self, x, pages=None, *, profile: str = 'one', state=None, chunk: int = CHUNK):
-        """Training forward with the ``OODAModel.forward`` contract:
-        ``(logits [B,T,256], [gs_0, ls_0, gs_1, ls_1, ...], state)``.
+    def features(self, x, pages=None, *, state=None, chunk: int = CHUNK, signal=None):
+        """Orientation and optional HARP evidence for every position: ``(h, code, scores, state)``.
 
         Orientation is chunked (algebraically equal to the per-byte recurrence)
         and the HARP pages are encoded once per call, not once per position.
+        ``signal`` conditions the incoming state once, at the window boundary.
         """
         need(x.ndim == 2 and x.dtype == torch.long and x.shape[1] > 0, 'byte geometry')
         state = self.new_state(len(x)) if state is None else state
+        if signal is not None:
+            self.condition(state, signal)
         h = self.orient(x, state, chunk)
         code, scores = None, []
         if pages is not None:
             code, gs, ls = self.retrieve_sequence(h, pages)
             for t in range(x.shape[1]):
                 scores.extend((gs[:, t], ls[:, t]))
+        return h, code, scores, state
+
+    def forward(self, x, pages=None, *, profile: str = 'one', state=None, chunk: int = CHUNK, signal=None):
+        """Training forward with the ``OODAModel.forward`` contract:
+        ``(logits [B,T,256], [gs_0, ls_0, gs_1, ls_1, ...], state)``.
+        """
+        h, code, scores, state = self.features(x, pages, state=state, chunk=chunk, signal=signal)
         return self.core.read(self.latent(h, profile, code)), scores, state
 
     # ------------------------------------------------------------ optimizers
@@ -224,6 +239,14 @@ class UnifiedTower(OODAModel):
         return {'dense': dense, 'sparse': sparse}
 
     # ---------------------------------------------------------- transitions
+    def seal_inference(self):
+        """Controlled transition to frozen evaluation; captures authority for sessions and plans."""
+        self._transition()
+        self.eval()
+        self.requires_grad_(False)
+        self.authority.capture()
+        return self
+
     def move(self, device=None, dtype=None):
         """Controlled device / dtype transition (retires plans, re-captures authority)."""
         self._transition()

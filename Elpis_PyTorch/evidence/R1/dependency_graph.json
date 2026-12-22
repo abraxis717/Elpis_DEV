@@ -1,5 +1,5 @@
 {
- "modules": 100,
+ "modules": 101,
  "package_edges": {
   "elpis_unified": [
    "elpis_ooda",
@@ -134,6 +134,10 @@
    "ooda_dev.apra",
    "ooda_dev.harp",
    "ooda_dev.model"
+  ],
+  "elpis_unified.training": [
+   "elpis_unified.checkpoint",
+   "elpis_unified.config"
   ],
   "elpis_tower.architectures.dense": [
    "elpis_tower.architectures.language",
@@ -317,6 +321,9 @@
   "elpis_unified.checkpoint": [
    "elpis_ooda.checkpoint",
    "ooda_dev.checkpoint"
+  ],
+  "elpis_unified.training": [
+   "elpis_unified.tower"
   ],
   "elpis_tower.architectures.hybrid.tower": [
    "elpis_tower.training.objectives"
