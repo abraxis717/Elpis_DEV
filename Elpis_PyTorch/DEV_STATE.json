@@ -6,13 +6,14 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "R5",
+ "active_phase": "R6",
  "completed_phases": [
   "R0",
   "R1",
   "R2",
   "R3",
-  "R4"
+  "R4",
+  "R5"
  ],
  "phase_status": {
   "R0": "PASS",
@@ -20,23 +21,23 @@
   "R2": "PASS",
   "R3": "PASS",
   "R4": "PASS",
-  "R5": "IN_PROGRESS",
-  "R6": "NOT_EXECUTED",
+  "R5": "PASS",
+  "R6": "IN_PROGRESS",
   "R7": "NOT_EXECUTED",
   "R8": "NOT_EXECUTED",
   "R9": "NOT_EXECUTED"
  },
- "latest_implementation_commit": "31b9dadfabe04427304e33e38eb63678908ae7b0",
+ "latest_implementation_commit": "813b22542f6cc51a9f658c21bb0c2f8d189aa117",
  "components": {
   "HARP": "SESSION_PASS",
   "ERSA": "GRADIENT_PASS",
   "APRA": "GRADIENT_PASS",
   "DECODE": "SESSION_PASS",
   "OODA": "PASS",
-  "SOPHONTIC": "PREDECESSOR_PASS",
-  "TBCC": "REFERENCE_ONLY",
-  "TEMP": "PREDECESSOR_DIFF_PASS_AGAINST_REBUILT_POLICY_ORACLE",
-  "CHRONOS": "BLOCKED",
+  "SOPHONTIC": "SUCCESSOR_PASS",
+  "TBCC": "GEOMETRY_COUPLING_PASS",
+  "TEMP": "SUCCESSOR_PASS_WITH_NATIVE_DIFF",
+  "CHRONOS": "BLOCKED_FORECAST_SLOT_PASS",
   "EXPERT_BANK": "PREDECESSOR_PASS",
   "MOE": "NOT_YET_INTEGRATED",
   "TRAINING": "HARNESS_PASS"
@@ -64,14 +65,17 @@
   ]
  },
  "outstanding_dependencies": [
-  "W5C4D4 historical counts (scifact corpus, prefix8 weights unpublished)"
+  "W5C4D4 historical counts (scifact corpus, prefix8 weights unpublished)",
+  "live Chronos serving (chronos model, config, native source unpublished)"
  ],
  "unexecuted_tests": [
   "CUDA device placement (no GPU)"
  ],
  "limitations": {
   "numerical": [
-   "byte indices (lexical base, trigram index, resident carrier) are CPU-only by contract; CUDA path unexercised"
+   "byte indices (lexical base, trigram index, resident carrier) are CPU-only by contract; CUDA path unexercised",
+   "temporal conditioning addressed columns bounded at max(current, 4.0); long-horizon off-subspace float32 drift 2.7e-6 over 2000 steps",
+   "conditioning effects measured on untrained weights only (causal coupling, not usefulness)"
   ],
   "performance": [
    "no latency measured yet; CPU only, no GPU"
