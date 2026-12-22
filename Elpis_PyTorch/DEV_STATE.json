@@ -6,16 +6,17 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "R2",
+ "active_phase": "R3",
  "completed_phases": [
   "R0",
-  "R1"
+  "R1",
+  "R2"
  ],
  "phase_status": {
   "R0": "PASS",
   "R1": "PASS",
-  "R2": "IN_PROGRESS",
-  "R3": "NOT_EXECUTED",
+  "R2": "PASS",
+  "R3": "IN_PROGRESS",
   "R4": "NOT_EXECUTED",
   "R5": "NOT_EXECUTED",
   "R6": "NOT_EXECUTED",
@@ -23,19 +24,19 @@
   "R8": "NOT_EXECUTED",
   "R9": "NOT_EXECUTED"
  },
- "latest_implementation_commit": "5ddd33057bf03adb0ee408844b25ea5920d4b797",
+ "latest_implementation_commit": "c743298029092f513c120e272d7def534f036d9e",
  "components": {
-  "HARP": "BASELINE_ONLY",
-  "ERSA": "BASELINE_ONLY",
-  "APRA": "BASELINE_ONLY",
-  "DECODE": "BASELINE_ONLY",
+  "HARP": "OWNED_PARITY_PASS",
+  "ERSA": "OWNED_PARITY_PASS",
+  "APRA": "OWNED_PARITY_PASS",
+  "DECODE": "OWNED_PARITY_PASS",
   "OODA": "BASELINE_ONLY",
   "SOPHONTIC": "PREDECESSOR_PASS",
   "TBCC": "REFERENCE_ONLY",
   "TEMP": "PREDECESSOR_DIFF_PASS_AGAINST_REBUILT_POLICY_ORACLE",
   "CHRONOS": "BLOCKED",
   "EXPERT_BANK": "PREDECESSOR_PASS",
-  "MOE": "BASELINE_ONLY",
+  "MOE": "NOT_YET_INTEGRATED",
   "TRAINING": "BASELINE_ONLY"
  },
  "predecessor_baseline": {
@@ -70,10 +71,7 @@
   "OODA/CHECKPOINTS.json is absent from OODA/ (present only in UCB/dependencies/)"
  ],
  "unexecuted_tests": [
-  "UCB DEPENDENCY_CLOSURE/W5C4D4_R2/BACKBONE/ARMS (prefix8.pt)",
-  "UCB W5C4D4_R1 (sealed /mnt/primesauce workspace)",
-  "UCB CHRONOS_QUAL (Chronos3 tree, CPY runtime)",
-  "suites for R2-R9 (not yet written)"
+  "CUDA device placement (no GPU)"
  ],
  "limitations": {
   "numerical": [
