@@ -12,6 +12,10 @@ Differentiable contract
   inference state  sessions, resident context and temporal records are never trained
   accounting       counters and diagnostics never enter the loss
 
+Ablations (``TrainingConfig.disable`` while training, ``evaluate(disable=...)`` for
+measurement) remove one component's contribution from the shared computation; see
+``ABLATIONS``.
+
 Frozen by policy (explicit, never implicit): the lineage's auxiliary modules
 (``core.correction`` unless joint training, ``backbone.writer``,
 ``backbone.qatt``), parameters this path cannot reach (evidence head
@@ -23,6 +27,8 @@ from __future__ import annotations
 import contextlib
 import dataclasses
 import math
+import os
+import resource
 
 import torch
 from torch.nn import functional as F
@@ -31,6 +37,18 @@ from .checkpoint import cpu_state, state_digest
 from .config import TowerConfig
 
 SCHEMA = 'elpis-unified-trainer/1'
+
+# Component ablations understood by the trainer (training and evaluation share one computation).
+ABLATIONS = {
+    'experts': 'every expert site disabled',
+    'retrieval': 'no HARP candidate pages',
+    'temporal': 'no conditioning signal',
+    'geometry_code': 'learned conditioning code zeroed (radial gain only)',
+    'retention': 'recurrent state reset at every truncation window',
+    'refinement': 'evidence targets answered by the byte path, without evidence hops',
+    'hops': 'evidence recurrence limited to one hop',
+    'apra': 'APRA residual removed (orientation decoded directly)',
+}
 
 FROZEN_POLICY = (
     ('core.correction.', 'lineage: frozen unless joint (fixed-profile) training'),
@@ -62,6 +80,12 @@ class TrainingConfig:
     chunk: int = 64
     deterministic: bool = True   # CPU indexing-backward accumulation is otherwise order dependent
     only: tuple = ()             # when set, train only parameters under these prefixes (frozen base)
+    disable: tuple = ()          # component ablations applied while training (see ABLATIONS)
+
+    def __post_init__(self):
+        object.__setattr__(self, 'only', tuple(self.only))
+        object.__setattr__(self, 'disable', tuple(self.disable))
+        need(set(self.disable) <= set(ABLATIONS), f'unknown ablation; known: {sorted(ABLATIONS)}')
 
 
 @dataclasses.dataclass
@@ -96,6 +120,8 @@ def trainability(name: str, config: TrainingConfig) -> str | None:
     """Reason ``name`` is frozen, or None when it is trainable."""
     if config.only and not any(name.startswith(prefix) for prefix in config.only):
         return 'outside the selected substrate (TrainingConfig.only)'
+    if name == 'geometry.code' and 'geometry_code' in config.disable:
+        return 'conditioning code ablated'
     for prefix, reason in FROZEN_POLICY:
         if name == prefix or (prefix.endswith('.') and name.startswith(prefix)):
             if prefix == 'core.correction.' and config.train_correction:
@@ -125,6 +151,36 @@ def deterministic_algorithms(enabled: bool):
         yield
     finally:
         torch.use_deterministic_algorithms(previous, warn_only=warn_only)
+
+
+@contextlib.contextmanager
+def ablated(tower, disable):
+    """Apply the module-level ablations (experts, conditioning code) and restore them."""
+    experts = getattr(tower, 'experts', None)
+    code = tower.geometry.code
+    previous = None if experts is None else experts.disabled
+    saved = None
+    try:
+        if 'experts' in disable and experts is not None:
+            experts.disabled = set(experts.norms)
+        if 'geometry_code' in disable and code is not None:
+            saved = code.detach().clone()
+            with torch.no_grad():
+                code.zero_()
+        yield
+    finally:
+        if experts is not None:
+            experts.disabled = previous
+        if saved is not None:
+            with torch.no_grad():
+                code.copy_(saved)
+
+
+def process_memory() -> dict:
+    """Current and peak resident set of this process (Linux), in bytes."""
+    with open('/proc/self/statm') as f:
+        current = int(f.read().split()[1]) * os.sysconf('SC_PAGE_SIZE')
+    return {'rss_bytes': current, 'peak_rss_bytes': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024}
 
 
 def detach_state(state):
@@ -170,17 +226,20 @@ class Trainer:
     def _latents(self, h, code, profile):
         return self.tower.emit(self.tower.latent(h, profile, code))
 
-    def _window(self, batch: Batch, state, i: int, j: int, total: int, metrics: dict):
+    def _window(self, batch: Batch, state, i: int, j: int, total: int, metrics: dict, disable: frozenset):
         cfg, tower = self.config, self.tower
-        h, code, _, state = tower.features(batch.x[:, i:j], batch.pages, state=state, chunk=cfg.chunk,
-                                           signal=batch.signal)
+        if 'retention' in disable:
+            state = tower.new_state(len(batch.x))
+        h, code, _, state = tower.features(batch.x[:, i:j], None if 'retrieval' in disable else batch.pages,
+                                           state=state, chunk=cfg.chunk,
+                                           signal=None if 'temporal' in disable else batch.signal)
         y = batch.y[:, i:j]
         mask = torch.ones_like(y, dtype=torch.bool) if batch.mask is None else batch.mask[:, i:j]
         profiles = ('one', 'fixed') if cfg.train_correction else ('one',)
         loss = h.new_zeros(())
         if mask.any():
             for profile in profiles:
-                logits = self._latents(h, code, profile)
+                logits = tower.emit(h) if 'apra' in disable else self._latents(h, code, profile)
                 ce = F.cross_entropy(logits[mask], y[mask], reduction='sum')
                 loss = loss + ce / (total * len(profiles))
                 if profile == 'one':
@@ -190,15 +249,20 @@ class Trainer:
         targets = [t for t in batch.evidence if i <= t.position < j]
         for t in targets:
             latent = h[t.row, t.position - i:t.position - i + 1]
-            z, trace = tower.evidence_refine(latent, t.archive, t.query)
-            logits = tower.emit(tower.finish(latent, z))
+            if 'refinement' in disable:
+                at = None if code is None else code[t.row, t.position - i:t.position - i + 1]
+                logits = self._latents(latent, at, 'one')
+                trace = None
+            else:
+                z, trace = tower.evidence_refine(latent, t.archive, t.query, hops=1 if 'hops' in disable else None)
+                logits = tower.emit(tower.finish(latent, z))
             answer = batch.y[t.row, t.position:t.position + 1]
             ce = F.cross_entropy(logits, answer)
             loss = loss + cfg.evidence_weight * ce / len(batch.evidence)
             metrics['evidence_ce_sum'] += float(ce.detach())
             metrics['evidence_correct'] += int(logits.argmax(-1) == answer)
             metrics['evidence_targets'] += 1
-            if t.gold_page is not None:
+            if t.gold_page is not None and trace is not None:
                 metrics['path_hits'] += int(t.gold_page * 32 in trace['path'])
                 metrics['gold_targets'] += 1
                 steps = trace['steps']
@@ -209,14 +273,14 @@ class Trainer:
                     metrics['retrieval_targets'] += 1
         return loss, state
 
-    def _run(self, batch: Batch, scale: float | None, metrics: dict):
+    def _run(self, batch: Batch, scale: float | None, metrics: dict, disable: frozenset = frozenset()):
         batch.validate()
         length = batch.x.shape[1]
         total = int(batch.mask.sum()) if batch.mask is not None else batch.x.numel()
         state = self.tower.new_state(len(batch.x))
         for i in range(0, length, self.config.tbptt):
             j = min(i + self.config.tbptt, length)
-            loss, state = self._window(batch, state, i, j, total, metrics)
+            loss, state = self._window(batch, state, i, j, total, metrics, disable)
             if scale is not None and loss.requires_grad:
                 (loss * scale).backward()
             metrics['loss'] += float(loss.detach()) * (scale if scale is not None else 1.0)
@@ -250,9 +314,10 @@ class Trainer:
         if self.sparse is not None:
             self.sparse.zero_grad(set_to_none=True)
         metrics = self._new_metrics()
-        with deterministic_algorithms(self.config.deterministic):
+        disable = frozenset(self.config.disable)
+        with deterministic_algorithms(self.config.deterministic), ablated(self.tower, disable):
             for batch in batches:
-                self._run(batch, 1.0 / len(batches), metrics)
+                self._run(batch, 1.0 / len(batches), metrics, disable)
         return self._summary(metrics)
 
     def step(self, batches) -> dict:
@@ -269,12 +334,27 @@ class Trainer:
         return report
 
     @torch.no_grad()
-    def evaluate(self, batches) -> dict:
+    def evaluate(self, batches, disable=()) -> dict:
+        """Held-out measurement; ``disable`` adds ablations to the training configuration's."""
+        need(set(disable) <= set(ABLATIONS), f'unknown ablation; known: {sorted(ABLATIONS)}')
+        disable = frozenset(self.config.disable) | frozenset(disable)
         metrics = self._new_metrics()
-        for batch in batches:
-            self._run(batch, None, metrics)
+        with ablated(self.tower, disable):
+            for batch in batches:
+                self._run(batch, None, metrics, disable)
         metrics['loss'] /= max(len(batches), 1)
         return self._summary(metrics)
+
+    def memory_report(self) -> dict:
+        """Process memory plus the bytes held by parameters and optimizer state."""
+        optimizer = 0
+        for opt in (self.dense, self.sparse):
+            if opt is None:
+                continue
+            for state in opt.state.values():
+                optimizer += sum(v.numel() * v.element_size() for v in state.values() if torch.is_tensor(v))
+        return {**process_memory(), 'optimizer_state_bytes': optimizer,
+                'parameter_bytes': sum(p.numel() * p.element_size() for p in self.tower.parameters())}
 
     def gradient_report(self) -> dict:
         """Gradient norm per trainable parameter (None when absent)."""
