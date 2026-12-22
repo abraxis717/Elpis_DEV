@@ -6,14 +6,15 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "R6",
+ "active_phase": "R7",
  "completed_phases": [
   "R0",
   "R1",
   "R2",
   "R3",
   "R4",
-  "R5"
+  "R5",
+  "R6"
  ],
  "phase_status": {
   "R0": "PASS",
@@ -22,12 +23,12 @@
   "R3": "PASS",
   "R4": "PASS",
   "R5": "PASS",
-  "R6": "IN_PROGRESS",
-  "R7": "NOT_EXECUTED",
+  "R6": "PARTIAL",
+  "R7": "IN_PROGRESS",
   "R8": "NOT_EXECUTED",
   "R9": "NOT_EXECUTED"
  },
- "latest_implementation_commit": "813b22542f6cc51a9f658c21bb0c2f8d189aa117",
+ "latest_implementation_commit": "64c54e1deab37a0fb4b64737afbef7e7a2139de7",
  "components": {
   "HARP": "SESSION_PASS",
   "ERSA": "GRADIENT_PASS",
@@ -38,8 +39,8 @@
   "TBCC": "GEOMETRY_COUPLING_PASS",
   "TEMP": "SUCCESSOR_PASS_WITH_NATIVE_DIFF",
   "CHRONOS": "BLOCKED_FORECAST_SLOT_PASS",
-  "EXPERT_BANK": "PREDECESSOR_PASS",
-  "MOE": "NOT_YET_INTEGRATED",
+  "EXPERT_BANK": "SHARED_SUBSTRATE_PASS",
+  "MOE": "PARTIAL_SUBSTRATE_INTEGRATED_CONTRIBUTION_GATE_FAILED",
   "TRAINING": "HARNESS_PASS"
  },
  "predecessor_baseline": {
@@ -75,7 +76,9 @@
   "numerical": [
    "byte indices (lexical base, trigram index, resident carrier) are CPU-only by contract; CUDA path unexercised",
    "temporal conditioning addressed columns bounded at max(current, 4.0); long-horizon off-subspace float32 drift 2.7e-6 over 2000 steps",
-   "conditioning effects measured on untrained weights only (causal coupling, not usefulness)"
+   "conditioning effects measured on untrained weights only (causal coupling, not usefulness)",
+   "Expert contribution on a frozen base is below the predeclared 5% in 3 of 4 synthetic cells; it grows with the residual cap and step budget (evidence/R6).",
+   "On near-constant inputs the observe expert site routes every row to the same experts."
   ],
   "performance": [
    "no latency measured yet; CPU only, no GPU"
