@@ -1,0 +1,25 @@
+# R6 SEND BACK
+
+- PHASE: R6 learnable substrates and expert integration
+- STATUS: PARTIAL. Ownership, routing, neutrality, bounds and accounting pass; the predeclared expert-contribution gate failed in 3 of 4 task/seed cells. CPU, synthetic fixtures: mechanism and optimization evidence only
+- SOURCE_CONSERVATION: PASS; no predecessor file modified
+- CHANGED_FILES: src/elpis_unified/{experts.py (new), tower.py, session.py, config.py, evidence.py, geometry.py, training.py, __init__.py}, qualification/suites/q6_experts.py (new), tools/probe_expert_budget.py (new)
+- QUALIFICATION_GATES: `q6_experts.json` 37/40; full run 284/287, 9 blocked (all q0-q5 and predecessor checks pass on commit 578fad3)
+- PASS_COUNT / FAIL_COUNT: 37 / 3
+- BLOCKERS: none specific to R6
+- PARAMETER_COUNT: substrate 198,400 (shared bank 196,608, router 1,024, six site norms 768), active per row 50,304; full tower 1,257,083 without experts, 1,455,483 with them. TRAINABLE: the unified trainer trains all 198,400
+- SITES: observe, orient, decide (also inside every APRA evidence hop), cross (APRA latent conditioned on h), geometry (addressed column, committed by protected replacement), decode. One Tower-owned PackedBank, state-conditioned top-2 (hybrid optional); no cross-site synchronization
+- NEUTRAL_PATH: a fresh substrate is bit-exact with the baseline in the training forward and in direct, refined and recurrent sessions; disabling every site restores the base outputs; active experts bypass the traced plan
+- ROUTING: matches an independent top-2 reference; selection is state-conditioned and reproducible; only selected experts receive gradient
+- BOUND: residual RMS <= 0.125 x target RMS at every site, also with large weights
+- CONTRIBUTION (frozen base 80 steps, experts 120 steps; relative held-out byte-CE gain; every ablation restores the base loss exactly):
+  - smallsum seed 40001: best single site (cross) +2.3%, all sites +4.3% (gate FAIL)
+  - smallsum seed 7: orient +31.9%, all +65.0% (gate PASS)
+  - delay4 seed 40001: cross +1.3%, all +2.6% (gate FAIL)
+  - delay4 seed 7: cross +1.9%, all +4.3% (gate FAIL)
+  - "all" runs the bank once per site (7,728 expert rows on held-out data against 1,536 for a single site): not execution-matched
+- POST_HOC (not a gate, `post_hoc_budget_probe.json`): gain rises with both cap and steps; smallsum 40001 reaches +11.5% and delay4 40001 +4.3% at cap 1.0 with 360 steps. The default cap stays at the lineage value 0.125
+- NEGATIVE_RESULTS: observe and geometry gain 0.0-0.2% (their inputs carry no target information on these fixtures); decide and decode are one computation here; hybrid routing is not better than top-2; on the sampled batch the observe site routed every row to the same 2 of 8 experts (near-constant retrieval codes); predecessor L1/L2 negative results reproduce exactly (1.5549 to 1.6391, 1.4040 to 1.4980)
+- LATENCY_METRICS: NOT_MEASURED (R8)
+- COMMIT_SHA: implementation 578fad3; see DEV_STATE.json
+- NEXT_PHASE: R7 controlled training and component utilization, with fixtures that put task information behind each interface

@@ -26,7 +26,8 @@
    "max_gain": 0.125,
    "temporal_code": true,
    "bound": 4.0
-  }
+  },
+  "experts": null
  },
  "total_parameters": 1257083,
  "trainable_parameters": 1257082,
@@ -993,7 +994,7 @@
   },
   {
    "path": "evidence.interpretation",
-   "type": "elpis_tower.components.apra.Interpretation",
+   "type": "elpis_unified.evidence.HopInterpretation",
    "component": "APRA evidence recurrence",
    "role": "HQR hops over exact resident bytes with learned address proposals",
    "parameters": 256,
