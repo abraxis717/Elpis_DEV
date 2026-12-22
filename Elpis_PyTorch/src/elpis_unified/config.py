@@ -44,10 +44,13 @@ class GeometryConfig:
     query: str = "ELPIS-TOWER-GEOMETRY-v1"
     max_gain: float = 0.125          # |gain| on the addressed subspace
     temporal_code: bool = True       # learned per-head code, zero initialised
+    bound: float = 4.0               # conditioning never raises an addressed column's norm above max(current, bound)
 
     def __post_init__(self):
         if not 0.0 <= self.max_gain <= 1.0:
             raise ValueError("max_gain must lie in [0, 1]")
+        if not 0.0 < self.bound < float("inf"):
+            raise ValueError("bound must be positive and finite")
 
 
 @dataclass(frozen=True)

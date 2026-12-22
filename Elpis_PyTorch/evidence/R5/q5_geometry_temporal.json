@@ -1,0 +1,520 @@
+{
+ "suite": "q5_geometry_temporal",
+ "phase": "R5",
+ "result": "PASS_WITH_BLOCKED_GATES",
+ "utc": "2026-12-22T22:53:42+00:00",
+ "seed": 40001,
+ "checks_total": 71,
+ "checks_passed": 71,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [
+  {
+   "gate": "chronos_live_serving",
+   "status": "BLOCKED",
+   "reason": "MissingAsset: missing external asset 'chronos.model' (Chronos3-tiny forecaster weights), sha256 cb2bcc4c3fdd82bf1a76c19f1265c2eea42eb0639f010239e5f35bd9417ed582.\nNeeded for: numerical_parity, full_qualification. Tried:\n  /home/user/elpis_dev/models/Chronos3/chronos-3-tiny/model.safetensors\n  /home/user/elpis_dev/Elpis_PyTorch/UCB/dependencies/models/Chronos3/chronos-3-tiny/model.safetensors\nSet ELPIS_ROOT to a directory holding 'models/Chronos3/chronos-3-tiny/model.safetensors'. Fresh initialization does not need it, but is not checkpoint parity."
+  }
+ ],
+ "metrics": {
+  "conserved_suite_checks": {
+   "SOPHONTIC_OPS_QUAL": 67,
+   "SOPHONTIC_RETENTION_QUAL": 33,
+   "TYPED_STATE_QUAL": 37,
+   "TEMP_DIFF_QUAL": 24,
+   "TEMP_EXT_DIFF_QUAL": 1599
+  },
+  "geometry": {
+   "per_step_off_subspace_max": 3.5762786865234375e-07,
+   "drift_2000_steps": 2.682209014892578e-06,
+   "addressed_norm_start": 1.01802396774292,
+   "addressed_norm_peak": 4.000001907348633,
+   "bound": 4.0
+  },
+  "nonblocking": {
+   "stalled_32_bytes_s": 0.1315,
+   "control_32_bytes_s": 0.1369,
+   "submit_8_samples_s": 8.7e-05
+  },
+  "interventions": {
+   "40001": {
+    "disabled": {
+     "publications_consumed": 0,
+     "max_abs_logit_delta": 0.0,
+     "argmax_changes": 0,
+     "addressed_state_delta": 0.0
+    },
+    "neutral": {
+     "publications_consumed": 12,
+     "max_abs_logit_delta": 0.0,
+     "argmax_changes": 0,
+     "addressed_state_delta": 0.0
+    },
+    "frozen": {
+     "publications_consumed": 12,
+     "max_abs_logit_delta": 0.01122584193944931,
+     "argmax_changes": 0,
+     "addressed_state_delta": 0.046934571117162704
+    },
+    "active": {
+     "publications_consumed": 12,
+     "max_abs_logit_delta": 0.02056821994483471,
+     "argmax_changes": 0,
+     "addressed_state_delta": 0.09486348927021027
+    },
+    "perturbed": {
+     "publications_consumed": 12,
+     "max_abs_logit_delta": 0.020048445090651512,
+     "argmax_changes": 0,
+     "addressed_state_delta": 0.0832611620426178
+    },
+    "active_code": {
+     "publications_consumed": 12,
+     "max_abs_logit_delta": 0.28355643153190613,
+     "argmax_changes": 10,
+     "addressed_state_delta": 1.2470664978027344
+    }
+   },
+   "7": {
+    "disabled": {
+     "publications_consumed": 0,
+     "max_abs_logit_delta": 0.0,
+     "argmax_changes": 0,
+     "addressed_state_delta": 0.0
+    },
+    "neutral": {
+     "publications_consumed": 12,
+     "max_abs_logit_delta": 0.0,
+     "argmax_changes": 0,
+     "addressed_state_delta": 0.0
+    },
+    "frozen": {
+     "publications_consumed": 12,
+     "max_abs_logit_delta": 0.013016700744628906,
+     "argmax_changes": 1,
+     "addressed_state_delta": 0.05321091040968895
+    },
+    "active": {
+     "publications_consumed": 12,
+     "max_abs_logit_delta": 0.026831842958927155,
+     "argmax_changes": 0,
+     "addressed_state_delta": 0.10621056705713272
+    },
+    "perturbed": {
+     "publications_consumed": 12,
+     "max_abs_logit_delta": 0.025555595755577087,
+     "argmax_changes": 2,
+     "addressed_state_delta": 0.09442634880542755
+    },
+    "active_code": {
+     "publications_consumed": 12,
+     "max_abs_logit_delta": 0.2992294728755951,
+     "argmax_changes": 5,
+     "addressed_state_delta": 1.3808612823486328
+    }
+   },
+   "11": {
+    "disabled": {
+     "publications_consumed": 0,
+     "max_abs_logit_delta": 0.0,
+     "argmax_changes": 0,
+     "addressed_state_delta": 0.0
+    },
+    "neutral": {
+     "publications_consumed": 12,
+     "max_abs_logit_delta": 0.0,
+     "argmax_changes": 0,
+     "addressed_state_delta": 0.0
+    },
+    "frozen": {
+     "publications_consumed": 12,
+     "max_abs_logit_delta": 0.012066621333360672,
+     "argmax_changes": 1,
+     "addressed_state_delta": 0.030989641323685646
+    },
+    "active": {
+     "publications_consumed": 12,
+     "max_abs_logit_delta": 0.021603047847747803,
+     "argmax_changes": 1,
+     "addressed_state_delta": 0.06235571950674057
+    },
+    "perturbed": {
+     "publications_consumed": 12,
+     "max_abs_logit_delta": 0.020777389407157898,
+     "argmax_changes": 1,
+     "addressed_state_delta": 0.05377158895134926
+    },
+    "active_code": {
+     "publications_consumed": 12,
+     "max_abs_logit_delta": 0.33171701431274414,
+     "argmax_changes": 8,
+     "addressed_state_delta": 1.1209847927093506
+    }
+   }
+  },
+  "forecast_slot": {
+   "mean_abs_error_6_ahead": {
+    "none": 0.0688107866901967,
+    "oracle": 0.015442974100514026,
+    "biased": 0.06925946766599536
+   },
+   "chronos_utility_recorded": {
+    "periodic": 0.606,
+    "modulated": 1.144,
+    "ar": -0.119,
+    "regime_shift": -0.097
+   }
+  }
+ },
+ "notes": [
+  "The predecessor TempPolicy validates with assert statements (stripped under -O); the successor raises TemporalError with identical arithmetic.",
+  "Untrained weights: intervention effects show causal coupling of the path, not usefulness. Trained contribution is assessed in R7.",
+  "Forecast-slot errors use synthetic forecasters: a mechanism check, not Chronos utility. Recorded Chronos utility (periodic/modulated positive, AR/regime-shift negative) is preserved unchanged."
+ ],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "fa456ebde1ba86e1907de40599fd2a5697189ac3",
+  "dirty": true
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "normalize_direction is bit-exact"
+  },
+  {
+   "ok": true,
+   "check": "address_key is bit-exact for every query"
+  },
+  {
+   "ok": true,
+   "check": "orthogonal_keys is bit-exact"
+  },
+  {
+   "ok": true,
+   "check": "derived_address is bit-exact"
+  },
+  {
+   "ok": true,
+   "check": "project and protected_replace are bit-exact on axis 2"
+  },
+  {
+   "ok": true,
+   "check": "project and protected_replace are bit-exact on axis 3"
+  },
+  {
+   "ok": true,
+   "check": "possible_mask is exact for every tree and mask pair"
+  },
+  {
+   "ok": true,
+   "check": "the truth-functional tree table is identical"
+  },
+  {
+   "ok": true,
+   "check": "conserved SOPHONTIC_OPS_QUAL passes unmodified against the successor",
+   "detail": {
+    "returncode": 0,
+    "tail": "R(A,B),AND(A,B))] mask=[3, 3]\n  [PASS] possible_mask[XNOR = IMPLIES(XOR(A,B),AND(A,B))] mask=[1, 2]\n  [PASS] possible_mask[XNOR = IMPLIES(XOR(A,B),AND(A,B))] mask=[2, 2]\n  [PASS] possible_mask[XNOR = IMPLIES(XOR(A,B),AND(A,B))] mask=[3, 1]\n  [PASS] possible_mask[XNOR = IMPLIES(XOR(A,B),AND(A,B))] mask=[2, 3]\n\nSOPHONTIC OPS QUALIFICATION PASS (67 checks)\nSUCCESSOR replaced=[] predecessor_loaded=[]\n"
+   }
+  },
+  {
+   "ok": true,
+   "check": "conserved SOPHONTIC_RETENTION_QUAL passes unmodified against the successor",
+   "detail": {
+    "returncode": 0,
+    "tail": "1e-05)\n[PASS] long-horizon retention holds across 24 transitions (worst err 8.85e-06)\n[PASS] key-parallel component changes under replacement (state is not frozen)\n[PASS] malformed cell geometry rejected -> ValueError('project geometry')\n[PASS] degenerate key pair rejected -> ValueError('')\n\nSOPHONTIC RETENTION QUALIFICATION PASS (33 checks, 0 failures)\nSUCCESSOR replaced=[] predecessor_loaded=[]\n"
+   }
+  },
+  {
+   "ok": true,
+   "check": "conserved TYPED_STATE_QUAL passes unmodified against the successor",
+   "detail": {
+    "returncode": 0,
+    "tail": "] policy complete() set has_q\n[PASS] stage_forecast on non-fresh window rejected -> StateAdmissibilityError('fresh')\n[PASS] bad quantile ordering rejected -> StateAdmissibilityError('lo<=mid<=hi')\n[PASS] reset yields zero-transition state\n[PASS] reset yields tick=-1\n[PASS] reset state is admissible\n\nTYPED STATE QUALIFICATION PASS (37 checks, 0 failures)\nSUCCESSOR replaced=[] predecessor_loaded=[]\n"
+   }
+  },
+  {
+   "ok": true,
+   "check": "conserved TEMP_DIFF_QUAL passes unmodified against the successor",
+   "detail": {
+    "returncode": 0,
+    "tail": "TEMP differential qualification PASS (native == shadow == torch)\nticks=24 state_checks=24 fallback=1 lineage=24\nmax_pred_error : 3.477e-09\nmax_raw_error  : 0.000e+00\nmax_loss_error : 1.784e-08\nmax_scale_error: 7.839e-09\nmax_pub_delta  : 0.0\nSUCCESSOR replaced=[] predecessor_loaded=[]\n"
+   }
+  },
+  {
+   "ok": true,
+   "check": "conserved TEMP_EXT_DIFF_QUAL passes unmodified against the successor",
+   "detail": {
+    "returncode": 0,
+    "tail": "eated publication transition re-establishes freshness\n[PASS] fail-closed rejection fires (survives optimized Python execution)\n[PASS] interpreter debug mode = True (need() independent of it)\n\nTEMP EXTENDED DIFFERENTIAL QUALIFICATION PASS (1599 checks, 0 failures)\nhorizon=120 max_pred=3.694e-09 max_loss=2.688e-08 max_scale=7.839e-09 max_pub=0 matured=113\nSUCCESSOR replaced=[] predecessor_loaded=[]\n"
+   }
+  },
+  {
+   "ok": true,
+   "check": "conditioning key is unit per head with zero reserved columns"
+  },
+  {
+   "ok": true,
+   "check": "signal 0 is an exact identity (zero code)"
+  },
+  {
+   "ok": true,
+   "check": "signal 0 is an exact identity (nonzero code)"
+  },
+  {
+   "ok": true,
+   "check": "reserved columns are bit-exact over 2000 steps"
+  },
+  {
+   "ok": true,
+   "check": "each transition changes only the addressed subspace (rank one along the key)",
+   "detail": {
+    "max_off_component": 3.5762786865234375e-07
+   }
+  },
+  {
+   "ok": true,
+   "check": "long-horizon off-subspace drift stays within 1e-4",
+   "detail": {
+    "drift": 2.682209014892578e-06
+   }
+  },
+  {
+   "ok": true,
+   "check": "repeated conditioning cannot accumulate past the bound",
+   "detail": {
+    "peak": 4.000001907348633,
+    "start": 1.01802396774292,
+    "bound": 4.0
+   }
+  },
+  {
+   "ok": true,
+   "check": "finite nonzero gradient to code and state (zero state)"
+  },
+  {
+   "ok": true,
+   "check": "finite nonzero gradient to code and state (nonzero state)"
+  },
+  {
+   "ok": true,
+   "check": "signal out of range is rejected"
+  },
+  {
+   "ok": true,
+   "check": "signal non-finite is rejected"
+  },
+  {
+   "ok": true,
+   "check": "signal wrong batch size is rejected"
+  },
+  {
+   "ok": true,
+   "check": "protected carrier and reserved columns survive 32 condition+encode cycles bit-exactly"
+  },
+  {
+   "ok": true,
+   "check": "220-tick typed cycle with rejections and revisions is bit-exact to the predecessor"
+  },
+  {
+   "ok": true,
+   "check": "64-tick start/complete/predict/finalize with forecasts is bit-exact"
+  },
+  {
+   "ok": true,
+   "check": "non-finite history is rejected"
+  },
+  {
+   "ok": true,
+   "check": "non-consecutive tick is rejected"
+  },
+  {
+   "ok": true,
+   "check": "rejection survives python -O",
+   "detail": {
+    "stderr": ""
+   }
+  },
+  {
+   "ok": true,
+   "check": "no publication before 512 samples (warmup is neutral)"
+  },
+  {
+   "ok": true,
+   "check": "the 512th sample publishes"
+  },
+  {
+   "ok": true,
+   "check": "a channel without publications is bit-exactly neutral"
+  },
+  {
+   "ok": true,
+   "check": "one publication is consumed exactly once across many bytes"
+  },
+  {
+   "ok": true,
+   "check": "many publications between bytes: only the latest is consumed"
+  },
+  {
+   "ok": true,
+   "check": "generated bytes never advance the temporal clock"
+  },
+  {
+   "ok": true,
+   "check": "a source revision invalidates publications"
+  },
+  {
+   "ok": true,
+   "check": "the next sample publishes again"
+  },
+  {
+   "ok": true,
+   "check": "a publication expires once ttl newer samples have arrived"
+  },
+  {
+   "ok": true,
+   "check": "a wall-clock deadline expires a publication"
+  },
+  {
+   "ok": true,
+   "check": "a rejected observation publishes nothing"
+  },
+  {
+   "ok": true,
+   "check": "a policy fault yields no publication and is counted"
+  },
+  {
+   "ok": true,
+   "check": "the volatile policy restarts after a fault"
+  },
+  {
+   "ok": true,
+   "check": "a failing forecaster only removes the forecast"
+  },
+  {
+   "ok": true,
+   "check": "all bytes completed while the forecaster was stalled"
+  },
+  {
+   "ok": true,
+   "check": "the last valid publication was consumed once; the backlog then expired it"
+  },
+  {
+   "ok": true,
+   "check": "submitting samples never waits for the stalled lane",
+   "detail": {
+    "seconds": 8.690799995747511e-05
+   }
+  },
+  {
+   "ok": true,
+   "check": "the lane catches up after release and publishes the latest sample"
+  },
+  {
+   "ok": true,
+   "check": "a full queue drops the sample and revises the source (gap)"
+  },
+  {
+   "ok": true,
+   "check": "seed 40001: temporal runs mutate no parameter or buffer"
+  },
+  {
+   "ok": true,
+   "check": "seed 40001: neutral conditioning (12 admissible transitions) has exactly zero effect"
+  },
+  {
+   "ok": true,
+   "check": "seed 40001: active conditioning changes state and logits (causal contribution)"
+  },
+  {
+   "ok": true,
+   "check": "seed 40001: frozen, perturbed and coded conditioning each differ from active"
+  },
+  {
+   "ok": true,
+   "check": "seed 40001: reserved columns identical across every arm"
+  },
+  {
+   "ok": true,
+   "check": "seed 7: temporal runs mutate no parameter or buffer"
+  },
+  {
+   "ok": true,
+   "check": "seed 7: neutral conditioning (12 admissible transitions) has exactly zero effect"
+  },
+  {
+   "ok": true,
+   "check": "seed 7: active conditioning changes state and logits (causal contribution)"
+  },
+  {
+   "ok": true,
+   "check": "seed 7: frozen, perturbed and coded conditioning each differ from active"
+  },
+  {
+   "ok": true,
+   "check": "seed 7: reserved columns identical across every arm"
+  },
+  {
+   "ok": true,
+   "check": "seed 11: temporal runs mutate no parameter or buffer"
+  },
+  {
+   "ok": true,
+   "check": "seed 11: neutral conditioning (12 admissible transitions) has exactly zero effect"
+  },
+  {
+   "ok": true,
+   "check": "seed 11: active conditioning changes state and logits (causal contribution)"
+  },
+  {
+   "ok": true,
+   "check": "seed 11: frozen, perturbed and coded conditioning each differ from active"
+  },
+  {
+   "ok": true,
+   "check": "seed 11: reserved columns identical across every arm"
+  },
+  {
+   "ok": true,
+   "check": "a useful synthetic forecast lowers the published error",
+   "detail": {
+    "none": 0.0688107866901967,
+    "oracle": 0.015442974100514026,
+    "biased": 0.06925946766599536
+   }
+  },
+  {
+   "ok": true,
+   "check": "the loss-weighted policy suppresses a harmful synthetic forecast (< 10% penalty)",
+   "detail": {
+    "none": 0.0688107866901967,
+    "oracle": 0.015442974100514026,
+    "biased": 0.06925946766599536
+   }
+  },
+  {
+   "ok": true,
+   "check": "a typed carrier re-enters protected storage bit-exactly under conditioning"
+  },
+  {
+   "ok": true,
+   "check": "the carrier survives a conditioned commitment bit-exactly"
+  },
+  {
+   "ok": true,
+   "check": "typed snapshot reflects the live session"
+  },
+  {
+   "ok": true,
+   "check": "a non-finite hidden reference is rejected"
+  }
+ ]
+}

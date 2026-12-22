@@ -1,0 +1,21 @@
+# R5 SEND BACK
+
+- PHASE: R5 Sophontic geometry and temporal coupling
+- STATUS: PASS with 1 blocked gate (live Chronos serving); CPU, synthetic inputs: mechanism qualification only
+- SOURCE_CONSERVATION: PASS; no predecessor file modified
+- CHANGED_FILES: src/elpis_unified/{temporal.py, state.py (new), geometry.py, config.py, session.py}, qualification/{successor_boot.py, suites/q5_geometry_temporal.py} (new)
+- QUALIFICATION_GATES: `q5_geometry_temporal.json` 71/71, 1 blocked; full run 247/247, 9 blocked
+- PASS_COUNT / FAIL_COUNT: 71 / 0
+- BLOCKERS: chronos.model, chronos.config, chronos.native_payload and the unpublished Chronos native source (no live forecaster)
+- PARAMETER_COUNT / TRAINABLE: unchanged from R4 (geometry code is 128 parameters, zero-initialised)
+- OPERATORS: bit-exact against `UCB/src/geometry/sophontic_ops.py`; the conserved SOPHONTIC_OPS, SOPHONTIC_RETENTION, TYPED_STATE, TEMP_DIFF and TEMP_EXT_DIFF suites pass unmodified against the successor modules (native TEMP oracle rebuilt from pinned source)
+- CONDITIONING: protected replacement of the ERSA state along a query-derived key; reserved columns bit-exact; a typed carrier written under conditioning survives commitment bit-exactly
+- DEFECT_FIXED: the unbounded proposal (R2 design) grew the addressed column to about 1e10 after 200 publications; the proposal is now radially bounded (never past max(current, 4.0)). The bound shapes the proposal only; the commit is still S' = S + P_k(S_hat - S)
+- TEMPORAL: exogenous-sample clock only; publication expiry counts samples that have arrived (a backlog cannot keep a publication fresh), source revisions, optional wall deadline; no publication is bit-exactly neutral; each publication consumed at most once at a commit/ingress boundary; policy faults fail closed and restart
+- NONBLOCKING: 32 bytes completed while the forecaster was stalled; submit of 8 samples never waited
+- INTERVENTIONS (untrained weights, 3 seeds, max |logit delta| against disabled): neutral 0; frozen 0.011-0.013; active 0.021-0.027 (0-1 argmax changes); perturbed 0.020-0.026; active with a unit code 0.28-0.33 (5-10 argmax changes). Causal coupling of the path, not usefulness
+- FORECAST_SLOT (synthetic forecasters): 6-ahead MAE none 0.0688, oracle 0.0154, biased 0.0693. Recorded Chronos utility preserved: periodic +0.606, modulated +1.144, AR -0.119, regime-shift -0.097
+- PREDECESSOR_NOTE: UCB TempPolicy validates with `assert` (stripped by -O); the successor raises TemporalError with identical arithmetic
+- LATENCY_METRICS: NOT_MEASURED (R8)
+- COMMIT_SHA: see DEV_STATE.json
+- NEXT_PHASE: R6 expert substrate and MoE integration

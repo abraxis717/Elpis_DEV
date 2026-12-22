@@ -7,10 +7,16 @@ no geodesics, metrics, curvature or invented transforms.
 
 ``GeometricConditioner`` applies protected replacement to the ERSA state
 ``[B, 4, 32, 32]`` along the key axis, using a key whose reserved columns
-(0, 1, 2) are zero, so protected storage is preserved exactly:
+(0, 1, 2) are zero, so protected storage is preserved exactly. With the
+addressed column ``a = S k`` of each head:
 
-    S_hat = (1 + max_gain * s) * S + s * (code (x) k)
+    b     = (1 + max_gain * s) a + s code
+    a_hat = b * min(1, max(|a|, bound) / |b|)
+    S_hat = S + (a_hat - a) k^T
     S'    = S + P_k(S_hat - S)          s in [-1, 1]; s = 0 leaves S unchanged
+
+The radial bound keeps repeated publications from accumulating: conditioning
+alone never raises an addressed column above max(its current norm, bound).
 """
 from __future__ import annotations
 
@@ -125,16 +131,24 @@ class GeometricConditioner(nn.Module):
     def __init__(self, config: GeometryConfig):
         super().__init__()
         self.query, self.max_gain, self.reserved = config.query, config.max_gain, RESERVED_COLUMNS
+        self.bound = config.bound
         # Deterministic operator table: rebuilt from the query, never serialized.
         self.register_buffer('key', conditioning_key(config.query), persistent=False)
         self.code = nn.Parameter(torch.zeros(HEADS, VALUE_DIM)) if config.temporal_code else None
 
+    def addressed(self, state: torch.Tensor) -> torch.Tensor:
+        """``S k``: the addressed column of every head, ``[B, 4, 32]``."""
+        return (state @ self.key.to(state.dtype)[None, :, :, None])[..., 0]
+
     def propose(self, state: torch.Tensor, signal: torch.Tensor) -> torch.Tensor:
-        s = signal.reshape(-1, 1, 1, 1).to(dtype=state.dtype, device=state.device)
-        proposal = (1.0 + self.max_gain * s) * state
+        s = signal.reshape(-1, 1, 1).to(dtype=state.dtype, device=state.device)
+        current = self.addressed(state)
+        proposed = (1.0 + self.max_gain * s) * current
         if self.code is not None:
-            proposal = proposal + s * (self.code[None, :, :, None] * self.key[None, :, None, :])
-        return proposal
+            proposed = proposed + s * self.code[None].to(state.dtype)
+        limit = current.norm(dim=-1, keepdim=True).clamp_min(self.bound)
+        proposed = proposed * (limit / proposed.norm(dim=-1, keepdim=True).clamp_min(1e-12)).clamp(max=1.0)
+        return state + (proposed - current)[..., None] * self.key.to(state.dtype)[None, :, None, :]
 
     def forward(self, state: torch.Tensor, signal: torch.Tensor) -> torch.Tensor:
         if state.ndim != 4 or state.shape[1:] != (HEADS, VALUE_DIM, KEY_DIM):

@@ -12,6 +12,10 @@ resident Observe are inherited. It adds
 * bounded incremental observation of new external input at action boundaries;
 * resident APRA evidence recurrence over exact bytes, with an address bank built
   once at admission and extended with appended pages only;
+* temporal conditioning: the latest valid publication of a ``TemporalChannel``
+  is consumed once, at the next commit or ingress boundary, as protected
+  replacement of the ERSA state; no publication means no change, and the byte
+  path never waits for the temporal lane;
 * counters for admissions, observations, retrievals, revisions, commitments and
   rejected (stale, repeated or out-of-boundary) operations.
 
@@ -27,6 +31,7 @@ rejects both commit and discard, leaving the session unusable).
 from __future__ import annotations
 
 import collections
+import contextlib
 import functools
 
 import torch
@@ -61,12 +66,16 @@ class _BackboneView:
 
     def __init__(self, tower, specialized: bool):
         self.tower, self.specialized = tower, specialized
+        self.pending_signal: float | None = None    # applied once, to the next encoded boundary
 
     def new_state(self, batch: int = 1):
         return self.tower.new_state(batch)
 
     def encode(self, x, state):
         tower = self.tower
+        if self.pending_signal is not None:
+            signal, self.pending_signal = self.pending_signal, None
+            tower.condition(state, torch.full((state.batch,), signal))
         if self.specialized and x.shape[1] == 1 and state.batch == 1 and tower.plan is not None \
                 and tower.lexical is None:
             return tower.encode_byte(x, state)      # traced exact T=1 specialization
@@ -91,7 +100,7 @@ class _CoreView:
 
 
 class TowerSession(OODASession):
-    def __init__(self, tower, batch: int = 1, profile: str = 'one', *, specialized: bool = False):
+    def __init__(self, tower, batch: int = 1, profile: str = 'one', *, specialized: bool = False, temporal=None):
         """``specialized`` serves direct hypotheses and commits from the traced inference
         plan when one is installed; the default is the canonical eager arithmetic."""
         need(not tower.training and all(not p.requires_grad for p in tower.parameters()), 'frozen eval tower')
@@ -105,6 +114,9 @@ class TowerSession(OODASession):
         self.incremental_pages = 0
         self.recurrent_preparations = 0
         self.absent_cues = 0
+        self.temporal = temporal
+        self.conditionings = 0
+        self._consumed_publication = 0
         self.rejections = 0
         self.rejection_log = collections.deque(maxlen=64)
         self._weight_generation = None
@@ -133,16 +145,35 @@ class TowerSession(OODASession):
             bank.extend(pages)          # appended outside the session: encode only those
         return bank
 
+    @contextlib.contextmanager
+    def _temporal_boundary(self):
+        """Apply the latest unconsumed publication to the state advanced inside this
+        boundary; consume it only if the boundary succeeds."""
+        publication = None if self.temporal is None else self.temporal.latest()
+        if publication is not None and publication.sequence <= self._consumed_publication:
+            publication = None
+        view = self.core.backbone
+        view.pending_signal = None if publication is None else publication.signal
+        try:
+            yield
+        finally:
+            view.pending_signal = None
+        if publication is not None:
+            self._consumed_publication = publication.sequence
+            self.conditionings += 1
+
     # ------------------------------------------------------------- admission
     @_accounted
     def admit(self, packet_id, x, code=None):
-        super().admit(packet_id, x, code)
+        with self._temporal_boundary():
+            super().admit(packet_id, x, code)
         self._remember(x)
 
     @_accounted
     def admit_initial(self, pages, prefix):
         """Initial external context admission: the only full-context page encoding."""
-        generation = super().admit_initial(pages, prefix)
+        with self._temporal_boundary():
+            generation = super().admit_initial(pages, prefix)
         self._weight_generation = self.model.authority.generation
         self._remember(prefix.long())
         if self.model.evidence is not None:
@@ -343,7 +374,8 @@ class TowerSession(OODASession):
 
     @_accounted
     def commit(self, ticket, b):
-        super().commit(ticket, b)
+        with self._temporal_boundary():
+            super().commit(ticket, b)
         self._remember(b)
 
     def step(self, policy: str = 'direct', *, byte=None, **kwargs):
@@ -362,6 +394,7 @@ class TowerSession(OODASession):
         need(self._pending is None, 'a pending action blocks reset')
         super().reset_active()
         self.recent.clear()
+        self._consumed_publication = 0      # the new request may apply the current publication
 
     @_accounted
     def retire(self):
@@ -384,6 +417,7 @@ class TowerSession(OODASession):
             'evidence_pages_encoded': 0 if bank is None else bank.pages_encoded,
             'absent_cues': self.absent_cues,
             'rejections': self.rejections,
+            'temporal_conditionings': self.conditionings,
             'carrier_publications': carrier.publications,
             'carrier_appends': carrier.appends,
         })
