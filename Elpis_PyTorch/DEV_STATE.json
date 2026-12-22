@@ -6,30 +6,31 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "R4",
+ "active_phase": "R5",
  "completed_phases": [
   "R0",
   "R1",
   "R2",
-  "R3"
+  "R3",
+  "R4"
  ],
  "phase_status": {
   "R0": "PASS",
   "R1": "PASS",
   "R2": "PASS",
   "R3": "PASS",
-  "R4": "IN_PROGRESS",
-  "R5": "NOT_EXECUTED",
+  "R4": "PASS",
+  "R5": "IN_PROGRESS",
   "R6": "NOT_EXECUTED",
   "R7": "NOT_EXECUTED",
   "R8": "NOT_EXECUTED",
   "R9": "NOT_EXECUTED"
  },
- "latest_implementation_commit": "458ab07a5d1e79d1f7a767910d033b93458ea909",
+ "latest_implementation_commit": "31b9dadfabe04427304e33e38eb63678908ae7b0",
  "components": {
   "HARP": "SESSION_PASS",
-  "ERSA": "OWNED_PARITY_PASS",
-  "APRA": "OWNED_PARITY_PASS",
+  "ERSA": "GRADIENT_PASS",
+  "APRA": "GRADIENT_PASS",
   "DECODE": "SESSION_PASS",
   "OODA": "PASS",
   "SOPHONTIC": "PREDECESSOR_PASS",
@@ -38,7 +39,7 @@
   "CHRONOS": "BLOCKED",
   "EXPERT_BANK": "PREDECESSOR_PASS",
   "MOE": "NOT_YET_INTEGRATED",
-  "TRAINING": "BASELINE_ONLY"
+  "TRAINING": "HARNESS_PASS"
  },
  "predecessor_baseline": {
   "note": "UCB suites run unmodified on the untouched baseline with torch 2.8.0+cu128 / Python 3.11 (CPU)",
