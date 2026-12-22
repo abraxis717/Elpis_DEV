@@ -17,6 +17,7 @@ _EXPORTS = {
     "EvidenceRefinerConfig": "config",
     "LexicalConfig": "config",
     "GeometryConfig": "config",
+    "ExpertConfig": "config",
     "save_tower": "checkpoint",
     "load_tower": "checkpoint",
     "parameter_inventory": "inventory",

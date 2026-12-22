@@ -140,20 +140,24 @@ class GeometricConditioner(nn.Module):
         """``S k``: the addressed column of every head, ``[B, 4, 32]``."""
         return (state @ self.key.to(state.dtype)[None, :, :, None])[..., 0]
 
-    def propose(self, state: torch.Tensor, signal: torch.Tensor) -> torch.Tensor:
+    def propose(self, state: torch.Tensor, signal: torch.Tensor, delta: torch.Tensor | None = None) -> torch.Tensor:
         s = signal.reshape(-1, 1, 1).to(dtype=state.dtype, device=state.device)
         current = self.addressed(state)
         proposed = (1.0 + self.max_gain * s) * current
         if self.code is not None:
             proposed = proposed + s * self.code[None].to(state.dtype)
+        if delta is not None:                       # state-dependent proposal (same commit and bound)
+            proposed = proposed + s * delta.to(state.dtype)
         limit = current.norm(dim=-1, keepdim=True).clamp_min(self.bound)
         proposed = proposed * (limit / proposed.norm(dim=-1, keepdim=True).clamp_min(1e-12)).clamp(max=1.0)
         return state + (proposed - current)[..., None] * self.key.to(state.dtype)[None, :, None, :]
 
-    def forward(self, state: torch.Tensor, signal: torch.Tensor) -> torch.Tensor:
+    def forward(self, state: torch.Tensor, signal: torch.Tensor, delta: torch.Tensor | None = None) -> torch.Tensor:
         if state.ndim != 4 or state.shape[1:] != (HEADS, VALUE_DIM, KEY_DIM):
             raise ValueError('conditioning expects the ERSA state [B, 4, 32, 32]')
         if signal.numel() not in (1, state.shape[0]) or not bool(torch.isfinite(signal).all()) \
                 or float(signal.detach().abs().max()) > 1.0:
             raise ValueError('conditioning signal must be finite, in [-1, 1], scalar or per batch row')
-        return protected_replace(state, self.propose(state, signal), self.key, 3)
+        if delta is not None and (delta.shape != (state.shape[0], HEADS, VALUE_DIM) or not bool(torch.isfinite(delta).all())):
+            raise ValueError('conditioning delta must be finite [B, 4, 32]')
+        return protected_replace(state, self.propose(state, signal, delta), self.key, 3)

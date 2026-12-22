@@ -108,11 +108,25 @@ class ResidentEvidence:
         self.index = Index(pages.reshape(1, -1).long(), CONTEXT_CAPACITIES[-1])
 
 
+class HopInterpretation(Interpretation):
+    """The Tower ``Interpretation`` with an optional per-hop latent transform (APRA expert site).
+
+    Parameters and arithmetic are the parent's; without a transform it is identical."""
+
+    hop_transform = None
+
+    def _hop(self, z, address, embedding, c, position, soft, prior=None):
+        z, next_address, pick, step = super()._hop(z, address, embedding, c, position, soft, prior)
+        if self.hop_transform is not None:
+            z = self.hop_transform(z)
+        return z, next_address, pick, step
+
+
 class EvidenceRefiner(nn.Module):
     def __init__(self, config: EvidenceRefinerConfig):
         super().__init__()
         self.hops = config.hops
-        self.interpretation = Interpretation(DIM, EVIDENCE_VOCAB)
+        self.interpretation = HopInterpretation(DIM, EVIDENCE_VOCAB)
         self.addressing = Addressing(DIM, AddressGeometry(anchors=config.anchors, token_width=config.token_width,
                                                           key_width=config.key_width,
                                                           page_hidden=config.page_hidden,
@@ -130,7 +144,7 @@ class EvidenceRefiner(nn.Module):
         return Index(archive, CONTEXT_CAPACITIES[0])
 
     def refine(self, h, byte_weight, archive, query, *, position=None, hops=None, index=None, control=None,
-               stop_policy=None):
+               stop_policy=None, transform=None):
         """Refine one stream's latent ``h [1,128]`` by bounded evidence hops.
 
         ``archive`` is int64 ``[1, N]`` on the CPU with N a positive multiple of 32;
@@ -158,10 +172,16 @@ class EvidenceRefiner(nn.Module):
         provider = AddressProvider(_AddressModel(self.addressing, view), archive, lambda: query.cpu(),
                                    lambda lo, n: archive[:, lo:lo + n], lexical)
         end = archive.shape[1] if position is None else position
-        return self.interpret(h, view, provider, end, hops=hops, control=control, stop_policy=stop_policy)
+        return self.interpret(h, view, provider, end, hops=hops, control=control, stop_policy=stop_policy,
+                              transform=transform)
 
-    def interpret(self, h, view, provider, position: int, *, hops=None, control=None, stop_policy=None):
+    def interpret(self, h, view, provider, position: int, *, hops=None, control=None, stop_policy=None,
+                  transform=None):
         """Bounded evidence hops over an already built address provider."""
-        z, trace = self.interpretation(h[:, None, :], view, provider, position, hops=hops or self.hops,
-                                       soft=torch.is_grad_enabled(), control=control, stop_policy=stop_policy)
+        self.interpretation.hop_transform = transform
+        try:
+            z, trace = self.interpretation(h[:, None, :], view, provider, position, hops=hops or self.hops,
+                                           soft=torch.is_grad_enabled(), control=control, stop_policy=stop_policy)
+        finally:
+            self.interpretation.hop_transform = None
         return z[:, 0], trace

@@ -9,6 +9,7 @@ owns the remaining tower components exactly once:
                zero-initialised learned temporal code)
     evidence   optional APRA evidence recurrence with its address bank
     lexical    optional n-gram / PLE fusion before the ERSA mixer
+    experts    optional shared routed expert substrate (bounded residual sites)
 
 Ownership rules: learned parameters live here and nowhere else; recurrent
 state, resident context, temporal records, typed state and accounting belong to
@@ -20,6 +21,7 @@ parity.
 from __future__ import annotations
 
 import contextlib
+import functools
 import hashlib
 
 import torch
@@ -33,6 +35,7 @@ from ooda_dev.model import OODAModel
 
 from .config import DIM, TowerConfig
 from .evidence import EvidenceRefiner
+from .experts import ExpertSubstrate
 from .geometry import GeometricConditioner
 from .lexical import LexicalFusion
 
@@ -77,6 +80,11 @@ class UnifiedTower(OODAModel):
             with seeded(config.seed, 'lexical'):
                 self.lexical = LexicalFusion(config.lexical)
             self.lexical.reset_from_seed(component_seed(config.seed, 'lexical-reset'))
+        self.experts = None
+        if config.experts is not None:
+            with seeded(config.seed, 'experts'):
+                self.experts = ExpertSubstrate(config.experts)
+            self.experts.reset_from_seed(component_seed(config.seed, 'experts-reset'))
         self.authority.capture()
 
     # ------------------------------------------------------------- placement
@@ -107,14 +115,41 @@ class UnifiedTower(OODAModel):
             z = m.encode(x, state)
             if self.lexical is not None:
                 state.history = self.lexical.next_history(x, state.history)
-            return z
+            return self.expert('orient', z)
         need(x.ndim == 2 and 0 < x.shape[1] <= CHUNK and x.shape[0] == state.batch, 'byte geometry')
         z = m.embed(x)
         z, state.history = self.lexical(z, x, state.history)
         z, cells, tails = m.blocks[0](z, state.cells[0], state.tails[0])
         state.cells, state.tails = [cells], [tails]
         state.position += x.shape[1]
-        return z
+        return self.expert('orient', z)
+
+    def encode(self, x, state):
+        """``OODAModel.encode`` contract, through the tower's orientation (lexical, experts)."""
+        if not hasattr(state, 'history'):
+            state.history = None if self.lexical is None else self.lexical.new_history(state.batch, self.device)
+        return self.encode_bytes(x, state)
+
+    def encode_byte(self, x, state):
+        """Traced T=1 specialization while it is exact; the tower orientation otherwise."""
+        if self.lexical is None and not self.modulated():
+            return super().encode_byte(x, state)
+        need(x.ndim == 2 and x.shape == (state.batch, 1), 'single-byte geometry')
+        return self.encode(x, state)
+
+    # ------------------------------------------------------------- experts
+    def expert(self, site: str, target: torch.Tensor, source: torch.Tensor | None = None) -> torch.Tensor:
+        return target if self.experts is None else self.experts.apply(site, target, source)
+
+    def finish(self, h: torch.Tensor, z: torch.Tensor) -> torch.Tensor:
+        """Cross-component residual: the APRA latent conditioned on the orientation."""
+        return self.expert('cross', z, h)
+
+    def hop_transform(self):
+        """Per-hop APRA expert for the evidence recurrence, or None."""
+        if self.experts is None or not self.experts.enabled('decide'):
+            return None
+        return functools.partial(self.expert, 'decide')
 
     def orient(self, x: torch.Tensor, state, chunk: int = CHUNK) -> torch.Tensor:
         need(0 < chunk <= CHUNK, 'chunk bound')
@@ -158,19 +193,23 @@ class UnifiedTower(OODAModel):
         m = self.core.backbone
         c = torch.zeros_like(h) if code is None else code
         q = torch.zeros_like(h) if code is None else m.query(torch.cat((h, h), -1))
-        z = h + .5 * m.apra(torch.cat((h, c, c * q), -1))
+        z = self.expert('decide', h + .5 * m.apra(torch.cat((h, c, c * q), -1)))
         if profile == 'fixed':
             d = .5 * self.core.correction(torch.cat((z, z, z), -1))
             z = z + d * (.125 / (_rms(d) / _rms(z))).clamp(max=1.)
-        return z
+        return self.finish(h, z)
 
     def decide(self, h: torch.Tensor, profile: str = 'one', code: torch.Tensor | None = None) -> torch.Tensor:
-        return self.core.read(self.latent(h, profile, code))
+        return self.emit(self.latent(h, profile, code))
+
+    def emit(self, z: torch.Tensor) -> torch.Tensor:
+        """Canonical (differentiable) Decode of a latent, after the decode-preparation site."""
+        return self.core.read(self.expert('decode', z))
 
     # ------------------------------------------------- inference decision surface
     def modulated(self) -> bool:
         """True when optional learned modulation makes the traced plan inapplicable."""
-        return False
+        return self.experts is not None and self.experts.active()
 
     def plan_eligible(self, profile: str, code) -> bool:
         return self.plan is not None and profile == 'one' and code is None and not self.modulated()
@@ -180,25 +219,33 @@ class UnifiedTower(OODAModel):
         if allow_plan and self.plan_eligible(profile, code):
             self._guard()
             return self.plan.decision(h)
+        if self.modulated():
+            return self.act(self.latent(h, profile, code))
         return self.core.decision(h, profile, code)
 
     def refined_logits(self, h, evidence):
         """Anchored APRA evidence refinement (ooda_dev.apra) through tied Decode."""
-        return self.act(refine_state(self.core, h, evidence))
+        z = refine_state(self.core, h, self.expert('observe', evidence))
+        return self.act(self.finish(h, self.expert('decide', z)))
 
     def act(self, z):
         """Decode preparation and readout of a refined latent."""
-        return self.read(z)
+        return self.read(self.expert('decode', z))
 
     # ------------------------------------------------------- APRA evidence hops
     def evidence_refine(self, h, archive, query, **kwargs):
         need(self.evidence is not None, 'evidence refiner not configured')
-        return self.evidence.refine(h, self.core.backbone.embed.weight, archive, query, **kwargs)
+        return self.evidence.refine(h, self.core.backbone.embed.weight, archive, query,
+                                    transform=self.hop_transform(), **kwargs)
 
     # ------------------------------------------------- geometric conditioning
     def condition(self, state, signal: torch.Tensor):
         """Apply one bounded publication to the recurrent state (protected replacement)."""
-        state.cells = [self.geometry(state.cells[0], signal)]
+        delta = None
+        if self.experts is not None and self.experts.enabled('geometry'):
+            current = self.geometry.addressed(state.cells[0])            # [B, 4, 32]
+            delta = self.experts.residual('geometry', current.flatten(1)).reshape(current.shape)
+        state.cells = [self.geometry(state.cells[0], signal, delta)]
         return state
 
     # ---------------------------------------------------- differentiable forward
@@ -217,6 +264,7 @@ class UnifiedTower(OODAModel):
         code, scores = None, []
         if pages is not None:
             code, gs, ls = self.retrieve_sequence(h, pages)
+            code = self.expert('observe', code)
             for t in range(x.shape[1]):
                 scores.extend((gs[:, t], ls[:, t]))
         return h, code, scores, state
@@ -226,7 +274,7 @@ class UnifiedTower(OODAModel):
         ``(logits [B,T,256], [gs_0, ls_0, gs_1, ls_1, ...], state)``.
         """
         h, code, scores, state = self.features(x, pages, state=state, chunk=chunk, signal=signal)
-        return self.core.read(self.latent(h, profile, code)), scores, state
+        return self.emit(self.latent(h, profile, code)), scores, state
 
     # ------------------------------------------------------------ optimizers
     def optimizer_groups(self) -> dict:

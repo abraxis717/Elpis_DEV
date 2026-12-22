@@ -53,12 +53,33 @@ class GeometryConfig:
             raise ValueError("bound must be positive and finite")
 
 
+EXPERT_SITES = ("observe", "orient", "decide", "cross", "geometry", "decode")
+
+
+@dataclass(frozen=True)
+class ExpertConfig:
+    """Shared routed expert bank applied as bounded residuals at declared sites."""
+    sites: tuple = ("orient",)
+    experts: int = 8
+    hidden: int = 64                 # SwiGLU gate/value width of one expert
+    routing: str = "top2"            # "top2", or "hybrid": expert 0 plus the best routed one
+    cap: float = 0.125               # residual RMS bound relative to the transformed tensor
+
+    def __post_init__(self):
+        object.__setattr__(self, "sites", tuple(self.sites))
+        if not self.sites or len(set(self.sites)) != len(self.sites) or not set(self.sites) <= set(EXPERT_SITES):
+            raise ValueError(f"expert sites must be distinct members of {EXPERT_SITES}")
+        if self.experts < 2 or self.hidden < 1 or self.routing not in ("top2", "hybrid") or not 0.0 < self.cap <= 1.0:
+            raise ValueError("invalid expert geometry, routing or cap")
+
+
 @dataclass(frozen=True)
 class TowerConfig:
     seed: int = 40001
     evidence: EvidenceRefinerConfig | None = None
     lexical: LexicalConfig | None = None
     geometry: GeometryConfig = dataclasses.field(default_factory=GeometryConfig)
+    experts: ExpertConfig | None = None
 
     @classmethod
     def full(cls, **changes) -> "TowerConfig":
@@ -69,6 +90,8 @@ class TowerConfig:
         out = dataclasses.asdict(self)
         if out["lexical"] is not None:
             out["lexical"]["orders"] = list(out["lexical"]["orders"])
+        if out["experts"] is not None:
+            out["experts"]["sites"] = list(out["experts"]["sites"])
         return out
 
     @classmethod
@@ -76,5 +99,6 @@ class TowerConfig:
         unknown = set(data) - {f.name for f in dataclasses.fields(cls)}
         if unknown:
             raise ValueError(f"unknown tower configuration fields {sorted(unknown)}")
-        kinds = {"evidence": EvidenceRefinerConfig, "lexical": LexicalConfig, "geometry": GeometryConfig}
+        kinds = {"evidence": EvidenceRefinerConfig, "lexical": LexicalConfig, "geometry": GeometryConfig,
+                 "experts": ExpertConfig}
         return cls(**{k: (kinds[k](**v) if k in kinds and v is not None else v) for k, v in data.items()})

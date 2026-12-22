@@ -61,6 +61,7 @@ class TrainingConfig:
     retrieval_weight: float = 0.5
     chunk: int = 64
     deterministic: bool = True   # CPU indexing-backward accumulation is otherwise order dependent
+    only: tuple = ()             # when set, train only parameters under these prefixes (frozen base)
 
 
 @dataclasses.dataclass
@@ -93,6 +94,8 @@ class Batch:
 
 def trainability(name: str, config: TrainingConfig) -> str | None:
     """Reason ``name`` is frozen, or None when it is trainable."""
+    if config.only and not any(name.startswith(prefix) for prefix in config.only):
+        return 'outside the selected substrate (TrainingConfig.only)'
     for prefix, reason in FROZEN_POLICY:
         if name == prefix or (prefix.endswith('.') and name.startswith(prefix)):
             if prefix == 'core.correction.' and config.train_correction:
@@ -165,7 +168,7 @@ class Trainer:
 
     # ------------------------------------------------------------------ loss
     def _latents(self, h, code, profile):
-        return self.tower.core.read(self.tower.latent(h, profile, code))
+        return self.tower.emit(self.tower.latent(h, profile, code))
 
     def _window(self, batch: Batch, state, i: int, j: int, total: int, metrics: dict):
         cfg, tower = self.config, self.tower
@@ -186,8 +189,9 @@ class Trainer:
             metrics['positions'] += int(mask.sum())
         targets = [t for t in batch.evidence if i <= t.position < j]
         for t in targets:
-            z, trace = tower.evidence_refine(h[t.row, t.position - i:t.position - i + 1], t.archive, t.query)
-            logits = tower.core.read(z)
+            latent = h[t.row, t.position - i:t.position - i + 1]
+            z, trace = tower.evidence_refine(latent, t.archive, t.query)
+            logits = tower.emit(tower.finish(latent, z))
             answer = batch.y[t.row, t.position:t.position + 1]
             ce = F.cross_entropy(logits, answer)
             loss = loss + cfg.evidence_weight * ce / len(batch.evidence)

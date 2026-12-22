@@ -77,7 +77,7 @@ class _BackboneView:
             signal, self.pending_signal = self.pending_signal, None
             tower.condition(state, torch.full((state.batch,), signal))
         if self.specialized and x.shape[1] == 1 and state.batch == 1 and tower.plan is not None \
-                and tower.lexical is None:
+                and tower.lexical is None and not tower.modulated():
             return tower.encode_byte(x, state)      # traced exact T=1 specialization
         return tower.encode_bytes(x, state)
 
@@ -271,8 +271,9 @@ class TowerSession(OODASession):
              'recurrent refinement requires an admitted single stream')
         bank = self._evidence_bank()
         bank.query = torch.tensor([list(self.recent)], dtype=torch.long)
-        z, trace = self.model.evidence.interpret(self._h, bank.view, bank.provider, bank.provider.end, hops=hops)
-        logits = self.model.act(z)
+        z, trace = self.model.evidence.interpret(self._h, bank.view, bank.provider, bank.provider.end, hops=hops,
+                                                 transform=self.model.hop_transform())
+        logits = self.model.act(self.model.finish(self._h, z))
         need(torch.isfinite(logits).all(), 'finite logits')
         self.recurrent_preparations += 1
         self.decision_revision += 1
