@@ -1,0 +1,38 @@
+{
+  "objective": "removable-storage transfer manifest for the consolidated Elpis PyTorch UCB workspace (HOLIDAY_DEV_FREEZE section 7)",
+  "generated_utc": "2026-12-21T03:43:00Z",
+  "transfer_conducted_by": "Joe — Hermes does not mount, modify or transfer files to removable storage",
+  "payload": {
+    "directory": "UCB_OVERNIGHT_20261220/",
+    "source_absolute": "/mnt/primesauce/Elpis_PyTorch/UCB_OVERNIGHT_20261220",
+    "self_contained": true,
+    "contents": {
+      "src/": "successor implementation — backbone (backbone.py, typed_state.py, arms.py), geometry (sophontic_ops.py), temporal (temp_policy.py), learning (expert_bank.py, dependence.py, bounded_training.py)",
+      "tests/": "15 standalone qualification suites; tests/W5C4D4_R1.py preserved sealed (hardcoded roots by directive)",
+      "tools/": "run_qualifications.py, build_source_manifest.py, build_portable_dependencies.py, build_review_archive.py, build_freeze_archive.py, launch_backbone.py, relocation_check.py",
+      "benchmarks/": "TEMP_PERF.py, CHRONOS_BENCH.py",
+      "reports/": "receipts, qualification evidence, TBCC stage-A characterization, P1 coverage matrix, archive-chain pointers (SEND_BACK.txt, REVIEW_ARCHIVE.txt)",
+      "dependencies/": "251-file authority mirror (70,896,504 bytes) in portable-relative layout — the self-containment payload",
+      "root": "roots.py (ELPIS_ROOT resolution) + HOLIDAY_DEV_HANDOVER.md + COMPONENT_INVENTORY.json + PORTABLE_DEPENDENCIES.json + QUALIFICATION_MATRIX.json + UNRESOLVED_BLOCKERS.md + CONTINUATION_PLAN.md + predecessor documents (MORNING_HANDOVER.md, WORKSPACE_STATUS.md, TEMPORAL_GLOSSARY_AND_LINEAGE.md, SOPHONTIC_AUTHORITY_RECOVERY.md, PHASE0_*)"
+    }
+  },
+  "not_transferred": {
+    "runtimes": "PY (~6.6 GB, py 3.11.9 / torch 2.8.0+cu128) and CPY (~1.1 GB, py 3.12.13 / torch 2.9.1+cpu + einops/safetensors/numpy) are environment dependencies; supply via ELPIS_PY_RUNTIME / ELPIS_CPY_RUNTIME or an identical $ELPIS_ROOT layout, or rebuild equivalent environments",
+    "original_layout": "nothing outside the workspace directory is required; no dependency on Downloads, /home/joe/, network, or the original Ouroboros filesystem layout",
+    "historical_branches": "Elpis_Runtime_DEV, ELPIS_OODA_DEV, the DEV research tree (except scifact.zip), GROUND1, Sophontic sibling authority branches, chronos-forecasting — explicitly verified NOT required (PORTABLE_DEPENDENCIES.json verified_not_required)"
+  },
+  "assembly_options": {
+    "workspace_only": "copy UCB_OVERNIGHT_20261220/ as-is; every authority resolves through the dependencies/ mirror (relocation config C, proven 7/7)",
+    "assembled_tree": "additionally place dependencies/* at the transfer root and export ELPIS_ROOT=<transfer root>; authorities resolve via the primary candidate (relocation config B, proven 13/13)"
+  },
+  "post_transfer_verification": {
+    "command": "$ELPIS_PY_RUNTIME tools/run_qualifications.py",
+    "expected": "15/15 pass, exit 0",
+    "integrity_chain": "reports/SOURCE_MANIFEST.json (SHA-256 recorded in the SEND_BACK receipt); PORTABLE_DEPENDENCIES.json per-file SHA-256; reports/REVIEW_ARCHIVE.txt (freeze ZIP name + SHA-256)"
+  },
+  "constraints": [
+    "binding_fixture.so is a compiled x86-64 Linux artifact — the host needs compatible glibc, or rebuild from the recovered R10B C sources (included in the mirror)",
+    "tests/W5C4D4_R1.py retains hardcoded roots by directive (sealed predecessor diagnostic); its successor tests/W5C4D4_R2.py is fully relocatable",
+    "pytest is unavailable in the pinned runtimes — verification uses tools/run_qualifications.py"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "r4c_one_only": {
+    "file": "checkpoints/r4c_one_only.pt",
+    "sha256": "0191d15b069916e536957c067803a397430040e76614e8cf5944419d62429ce6",
+    "state_sha256": "2e7724d8e16e9732b2df8bc27498be3e9ecd09156bbacfe42ab24df3a6131986",
+    "profiles": ["one"],
+    "disposition": "R4C one-hop training gate passed; parent overall HOLD. Fixed correction on these weights is not admitted.",
+    "bpb_on_R4C_test": {"one": 2.320509433746338}
+  },
+  "r4a_unified": {
+    "file": "checkpoints/r4a_unified.pt",
+    "sha256": "6f59e37af82657f8d59410b38f1558a8120fea251fd14c8c2078771b57508482",
+    "state_sha256": "93fd2bc880a8bd7febe36c1f768f60e72c95bbc9ae11d8aec03d25a7b22dbe49",
+    "profiles": ["one", "fixed"],
+    "disposition": "R4A consolidated sample PASS; independent fixed-correction benefit; R4B sampling diagnostic PASS.",
+    "bpb_on_R4A_test": {"one": 2.3809525966644287, "fixed": 2.353825807571411}
+  }
+}
