@@ -1,0 +1,256 @@
+{
+ "suite": "predecessor_regression",
+ "phase": "predecessor",
+ "result": "PASS_WITH_BLOCKED_GATES",
+ "utc": "2026-12-22T22:12:38+00:00",
+ "seed": null,
+ "checks_total": 7,
+ "checks_passed": 7,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [
+  {
+   "gate": "DEPENDENCY_CLOSURE_QUAL",
+   "status": "BLOCKED",
+   "reason": "missing asset Elpis_Experiments/ELPIS_AAC_DEV/research/HARP_R8B_QUERY_ALIGNED_HIERARCHY_20261216T141704Z.ha6p0ca3/prefix8.pt"
+  },
+  {
+   "gate": "TEMP_DIFF_QUAL",
+   "status": "BLOCKED",
+   "reason": "native TEMP library absent: binding_fixture.so"
+  },
+  {
+   "gate": "W5C4D4_R1",
+   "status": "BLOCKED",
+   "reason": "sealed runner with hardcoded /mnt/primesauce roots; ooda_dev not at that path"
+  },
+  {
+   "gate": "W5C4D4_R2",
+   "status": "BLOCKED",
+   "reason": "missing asset Elpis_Experiments/ELPIS_AAC_DEV/research/HARP_R8B_QUERY_ALIGNED_HIERARCHY_20261216T141704Z.ha6p0ca3/prefix8.pt"
+  },
+  {
+   "gate": "BACKBONE_QUAL",
+   "status": "BLOCKED",
+   "reason": "missing asset Elpis_Experiments/ELPIS_AAC_DEV/research/HARP_R8B_QUERY_ALIGNED_HIERARCHY_20261216T141704Z.ha6p0ca3/prefix8.pt"
+  },
+  {
+   "gate": "TEMP_EXT_DIFF_QUAL",
+   "status": "BLOCKED",
+   "reason": "native TEMP library absent: binding_fixture.so"
+  },
+  {
+   "gate": "ARMS_QUAL",
+   "status": "BLOCKED",
+   "reason": "missing asset Elpis_Experiments/ELPIS_AAC_DEV/research/HARP_R8B_QUERY_ALIGNED_HIERARCHY_20261216T141704Z.ha6p0ca3/prefix8.pt"
+  },
+  {
+   "gate": "CHRONOS_QUAL",
+   "status": "BLOCKED",
+   "reason": "missing asset models/Chronos3"
+  }
+ ],
+ "metrics": {
+  "suites": [
+   {
+    "suite": "DEPENDENCY_CLOSURE_QUAL",
+    "status": "BLOCKED",
+    "returncode": 1,
+    "reason": "missing asset Elpis_Experiments/ELPIS_AAC_DEV/research/HARP_R8B_QUERY_ALIGNED_HIERARCHY_20261216T141704Z.ha6p0ca3/prefix8.pt",
+    "checks": null,
+    "native_oracle": false
+   },
+   {
+    "suite": "SOPHONTIC_OPS_QUAL",
+    "status": "PASS",
+    "returncode": 0,
+    "reason": "",
+    "checks": 67,
+    "native_oracle": false
+   },
+   {
+    "suite": "TEMP_DIFF_QUAL",
+    "status": "BLOCKED",
+    "returncode": 1,
+    "reason": "native TEMP library absent: binding_fixture.so",
+    "checks": null,
+    "native_oracle": false
+   },
+   {
+    "suite": "W5C4D4_R1",
+    "status": "BLOCKED",
+    "returncode": 1,
+    "reason": "sealed runner with hardcoded /mnt/primesauce roots; ooda_dev not at that path",
+    "checks": null,
+    "native_oracle": false
+   },
+   {
+    "suite": "W5C4D4_R2",
+    "status": "BLOCKED",
+    "returncode": 1,
+    "reason": "missing asset Elpis_Experiments/ELPIS_AAC_DEV/research/HARP_R8B_QUERY_ALIGNED_HIERARCHY_20261216T141704Z.ha6p0ca3/prefix8.pt",
+    "checks": null,
+    "native_oracle": false
+   },
+   {
+    "suite": "TYPED_STATE_QUAL",
+    "status": "PASS",
+    "returncode": 0,
+    "reason": "",
+    "checks": 37,
+    "native_oracle": false
+   },
+   {
+    "suite": "SOPHONTIC_RETENTION_QUAL",
+    "status": "PASS",
+    "returncode": 0,
+    "reason": "",
+    "checks": 33,
+    "native_oracle": false
+   },
+   {
+    "suite": "BACKBONE_QUAL",
+    "status": "BLOCKED",
+    "returncode": 1,
+    "reason": "missing asset Elpis_Experiments/ELPIS_AAC_DEV/research/HARP_R8B_QUERY_ALIGNED_HIERARCHY_20261216T141704Z.ha6p0ca3/prefix8.pt",
+    "checks": null,
+    "native_oracle": false
+   },
+   {
+    "suite": "INTERFACE_QUAL",
+    "status": "PASS",
+    "returncode": 0,
+    "reason": "",
+    "checks": 36,
+    "native_oracle": false
+   },
+   {
+    "suite": "TEMP_EXT_DIFF_QUAL",
+    "status": "BLOCKED",
+    "returncode": 1,
+    "reason": "native TEMP library absent: binding_fixture.so",
+    "checks": null,
+    "native_oracle": false
+   },
+   {
+    "suite": "EXPERT_BANK_QUAL",
+    "status": "PASS",
+    "returncode": 0,
+    "reason": "",
+    "checks": 52,
+    "native_oracle": false
+   },
+   {
+    "suite": "DEPENDENCE_QUAL",
+    "status": "PASS",
+    "returncode": 0,
+    "reason": "",
+    "checks": 18,
+    "native_oracle": false
+   },
+   {
+    "suite": "ARMS_QUAL",
+    "status": "BLOCKED",
+    "returncode": 1,
+    "reason": "missing asset Elpis_Experiments/ELPIS_AAC_DEV/research/HARP_R8B_QUERY_ALIGNED_HIERARCHY_20261216T141704Z.ha6p0ca3/prefix8.pt",
+    "checks": null,
+    "native_oracle": false
+   },
+   {
+    "suite": "BOUNDED_TRAINING_QUAL",
+    "status": "PASS",
+    "returncode": 0,
+    "reason": "",
+    "checks": 21,
+    "native_oracle": false
+   },
+   {
+    "suite": "CHRONOS_QUAL",
+    "status": "BLOCKED",
+    "returncode": 1,
+    "reason": "missing asset models/Chronos3",
+    "checks": null,
+    "native_oracle": false
+   }
+  ],
+  "pass": 7,
+  "blocked": 8,
+  "fail": 0,
+  "assertions_in_passing_suites": 264
+ },
+ "notes": [
+  "suites are the conserved UCB originals, unmodified"
+ ],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4",
+  "dirty": true
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "SOPHONTIC_OPS_QUAL: PASS",
+   "detail": {
+    "returncode": 0,
+    "reason": ""
+   }
+  },
+  {
+   "ok": true,
+   "check": "TYPED_STATE_QUAL: PASS",
+   "detail": {
+    "returncode": 0,
+    "reason": ""
+   }
+  },
+  {
+   "ok": true,
+   "check": "SOPHONTIC_RETENTION_QUAL: PASS",
+   "detail": {
+    "returncode": 0,
+    "reason": ""
+   }
+  },
+  {
+   "ok": true,
+   "check": "INTERFACE_QUAL: PASS",
+   "detail": {
+    "returncode": 0,
+    "reason": ""
+   }
+  },
+  {
+   "ok": true,
+   "check": "EXPERT_BANK_QUAL: PASS",
+   "detail": {
+    "returncode": 0,
+    "reason": ""
+   }
+  },
+  {
+   "ok": true,
+   "check": "DEPENDENCE_QUAL: PASS",
+   "detail": {
+    "returncode": 0,
+    "reason": ""
+   }
+  },
+  {
+   "ok": true,
+   "check": "BOUNDED_TRAINING_QUAL: PASS",
+   "detail": {
+    "returncode": 0,
+    "reason": ""
+   }
+  }
+ ]
+}

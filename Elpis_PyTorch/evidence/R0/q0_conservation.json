@@ -1,0 +1,67 @@
+{
+ "suite": "q0_conservation",
+ "phase": "R0",
+ "result": "PASS",
+ "utc": "2026-12-22T22:12:40+00:00",
+ "seed": null,
+ "checks_total": 4,
+ "checks_passed": 4,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {
+  "manifest_files": 508,
+  "modified_with_reason": {},
+  "git_status_counts": {
+   "A": 0,
+   "M": 0,
+   "D": 0,
+   "R": 0
+  }
+ },
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4",
+  "dirty": true
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "no baseline file removed",
+   "detail": {
+    "missing": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "no baseline file modified without a recorded reason",
+   "detail": {
+    "changed": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "no change outside Elpis_PyTorch/",
+   "detail": {
+    "outside": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "no baseline file deleted or renamed",
+   "detail": {
+    "removed": []
+   }
+  }
+ ]
+}
