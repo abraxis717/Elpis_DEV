@@ -39,7 +39,7 @@ def worker(cfg: dict) -> dict:
     rt, reference = st.make_runtime('segmented'), st.make_runtime('contiguous')
     base = st.context(PAGES)
     other = base.clone()
-    other[0] = (other[0] + 1) % 256
+    other[0] += 1                                                    # uint8 wraps
     a, b = (rt.create(pages, pages.reshape(-1)[:64]) for pages in (base, other))
     c = reference.create(base, base.reshape(-1)[:64])
     for runtime, drone in ((rt, a), (rt, b), (reference, c)):
@@ -110,6 +110,7 @@ def main(argv=None) -> int:
         good = [r for r in results if 'error' not in r]
         if not good:
             rows.append(results[0])
+            print(json.dumps({'geometry': geometry, 'error': results[0]['error'][-500:]}), flush=True)
             continue
         row = dict(good[0])
         for key in ('bank_product_1t_us', 'bank_product_4t_us', 'recurrent_step_p50_ms', 'evict_quarter_ms'):
