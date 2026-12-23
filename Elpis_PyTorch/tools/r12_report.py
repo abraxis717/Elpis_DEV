@@ -498,8 +498,8 @@ def main(argv=None) -> int:
                 'generalization': generalization(table, gates, label, condition),
                 'route_controls': route_controls(table, label, condition),
                 'parameter_only_control': {'no_faculty': macro(table, 'no_faculty', condition),
-                                           'no_faculty_no_register': macro(table, 'no_faculty_no_register',
-                                                                           condition),
+                                           'no_faculty_accuracy': {k: table.accuracy('no_faculty', condition, k)
+                                                                   for k in TRAINED_KINDS},
                                            'arm': macro(table, label, condition)}}
     stimulation = table.seeds('stimulation', 'random')
     if stimulation:

@@ -127,6 +127,17 @@ def main() -> int:
     suite.check(report['hops'] == 0 and s.relational_counters['absent_cues'] == 1 and torch.equal(logits, direct),
                 'absent evidence falls back to direct action, counted', counters=dict(s.relational_counters))
     s.retire()
+    crowded = ep.pages[0].repeat(5, 1)[:65]                 # 65 pages under the configured cue
+    s = RelationalSession(tower)
+    s.admit_initial(crowded, ep.x[0, :1].to(torch.uint8))
+    ticket, logits, report = s.prepare_relational()
+    s.discard(ticket)
+    ticket, direct = s.prepare()
+    s.discard(ticket)
+    suite.check(report['hops'] == 0 and s.relational_counters['absent_cues'] == 1 and torch.equal(logits, direct),
+                'more than 64 pages under one cue: retrieval is refused and the action falls back to direct '
+                '(the cue is configured, not learned)', counters=dict(s.relational_counters))
+    s.retire()
     disabled = UnifiedTower(TowerConfig(relational=RelationalConfig(
         relationships=tuple(r for r in RelationalConfig().relationships if r != 'orient.route')))) \
         .eval().requires_grad_(False)
