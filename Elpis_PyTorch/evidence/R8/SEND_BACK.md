@@ -1,0 +1,26 @@
+# R8 SEND BACK
+
+- PHASE: R8 performance and execution specialization
+- STATUS: PASS on CPU. No GPU: CUDA measurements NOT_EXECUTED; nothing here qualifies the target device
+- SOURCE_CONSERVATION: PASS; no predecessor file modified
+- CHANGED_FILES: src/elpis_unified/{tower.py, session.py, experts.py}, tools/benchmark.py (new), qualification/suites/q8_performance.py (new)
+- QUALIFICATION_GATES: `q8_performance.json` 47/47
+- HOST: x86_64, 4 threads, torch 2.8.0+cu128; 200 iterations
+- BYTE_ACTION p50/p95/p99 us:
+  - direct, core canonical 2056/2451/2606; traced plan 1178/1436/1675
+  - direct, full 2364/2502/2701; experts on six sites 3875/5553/10725
+  - evidence refined 2391/3836/4945; recurrent 18008/25695/26360
+  - commitment alone 1074/1393/1571
+- COMPONENT p50 us: ERSA 1098 (traced 363), APRA 63, Decode 79 (traced 57), geometric conditioning 143, expert site 143 (with accounting 296), temporal update 245, nonblocking submit 1.5, resident retrieval 75, incremental observation of 64 bytes 8712
+- ADMISSION p50 ms (64-byte prefix): 128 pages 89 (batched 8.1); 512 pages with evidence 122 (batched 25.8)
+- TRAINING p50 ms (forward / forward+backward / step): local 24/39/43; retrieval 29/70/73; evidence 99/167/151
+- OPTIMIZATIONS (before -> after, p50):
+  - per-row page sets encoded together: retrieval 6.3 -> 1.5 ms (4.18x), training step 98 -> 50 ms (1.95x). Outputs equal; gradients differ by rounding only (relative 4.5e-06 float32, 8.2e-15 float64)
+  - batched admission (opt-in): 4.73x; same revisions and accounting, state and 16 committed actions equal to float32 rounding
+  - expert accounting without per-call host conversion: 0.99x on CPU (no gain here; accelerator effect unmeasured)
+- NEGATIVE_RESULTS: grouped (packed) expert dispatch gave a 0.92x speedup over per-expert dispatch (no reliable gain) and stays off; only the traced core path is under 1 ms per byte; in this run experts on six sites added 1.8 ms and the full configuration 0.3 ms to the p50 byte
+- VARIANCE: shared virtual machine; repeated development runs of the same byte path differed by up to 70% in p50 (only the last run is stored). Treat single-run latencies as indicative
+- DOMINANT_COSTS: ERSA step (depthwise convolution, chunked scan, RMS norm) inside commitment; recurrent evidence reading for the recurrent policy; per-byte prefix admission at session start
+- PEAK_MEMORY: benchmark process 1,024,966,656 B; serving-only process RSS 501,522,432 after torch import, 559,624,192 after admitting 512 pages and serving; optimizer state 6,917,556 B; resident carrier 221,184 B for 512 pages
+- COMMIT_SHA: see DEV_STATE.json
+- NEXT_PHASE: R9 consolidated delivery

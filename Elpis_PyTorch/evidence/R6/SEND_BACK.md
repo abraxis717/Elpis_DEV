@@ -1,10 +1,10 @@
 # R6 SEND BACK
 
 - PHASE: R6 learnable substrates and expert integration
-- STATUS: PARTIAL. Ownership, routing, neutrality, bounds and accounting pass; the predeclared expert-contribution gate failed in 3 of 4 task/seed cells. CPU, synthetic fixtures: mechanism and optimization evidence only
+- STATUS: HOLD (first recorded as PARTIAL; DEV_PROTOCOL calls an unmet gate HOLD). Ownership, routing, neutrality, bounds and accounting pass; the predeclared expert-contribution gate failed in 3 of 4 task/seed cells. CPU, synthetic fixtures: mechanism and optimization evidence only
 - SOURCE_CONSERVATION: PASS; no predecessor file modified
 - CHANGED_FILES: src/elpis_unified/{experts.py (new), tower.py, session.py, config.py, evidence.py, geometry.py, training.py, __init__.py}, qualification/suites/q6_experts.py (new), tools/probe_expert_budget.py (new)
-- QUALIFICATION_GATES: `q6_experts.json` 37/40; full run 284/287, 9 blocked (all q0-q5 and predecessor checks pass on commit 578fad3)
+- QUALIFICATION_GATES: `q6_experts.json` 37/40; full run 284/287, 9 blocked (all q0-q5 and predecessor checks pass on commit 578fad3); final clean run at 171fdfd: 37/40 with identical gains
 - PASS_COUNT / FAIL_COUNT: 37 / 3
 - BLOCKERS: none specific to R6
 - PARAMETER_COUNT: substrate 198,400 (shared bank 196,608, router 1,024, six site norms 768), active per row 50,304; full tower 1,257,083 without experts, 1,455,483 with them. TRAINABLE: the unified trainer trains all 198,400

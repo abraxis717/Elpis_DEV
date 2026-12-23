@@ -6,7 +6,7 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "R7",
+ "active_phase": "NONE (delivered; R6 on HOLD)",
  "completed_phases": [
   "R0",
   "R1",
@@ -14,7 +14,10 @@
   "R3",
   "R4",
   "R5",
-  "R6"
+  "R6",
+  "R7",
+  "R8",
+  "R9"
  ],
  "phase_status": {
   "R0": "PASS",
@@ -23,16 +26,16 @@
   "R3": "PASS",
   "R4": "PASS",
   "R5": "PASS",
-  "R6": "PARTIAL",
-  "R7": "IN_PROGRESS",
-  "R8": "NOT_EXECUTED",
-  "R9": "NOT_EXECUTED"
+  "R6": "HOLD",
+  "R7": "PASS",
+  "R8": "PASS",
+  "R9": "PASS"
  },
- "latest_implementation_commit": "64c54e1deab37a0fb4b64737afbef7e7a2139de7",
+ "latest_implementation_commit": "171fdfd6a5fe37b61d6d74735b78acdb091c9005",
  "components": {
-  "HARP": "SESSION_PASS",
+  "HARP": "SESSION_PASS_16_KEY_RETRIEVAL_AT_CHANCE",
   "ERSA": "GRADIENT_PASS",
-  "APRA": "GRADIENT_PASS",
+  "APRA": "PASS_REFINEMENT_LEARNED_1_OF_2_SEEDS",
   "DECODE": "SESSION_PASS",
   "OODA": "PASS",
   "SOPHONTIC": "SUCCESSOR_PASS",
@@ -40,8 +43,9 @@
   "TEMP": "SUCCESSOR_PASS_WITH_NATIVE_DIFF",
   "CHRONOS": "BLOCKED_FORECAST_SLOT_PASS",
   "EXPERT_BANK": "SHARED_SUBSTRATE_PASS",
-  "MOE": "PARTIAL_SUBSTRATE_INTEGRATED_CONTRIBUTION_GATE_FAILED",
-  "TRAINING": "HARNESS_PASS"
+  "MOE": "HOLD_CONTRIBUTION_GATE_UNMET",
+  "TRAINING": "HARNESS_PASS",
+  "PERFORMANCE": "CPU_PROFILED_NO_HARDWARE_QUALIFICATION"
  },
  "predecessor_baseline": {
   "note": "UCB suites run unmodified on the untouched baseline with torch 2.8.0+cu128 / Python 3.11 (CPU)",
@@ -66,11 +70,14 @@
   ]
  },
  "outstanding_dependencies": [
-  "W5C4D4 historical counts (scifact corpus, prefix8 weights unpublished)",
-  "live Chronos serving (chronos model, config, native source unpublished)"
+  "OODA R4A/R4C weights, HARP prefix8 weights, SciFact corpus, Chronos3 model/config/source, Sophontic authority source, historical TEMP binding fixture (pins in elpis_unified.assets)"
  ],
  "unexecuted_tests": [
-  "CUDA device placement (no GPU)"
+  "any GPU execution or Blackwell hardware qualification",
+  "historical checkpoint parity (weights unpublished)",
+  "W5C4D4 historical counts (scifact corpus, prefix8 weights unpublished)",
+  "live Chronos serving",
+  "UCB suites DEPENDENCY_CLOSURE, W5C4D4_R1, W5C4D4_R2, BACKBONE, ARMS, CHRONOS (unpublished assets or sealed paths)"
  ],
  "limitations": {
   "numerical": [
@@ -78,10 +85,28 @@
    "temporal conditioning addressed columns bounded at max(current, 4.0); long-horizon off-subspace float32 drift 2.7e-6 over 2000 steps",
    "conditioning effects measured on untrained weights only (causal coupling, not usefulness)",
    "Expert contribution on a frozen base is below the predeclared 5% in 3 of 4 synthetic cells; it grows with the residual cap and step budget (evidence/R6).",
-   "On near-constant inputs the observe expert site routes every row to the same experts."
+   "On near-constant inputs the observe expert site routes every row to the same experts.",
+   "Batched page encoding and opt-in batched admission match the per-item paths to float32 rounding; training trajectories differ accordingly.",
+   "Mixed-run model comparisons use one seed and reverse under rounding-level perturbation.",
+   "HARP product of cosine softmaxes puts at most about 0.5 weight on one page; 16-key retrieval stays at chance.",
+   "The evidence read collapses onto its null slot when a distractor page is present."
   ],
   "performance": [
-   "no latency measured yet; CPU only, no GPU"
+   "CPU only; no GPU measurement, no hardware qualification",
+   "only the traced core byte path is under 1 ms p50 on the development host",
+   "shared virtual machine: single-run p50 latencies vary by up to about 70% between runs",
+   "expert accounting costs about 0.1-0.15 ms per site per call on CPU"
   ]
- }
+ },
+ "last_full_qualification": {
+  "commit": "171fdfd6a5fe37b61d6d74735b78acdb091c9005",
+  "dirty": false,
+  "checks_passed": 374,
+  "checks_total": 377,
+  "blocked_gates": 9,
+  "failed_suites": [
+   "q6_experts"
+  ]
+ },
+ "continuation": "CONTINUATION.md"
 }
