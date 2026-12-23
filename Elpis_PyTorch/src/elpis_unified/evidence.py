@@ -8,6 +8,9 @@ come from the Tower trigram ``Index``. Byte archives are host-side by contract.
 """
 from __future__ import annotations
 
+import contextlib
+import contextvars
+
 import torch
 from torch import nn
 from torch.nn import functional as F
@@ -21,6 +24,19 @@ from .config import DIM, EvidenceRefinerConfig
 
 PAGE = 32
 EVIDENCE_VOCAB = 259
+
+# The per-hop expert transform is execution-local, never state on the shared module.
+_HOP_TRANSFORM: contextvars.ContextVar = contextvars.ContextVar('elpis_hop_transform', default=None)
+
+
+@contextlib.contextmanager
+def hop_transform(transform):
+    """Apply ``transform`` to the latent after every hop run inside this context (this thread only)."""
+    token = _HOP_TRANSFORM.set(transform)
+    try:
+        yield
+    finally:
+        _HOP_TRANSFORM.reset(token)
 
 
 class ByteView:
@@ -111,14 +127,15 @@ class ResidentEvidence:
 class HopInterpretation(Interpretation):
     """The Tower ``Interpretation`` with an optional per-hop latent transform (APRA expert site).
 
-    Parameters and arithmetic are the parent's; without a transform it is identical."""
-
-    hop_transform = None
+    Parameters and arithmetic are the parent's; without a transform it is identical. The transform
+    is read from the ``hop_transform`` context, so sessions running concurrently cannot see each
+    other's."""
 
     def _hop(self, z, address, embedding, c, position, soft, prior=None):
         z, next_address, pick, step = super()._hop(z, address, embedding, c, position, soft, prior)
-        if self.hop_transform is not None:
-            z = self.hop_transform(z)
+        transform = _HOP_TRANSFORM.get()
+        if transform is not None:
+            z = transform(z)
         return z, next_address, pick, step
 
 
@@ -178,10 +195,7 @@ class EvidenceRefiner(nn.Module):
     def interpret(self, h, view, provider, position: int, *, hops=None, control=None, stop_policy=None,
                   transform=None):
         """Bounded evidence hops over an already built address provider."""
-        self.interpretation.hop_transform = transform
-        try:
+        with hop_transform(transform):
             z, trace = self.interpretation(h[:, None, :], view, provider, position, hops=hops or self.hops,
                                            soft=torch.is_grad_enabled(), control=control, stop_policy=stop_policy)
-        finally:
-            self.interpretation.hop_transform = None
         return z[:, 0], trace

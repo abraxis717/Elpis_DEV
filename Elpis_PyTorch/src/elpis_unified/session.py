@@ -185,10 +185,12 @@ class TowerSession(OODASession):
         self._remember(prefix.long())
         if self.model.evidence is not None:
             with torch.no_grad():
-                self.resident_evidence = ResidentEvidence(
-                    self.model.evidence, self.model.core.backbone.embed.weight, self.model.resident.pages)
+                self.resident_evidence = self._new_resident_evidence()
         self.full_context_admissions += 1
         return generation
+
+    def _new_resident_evidence(self) -> ResidentEvidence:
+        return ResidentEvidence(self.model.evidence, self.model.core.backbone.embed.weight, self.model.resident.pages)
 
     @torch.no_grad()
     def _admit_initial_batched(self, pages, prefix):

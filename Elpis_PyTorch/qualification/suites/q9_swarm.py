@@ -1,0 +1,619 @@
+#!/usr/bin/env python3
+"""R10: conservation of the shared-tower swarm runtime against independent reference sessions.
+
+The reference for every drone is a ``TowerSession`` on its own frozen tower with
+identical weights, executed alone. The swarm runs the same per-drone scripts on
+one shared tower with batched, interleaved execution. Predeclared tolerance on
+this CPU host: **bit equality** of every logit and recurrent tensor, and
+equality of every committed byte, route, retrieval selection, evidence path,
+revision counter and resident buffer. No tolerance is used unless a check says so.
+"""
+from __future__ import annotations
+
+import gc
+import random
+import sys
+import weakref
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from harness import Suite, run_main  # noqa: E402
+
+import torch  # noqa: E402
+
+SEED = 40001
+POLICIES = ('direct', 'refined', 'adaptive', 'direct', 'recurrent')
+
+
+def configs() -> dict:
+    from elpis_unified import EvidenceRefinerConfig, ExpertConfig, TowerConfig
+    from elpis_unified.config import EXPERT_SITES
+    return {'core': TowerConfig(),
+            'evidence': TowerConfig(evidence=EvidenceRefinerConfig()),
+            'full': TowerConfig.full(),
+            'experts': TowerConfig.full(experts=ExpertConfig(sites=EXPERT_SITES))}
+
+
+def frozen(config, *, ties: bool = False):
+    from elpis_unified import UnifiedTower
+    tower = UnifiedTower(config).eval().requires_grad_(False)
+    if tower.experts is not None:            # make the experts matter (fresh output weights are zero)
+        with torch.no_grad():
+            tower.experts.bank.down.normal_(0.0, 0.02, generator=torch.Generator().manual_seed(7))
+    if ties:                                 # every logit equal: argmax and margin ties on every action
+        with torch.no_grad():
+            tower.core.backbone.final.weight.zero_()
+    tower.authority.capture()
+    return tower
+
+
+def context(seed: int, pages: int = 32) -> torch.Tensor:
+    return torch.randint(32, 127, (pages, 32), dtype=torch.uint8, generator=torch.Generator().manual_seed(seed))
+
+
+def history(seed: int) -> torch.Tensor:
+    return torch.randn(512, generator=torch.Generator().manual_seed(seed))
+
+
+# ----------------------------------------------------------------- scripts
+def make_script(drone: int, steps: int, *, policies=POLICIES, temporal=True, teacher=False,
+                observe_every=7, evict=True) -> list:
+    """A deterministic per-drone operation list (seeded by the drone index)."""
+    rng = random.Random(1000 + drone)
+    script = []
+    for i in range(steps):
+        if temporal and i % 5 == 2:
+            script.append(('temporal', rng.gauss(0, 1)))
+        if observe_every and i % observe_every == 3:
+            data = bytes(rng.randrange(32, 127) for _ in range(rng.choice((5, 33, 70, 96))))
+            script.append(('observe', data, rng.random() < 0.8))
+        if evict and i == steps // 2 and drone % 3 == 0:
+            script.append(('evict', 2))
+        if i == 2 * steps // 3 and drone % 4 == 1:
+            script.append(('seal',))
+        policy = policies[(i + drone) % len(policies)]
+        page = rng.randrange(32)
+        byte = rng.randrange(32, 127) if teacher else None
+        script.append(('act', policy, page, byte))
+    return script
+
+
+class Reference:
+    """One drone executed alone through ``TowerSession`` on its own tower."""
+
+    def __init__(self, config, pages, prefix, temporal_seed=None, *, ties=False):
+        from elpis_unified.session import TowerSession
+        from elpis_unified.temporal import TemporalChannel
+        self.pages = pages
+        self.channel = None if temporal_seed is None else TemporalChannel(history(temporal_seed))
+        self.session = TowerSession(frozen(config, ties=ties), temporal=self.channel)
+        self.session.admit_initial(pages, prefix)
+        self.log: list = []
+
+    def run(self, script) -> list:
+        s = self.session
+        for op in script:
+            if op[0] == 'temporal':
+                self.channel.observe(op[1])
+            elif op[0] == 'observe':
+                self.log.append(('observe', s.observe_external(op[1], resident=op[2])))
+            elif op[0] == 'evict':
+                self.log.append(('evict', s.evict_oldest(op[1])))
+            elif op[0] == 'seal':
+                self.log.append(('seal', s.seal()))
+            else:
+                _, policy, page, byte = op
+                if policy == 'recurrent' and s.model.evidence is None:
+                    policy = 'direct'
+                kwargs = {'prefix': self.pages[page, :24]} if policy in ('refined', 'adaptive') else {}
+                ticket, logits, report = s.hypothesize(policy, **kwargs)
+                chosen = int(logits[0].argmax()) if byte is None else byte
+                s.commit(ticket, torch.tensor([[chosen]]))
+                self.log.append(('act', chosen, report['route'], logits, getattr(s, 'last_evidence_path', None)))
+        return self.log
+
+
+class SwarmDrones:
+    """The same scripts on one shared tower: each round submits one operation per drone."""
+
+    def __init__(self, tower, specs, *, config=None):
+        from elpis_unified.swarm.runtime import SwarmRuntime
+        from elpis_unified.temporal import TemporalChannel
+        self.runtime = SwarmRuntime(tower, config)
+        self.pages = [spec[0] for spec in specs]
+        self.channels = [None if seed is None else TemporalChannel(history(seed)) for _, _, seed in specs]
+        self.ids = self.runtime.create_many([dict(pages=p, prefix=x, temporal=c)
+                                             for (p, x, _), c in zip(specs, self.channels)])
+        self.logs: list = [[] for _ in specs]
+
+    def run(self, scripts, *, order=None) -> list:
+        rt = self.runtime
+        cursors = [0] * len(scripts)
+        order = list(range(len(scripts))) if order is None else order
+        while any(c < len(s) for c, s in zip(cursors, scripts)):
+            waiting = []
+            for k in order:
+                script = scripts[k]
+                # temporal samples and boundary operations precede the drone's next action
+                while cursors[k] < len(script) and script[cursors[k]][0] != 'act':
+                    op = script[cursors[k]]
+                    cursors[k] += 1
+                    if op[0] == 'temporal':
+                        self.channels[k].observe(op[1])
+                        continue
+                    if op[0] == 'observe':
+                        request = rt.observe(self.ids[k], op[1], resident=op[2])
+                        rt.run([request])
+                        self.logs[k].append(('observe', request.result()))
+                    else:
+                        session = rt.drones[self.ids[k]].session
+                        value = session.evict_oldest(op[1]) if op[0] == 'evict' else session.seal()
+                        self.logs[k].append((op[0], value))
+                if cursors[k] >= len(script):
+                    continue
+                _, policy, page, byte = script[cursors[k]]
+                cursors[k] += 1
+                if policy == 'recurrent' and rt.tower.evidence is None:
+                    policy = 'direct'
+                kwargs = {'prefix': self.pages[k][page, :24]} if policy in ('refined', 'adaptive') else {}
+                waiting.append((k, rt.act(self.ids[k], policy, byte=byte, **kwargs)))
+            rt.run([r for _, r in waiting])
+            for k, request in waiting:
+                chosen, logits, route = request.result()
+                path = getattr(rt.drones[self.ids[k]].session, 'last_evidence_path', None)
+                self.logs[k].append(('act', chosen, route, logits, path))
+        return self.logs
+
+    def session(self, k):
+        return self.runtime.drones[self.ids[k]].session
+
+
+# ----------------------------------------------------------------- comparisons
+def compare_logs(expected: list, got: list) -> str | None:
+    if len(expected) != len(got):
+        return f'{len(got)} events, expected {len(expected)}'
+    for i, (a, b) in enumerate(zip(expected, got)):
+        if a[0] != b[0]:
+            return f'event {i}: {b[0]} expected {a[0]}'
+        if a[0] != 'act':
+            if a[1] != b[1]:
+                return f'event {i} {a[0]}: {b[1]} expected {a[1]}'
+            continue
+        if a[1] != b[1] or a[2] != b[2] or a[4] != b[4]:
+            return f'event {i}: byte/route/path {b[1], b[2], b[4]} expected {a[1], a[2], a[4]}'
+        if not torch.equal(a[3], b[3]):
+            return f'event {i}: logits differ by {float((a[3] - b[3]).abs().max()):.3e}'
+    return None
+
+
+def same_state(reference, session) -> str | None:
+    a, b = reference, session
+    tensors = [('hidden', a._h, b._h), *[(f'cells{i}', x, y) for i, (x, y) in enumerate(zip(a._s.cells, b._s.cells))],
+               *[(f'tails{i}', x, y) for i, (x, y) in enumerate(zip(a._s.tails, b._s.tails))]]
+    history_a, history_b = getattr(a._s, 'history', None), getattr(b._s, 'history', None)
+    if history_a is not None:
+        tensors.append(('history', history_a, history_b))
+    for name, x, y in tensors:
+        if not torch.equal(x, y):
+            return f'{name} differs'
+    if (a.position, bytes(a.recent)) != (b.position, bytes(b.recent)):
+        return 'position or recent bytes differ'
+    ra, rb = a.revisions(), b.revisions()
+    if ra != rb:
+        return f'revisions differ: { {k: (rb[k], ra[k]) for k in ra if ra[k] != rb[k]} }'
+    ca, cb = a.model.resident, b.model.resident
+    for name in ('pages', 'keys', 'cues', 'order', 'codes'):
+        if not torch.equal(getattr(ca, name), getattr(cb, name)):
+            return f'resident {name} differ'
+    if (ca._pending_pages, ca._pending_cues, bytes(ca._tail)) != (cb._pending_pages, cb._pending_cues, bytes(cb._tail)):
+        return 'resident pending directory or tail differs'
+    if a.resident_evidence is not None:
+        ea, eb = a.resident_evidence, b.resident_evidence
+        if not torch.equal(ea.provider.bank, eb.provider.bank) or ea.index.end != eb.index.end:
+            return 'address bank differs'
+    return None
+
+
+def build_specs(n: int, *, contexts: int = 3, pages: int = 32, temporal=True) -> list:
+    out = []
+    for i in range(n):
+        ctx = context(100 + i % contexts, pages)
+        length = (16, 40, 64)[i % 3]
+        out.append((ctx, ctx.reshape(-1)[:length], (500 + i) if temporal else None))
+    return out
+
+
+def equivalence(suite, label: str, config, *, drones: int, steps: int, runtime_config=None, ties=False,
+                order=None, teacher=False, temporal=True, policies=POLICIES, extra_drones: int = 0,
+                expected=None):
+    specs = build_specs(drones + extra_drones, temporal=temporal)
+    scripts = [make_script(i, steps, teacher=teacher, temporal=temporal, policies=policies)
+               for i in range(drones + extra_drones)]
+    if expected is None:
+        expected = []
+        for i in range(drones):
+            reference = Reference(config, specs[i][0], specs[i][1], specs[i][2], ties=ties)
+            reference.run(scripts[i])
+            expected.append(reference)
+    swarm = SwarmDrones(frozen(config, ties=ties), specs, config=runtime_config)
+    logs = swarm.run(scripts, order=order)
+    problems = []
+    for i in range(drones):
+        problem = compare_logs(expected[i].log, logs[i]) or same_state(expected[i].session, swarm.session(i))
+        if problem:
+            problems.append(f'drone {i}: {problem}')
+    acts = sum(1 for log in logs[:drones] for e in log if e[0] == 'act')
+    suite.check(not problems, f'{label}: {drones} drones x {steps} steps equal their reference sessions bit for bit',
+                acts=acts, problems=problems[:4])
+    stats = swarm.runtime.note()
+    return expected, swarm, stats
+
+
+# ----------------------------------------------------------------- sections
+def conservation(suite):
+    from elpis_unified.swarm.runtime import RuntimeConfig
+    cfgs = configs()
+    references = {}
+    for name, config in cfgs.items():
+        references[name], swarm, stats = equivalence(suite, f'{name}/autoregressive', config, drones=6, steps=24)
+        sizes = [b[1] for b in swarm.runtime.batches]
+        suite.metric(f'{name}/mean_batch', round(sum(sizes) / len(sizes), 2))
+        suite.metric(f'{name}/context_pool', stats['context'])
+        suite.check(max(sizes) >= 4, f'{name}: compatible operations were actually batched', largest=max(sizes))
+    equivalence(suite, 'full/teacher-forced', cfgs['full'], drones=4, steps=16, teacher=True)
+    for policy in ('immediate', 'bounded'):
+        equivalence(suite, f'full/{policy}-dispatch', cfgs['full'], drones=6, steps=24,
+                    runtime_config=RuntimeConfig(policy=policy, max_delay_us=200.0), expected=references['full'])
+    for name in ('core', 'full'):
+        order = list(range(6))
+        random.Random(9).shuffle(order)
+        equivalence(suite, f'{name}/permuted-submission', cfgs[name], drones=6, steps=24, order=order,
+                    expected=references[name])
+        equivalence(suite, f'{name}/with-7-unrelated-drones', cfgs[name], drones=6, steps=24, extra_drones=7,
+                    expected=references[name])
+    equivalence(suite, 'core/eager-kernels', cfgs['core'], drones=6, steps=24,
+                runtime_config=RuntimeConfig(graph='eager'), expected=references['core'])
+    equivalence(suite, 'full/unshared-context', cfgs['full'], drones=6, steps=24,
+                runtime_config=RuntimeConfig(share_context=False), expected=references['full'])
+    equivalence(suite, 'core/all-ties', cfgs['core'], drones=4, steps=12, ties=True)
+
+
+def long_horizon(suite):
+    """Autoregressive recurrent drift over thousands of steps (bit equality, so drift must be zero)."""
+    config = configs()['core']
+    expected, swarm, _ = equivalence(suite, 'core/long-horizon', config, drones=4, steps=1500,
+                                     policies=('direct',))
+    suite.metric('long_horizon_steps_per_drone', 1500)
+
+
+def near_ties(suite):
+    """Adaptive routing exactly at its threshold: identical margins give identical routes."""
+    from elpis_unified.session import TowerSession
+    from elpis_unified.swarm.runtime import SwarmRuntime
+    config = configs()['core']
+    pages = context(100)
+    prefix = pages.reshape(-1)[:40]
+    reference = TowerSession(frozen(config))
+    reference.admit_initial(pages, prefix)
+    runtime = SwarmRuntime(frozen(config))
+    ids = runtime.create_many([dict(pages=pages, prefix=prefix)] * 3)
+    agreed = 0
+    for i in range(12):
+        ticket, logits = reference.prepare()
+        top = logits.topk(2, -1).values
+        margin = float((top[:, 0] - top[:, 1]).min())
+        reference.discard(ticket)
+        tau = margin if i % 2 == 0 else float(torch.nextafter(torch.tensor(margin), torch.tensor(float('inf'))))
+        ticket, logits, report = reference.hypothesize('adaptive', prefix=pages[i, :24], tau=tau)
+        byte = int(logits.argmax())
+        reference.commit(ticket, torch.tensor([[byte]]))
+        requests = [runtime.act(d, 'adaptive', prefix=pages[i, :24], tau=tau) for d in ids]
+        runtime.run(requests)
+        agreed += all(r.result()[0] == byte and r.result()[2] == report['route'] and torch.equal(r.result()[1], logits)
+                      for r in requests)
+    suite.check(agreed == 12, 'adaptive decisions at tau equal to (and one ulp above) the margin match', agreed=agreed)
+
+
+def lifecycle(suite):
+    """Creation and retirement churn, cancellation and failure isolation."""
+    from elpis_unified.swarm.runtime import Backpressure, RuntimeConfig, SwarmRuntime
+    config = configs()['evidence']
+    tower = frozen(config)
+    runtime = SwarmRuntime(tower, RuntimeConfig(queue_limit=4))
+    pages = [context(100 + i) for i in range(4)]
+    keep = runtime.create_many([dict(pages=pages[0], prefix=pages[0].reshape(-1)[:32])] * 2)
+    refs, sessions = [], []
+    rng = random.Random(3)
+    for cycle in range(60):
+        ids = runtime.create_many([dict(pages=pages[rng.randrange(4)], prefix=pages[0].reshape(-1)[:8 + cycle % 3])
+                                   for _ in range(8)])
+        requests = [runtime.act(i, ('direct', 'recurrent')[rng.randrange(2)]) for i in ids + keep]
+        observes = [runtime.observe(ids[0], bytes(rng.randrange(32, 127) for _ in range(40)))]
+        runtime.run(requests + observes)
+        sessions.extend(weakref.ref(runtime.drones[i].session) for i in ids)
+        for i in ids:
+            runtime.retire(i)
+        if cycle == 0:
+            refs.append(len(runtime.pool._contexts) + len(runtime.pool._addresses))
+    gc.collect()
+    alive = sum(1 for r in sessions if r() is not None)
+    pool = runtime.pool.note()
+    suite.check(alive == 0, 'every retired session is reclaimed', alive=alive)
+    suite.check(pool['contexts'] == 1 and pool['address_banks'] == 1,
+                'the context pool holds only the surviving drones content', pool=pool)
+    suite.metric('churn', {'cycles': 60, 'drones_created': runtime.counters['created'],
+                           'retired': runtime.counters['retired'], 'pool': pool})
+
+    # failure isolation: a stale ticket and a poisoned state fail only their own request
+    a, b = keep
+    proposal = runtime.propose(a)
+    runtime.run([proposal])
+    ticket = proposal.result()[0]
+    runtime.run([runtime.commit(a, ticket, 65)])
+    stale = runtime.commit(a, ticket, 65)
+    others = runtime.act(b)
+    runtime.run([stale, others])
+    suite.check(stale.state == 'failed' and others.state == 'done'
+                and runtime.drones[a].session.rejections == 1,
+                'a repeated commitment fails and is counted without affecting other drones')
+    session = runtime.drones[a].session
+    good_h = session._h
+    session._h = good_h * float('nan')
+    poisoned, fine = runtime.act(a), runtime.act(b)
+    runtime.run([poisoned, fine])
+    suite.check(poisoned.state == 'failed' and 'finite' in str(poisoned.error) and fine.state == 'done',
+                'a non-finite row fails only its drone inside a shared batch', error=str(poisoned.error))
+    session._h = good_h
+    suite.check(session._pending is None and runtime.act(a) and True, 'the drone continues after the failure')
+    runtime.run()
+
+    # cancellation: queued and running requests
+    queued = [runtime.act(b) for _ in range(3)]
+    runtime.cancel(queued[1])
+    running = runtime.act(a, 'recurrent')
+    runtime.step()                                   # start programs
+    runtime.cancel(running)
+    runtime.run()
+    suite.check([r.state for r in queued] == ['done', 'cancelled', 'done'] and running.state == 'cancelled'
+                and runtime.drones[a].session._pending is None,
+                'cancelled requests release their ticket and leave other requests intact',
+                states=[r.state for r in queued] + [running.state])
+    rejected = None
+    try:
+        for _ in range(6):
+            runtime.act(b)
+    except Backpressure as exc:
+        rejected = str(exc)
+    runtime.run()
+    suite.check(rejected is not None, 'a full per-drone queue applies backpressure', error=rejected)
+    runtime.suspend(b)
+    parked, moving = runtime.act(b), runtime.act(a)
+    runtime.run([moving])
+    for _ in range(3):
+        runtime.step()
+    suite.check(moving.state == 'done' and parked.state == 'queued', 'a suspended drone does not progress')
+    runtime.resume(b)
+    runtime.run([parked])
+    suite.check(parked.state == 'done', 'a resumed drone progresses')
+    runtime.retire(a)
+    survivor = runtime.act(b)
+    runtime.run([survivor])
+    suite.check(survivor.state == 'done', 'retiring one drone leaves the others and shared weights intact')
+    runtime.close()
+
+
+def sharing_invariants(suite):
+    """One parameter set; shared content is copy-on-write."""
+    from elpis_unified.swarm.runtime import SwarmRuntime
+    tower = frozen(configs()['evidence'])
+    runtime = SwarmRuntime(tower)
+    pages = context(100)
+    ids = runtime.create_many([dict(pages=pages, prefix=pages.reshape(-1)[:32])] * 3)
+    sessions = [runtime.drones[i].session for i in ids]
+    names = {id(p) for p in tower.parameters()}
+    suite.check(all({id(p) for p in s.model.parameters()} == names for s in sessions),
+                'every drone executes the shared parameter objects (no copies)')
+    carriers = [s.model.resident for s in sessions]
+    banks = [s.resident_evidence.provider for s in sessions]
+    suite.check(all(c.pages.data_ptr() == carriers[0].pages.data_ptr() and c.codes is carriers[0].codes
+                    for c in carriers) and all(p.bank.data_ptr() == banks[0].bank.data_ptr()
+                                               and p.table is banks[0].table for p in banks),
+                'identical contexts share pages, keys, byte codes, address table and bank storage')
+    before = [(c.pages.clone(), c.keys.clone(), p.bank.clone()) for c, p in zip(carriers, banks)]
+    runtime.run([runtime.observe(ids[0], bytes(range(32, 127)) * 2)])
+    sessions[1].evict_oldest(3)
+    unchanged = torch.equal(carriers[2].pages, before[2][0]) and torch.equal(carriers[2].keys, before[2][1]) \
+        and torch.equal(banks[2].bank, before[2][2])
+    suite.check(unchanged and len(carriers[0].pages) > 32 and len(carriers[1].pages) == 29,
+                'one drone appending or evicting never alters another drone context')
+    first = sessions[0].resident_evidence.provider
+    suite.check(carriers[0].pages.data_ptr() != carriers[2].pages.data_ptr()
+                and first.bank.data_ptr() != banks[2].bank.data_ptr(), 'the appending drone owns its new extent')
+
+
+def temporal_nonblocking(suite):
+    """A stalled forecaster on the shared temporal executor never delays byte execution."""
+    import threading
+    from elpis_unified.swarm.runtime import SwarmRuntime
+    from elpis_unified.swarm.temporal import TemporalExecutor
+    from elpis_unified.temporal import TemporalChannel
+    release = threading.Event()
+
+    def stalled(window):
+        release.wait(20)
+        return None
+
+    tower = frozen(configs()['core'])
+    runtime = SwarmRuntime(tower)
+    pages = context(100)
+    channels = [TemporalChannel(history(1 + i), forecaster=stalled if i == 0 else None) for i in range(4)]
+    ids = runtime.create_many([dict(pages=pages, prefix=pages.reshape(-1)[:16], temporal=c) for c in channels])
+    executor = TemporalExecutor()
+    for k in range(8):
+        for i, channel in enumerate(channels):
+            executor.submit(channel, 0.1 * (k + i))
+    done = 0
+    for _ in range(16):
+        requests = [runtime.act(i) for i in ids]
+        runtime.run(requests)
+        done += sum(r.state == 'done' for r in requests)
+    blocked = not release.is_set()
+    release.set()
+    executor.drain()
+    executor.close()
+    suite.check(done == 64 and blocked, 'all 64 bytes commit while one forecaster is stalled', done=done)
+    suite.check(executor.processed + executor.dropped == 32 and executor.errors == 0,
+                'every submitted sample is processed or counted as dropped', note=executor.note())
+
+
+def utility(suite):
+    """The existing synthetic assays, evaluated through the swarm and the reference session."""
+    from elpis_unified import EvidenceRefinerConfig, TowerConfig, UnifiedTower, assays
+    from elpis_unified.session import TowerSession
+    from elpis_unified.swarm.runtime import SwarmRuntime
+    from elpis_unified.training import Trainer, TrainingConfig
+
+    for task, steps in (('local', 200), ('retention', 200), ('evidence', 400)):
+        torch.manual_seed(SEED)
+        config = TowerConfig(seed=SEED, evidence=EvidenceRefinerConfig() if task == 'evidence' else None)
+        trainer = Trainer(UnifiedTower(config), TrainingConfig(tbptt=assays.TBPTT))
+        for step in range(steps):
+            trainer.step([assays.training_batch(task, SEED, step)])
+        trainer.close()
+        tower = trainer.tower
+        tower.requires_grad_(False)
+        tower.authority.capture()
+        batch = assays.heldout(task, SEED, count=1)[0]
+        pages = context(5, 16)
+        results = {}
+        for runner in ('reference', 'swarm'):
+            predictions = []
+            if runner == 'reference':
+                for row in range(len(batch.x)):
+                    session = TowerSession(tower)
+                    ctx, prefix, target = _assay_drone(task, batch, row, pages)
+                    session.admit_initial(ctx, prefix)
+                    predictions.append(_assay_answer(task, batch, row, target, session.hypothesize, session.commit))
+                    session.retire()
+            else:
+                runtime = SwarmRuntime(tower)
+                specs = [_assay_drone(task, batch, row, pages) for row in range(len(batch.x))]
+                ids = runtime.create_many([dict(pages=c, prefix=p) for c, p, _ in specs])
+                predictions = _assay_swarm(task, batch, runtime, ids, [t for _, _, t in specs])
+                runtime.close()
+            results[runner] = predictions
+        correct = {k: sum(int(p == y) for p, y, *_ in v) for k, v in results.items()}
+        total = sum(len(_assay_positions(task, batch, row)) for row in range(len(batch.x)))
+        same = all(a[0] == b[0] and torch.equal(a[2], b[2]) for a, b in zip(results['reference'], results['swarm']))
+        suite.check(same and len(results['reference']) == len(results['swarm']),
+                    f'{task} assay: swarm predictions and logits equal the reference session', scored=total)
+        suite.metric(f'utility/{task}', {'steps': steps, 'positions': len(results['swarm']),
+                                         'reference_correct': correct['reference'],
+                                         'swarm_correct': correct['swarm']})
+
+
+def _assay_positions(task, batch, row) -> list:
+    if task == 'evidence':
+        return [t.position for t in batch.evidence if t.row == row]
+    mask = torch.ones(batch.x.shape[1], dtype=torch.bool) if batch.mask is None else batch.mask[row]
+    return [int(i) for i in mask.nonzero().flatten()][:12]
+
+
+def _assay_drone(task, batch, row, pages):
+    """(resident pages, prefix, scored positions) for one assay row."""
+    positions = _assay_positions(task, batch, row)
+    if task == 'evidence':
+        target = next(t for t in batch.evidence if t.row == row)
+        ctx = torch.cat((target.archive.reshape(-1, 32).to(torch.uint8), pages))
+        return ctx, batch.x[row, :target.position + 1].to(torch.uint8), [target.position]
+    return pages, batch.x[row, :1].to(torch.uint8), positions
+
+
+def _assay_answer(task, batch, row, positions, hypothesize, commit):
+    """Teacher-forced byte-by-byte run; returns the last scored (prediction, label, logits)."""
+    start = positions[0] if task == 'evidence' else 0
+    answer = None
+    for t in range(start if task == 'evidence' else 0, positions[-1] + 1):
+        ticket, logits, _ = hypothesize('recurrent' if task == 'evidence' else 'direct')
+        if t in positions:
+            answer = (int(logits.argmax()), int(batch.y[row, t]), logits)
+        commit(ticket, torch.tensor([[int(batch.x[row, t + 1]) if t + 1 < batch.x.shape[1] else 0]]))
+    return answer
+
+
+def _assay_swarm(task, batch, runtime, ids, positions) -> list:
+    answers = [None] * len(ids)
+    starts = [p[0] if task == 'evidence' else 0 for p in positions]
+    cursor = list(starts)
+    while True:
+        live = [i for i in range(len(ids)) if cursor[i] <= positions[i][-1]]
+        if not live:
+            return answers
+        proposals = {i: runtime.propose(ids[i], 'recurrent' if task == 'evidence' else 'direct') for i in live}
+        runtime.run(proposals.values())
+        commits = []
+        for i in live:
+            ticket, logits, _ = proposals[i].result()
+            t = cursor[i]
+            if t in positions[i]:
+                answers[i] = (int(logits.argmax()), int(batch.y[i, t]), logits)
+            following = int(batch.x[i, t + 1]) if t + 1 < batch.x.shape[1] else 0
+            commits.append(runtime.commit(ids[i], ticket, following))
+            cursor[i] += 1
+        runtime.run(commits)
+
+
+def exactness_kernels(suite):
+    """The row-exact mode on this host: calibration, operator check and larger batches."""
+    from elpis_unified.swarm.exact import self_check, vector_block
+    from elpis_unified.swarm.ops import Kernels
+    check = self_check(torch.float32)
+    suite.check(check['ok'], 'batched operators equal per-item operators (float32)', report=check)
+    suite.check(self_check(torch.float64)['ok'], 'batched operators equal per-item operators (float64)')
+    suite.metric('vector_block', {'float32': vector_block(torch.float32), 'float64': vector_block(torch.float64)})
+    tower = frozen(configs()['core'])
+    traced, eager = Kernels(tower), Kernels(tower, graph='eager')
+    for n in (1, 2, 17, 128, 256):
+        g = torch.Generator().manual_seed(n)
+        state = tower.new_state(n)
+        with torch.no_grad():
+            tower.encode_bytes(torch.randint(0, 256, (n, 20), generator=g), state)
+        cells = [state.cells[0][i:i + 1].clone() for i in range(n)]
+        tails = [state.tails[0][i:i + 1].clone() for i in range(n)]
+        data = [[int(b)] for b in torch.randint(0, 256, (n,), generator=g)]
+        a = traced.advance(cells, tails, None, data, [None] * n)
+        b = eager.advance(cells, tails, None, data, [None] * n)
+        worst = 0
+        for i in range(n):
+            s = tower.new_state(1)
+            s.cells, s.tails = [cells[i]], [tails[i]]
+            with torch.no_grad():
+                h = tower.encode_bytes(torch.tensor([data[i]]), s)[:, -1]
+                logits = tower.decision(h, 'one', None, allow_plan=False)
+            ha = a[0][i:i + 1]
+            worst += not (torch.equal(h, ha) and torch.equal(s.cells[0], a[1][i:i + 1])
+                          and torch.equal(s.tails[0], a[2][i:i + 1]) and torch.equal(h, b[0][i:i + 1])
+                          and torch.equal(logits, traced.decide([ha], 'one')[0]))
+        batched = traced.decide([a[0][i:i + 1] for i in range(n)], 'one')[0]
+        singles = torch.cat([tower.decision(a[0][i:i + 1], 'one', None, allow_plan=False) for i in range(n)])
+        suite.check(worst == 0 and torch.equal(batched, singles),
+                    f'N={n}: traced and eager batched kernels equal per-row canonical execution', rows_wrong=worst)
+
+
+def main() -> int:
+    suite = Suite('q9_swarm', 'R10', seed=SEED)
+    torch.manual_seed(SEED)
+    exactness_kernels(suite)
+    conservation(suite)
+    near_ties(suite)
+    long_horizon(suite)
+    sharing_invariants(suite)
+    lifecycle(suite)
+    temporal_nonblocking(suite)
+    utility(suite)
+    suite.block('cuda_execution', 'no CUDA device: the swarm runtime is unqualified on GPU')
+    return suite.finish()
+
+
+if __name__ == '__main__':
+    sys.exit(run_main(main))
