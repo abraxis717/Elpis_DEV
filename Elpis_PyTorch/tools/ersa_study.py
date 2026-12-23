@@ -5,8 +5,8 @@
 
 * ``kernel``  the ERSA block graph alone, the commit (advance) and decision kernels for 1, 8 and 64 rows
               in eager, traced and (not bit-exact) compiled form, with build times;
-* ``bytes``   complete direct bytes of one drone (core and full configurations, 1 and 4 threads), the R10
-              commit and the current tree in alternating processes.
+* ``bytes``   complete bytes of one drone over 128 pages (core and full direct, evidence refined and
+              recurrent; 1 and 4 threads), the R10 commit and the current tree in alternating processes.
 """
 from __future__ import annotations
 
@@ -36,8 +36,10 @@ def timed(fn, reps: int, warm: int = 20) -> dict:
         fn()
         samples.append(time.perf_counter() - start)
     samples.sort()
-    return {'p50_us': round(statistics.median(samples) * 1e6, 1),
-            'p99_us': round(samples[min(len(samples) - 1, int(.99 * len(samples)))] * 1e6, 1)}
+    def at(q):
+        return round(samples[min(len(samples) - 1, int(q * len(samples)))] * 1e6, 1)
+    return {'p50_us': round(statistics.median(samples) * 1e6, 1), 'p95_us': at(.95), 'p99_us': at(.99),
+            'max_us': at(1.0), 'n': len(samples)}
 
 
 def worker_kernel(cfg: dict) -> dict:
@@ -80,9 +82,12 @@ def worker_bytes(cfg: dict) -> dict:
     rt = make_runtime(cfg.get('options', {}), cfg['config'])
     if hasattr(rt, 'warm_up'):
         rt.warm_up()
-    ids = rt.create_many(specs(1, 32))
-    act = lambda: rt.run([rt.act(ids[0])])                                   # noqa: E731
-    result = timed(act, cfg.get('bytes', 1500), warm=100)
+    spec = specs(1, 128)
+    ids = rt.create_many(spec)
+    route = cfg.get('route', 'direct')
+    kwargs = {'prefix': spec[0]['pages'][9, :24]} if route == 'refined' else {}
+    act = lambda: rt.run([rt.act(ids[0], route, **kwargs)])                  # noqa: E731
+    result = timed(act, cfg.get('bytes', 1500), warm=cfg.get('warm', 100))
     session = rt.drones[ids[0]].session
     s = session._s
     result['private_state_bytes'] = sum(t.numel() * t.element_size() for t in (*s.cells, *s.tails, session._h))
@@ -129,20 +134,23 @@ def main(argv=None) -> int:
             print(json.dumps({'kernel': {k: v.get('error', 'ok')[-200:] for k, v in report['kernel'].items()}}),
                   flush=True)
             report['bytes'] = {}
-            for config in ('core', 'full'):
+            for config, route in (('core', 'direct'), ('full', 'direct'), ('evidence', 'refined'),
+                                  ('evidence', 'recurrent')):
+                extra = {'bytes': 200, 'warm': 20} if route == 'recurrent' else {}
                 for threads in (1, 4):
                     runs: dict = {'r10': [], 'r11': []}
                     for k in range(args.repeats):
                         for name in (('r10', 'r11') if k % 2 == 0 else ('r11', 'r10')):
-                            runs[name].append(run('bytes', {'config': config, 'threads': threads},
-                                                  start if name == 'r10' else ROOT))
-                    cell = {name: {'p50_us': round(statistics.median(r['p50_us'] for r in rows), 1),
-                                   'p99_us': round(statistics.median(r['p99_us'] for r in rows), 1),
+                            runs[name].append(run('bytes', {'config': config, 'route': route, 'threads': threads,
+                                                            **extra}, start if name == 'r10' else ROOT))
+                    cell = {name: {**{q: round(statistics.median(r[q] for r in rows), 1)
+                                      for q in ('p50_us', 'p95_us', 'p99_us', 'max_us')},
                                    'private_state_bytes': rows[0]['private_state_bytes'], 'runs': rows}
                             for name, rows in runs.items()}
-                    report['bytes'][f'{config}/{threads}t'] = cell
-                    print(json.dumps({'bytes': f'{config}/{threads}t', **{n: (c['p50_us'], c['p99_us'])
-                                                                        for n, c in cell.items()}}), flush=True)
+                    key = f'{config}/{route}/{threads}t'
+                    report['bytes'][key] = cell
+                    print(json.dumps({'bytes': key, **{n: (c['p50_us'], c['p99_us']) for n, c in cell.items()}}),
+                          flush=True)
         finally:
             if not args.start:
                 subprocess.run(['git', '-C', repository, 'worktree', 'remove', '--force', str(Path(tmp) / 'r10')],
