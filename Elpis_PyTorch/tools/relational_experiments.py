@@ -160,6 +160,23 @@ def train_shared_moe(tower, cfg: dict, train: dict) -> dict:
     return {f: round(sum(v[-50:]) / len(v[-50:]), 4) for f, v in losses.items()}
 
 
+def router_gradient(trainer, episodes: int = 16) -> dict:
+    """Noise of the retrieval router's gradient at the trained point, over fresh training episodes."""
+    import torch
+    head = trainer.tower.relational.faculties['orient'].heads['orient_route']
+    grads = []
+    for i in range(episodes):
+        step = trainer.spec.steps + i
+        trainer.backward(trainer.episode(step), step)
+        g = head.weight.grad
+        grads.append(torch.zeros(head.weight.numel()) if g is None else g.detach().flatten().clone())
+    stacked = torch.stack(grads)
+    mean = stacked.mean(0)
+    variance = float(((stacked - mean) ** 2).sum(1).mean())
+    return {'episodes': episodes, 'mean_gradient_norm': float(mean.norm()), 'variance': variance,
+            'relative_variance': variance / max(float(mean.norm()) ** 2, 1e-30)}
+
+
 def run(cfg: dict, cache: Path) -> dict:
     import torch
 
@@ -205,8 +222,12 @@ def run(cfg: dict, cache: Path) -> dict:
                 trainer.backward(held[family][0], spec.steps)
                 attribution[family] = trainer.gradient_report()
         out['gradient_attribution'] = attribution
+        if spec.routes.mode in ('learned', 'value'):
+            out['router_gradient'] = router_gradient(trainer)
         trainer.optimizer.zero_grad(set_to_none=True)
         trainer.close()
+        if cfg.get('save'):                                   # local weights for benchmarks, never published
+            torch.save(tower.relational.state_dict(), cache / cfg['save'])
     elif arm == 'shared_moe':
         names = ownership(tower)['frozen']
         names = [n for n in names if not n.startswith('experts.')]
@@ -298,7 +319,9 @@ def studies(hybrid_sites=('decide',), steps=STEPS) -> dict:
             principal.append({'name': f'frozen/{condition}/seed{seed}', 'label': 'frozen', 'arm': 'frozen', **base})
             principal.append({'name': f'shared_moe/{condition}/seed{seed}', 'label': 'shared_moe',
                               'arm': 'shared_moe', 'train': {'steps': steps}, **base})
-            principal.append(relational('dense', condition, seed, train={'steps': steps}, evaluation=FULL_EVAL))
+            dense = relational('dense', condition, seed, train={'steps': steps}, evaluation=FULL_EVAL)
+            dense['save'] = f'dense-{condition}-{seed}.pt'       # local weights for the benchmarks
+            principal.append(dense)
             principal.append(relational('dense_small', condition, seed, relational_config={'dense_hidden': 64},
                                         train={'steps': steps}, evaluation=LIGHT_EVAL))
             principal.append(relational('sparse', condition, seed, relational_config={'substrate': 'sparse'},
@@ -338,7 +361,8 @@ def studies(hybrid_sites=('decide',), steps=STEPS) -> dict:
     without = []
     for label, ablate in (('harp', ['harp']), ('apra', ['apra']), ('ersa_recurrence', ['ersa_recurrence']),
                           ('geometry_temporal', ['geometry', 'temporal']),
-                          ('register', ['relation:state.recall', 'register'])):
+                          ('register', ['relation:state.recall', 'register']),
+                          ('second_hop', ['relation:decide.query'])):
         for condition in CONDITIONS:
             for seed in SEEDS:
                 without.append(relational(f'without_{label}', condition, seed,

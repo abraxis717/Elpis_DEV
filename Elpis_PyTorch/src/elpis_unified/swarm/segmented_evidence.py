@@ -49,12 +49,71 @@ def postings(pages: np.ndarray, prev2: np.ndarray, first: int) -> np.ndarray:
     return np.unique((g << SHIFT) | ids)
 
 
+def trigram24(gram: np.ndarray) -> np.ndarray:
+    """``grams``' base-259 code as the three bytes packed in 24 bits (the same order)."""
+    b2 = gram % 259
+    rest = gram // 259
+    return ((rest // 259) << 16 | (rest % 259) << 8 | b2).astype(np.uint32)
+
+
+class Posts:
+    """``postings`` in a compact layout, the same (trigram, page) pairs in the same order, exactly:
+
+    * pages spanning fewer than 256: one uint32 ``trigram24 << 8 | page - base`` (4 bytes a posting);
+    * otherwise trigrams as uint32 with pages as uint16 or uint32 offsets (6 or 8 bytes).
+
+    The wide layout is 8 bytes a posting."""
+
+    __slots__ = ('base', 'packed', 'keys', 'offsets')
+
+    def __init__(self, wide: np.ndarray):
+        grams_, page = wide >> SHIFT, (wide & MASK).astype(np.int64)
+        trigrams = trigram24(grams_)
+        self.base = int(page.min()) if len(page) else 0
+        offset = page - self.base
+        span = int(offset.max()) if len(offset) else 0
+        if span < 256:
+            self.packed, self.keys, self.offsets = (trigrams << 8) | offset.astype(np.uint32), None, None
+        else:
+            self.packed, self.keys = None, trigrams
+            self.offsets = offset.astype(np.uint16 if span < 1 << 16 else np.uint32)
+
+    def __len__(self) -> int:
+        return len(self.keys if self.packed is None else self.packed)
+
+    @property
+    def nbytes(self) -> int:
+        if self.packed is not None:
+            return self.packed.nbytes
+        return self.keys.nbytes + self.offsets.nbytes
+
+    def wide(self) -> np.ndarray:
+        t = (self.packed >> 8) if self.packed is not None else self.keys
+        t = t.astype(np.uint64)
+        gram = ((t >> np.uint64(16)) * 259 + ((t >> np.uint64(8)) & np.uint64(255))) * 259 + (t & np.uint64(255))
+        offset = (self.packed & 255) if self.packed is not None else self.offsets
+        return (gram << SHIFT) | (offset.astype(np.uint64) + np.uint64(self.base))
+
+    def ranges(self, trigrams: np.ndarray):
+        """``[lo, hi)`` of each query trigram (24-bit codes)."""
+        if self.packed is not None:
+            low = trigrams << 8
+            return np.searchsorted(self.packed, low), np.searchsorted(self.packed, low | 255, side='right')
+        return np.searchsorted(self.keys, trigrams), np.searchsorted(self.keys, trigrams, side='right')
+
+    def pages_at(self, positions: np.ndarray) -> np.ndarray:
+        offset = (self.packed[positions] & 255) if self.packed is not None else self.offsets[positions]
+        return offset.astype(np.int64) + self.base
+
+
 def compacted(arrays: list) -> list:
     """Merge sorted posting arrays while the newest is at least half its predecessor (never in place)."""
     while len(arrays) >= 2 and 2 * len(arrays[-1]) >= len(arrays[-2]):
-        merged = np.concatenate((arrays.pop(-2), arrays.pop()))
+        newer, older = arrays.pop(), arrays.pop()
+        compact = isinstance(older, Posts)
+        merged = np.concatenate((older.wide(), newer.wide())) if compact else np.concatenate((older, newer))
         merged.sort()
-        arrays.append(merged)
+        arrays.append(Posts(merged) if compact else merged)
     return arrays
 
 
@@ -263,19 +322,25 @@ class SegmentedIndex:
             return torch.empty(0, dtype=torch.long), 0
         keys = np.unique(grams(query[0].numpy())).astype(np.uint64)
         lows, highs = keys << SHIFT, (keys + np.uint64(1)) << SHIFT
+        trigrams = trigram24(keys) if e.pool.compact_postings else None
         index = np.arange(len(keys))
         pages, terms = [], []                      # one (page, key) pair per posting hit, per array
         counts = np.zeros(len(keys), np.int64)
         visits = 0
         for a in self.arrays():                    # disjoint pages; within one, a page's hits are in key order
-            lo = np.searchsorted(a, lows)
-            lengths = np.searchsorted(a, highs) - lo
+            compact = isinstance(a, Posts)
+            if compact:
+                lo, hi = a.ranges(trigrams)
+            else:
+                lo, hi = np.searchsorted(a, lows), np.searchsorted(a, highs)
+            lengths = hi - lo
             total = int(lengths.sum())
             if not total:
                 continue
             visits += total
             positions = np.arange(total) + np.repeat(lo - (np.cumsum(lengths) - lengths), lengths)
-            p, k = (a[positions] & MASK).astype(np.int64), np.repeat(index, lengths)
+            p = a.pages_at(positions) if compact else (a[positions] & MASK).astype(np.int64)
+            k = np.repeat(index, lengths)
             if origin:
                 keep = p > origin
                 p, k = p[keep] - origin, k[keep]
@@ -383,7 +448,7 @@ class SegmentedEvidence(ResidentEvidence):
         key = hashlib.sha256(repr((b'postings', *weights, start, prev2.tolist())).encode())
         feed(key, pages)
         key = key.digest()
-        group = pool._lookup(pool.group_store, key, lambda: PostingGroup(postings(pages.numpy(), prev2, start),
+        group = pool._lookup(pool.group_store, key, lambda: PostingGroup(pool.posts(pages.numpy(), prev2, start),
                                                                           start, len(pages), key))
         self.groups.append(self._hold(group))
         chunks = []                       # (pages, first page, prev2, key, shared segment or None)
@@ -417,8 +482,8 @@ class SegmentedEvidence(ResidentEvidence):
         key = hasher.digest()
 
         def build():
-            return Segment(self._encode(pages), [postings(pages.numpy(), prev2, start)], start, _last2(pages), key,
-                           admitted=False, hasher=hasher)
+            return Segment(self._encode(pages), [self.pool.posts(pages.numpy(), prev2, start)], start,
+                           _last2(pages), key, admitted=False, hasher=hasher)
         return self.pool._lookup(self.pool.segment_store, key, build)
 
     def _append(self, pages: torch.Tensor) -> None:
@@ -434,7 +499,7 @@ class SegmentedEvidence(ResidentEvidence):
                 return
             if tip.owners == 1:
                 self.pool.forget(self.pool.segment_store, tip.key, tip)
-                posts = postings(pages.numpy(), tip.last2, tip.start + tip.length)
+                posts = self.pool.posts(pages.numpy(), tip.last2, tip.start + tip.length)
                 tip.extend(self._encode(pages), posts, _last2(pages), hasher.digest(), hasher)
                 self.pool.register(self.pool.segment_store, tip.key, tip)
                 return

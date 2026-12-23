@@ -61,8 +61,8 @@ class Register:
 
     __slots__ = ('value', 'tags', 'publications', 'invalidations')
 
-    def __init__(self, width: int):
-        self.value = torch.zeros(1, width)
+    def __init__(self, width: int, device=None):
+        self.value = torch.zeros(1, width, device=device)
         self.tags = None
         self.publications = 0
         self.invalidations = 0
@@ -80,7 +80,7 @@ class Register:
         self.publications += 1
 
     def copy(self) -> 'Register':
-        out = Register(self.value.shape[-1])
+        out = Register(self.value.shape[-1], self.value.device)
         out.value, out.tags = self.value.clone(), self.tags
         out.publications, out.invalidations = self.publications, self.invalidations
         return out
@@ -91,7 +91,7 @@ class RelationalPass:
 
     def _relational_init(self, publish_temporal: bool) -> None:
         self.publish_temporal = publish_temporal
-        self.register = Register(self.model.relational.config.register_width)
+        self.register = Register(self.model.relational.config.register_width, self.model.device)
         self.signal = None                       # the last consumed publication
         self.relational_actions = 0
         self.relational_counters = collections.Counter()
@@ -175,7 +175,7 @@ class RelationalPass:
         geometry = h.new_zeros(1, 128) if geometry is None else geometry
         signal = self.signal if self.publish_temporal else None
         publication = torch.tensor([[0.0 if signal is None else signal, 0.0 if signal is None else 1.0]],
-                                   dtype=h.dtype)
+                                   dtype=h.dtype, device=h.device)
         plan['inputs'] = (plan['z'], oriented['guide'], plan['correct'], geometry, publication, recalled.clone())
         if enabled('orient.publish') and bool(oriented['gate'][0, 0] > 0):
             self.register.publish(oriented['value'], tags)

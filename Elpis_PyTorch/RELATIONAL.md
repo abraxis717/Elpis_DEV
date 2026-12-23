@@ -1,0 +1,124 @@
+# Relational substrate over frozen faculties (R12)
+
+The faculties keep their mathematics; what trains is the substrate that decides
+which relationship between them to use, what to send, when to retrieve again and
+how to use what comes back. Code: `src/elpis_unified/relational/`. Evidence:
+`evidence/R12/`. Measured status of each claim: `evidence/R12/RESULTS.md`.
+
+## Three kinds of routing
+
+| Kind | Decides | Where | Learned |
+|---|---|---|---|
+| expert routing | which experts of one faculty's bank compute | `ExpertBlock.router` | yes (sparse/hybrid) |
+| relational routing | which relationship between faculties is used (retrieve, retrieve again, publish) | `orient.route`, `decide.continue`, `*.publish.gate` | yes |
+| runtime scheduling | when a ready operation runs, in which batch | `swarm/runtime.py`, `relational/swarm.py` | no: dependencies, validity, fairness |
+
+Learned routers only propose. `contracts.validate` and the session refuse a
+proposal whose relationship, endpoints, revisions, payload or budget are invalid,
+and the action then falls back to direct implicit guidance.
+
+## Relationships
+
+`contracts.RELATIONSHIPS` is the closed list (not all-to-all). Each has source,
+destination, purpose, payload, ownership, differentiability, validity rule, cost
+bound and a test (`RELATIONAL_CONTRACTS.json`, `FACULTY_INTERFACE_MATRIX.json`).
+
+```
+            orient.query ──────────► observe (HARP read, frozen keys/projection/codes)
+            orient.route ──────────► observe          │
+                 ▲                                    ▼ observe.evidence
+   ERSA orientation h ── orient.guide ──► act ◄── decide (APRA anchored refinement, frozen)
+     │   ▲                                ▲  ▲        │ decide.correct
+     │   └──── observe.stimulate ─────────┼──┼────────┘ decide.continue / decide.query ─► observe (hop 2)
+     │            (optional)              │  │
+     ├─ orient.publish ──► register ── state.recall
+     │   observe.publish ─►   ▲
+     └─ geometry.condition, temporal.condition ──► act (read only)
+                                   act = frozen tied Decode of z + integration
+```
+
+A position takes one plan: act directly (no retrieval, the neutral APRA latent),
+one hop (retrieve and refine), or two (a second query built from the correction
+and a second refinement). `max_hops = 2`. Publications go to the drone's
+register, tagged with context revision, address epoch and weight generation; a
+stale register reads as empty.
+
+## Faculty substrates
+
+One network per faculty: an RMS-normalized input interface per typed input,
+projected to `width` (64), plus an embedding of the relationship being computed,
+a residual block (dense SwiGLU of 128 hidden, or a sparse bank of 4 experts of
+32 hidden with top-2 routing), and one head per relationship. Every head starts
+at zero, so an untrained substrate is exactly the frozen tower's direct action
+(bit for bit, `q12_routers`). `hybrid` puts sparse banks only at the listed
+faculties.
+
+## Parameter freezing
+
+- Trainable: `tower.relational.*` only. Everything else (ERSA, HARP, APRA,
+  Decode, embeddings, geometry, temporal policy) is frozen.
+- Frozen differentiable operations are used in the forward pass so gradients
+  reach the interfaces that built their inputs; nothing wraps the tower in
+  `no_grad` where a gradient is needed. The orientation is recomputed without a
+  graph only when nothing trainable feeds it (with `observe.stimulate` it is
+  differentiated step by step).
+- Discrete operations are relaxed in training: the resident read becomes a
+  softmax over the same candidate set; decisions become probabilities (or
+  samples). Serving takes hard decisions through the real carrier read.
+- `FrozenTrainer` hashes every frozen parameter and operator buffer before and
+  after; `gradient_report` attributes gradients by faculty and relationship and
+  lists any frozen parameter that received one.
+- Session state (recurrent state, register, context) evolving is not a parameter
+  mutation. Inference never mutates parameters.
+- Training all tower parameters (`joint=True`) is a separately labelled arm, not
+  the frozen result.
+
+## Training
+
+```bash
+python -B tools/relational_experiments.py --study principal,hybrid_sites --workers 4
+```
+
+```bash
+python -B tools/relational_experiments.py --study hybrid,credit,economy,without,stimulation --workers 4
+```
+
+```bash
+python -B tools/r12_report.py
+```
+
+One run is one process with one thread and deterministic algorithms;
+`--run '<config json>'` reproduces it. `TrainSpec` (in `relational/training.py`):
+steps, learning rate, routing method (`expected`, `gumbel`, `reinforce`,
+`value`), hop and write prices, entropy bonus, exploration floor, curriculum on
+the number of resident keys, routes (`learned`, `value`, `oracle`, `fixed`,
+`random`), oracle pages, held ablations, joint. Checkpoints are exact resumes
+and refuse a tower whose frozen faculties differ.
+
+Condition 2 (pretrained faculties) trains a core tower on the predecessor's
+assays plus a key-separation term, seeds disjoint from the relational fixtures,
+then freezes it (`relational/pretrain.py`). Those weights stay local.
+
+## Ownership and sharing
+
+| State | Owner | Shared across drones |
+|---|---|---|
+| frozen tower parameters | tower | yes, one copy |
+| faculty substrates and routers | `tower.relational` | yes, one copy |
+| recurrent state, orientation | drone | no |
+| register (published results), 64 floats | drone | no |
+| conditioned-geometry readout, pending stimulus | drone | no |
+| pending proposal and pass intermediates | drone, one request | no (released at completion) |
+| resident context blocks | segment pool | yes, private appends |
+| counters | drone | no |
+
+## Serving and swarm
+
+`RelationalSession.prepare_relational()` returns an ordinary single-use ticket;
+`deliberate()` and `observe_relational()` publish without a byte.
+`RelationalSwarmRuntime` serves `act(drone, 'relational')`, `deliberate` and
+`observe_relational`, batching `relational-orient`, `relational-hop` and
+`relational-act` across drones at different depths; it equals each drone run alone
+bit for bit (`q12_swarm`), because every matrix product is computed as a batched
+product per item, for one drone as for many. The R11 runtime and policies are
+unchanged.

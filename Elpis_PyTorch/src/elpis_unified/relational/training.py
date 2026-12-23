@@ -50,11 +50,14 @@ class TrainSpec:
     steps: int = 3000
     lr: float = 3e-3
     weight_decay: float = 0.01
+    betas: tuple = (0.9, 0.999)
     grad_clip: float = 1.0
     method: str = 'expected'
     cost: float = 0.0                 # price of one hop (retrieval and refinement)
     write_cost: float = 0.0
     entropy: float = 0.02             # routing entropy bonus, annealed away over the first half
+    explore: float = 0.2              # floor on every plan's training weight, so no path is starved...
+    explore_final: float = 0.02       # ...annealed to this over the first 80% of the steps
     families: tuple = fixtures.TRAIN_FAMILIES
     routes: forward.Routes = forward.Routes()
     oracle_pages: bool = False        # controlled interfaces: the gold page instead of the query
@@ -62,20 +65,28 @@ class TrainSpec:
     joint: bool = False               # arm F: every tower parameter trains
     value_weight: float = 1.0
     curriculum: tuple = CURRICULUM    # ((fraction of steps, resident keys), ...); () uses full contexts
+    # families the curriculum applies to: with one resident key, the memory families could be answered by
+    # retrieving at the question mark, a strategy that turns wrong as soon as there are two keys
+    curriculum_families: tuple = ('lookup', 'chain')
     seed: int = 40001
 
     def __post_init__(self):
         object.__setattr__(self, 'families', tuple(self.families))
         object.__setattr__(self, 'ablate', tuple(self.ablate))
         object.__setattr__(self, 'curriculum', tuple((float(a), int(b)) for a, b in self.curriculum))
+        object.__setattr__(self, 'betas', tuple(float(b) for b in self.betas))
+        object.__setattr__(self, 'curriculum_families', tuple(self.curriculum_families))
         need(self.method in METHODS, f'method in {METHODS}')
         need(self.steps >= 1 and self.lr > 0 and self.cost >= 0 and self.entropy >= 0, 'training spec')
+        need(0 <= self.explore_final <= self.explore < 1, 'exploration floor')
 
     def to_dict(self) -> dict:
         out = dataclasses.asdict(self)
         out['routes']['probabilities'] = list(out['routes']['probabilities'])
         out['families'], out['ablate'] = list(self.families), list(self.ablate)
         out['curriculum'] = [list(c) for c in self.curriculum]
+        out['betas'] = list(self.betas)
+        out['curriculum_families'] = list(self.curriculum_families)
         return out
 
     @classmethod
@@ -129,6 +140,11 @@ class Objective:
     def decisions(self) -> str:
         return 'sample' if self.spec.method == 'reinforce' else 'soft'
 
+    def floor(self, step: int) -> float:
+        spec = self.spec
+        through = min(1.0, step / max(1.0, 0.8 * spec.steps))
+        return spec.explore + (spec.explore_final - spec.explore) * through
+
     def __call__(self, ep, trace, step: int, generator) -> tuple:
         spec, tower = self.spec, self.tower
         mask = ep.mask.float()
@@ -139,11 +155,12 @@ class Objective:
         if learned and spec.entropy and anneal and spec.method != 'reinforce':
             entropy = -spec.entropy * anneal * (_bernoulli_entropy(trace.p1).mean() + _bernoulli_entropy(trace.p2).mean())
         metrics = {}
+        floor = self.floor(step) if learned else 0.0
         if spec.method == 'reinforce' and learned:
-            loss = self._reinforce(ep, trace, mask, positions, anneal, metrics)
+            loss = self._reinforce(ep, trace, mask, positions, anneal, floor, metrics)
         else:
             if spec.method == 'gumbel' and learned:
-                loss = self._gumbel(ep, trace, mask, positions, generator, metrics)
+                loss = self._gumbel(ep, trace, mask, positions, floor, generator, metrics)
             else:
                 ce = _ce(forward.plan_logits(tower, trace), ep.y)                     # [3, B, T]
                 probabilities = trace.plan_probabilities()
@@ -157,16 +174,17 @@ class Objective:
                     writes = spec.write_cost * (trace.write_o + trace.write_e).mean()
                     loss = loss + writes
                 else:
-                    task = (expected * mask).sum() / positions
+                    weighted = expected if not floor else (1 - floor) * expected + floor * ce.mean(0)
+                    task = (weighted * mask).sum() / positions
                     compute = (probabilities * plan_cost(spec, ce.device)).sum(0).mean()
                     writes = spec.write_cost * (trace.write_o + trace.write_e).mean()
                     loss = task + compute + writes
                 metrics['task'] = float(task.detach())
         return loss + entropy, metrics
 
-    def _gumbel(self, ep, trace, mask, positions, generator, metrics):
+    def _gumbel(self, ep, trace, mask, positions, floor, generator, metrics):
         spec = self.spec
-        log_p = trace.plan_probabilities().clamp_min(1e-9).log()                     # [3, B, T]
+        log_p = ((1 - floor) * trace.plan_probabilities() + floor / 3).clamp_min(1e-9).log()   # [3, B, T]
         noise = -torch.log(-torch.log(torch.rand(log_p.shape, generator=generator).clamp(1e-9, 1 - 1e-9)))
         soft = torch.softmax(log_p + noise, 0)
         hard = F.one_hot(soft.argmax(0), 3).permute(2, 0, 1).to(soft.dtype)
@@ -180,12 +198,19 @@ class Objective:
         metrics['task'] = float(task.detach())
         return task + compute + writes
 
-    def _reinforce(self, ep, trace, mask, positions, anneal, metrics):
+    def _reinforce(self, ep, trace, mask, positions, anneal, floor, metrics):
         spec = self.spec
         route, cont = trace.logits['route'], trace.logits['continue']
-        first = trace.p1.detach() > 0.5
+        first = trace.p1.detach() > 0.5                               # the sampled (exploring) actions
         second = first & (trace.p2.detach() > 0.5)
         plan = first.long() + second.long()
+        with torch.no_grad():                                         # importance weight under the floor
+            weight = torch.ones_like(route)
+            for logit, taken, ran in ((route, first, None), (cont, second, first)):
+                p = torch.sigmoid(logit)
+                q = (1 - floor) * p + floor / 2
+                ratio = torch.where(taken, p / q.clamp_min(1e-9), (1 - p) / (1 - q).clamp_min(1e-9))
+                weight = weight * (ratio if ran is None else torch.where(ran, ratio, torch.ones_like(ratio)))
         z = torch.gather(trace.z, 0, plan[None, :, :, None].expand(1, *trace.z.shape[1:]))[0]
         messages = torch.gather(trace.messages, 0, plan[None, :, :, None].expand(1, *trace.messages.shape[1:]))[0]
         ce = _ce(forward.act(self.tower, z, messages), ep.y)                          # [B, T]
@@ -199,7 +224,7 @@ class Objective:
         self.baseline[key] = 0.9 * baseline + 0.1 * signal.mean()
         log_p = F.logsigmoid(route) * first + F.logsigmoid(-route) * (~first)
         log_p = log_p + first * (F.logsigmoid(cont) * second + F.logsigmoid(-cont) * (~second))
-        router = ((signal - baseline) * log_p).mean()
+        router = (weight * (signal - baseline) * log_p).mean()
         # publications are credited with the losses of the positions after them (delayed utility)
         future = torch.flip(torch.cumsum(torch.flip(ce.detach() * mask, (1,)), 1), (1,)) - ce.detach() * mask
         horizon = mask.sum(1, keepdim=True).clamp_min(1.0)
@@ -231,7 +256,8 @@ class FrozenTrainer:
         for name, p in tower.named_parameters():
             p.requires_grad_(name in trainable)
         self.parameters = [p for n, p in tower.named_parameters() if n in trainable]
-        self.optimizer = torch.optim.AdamW(self.parameters, lr=spec.lr, weight_decay=spec.weight_decay)
+        self.optimizer = torch.optim.AdamW(self.parameters, lr=spec.lr, weight_decay=spec.weight_decay,
+                                           betas=spec.betas)
         self.frozen_names = self.groups['frozen']
         self.digest_before = frozen_digest(tower, self.frozen_names)
         self.objective = Objective(tower, spec)
@@ -246,7 +272,11 @@ class FrozenTrainer:
 
     def episode(self, step: int):
         size = self.context_size(step)
-        options = {} if size is None or size >= len(fixtures.KEYS) else {'size': size}
+        family = self.spec.families[step % len(self.spec.families)]
+        if size is None or size >= len(fixtures.KEYS) or family not in self.spec.curriculum_families:
+            options = {}
+        else:
+            options = {'size': size}
         return fixtures.training_episode(self.spec.seed, step, self.spec.families, **options)
 
     def backward(self, ep, step: int) -> dict:
@@ -254,7 +284,10 @@ class FrozenTrainer:
         spec = self.spec
         generator = torch.Generator().manual_seed(spec.seed * 1_000_003 + step)
         self.optimizer.zero_grad(set_to_none=True)
-        trace = forward.run(self.tower, ep, routes=spec.routes, decisions=self.objective.decisions(),
+        routes = spec.routes
+        if spec.method == 'reinforce' and routes.mode == 'learned':
+            routes = dataclasses.replace(routes, explore=self.objective.floor(step))
+        trace = forward.run(self.tower, ep, routes=routes, decisions=self.objective.decisions(),
                             oracle_pages=spec.oracle_pages, ablate=frozenset(spec.ablate), generator=generator)
         loss, metrics = self.objective(ep, trace, step, generator)
         need(torch.isfinite(loss), 'non-finite loss')

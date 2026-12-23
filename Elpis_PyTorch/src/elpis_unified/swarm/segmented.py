@@ -92,8 +92,9 @@ class SegmentPool(ContextPool):
     """Content-addressed blocks, directories and evidence segments of one tower's drones."""
 
     def __init__(self, tower, *, share: bool = True, block_pages: int = BLOCK_PAGES,
-                 group_blocks: int = GROUP_BLOCKS):
+                 group_blocks: int = GROUP_BLOCKS, compact_postings: bool = False):
         super().__init__(tower, share=share)
+        self.compact_postings = compact_postings
         if block_pages <= 0 or group_blocks <= 0:
             raise ValueError('block geometry')
         self.block_pages, self.group_blocks = block_pages, group_blocks
@@ -175,6 +176,12 @@ class SegmentPool(ContextPool):
         from .segmented_evidence import SegmentedEvidence
         count, carrier = source
         return SegmentedEvidence(self, refiner, byte_weight, carrier, count)
+
+    def posts(self, pages, prev2, first: int):
+        """Postings of ``pages`` in this pool's layout."""
+        from .segmented_evidence import Posts, postings
+        wide = postings(pages, prev2, first)
+        return Posts(wide) if self.compact_postings else wide
 
     def note(self) -> dict:
         report = super().note()

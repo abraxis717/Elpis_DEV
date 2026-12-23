@@ -69,6 +69,8 @@ class RuntimeConfig:
     share_context: bool = True
     context: str = 'segmented'      # 'segmented' (shared blocks, private appends) | 'contiguous' (the
                                     # corrected contiguous carrier, kept as the reference)
+    postings: str = 'wide'          # segmented trigram postings: 'wide' (uint64, the R11 reference) |
+                                    # 'compact' (4 or 6 bytes a posting, the same ranking exactly)
     encoding_cache_bytes: int = 32 << 20    # candidate-page encodings reused by recurrence hops (0: none)
     fused_hops: bool = True         # exact fused frozen hop (False: the Tower's hop, the reference)
     prefix_cache: int = 64          # admitted-prefix states kept for later creations (0: none)
@@ -81,6 +83,7 @@ class RuntimeConfig:
              'dispatch order or prefix cache')
         need(self.latency_budget_us >= 0 and self.interactive_per_bulk >= 1, 'latency budget or bulk share')
         need(self.context in ('segmented', 'contiguous'), 'context storage')
+        need(self.postings in ('wide', 'compact'), 'posting layout')
         need(self.encoding_cache_bytes >= 0, 'encoding cache bound')
         need(self.capacity > 0 and self.max_batch > 0 and self.queue_limit > 0 and self.max_pending > 0
              and self.max_delay_us >= 0, 'runtime bounds')
@@ -151,8 +154,10 @@ class SwarmRuntime:
         self.encodings = None
         if tower.evidence is not None and config.encoding_cache_bytes:
             self.encodings = EncodingCache(lambda: tower.authority.generation, config.encoding_cache_bytes)
-        store = SegmentPool if config.context == 'segmented' else ContextPool
-        self.pool = store(tower, share=config.share_context)
+        if config.context == 'segmented':
+            self.pool = SegmentPool(tower, share=config.share_context, compact_postings=config.postings == 'compact')
+        else:
+            self.pool = ContextPool(tower, share=config.share_context)
         self.boundary = AuthorityBoundary(tower)
         self.drones: dict[int, Drone] = {}
         self._next_id = 0

@@ -68,6 +68,15 @@ def read(s: torch.Tensor, values: torch.Tensor, codes: torch.Tensor, *, hard: bo
     return code, index.masked_fill(~has, -1)
 
 
+def capped(d: torch.Tensor, reference: torch.Tensor, ratio: float) -> torch.Tensor:
+    """``d`` limited to ``ratio`` times the RMS of ``reference`` per row (the form of APRA's cap); zero
+    stays zero. The frozen readout and APRA normalize their inputs, so an unbounded payload would only
+    drown the reference and then learn ever more slowly."""
+    size = (d.pow(2).mean(-1, keepdim=True) + 1e-24).sqrt()           # finite gradient at zero
+    limit = ratio * reference.pow(2).mean(-1, keepdim=True).sqrt()
+    return d * (limit / size).clamp(max=1.0)
+
+
 def neutral(tower, h: torch.Tensor) -> torch.Tensor:
     """The evidence-free APRA latent ``h + 0.5 apra(h, 0, 0)``: the direct decision's latent."""
     return neutral_state(tower.core, h)
@@ -101,7 +110,7 @@ def orient_step(tower, x: torch.Tensor, state, stimulus: torch.Tensor | None):
     if tower.lexical is not None and tower.lexical.enabled:
         z, state.history = tower.lexical(z, x, state.history)
     if stimulus is not None:
-        z = z + stimulus[:, None, :]
+        z = z + capped(stimulus[:, None, :], z, tower.relational.config.stimulus_cap)
     z, cells, tails = model.blocks[0](z, state.cells[0], state.tails[0])
     state.cells, state.tails = [cells], [tails]
     state.position += 1

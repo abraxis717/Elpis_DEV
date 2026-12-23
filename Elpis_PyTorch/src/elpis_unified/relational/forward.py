@@ -45,6 +45,7 @@ class Routes:
     writes: str | None = None                    # learned | oracle | never
     probabilities: tuple = (0.25, 0.5, 0.05)     # random: hop 1, hop 2 given hop 1, a publication
     cost: float = 0.0                            # value routing: price of one hop
+    explore: float = 0.0                         # floor on sampled retrieval and continuation decisions
 
     def __post_init__(self):
         if self.mode not in ('learned', 'value', 'oracle', 'fixed', 'random'):
@@ -75,7 +76,8 @@ class Trace:
 
 def act(tower, z: torch.Tensor, messages: torch.Tensor) -> torch.Tensor:
     """Decode integration of one latent and its messages: logits."""
-    delta = tower.relational.emit('act.integrate', z=z, messages=messages)
+    delta = ops.capped(tower.relational.emit('act.integrate', z=z, messages=messages), z,
+                       tower.relational.config.integrate_cap)
     return ops.decode(tower, z + delta)
 
 
@@ -170,7 +172,9 @@ def run(tower, ep, *, routes: Routes = Routes(), decisions: str = 'soft', oracle
 
     # --------------------------------------------------------------- hop 1: retrieve, refine, interpret
     def evidence(code):
-        return sub.emit('observe.evidence', code=code, h=h) if enabled('observe.evidence') else torch.zeros_like(h)
+        if not enabled('observe.evidence'):
+            return torch.zeros_like(h)
+        return ops.capped(sub.emit('observe.evidence', code=code, h=h), h, cfg.evidence_cap)
 
     z0 = h if 'apra_all' in ablate else ops.neutral(tower, h)
 
@@ -229,7 +233,8 @@ def run(tower, ep, *, routes: Routes = Routes(), decisions: str = 'soft', oracle
         if decisions == 'hard':
             return (logit > 0).to(logit.dtype)
         p = torch.sigmoid(logit)
-        sample = _bernoulli(p.detach(), generator)
+        behaviour = (1 - routes.explore) * p.detach() + routes.explore / 2 if routes.explore else p.detach()
+        sample = _bernoulli(behaviour, generator)
         return sample + p - p.detach() if decisions == 'st' else sample
 
     p_hop1, p_hop2 = routes.probabilities[0], routes.probabilities[1]

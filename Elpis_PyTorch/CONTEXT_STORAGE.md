@@ -77,6 +77,18 @@ for cue directories, bank tensors and postings. Measured at 32768 pages
 share more when admissions differ but score slower; groups of 32 score slightly
 faster but leave about three times as much unshared when one page differs.
 
+## Compact postings (R12)
+
+`RuntimeConfig(postings='compact')` stores each posting array as
+`trigram24 << 8 | page offset` in a uint32 (4 bytes) when its pages span fewer
+than 256, else as uint32 trigrams with uint16 or uint32 offsets (6 or 8 bytes),
+against 8 bytes in the reference. The pairs and their order are identical, so
+candidates, visit counts, evidence paths and logits are equal to the wide layout
+(`q12_compact`). The address bank (32 bytes per resident byte, four 64-wide
+float32 anchors per page) has no exact smaller form without re-encoding it,
+which would recur on every hop and change last bits; a 2x total reduction is
+therefore not reachable in the exact runtime (`evidence/R12/compact_evidence.json`).
+
 ## Bounds
 
 A drone's private tensor bytes are its recurrent state and its appended pages

@@ -66,8 +66,8 @@ class RelationalKernels:
         cfg = sub.config
         h, code, base = (torch.cat([item[i] for item in items]) for i in range(3))
         with self.mode(len(items)):
-            e = sub.emit('observe.evidence', code=code, h=h) if cfg.enabled('observe.evidence') \
-                else torch.zeros_like(h)
+            e = ops.capped(sub.emit('observe.evidence', code=code, h=h), h, cfg.evidence_cap) \
+                if cfg.enabled('observe.evidence') else torch.zeros_like(h)
             z, d = ops.refine(tower, base, e)
             decided = sub.emit_many(DECIDE_HEADS, d=d, z=z, h=h)
             published = sub.emit_many(PUBLISH_HEADS, code=code, h=h)
@@ -91,7 +91,8 @@ class RelationalKernels:
                         sub.emit('geometry.condition', a=geometry) if cfg.enabled('geometry.condition') else zero,
                         sub.emit('temporal.condition', s=publication) if cfg.enabled('temporal.condition') else zero,
                         sub.emit('state.recall', r=recalled) if cfg.enabled('state.recall') else zero)
-            delta = sub.emit('act.integrate', z=z, messages=torch.cat(messages, -1))
+            delta = ops.capped(sub.emit('act.integrate', z=z, messages=torch.cat(messages, -1)), z,
+                               cfg.integrate_cap)
             logits = tower.act(z + delta)
         finite = torch.isfinite(logits).all(-1)
         return [(logits[i:i + 1].clone(), bool(finite[i])) for i in range(len(items))]

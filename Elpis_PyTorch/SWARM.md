@@ -131,6 +131,20 @@ time (no batched form is bit-exact). Single-byte ERSA steps run as traced graphs
 of the predecessor's exact specialization; the decision is traced while no
 expert is active.
 
+## Relational execution (R12)
+
+`relational.swarm.RelationalSwarmRuntime` adds the `'relational'` policy and the
+`deliberate` and `observe_relational` requests; every other request runs as
+above. A relational pass is a program of `relational-orient`, `relational-hop`
+(one per retrieval) and `relational-act` operations with the resident reads and
+publications between them, so drones at different depths batch whenever their
+next operation matches. A drone's register, geometry readout and pending
+stimulus are its own; the faculty substrates are one copy in the tower. Every
+matrix product of these kernels is a batched product per item, for one drone as
+for many, which keeps batched execution equal to single-drone execution bit for
+bit (`q12_swarm`). Scaling: `evidence/R12/relational_swarm_execution.json`.
+Design: `RELATIONAL.md`.
+
 ## Context memory
 
 Contexts are persistent segmented structures (`CONTEXT_STORAGE.md`): identical
