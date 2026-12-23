@@ -1,5 +1,5 @@
 {
- "modules": 113,
+ "modules": 116,
  "package_edges": {
   "elpis_unified": [
    "elpis_ooda",
@@ -23,6 +23,7 @@
   "torch"
  ],
  "stdlib": [
+  "bisect",
   "collections",
   "contextlib",
   "contextvars",
@@ -107,6 +108,9 @@
   "elpis_unified.assays": [
    "elpis_unified.training"
   ],
+  "elpis_unified.carrier": [
+   "ooda_dev.carrier"
+  ],
   "elpis_unified.checkpoint": [
    "elpis_unified.config",
    "elpis_unified.tower"
@@ -115,7 +119,9 @@
    "elpis_tower.components.addressing",
    "elpis_tower.components.apra",
    "elpis_tower.components.harp",
+   "elpis_tower.components.hqr.core",
    "elpis_tower.config",
+   "elpis_tower.interfaces.candidates",
    "elpis_unified.config"
   ],
   "elpis_unified.experts": [
@@ -143,6 +149,7 @@
    "elpis_ooda.runtime",
    "elpis_tower.components.exact_selection",
    "elpis_tower.components.harp",
+   "elpis_unified.carrier",
    "elpis_unified.evidence",
    "ooda_dev.carrier"
   ],
@@ -152,7 +159,6 @@
    "elpis_tower.interfaces.candidates",
    "elpis_unified.evidence",
    "elpis_unified.session",
-   "elpis_unified.swarm.context",
    "ooda_dev.session"
   ],
   "elpis_unified.swarm.ops": [
@@ -163,12 +169,29 @@
   ],
   "elpis_unified.swarm.runtime": [
    "elpis_ooda.runtime",
+   "elpis_unified.evidence",
    "elpis_unified.session",
    "elpis_unified.swarm.context",
    "elpis_unified.swarm.drone",
    "elpis_unified.swarm.ops",
+   "elpis_unified.swarm.segmented",
    "ooda_dev.carrier",
    "ooda_dev.decode"
+  ],
+  "elpis_unified.swarm.segmented": [
+   "elpis_unified.carrier",
+   "elpis_unified.swarm.context",
+   "ooda_dev.carrier"
+  ],
+  "elpis_unified.swarm.segmented_evidence": [
+   "elpis_tower.components.addressing",
+   "elpis_tower.components.exact_selection",
+   "elpis_tower.components.lexical_base",
+   "elpis_tower.config",
+   "elpis_tower.interfaces.candidates",
+   "elpis_unified.evidence",
+   "elpis_unified.swarm.context",
+   "elpis_unified.swarm.segmented"
   ],
   "elpis_unified.swarm.temporal": [
    "elpis_unified.temporal"
@@ -178,6 +201,7 @@
   ],
   "elpis_unified.tower": [
    "elpis_ooda.runtime",
+   "elpis_unified.carrier",
    "elpis_unified.config",
    "elpis_unified.evidence",
    "elpis_unified.experts",
@@ -380,6 +404,9 @@
   "elpis_unified.swarm.runtime": [
    "elpis_unified.swarm.ownership",
    "elpis_unified.tower"
+  ],
+  "elpis_unified.swarm.segmented": [
+   "elpis_unified.swarm.segmented_evidence"
   ],
   "elpis_unified.training": [
    "elpis_unified.tower"

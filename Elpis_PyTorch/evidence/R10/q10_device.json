@@ -2,7 +2,7 @@
  "suite": "q10_device",
  "phase": "R10",
  "result": "PASS_WITH_BLOCKED_GATES",
- "utc": "2026-12-23T04:48:33+00:00",
+ "utc": "2026-12-23T19:38:50+00:00",
  "seed": 40001,
  "checks_total": 1,
  "checks_passed": 1,
@@ -39,23 +39,17 @@
     "shape": [
      32,
      32
-    ]
+    ],
+    "tensors": 2
    },
-   "cues": {
+   "appended cues": {
     "side": "host",
     "device": "cpu",
     "dtype": "torch.int64",
     "shape": [
-     32
-    ]
-   },
-   "order": {
-    "side": "host",
-    "device": "cpu",
-    "dtype": "torch.int64",
-    "shape": [
-     32
-    ]
+     2
+    ],
+    "tensors": 1
    },
    "keys": {
     "side": "model",
@@ -64,16 +58,8 @@
     "shape": [
      32,
      32
-    ]
-   },
-   "codes": {
-    "side": "model",
-    "device": "cpu",
-    "dtype": "torch.float32",
-    "shape": [
-     256,
-     128
-    ]
+    ],
+    "tensors": 2
    },
    "bank": {
     "side": "model",
@@ -83,7 +69,18 @@
      32,
      4,
      64
-    ]
+    ],
+    "tensors": 2
+   },
+   "codes": {
+    "side": "model",
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "shape": [
+     256,
+     128
+    ],
+    "tensors": 1
    },
    "ids": {
     "side": "model",
@@ -91,7 +88,8 @@
     "dtype": "torch.int64",
     "shape": [
      32
-    ]
+    ],
+    "tensors": 1
    },
    "table": {
     "side": "model",
@@ -100,7 +98,8 @@
     "shape": [
      259,
      128
-    ]
+    ],
+    "tensors": 1
    },
    "hidden": {
     "side": "model",
@@ -109,7 +108,8 @@
     "shape": [
      1,
      128
-    ]
+    ],
+    "tensors": 1
    },
    "cells": {
     "side": "model",
@@ -120,7 +120,8 @@
      4,
      32,
      32
-    ]
+    ],
+    "tensors": 1
    },
    "tails": {
     "side": "model",
@@ -130,7 +131,8 @@
      1,
      3,
      128
-    ]
+    ],
+    "tensors": 1
    },
    "history": {
     "side": "model",
@@ -139,7 +141,8 @@
     "shape": [
      1,
      2
-    ]
+    ],
+    "tensors": 1
    },
    "pending_cues, pending_pages": {
     "side": "host",
@@ -179,7 +182,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "3ab30cd21c88a4a082a001243ad82834ae0b0996",
+  "commit": "381ab100cfff0d1f751f5d66938a1a8120ab8d37",
   "dirty": false
  },
  "checks": [

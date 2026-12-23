@@ -2,7 +2,7 @@
  "suite": "q10_swarm",
  "phase": "R10",
  "result": "PASS_WITH_BLOCKED_GATES",
- "utc": "2026-12-23T04:51:55+00:00",
+ "utc": "2026-12-23T19:42:33+00:00",
  "seed": 40001,
  "checks_total": 97,
  "checks_passed": 97,
@@ -20,46 +20,62 @@
    "float32": 32,
    "float64": 16
   },
-  "core/mean_batch": 2.22,
+  "core/mean_batch": 2.25,
   "core/context_pool": {
-   "contexts": 5,
+   "contexts": 0,
    "address_banks": 0,
-   "chunks": 5,
-   "hits": 3,
-   "misses": 27
+   "chunks": 0,
+   "hits": 6,
+   "misses": 12,
+   "blocks": 9,
+   "directories": 3,
+   "evidence_segments": 0,
+   "posting_groups": 0
   },
-  "evidence/mean_batch": 1.49,
+  "evidence/mean_batch": 1.37,
   "evidence/context_pool": {
-   "contexts": 5,
-   "address_banks": 5,
-   "chunks": 10,
-   "hits": 5,
-   "misses": 55
+   "contexts": 0,
+   "address_banks": 0,
+   "chunks": 0,
+   "hits": 12,
+   "misses": 24,
+   "blocks": 9,
+   "directories": 3,
+   "evidence_segments": 9,
+   "posting_groups": 3
   },
-  "full/mean_batch": 1.49,
+  "full/mean_batch": 1.37,
   "full/context_pool": {
-   "contexts": 5,
-   "address_banks": 5,
-   "chunks": 10,
-   "hits": 5,
-   "misses": 55
+   "contexts": 0,
+   "address_banks": 0,
+   "chunks": 0,
+   "hits": 12,
+   "misses": 24,
+   "blocks": 9,
+   "directories": 3,
+   "evidence_segments": 9,
+   "posting_groups": 3
   },
-  "experts/mean_batch": 1.56,
+  "experts/mean_batch": 1.41,
   "experts/context_pool": {
-   "contexts": 5,
-   "address_banks": 5,
-   "chunks": 10,
-   "hits": 5,
-   "misses": 55
+   "contexts": 0,
+   "address_banks": 0,
+   "chunks": 0,
+   "hits": 12,
+   "misses": 24,
+   "blocks": 9,
+   "directories": 3,
+   "evidence_segments": 9,
+   "posting_groups": 3
   },
   "core/plain-batched/max_logit_error": 4.76837158203125e-07,
   "core/plain-batched/max_state_error": 3.5762786865234375e-07,
   "core/compiled/max_logit_error": 4.917383193969727e-07,
-  "core/compiled/max_state_error": 4.76837158203125e-07,
+  "core/compiled/max_state_error": 5.364418029785156e-07,
   "max_drones_conserved_end_to_end": 256,
   "scaling/private_bytes_per_drone": {
    "1": [
-    155232
+    155264
    ],
    "16": [
     18496
@@ -69,28 +85,28 @@
    ]
   },
   "scaling/bytes_per_second": {
-   "1": 1390.3,
-   "16": 7594.9,
-   "64": 12025.0
+   "1": 1123.7,
+   "16": 6394.3,
+   "64": 9716.2
   },
   "scaling/latency": {
    "1": {
-    "p50_ms": 0.693,
-    "p99_ms": 0.933
+    "p50_ms": 0.856,
+    "p99_ms": 1.405
    },
    "16": {
-    "p50_ms": 1.987,
-    "p99_ms": 2.753
+    "p50_ms": 2.276,
+    "p99_ms": 5.024
    },
    "64": {
-    "p50_ms": 4.801,
-    "p99_ms": 6.937
+    "p50_ms": 6.043,
+    "p99_ms": 8.25
    }
   },
   "scaling/drone_storage_total": {
-   "1": 155232,
-   "16": 432672,
-   "64": 1320480
+   "1": 155264,
+   "16": 432704,
+   "64": 1320512
   },
   "scaling/marginal_storage_per_drone": [
    18496.0,
@@ -102,11 +118,15 @@
    "drones_created": 482,
    "retired": 480,
    "pool": {
-    "contexts": 1,
-    "address_banks": 1,
+    "contexts": 0,
+    "address_banks": 0,
     "chunks": 0,
-    "hits": 454,
-    "misses": 535
+    "hits": 908,
+    "misses": 710,
+    "blocks": 1,
+    "directories": 1,
+    "evidence_segments": 1,
+    "posting_groups": 1
    }
   },
   "utility/local": {
@@ -148,7 +168,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "3ab30cd21c88a4a082a001243ad82834ae0b0996",
+  "commit": "381ab100cfff0d1f751f5d66938a1a8120ab8d37",
   "dirty": false
  },
  "checks": [
@@ -468,7 +488,7 @@
    "check": "core/compiled: bytes, routes, counters equal; logits and state within 0.0001",
    "detail": {
     "logit_error": 4.917383193969727e-07,
-    "state_error": 4.76837158203125e-07,
+    "state_error": 5.364418029785156e-07,
     "discrete": []
    }
   },
@@ -633,7 +653,7 @@
     ],
     "private": {
      "1": [
-      155232
+      155264
      ],
      "16": [
       18496
@@ -653,9 +673,9 @@
    "check": "batched execution at 64 drones commits at least twice as fast",
    "detail": {
     "rate": {
-     "1": 1390.3136284673963,
-     "16": 7594.914597147773,
-     "64": 12025.036878523542
+     "1": 1123.666338427587,
+     "16": 6394.287343828081,
+     "64": 9716.20144567316
     }
    }
   },
@@ -706,11 +726,15 @@
    "check": "the context pool holds only the surviving drones content",
    "detail": {
     "pool": {
-     "contexts": 1,
-     "address_banks": 1,
+     "contexts": 0,
+     "address_banks": 0,
      "chunks": 0,
-     "hits": 454,
-     "misses": 535
+     "hits": 908,
+     "misses": 710,
+     "blocks": 1,
+     "directories": 1,
+     "evidence_segments": 1,
+     "posting_groups": 1
     }
    }
   },
