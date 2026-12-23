@@ -24,7 +24,11 @@ from .context import SharedEvidence
 
 
 class AuthorityBoundary:
-    """One full authority revalidation (and re-capture) per admission batch instead of one per drone."""
+    """One full authority revalidation per admission batch instead of one per drone.
+
+    The revalidation verifies every parameter against the captured pins and
+    value digests, so the re-capture the single-drone path performs afterwards
+    would store identical pins and is skipped."""
 
     def __init__(self, tower):
         self.tower, self.depth = tower, 0
@@ -37,8 +41,6 @@ class AuthorityBoundary:
 
     def __exit__(self, kind, value, trace):
         self.depth -= 1
-        if not self.depth and kind is None:
-            self.tower.authority.capture()
         return False
 
 

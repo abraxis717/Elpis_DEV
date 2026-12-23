@@ -301,6 +301,32 @@ def inexact_modes(suite):
         RuntimeError, 'compiled kernels are refused in exact mode')
 
 
+def switches(suite):
+    """Runtime switches change arithmetic without a weight generation; admissions must follow them."""
+    from elpis_unified.session import TowerSession
+    from elpis_unified.swarm.runtime import SwarmRuntime
+    for name, config in (('experts', configs()['experts']), ('lexical', configs()['full'])):
+        tower = frozen(config)
+        runtime = SwarmRuntime(tower)
+        ctx = context(5, 16)
+        prefix = ctx.reshape(-1)[:32]
+        states = {}
+        for on in (True, False, True):
+            if name == 'experts':
+                tower.experts.disabled = set() if on else set(tower.experts.norms)
+            else:
+                tower.lexical.enabled = on
+            session = runtime.drones[runtime.create(ctx, prefix)].session
+            reference = TowerSession(tower)
+            reference.admit_initial(ctx, prefix)
+            suite.check(torch.equal(session._h, reference._h) and torch.equal(session._s.cells[0], reference._s.cells[0]),
+                        f'switches/{name}/{"on" if on else "off"}: admission follows the switch (reference equal)')
+            states.setdefault(on, session._h.clone())
+            reference.retire()
+        suite.check(not torch.equal(states[True], states[False]), f'switches/{name}: the switch changes the state')
+        runtime.close()
+
+
 # ----------------------------------------------------------------- sections
 def conservation(suite):
     from elpis_unified.swarm.runtime import RuntimeConfig
@@ -623,33 +649,45 @@ def exactness_kernels(suite):
     suite.check(check['ok'], 'batched operators equal per-item operators (float32)', report=check)
     suite.check(self_check(torch.float64)['ok'], 'batched operators equal per-item operators (float64)')
     suite.metric('vector_block', {'float32': vector_block(torch.float32), 'float64': vector_block(torch.float64)})
-    tower = frozen(configs()['core'])
-    traced, eager = Kernels(tower), Kernels(tower, graph='eager')
-    for n in (1, 2, 17, 128, 256):
-        g = torch.Generator().manual_seed(n)
-        state = tower.new_state(n)
-        with torch.no_grad():
-            tower.encode_bytes(torch.randint(0, 256, (n, 20), generator=g), state)
-        cells = [state.cells[0][i:i + 1].clone() for i in range(n)]
-        tails = [state.tails[0][i:i + 1].clone() for i in range(n)]
-        data = [[int(b)] for b in torch.randint(0, 256, (n,), generator=g)]
-        a = traced.advance(cells, tails, None, data, [None] * n)
-        b = eager.advance(cells, tails, None, data, [None] * n)
-        worst = 0
-        for i in range(n):
-            s = tower.new_state(1)
-            s.cells, s.tails = [cells[i]], [tails[i]]
+    for name, counts in (('core', (1, 2, 17, 128, 256)), ('full', (1, 2, 17, 64)), ('experts', (1, 2, 17, 64))):
+        tower = frozen(configs()[name])
+        traced, eager = Kernels(tower), Kernels(tower, graph='eager')
+        lexical = tower.lexical is not None
+        for n in counts:
+            g = torch.Generator().manual_seed(n)
+            state = tower.new_state(n)
             with torch.no_grad():
-                h = tower.encode_bytes(torch.tensor([data[i]]), s)[:, -1]
-                logits = tower.decision(h, 'one', None, allow_plan=False)
-            ha = a[0][i:i + 1]
-            worst += not (torch.equal(h, ha) and torch.equal(s.cells[0], a[1][i:i + 1])
-                          and torch.equal(s.tails[0], a[2][i:i + 1]) and torch.equal(h, b[0][i:i + 1])
-                          and torch.equal(logits, traced.decide([ha], 'one')[0]))
-        batched = traced.decide([a[0][i:i + 1] for i in range(n)], 'one')[0]
-        singles = torch.cat([tower.decision(a[0][i:i + 1], 'one', None, allow_plan=False) for i in range(n)])
-        suite.check(worst == 0 and torch.equal(batched, singles),
-                    f'N={n}: traced and eager batched kernels equal per-row canonical execution', rows_wrong=worst)
+                tower.encode_bytes(torch.randint(0, 256, (n, 20), generator=g), state)
+            cells = [state.cells[0][i:i + 1].clone() for i in range(n)]
+            tails = [state.tails[0][i:i + 1].clone() for i in range(n)]
+            histories = [state.history[i:i + 1].clone() for i in range(n)] if lexical else None
+            data = [[int(b)] for b in torch.randint(0, 256, (n,), generator=g)]
+            signals = [float(v) if i % 3 == 0 else None for i, v in enumerate(torch.randn(n, generator=g).tanh())]
+            a = traced.advance(cells, tails, histories, data, signals)
+            b = eager.advance(cells, tails, histories, data, signals)
+            worst = 0
+            for i in range(n):
+                s = tower.new_state(1)
+                s.cells, s.tails = [cells[i].clone()], [tails[i]]
+                if lexical:
+                    s.history = histories[i]
+                with torch.no_grad():
+                    if signals[i] is not None:
+                        tower.condition(s, torch.tensor([signals[i]], dtype=torch.float32))
+                    h = tower.encode_bytes(torch.tensor([data[i]]), s)[:, -1]
+                    logits = tower.decision(h, 'one', None, allow_plan=False)
+                ha = a[0][i:i + 1]
+                same = (torch.equal(h, ha) and torch.equal(s.cells[0], a[1][i:i + 1])
+                        and torch.equal(s.tails[0], a[2][i:i + 1]) and torch.equal(h, b[0][i:i + 1])
+                        and torch.equal(logits, traced.decide([ha], 'one')[0]))
+                if lexical:
+                    same = same and torch.equal(s.history, a[3][i:i + 1])
+                worst += not same
+            batched = traced.decide([a[0][i:i + 1] for i in range(n)], 'one')[0]
+            with torch.no_grad():
+                singles = torch.cat([tower.decision(a[0][i:i + 1], 'one', None, allow_plan=False) for i in range(n)])
+            suite.check(worst == 0 and torch.equal(batched, singles),
+                        f'{name} N={n}: traced and eager kernels equal per-row canonical execution', rows_wrong=worst)
 
 
 def main() -> int:
@@ -658,6 +696,7 @@ def main() -> int:
     exactness_kernels(suite)
     conservation(suite)
     inexact_modes(suite)
+    switches(suite)
     near_ties(suite)
     long_horizon(suite)
     sharing_invariants(suite)

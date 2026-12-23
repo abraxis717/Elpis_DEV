@@ -8,9 +8,11 @@ phase barrier. One drone runs one request at a time, so its session semantics
 stay serialized; an exception fails only that request.
 
 Policies: ``immediate`` (one operation per dispatch), ``opportunistic`` (every
-ready operation of the oldest key, the default), ``bounded`` (wait up to
-``max_delay_us`` for more of the same key while submitters may add them).
-Dispatch is first-ready-first-served across keys, so no drone or route starves.
+ready operation of one key, the default), ``bounded`` (dispatch a key only when
+its batch is full or its oldest operation has waited ``max_delay_us``).
+Keys are served in rotation (``order='rotate'``, the default), so cheap batched
+operations are not queued behind expensive single ones, or strictly by the age
+of their oldest operation (``order='oldest'``); neither order starves a key.
 """
 from __future__ import annotations
 
@@ -40,15 +42,18 @@ class RuntimeConfig:
     capacity: int = 4096            # live drones
     max_batch: int = 256
     policy: str = 'opportunistic'   # 'immediate' | 'opportunistic' | 'bounded'
+    order: str = 'rotate'           # key order: 'rotate' | 'oldest'
     max_delay_us: float = 500.0     # 'bounded': longest a ready operation waits for company
     queue_limit: int = 64           # queued requests per drone
     max_pending: int = 65536        # queued requests in total
     exact: bool = True              # row-exact batched kernels
     graph: str = 'auto'             # kernel graphs: 'auto' (traced, core only), 'eager', 'traced', 'compiled'
     share_context: bool = True
+    prefix_cache: int = 64          # admitted-prefix states kept for later creations (0: none)
 
     def __post_init__(self):
         need(self.policy in ('immediate', 'opportunistic', 'bounded'), 'unknown dispatch policy')
+        need(self.order in ('rotate', 'oldest') and self.prefix_cache >= 0, 'dispatch order or prefix cache')
         need(self.capacity > 0 and self.max_batch > 0 and self.queue_limit > 0 and self.max_pending > 0
              and self.max_delay_us >= 0, 'runtime bounds')
 
@@ -114,6 +119,8 @@ class SwarmRuntime:
         self.drones: dict[int, Drone] = {}
         self._next_id = 0
         self._ready: dict = {}                       # key -> deque of drone ids, oldest first
+        self._rotation: collections.deque = collections.deque()
+        self._prefixes: collections.OrderedDict = collections.OrderedDict()
         self._startable: collections.deque = collections.deque()
         self._lock = threading.RLock()
         self.pending = 0
@@ -161,10 +168,17 @@ class SwarmRuntime:
             publication = session.publication()
             signal = None if publication is None else publication.signal
             groups.setdefault((len(values), bytes(values.tolist()), signal), []).append((session, values, publication))
+        computation = self._computation()
+        results = {}
+        for key in groups:
+            cached = self._prefixes.get((computation, key))
+            if cached is not None:                     # the same bytes from the same start: the same state
+                self._prefixes.move_to_end((computation, key))
+                results[key] = cached
         by_length: dict = collections.defaultdict(list)
         for key in groups:
-            by_length[key[0]].append(key)
-        results = {}
+            if key not in results:
+                by_length[key[0]].append(key)
         for length, keys in by_length.items():
             if not length:
                 results.update({key: (None, None, None, None) for key in keys})
@@ -180,10 +194,22 @@ class SwarmRuntime:
             for i, key in enumerate(keys):
                 results[key] = (h[i:i + 1].clone(), cells[i:i + 1].clone(), tails[i:i + 1].clone(),
                                 None if history is None else history[i:i + 1].clone())
+                if self.config.prefix_cache:
+                    self._prefixes[(computation, key)] = results[key]
+                    while len(self._prefixes) > self.config.prefix_cache:
+                        self._prefixes.popitem(last=False)
         for key, members in groups.items():
             h, cells, tails, history = results[key]
             for session, values, publication in members:
                 session.adopt_initial(values, h, cells, tails, history, publication)
+
+    def _computation(self) -> tuple:
+        """What, besides the input, determines a computed state: the weight generation and the
+        runtime switches that change arithmetic without one."""
+        experts, lexical = self.tower.experts, self.tower.lexical
+        return (self.tower.authority.generation,
+                None if experts is None else frozenset(experts.disabled),
+                None if lexical is None else bool(lexical.enabled))
 
     def retire(self, drone_id: int) -> None:
         """Cancel the drone's requests, release a pending action and retire its session."""
@@ -208,7 +234,7 @@ class SwarmRuntime:
                 return
             drone.suspended = True
             if drone.op is not None:
-                self._ready[drone.op.key].remove(drone_id)
+                self._dequeue(drone)
 
     def resume(self, drone_id: int) -> None:
         with self._lock:
@@ -220,6 +246,14 @@ class SwarmRuntime:
                 self._enqueue(drone, drone.op)
             elif drone.queue and drone.program is None:
                 self._startable.append(drone_id)
+
+    def _dequeue(self, drone: Drone) -> None:
+        key = drone.op.key
+        queue = self._ready[key]
+        queue.remove(drone.id)
+        if not queue:
+            del self._ready[key]
+            self._rotation.remove(key)
 
     def _drone(self, drone_id) -> Drone:
         drone = self.drones.get(drone_id)
@@ -275,7 +309,7 @@ class SwarmRuntime:
                 self.pending -= 1
             else:
                 if drone.op is not None and not drone.suspended:
-                    self._ready[drone.op.key].remove(drone.id)
+                    self._dequeue(drone)
                 drone.program.close()                   # releases an uncommitted ticket
                 drone.op = drone.program = drone.request = None
                 if drone.queue and not drone.suspended:
@@ -295,8 +329,14 @@ class SwarmRuntime:
             return byte
         if request.kind == 'act':
             policy, prefix, cursor, tau, hops, byte = request.args
-            ticket, logits, route = yield from self._propose(drone, policy, prefix, cursor, tau, hops)
-            chosen = int(logits[0].argmax()) if byte is None else int(byte)
+            if policy == 'direct' and prefix is None:
+                s._live()
+                need(s._pending is None and s._h is not None, 'prepare boundary')
+                ticket, logits, best = yield from self._direct(drone)
+                route = 'direct'
+            else:
+                (ticket, logits, route), best = (yield from self._propose(drone, policy, prefix, cursor, tau, hops)), None
+            chosen = int(byte) if byte is not None else best if best is not None else int(logits[0].argmax())
             try:
                 yield from self._commit(drone, ticket, chosen)
             finally:
@@ -321,19 +361,19 @@ class SwarmRuntime:
             need(len(s.recent) >= KEY_BYTES, 'resident query needs a 24-byte prefix')
             prefix = torch.tensor(list(s.recent[-KEY_BYTES:]), dtype=torch.uint8)
         if policy == 'direct':
-            ticket, logits = yield from self._direct(drone)
+            ticket, logits, _ = yield from self._direct(drone)
             return ticket, logits, 'direct'
         if policy == 'refined':
             if (yield from self._resident_read(drone, prefix, cursor)):
                 ticket, logits = yield from self._refined(drone)
                 return ticket, logits, 'refined'
-            ticket, logits = yield from self._direct(drone)
+            ticket, logits, _ = yield from self._direct(drone)
             return ticket, logits, 'direct-fallback'
         if policy == 'adaptive':
             if not s.can_prepare():
                 ticket, logits = s.prepare()
                 return ticket, logits, 'adaptive-direct'
-            logits, finite = yield Op(('decide', s.profile), s._h)
+            logits, finite, _ = yield Op(('decide', s.profile), s._h)
             top = logits.topk(2, -1).values
             margin = float((top[:, 0] - top[:, 1]).min())
             if margin < tau and (yield from self._resident_read(drone, prefix, cursor)):
@@ -347,11 +387,13 @@ class SwarmRuntime:
         return ticket, logits, 'recurrent'
 
     def _direct(self, drone):
+        """``(ticket, logits, argmax or None)``."""
         s = drone.session
         if not s.can_prepare():
-            return s.prepare()                          # raises and accounts, or serves a code-carrying session
-        logits, finite = yield Op(('decide', s.profile), s._h)
-        return s.lean_prepare(finite), logits
+            ticket, logits = s.prepare()                # raises and accounts, or serves a code-carrying session
+            return ticket, logits, None
+        logits, finite, best = yield Op(('decide', s.profile), s._h)
+        return s.lean_prepare(finite), logits, best
 
     def _resident_read(self, drone, prefix, cursor):
         s = drone.session
@@ -420,7 +462,8 @@ class SwarmRuntime:
         try:
             if kind == 'decide':
                 logits, finite = k.decide([op.data for op in ops], key[1])
-                return [(logits[i:i + 1].clone(), finite[i]) for i in range(len(ops))]
+                best = logits.argmax(-1).tolist()
+                return [(logits[i:i + 1].clone(), finite[i], best[i]) for i in range(len(ops))]
             if kind in ('advance', 'ingest'):
                 states = [op.data[0] for op in ops]
                 histories = None if self.tower.lexical is None else [s.history for s in states]
@@ -451,9 +494,19 @@ class SwarmRuntime:
             return [self._execute(key, [op])[0] for op in ops]
 
     def _enqueue(self, drone, op) -> None:
+        # a recurrence's next hop goes to the head of its (unbatched) queue: recurrences
+        # then finish first-come-first-served while the other keys keep rotating
+        continuing = op.key[0] == 'hop' and drone.op is not None and drone.op is not op and drone.op.key == op.key
         drone.op = op
         op.ready = time.perf_counter()
-        self._ready.setdefault(op.key, collections.deque()).append(drone.id)
+        queue = self._ready.get(op.key)
+        if queue is None:
+            queue = self._ready[op.key] = collections.deque()
+            self._rotation.append(op.key)
+        if continuing:
+            queue.appendleft(drone.id)
+        else:
+            queue.append(drone.id)
 
     def _resume(self, drone: Drone, value, start: bool = False) -> None:
         request = drone.request
@@ -488,21 +541,35 @@ class SwarmRuntime:
             drone.request, drone.program = request, self._program(drone, request)
             self._resume(drone, None, start=True)
 
+    def _select(self):
+        """``(key, limit)`` of the next dispatch, or None."""
+        config = self.config
+        keys = [k for k in self._rotation if self._ready[k]]
+        if config.order == 'oldest':
+            keys.sort(key=lambda k: self.drones[self._ready[k][0]].op.ready)
+        now = time.perf_counter()
+        for key in keys:
+            limit = 1 if config.policy == 'immediate' or key[0] == 'hop' else config.max_batch
+            if config.policy == 'bounded' and len(self._ready[key]) < limit \
+                    and (now - self.drones[self._ready[key][0]].op.ready) * 1e6 < config.max_delay_us:
+                continue                                 # this key waits for company
+            return key, limit
+        return None
+
     def step(self) -> int:
         """One dispatch decision; returns the number of operations executed."""
         with self._lock:
             self._start()
-            heads = [(self.drones[q[0]].op.ready, key) for key, q in self._ready.items() if q]
-            if not heads:
+            selected = self._select()
+            if selected is None:
                 return 0
-            oldest, key = min(heads, key=lambda h: h[0])
+            key, limit = selected
             queue = self._ready[key]
-            limit = 1 if self.config.policy == 'immediate' or key[0] == 'hop' else self.config.max_batch
-            if (self.config.policy == 'bounded' and len(queue) < limit
-                    and (time.perf_counter() - oldest) * 1e6 < self.config.max_delay_us):
-                return 0                                 # wait for company (bounded)
             ids = [queue.popleft() for _ in range(min(limit, len(queue)))]
-            if not queue:
+            self._rotation.remove(key)
+            if queue:
+                self._rotation.append(key)
+            else:
                 del self._ready[key]
             drones = [self.drones[i] for i in ids]
             ops = [d.op for d in drones]

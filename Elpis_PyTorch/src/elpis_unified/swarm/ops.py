@@ -7,12 +7,13 @@ split them into per-drone clones so no drone retains another's rows. With
 bit for bit; ``exact=False`` runs the plain batched kernels (equal only to
 float rounding) and exists for comparison.
 
-For the core configuration (no lexical fusion, no experts) the ERSA step and the
-decision run as traced graphs of the qualified exact T=1 specialization
-(``ooda_dev.specialized``) and of ``Core.decision``: one graph for a single row
-(traced as is) and one for batches (traced under ``RowExact``), retraced after a
-weight transition. Other configurations run the canonical eager code, whose
-control flow depends on the data.
+A one-byte step runs the ERSA block as a traced graph of the qualified exact
+T=1 specialization (``ooda_dev.specialized``), with lexical fusion before it and
+the orient expert after it in their canonical eager form, in the order of
+``UnifiedTower.encode_bytes``. The decision is traced too (``Core.decision``)
+while no expert is active. Each graph exists for a single row (traced as is) and
+for batches (traced under ``RowExact``), retraced after a weight transition.
+Longer chunks and ``graph='eager'`` run the canonical code.
 
 ``graph='compiled'`` (opt-in, ``exact=False`` only) runs ``torch.compile``
 graphs of the same two functions: about twice as fast, equal only to float32
@@ -55,13 +56,12 @@ class Kernels:
         return RowExact() if self.exact and rows > 1 else contextlib.nullcontext()
 
     def traceable(self) -> bool:
-        tower = self.tower
-        return tower.lexical is None and not tower.modulated() and len(tower.core.backbone.blocks) == 1
+        return len(self.tower.core.backbone.blocks) == 1
 
     def traced(self, rows: int):
-        """``(encode(x, cells, tails), decide(h))`` for ``rows`` and the current generation, or None."""
+        """``(block(z, cells, tails), decide(h))`` for ``rows`` and the current generation, or None."""
         if self.graph == 'eager' or not self.traceable():
-            need(self.graph not in ('traced', 'compiled'), 'this configuration has data-dependent control flow')
+            need(self.graph not in ('traced', 'compiled'), 'the graphs cover single-block backbones')
             return None
         generation = self.tower.authority.generation
         if self._traced is None or self._traced[0] != generation:
@@ -74,27 +74,24 @@ class Kernels:
 
     def warm_up(self) -> None:
         """Build the graphs now (first use of compiled kernels takes tens of seconds)."""
+        m = self.tower.core.backbone
         for rows in (1, 2):
             traced = self.traced(rows)
             if traced is None:
                 return
-            block = self.tower.core.backbone.blocks[0]
+            block = m.blocks[0]
             with torch.no_grad():
-                z, _, _ = traced[0](torch.zeros(rows, 1, dtype=torch.long, device=self.tower.device),
-                                    block.ersa.new_state(rows), block.ersa.new_tail(rows))
+                x = torch.zeros(rows, 1, dtype=torch.long, device=self.tower.device)
+                z, _, _ = traced[0](m.embed(x), block.ersa.new_state(rows), block.ersa.new_tail(rows))
                 traced[1](z[:, -1])
 
     def _functions(self):
-        m = self.tower.core.backbone
-        block = m.blocks[0]
+        block = self.tower.core.backbone.blocks[0]
         graph = specialized.build_block_graph(block.ersa, block, dtype=self.tower.dtype)
-
-        def encode(x, cells, tails):
-            return graph(m.embed(x), cells, tails)
 
         def decide(h):
             return self.tower.core.decision(h, 'one', None)
-        return encode, decide
+        return graph, decide
 
     def _compile(self):
         encode, decide = self._functions()
@@ -105,12 +102,12 @@ class Kernels:
         encode, decide = self._functions()
         m = self.tower.core.backbone
         block = m.blocks[0]
-        x = torch.zeros(rows, 1, dtype=torch.long, device=self.tower.device)
+        z = m.embed(torch.zeros(rows, 1, dtype=torch.long, device=self.tower.device))
         cells, tails = block.ersa.new_state(rows), block.ersa.new_tail(rows)
         with torch.no_grad(), self.mode(rows), warnings.catch_warnings():
             warnings.simplefilter('ignore', torch.jit.TracerWarning)
-            encode = torch.jit.trace(encode, (x, cells, tails), check_trace=False)
-            decide = torch.jit.trace(decide, (m.embed(x)[:, -1],), check_trace=False)
+            encode = torch.jit.trace(encode, (z, cells, tails), check_trace=False)
+            decide = torch.jit.trace(decide, (z[:, -1],), check_trace=False)
         self.compilations += 1
         return encode, decide
 
@@ -131,7 +128,7 @@ class Kernels:
         self._guard()
         n = len(hs)
         h = torch.cat(hs) if n > 1 else hs[0]
-        traced = self.traced(n) if profile == 'one' else None
+        traced = self.traced(n) if profile == 'one' and not self.tower.modulated() else None
         if traced is not None:
             logits = traced[1](h)
         else:
@@ -189,9 +186,18 @@ class Kernels:
         Returns ``(h [N,128], cells, tails, history)``."""
         traced = self.traced(len(x)) if x.shape[1] == 1 else None
         if traced is not None:
-            with self.mode(len(x)):
+            tower = self.tower
+            with self.mode(len(x)):                     # the order of ``UnifiedTower.encode_bytes``
                 cells = self.condition(cells, signals)
-            z, cells, tails = traced[0](x, cells, tails)
+                z = tower.core.backbone.embed(x)
+                if tower.lexical is not None:
+                    if tower.lexical.enabled:
+                        z, history = tower.lexical(z, x, history)
+                    else:
+                        history = tower.lexical.next_history(x, history)
+            z, cells, tails = traced[0](z, cells, tails)
+            with self.mode(len(x)):
+                z = tower.expert('orient', z)
             return z[:, -1], cells, tails, history
         with self.mode(len(x)):
             state = self.state(self.condition(cells, signals), tails, history)
