@@ -15,6 +15,8 @@ COMPONENTS = {
                  ['orientation h', 'byte archive', 'trigram index', 'core byte table']),
     'lexical': ('n-gram / PLE', 'hashed n-gram rows fused into the ERSA input', ['byte ids', 'n-gram history']),
     'experts': ('expert substrate', 'bounded residual routed experts at declared sites', ['site latent']),
+    'relational': ('relational substrate', 'faculty-specific interfaces, expert banks and destination routers',
+                   ['orientation h', 'retrieval results', 'refinement corrections', 'published register']),
 }
 
 # Path prefixes with more specific roles.

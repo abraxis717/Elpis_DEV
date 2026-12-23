@@ -1,0 +1,55 @@
+{
+ "schema": "elpis-r12-predeclared-gates/1",
+ "declared": "before any principal experiment: the commit that adds this file precedes the commit that adds evidence/R12/runs/",
+ "measurement": {
+  "quality": "held-out accuracy with hard (serving) decisions per scored kind, fixtures of elpis_unified/relational/fixtures.py (held-out seeds never used in training)",
+  "aggregation": "mean over training seeds 40001, 7 and 123; individual seeds reported; a gate passes on the mean",
+  "conditions": "random (deterministically initialized frozen faculties) and pretrained (predecessor assays plus HARP key separation, then frozen) are judged separately; neither substitutes for the other"
+ },
+ "meaningful_accuracy": {
+  "rule": "chance + 0.5 * (1 - chance); temporal and geometric chance is 0.5 (the local symbol map with an unknown sign)",
+  "local": 0.55,
+  "lookup1": 0.531,
+  "lookup2": 0.531,
+  "register": 0.531,
+  "register_lookup": 0.531,
+  "delayed": 0.531,
+  "temporal": 0.75,
+  "geometric": 0.75,
+  "register_chain": 0.531
+ },
+ "causal_utilization": {
+  "rule": "a faculty is causally utilized for a kind only when the kind meets meaningful_accuracy, the named intervention lowers it by at least intervention_drop, and the substrate trained without the faculty ends at least trained_without_gap lower",
+  "intervention_drop": 0.25,
+  "trained_without_gap": 0.25,
+  "requirements": {
+   "lookup1": [["harp"], ["apra"]],
+   "lookup2": [["harp"], ["apra"], ["relation:decide.query", "relation:decide.continue"]],
+   "local": [["ersa_recurrence"]],
+   "register": [["ersa_recurrence", "register", "relation:state.recall"]],
+   "register_lookup": [["harp"], ["ersa_recurrence", "register", "relation:state.recall"]],
+   "delayed": [["harp"], ["ersa_recurrence", "register", "relation:state.recall"]],
+   "temporal": [["temporal", "geometry"]],
+   "geometric": [["geometry"]]
+  },
+  "requirement_semantics": "every inner list is one requirement, met by any of its interventions (redundant carriers)"
+ },
+ "routing": {
+  "destination_accuracy_min": 0.9,
+  "vs_fixed_and_random": "learned routing scores at least 0.05 higher pooled accuracy than fixed and random routing, or is within 0.02 of the best of them using at most 0.8 of its hops per position",
+  "soft_to_hard_gap_max": 0.05
+ },
+ "generalization": {
+  "variants": ["long (48 positions)", "distractors (8 same-cue and 8 foreign pages)", "dense_queries (60% query positions)", "unseen_keys (held-out keys as queries, lookup)"],
+  "rule": "the variant meets meaningful_accuracy for its kinds",
+  "composition": "register_chain (2 retrievals from a key shown at position 0) is never trained"
+ },
+ "economy": {
+  "local_unnecessary": "at hop cost 0.1 the unnecessary-hop rate on the local family is at most 0.2",
+  "quality_tolerance": "pooled accuracy at hop cost 0.1 is within 0.02 of hop cost 0",
+  "adaptivity": "hops per position differ between families that need retrieval and families that do not"
+ },
+ "frozen": "SHA-256 over every frozen parameter and buffer is unchanged and no frozen parameter receives a gradient",
+ "selection": "among arms passing the most gates, the one with the fewest trainable then executed MACs within 0.02 pooled accuracy of the best; sparse experts only at sites where they demonstrably improve on the dense block of the same size",
+ "no_weakening": "these thresholds are not changed after runs; unmet gates are reported as failures"
+}

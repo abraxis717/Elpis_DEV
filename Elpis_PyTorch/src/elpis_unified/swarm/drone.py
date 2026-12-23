@@ -178,7 +178,7 @@ class DroneSession(TowerSession):
         need(self._pending is None, 'a pending action blocks forking')
         self._live()
         carrier = self.model.resident.fork()
-        child = DroneSession.__new__(DroneSession)
+        child = type(self).__new__(type(self))
         child.__dict__.update(self.__dict__)
         child.model = DroneView(self.model.tower, carrier, self.model._boundary)
         child.core = _CoreView(self.model.tower, self.core.specialized)

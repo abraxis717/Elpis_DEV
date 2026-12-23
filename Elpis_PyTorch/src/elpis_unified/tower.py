@@ -10,6 +10,8 @@ owns the remaining tower components exactly once:
     evidence   optional APRA evidence recurrence with its address bank
     lexical    optional n-gram / PLE fusion before the ERSA mixer
     experts    optional shared routed expert substrate (bounded residual sites)
+    relational optional faculty-specific relational substrate (``elpis_unified.relational``);
+               it acts only through the relational policy, never on the direct path
 
 Ownership rules: learned parameters live here and nowhere else; recurrent
 state, resident context, temporal records, typed state and accounting belong to
@@ -87,6 +89,11 @@ class UnifiedTower(OODAModel):
             with seeded(config.seed, 'experts'):
                 self.experts = ExpertSubstrate(config.experts)
             self.experts.reset_from_seed(component_seed(config.seed, 'experts-reset'))
+        self.relational = None
+        if config.relational is not None:
+            from .relational.substrate import RelationalSubstrate
+            with seeded(config.seed, 'relational'):
+                self.relational = RelationalSubstrate(config.relational)
         self.authority.capture()
 
     # ------------------------------------------------------------- placement

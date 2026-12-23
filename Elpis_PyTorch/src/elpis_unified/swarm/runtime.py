@@ -137,6 +137,8 @@ class _Failure:
 
 
 class SwarmRuntime:
+    session_class = DroneSession                  # a successor runtime may serve richer sessions
+
     def __init__(self, tower, config: RuntimeConfig | None = None):
         config = config or RuntimeConfig()
         need(not tower.training and all(not p.requires_grad for p in tower.parameters()), 'frozen eval tower')
@@ -179,8 +181,8 @@ class SwarmRuntime:
                 with self.boundary:
                     for spec in specs:
                         view = DroneView(self.tower, self.pool.carrier(), self.boundary)
-                        session = DroneSession(view, self.pool, temporal=spec.get('temporal'),
-                                               profile=spec.get('profile', 'one'))
+                        session = self.session_class(view, self.pool, temporal=spec.get('temporal'),
+                                                     profile=spec.get('profile', 'one'))
                         session.publish_initial(spec['pages'])
                         sessions.append((session, spec['prefix']))
                     self._admit_prefixes(sessions)

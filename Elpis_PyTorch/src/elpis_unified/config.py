@@ -4,6 +4,8 @@ from __future__ import annotations
 import dataclasses
 from dataclasses import dataclass
 
+from .relational.config import RelationalConfig
+
 # Geometry of the qualified OODA core (elpis_ooda.runtime); not configurable here.
 DIM = 128
 HEADS = 4
@@ -80,6 +82,7 @@ class TowerConfig:
     lexical: LexicalConfig | None = None
     geometry: GeometryConfig = dataclasses.field(default_factory=GeometryConfig)
     experts: ExpertConfig | None = None
+    relational: RelationalConfig | None = None          # faculty-specific relational learning (R12)
 
     @classmethod
     def full(cls, **changes) -> "TowerConfig":
@@ -92,6 +95,9 @@ class TowerConfig:
             out["lexical"]["orders"] = list(out["lexical"]["orders"])
         if out["experts"] is not None:
             out["experts"]["sites"] = list(out["experts"]["sites"])
+        if out["relational"] is not None:
+            out["relational"]["sparse"] = list(out["relational"]["sparse"])
+            out["relational"]["relationships"] = list(out["relational"]["relationships"])
         return out
 
     @classmethod
@@ -100,5 +106,5 @@ class TowerConfig:
         if unknown:
             raise ValueError(f"unknown tower configuration fields {sorted(unknown)}")
         kinds = {"evidence": EvidenceRefinerConfig, "lexical": LexicalConfig, "geometry": GeometryConfig,
-                 "experts": ExpertConfig}
+                 "experts": ExpertConfig, "relational": RelationalConfig}
         return cls(**{k: (kinds[k](**v) if k in kinds and v is not None else v) for k, v in data.items()})
