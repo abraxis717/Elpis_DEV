@@ -1,0 +1,5838 @@
+{
+ "schema": "elpis-divergent-scaling/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "901631d74b45ccea1137b19efaa3c2fed2cc19f7",
+  "dirty": false
+ },
+ "cells": [
+  {
+   "config": {
+    "pages": 128,
+    "n": 1
+   },
+   "admission_ms_per_drone": 98.747,
+   "evidence_ms_per_drone": 36.331,
+   "admitted": {
+    "rss_delta": 23724032,
+    "private_mean": 204848,
+    "private_max": 204848,
+    "shared_bytes": 0,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 20480,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 2048,
+      "shared": 0
+     },
+     "address_bank": {
+      "private": 131072,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 32752,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 18432,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 64,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 24440832,
+    "private_mean": 207744,
+    "private_max": 207744,
+    "shared_bytes": 0,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 20816,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 2048,
+      "shared": 0
+     },
+     "address_bank": {
+      "private": 133120,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 33264,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 18432,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 64,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 4605,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 1,
+     "p50_ms": 13.199,
+     "max_ms": 13.199
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 210640,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 222224,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 268560,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 453904,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1195280,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 1,
+    "p50_ms": 20.894,
+    "max_ms": 20.894
+   },
+   "fork_latency": {
+    "n": 1,
+    "p50_ms": 0.262,
+    "max_ms": 0.262
+   },
+   "evict_latency": {
+    "n": 1,
+    "p50_ms": 0.243,
+    "max_ms": 0.243
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": null,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 33062912,
+    "private_mean": 19944,
+    "private_max": 21392,
+    "shared_bytes": 1176784,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 336,
+      "shared": 135392
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 2048,
+      "shared": 831488
+     },
+     "lexical_index": {
+      "private": 512,
+      "shared": 207856
+     },
+     "recurrent_state": {
+      "private": 36864,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 128,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 576397312,
+   "retire_latency": {
+    "n": 2,
+    "p50_ms": 0.092,
+    "max_ms": 0.123
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 0,
+     "misses": 8,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 33062912,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 128,
+    "n": 16
+   },
+   "admission_ms_per_drone": 6.545,
+   "evidence_ms_per_drone": 2.484,
+   "admitted": {
+    "rss_delta": 23941120,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 186352,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 20480
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 131072
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 32752
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1024,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 24657920,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 186352,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 5376,
+      "shared": 20480
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 32768,
+      "shared": 131072
+     },
+     "lexical_index": {
+      "private": 8192,
+      "shared": 32752
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1024,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 3827,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 16,
+     "p50_ms": 12.306,
+     "max_ms": 14.661
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 15.543,
+    "max_ms": 19.286
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.152,
+    "max_ms": 0.281
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 0.22,
+    "max_ms": 0.349
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 44036096,
+    "private_mean": 613334,
+    "private_max": 1008928,
+    "shared_bytes": 4148080,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1380288,
+      "shared": 480128
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 8413184,
+      "shared": 2932736
+     },
+     "lexical_index": {
+      "private": 2103296,
+      "shared": 733168
+     },
+     "recurrent_state": {
+      "private": 368640,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1280,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 590094336,
+   "retire_latency": {
+    "n": 20,
+    "p50_ms": 0.07,
+    "max_ms": 0.133
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 60,
+     "misses": 44,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 44036096,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 128,
+    "n": 64
+   },
+   "admission_ms_per_drone": 2.179,
+   "evidence_ms_per_drone": 0.703,
+   "admitted": {
+    "rss_delta": 25411584,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 186352,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 20480
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 131072
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 32752
+     },
+     "recurrent_state": {
+      "private": 1179648,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 4096,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 26128384,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 186352,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 21504,
+      "shared": 20480
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 131072,
+      "shared": 131072
+     },
+     "lexical_index": {
+      "private": 32768,
+      "shared": 32752
+     },
+     "recurrent_state": {
+      "private": 1179648,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 4096,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 3738,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 64,
+     "p50_ms": 12.141,
+     "max_ms": 15.945
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 20.112,
+    "max_ms": 24.09
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.18,
+    "max_ms": 0.341
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 0.191,
+    "max_ms": 0.347
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 46432256,
+    "private_mean": 195493,
+    "private_max": 1008928,
+    "shared_bytes": 4148080,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1396416,
+      "shared": 480128
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 8511488,
+      "shared": 2932736
+     },
+     "lexical_index": {
+      "private": 2127872,
+      "shared": 733168
+     },
+     "recurrent_state": {
+      "private": 1253376,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 4352,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 592908288,
+   "retire_latency": {
+    "n": 68,
+    "p50_ms": 0.046,
+    "max_ms": 0.107
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 252,
+     "misses": 140,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 46481408,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 128,
+    "n": 128
+   },
+   "admission_ms_per_drone": 1.865,
+   "evidence_ms_per_drone": 0.502,
+   "admitted": {
+    "rss_delta": 32935936,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 186352,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 20480
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 131072
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 32752
+     },
+     "recurrent_state": {
+      "private": 2359296,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 8192,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 33652736,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 186352,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 43008,
+      "shared": 20480
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 262144,
+      "shared": 131072
+     },
+     "lexical_index": {
+      "private": 65536,
+      "shared": 32752
+     },
+     "recurrent_state": {
+      "private": 2359296,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 8192,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 3600,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 128,
+     "p50_ms": 12.309,
+     "max_ms": 14.213
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 18.176,
+    "max_ms": 22.102
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.19,
+    "max_ms": 0.285
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 0.199,
+    "max_ms": 0.299
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 49860608,
+    "private_mean": 111080,
+    "private_max": 1008928,
+    "shared_bytes": 4148080,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1417920,
+      "shared": 480128
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 8642560,
+      "shared": 2932736
+     },
+     "lexical_index": {
+      "private": 2160640,
+      "shared": 733168
+     },
+     "recurrent_state": {
+      "private": 2433024,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 8448,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 596594688,
+   "retire_latency": {
+    "n": 132,
+    "p50_ms": 0.044,
+    "max_ms": 0.109
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 508,
+     "misses": 268,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 49860608,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 128,
+    "n": 256
+   },
+   "admission_ms_per_drone": 0.906,
+   "evidence_ms_per_drone": 0.242,
+   "admitted": {
+    "rss_delta": 41885696,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 186352,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 20480
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 131072
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 32752
+     },
+     "recurrent_state": {
+      "private": 4718592,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 16384,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 42602496,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 186352,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 86016,
+      "shared": 20480
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 524288,
+      "shared": 131072
+     },
+     "lexical_index": {
+      "private": 131072,
+      "shared": 32752
+     },
+     "recurrent_state": {
+      "private": 4718592,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 16384,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 3560,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 256,
+     "p50_ms": 15.006,
+     "max_ms": 24.185
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 16.705,
+    "max_ms": 20.234
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.154,
+    "max_ms": 0.251
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 0.193,
+    "max_ms": 0.337
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 55173120,
+    "private_mean": 66926,
+    "private_max": 1008928,
+    "shared_bytes": 4148080,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1460928,
+      "shared": 480128
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 8904704,
+      "shared": 2932736
+     },
+     "lexical_index": {
+      "private": 2226176,
+      "shared": 733168
+     },
+     "recurrent_state": {
+      "private": 4792320,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 16640,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 601198592,
+   "retire_latency": {
+    "n": 260,
+    "p50_ms": 0.047,
+    "max_ms": 0.121
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 1020,
+     "misses": 524,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 55173120,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 1024,
+    "n": 1
+   },
+   "admission_ms_per_drone": 112.756,
+   "evidence_ms_per_drone": 52.463,
+   "admitted": {
+    "rss_delta": 26251264,
+    "private_mean": 1509424,
+    "private_max": 1509424,
+    "shared_bytes": 0,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 163840,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 16384,
+      "shared": 0
+     },
+     "address_bank": {
+      "private": 1048576,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 262128,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 18432,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 64,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 26968064,
+    "private_mean": 1512320,
+    "private_max": 1512320,
+    "shared_bytes": 0,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 164176,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 16384,
+      "shared": 0
+     },
+     "address_bank": {
+      "private": 1050624,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 262640,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 18432,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 64,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 4781,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 1,
+     "p50_ms": 14.543,
+     "max_ms": 14.543
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 1515216,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 1526800,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 1573136,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 1758480,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 2499856,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 1,
+    "p50_ms": 21.234,
+    "max_ms": 21.234
+   },
+   "fork_latency": {
+    "n": 1,
+    "p50_ms": 0.315,
+    "max_ms": 0.315
+   },
+   "evict_latency": {
+    "n": 1,
+    "p50_ms": 0.341,
+    "max_ms": 0.341
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": null,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 28831744,
+    "private_mean": 19944,
+    "private_max": 21392,
+    "shared_bytes": 2481360,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 336,
+      "shared": 278752
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "address_bank": {
+      "private": 2048,
+      "shared": 1748992
+     },
+     "lexical_index": {
+      "private": 512,
+      "shared": 437232
+     },
+     "recurrent_state": {
+      "private": 36864,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 128,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 576905216,
+   "retire_latency": {
+    "n": 2,
+    "p50_ms": 0.102,
+    "max_ms": 0.131
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 0,
+     "misses": 9,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 28831744,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 1024,
+    "n": 16
+   },
+   "admission_ms_per_drone": 7.631,
+   "evidence_ms_per_drone": 3.401,
+   "admitted": {
+    "rss_delta": 26718208,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 1490928,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 163840
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 262128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1024,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 27435008,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 1490928,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 5376,
+      "shared": 163840
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "address_bank": {
+      "private": 32768,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 8192,
+      "shared": 262128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1024,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 4024,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 16,
+     "p50_ms": 12.852,
+     "max_ms": 14.297
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 17.388,
+    "max_ms": 21.244
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.19,
+    "max_ms": 0.271
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 0.275,
+    "max_ms": 0.383
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 49344512,
+    "private_mean": 613334,
+    "private_max": 1008928,
+    "shared_bytes": 5452656,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1380288,
+      "shared": 623488
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "address_bank": {
+      "private": 8413184,
+      "shared": 3850240
+     },
+     "lexical_index": {
+      "private": 2103296,
+      "shared": 962544
+     },
+     "recurrent_state": {
+      "private": 368640,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1280,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 596713472,
+   "retire_latency": {
+    "n": 20,
+    "p50_ms": 0.068,
+    "max_ms": 0.119
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 75,
+     "misses": 45,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 49344512,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 1024,
+    "n": 64
+   },
+   "admission_ms_per_drone": 2.288,
+   "evidence_ms_per_drone": 0.992,
+   "admitted": {
+    "rss_delta": 27078656,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 1490928,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 163840
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 262128
+     },
+     "recurrent_state": {
+      "private": 1179648,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 4096,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 27795456,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 1490928,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 21504,
+      "shared": 163840
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "address_bank": {
+      "private": 131072,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 32768,
+      "shared": 262128
+     },
+     "recurrent_state": {
+      "private": 1179648,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 4096,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 3935,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 64,
+     "p50_ms": 11.742,
+     "max_ms": 16.189
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 18.282,
+    "max_ms": 22.101
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.191,
+    "max_ms": 0.289
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 0.294,
+    "max_ms": 0.325
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 46542848,
+    "private_mean": 195493,
+    "private_max": 1008928,
+    "shared_bytes": 5452656,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1396416,
+      "shared": 623488
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "address_bank": {
+      "private": 8511488,
+      "shared": 3850240
+     },
+     "lexical_index": {
+      "private": 2127872,
+      "shared": 962544
+     },
+     "recurrent_state": {
+      "private": 1253376,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 4352,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 592715776,
+   "retire_latency": {
+    "n": 68,
+    "p50_ms": 0.047,
+    "max_ms": 0.129
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 315,
+     "misses": 141,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 46608384,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 1024,
+    "n": 128
+   },
+   "admission_ms_per_drone": 2.129,
+   "evidence_ms_per_drone": 0.807,
+   "admitted": {
+    "rss_delta": 37163008,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 1490928,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 163840
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 262128
+     },
+     "recurrent_state": {
+      "private": 2359296,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 8192,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 37879808,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 1490928,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 43008,
+      "shared": 163840
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "address_bank": {
+      "private": 262144,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 65536,
+      "shared": 262128
+     },
+     "recurrent_state": {
+      "private": 2359296,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 8192,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 3830,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 128,
+     "p50_ms": 15.011,
+     "max_ms": 19.3
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 18.066,
+    "max_ms": 21.949
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.184,
+    "max_ms": 0.286
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 0.279,
+    "max_ms": 0.326
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 49606656,
+    "private_mean": 111080,
+    "private_max": 1008928,
+    "shared_bytes": 5452656,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1417920,
+      "shared": 623488
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "address_bank": {
+      "private": 8642560,
+      "shared": 3850240
+     },
+     "lexical_index": {
+      "private": 2160640,
+      "shared": 962544
+     },
+     "recurrent_state": {
+      "private": 2433024,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 8448,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 596606976,
+   "retire_latency": {
+    "n": 132,
+    "p50_ms": 0.044,
+    "max_ms": 0.111
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 635,
+     "misses": 269,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 49606656,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 1024,
+    "n": 256
+   },
+   "admission_ms_per_drone": 0.88,
+   "evidence_ms_per_drone": 0.346,
+   "admitted": {
+    "rss_delta": 51859456,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 1490928,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 163840
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 262128
+     },
+     "recurrent_state": {
+      "private": 4718592,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 16384,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 52576256,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 1490928,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 86016,
+      "shared": 163840
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "address_bank": {
+      "private": 524288,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 131072,
+      "shared": 262128
+     },
+     "recurrent_state": {
+      "private": 4718592,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 16384,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 3771,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 256,
+     "p50_ms": 11.266,
+     "max_ms": 14.573
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 18.131,
+    "max_ms": 31.892
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.187,
+    "max_ms": 0.269
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 0.281,
+    "max_ms": 0.317
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 55504896,
+    "private_mean": 66926,
+    "private_max": 1008928,
+    "shared_bytes": 5452656,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1460928,
+      "shared": 623488
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "address_bank": {
+      "private": 8904704,
+      "shared": 3850240
+     },
+     "lexical_index": {
+      "private": 2226176,
+      "shared": 962544
+     },
+     "recurrent_state": {
+      "private": 4792320,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 16640,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 602042368,
+   "retire_latency": {
+    "n": 260,
+    "p50_ms": 0.045,
+    "max_ms": 0.105
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 1275,
+     "misses": 525,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 55504896,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 8192,
+    "n": 1
+   },
+   "admission_ms_per_drone": 132.841,
+   "evidence_ms_per_drone": 136.825,
+   "admitted": {
+    "rss_delta": 62914560,
+    "private_mean": 11946024,
+    "private_max": 11946024,
+    "shared_bytes": 0,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1310720,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 131072,
+      "shared": 0
+     },
+     "address_bank": {
+      "private": 8388608,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 2097128,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 18432,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 64,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 63631360,
+    "private_mean": 11948920,
+    "private_max": 11948920,
+    "shared_bytes": 0,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1311056,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 131072,
+      "shared": 0
+     },
+     "address_bank": {
+      "private": 8390656,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 2097640,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 18432,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 64,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 5205,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 1,
+     "p50_ms": 13.016,
+     "max_ms": 13.016
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 11951816,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 11963400,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 12009736,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 12195080,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 12936456,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 1,
+    "p50_ms": 20.177,
+    "max_ms": 20.177
+   },
+   "fork_latency": {
+    "n": 1,
+    "p50_ms": 0.237,
+    "max_ms": 0.237
+   },
+   "evict_latency": {
+    "n": 1,
+    "p50_ms": 1.097,
+    "max_ms": 1.097
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": null,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 65466368,
+    "private_mean": 1232360,
+    "private_max": 2446224,
+    "shared_bytes": 10493128,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 328016,
+      "shared": 1097952
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 2099200,
+      "shared": 6991872
+     },
+     "lexical_index": {
+      "private": 512,
+      "shared": 2272232
+     },
+     "recurrent_state": {
+      "private": 36864,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 128,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 598016000,
+   "retire_latency": {
+    "n": 2,
+    "p50_ms": 0.122,
+    "max_ms": 0.171
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 0,
+     "misses": 25,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 65466368,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 8192,
+    "n": 16
+   },
+   "admission_ms_per_drone": 8.607,
+   "evidence_ms_per_drone": 9.793,
+   "admitted": {
+    "rss_delta": 62877696,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 11927528,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 1310720
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 8388608
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1024,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 63594496,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 11927528,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 5376,
+      "shared": 1310720
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 32768,
+      "shared": 8388608
+     },
+     "lexical_index": {
+      "private": 8192,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1024,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 4711,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 16,
+     "p50_ms": 12.116,
+     "max_ms": 14.683
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 23.161,
+    "max_ms": 27.919
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.247,
+    "max_ms": 0.395
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 1.313,
+    "max_ms": 1.424
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 75915264,
+    "private_mean": 613334,
+    "private_max": 1008928,
+    "shared_bytes": 15889256,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1380288,
+      "shared": 1770368
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 8413184,
+      "shared": 11190272
+     },
+     "lexical_index": {
+      "private": 2103296,
+      "shared": 2797544
+     },
+     "recurrent_state": {
+      "private": 368640,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1280,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 609218560,
+   "retire_latency": {
+    "n": 20,
+    "p50_ms": 0.087,
+    "max_ms": 0.17
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 315,
+     "misses": 61,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 75915264,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 8192,
+    "n": 64
+   },
+   "admission_ms_per_drone": 2.938,
+   "evidence_ms_per_drone": 3.222,
+   "admitted": {
+    "rss_delta": 61952000,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 11927528,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 1310720
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 8388608
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 1179648,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 4096,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 62717952,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 11927528,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 21504,
+      "shared": 1310720
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 131072,
+      "shared": 8388608
+     },
+     "lexical_index": {
+      "private": 32768,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 1179648,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 4096,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 4428,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 64,
+     "p50_ms": 12.63,
+     "max_ms": 17.71
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 18.136,
+    "max_ms": 22.433
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.164,
+    "max_ms": 0.253
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 0.918,
+    "max_ms": 1.017
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 78450688,
+    "private_mean": 195493,
+    "private_max": 1008928,
+    "shared_bytes": 15889256,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1396416,
+      "shared": 1770368
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 8511488,
+      "shared": 11190272
+     },
+     "lexical_index": {
+      "private": 2127872,
+      "shared": 2797544
+     },
+     "recurrent_state": {
+      "private": 1253376,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 4352,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 611487744,
+   "retire_latency": {
+    "n": 68,
+    "p50_ms": 0.048,
+    "max_ms": 0.12
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 1323,
+     "misses": 157,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 78499840,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 8192,
+    "n": 128
+   },
+   "admission_ms_per_drone": 1.873,
+   "evidence_ms_per_drone": 2.332,
+   "admitted": {
+    "rss_delta": 62349312,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 11927528,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 1310720
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 8388608
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 2359296,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 8192,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 63066112,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 11927528,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 43008,
+      "shared": 1310720
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 262144,
+      "shared": 8388608
+     },
+     "lexical_index": {
+      "private": 65536,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 2359296,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 8192,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 4358,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 128,
+     "p50_ms": 11.947,
+     "max_ms": 19.753
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 20.079,
+    "max_ms": 24.671
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.172,
+    "max_ms": 0.321
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 1.044,
+    "max_ms": 1.158
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 83513344,
+    "private_mean": 111080,
+    "private_max": 1008928,
+    "shared_bytes": 15889256,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1417920,
+      "shared": 1770368
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 8642560,
+      "shared": 11190272
+     },
+     "lexical_index": {
+      "private": 2160640,
+      "shared": 2797544
+     },
+     "recurrent_state": {
+      "private": 2433024,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 8448,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 616738816,
+   "retire_latency": {
+    "n": 132,
+    "p50_ms": 0.046,
+    "max_ms": 0.124
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 2667,
+     "misses": 285,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 83513344,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 8192,
+    "n": 256
+   },
+   "admission_ms_per_drone": 1.16,
+   "evidence_ms_per_drone": 1.355,
+   "admitted": {
+    "rss_delta": 70983680,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 11927528,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 1310720
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 8388608
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 4718592,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 16384,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 72142848,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 11927528,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 86016,
+      "shared": 1310720
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 524288,
+      "shared": 8388608
+     },
+     "lexical_index": {
+      "private": 131072,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 4718592,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 16384,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 4292,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 256,
+     "p50_ms": 11.338,
+     "max_ms": 16.064
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 20.183,
+    "max_ms": 24.276
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.183,
+    "max_ms": 0.34
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 1.036,
+    "max_ms": 1.157
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 87130112,
+    "private_mean": 66926,
+    "private_max": 1008928,
+    "shared_bytes": 15889256,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1460928,
+      "shared": 1770368
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 8904704,
+      "shared": 11190272
+     },
+     "lexical_index": {
+      "private": 2226176,
+      "shared": 2797544
+     },
+     "recurrent_state": {
+      "private": 4792320,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 16640,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 620191744,
+   "retire_latency": {
+    "n": 260,
+    "p50_ms": 0.046,
+    "max_ms": 0.146
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 5355,
+     "misses": 541,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 87146496,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 32768,
+    "n": 1
+   },
+   "admission_ms_per_drone": 238.18,
+   "evidence_ms_per_drone": 433.737,
+   "admitted": {
+    "rss_delta": 94359552,
+    "private_mean": 47728552,
+    "private_max": 47728552,
+    "shared_bytes": 0,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 5242880,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 524288,
+      "shared": 0
+     },
+     "address_bank": {
+      "private": 33554432,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 8388456,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 18432,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 64,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 95076352,
+    "private_mean": 47731448,
+    "private_max": 47731448,
+    "shared_bytes": 0,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 5243216,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 524288,
+      "shared": 0
+     },
+     "address_bank": {
+      "private": 33556480,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 8388968,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 18432,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 64,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 6453,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 1,
+     "p50_ms": 14.833,
+     "max_ms": 14.833
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 47734344,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 47745928,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 47792264,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 47977608,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 48718984,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 1,
+    "p50_ms": 31.425,
+    "max_ms": 31.425
+   },
+   "fork_latency": {
+    "n": 1,
+    "p50_ms": 0.299,
+    "max_ms": 0.299
+   },
+   "evict_latency": {
+    "n": 1,
+    "p50_ms": 3.95,
+    "max_ms": 3.95
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": null,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 100212736,
+    "private_mean": 5983708,
+    "private_max": 11948920,
+    "shared_bytes": 36772960,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1311056,
+      "shared": 4047072
+     },
+     "cue_directory": {
+      "private": 131072,
+      "shared": 393216
+     },
+     "address_bank": {
+      "private": 8390656,
+      "shared": 25866240
+     },
+     "lexical_index": {
+      "private": 2097640,
+      "shared": 6466432
+     },
+     "recurrent_state": {
+      "private": 36864,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 128,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 632872960,
+   "retire_latency": {
+    "n": 2,
+    "p50_ms": 0.596,
+    "max_ms": 1.121
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 0,
+     "misses": 85,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 54206464,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 32768,
+    "n": 16
+   },
+   "admission_ms_per_drone": 14.722,
+   "evidence_ms_per_drone": 29.6,
+   "admitted": {
+    "rss_delta": 94097408,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 47710056,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 5242880
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 33554432
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1024,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 94814208,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 47710056,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 5376,
+      "shared": 5242880
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 32768,
+      "shared": 33554432
+     },
+     "lexical_index": {
+      "private": 8192,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1024,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 5759,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 16,
+     "p50_ms": 13.277,
+     "max_ms": 14.339
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 25.829,
+    "max_ms": 32.115
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.194,
+    "max_ms": 0.292
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 3.321,
+    "max_ms": 3.924
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 117788672,
+    "private_mean": 613334,
+    "private_max": 1008928,
+    "shared_bytes": 51671784,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1380288,
+      "shared": 5702528
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 8413184,
+      "shared": 36356096
+     },
+     "lexical_index": {
+      "private": 2103296,
+      "shared": 9088872
+     },
+     "recurrent_state": {
+      "private": 368640,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1280,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 651091968,
+   "retire_latency": {
+    "n": 20,
+    "p50_ms": 0.062,
+    "max_ms": 0.956
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 1215,
+     "misses": 121,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 84348928,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 32768,
+    "n": 64
+   },
+   "admission_ms_per_drone": 5.251,
+   "evidence_ms_per_drone": 11.642,
+   "admitted": {
+    "rss_delta": 94105600,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 47710056,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 5242880
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 33554432
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 1179648,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 4096,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 94822400,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 47710056,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 21504,
+      "shared": 5242880
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 131072,
+      "shared": 33554432
+     },
+     "lexical_index": {
+      "private": 32768,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 1179648,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 4096,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 5763,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 64,
+     "p50_ms": 13.503,
+     "max_ms": 17.892
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 28.806,
+    "max_ms": 33.516
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.179,
+    "max_ms": 0.368
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 3.364,
+    "max_ms": 3.438
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 119107584,
+    "private_mean": 195493,
+    "private_max": 1008928,
+    "shared_bytes": 51671784,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1396416,
+      "shared": 5702528
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 8511488,
+      "shared": 36356096
+     },
+     "lexical_index": {
+      "private": 2127872,
+      "shared": 9088872
+     },
+     "recurrent_state": {
+      "private": 1253376,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 4352,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 652087296,
+   "retire_latency": {
+    "n": 68,
+    "p50_ms": 0.052,
+    "max_ms": 0.987
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 5103,
+     "misses": 217,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 84357120,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 32768,
+    "n": 128
+   },
+   "admission_ms_per_drone": 3.773,
+   "evidence_ms_per_drone": 8.347,
+   "admitted": {
+    "rss_delta": 96542720,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 47710056,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 5242880
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 33554432
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 2359296,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 8192,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 97406976,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 47710056,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 43008,
+      "shared": 5242880
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 262144,
+      "shared": 33554432
+     },
+     "lexical_index": {
+      "private": 65536,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 2359296,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 8192,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 5641,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 128,
+     "p50_ms": 15.681,
+     "max_ms": 19.839
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 29.391,
+    "max_ms": 33.151
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.196,
+    "max_ms": 0.32
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 3.276,
+    "max_ms": 3.932
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 119623680,
+    "private_mean": 111080,
+    "private_max": 1008928,
+    "shared_bytes": 51671784,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1417920,
+      "shared": 5702528
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 8642560,
+      "shared": 36356096
+     },
+     "lexical_index": {
+      "private": 2160640,
+      "shared": 9088872
+     },
+     "recurrent_state": {
+      "private": 2433024,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 8448,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 652652544,
+   "retire_latency": {
+    "n": 132,
+    "p50_ms": 0.052,
+    "max_ms": 0.277
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 10287,
+     "misses": 345,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 119705600,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 32768,
+    "n": 256
+   },
+   "admission_ms_per_drone": 2.276,
+   "evidence_ms_per_drone": 6.239,
+   "admitted": {
+    "rss_delta": 106622976,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 47710056,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 5242880
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 33554432
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 4718592,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 16384,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 107339776,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 47710056,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 86016,
+      "shared": 5242880
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 524288,
+      "shared": 33554432
+     },
+     "lexical_index": {
+      "private": 131072,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 4718592,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 16384,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 5514,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 256,
+     "p50_ms": 13.29,
+     "max_ms": 19.057
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 24.804,
+    "max_ms": 28.611
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.177,
+    "max_ms": 0.295
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 3.285,
+    "max_ms": 3.447
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 124276736,
+    "private_mean": 66926,
+    "private_max": 1008928,
+    "shared_bytes": 51671784,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1460928,
+      "shared": 5702528
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 8904704,
+      "shared": 36356096
+     },
+     "lexical_index": {
+      "private": 2226176,
+      "shared": 9088872
+     },
+     "recurrent_state": {
+      "private": 4792320,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 16640,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 657453056,
+   "retire_latency": {
+    "n": 260,
+    "p50_ms": 0.052,
+    "max_ms": 0.308
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 20655,
+     "misses": 601,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 124276736,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 128,
+    "n": 512
+   },
+   "admission_ms_per_drone": 0.697,
+   "evidence_ms_per_drone": 0.151,
+   "admitted": {
+    "rss_delta": 35995648,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 186352,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 20480
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 131072
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 32752
+     },
+     "recurrent_state": {
+      "private": 9437184,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 32768,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 54706176,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 186352,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 172032,
+      "shared": 20480
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 1048576,
+      "shared": 131072
+     },
+     "lexical_index": {
+      "private": 262144,
+      "shared": 32752
+     },
+     "recurrent_state": {
+      "private": 9437184,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 32768,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 3474,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 512,
+     "p50_ms": 12.275,
+     "max_ms": 17.339
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 20.585,
+    "max_ms": 26.127
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.237,
+    "max_ms": 0.325
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 0.266,
+    "max_ms": 0.369
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 77512704,
+    "private_mean": 44336,
+    "private_max": 1008928,
+    "shared_bytes": 4148080,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1546944,
+      "shared": 480128
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 9428992,
+      "shared": 2932736
+     },
+     "lexical_index": {
+      "private": 2357248,
+      "shared": 733168
+     },
+     "recurrent_state": {
+      "private": 9510912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 33024,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 624189440,
+   "retire_latency": {
+    "n": 516,
+    "p50_ms": 0.072,
+    "max_ms": 0.157
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 2044,
+     "misses": 1036,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 77545472,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 128,
+    "n": 1024
+   },
+   "admission_ms_per_drone": 0.663,
+   "evidence_ms_per_drone": 0.115,
+   "admitted": {
+    "rss_delta": 61911040,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 186352,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 20480
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 131072
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 32752
+     },
+     "recurrent_state": {
+      "private": 18874368,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 65536,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 84058112,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 186352,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 344064,
+      "shared": 20480
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 2097152,
+      "shared": 131072
+     },
+     "lexical_index": {
+      "private": 524288,
+      "shared": 32752
+     },
+     "recurrent_state": {
+      "private": 18874368,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 65536,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 3461,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 1024,
+     "p50_ms": 12.601,
+     "max_ms": 35.344
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 20.816,
+    "max_ms": 28.744
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.375,
+    "max_ms": 0.478
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 0.274,
+    "max_ms": 0.377
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 110067712,
+    "private_mean": 32908,
+    "private_max": 1008928,
+    "shared_bytes": 4148080,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1718976,
+      "shared": 480128
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 10477568,
+      "shared": 2932736
+     },
+     "lexical_index": {
+      "private": 2619392,
+      "shared": 733168
+     },
+     "recurrent_state": {
+      "private": 18948096,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 65792,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 657047552,
+   "retire_latency": {
+    "n": 1028,
+    "p50_ms": 0.067,
+    "max_ms": 0.218
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 4092,
+     "misses": 2060,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 110067712,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 8192,
+    "n": 512
+   },
+   "admission_ms_per_drone": 1.203,
+   "evidence_ms_per_drone": 1.436,
+   "admitted": {
+    "rss_delta": 88064000,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 11927528,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 1310720
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 8388608
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 9437184,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 32768,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 90284032,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 11927528,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 172032,
+      "shared": 1310720
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 1048576,
+      "shared": 8388608
+     },
+     "lexical_index": {
+      "private": 262144,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 9437184,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 32768,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 4228,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 512,
+     "p50_ms": 13.995,
+     "max_ms": 28.285
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 24.628,
+    "max_ms": 29.35
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.212,
+    "max_ms": 0.351
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 0.926,
+    "max_ms": 1.099
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 108703744,
+    "private_mean": 44336,
+    "private_max": 1008928,
+    "shared_bytes": 15889256,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1546944,
+      "shared": 1770368
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 9428992,
+      "shared": 11190272
+     },
+     "lexical_index": {
+      "private": 2357248,
+      "shared": 2797544
+     },
+     "recurrent_state": {
+      "private": 9510912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 33024,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 641634304,
+   "retire_latency": {
+    "n": 516,
+    "p50_ms": 0.052,
+    "max_ms": 0.229
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 10731,
+     "misses": 1053,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 108785664,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 8192,
+    "n": 1024
+   },
+   "admission_ms_per_drone": 0.833,
+   "evidence_ms_per_drone": 1.012,
+   "admitted": {
+    "rss_delta": 105156608,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 11927528,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 1310720
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 8388608
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 18874368,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 65536,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 111742976,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 11927528,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 344064,
+      "shared": 1310720
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 2097152,
+      "shared": 8388608
+     },
+     "lexical_index": {
+      "private": 524288,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 18874368,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 65536,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 4188,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 1024,
+     "p50_ms": 11.448,
+     "max_ms": 14.94
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 20.229,
+    "max_ms": 23.945
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.17,
+    "max_ms": 0.316
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 0.942,
+    "max_ms": 1.027
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 149159936,
+    "private_mean": 32908,
+    "private_max": 1008928,
+    "shared_bytes": 15889256,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1718976,
+      "shared": 1770368
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 10477568,
+      "shared": 11190272
+     },
+     "lexical_index": {
+      "private": 2619392,
+      "shared": 2797544
+     },
+     "recurrent_state": {
+      "private": 18948096,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 65792,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 681988096,
+   "retire_latency": {
+    "n": 1028,
+    "p50_ms": 0.05,
+    "max_ms": 0.901
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 21483,
+     "misses": 2077,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 112693248,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 32768,
+    "n": 512
+   },
+   "admission_ms_per_drone": 2.118,
+   "evidence_ms_per_drone": 6.795,
+   "admitted": {
+    "rss_delta": 123854848,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 47710056,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 5242880
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 33554432
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 9437184,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 32768,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 125128704,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 47710056,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 172032,
+      "shared": 5242880
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 1048576,
+      "shared": 33554432
+     },
+     "lexical_index": {
+      "private": 262144,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 9437184,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 32768,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 5478,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 512,
+     "p50_ms": 15.935,
+     "max_ms": 32.359
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 28.363,
+    "max_ms": 34.166
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.164,
+    "max_ms": 0.348
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 3.556,
+    "max_ms": 3.588
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 148103168,
+    "private_mean": 44336,
+    "private_max": 1008928,
+    "shared_bytes": 51671784,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1546944,
+      "shared": 5702528
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 9428992,
+      "shared": 36356096
+     },
+     "lexical_index": {
+      "private": 2357248,
+      "shared": 9088872
+     },
+     "recurrent_state": {
+      "private": 9510912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 33024,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 680787968,
+   "retire_latency": {
+    "n": 516,
+    "p50_ms": 0.057,
+    "max_ms": 1.279
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 41391,
+     "misses": 1113,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 113651712,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 32768,
+    "n": 1024
+   },
+   "admission_ms_per_drone": 2.061,
+   "evidence_ms_per_drone": 8.081,
+   "admitted": {
+    "rss_delta": 143327232,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 47710056,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 5242880
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 33554432
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 18874368,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 65536,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 145588224,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 47710056,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 344064,
+      "shared": 5242880
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 2097152,
+      "shared": 33554432
+     },
+     "lexical_index": {
+      "private": 524288,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 18874368,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 65536,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 5442,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 1024,
+     "p50_ms": 15.312,
+     "max_ms": 27.5
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 30.94,
+    "max_ms": 34.279
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.158,
+    "max_ms": 0.373
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 3.689,
+    "max_ms": 4.313
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 177958912,
+    "private_mean": 32908,
+    "private_max": 1008928,
+    "shared_bytes": 51671784,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1718976,
+      "shared": 5702528
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 10477568,
+      "shared": 36356096
+     },
+     "lexical_index": {
+      "private": 2619392,
+      "shared": 9088872
+     },
+     "recurrent_state": {
+      "private": 18948096,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 65792,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 711331840,
+   "retire_latency": {
+    "n": 1028,
+    "p50_ms": 0.061,
+    "max_ms": 0.524
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 82863,
+     "misses": 2137,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 177958912,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 325632,
+    "n": 16
+   },
+   "admission_ms_per_drone": 113.941,
+   "evidence_ms_per_drone": 527.573,
+   "admitted": {
+    "rss_delta": 522424320,
+    "private_mean": 18496,
+    "private_max": 18496,
+    "shared_bytes": 474118688,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 0,
+      "shared": 52101120
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 5210112
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 333447168
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 83360288
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1024,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 523190272,
+    "private_mean": 21392,
+    "private_max": 21392,
+    "shared_bytes": 474118688,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 5376,
+      "shared": 52101120
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 5210112
+     },
+     "address_bank": {
+      "private": 32768,
+      "shared": 333447168
+     },
+     "lexical_index": {
+      "private": 8192,
+      "shared": 83360288
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1024,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 9658,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 16,
+     "p50_ms": 24.044,
+     "max_ms": 32.378
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 24288,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 35872,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 82208,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 267552,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1008928,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 111.495,
+    "max_ms": 116.908
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.269,
+    "max_ms": 0.55
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 22.66,
+    "max_ms": 22.78
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 548261888,
+    "private_mean": 613334,
+    "private_max": 1008928,
+    "shared_bytes": 478080416,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1380288,
+      "shared": 52560768
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 5210112
+     },
+     "address_bank": {
+      "private": 8413184,
+      "shared": 336248832
+     },
+     "lexical_index": {
+      "private": 2103296,
+      "shared": 84060704
+     },
+     "recurrent_state": {
+      "private": 368640,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1280,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 1091665920,
+   "retire_latency": {
+    "n": 20,
+    "p50_ms": 0.106,
+    "max_ms": 2.073
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 11955,
+     "misses": 837,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 548311040,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 128,
+    "n": 16,
+    "distinct": true
+   },
+   "admission_ms_per_drone": 12.482,
+   "evidence_ms_per_drone": 4.558,
+   "admitted": {
+    "rss_delta": 26865664,
+    "private_mean": 204848,
+    "private_max": 204848,
+    "shared_bytes": 0,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 327680,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 32768,
+      "shared": 0
+     },
+     "address_bank": {
+      "private": 2097152,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 524024,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1024,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 27582464,
+    "private_mean": 207744,
+    "private_max": 207744,
+    "shared_bytes": 0,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 333056,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 32768,
+      "shared": 0
+     },
+     "address_bank": {
+      "private": 2129920,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 532216,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1024,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 3867,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 16,
+     "p50_ms": 13.328,
+     "max_ms": 22.61
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 210640,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 222224,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 268560,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 453904,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 1195280,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 15.936,
+    "max_ms": 42.615
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.13,
+    "max_ms": 0.251
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 0.194,
+    "max_ms": 0.353
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 47050752,
+    "private_mean": 725145,
+    "private_max": 1195280,
+    "shared_bytes": 4707136,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 1626048,
+      "shared": 541568
+     },
+     "cue_directory": {
+      "private": 24576,
+      "shared": 8192
+     },
+     "address_bank": {
+      "private": 9986048,
+      "shared": 3325952
+     },
+     "lexical_index": {
+      "private": 2496312,
+      "shared": 831424
+     },
+     "recurrent_state": {
+      "private": 368640,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1280,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 591638528,
+   "retire_latency": {
+    "n": 20,
+    "p50_ms": 0.071,
+    "max_ms": 0.119
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 0,
+     "misses": 104,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 47050752,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 1024,
+    "n": 16,
+    "distinct": true
+   },
+   "admission_ms_per_drone": 15.377,
+   "evidence_ms_per_drone": 15.63,
+   "admitted": {
+    "rss_delta": 45383680,
+    "private_mean": 1509420,
+    "private_max": 1509424,
+    "shared_bytes": 0,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 2621440,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 262144,
+      "shared": 0
+     },
+     "address_bank": {
+      "private": 16777216,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 4193984,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1024,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 46813184,
+    "private_mean": 1512316,
+    "private_max": 1512320,
+    "shared_bytes": 0,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 2626816,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 262144,
+      "shared": 0
+     },
+     "address_bank": {
+      "private": 16809984,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 4202176,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1024,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 4200,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 16,
+     "p50_ms": 12.806,
+     "max_ms": 15.123
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 1515212,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 1526796,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 1573132,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 1758476,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 2499852,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 16.07,
+    "max_ms": 42.056
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.131,
+    "max_ms": 0.254
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 0.248,
+    "max_ms": 0.275
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 65978368,
+    "private_mean": 1507889,
+    "private_max": 2499856,
+    "shared_bytes": 9925424,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 3346368,
+      "shared": 1115008
+     },
+     "cue_directory": {
+      "private": 196608,
+      "shared": 65536
+     },
+     "address_bank": {
+      "private": 20996096,
+      "shared": 6995968
+     },
+     "lexical_index": {
+      "private": 5248784,
+      "shared": 1748912
+     },
+     "recurrent_state": {
+      "private": 368640,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1280,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 611549184,
+   "retire_latency": {
+    "n": 20,
+    "p50_ms": 0.069,
+    "max_ms": 0.114
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 0,
+     "misses": 120,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 65978368,
+    "materializations": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 8192,
+    "n": 16,
+    "distinct": true
+   },
+   "admission_ms_per_drone": 48.569,
+   "evidence_ms_per_drone": 108.837,
+   "admitted": {
+    "rss_delta": 239149056,
+    "private_mean": 11946002,
+    "private_max": 11946032,
+    "shared_bytes": 0,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 20971520,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 2097152,
+      "shared": 0
+     },
+     "address_bank": {
+      "private": 134217728,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 33553704,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1024,
+      "shared": 0
+     }
+    }
+   },
+   "appended_64": {
+    "rss_delta": 239898624,
+    "private_mean": 11948898,
+    "private_max": 11948928,
+    "shared_bytes": 0,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 20976896,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 2097152,
+      "shared": 0
+     },
+     "address_bank": {
+      "private": 134250496,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 33561896,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1024,
+      "shared": 0
+     }
+    },
+    "python_bytes_per_drone": 4487,
+    "incremental_private_per_drone": 2896,
+    "latency": {
+     "n": 16,
+     "p50_ms": 13.378,
+     "max_ms": 15.024
+    }
+   },
+   "larger_appends": [
+    {
+     "size": 64,
+     "appended_total": 128,
+     "sample_private_mean": 11951794,
+     "increment": 2896,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 256,
+     "appended_total": 384,
+     "sample_private_mean": 11963378,
+     "increment": 11584,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 1024,
+     "appended_total": 1408,
+     "sample_private_mean": 12009714,
+     "increment": 46336,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 4096,
+     "appended_total": 5504,
+     "sample_private_mean": 12195058,
+     "increment": 185344,
+     "increment_per_byte": 45.25
+    },
+    {
+     "size": 16384,
+     "appended_total": 21888,
+     "sample_private_mean": 12936434,
+     "increment": 741376,
+     "increment_per_byte": 45.25
+    }
+   ],
+   "appended_bytes_per_sampled_drone": 21888,
+   "recurrent_latency": {
+    "n": 8,
+    "p50_ms": 17.273,
+    "max_ms": 42.822
+   },
+   "fork_latency": {
+    "n": 4,
+    "p50_ms": 0.144,
+    "max_ms": 0.292
+   },
+   "evict_latency": {
+    "n": 4,
+    "p50_ms": 0.888,
+    "max_ms": 1.003
+   },
+   "integrity": {
+    "own": true,
+    "others_invisible": true,
+    "own_after_growth": true,
+    "fork_sees_parent": true,
+    "own_after_eviction": true,
+    "fork_unaffected_by_eviction": true
+   },
+   "after_operations": {
+    "rss_delta": 260345856,
+    "private_mean": 8254805,
+    "private_max": 12936464,
+    "shared_bytes": 41972416,
+    "by_kind": {
+     "pages_and_keys": {
+      "private": 18419648,
+      "shared": 4391808
+     },
+     "cue_directory": {
+      "private": 1572864,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 117465088,
+      "shared": 27967488
+     },
+     "lexical_index": {
+      "private": 27268584,
+      "shared": 9088832
+     },
+     "recurrent_state": {
+      "private": 368640,
+      "shared": 0
+     },
+     "recent_bytes": {
+      "private": 1280,
+      "shared": 0
+     }
+    }
+   },
+   "peak_rss": 793276416,
+   "retire_latency": {
+    "n": 20,
+    "p50_ms": 0.118,
+    "max_ms": 0.16
+   },
+   "after_retirement": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 0,
+     "misses": 376,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "rss_delta": 260395008,
+    "materializations": 0
+   }
+  }
+ ],
+ "increment_vs_prefix": {
+  "bytes_per_prefix_page": 0.0,
+  "intercept_bytes": 2896.0,
+  "points": [
+   [
+    128,
+    2896
+   ],
+   [
+    1024,
+    2896
+   ],
+   [
+    8192,
+    2896
+   ],
+   [
+    32768,
+    2896
+   ],
+   [
+    325632,
+    2896
+   ]
+  ]
+ }
+}

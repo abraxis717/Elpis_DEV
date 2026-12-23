@@ -1,0 +1,1322 @@
+{
+ "schema": "elpis-persistent-addressing/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "b0f9856ccf8820020950e80c8e191aa908438896",
+  "dirty": false
+ },
+ "threads": 4,
+ "bank_and_index_by_cell": [
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 128,
+    "n": 16,
+    "appended": 64
+   },
+   "after": {
+    "address_bank": {
+     "private": 2392064,
+     "shared": 0
+    },
+    "lexical_index": {
+     "private": 8320,
+     "shared": 32752
+    }
+   },
+   "full_bank_materializations": null,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 13754.8,
+    "p99_us": 44207.3,
+    "max_us": 44207.3
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 128,
+    "n": 16,
+    "appended": 1024
+   },
+   "after": {
+    "address_bank": {
+     "private": 2949120,
+     "shared": 0
+    },
+    "lexical_index": {
+     "private": 131200,
+     "shared": 32752
+    }
+   },
+   "full_bank_materializations": null,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 14113.6,
+    "p99_us": 41560.0,
+    "max_us": 41560.0
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 1024,
+    "n": 16,
+    "appended": 64
+   },
+   "after": {
+    "address_bank": {
+     "private": 18907136,
+     "shared": 0
+    },
+    "lexical_index": {
+     "private": 8320,
+     "shared": 262128
+    }
+   },
+   "full_bank_materializations": null,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 16293.4,
+    "p99_us": 51215.5,
+    "max_us": 51215.5
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 1024,
+    "n": 16,
+    "appended": 1024
+   },
+   "after": {
+    "address_bank": {
+     "private": 19464192,
+     "shared": 0
+    },
+    "lexical_index": {
+     "private": 131200,
+     "shared": 262128
+    }
+   },
+   "full_bank_materializations": null,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 15209.5,
+    "p99_us": 56080.7,
+    "max_us": 56080.7
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 1024,
+    "n": 16,
+    "appended": 4096
+   },
+   "after": {
+    "address_bank": {
+     "private": 21233664,
+     "shared": 0
+    },
+    "lexical_index": {
+     "private": 524416,
+     "shared": 262128
+    }
+   },
+   "full_bank_materializations": null,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 14195.1,
+    "p99_us": 41410.0,
+    "max_us": 41410.0
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 1024,
+    "n": 16,
+    "appended": 16384
+   },
+   "after": {
+    "address_bank": {
+     "private": 28311552,
+     "shared": 0
+    },
+    "lexical_index": {
+     "private": 2097240,
+     "shared": 262128
+    }
+   },
+   "full_bank_materializations": null,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 14259.5,
+    "p99_us": 45347.9,
+    "max_us": 45347.9
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 8192,
+    "n": 16,
+    "appended": 64
+   },
+   "after": {
+    "address_bank": {
+     "private": 151027712,
+     "shared": 0
+    },
+    "lexical_index": {
+     "private": 8320,
+     "shared": 2097128
+    }
+   },
+   "full_bank_materializations": null,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 15658.6,
+    "p99_us": 44600.2,
+    "max_us": 44600.2
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 8192,
+    "n": 16,
+    "appended": 1024
+   },
+   "after": {
+    "address_bank": {
+     "private": 151584768,
+     "shared": 0
+    },
+    "lexical_index": {
+     "private": 131200,
+     "shared": 2097128
+    }
+   },
+   "full_bank_materializations": null,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 16263.4,
+    "p99_us": 47501.1,
+    "max_us": 47501.1
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 8192,
+    "n": 16,
+    "appended": 4096
+   },
+   "after": {
+    "address_bank": {
+     "private": 153354240,
+     "shared": 0
+    },
+    "lexical_index": {
+     "private": 524416,
+     "shared": 2097128
+    }
+   },
+   "full_bank_materializations": null,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 19940.8,
+    "p99_us": 48552.3,
+    "max_us": 48552.3
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 8192,
+    "n": 16,
+    "appended": 16384
+   },
+   "after": {
+    "address_bank": {
+     "private": 160432128,
+     "shared": 0
+    },
+    "lexical_index": {
+     "private": 2097240,
+     "shared": 2097128
+    }
+   },
+   "full_bank_materializations": null,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 20393.7,
+    "p99_us": 56129.6,
+    "max_us": 56129.6
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 32768,
+    "n": 4,
+    "appended": 64
+   },
+   "after": {
+    "address_bank": {
+     "private": 151003136,
+     "shared": 0
+    },
+    "lexical_index": {
+     "private": 2080,
+     "shared": 8388456
+    }
+   },
+   "full_bank_materializations": null,
+   "recurrent_latency": {
+    "n": 4,
+    "p50_us": 26317.5,
+    "p99_us": 61062.6,
+    "max_us": 61062.6
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 32768,
+    "n": 4,
+    "appended": 1024
+   },
+   "after": {
+    "address_bank": {
+     "private": 151142400,
+     "shared": 0
+    },
+    "lexical_index": {
+     "private": 32800,
+     "shared": 8388456
+    }
+   },
+   "full_bank_materializations": null,
+   "recurrent_latency": {
+    "n": 4,
+    "p50_us": 27825.5,
+    "p99_us": 64838.7,
+    "max_us": 64838.7
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 32768,
+    "n": 4,
+    "appended": 4096
+   },
+   "after": {
+    "address_bank": {
+     "private": 151584768,
+     "shared": 0
+    },
+    "lexical_index": {
+     "private": 131104,
+     "shared": 8388456
+    }
+   },
+   "full_bank_materializations": null,
+   "recurrent_latency": {
+    "n": 4,
+    "p50_us": 32869.6,
+    "p99_us": 73243.2,
+    "max_us": 73243.2
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 32768,
+    "n": 4,
+    "appended": 16384
+   },
+   "after": {
+    "address_bank": {
+     "private": 153354240,
+     "shared": 0
+    },
+    "lexical_index": {
+     "private": 524312,
+     "shared": 8388456
+    }
+   },
+   "full_bank_materializations": null,
+   "recurrent_latency": {
+    "n": 4,
+    "p50_us": 27479.3,
+    "p99_us": 62856.1,
+    "max_us": 62856.1
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 128,
+    "n": 16,
+    "appended": 64
+   },
+   "after": {
+    "lexical_index": {
+     "private": 8192,
+     "shared": 32752
+    },
+    "address_bank": {
+     "private": 32768,
+     "shared": 0
+    }
+   },
+   "full_bank_materializations": 0,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 14200.9,
+    "p99_us": 55273.3,
+    "max_us": 55273.3
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 128,
+    "n": 16,
+    "appended": 1024
+   },
+   "after": {
+    "lexical_index": {
+     "private": 131072,
+     "shared": 32752
+    },
+    "address_bank": {
+     "private": 524288,
+     "shared": 0
+    }
+   },
+   "full_bank_materializations": 0,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 14272.1,
+    "p99_us": 58938.6,
+    "max_us": 58938.6
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 1024,
+    "n": 16,
+    "appended": 64
+   },
+   "after": {
+    "lexical_index": {
+     "private": 8192,
+     "shared": 262128
+    },
+    "address_bank": {
+     "private": 32768,
+     "shared": 0
+    }
+   },
+   "full_bank_materializations": 0,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 17766.2,
+    "p99_us": 70185.7,
+    "max_us": 70185.7
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 1024,
+    "n": 16,
+    "appended": 1024
+   },
+   "after": {
+    "lexical_index": {
+     "private": 131072,
+     "shared": 262128
+    },
+    "address_bank": {
+     "private": 524288,
+     "shared": 0
+    }
+   },
+   "full_bank_materializations": 0,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 17396.5,
+    "p99_us": 71301.0,
+    "max_us": 71301.0
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 1024,
+    "n": 16,
+    "appended": 4096
+   },
+   "after": {
+    "lexical_index": {
+     "private": 524288,
+     "shared": 262128
+    },
+    "address_bank": {
+     "private": 2097152,
+     "shared": 0
+    }
+   },
+   "full_bank_materializations": 0,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 17827.2,
+    "p99_us": 70200.5,
+    "max_us": 70200.5
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 1024,
+    "n": 16,
+    "appended": 16384
+   },
+   "after": {
+    "lexical_index": {
+     "private": 2097112,
+     "shared": 262128
+    },
+    "address_bank": {
+     "private": 8388608,
+     "shared": 0
+    }
+   },
+   "full_bank_materializations": 0,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 14498.9,
+    "p99_us": 56084.5,
+    "max_us": 56084.5
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 8192,
+    "n": 16,
+    "appended": 64
+   },
+   "after": {
+    "lexical_index": {
+     "private": 8192,
+     "shared": 2097128
+    },
+    "address_bank": {
+     "private": 32768,
+     "shared": 0
+    }
+   },
+   "full_bank_materializations": 0,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 16833.1,
+    "p99_us": 58561.8,
+    "max_us": 58561.8
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 8192,
+    "n": 16,
+    "appended": 1024
+   },
+   "after": {
+    "lexical_index": {
+     "private": 131072,
+     "shared": 2097128
+    },
+    "address_bank": {
+     "private": 524288,
+     "shared": 0
+    }
+   },
+   "full_bank_materializations": 0,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 19507.4,
+    "p99_us": 72382.1,
+    "max_us": 72382.1
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 8192,
+    "n": 16,
+    "appended": 4096
+   },
+   "after": {
+    "lexical_index": {
+     "private": 524288,
+     "shared": 2097128
+    },
+    "address_bank": {
+     "private": 2097152,
+     "shared": 0
+    }
+   },
+   "full_bank_materializations": 0,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 16922.6,
+    "p99_us": 63598.4,
+    "max_us": 63598.4
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 8192,
+    "n": 16,
+    "appended": 16384
+   },
+   "after": {
+    "lexical_index": {
+     "private": 2097112,
+     "shared": 2097128
+    },
+    "address_bank": {
+     "private": 8388608,
+     "shared": 0
+    }
+   },
+   "full_bank_materializations": 0,
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 17444.7,
+    "p99_us": 57369.2,
+    "max_us": 57369.2
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 32768,
+    "n": 4,
+    "appended": 64
+   },
+   "after": {
+    "lexical_index": {
+     "private": 2048,
+     "shared": 8388456
+    },
+    "address_bank": {
+     "private": 8192,
+     "shared": 0
+    }
+   },
+   "full_bank_materializations": 0,
+   "recurrent_latency": {
+    "n": 4,
+    "p50_us": 32641.3,
+    "p99_us": 84376.3,
+    "max_us": 84376.3
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 32768,
+    "n": 4,
+    "appended": 1024
+   },
+   "after": {
+    "lexical_index": {
+     "private": 32768,
+     "shared": 8388456
+    },
+    "address_bank": {
+     "private": 131072,
+     "shared": 0
+    }
+   },
+   "full_bank_materializations": 0,
+   "recurrent_latency": {
+    "n": 4,
+    "p50_us": 33311.4,
+    "p99_us": 94827.5,
+    "max_us": 94827.5
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 32768,
+    "n": 4,
+    "appended": 4096
+   },
+   "after": {
+    "lexical_index": {
+     "private": 131072,
+     "shared": 8388456
+    },
+    "address_bank": {
+     "private": 524288,
+     "shared": 0
+    }
+   },
+   "full_bank_materializations": 0,
+   "recurrent_latency": {
+    "n": 4,
+    "p50_us": 31149.1,
+    "p99_us": 83267.1,
+    "max_us": 83267.1
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 32768,
+    "n": 4,
+    "appended": 16384
+   },
+   "after": {
+    "lexical_index": {
+     "private": 524280,
+     "shared": 8388456
+    },
+    "address_bank": {
+     "private": 2097152,
+     "shared": 0
+    }
+   },
+   "full_bank_materializations": 0,
+   "recurrent_latency": {
+    "n": 4,
+    "p50_us": 33814.2,
+    "p99_us": 87332.4,
+    "max_us": 87332.4
+   }
+  }
+ ],
+ "latency": [
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 128
+   },
+   "create": {
+    "n": 3,
+    "p50_us": 47592.8,
+    "p99_us": 123714.0,
+    "max_us": 123714.0
+   },
+   "evidence_build": {
+    "n": 3,
+    "p50_us": 3591.5,
+    "p99_us": 44164.7,
+    "max_us": 44164.7
+   },
+   "observe_64B": {
+    "n": 20,
+    "p50_us": 8774.8,
+    "p99_us": 12366.3,
+    "max_us": 12366.3
+   },
+   "carrier_read": {
+    "n": 50,
+    "p50_us": 119.9,
+    "p99_us": 1911.5,
+    "max_us": 1911.5
+   },
+   "bank_scores": {
+    "n": 30,
+    "p50_us": 9.7,
+    "p99_us": 225.4,
+    "max_us": 225.4
+   },
+   "lexical_select": {
+    "n": 30,
+    "p50_us": 777.9,
+    "p99_us": 2800.8,
+    "max_us": 2800.8
+   },
+   "recurrent_act": {
+    "n": 10,
+    "p50_us": 19572.8,
+    "p99_us": 57627.6,
+    "max_us": 57627.6
+   },
+   "evict_quarter": {
+    "n": 1,
+    "p50_us": 1187.6,
+    "p99_us": 1187.6,
+    "max_us": 1187.6
+   },
+   "recurrent_after_eviction": {
+    "n": 3,
+    "p50_us": 17320.1,
+    "p99_us": 20476.2,
+    "max_us": 20476.2
+   },
+   "retire": {
+    "n": 3,
+    "p50_us": 87.2,
+    "p99_us": 136.2,
+    "max_us": 136.2
+   },
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 0,
+    "misses": 86
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 1024
+   },
+   "create": {
+    "n": 3,
+    "p50_us": 45991.7,
+    "p99_us": 122847.8,
+    "max_us": 122847.8
+   },
+   "evidence_build": {
+    "n": 3,
+    "p50_us": 15331.7,
+    "p99_us": 54630.2,
+    "max_us": 54630.2
+   },
+   "observe_64B": {
+    "n": 20,
+    "p50_us": 8048.8,
+    "p99_us": 11642.7,
+    "max_us": 11642.7
+   },
+   "carrier_read": {
+    "n": 50,
+    "p50_us": 113.8,
+    "p99_us": 295.7,
+    "max_us": 295.7
+   },
+   "bank_scores": {
+    "n": 30,
+    "p50_us": 16.2,
+    "p99_us": 152.4,
+    "max_us": 152.4
+   },
+   "lexical_select": {
+    "n": 30,
+    "p50_us": 756.3,
+    "p99_us": 1163.4,
+    "max_us": 1163.4
+   },
+   "recurrent_act": {
+    "n": 10,
+    "p50_us": 19132.9,
+    "p99_us": 54223.3,
+    "max_us": 54223.3
+   },
+   "evict_quarter": {
+    "n": 1,
+    "p50_us": 5044.3,
+    "p99_us": 5044.3,
+    "max_us": 5044.3
+   },
+   "recurrent_after_eviction": {
+    "n": 3,
+    "p50_us": 18221.6,
+    "p99_us": 18984.4,
+    "max_us": 18984.4
+   },
+   "retire": {
+    "n": 3,
+    "p50_us": 116.6,
+    "p99_us": 143.2,
+    "max_us": 143.2
+   },
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 0,
+    "misses": 86
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 8192
+   },
+   "create": {
+    "n": 3,
+    "p50_us": 74684.0,
+    "p99_us": 153804.7,
+    "max_us": 153804.7
+   },
+   "evidence_build": {
+    "n": 3,
+    "p50_us": 111169.3,
+    "p99_us": 145898.8,
+    "max_us": 145898.8
+   },
+   "observe_64B": {
+    "n": 20,
+    "p50_us": 8691.5,
+    "p99_us": 12596.1,
+    "max_us": 12596.1
+   },
+   "carrier_read": {
+    "n": 50,
+    "p50_us": 115.8,
+    "p99_us": 303.6,
+    "max_us": 303.6
+   },
+   "bank_scores": {
+    "n": 30,
+    "p50_us": 92.6,
+    "p99_us": 394.3,
+    "max_us": 394.3
+   },
+   "lexical_select": {
+    "n": 30,
+    "p50_us": 749.5,
+    "p99_us": 1422.1,
+    "max_us": 1422.1
+   },
+   "recurrent_act": {
+    "n": 10,
+    "p50_us": 18272.6,
+    "p99_us": 46664.5,
+    "max_us": 46664.5
+   },
+   "evict_quarter": {
+    "n": 1,
+    "p50_us": 56600.2,
+    "p99_us": 56600.2,
+    "max_us": 56600.2
+   },
+   "recurrent_after_eviction": {
+    "n": 3,
+    "p50_us": 23590.6,
+    "p99_us": 26058.1,
+    "max_us": 26058.1
+   },
+   "retire": {
+    "n": 3,
+    "p50_us": 102.7,
+    "p99_us": 132.3,
+    "max_us": 132.3
+   },
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 0,
+    "misses": 86
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 32768
+   },
+   "create": {
+    "n": 3,
+    "p50_us": 173524.8,
+    "p99_us": 243442.2,
+    "max_us": 243442.2
+   },
+   "evidence_build": {
+    "n": 3,
+    "p50_us": 460043.2,
+    "p99_us": 488407.5,
+    "max_us": 488407.5
+   },
+   "observe_64B": {
+    "n": 20,
+    "p50_us": 10201.9,
+    "p99_us": 17351.5,
+    "max_us": 17351.5
+   },
+   "carrier_read": {
+    "n": 50,
+    "p50_us": 140.8,
+    "p99_us": 394.1,
+    "max_us": 394.1
+   },
+   "bank_scores": {
+    "n": 30,
+    "p50_us": 655.7,
+    "p99_us": 1764.2,
+    "max_us": 1764.2
+   },
+   "lexical_select": {
+    "n": 30,
+    "p50_us": 1234.8,
+    "p99_us": 2023.8,
+    "max_us": 2023.8
+   },
+   "recurrent_act": {
+    "n": 10,
+    "p50_us": 27844.0,
+    "p99_us": 68909.0,
+    "max_us": 68909.0
+   },
+   "evict_quarter": {
+    "n": 1,
+    "p50_us": 213211.9,
+    "p99_us": 213211.9,
+    "max_us": 213211.9
+   },
+   "recurrent_after_eviction": {
+    "n": 3,
+    "p50_us": 29488.1,
+    "p99_us": 29691.8,
+    "max_us": 29691.8
+   },
+   "retire": {
+    "n": 3,
+    "p50_us": 150.8,
+    "p99_us": 734.6,
+    "max_us": 734.6
+   },
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 0,
+    "misses": 86
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 128
+   },
+   "create": {
+    "n": 3,
+    "p50_us": 57314.9,
+    "p99_us": 164789.0,
+    "max_us": 164789.0
+   },
+   "evidence_build": {
+    "n": 3,
+    "p50_us": 3281.1,
+    "p99_us": 58162.1,
+    "max_us": 58162.1
+   },
+   "observe_64B": {
+    "n": 20,
+    "p50_us": 10336.5,
+    "p99_us": 12593.7,
+    "max_us": 12593.7
+   },
+   "carrier_read": {
+    "n": 50,
+    "p50_us": 101.3,
+    "p99_us": 1022.5,
+    "max_us": 1022.5
+   },
+   "bank_scores": {
+    "n": 30,
+    "p50_us": 44.8,
+    "p99_us": 17236.4,
+    "max_us": 17236.4
+   },
+   "lexical_select": {
+    "n": 30,
+    "p50_us": 137.8,
+    "p99_us": 679.1,
+    "max_us": 679.1
+   },
+   "recurrent_act": {
+    "n": 10,
+    "p50_us": 17024.2,
+    "p99_us": 52335.8,
+    "max_us": 52335.8
+   },
+   "evict_quarter": {
+    "n": 1,
+    "p50_us": 214.0,
+    "p99_us": 214.0,
+    "max_us": 214.0
+   },
+   "recurrent_after_eviction": {
+    "n": 3,
+    "p50_us": 21031.9,
+    "p99_us": 26151.4,
+    "max_us": 26151.4
+   },
+   "retire": {
+    "n": 3,
+    "p50_us": 78.5,
+    "p99_us": 142.7,
+    "max_us": 142.7
+   },
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 0,
+    "misses": 14,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 1024
+   },
+   "create": {
+    "n": 3,
+    "p50_us": 45593.6,
+    "p99_us": 123199.8,
+    "max_us": 123199.8
+   },
+   "evidence_build": {
+    "n": 3,
+    "p50_us": 15645.5,
+    "p99_us": 54817.8,
+    "max_us": 54817.8
+   },
+   "observe_64B": {
+    "n": 20,
+    "p50_us": 8960.0,
+    "p99_us": 11600.4,
+    "max_us": 11600.4
+   },
+   "carrier_read": {
+    "n": 50,
+    "p50_us": 113.9,
+    "p99_us": 264.6,
+    "max_us": 264.6
+   },
+   "bank_scores": {
+    "n": 30,
+    "p50_us": 58.9,
+    "p99_us": 26526.1,
+    "max_us": 26526.1
+   },
+   "lexical_select": {
+    "n": 30,
+    "p50_us": 137.6,
+    "p99_us": 639.7,
+    "max_us": 639.7
+   },
+   "recurrent_act": {
+    "n": 10,
+    "p50_us": 18342.2,
+    "p99_us": 53760.2,
+    "max_us": 53760.2
+   },
+   "evict_quarter": {
+    "n": 1,
+    "p50_us": 429.0,
+    "p99_us": 429.0,
+    "max_us": 429.0
+   },
+   "recurrent_after_eviction": {
+    "n": 3,
+    "p50_us": 18391.8,
+    "p99_us": 18929.0,
+    "max_us": 18929.0
+   },
+   "retire": {
+    "n": 3,
+    "p50_us": 97.8,
+    "p99_us": 200.1,
+    "max_us": 200.1
+   },
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 0,
+    "misses": 17,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 8192
+   },
+   "create": {
+    "n": 3,
+    "p50_us": 83628.9,
+    "p99_us": 191778.4,
+    "max_us": 191778.4
+   },
+   "evidence_build": {
+    "n": 3,
+    "p50_us": 126098.8,
+    "p99_us": 147600.6,
+    "max_us": 147600.6
+   },
+   "observe_64B": {
+    "n": 20,
+    "p50_us": 8817.1,
+    "p99_us": 11352.5,
+    "max_us": 11352.5
+   },
+   "carrier_read": {
+    "n": 50,
+    "p50_us": 106.6,
+    "p99_us": 296.6,
+    "max_us": 296.6
+   },
+   "bank_scores": {
+    "n": 30,
+    "p50_us": 272.6,
+    "p99_us": 16436.5,
+    "max_us": 16436.5
+   },
+   "lexical_select": {
+    "n": 30,
+    "p50_us": 169.5,
+    "p99_us": 882.4,
+    "max_us": 882.4
+   },
+   "recurrent_act": {
+    "n": 10,
+    "p50_us": 20057.9,
+    "p99_us": 54951.4,
+    "max_us": 54951.4
+   },
+   "evict_quarter": {
+    "n": 1,
+    "p50_us": 1228.3,
+    "p99_us": 1228.3,
+    "max_us": 1228.3
+   },
+   "recurrent_after_eviction": {
+    "n": 3,
+    "p50_us": 19925.7,
+    "p99_us": 20405.7,
+    "max_us": 20405.7
+   },
+   "retire": {
+    "n": 3,
+    "p50_us": 210.0,
+    "p99_us": 862.7,
+    "max_us": 862.7
+   },
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 0,
+    "misses": 65,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 32768
+   },
+   "create": {
+    "n": 3,
+    "p50_us": 177094.9,
+    "p99_us": 254799.3,
+    "max_us": 254799.3
+   },
+   "evidence_build": {
+    "n": 3,
+    "p50_us": 489060.4,
+    "p99_us": 510801.8,
+    "max_us": 510801.8
+   },
+   "observe_64B": {
+    "n": 20,
+    "p50_us": 10893.7,
+    "p99_us": 13420.2,
+    "max_us": 13420.2
+   },
+   "carrier_read": {
+    "n": 50,
+    "p50_us": 173.4,
+    "p99_us": 465.4,
+    "max_us": 465.4
+   },
+   "bank_scores": {
+    "n": 30,
+    "p50_us": 873.4,
+    "p99_us": 24564.4,
+    "max_us": 24564.4
+   },
+   "lexical_select": {
+    "n": 30,
+    "p50_us": 635.2,
+    "p99_us": 1440.2,
+    "max_us": 1440.2
+   },
+   "recurrent_act": {
+    "n": 10,
+    "p50_us": 42450.0,
+    "p99_us": 76088.5,
+    "max_us": 76088.5
+   },
+   "evict_quarter": {
+    "n": 1,
+    "p50_us": 6455.2,
+    "p99_us": 6455.2,
+    "max_us": 6455.2
+   },
+   "recurrent_after_eviction": {
+    "n": 3,
+    "p50_us": 36908.6,
+    "p99_us": 39916.5,
+    "max_us": 39916.5
+   },
+   "retire": {
+    "n": 3,
+    "p50_us": 560.6,
+    "p99_us": 3240.8,
+    "max_us": 3240.8
+   },
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 0,
+    "misses": 245,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  }
+ ]
+}

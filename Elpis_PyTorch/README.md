@@ -9,9 +9,10 @@ shared routed expert substrate.
 synthetic fixtures with freshly initialized weights. No GPU execution, no
 historical checkpoint parity and no generalization claim.
 
-Programme state: `DEV_STATE.json`. Receipts: `SEND_BACK.md` (R0–R9) and
-`evidence/R10/SEND_BACK_R10.md` (swarm runtime). Remaining work:
-`CONTINUATION.md`. Process rules: `DEV_PROTOCOL.md`.
+Programme state: `DEV_STATE.json`. Receipts: `SEND_BACK.md` (R0–R9),
+`evidence/R10/SEND_BACK_R10.md` (swarm runtime) and
+`evidence/R11/SEND_BACK_R11.md` (persistent swarm memory and hot paths).
+Remaining work: `CONTINUATION.md`. Process rules: `DEV_PROTOCOL.md`.
 
 ## Canonical entry point
 
@@ -42,8 +43,10 @@ byte, logits, route = request.result()
 ```
 
 Batched execution is bit-identical to each drone running alone in its own
-`TowerSession`. Interface, ownership, scheduling and limits: `SWARM.md`.
-Measured figures: `evidence/R10/RESULTS.md`.
+`TowerSession` with the corrected resident carrier (`evidence/R11/seal_correction.json`).
+Interface, ownership, scheduling and limits: `SWARM.md`; context storage:
+`CONTEXT_STORAGE.md`. Measured figures: `evidence/R11/RESULTS.md`
+(R10: `evidence/R10/RESULTS.md`).
 
 ## Install
 
@@ -76,10 +79,12 @@ pip install -e .
 | Profiling | `python -B tools/benchmark.py` |
 | Parameter inventory | `python tools/inventory.py --full --experts` |
 | Dependency graph | `python tools/dependency_graph.py` |
-| Swarm qualification | `python -B qualification/suites/q10_swarm.py` and `q10_device.py` |
-| Swarm benchmark (about 40 minutes) | `python -B tools/swarm_benchmark.py`, then `python -B tools/swarm_report.py` |
+| Swarm qualification | `python -B qualification/suites/q10_swarm.py`, `q10_device.py` and the `q11_*` suites |
+| R10 swarm benchmark (about 40 minutes) | `python -B tools/swarm_benchmark.py`, then `python -B tools/swarm_report.py` |
+| R11 studies (about 1.5 hours) | see `SWARM.md`, then `python -B tools/r11_report.py` |
 | Execution-variant study | `python -B tools/kernel_study.py` |
 | Ownership and sharing | `python -B tools/runtime_ownership.py --runtime swarm`, `python -B tools/component_sharing.py` |
+| Accelerator entry points (BLOCKED without CUDA) | `python -B tools/device_entry.py` |
 | TEMP native differential oracle | `python tools/build_native_oracle.py` |
 
 Never commit checkpoints or run outputs (`reports/` is ignored by git).
@@ -119,7 +124,7 @@ Never commit checkpoints or run outputs (`reports/` is ignored by git).
 | Chronos | blocked | bounded publication slot works with a stand-in; no live forecaster | R5 |
 | Expert bank / MoE | mechanism qualified, contribution failed (HOLD) | shared bank, routing, neutrality, bounds; under 5% held-out gain in 3 of 4 cells; no consistent gain in mixed training | R6, R7 |
 | Training | harness qualified | deterministic, resumable, ablations on synthetic assays | R4, R7 |
-| Performance | profiled on CPU | see `evidence/R8/` (single session) and `evidence/R10/RESULTS.md` (swarm); no hardware qualification | R8, R10 |
+| Performance | profiled on CPU | see `evidence/R8/` (single session) and `evidence/R10/RESULTS.md`, `evidence/R11/RESULTS.md` (swarm); no hardware qualification | R8, R10, R11 |
 
 ## External dependencies
 
@@ -136,7 +141,7 @@ training. Unpublished assets are declared with their SHA-256 pins in
 ## Inventories
 
 - Parameter ownership: `evidence/R9/parameter_inventory_*.json`
-- Runtime ownership per drone: `evidence/R10/RUNTIME_OWNERSHIP.json`
-- Component sharing: `evidence/R10/COMPONENT_SHARING_MATRIX.json`
+- Runtime ownership per drone: `evidence/R11/RUNTIME_OWNERSHIP.json` (R10: `evidence/R10/`)
+- Component sharing: `evidence/R11/COMPONENT_SHARING_MATRIX.json` (R10: `evidence/R10/`)
 - Package and module dependencies: `evidence/R1/dependency_graph.json`
 - External assets: `evidence/R1/asset_inventory.json`

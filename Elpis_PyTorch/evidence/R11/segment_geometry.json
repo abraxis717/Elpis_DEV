@@ -1,0 +1,135 @@
+{
+ "schema": "elpis-segment-geometry/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "95d7c952033fea55612cf303e67a4aa53a14a1e9",
+  "dirty": false
+ },
+ "pages": 32768,
+ "default": [
+  512,
+  8,
+  8
+ ],
+ "geometries": [
+  {
+   "config": {
+    "geometry": [
+     512,
+     1,
+     1
+    ]
+   },
+   "pool_blocks": 65,
+   "first_page_differs": {
+    "private_mean": 763968,
+    "shared_bytes": 47761392
+   },
+   "append_64_private": 2904,
+   "bank_product_1t_us": 2510.5,
+   "bank_product_4t_us": 2304.3,
+   "recurrent_step_p50_ms": 42.758,
+   "exact_against_contiguous": true,
+   "evict_quarter_ms": 4.059,
+   "materializations": 0,
+   "runs": 3
+  },
+  {
+   "config": {
+    "geometry": [
+     512,
+     4,
+     4
+    ]
+   },
+   "pool_blocks": 65,
+   "first_page_differs": {
+    "private_mean": 919616,
+    "shared_bytes": 47864816
+   },
+   "append_64_private": 2904,
+   "bank_product_1t_us": 1815.8,
+   "bank_product_4t_us": 1495.9,
+   "recurrent_step_p50_ms": 36.569,
+   "exact_against_contiguous": true,
+   "evict_quarter_ms": 4.15,
+   "materializations": 0,
+   "runs": 3
+  },
+  {
+   "config": {
+    "geometry": [
+     512,
+     8,
+     8
+    ]
+   },
+   "pool_blocks": 65,
+   "first_page_differs": {
+    "private_mean": 1476672,
+    "shared_bytes": 47307248
+   },
+   "append_64_private": 2904,
+   "bank_product_1t_us": 1668.7,
+   "bank_product_4t_us": 1229.9,
+   "recurrent_step_p50_ms": 32.468,
+   "exact_against_contiguous": true,
+   "evict_quarter_ms": 4.118,
+   "materializations": 0,
+   "runs": 3
+  },
+  {
+   "config": {
+    "geometry": [
+     512,
+     32,
+     32
+    ]
+   },
+   "pool_blocks": 65,
+   "first_page_differs": {
+    "private_mean": 4818960,
+    "shared_bytes": 43964576
+   },
+   "append_64_private": 2904,
+   "bank_product_1t_us": 1926.3,
+   "bank_product_4t_us": 1078.1,
+   "recurrent_step_p50_ms": 30.267,
+   "exact_against_contiguous": true,
+   "evict_quarter_ms": 4.038,
+   "materializations": 0,
+   "runs": 3
+  },
+  {
+   "config": {
+    "geometry": [
+     2048,
+     8,
+     8
+    ]
+   },
+   "pool_blocks": 17,
+   "first_page_differs": {
+    "private_mean": 1919040,
+    "shared_bytes": 46863152
+   },
+   "append_64_private": 2904,
+   "bank_product_1t_us": 5555.5,
+   "bank_product_4t_us": 1298.9,
+   "recurrent_step_p50_ms": 35.704,
+   "exact_against_contiguous": true,
+   "evict_quarter_ms": 3.651,
+   "materializations": 0,
+   "runs": 3
+  }
+ ]
+}

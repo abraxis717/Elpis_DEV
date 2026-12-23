@@ -1,0 +1,3076 @@
+{
+ "schema": "elpis-segmented-context/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "b0f9856ccf8820020950e80c8e191aa908438896",
+  "dirty": false
+ },
+ "threads": 4,
+ "divergence": [
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 128,
+    "n": 16,
+    "appended": 64
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 458296,
+    "by_category": {
+     "other": {
+      "private": 1152,
+      "shared": 271936
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 16384
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 4096
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 131072
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 32760
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 194192,
+    "private_max": 194192,
+    "shared_bytes": 308720,
+    "by_category": {
+     "other": {
+      "private": 38016,
+      "shared": 273920
+     },
+     "harp_keys": {
+      "private": 299008,
+      "shared": 0
+     },
+     "raw_pages": {
+      "private": 74752,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 2392064,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 8320,
+      "shared": 32752
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 175688,
+   "incremental_per_appended_byte": 2745.12,
+   "python_metadata_delta_per_drone": 5116,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 11460.3,
+    "p99_us": 13623.4,
+    "max_us": 13623.4
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 13754.8,
+    "p99_us": 44207.3,
+    "max_us": 44207.3
+   },
+   "full_bank_materializations": null,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 30,
+    "misses": 66
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 128,
+    "n": 16,
+    "appended": 1024
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 458296,
+    "by_category": {
+     "other": {
+      "private": 1152,
+      "shared": 271936
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 16384
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 4096
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 131072
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 32760
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 276688,
+    "private_max": 276688,
+    "shared_bytes": 308720,
+    "by_category": {
+     "other": {
+      "private": 590976,
+      "shared": 273920
+     },
+     "harp_keys": {
+      "private": 368640,
+      "shared": 0
+     },
+     "raw_pages": {
+      "private": 92160,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 2048
+     },
+     "address_bank": {
+      "private": 2949120,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 131200,
+      "shared": 32752
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 258184,
+   "incremental_per_appended_byte": 252.13,
+   "python_metadata_delta_per_drone": 14834,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 44013.1,
+    "p99_us": 47941.4,
+    "max_us": 47941.4
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 14113.6,
+    "p99_us": 41560.0,
+    "max_us": 41560.0
+   },
+   "full_bank_materializations": null,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 30,
+    "misses": 66
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 1024,
+    "n": 16,
+    "appended": 64
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 1771064,
+    "by_category": {
+     "other": {
+      "private": 1152,
+      "shared": 280128
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 131072
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 32768
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 262136
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 1387664,
+    "private_max": 1387664,
+    "shared_bytes": 560624,
+    "by_category": {
+     "other": {
+      "private": 38016,
+      "shared": 282112
+     },
+     "harp_keys": {
+      "private": 2363392,
+      "shared": 0
+     },
+     "raw_pages": {
+      "private": 590848,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "address_bank": {
+      "private": 18907136,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 8320,
+      "shared": 262128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 1369160,
+   "incremental_per_appended_byte": 21393.12,
+   "python_metadata_delta_per_drone": 5300,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 17745.9,
+    "p99_us": 19211.1,
+    "max_us": 19211.1
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 16293.4,
+    "p99_us": 51215.5,
+    "max_us": 51215.5
+   },
+   "full_bank_materializations": null,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 30,
+    "misses": 66
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 1024,
+    "n": 16,
+    "appended": 1024
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 1771064,
+    "by_category": {
+     "other": {
+      "private": 1152,
+      "shared": 280128
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 131072
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 32768
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 262136
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 1470160,
+    "private_max": 1470160,
+    "shared_bytes": 560624,
+    "by_category": {
+     "other": {
+      "private": 590976,
+      "shared": 282112
+     },
+     "harp_keys": {
+      "private": 2433024,
+      "shared": 0
+     },
+     "raw_pages": {
+      "private": 608256,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "address_bank": {
+      "private": 19464192,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 131200,
+      "shared": 262128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 1451656,
+   "incremental_per_appended_byte": 1417.63,
+   "python_metadata_delta_per_drone": 16268,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 46333.8,
+    "p99_us": 55119.2,
+    "max_us": 55119.2
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 15209.5,
+    "p99_us": 56080.7,
+    "max_us": 56080.7
+   },
+   "full_bank_materializations": null,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 30,
+    "misses": 66
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 1024,
+    "n": 16,
+    "appended": 4096
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 1771064,
+    "by_category": {
+     "other": {
+      "private": 1152,
+      "shared": 280128
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 131072
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 32768
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 262136
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 1733200,
+    "private_max": 1733200,
+    "shared_bytes": 560624,
+    "by_category": {
+     "other": {
+      "private": 2360448,
+      "shared": 282112
+     },
+     "harp_keys": {
+      "private": 2654208,
+      "shared": 0
+     },
+     "raw_pages": {
+      "private": 663552,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "address_bank": {
+      "private": 21233664,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 524416,
+      "shared": 262128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 1714696,
+   "incremental_per_appended_byte": 418.63,
+   "python_metadata_delta_per_drone": 48944,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 146247.2,
+    "p99_us": 170800.4,
+    "max_us": 170800.4
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 14195.1,
+    "p99_us": 41410.0,
+    "max_us": 41410.0
+   },
+   "full_bank_materializations": null,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 30,
+    "misses": 66
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 1024,
+    "n": 16,
+    "appended": 16384
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 1771064,
+    "by_category": {
+     "other": {
+      "private": 1152,
+      "shared": 280128
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 131072
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 32768
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 262136
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 2785358,
+    "private_max": 2785360,
+    "shared_bytes": 560624,
+    "by_category": {
+     "other": {
+      "private": 9438336,
+      "shared": 282112
+     },
+     "harp_keys": {
+      "private": 3538944,
+      "shared": 0
+     },
+     "raw_pages": {
+      "private": 884736,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 16384
+     },
+     "address_bank": {
+      "private": 28311552,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 2097240,
+      "shared": 262128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 2766854,
+   "incremental_per_appended_byte": 168.88,
+   "python_metadata_delta_per_drone": 179780,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 565512.6,
+    "p99_us": 629204.5,
+    "max_us": 629204.5
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 14259.5,
+    "p99_us": 45347.9,
+    "max_us": 45347.9
+   },
+   "full_bank_materializations": null,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 30,
+    "misses": 66
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 8192,
+    "n": 16,
+    "appended": 64
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 12322352,
+    "by_category": {
+     "other": {
+      "private": 1152,
+      "shared": 394816
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 262144
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 8388608
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 2097136
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 10935440,
+    "private_max": 10935440,
+    "shared_bytes": 2625000,
+    "by_category": {
+     "other": {
+      "private": 38016,
+      "shared": 396800
+     },
+     "harp_keys": {
+      "private": 18878464,
+      "shared": 0
+     },
+     "raw_pages": {
+      "private": 4719616,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 151027712,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 8320,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 10916936,
+   "incremental_per_appended_byte": 170577.12,
+   "python_metadata_delta_per_drone": 5340,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 13238.4,
+    "p99_us": 14991.4,
+    "max_us": 14991.4
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 15658.6,
+    "p99_us": 44600.2,
+    "max_us": 44600.2
+   },
+   "full_bank_materializations": null,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 30,
+    "misses": 66
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 8192,
+    "n": 16,
+    "appended": 1024
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 12322352,
+    "by_category": {
+     "other": {
+      "private": 1152,
+      "shared": 394816
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 262144
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 8388608
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 2097136
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 11017936,
+    "private_max": 11017936,
+    "shared_bytes": 2625000,
+    "by_category": {
+     "other": {
+      "private": 590976,
+      "shared": 396800
+     },
+     "harp_keys": {
+      "private": 18948096,
+      "shared": 0
+     },
+     "raw_pages": {
+      "private": 4737024,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 151584768,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 131200,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 10999432,
+   "incremental_per_appended_byte": 10741.63,
+   "python_metadata_delta_per_drone": 16390,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 45898.5,
+    "p99_us": 60071.9,
+    "max_us": 60071.9
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 16263.4,
+    "p99_us": 47501.1,
+    "max_us": 47501.1
+   },
+   "full_bank_materializations": null,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 30,
+    "misses": 66
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 8192,
+    "n": 16,
+    "appended": 4096
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 12322352,
+    "by_category": {
+     "other": {
+      "private": 1152,
+      "shared": 394816
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 262144
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 8388608
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 2097136
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 11280976,
+    "private_max": 11280976,
+    "shared_bytes": 2625000,
+    "by_category": {
+     "other": {
+      "private": 2360448,
+      "shared": 396800
+     },
+     "harp_keys": {
+      "private": 19169280,
+      "shared": 0
+     },
+     "raw_pages": {
+      "private": 4792320,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 153354240,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 524416,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 11262472,
+   "incremental_per_appended_byte": 2749.63,
+   "python_metadata_delta_per_drone": 48981,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 171784.8,
+    "p99_us": 253206.2,
+    "max_us": 253206.2
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 19940.8,
+    "p99_us": 48552.3,
+    "max_us": 48552.3
+   },
+   "full_bank_materializations": null,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 30,
+    "misses": 66
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 8192,
+    "n": 16,
+    "appended": 16384
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 12322352,
+    "by_category": {
+     "other": {
+      "private": 1152,
+      "shared": 394816
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 262144
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 8388608
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 2097136
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 12333134,
+    "private_max": 12333136,
+    "shared_bytes": 2625000,
+    "by_category": {
+     "other": {
+      "private": 9438336,
+      "shared": 396800
+     },
+     "harp_keys": {
+      "private": 20054016,
+      "shared": 0
+     },
+     "raw_pages": {
+      "private": 5013504,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 131072
+     },
+     "address_bank": {
+      "private": 160432128,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 2097240,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 12314630,
+   "incremental_per_appended_byte": 751.63,
+   "python_metadata_delta_per_drone": 180091,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 592042.1,
+    "p99_us": 697795.2,
+    "max_us": 697795.2
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 20393.7,
+    "p99_us": 56129.6,
+    "max_us": 56129.6
+   },
+   "full_bank_materializations": null,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 30,
+    "misses": 66
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 32768,
+    "n": 4,
+    "appended": 64
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 48498096,
+    "by_category": {
+     "other": {
+      "private": 288,
+      "shared": 788032
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 4194304
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 33554432
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 8388464
+     },
+     "recurrent_state": {
+      "private": 73728,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 43670672,
+    "private_max": 43670672,
+    "shared_bytes": 9701224,
+    "by_category": {
+     "other": {
+      "private": 9504,
+      "shared": 788480
+     },
+     "harp_keys": {
+      "private": 18875392,
+      "shared": 0
+     },
+     "raw_pages": {
+      "private": 4718848,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 151003136,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 2080,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 73728,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 43652168,
+   "incremental_per_appended_byte": 682065.12,
+   "python_metadata_delta_per_drone": 5418,
+   "observe_latency": {
+    "n": 4,
+    "p50_us": 18072.9,
+    "p99_us": 19061.8,
+    "max_us": 19061.8
+   },
+   "recurrent_latency": {
+    "n": 4,
+    "p50_us": 26317.5,
+    "p99_us": 61062.6,
+    "max_us": 61062.6
+   },
+   "full_bank_materializations": null,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 6,
+    "misses": 18
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 32768,
+    "n": 4,
+    "appended": 1024
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 48498096,
+    "by_category": {
+     "other": {
+      "private": 288,
+      "shared": 788032
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 4194304
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 33554432
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 8388464
+     },
+     "recurrent_state": {
+      "private": 73728,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 43753168,
+    "private_max": 43753168,
+    "shared_bytes": 9701224,
+    "by_category": {
+     "other": {
+      "private": 147744,
+      "shared": 788480
+     },
+     "harp_keys": {
+      "private": 18892800,
+      "shared": 0
+     },
+     "raw_pages": {
+      "private": 4723200,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 151142400,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 32800,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 73728,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 43734664,
+   "incremental_per_appended_byte": 42709.63,
+   "python_metadata_delta_per_drone": 17240,
+   "observe_latency": {
+    "n": 4,
+    "p50_us": 52757.8,
+    "p99_us": 58583.6,
+    "max_us": 58583.6
+   },
+   "recurrent_latency": {
+    "n": 4,
+    "p50_us": 27825.5,
+    "p99_us": 64838.7,
+    "max_us": 64838.7
+   },
+   "full_bank_materializations": null,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 6,
+    "misses": 18
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 32768,
+    "n": 4,
+    "appended": 4096
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 48498096,
+    "by_category": {
+     "other": {
+      "private": 288,
+      "shared": 788032
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 4194304
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 33554432
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 8388464
+     },
+     "recurrent_state": {
+      "private": 73728,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 44016208,
+    "private_max": 44016208,
+    "shared_bytes": 9701224,
+    "by_category": {
+     "other": {
+      "private": 590112,
+      "shared": 788480
+     },
+     "harp_keys": {
+      "private": 18948096,
+      "shared": 0
+     },
+     "raw_pages": {
+      "private": 4737024,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 151584768,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 131104,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 73728,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 43997704,
+   "incremental_per_appended_byte": 10741.63,
+   "python_metadata_delta_per_drone": 50309,
+   "observe_latency": {
+    "n": 4,
+    "p50_us": 190332.0,
+    "p99_us": 191635.1,
+    "max_us": 191635.1
+   },
+   "recurrent_latency": {
+    "n": 4,
+    "p50_us": 32869.6,
+    "p99_us": 73243.2,
+    "max_us": 73243.2
+   },
+   "full_bank_materializations": null,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 6,
+    "misses": 18
+   }
+  },
+  {
+   "config": {
+    "mode": "contiguous",
+    "pages": 32768,
+    "n": 4,
+    "appended": 16384
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 48498096,
+    "by_category": {
+     "other": {
+      "private": 288,
+      "shared": 788032
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 4194304
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "address_bank": {
+      "private": 0,
+      "shared": 33554432
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 8388464
+     },
+     "recurrent_state": {
+      "private": 73728,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 45068366,
+    "private_max": 45068368,
+    "shared_bytes": 9701224,
+    "by_category": {
+     "other": {
+      "private": 2359584,
+      "shared": 788480
+     },
+     "harp_keys": {
+      "private": 19169280,
+      "shared": 0
+     },
+     "raw_pages": {
+      "private": 4792320,
+      "shared": 0
+     },
+     "cue_directory": {
+      "private": 0,
+      "shared": 524288
+     },
+     "address_bank": {
+      "private": 153354240,
+      "shared": 0
+     },
+     "lexical_index": {
+      "private": 524312,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 73728,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 45049862,
+   "incremental_per_appended_byte": 2749.63,
+   "python_metadata_delta_per_drone": 179949,
+   "observe_latency": {
+    "n": 4,
+    "p50_us": 702386.5,
+    "p99_us": 720543.9,
+    "max_us": 720543.9
+   },
+   "recurrent_latency": {
+    "n": 4,
+    "p50_us": 27479.3,
+    "p99_us": 62856.1,
+    "max_us": 62856.1
+   },
+   "full_bank_materializations": null,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 6,
+    "misses": 18
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 128,
+    "n": 16,
+    "appended": 64
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 458360,
+    "by_category": {
+     "cue_directory": {
+      "private": 0,
+      "shared": 2080
+     },
+     "other": {
+      "private": 1152,
+      "shared": 403048
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 16384
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 4096
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 32752
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 21408,
+    "private_max": 21408,
+    "shared_bytes": 459384,
+    "by_category": {
+     "cue_directory": {
+      "private": 256,
+      "shared": 2080
+     },
+     "other": {
+      "private": 1280,
+      "shared": 404072
+     },
+     "harp_keys": {
+      "private": 4096,
+      "shared": 16384
+     },
+     "raw_pages": {
+      "private": 1024,
+      "shared": 4096
+     },
+     "lexical_index": {
+      "private": 8192,
+      "shared": 32752
+     },
+     "address_bank": {
+      "private": 32768,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 2904,
+   "incremental_per_appended_byte": 45.38,
+   "python_metadata_delta_per_drone": 3772,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 11102.3,
+    "p99_us": 13737.5,
+    "max_us": 13737.5
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 14200.9,
+    "p99_us": 55273.3,
+    "max_us": 55273.3
+   },
+   "full_bank_materializations": 0,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 60,
+    "misses": 36,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 128,
+    "n": 16,
+    "appended": 1024
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 458360,
+    "by_category": {
+     "cue_directory": {
+      "private": 0,
+      "shared": 2080
+     },
+     "other": {
+      "private": 1152,
+      "shared": 403048
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 16384
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 4096
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 32752
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 64848,
+    "private_max": 64848,
+    "shared_bytes": 459384,
+    "by_category": {
+     "cue_directory": {
+      "private": 4096,
+      "shared": 2080
+     },
+     "other": {
+      "private": 1280,
+      "shared": 404072
+     },
+     "harp_keys": {
+      "private": 65536,
+      "shared": 16384
+     },
+     "raw_pages": {
+      "private": 16384,
+      "shared": 4096
+     },
+     "lexical_index": {
+      "private": 131072,
+      "shared": 32752
+     },
+     "address_bank": {
+      "private": 524288,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 46344,
+   "incremental_per_appended_byte": 45.26,
+   "python_metadata_delta_per_drone": 11752,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 45392.3,
+    "p99_us": 53854.7,
+    "max_us": 53854.7
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 14272.1,
+    "p99_us": 58938.6,
+    "max_us": 58938.6
+   },
+   "full_bank_materializations": 0,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 60,
+    "misses": 36,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 1024,
+    "n": 16,
+    "appended": 64
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 1771200,
+    "by_category": {
+     "cue_directory": {
+      "private": 0,
+      "shared": 16416
+     },
+     "other": {
+      "private": 1152,
+      "shared": 1328816
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 131072
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 32768
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 262128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 21408,
+    "private_max": 21408,
+    "shared_bytes": 1772224,
+    "by_category": {
+     "cue_directory": {
+      "private": 256,
+      "shared": 16416
+     },
+     "other": {
+      "private": 1280,
+      "shared": 1329840
+     },
+     "harp_keys": {
+      "private": 4096,
+      "shared": 131072
+     },
+     "raw_pages": {
+      "private": 1024,
+      "shared": 32768
+     },
+     "lexical_index": {
+      "private": 8192,
+      "shared": 262128
+     },
+     "address_bank": {
+      "private": 32768,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 2904,
+   "incremental_per_appended_byte": 45.38,
+   "python_metadata_delta_per_drone": 3978,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 13415.2,
+    "p99_us": 16821.6,
+    "max_us": 16821.6
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 17766.2,
+    "p99_us": 70185.7,
+    "max_us": 70185.7
+   },
+   "full_bank_materializations": 0,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 75,
+    "misses": 37,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 1024,
+    "n": 16,
+    "appended": 1024
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 1771200,
+    "by_category": {
+     "cue_directory": {
+      "private": 0,
+      "shared": 16416
+     },
+     "other": {
+      "private": 1152,
+      "shared": 1328816
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 131072
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 32768
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 262128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 64848,
+    "private_max": 64848,
+    "shared_bytes": 1772224,
+    "by_category": {
+     "cue_directory": {
+      "private": 4096,
+      "shared": 16416
+     },
+     "other": {
+      "private": 1280,
+      "shared": 1329840
+     },
+     "harp_keys": {
+      "private": 65536,
+      "shared": 131072
+     },
+     "raw_pages": {
+      "private": 16384,
+      "shared": 32768
+     },
+     "lexical_index": {
+      "private": 131072,
+      "shared": 262128
+     },
+     "address_bank": {
+      "private": 524288,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 46344,
+   "incremental_per_appended_byte": 45.26,
+   "python_metadata_delta_per_drone": 12080,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 43073.5,
+    "p99_us": 53787.8,
+    "max_us": 53787.8
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 17396.5,
+    "p99_us": 71301.0,
+    "max_us": 71301.0
+   },
+   "full_bank_materializations": 0,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 75,
+    "misses": 37,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 1024,
+    "n": 16,
+    "appended": 4096
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 1771200,
+    "by_category": {
+     "cue_directory": {
+      "private": 0,
+      "shared": 16416
+     },
+     "other": {
+      "private": 1152,
+      "shared": 1328816
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 131072
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 32768
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 262128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 203856,
+    "private_max": 203856,
+    "shared_bytes": 1772224,
+    "by_category": {
+     "cue_directory": {
+      "private": 16384,
+      "shared": 16416
+     },
+     "other": {
+      "private": 1280,
+      "shared": 1329840
+     },
+     "harp_keys": {
+      "private": 262144,
+      "shared": 131072
+     },
+     "raw_pages": {
+      "private": 65536,
+      "shared": 32768
+     },
+     "lexical_index": {
+      "private": 524288,
+      "shared": 262128
+     },
+     "address_bank": {
+      "private": 2097152,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 185352,
+   "incremental_per_appended_byte": 45.25,
+   "python_metadata_delta_per_drone": 36594,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 193985.5,
+    "p99_us": 275475.4,
+    "max_us": 275475.4
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 17827.2,
+    "p99_us": 70200.5,
+    "max_us": 70200.5
+   },
+   "full_bank_materializations": 0,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 75,
+    "misses": 37,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 1024,
+    "n": 16,
+    "appended": 16384
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 1771200,
+    "by_category": {
+     "cue_directory": {
+      "private": 0,
+      "shared": 16416
+     },
+     "other": {
+      "private": 1152,
+      "shared": 1328816
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 131072
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 32768
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 262128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 759886,
+    "private_max": 759888,
+    "shared_bytes": 1772224,
+    "by_category": {
+     "cue_directory": {
+      "private": 65536,
+      "shared": 16416
+     },
+     "other": {
+      "private": 1280,
+      "shared": 1329840
+     },
+     "harp_keys": {
+      "private": 1048576,
+      "shared": 131072
+     },
+     "raw_pages": {
+      "private": 262144,
+      "shared": 32768
+     },
+     "lexical_index": {
+      "private": 2097112,
+      "shared": 262128
+     },
+     "address_bank": {
+      "private": 8388608,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 741382,
+   "incremental_per_appended_byte": 45.25,
+   "python_metadata_delta_per_drone": 135395,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 548579.6,
+    "p99_us": 672332.7,
+    "max_us": 672332.7
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 14498.9,
+    "p99_us": 56084.5,
+    "max_us": 56084.5
+   },
+   "full_bank_materializations": 0,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 75,
+    "misses": 37,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 8192,
+    "n": 16,
+    "appended": 64
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 12323560,
+    "by_category": {
+     "cue_directory": {
+      "private": 0,
+      "shared": 131136
+     },
+     "other": {
+      "private": 1152,
+      "shared": 8784576
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 262144
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 21408,
+    "private_max": 21408,
+    "shared_bytes": 12324584,
+    "by_category": {
+     "cue_directory": {
+      "private": 256,
+      "shared": 131136
+     },
+     "other": {
+      "private": 1280,
+      "shared": 8785600
+     },
+     "harp_keys": {
+      "private": 4096,
+      "shared": 1048576
+     },
+     "raw_pages": {
+      "private": 1024,
+      "shared": 262144
+     },
+     "lexical_index": {
+      "private": 8192,
+      "shared": 2097128
+     },
+     "address_bank": {
+      "private": 32768,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 2904,
+   "incremental_per_appended_byte": 45.38,
+   "python_metadata_delta_per_drone": 4593,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 12331.5,
+    "p99_us": 14101.8,
+    "max_us": 14101.8
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 16833.1,
+    "p99_us": 58561.8,
+    "max_us": 58561.8
+   },
+   "full_bank_materializations": 0,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 315,
+    "misses": 53,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 8192,
+    "n": 16,
+    "appended": 1024
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 12323560,
+    "by_category": {
+     "cue_directory": {
+      "private": 0,
+      "shared": 131136
+     },
+     "other": {
+      "private": 1152,
+      "shared": 8784576
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 262144
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 64848,
+    "private_max": 64848,
+    "shared_bytes": 12324584,
+    "by_category": {
+     "cue_directory": {
+      "private": 4096,
+      "shared": 131136
+     },
+     "other": {
+      "private": 1280,
+      "shared": 8785600
+     },
+     "harp_keys": {
+      "private": 65536,
+      "shared": 1048576
+     },
+     "raw_pages": {
+      "private": 16384,
+      "shared": 262144
+     },
+     "lexical_index": {
+      "private": 131072,
+      "shared": 2097128
+     },
+     "address_bank": {
+      "private": 524288,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 46344,
+   "incremental_per_appended_byte": 45.26,
+   "python_metadata_delta_per_drone": 12792,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 45422.8,
+    "p99_us": 52392.3,
+    "max_us": 52392.3
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 19507.4,
+    "p99_us": 72382.1,
+    "max_us": 72382.1
+   },
+   "full_bank_materializations": 0,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 315,
+    "misses": 53,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 8192,
+    "n": 16,
+    "appended": 4096
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 12323560,
+    "by_category": {
+     "cue_directory": {
+      "private": 0,
+      "shared": 131136
+     },
+     "other": {
+      "private": 1152,
+      "shared": 8784576
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 262144
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 203856,
+    "private_max": 203856,
+    "shared_bytes": 12324584,
+    "by_category": {
+     "cue_directory": {
+      "private": 16384,
+      "shared": 131136
+     },
+     "other": {
+      "private": 1280,
+      "shared": 8785600
+     },
+     "harp_keys": {
+      "private": 262144,
+      "shared": 1048576
+     },
+     "raw_pages": {
+      "private": 65536,
+      "shared": 262144
+     },
+     "lexical_index": {
+      "private": 524288,
+      "shared": 2097128
+     },
+     "address_bank": {
+      "private": 2097152,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 185352,
+   "incremental_per_appended_byte": 45.25,
+   "python_metadata_delta_per_drone": 37199,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 149078.7,
+    "p99_us": 180817.6,
+    "max_us": 180817.6
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 16922.6,
+    "p99_us": 63598.4,
+    "max_us": 63598.4
+   },
+   "full_bank_materializations": 0,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 315,
+    "misses": 53,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 8192,
+    "n": 16,
+    "appended": 16384
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 12323560,
+    "by_category": {
+     "cue_directory": {
+      "private": 0,
+      "shared": 131136
+     },
+     "other": {
+      "private": 1152,
+      "shared": 8784576
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 262144
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 2097128
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 759886,
+    "private_max": 759888,
+    "shared_bytes": 12324584,
+    "by_category": {
+     "cue_directory": {
+      "private": 65536,
+      "shared": 131136
+     },
+     "other": {
+      "private": 1280,
+      "shared": 8785600
+     },
+     "harp_keys": {
+      "private": 1048576,
+      "shared": 1048576
+     },
+     "raw_pages": {
+      "private": 262144,
+      "shared": 262144
+     },
+     "lexical_index": {
+      "private": 2097112,
+      "shared": 2097128
+     },
+     "address_bank": {
+      "private": 8388608,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 294912,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 741382,
+   "incremental_per_appended_byte": 45.25,
+   "python_metadata_delta_per_drone": 136001,
+   "observe_latency": {
+    "n": 16,
+    "p50_us": 549068.6,
+    "p99_us": 667478.5,
+    "max_us": 667478.5
+   },
+   "recurrent_latency": {
+    "n": 16,
+    "p50_us": 17444.7,
+    "p99_us": 57369.2,
+    "max_us": 57369.2
+   },
+   "full_bank_materializations": 0,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 315,
+    "misses": 53,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 32768,
+    "n": 4,
+    "appended": 64
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 48503144,
+    "by_category": {
+     "cue_directory": {
+      "private": 0,
+      "shared": 524544
+     },
+     "other": {
+      "private": 288,
+      "shared": 34347264
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 4194304
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 73728,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 21408,
+    "private_max": 21408,
+    "shared_bytes": 48503400,
+    "by_category": {
+     "cue_directory": {
+      "private": 64,
+      "shared": 524544
+     },
+     "other": {
+      "private": 320,
+      "shared": 34347520
+     },
+     "harp_keys": {
+      "private": 1024,
+      "shared": 4194304
+     },
+     "raw_pages": {
+      "private": 256,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 2048,
+      "shared": 8388456
+     },
+     "address_bank": {
+      "private": 8192,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 73728,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 2904,
+   "incremental_per_appended_byte": 45.38,
+   "python_metadata_delta_per_drone": 5877,
+   "observe_latency": {
+    "n": 4,
+    "p50_us": 14320.9,
+    "p99_us": 16027.8,
+    "max_us": 16027.8
+   },
+   "recurrent_latency": {
+    "n": 4,
+    "p50_us": 32641.3,
+    "p99_us": 84376.3,
+    "max_us": 84376.3
+   },
+   "full_bank_materializations": 0,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 243,
+    "misses": 89,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 32768,
+    "n": 4,
+    "appended": 1024
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 48503144,
+    "by_category": {
+     "cue_directory": {
+      "private": 0,
+      "shared": 524544
+     },
+     "other": {
+      "private": 288,
+      "shared": 34347264
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 4194304
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 73728,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 64848,
+    "private_max": 64848,
+    "shared_bytes": 48503400,
+    "by_category": {
+     "cue_directory": {
+      "private": 1024,
+      "shared": 524544
+     },
+     "other": {
+      "private": 320,
+      "shared": 34347520
+     },
+     "harp_keys": {
+      "private": 16384,
+      "shared": 4194304
+     },
+     "raw_pages": {
+      "private": 4096,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 32768,
+      "shared": 8388456
+     },
+     "address_bank": {
+      "private": 131072,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 73728,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 46344,
+   "incremental_per_appended_byte": 45.26,
+   "python_metadata_delta_per_drone": 14423,
+   "observe_latency": {
+    "n": 4,
+    "p50_us": 68381.3,
+    "p99_us": 71378.9,
+    "max_us": 71378.9
+   },
+   "recurrent_latency": {
+    "n": 4,
+    "p50_us": 33311.4,
+    "p99_us": 94827.5,
+    "max_us": 94827.5
+   },
+   "full_bank_materializations": 0,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 243,
+    "misses": 89,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 32768,
+    "n": 4,
+    "appended": 4096
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 48503144,
+    "by_category": {
+     "cue_directory": {
+      "private": 0,
+      "shared": 524544
+     },
+     "other": {
+      "private": 288,
+      "shared": 34347264
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 4194304
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 73728,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 203856,
+    "private_max": 203856,
+    "shared_bytes": 48503400,
+    "by_category": {
+     "cue_directory": {
+      "private": 4096,
+      "shared": 524544
+     },
+     "other": {
+      "private": 320,
+      "shared": 34347520
+     },
+     "harp_keys": {
+      "private": 65536,
+      "shared": 4194304
+     },
+     "raw_pages": {
+      "private": 16384,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 131072,
+      "shared": 8388456
+     },
+     "address_bank": {
+      "private": 524288,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 73728,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 185352,
+   "incremental_per_appended_byte": 45.25,
+   "python_metadata_delta_per_drone": 40055,
+   "observe_latency": {
+    "n": 4,
+    "p50_us": 177227.8,
+    "p99_us": 223440.3,
+    "max_us": 223440.3
+   },
+   "recurrent_latency": {
+    "n": 4,
+    "p50_us": 31149.1,
+    "p99_us": 83267.1,
+    "max_us": 83267.1
+   },
+   "full_bank_materializations": 0,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 243,
+    "misses": 89,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  },
+  {
+   "config": {
+    "mode": "segmented",
+    "pages": 32768,
+    "n": 4,
+    "appended": 16384
+   },
+   "before": {
+    "private_mean": 18504,
+    "private_max": 18504,
+    "shared_bytes": 48503144,
+    "by_category": {
+     "cue_directory": {
+      "private": 0,
+      "shared": 524544
+     },
+     "other": {
+      "private": 288,
+      "shared": 34347264
+     },
+     "harp_keys": {
+      "private": 0,
+      "shared": 4194304
+     },
+     "raw_pages": {
+      "private": 0,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 0,
+      "shared": 8388456
+     },
+     "recurrent_state": {
+      "private": 73728,
+      "shared": 0
+     }
+    }
+   },
+   "after": {
+    "private_mean": 759886,
+    "private_max": 759888,
+    "shared_bytes": 48503400,
+    "by_category": {
+     "cue_directory": {
+      "private": 16384,
+      "shared": 524544
+     },
+     "other": {
+      "private": 320,
+      "shared": 34347520
+     },
+     "harp_keys": {
+      "private": 262144,
+      "shared": 4194304
+     },
+     "raw_pages": {
+      "private": 65536,
+      "shared": 1048576
+     },
+     "lexical_index": {
+      "private": 524280,
+      "shared": 8388456
+     },
+     "address_bank": {
+      "private": 2097152,
+      "shared": 0
+     },
+     "recurrent_state": {
+      "private": 73728,
+      "shared": 0
+     }
+    }
+   },
+   "incremental_private_bytes_per_drone": 741382,
+   "incremental_per_appended_byte": 45.25,
+   "python_metadata_delta_per_drone": 137678,
+   "observe_latency": {
+    "n": 4,
+    "p50_us": 675498.0,
+    "p99_us": 722152.6,
+    "max_us": 722152.6
+   },
+   "recurrent_latency": {
+    "n": 4,
+    "p50_us": 33814.2,
+    "p99_us": 87332.4,
+    "max_us": 87332.4
+   },
+   "full_bank_materializations": 0,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 243,
+    "misses": 89,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  }
+ ],
+ "divergence_reduction": [
+  {
+   "pages": 128,
+   "appended_bytes": 64,
+   "contiguous_private_after": 194192,
+   "segmented_private_after": 21408,
+   "contiguous_incremental": 175688,
+   "segmented_incremental": 2904,
+   "reduction": 0.9835
+  },
+  {
+   "pages": 128,
+   "appended_bytes": 1024,
+   "contiguous_private_after": 276688,
+   "segmented_private_after": 64848,
+   "contiguous_incremental": 258184,
+   "segmented_incremental": 46344,
+   "reduction": 0.8205
+  },
+  {
+   "pages": 1024,
+   "appended_bytes": 64,
+   "contiguous_private_after": 1387664,
+   "segmented_private_after": 21408,
+   "contiguous_incremental": 1369160,
+   "segmented_incremental": 2904,
+   "reduction": 0.9979
+  },
+  {
+   "pages": 1024,
+   "appended_bytes": 1024,
+   "contiguous_private_after": 1470160,
+   "segmented_private_after": 64848,
+   "contiguous_incremental": 1451656,
+   "segmented_incremental": 46344,
+   "reduction": 0.9681
+  },
+  {
+   "pages": 1024,
+   "appended_bytes": 4096,
+   "contiguous_private_after": 1733200,
+   "segmented_private_after": 203856,
+   "contiguous_incremental": 1714696,
+   "segmented_incremental": 185352,
+   "reduction": 0.8919
+  },
+  {
+   "pages": 1024,
+   "appended_bytes": 16384,
+   "contiguous_private_after": 2785358,
+   "segmented_private_after": 759886,
+   "contiguous_incremental": 2766854,
+   "segmented_incremental": 741382,
+   "reduction": 0.732
+  },
+  {
+   "pages": 8192,
+   "appended_bytes": 64,
+   "contiguous_private_after": 10935440,
+   "segmented_private_after": 21408,
+   "contiguous_incremental": 10916936,
+   "segmented_incremental": 2904,
+   "reduction": 0.9997
+  },
+  {
+   "pages": 8192,
+   "appended_bytes": 1024,
+   "contiguous_private_after": 11017936,
+   "segmented_private_after": 64848,
+   "contiguous_incremental": 10999432,
+   "segmented_incremental": 46344,
+   "reduction": 0.9958
+  },
+  {
+   "pages": 8192,
+   "appended_bytes": 4096,
+   "contiguous_private_after": 11280976,
+   "segmented_private_after": 203856,
+   "contiguous_incremental": 11262472,
+   "segmented_incremental": 185352,
+   "reduction": 0.9835
+  },
+  {
+   "pages": 8192,
+   "appended_bytes": 16384,
+   "contiguous_private_after": 12333134,
+   "segmented_private_after": 759886,
+   "contiguous_incremental": 12314630,
+   "segmented_incremental": 741382,
+   "reduction": 0.9398
+  },
+  {
+   "pages": 32768,
+   "appended_bytes": 64,
+   "contiguous_private_after": 43670672,
+   "segmented_private_after": 21408,
+   "contiguous_incremental": 43652168,
+   "segmented_incremental": 2904,
+   "reduction": 0.9999
+  },
+  {
+   "pages": 32768,
+   "appended_bytes": 1024,
+   "contiguous_private_after": 43753168,
+   "segmented_private_after": 64848,
+   "contiguous_incremental": 43734664,
+   "segmented_incremental": 46344,
+   "reduction": 0.9989
+  },
+  {
+   "pages": 32768,
+   "appended_bytes": 4096,
+   "contiguous_private_after": 44016208,
+   "segmented_private_after": 203856,
+   "contiguous_incremental": 43997704,
+   "segmented_incremental": 185352,
+   "reduction": 0.9958
+  },
+  {
+   "pages": 32768,
+   "appended_bytes": 16384,
+   "contiguous_private_after": 45068366,
+   "segmented_private_after": 759886,
+   "contiguous_incremental": 45049862,
+   "segmented_incremental": 741382,
+   "reduction": 0.9835
+  }
+ ],
+ "fork_generations": [
+  {
+   "config": {
+    "pages": 1024,
+    "n": 4,
+    "generations": 3,
+    "appended": 64
+   },
+   "generations": [
+    {
+     "generation": 1,
+     "drones": 2,
+     "fork_us": 329.4,
+     "private_per_child_after_fork": 19008,
+     "private_per_child_after_append": 21912,
+     "private_mean_all": 20460,
+     "shared_bytes": 1771392
+    },
+    {
+     "generation": 2,
+     "drones": 4,
+     "fork_us": 302.2,
+     "private_per_child_after_fork": 19008,
+     "private_per_child_after_append": 23360,
+     "private_mean_all": 21910,
+     "shared_bytes": 1771648
+    },
+    {
+     "generation": 3,
+     "drones": 8,
+     "fork_us": 216.0,
+     "private_per_child_after_fork": 19008,
+     "private_per_child_after_append": 24808,
+     "private_mean_all": 23359,
+     "shared_bytes": 1772160
+    }
+   ],
+   "max_chain_blocks": 3,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 0,
+    "misses": 27,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  },
+  {
+   "config": {
+    "pages": 8192,
+    "n": 4,
+    "generations": 3,
+    "appended": 64
+   },
+   "generations": [
+    {
+     "generation": 1,
+     "drones": 2,
+     "fork_us": 293.1,
+     "private_per_child_after_fork": 19008,
+     "private_per_child_after_append": 21912,
+     "private_mean_all": 20460,
+     "shared_bytes": 12323752
+    },
+    {
+     "generation": 2,
+     "drones": 4,
+     "fork_us": 223.7,
+     "private_per_child_after_fork": 19008,
+     "private_per_child_after_append": 23360,
+     "private_mean_all": 21910,
+     "shared_bytes": 12324008
+    },
+    {
+     "generation": 3,
+     "drones": 8,
+     "fork_us": 205.9,
+     "private_per_child_after_fork": 19008,
+     "private_per_child_after_append": 24808,
+     "private_mean_all": 23359,
+     "shared_bytes": 12324520
+    }
+   ],
+   "max_chain_blocks": 17,
+   "pool_after_retire": {
+    "contexts": 0,
+    "address_banks": 0,
+    "chunks": 0,
+    "hits": 0,
+    "misses": 43,
+    "blocks": 0,
+    "directories": 0,
+    "evidence_segments": 0,
+    "posting_groups": 0
+   }
+  }
+ ]
+}

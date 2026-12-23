@@ -1,0 +1,140 @@
+{
+ "schema": "elpis-device-readiness/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "901631d74b45ccea1137b19efaa3c2fed2cc19f7",
+  "dirty": false
+ },
+ "target": "NVIDIA RTX PRO 4000 Blackwell 24 GB",
+ "cuda_available": false,
+ "entries": {
+  "cpu": {
+   "exactness": {
+    "equal": true,
+    "actions": 48,
+    "bank_product_modes": {
+     "cpu@4": "partitioned"
+    }
+   },
+   "memory": {
+    "ownership": {
+     "private_mean": 64,
+     "private_max": 64,
+     "shared_bytes": 5982144,
+     "by_kind": {
+      "pages_and_keys": {
+       "private": 0,
+       "shared": 655360
+      },
+      "cue_directory": {
+       "private": 0,
+       "shared": 65536
+      },
+      "address_bank": {
+       "private": 0,
+       "shared": 4194304
+      },
+      "lexical_index": {
+       "private": 0,
+       "shared": 1048512
+      },
+      "recurrent_state": {
+       "private": 0,
+       "shared": 18432
+      },
+      "recent_bytes": {
+       "private": 1024,
+       "shared": 0
+      }
+     }
+    }
+   },
+   "latency": {
+    "direct": {
+     "p50_ms": 1.297,
+     "p99_ms": 2.226
+    },
+    "recurrent": {
+     "p50_ms": 16.787,
+     "p99_ms": 19.503
+    }
+   },
+   "throughput": {
+    "drones": 256,
+    "bytes_per_second": 12079.3
+   },
+   "divergence": {
+    "private_bytes_added_per_drone_by_64B": 21328
+   },
+   "conservation": {
+    "max_logit_error": 0.0,
+    "within_tolerance": true,
+    "tolerance": 0.001,
+    "routes_equal": true,
+    "top1_agreement": 1.0,
+    "actions": 64
+   }
+  },
+  "cuda": {
+   "exactness": {
+    "status": "BLOCKED",
+    "reason": "no CUDA device on this host"
+   },
+   "memory": {
+    "status": "BLOCKED",
+    "reason": "no CUDA device on this host"
+   },
+   "latency": {
+    "status": "BLOCKED",
+    "reason": "no CUDA device on this host"
+   },
+   "throughput": {
+    "status": "BLOCKED",
+    "reason": "no CUDA device on this host"
+   },
+   "divergence": {
+    "status": "BLOCKED",
+    "reason": "no CUDA device on this host"
+   },
+   "conservation": {
+    "status": "BLOCKED",
+    "reason": "no CUDA device on this host"
+   }
+  }
+ },
+ "device_contract": {
+  "host": [
+   "context pages",
+   "cue directories",
+   "lexical postings",
+   "admission overlays",
+   "tail and recent bytes",
+   "scheduler queues and keys",
+   "accounting queues and tallies (CPU execution)"
+  ],
+  "device": [
+   "parameters",
+   "page keys",
+   "byte code table",
+   "address table",
+   "address bank group tensors and appended rows",
+   "encoding cache arenas",
+   "recurrent state",
+   "device accounting tallies"
+  ],
+  "transfers": [
+   "each admission chunk or appended batch to the device once, to be encoded",
+   "per hop: at most 32 candidate windows (32 x 34 tokens) to the device, and the same tokens back to the host to key the encoding cache",
+   "no transfer of a complete context after admission"
+  ]
+ }
+}

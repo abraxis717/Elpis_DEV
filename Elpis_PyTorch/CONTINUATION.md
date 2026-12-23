@@ -31,37 +31,47 @@ it; a different question needs a new, predeclared assay.
 6. **APRA on the byte path.** It carries retrieved evidence, but the local byte
    task is learned without it.
 7. **Latency.** The byte path is dominated by the ERSA step (depthwise
-   convolution, chunked scan, RMS norm). The swarm runtime (R10) runs it as the
-   exact traced specialization; on this VM a single-drone byte is about 1.0 ms
-   p50 exact, with 0.6 to 1.5 ms between processes, so the 1 ms target is not
-   reliably met. Compiled kernels are faster but equal only to float rounding.
-   Expert accounting costs about a quarter to a third of an expert-enabled byte
-   (`experts.instrument = False` turns it off).
+   convolution, chunked scan, RMS norm), run as the exact traced specialization.
+   R11 found no bit-exact kernel that improves it (`evidence/R11/ersa_specialization.json`);
+   compiled kernels are faster but equal only to float rounding. Expert
+   accounting is deferred since R11 (`evidence/R11/expert_runtime.json`).
 8. **Batched admission** is opt-in because its state differs from per-byte
    admission at float32 rounding. Making it the default is a contract decision.
 
-## Swarm runtime (R10)
+## Swarm runtime (R10, R11)
 
-Start with `SWARM.md`, then `evidence/R10/RESULTS.md`. Requalify after any
-change under `src/elpis_unified/` with `qualification/suites/q10_swarm.py`; its
+Start with `SWARM.md` and `CONTEXT_STORAGE.md`, then `evidence/R11/RESULTS.md`.
+Requalify after any change under `src/elpis_unified/` with
+`qualification/run_all.py` (the swarm suites are `q10_*` and `q11_*`); their
 exact-equality checks are the contract, do not loosen them to tolerances.
 
-1. **GPU.** `q10_device.py` on the RTX PRO 4000 Blackwell: placement, CPU-to-CUDA
-   agreement, batched against one-at-a-time, latency and memory. If the row-exact
-   self check fails on CUDA, the runtime refuses exact mode there; decide whether
-   tolerance-qualified batching is acceptable.
-2. **Unbatched work.** Multi-byte observation chunks and evidence-recurrence hops
-   run one drone at a time because no batched form is reliably bit-exact. Chunk ingestion
-   dominates observe-heavy loads.
-3. **Diverged contexts** copy the whole context (about 1 KB per page, mostly the
-   address bank). Segmented storage would need exact segmented scoring.
-4. **Single-byte latency** is bounded by the exact ERSA block; compiled kernels
-   are faster but equal only to float rounding.
-5. **Predecessor `seal()` defect** (`evidence/R10/seal_defect.json`): after a seal,
-   resident reads select wrong pages or miss. `ingest_resident` seals on its own
-   once 4096 pages (128 KiB) are pending; only an eviction rebuilds the index. Fixing it changes behaviour, so
-   it belongs in a successor with parity tests, not a silent change.
-6. **Scale.** Measured to 256 drones on 4 CPU cores.
+Done in R11: the predecessor `seal()` defect is corrected in a successor
+carrier; contexts are segmented and shared by content; a recurrence hop is
+schedulable as two operations; expert accounting is deferred.
+
+1. **GPU.** `tools/device_entry.py` and `q11_device.py` on the RTX PRO 4000
+   Blackwell: placement, CPU-to-CUDA agreement, batched against one-at-a-time,
+   latency and memory. If the row-exact self check fails on CUDA, the runtime
+   refuses exact mode there; decide whether tolerance-qualified batching is
+   acceptable. The segmented bank product and the encoding cache calibrate per
+   device and fall back to contiguous products or to no cache.
+2. **Recurrence speed.** The >= 2x target against R10 is not met (about 1.7x at
+   128 pages and one thread, about 0.9x at 32,768 pages). The remaining cost is
+   per-hop candidate encoding and interpretation for one drone at a time:
+   cross-drone encoder batching is not bit-exact on this host (rows depend on
+   batch size and thread count). At 32,768 pages the split bank product costs
+   more than the contiguous one; larger admitted groups reduce it at the price of
+   coarser sharing (`evidence/R11/segment_geometry.json`).
+3. **Unbatched work.** Multi-byte observation chunks and recurrence hops run one
+   drone at a time.
+4. **Small-context memory.** Appends of 1 KiB and more to short prefixes (128
+   pages) and 16 KiB at 1,024 pages save less than 95% against R10: the cost is
+   the appended pages' own derived rows (`evidence/R11/segmented_context.json`).
+5. **Scale.** Measured on 4 CPU cores (`evidence/R11/divergent_swarm_scaling.json`,
+   `adaptive_scheduler.json`).
+6. **Metadata.** Each drone holds its own list of block and segment references
+   (about 10 KB of Python objects at 325,632 pages). A persistent chain shared by
+   identical contexts would remove the growth with the number of blocks.
 
 ## Boundaries to keep
 

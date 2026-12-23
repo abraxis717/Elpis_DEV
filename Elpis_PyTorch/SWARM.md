@@ -6,7 +6,8 @@ counters; every drone executes the same parameter objects. The reference for
 every behaviour is the unchanged single-session `TowerSession`.
 
 **CPU-qualified only; not production-qualified.** Measured figures:
-`evidence/R10/RESULTS.md`.
+`evidence/R11/RESULTS.md` (R10: `evidence/R10/RESULTS.md`). Context storage:
+`CONTEXT_STORAGE.md`.
 
 ## Use
 
@@ -33,6 +34,10 @@ runtime.run([proposal])
 ticket, logits, route = proposal.result()
 runtime.run([runtime.commit(b, ticket, int(logits.argmax()))])
 
+c = runtime.fork(b)                                # continue from b; context blocks are shared
+runtime.settle()                                   # after creating drones: cyclic GC skips them
+runtime.synchronize()                              # tally deferred expert accounting when idle
+
 runtime.suspend(a)
 runtime.resume(a)
 runtime.retire(a)
@@ -46,6 +51,9 @@ runtime.close()
 | `observe` | new external bytes: ERSA admission plus (default) resident append |
 | `reset`, `retire`, `close` | reset the active stream; release a drone |
 | `suspend`, `resume`, `cancel` | pause at an operation boundary; cancel a queued or running request |
+| `fork` | a new drone from an idle drone's state and context (segmented storage) |
+| `propose(..., deadline_us=)` and the other submissions | an optional deadline (order `'deadline'`; misses counted) |
+| `warm_up`, `settle`, `synchronize` | one-time calibrations now; freeze the heap after creation; tally accounting |
 | `step`, `run`, `busy` | dispatch one batch; dispatch until requests finish |
 | `note` | drone count, counters, context-pool statistics |
 
@@ -59,7 +67,12 @@ a batch that raises is retried drone by drone.
 | `policy='opportunistic'` (default) | every ready operation of one kind runs as one batch |
 | `policy='immediate'` | one operation per dispatch (shared serial execution) |
 | `policy='bounded', max_delay_us=500` | wait briefly for company before dispatching |
-| `order='rotate'` (default) / `'oldest'` | key rotation or oldest-first; bulk work (observe ingest, recurrence hops) never runs back to back while interactive work is ready |
+| `order='rotate'` (default) / `'oldest'` / `'deadline'` | key rotation, oldest-first or earliest deadline; bulk work (ingest, recurrence hops) never runs back to back while interactive work is ready |
+| `interactive_per_bulk=2` | while both are ready, at most this many interactive dispatches pass before one bulk dispatch (recurrences finish in arrival order) |
+| `split_hops=True` (default) | a recurrence hop is two operations (retrieval, then interpretation) in one queue, so interactive work waits for at most one |
+| `latency_budget_us=0` (default) | > 0: each key's batch limit adapts so one dispatch stays near it, unless the key is backlogged |
+| `context='segmented'` (default) / `'contiguous'` | shared blocks with private appends, or the corrected contiguous carrier (reference) |
+| `encoding_cache_bytes` (32 MiB) / `fused_hops=True` | recurrence: reuse candidate encodings; the fused single-block read (both bit-exact) |
 | `exact=True` (default) | batched results are bit-identical to each drone running alone |
 | `exact=False` | plain batched kernels; equal to float32 rounding (about 5e-7) |
 | `graph='compiled'` (needs `exact=False`) | `torch.compile` ERSA block; faster steps, tens of seconds to compile |
@@ -86,13 +99,15 @@ dispatch. Do not call session methods directly while another thread dispatches.
 
 ## State ownership
 
-`evidence/R10/RUNTIME_OWNERSHIP.json` classifies every item and measures bytes.
+`evidence/R11/RUNTIME_OWNERSHIP.json` classifies every item and measures bytes
+(`evidence/R10/RUNTIME_OWNERSHIP.json` for the R10 runtime).
 
 | Held by | Items |
 |---|---|
 | tower (shared by all) | parameters, operator tables, kernel graphs |
-| context pool (shared while identical) | resident pages, page keys, byte-code table, address table, address banks and trigram indices |
-| drone | ERSA cells and tails, hidden state, lexical history, recent bytes, counters, directory overlays after appends, temporal channel subscription |
+| shared by content | page and key blocks, cue directories, address-bank chunks, lexical posting groups |
+| runtime (bounded) | encoding cache arenas, admitted-prefix states, deferred accounting records, queues |
+| drone | ERSA cells and tails, hidden state, lexical history, recent bytes, counters, block chain, appended blocks and segments, temporal channel subscription |
 | operation | ticket, pending logits, evidence product, recurrence state, query |
 
 There is no random state: decisions are deterministic, and sampling, if any, is
@@ -100,32 +115,35 @@ the caller's (pass `byte=` to `act`, or use `propose` and `commit`).
 
 ## Exactness
 
-A batched call of the canonical code is not bit-identical to single calls on
-CPU: MKL picks its matrix kernel by row count, and element-wise ops vectorize
-different elements. `swarm.exact.RowExact` computes each row the way it would be
-computed alone while running the unchanged canonical code; `self_check` verifies
-this on the host and tower device at runtime creation and refuses exact mode if
-it fails. MKL results can depend on the host and intra-op thread count, so run
-`q10_swarm.py` on any new host; it was qualified here at 4 threads.
+A batched or split computation of the canonical code is not bit-identical on
+CPU: MKL picks its kernels and thread ranges by size, and element-wise ops
+vectorize different elements. Every path the runtime takes is either the
+reference's own computation or one verified identical on this host:
+`swarm.exact.RowExact` (batched rows), `ExactProduct` (segmented bank scoring,
+calibrated per thread count), the encoding cache (only for batch sizes calibrated
+identical; 1 and 2 intra-op threads on this host), the fused read (identical
+operations on identical layouts). `self_check` refuses exact mode where row-exact
+batching fails. Results depend on the intra-op thread count, as the predecessor's
+do, so requalify on any new host.
 
-Two cases are deliberately not batched because batching is not reliably exact:
-multi-byte observation chunks (conv outputs reach `linear` transposed; exact
-for some shapes only), which run one drone at a time, and evidence-recurrence
-hops.
-
-Single-byte ERSA steps run as traced graphs of the predecessor's exact
-specialization, for every single-block configuration (lexical fusion before the
-block, the orient expert after it); the decision is traced while no expert is
-active.
+Multi-byte observation chunks and evidence-recurrence hops run one drone at a
+time (no batched form is bit-exact). Single-byte ERSA steps run as traced graphs
+of the predecessor's exact specialization; the decision is traced while no
+expert is active.
 
 ## Context memory
 
-Identical contexts (same bytes, weights and encoder semantics) are stored once.
-An append or eviction by one drone never changes another's context: appends write
-only past every existing view (copy-on-write otherwise, with 1/8 spare), and
-evictions build private copies. A drone that diverges holds its own full copy,
-as the starting runtime always did. APRA address banks (about 1 KB per page) are
-built at first use, append or eviction, from the admission pages.
+Contexts are persistent segmented structures (`CONTEXT_STORAGE.md`): identical
+or overlapping admissions share blocks, directories, bank chunks and postings; an
+append costs the appended pages' derived rows (about 2.9 KB for 64 bytes with an
+address bank, at any context length) and never copies the shared prefix; fork
+shares everything; eviction copies nothing; retirement is reclaimed by reference
+counting. Address banks (about 1 KB per page) are built at first use, append or
+eviction.
+
+The predecessor carrier's `seal()` defect is corrected in the successor
+(`evidence/R11/seal_correction.json`): after a seal every read is correct; this
+is the one authorized divergence from R10 outputs.
 
 ## Temporal coupling
 
@@ -145,21 +163,33 @@ reference. No GPU has executed this runtime.
 
 ## Limitations
 
-- CPU only; CUDA execution is unverified.
-- A single-drone byte is about 1.0 ms p50 exact, 0.6 to 1.5 ms between
-  processes on the measurement VM: the sub-millisecond target is not reliably
-  met.
-- Under open-loop load without `freeze_heap=True`, p99 latency is dominated by
-  Python cyclic-GC pauses (80 to 180 ms against 7 to 21 ms with it).
+- CPU only; CUDA execution is unverified (`qualification/suites/q11_device.py`,
+  `tools/device_entry.py`: BLOCKED without a GPU).
+- One drone's core byte at one thread is about 0.7 to 0.8 ms p50 and 0.8 to
+  1.4 ms p99, depending on the host's state; the full Tower's direct byte is
+  about 1.2 ms (`evidence/R11/ersa_specialization.json`).
+- Evidence recurrence at one thread is about 1.7x faster than R10 at 128 pages,
+  1.3x at 1,024, about equal at 8,192 and about 10% slower at 32,768 (where the
+  encoding cache pauses and the split bank product costs more than a contiguous
+  one); at four threads the cache cannot be used and the difference is mostly
+  within noise. The 2x target is not met.
+- Open-loop homogeneous p99 at half the sustainable capacity is about 4 to 6 ms
+  in the median run (single runs 4.3 to 7.7 ms): a 5 ms target is not reliably
+  met. Sustainable open-loop capacity is below closed-loop capacity. Cyclic-GC
+  generation-2 pauses reach p99 when the client keeps many request objects
+  alive; `settle()` or `freeze_heap=True` shortens them.
+- While direct requests keep arriving, recurrences complete about 20% fewer per
+  second than in R10 (the interactive share), in exchange for a direct p99 of
+  about 20 ms instead of over 900 ms.
+- Pages whose first 24 bytes agree have equal keys: which of them is selected
+  depends on the admission history, as in the predecessor.
+- A tight `latency_budget_us` near capacity can raise p99 instead of lowering it.
 - With experts active, the decision runs eagerly and observations go through the
   reference session path one drone at a time.
 - Concurrent multi-threaded execution is exact but several times slower than
   serial (`COMPONENT_SHARING_MATRIX.json`), so one executor serves every drone.
 - Shared tower diagnostics (expert usage tallies, PLE report) are process
   totals; computation shared between drones is counted once.
-- The predecessor carrier's `seal()` builds an inconsistent cue directory (see
-  `evidence/R10/seal_defect.json`); the swarm inherits it unchanged to conserve
-  behaviour.
 
 ## Reproduce
 
@@ -170,6 +200,18 @@ in each JSON receipt.
 ## Commands
 
 ```bash
+python -B qualification/run_all.py                   # every suite (q11_*: R11)
+python -B tools/conservation_study.py                # outputs against the R10 commit
+python -B tools/segmented_differential.py            # segmented against contiguous storage
+python -B tools/segmented_study.py                   # divergence memory and latency
+python -B tools/divergent_scaling.py                 # swarms over long contexts
+python -B tools/recurrence_study.py                  # APRA recurrence against R10
+python -B tools/ersa_study.py                        # ERSA step and complete bytes
+python -B tools/expert_study.py                      # expert and accounting overhead
+python -B tools/scheduler_study.py                   # open-loop, mixed routes, overload
+python -B tools/allocation_study.py                  # footprint, allocation, churn, tails
+python -B tools/device_entry.py                      # accelerator entry points
+python -B tools/r11_report.py                        # render evidence/R11/RESULTS.md
 python -B qualification/suites/q10_swarm.py          # swarm conservation and lifecycle
 python -B qualification/suites/q10_device.py        # device contract (CUDA gates BLOCKED without a GPU)
 python -B tools/swarm_benchmark.py                  # latency, scaling, context, policies, workloads
