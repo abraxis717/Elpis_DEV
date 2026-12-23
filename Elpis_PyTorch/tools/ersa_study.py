@@ -4,7 +4,8 @@
     python -B tools/ersa_study.py          # -> evidence/R11/ersa_specialization.json
 
 * ``kernel``  the ERSA block graph alone, the commit (advance) and decision kernels for 1, 8 and 64 rows
-              in eager, traced and (not bit-exact) compiled form, with build times;
+              in eager, traced and (not bit-exact) compiled form, with build times; the two trees alternate and
+              the median over repeats is reported;
 * ``bytes``   complete bytes of one drone over 128 pages (core and full direct, evidence refined and
               recurrent; 1 and 4 threads), the R10 commit and the current tree in alternating processes.
 """
@@ -107,6 +108,23 @@ def run(section: str, cfg: dict, tree: Path) -> dict:
     return {'config': cfg, **json.loads(proc.stdout.strip().splitlines()[-1])}
 
 
+def medians(rows: list) -> dict:
+    """The per-metric median of repeated kernel runs; every run is kept."""
+    good = [r for r in rows if 'error' not in r]
+    if not good:
+        return {'runs': rows}
+
+    def middle(values):
+        return round(statistics.median(values), 2)
+    out: dict = {}
+    for graph in ('eager', 'traced', 'compiled'):
+        cells = [r[graph] for r in good]
+        out[graph] = {k: ({q: middle([c[k][q] for c in cells]) for q in cells[0][k]}
+                          if isinstance(cells[0][k], dict) else middle([c[k] for c in cells]))
+                      for k in cells[0]}
+    return {**out, 'runs': rows}
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--worker', default=None)
@@ -129,9 +147,13 @@ def main(argv=None) -> int:
             subprocess.run(['git', '-C', repository, 'worktree', 'add', '--detach', str(Path(tmp) / 'r10'),
                             R10_COMMIT], check=True, capture_output=True)
         try:
-            report['kernel'] = {name: run('kernel', {'threads': 1}, tree)
-                                for name, tree in (('r10', start), ('r11', ROOT))}
-            print(json.dumps({'kernel': {k: v.get('error', 'ok')[-200:] for k, v in report['kernel'].items()}}),
+            kernel: dict = {'r10': [], 'r11': []}
+            for k in range(args.repeats):
+                for name in (('r10', 'r11') if k % 2 == 0 else ('r11', 'r10')):
+                    kernel[name].append(run('kernel', {'threads': 1}, start if name == 'r10' else ROOT))
+            report['kernel'] = {name: medians(rows) for name, rows in kernel.items()}
+            print(json.dumps({'kernel': {name: {g: v.get('advance_1', {}).get('p50_us') for g, v in cell.items()
+                                                if g != 'runs'} for name, cell in report['kernel'].items()}}),
                   flush=True)
             report['bytes'] = {}
             for config, route in (('core', 'direct'), ('full', 'direct'), ('evidence', 'refined'),

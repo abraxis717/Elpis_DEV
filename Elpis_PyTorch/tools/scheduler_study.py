@@ -17,6 +17,9 @@ Every cell runs in its own process (the R10 commit from a temporary worktree):
 
 Each open-loop cell splits the time spent inside ``step`` into kernel execution, publication (resuming the
 drones' programs) and the rest (selection and bookkeeping): the scheduling overhead per completed byte.
+Open-loop, mixed and overload cells run ``--repeats`` times in rotating variant order and report the run with
+the median latency (every run's figures are kept). The harness releases each request as it completes, so it
+adds no live objects for the cyclic collector to traverse.
 """
 from __future__ import annotations
 
@@ -135,11 +138,31 @@ def arrivals(rate: float, n: int, seconds: float, rng: random.Random) -> list:
     return sorted(out)
 
 
+class Ledger:
+    """Open requests per drone slot, replaced by compact records as they complete."""
+
+    def __init__(self):
+        self.open: dict = collections.defaultdict(collections.deque)
+        self.records: list = []                    # (arrival, finished, waited, drone, state, tag)
+
+    def add(self, slot, at: float, request, tag: str = '') -> None:
+        self.open[slot].append((at, request, tag))
+
+    def sweep(self) -> None:
+        for queue in self.open.values():           # one drone's requests complete in order
+            while queue and queue[0][1].done():
+                at, r, tag = queue.popleft()
+                self.records.append((at, r.finished, r.waited, r.drone, r.state, tag))
+
+    def outstanding(self) -> bool:
+        return any(self.open.values())
+
+
 def drive(rt, ids, schedule: list, make, meter: dict | None = None) -> tuple:
     """Submit ``schedule`` (time, drone index) open loop and dispatch until done; ``make(rt, id, k)``
-    returns a request or None. Returns (rows of (arrival, request), refusals, wall seconds)."""
+    returns ``(request, tag)``. Returns (completion records, refusals, wall seconds)."""
     from elpis_unified.swarm.runtime import Backpressure
-    rows, refused, i = [], 0, 0
+    ledger, refused, i = Ledger(), 0, 0
     start = time.perf_counter()
     while i < len(schedule) or rt.busy():
         now = time.perf_counter() - start
@@ -147,31 +170,34 @@ def drive(rt, ids, schedule: list, make, meter: dict | None = None) -> tuple:
             at, k = schedule[i]
             i += 1
             try:
-                rows.append((start + at, make(rt, ids[k], k)))
+                ledger.add(k, start + at, *make(rt, ids[k], k))
             except Backpressure:
                 refused += 1
         begin = time.perf_counter()
         executed = rt.step()
         if meter is not None:
             meter['step'] = meter.get('step', 0.0) + time.perf_counter() - begin
-        if not executed and i < len(schedule):
+        if executed:
+            ledger.sweep()
+        elif i < len(schedule):
             time.sleep(min(max(schedule[i][0] - (time.perf_counter() - start), 0.0), 5e-5))
-    return rows, refused, time.perf_counter() - start
+    ledger.sweep()
+    return ledger.records, refused, time.perf_counter() - start
 
 
-def outcome(rows, refused, wall, rt, deadline_us=DEADLINE_US) -> dict:
-    done = [(at, r) for at, r in rows if r.state == 'done']
-    latency = [r.finished - at for at, r in done]
+def outcome(records, refused, wall, rt, deadline_us=DEADLINE_US) -> dict:
+    done = [x for x in records if x[4] == 'done']
+    latency = [finished - at for at, finished, *_ in done]
     per_drone = collections.defaultdict(list)
-    for at, r in done:
-        per_drone[r.drone].append(r.finished - at)
+    for at, finished, _, drone, _, _ in done:
+        per_drone[drone].append(finished - at)
     batches = collections.defaultdict(list)
     for kind, size, seconds, wait, apply in rt.batches:
         batches[kind].append((size, seconds))
-    return {'offered': len(rows) + refused, 'completed': len(done), 'refused': refused,
-            'failed': sum(r.state == 'failed' for _, r in rows),
+    return {'offered': len(records) + refused, 'completed': len(done), 'refused': refused,
+            'failed': sum(x[4] == 'failed' for x in records),
             'throughput': round(len(done) / wall, 1), 'latency': stats(latency),
-            'queue_wait': stats([r.waited for _, r in done]),
+            'queue_wait': stats([x[2] for x in done]),
             'deadline_missed_5ms': sum(x > deadline_us * 1e-6 for x in latency),
             'fairness_jain': jain([statistics.fmean(v) for v in per_drone.values()]),
             'batches': {k: {'dispatches': len(v), 'mean_size': round(statistics.fmean(s for s, _ in v), 2),
@@ -197,7 +223,7 @@ def worker_open_loop(cfg: dict) -> dict:
     rt.batches.clear()
     meter: dict = {}
     with GcClock() as clock:
-        rows, refused, wall = drive(rt, ids, schedule, lambda rt, d, k: rt.act(d), meter)
+        rows, refused, wall = drive(rt, ids, schedule, lambda rt, d, k: (rt.act(d), ''), meter)
     out = outcome(rows, refused, wall, rt)
     out['collections'] = clock.note()
     out['per_drone_bytes_per_second'] = round(out['throughput'] / len(ids), 2)
@@ -234,15 +260,13 @@ def worker_workload(cfg: dict) -> dict:
     rng, data = random.Random(SEED), random.Random(SEED + 1)
     seconds = cfg.get('seconds', 6.0)
     schedule = (bursts if kind == 'bursty' else arrivals)(cfg['rate'], n, seconds, rng)
-    observed, churn = [], {'created': 0, 'retired': 0, 'create_ms': []}
+    churn = {'created': 0, 'retired': 0, 'create_ms': []}
     last: dict = {}
     state = {'next': time.perf_counter() + 0.05, 'slot': 0}
 
     def make(rt, d, k):
-        if kind == 'observations' and data.random() < 0.05:
-            request = rt.observe(d, bytes(data.randrange(32, 127) for _ in range(16)))
-            observed.append(request)
-            return request
+        if kind == 'observations' and data.random() < 0.01:   # a 16-byte ingest costs about 16 bytes, unbatched
+            return rt.observe(d, bytes(data.randrange(32, 127) for _ in range(16))), 'observe'
         if kind == 'churn' and time.perf_counter() >= state['next']:
             state['next'] += 0.05
             slot = state['slot'] = (state['slot'] + 7) % n
@@ -258,15 +282,14 @@ def worker_workload(cfg: dict) -> dict:
                     d = ids[slot]
         request = rt.act(d)
         last[d] = request
-        return request
+        return request, ''
     rt.batches.clear()
     meter: dict = {}
     with GcClock() as clock:
         rows, refused, wall = drive(rt, ids, schedule, make, meter)
-    watched = set(map(id, observed))
-    out = outcome([(at, r) for at, r in rows if id(r) not in watched], refused, wall, rt)
-    if observed:
-        out['observations'] = outcome([(at, r) for at, r in rows if id(r) in watched], 0, wall, rt)
+    out = outcome([x for x in rows if not x[5]], refused, wall, rt)
+    if kind == 'observations':
+        out['observations'] = outcome([x for x in rows if x[5]], 0, wall, rt)
         for key in ('batches', 'fairness_jain'):
             out['observations'].pop(key)
     if kind == 'churn':
@@ -293,34 +316,37 @@ def worker_mixed(cfg: dict) -> dict:
     warm = {} if route == 'recurrent' else {'prefix': pages[0, :24]}
     rt.run([rt.act(d, route, **warm) for d in heavy])          # banks built, first-use work done
     active = {}
-    heavy_rows, light_rows, refused, i = [], [], 0, 0
+    heavy_ledger, light_ledger, refused, i = Ledger(), Ledger(), 0, 0
 
     def submit_heavy(d):
         kwargs = {} if route == 'recurrent' else {'prefix': pages[rng.randrange(len(pages)), :24]}
         active[d] = rt.act(d, route, **kwargs)
-        heavy_rows.append((time.perf_counter(), active[d]))
+        heavy_ledger.add(d, time.perf_counter(), active[d])
     for d in heavy:
         submit_heavy(d)
     rt.batches.clear()
     with GcClock() as clock:
         start = time.perf_counter()
-        while i < len(schedule) or any(not r.done() for _, r in light_rows):
+        while i < len(schedule) or light_ledger.outstanding():
             now = time.perf_counter() - start
             while i < len(schedule) and schedule[i][0] <= now:
                 at, k = schedule[i]
                 i += 1
                 try:
-                    light_rows.append((start + at, rt.act(light[k])))
+                    light_ledger.add(k, start + at, rt.act(light[k]))
                 except Backpressure:
                     refused += 1
             for d in heavy:
                 if active[d].done() and i < len(schedule):
                     submit_heavy(d)
-            rt.step()
+            if rt.step():
+                light_ledger.sweep()
+                heavy_ledger.sweep()
         wall = time.perf_counter() - start
     rt.run()
-    out = {'light': outcome(light_rows, refused, wall, rt),
-           'heavy': outcome([(at, r) for at, r in heavy_rows if r.done()], 0, wall, rt),
+    heavy_ledger.sweep()
+    out = {'light': outcome(light_ledger.records, refused, wall, rt),
+           'heavy': outcome(heavy_ledger.records, 0, wall, rt),
            'collections': clock.note()}
     return out
 
@@ -358,10 +384,40 @@ def run(section: str, cfg: dict, tree: Path) -> dict:
     return {'config': cfg, **json.loads(proc.stdout.strip().splitlines()[-1])}
 
 
+def brief(row: dict) -> dict:
+    """The headline figures of one run, kept for every repeat."""
+    if 'error' in row:
+        return {'error': row['error'][-300:]}
+    if 'light' in row:
+        return {'light_p50_ms': row['light']['latency'].get('p50_ms'),
+                'light_p99_ms': row['light']['latency'].get('p99_ms'),
+                'heavy_per_second': row['heavy'].get('throughput'),
+                'heavy_max_ms': row['heavy']['latency'].get('max_ms')}
+    return {'throughput': row.get('throughput'), 'p50_ms': row.get('latency', {}).get('p50_ms'),
+            'p99_ms': row.get('latency', {}).get('p99_ms'), 'completed': row.get('completed'),
+            'refused': row.get('refused')}
+
+
+def repeated(section: str, variants: list, repeats: int, metric) -> list:
+    """Run every ``(name, tree, config)`` variant ``repeats`` times in rotating order and report, per variant,
+    the run with the median ``metric``."""
+    runs: dict = {name: [] for name, _, _ in variants}
+    for k in range(repeats):
+        shift = k % len(variants)
+        for name, tree, cfg in variants[shift:] + variants[:shift]:
+            runs[name].append(run(section, cfg, tree))
+    out = []
+    for name, _, _ in variants:
+        rows = sorted((r for r in runs[name] if 'error' not in r), key=metric) or runs[name]
+        out.append({**rows[len(rows) // 2], 'variant': name, 'runs': [brief(r) for r in runs[name]]})
+    return out
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--worker', default=None)
     parser.add_argument('--start', default=None, help='a checkout of the R10 commit (default: a temporary worktree)')
+    parser.add_argument('--repeats', type=int, default=3)
     parser.add_argument('--out', default=str(ROOT / 'evidence' / 'R11' / 'adaptive_scheduler.json'))
     args = parser.parse_args(argv)
     if args.worker is not None:
@@ -391,13 +447,15 @@ def main(argv=None) -> int:
                         'r11': ('r11', {}), 'r11_settle': ('r11', {'settle': True})}
             report['open_loop'] = []
             for load in (0.2, 0.5, 0.8, 1.2):
-                for name, (tree, extra) in variants.items():
-                    cell = run('open_loop', {'n': n, 'threads': 4, 'rate': round(base * load, 1), **extra},
-                               trees[tree])
-                    cell.update({'variant': name, 'load_of_r10_capacity': load})
+                rate = round(base * load, 1)
+                cells = repeated('open_loop', [(name, trees[tree], {'n': n, 'threads': 4, 'rate': rate, **extra})
+                                               for name, (tree, extra) in variants.items()], args.repeats,
+                                 lambda r: r['latency']['p99_ms'])
+                for cell in cells:
+                    cell['load_of_r10_capacity'] = load
                     report['open_loop'].append(cell)
-                    print(json.dumps({'open_loop': load, 'variant': name, 'p99_ms': cell.get('latency', {}).get(
-                        'p99_ms'), 'error': cell.get('error', '')[-200:]}), flush=True)
+                    print(json.dumps({'open_loop': load, 'variant': cell['variant'], 'runs': cell['runs']}),
+                          flush=True)
             report['mixed'] = []
             for route, config in (('recurrent', 'evidence'), ('refined', 'evidence'), ('adaptive', 'evidence')):
                 variants_mixed = [('r10', ('r10', {})), ('r11_unsplit', ('r11', {'options': {
@@ -405,14 +463,15 @@ def main(argv=None) -> int:
                 if route == 'recurrent':                # the interactive share is a latency/throughput choice
                     variants_mixed += [(f'r11_share{k}', ('r11', {'options': {'interactive_per_bulk': k},
                                                                   'settle': True})) for k in (1, 4)]
-                for name, (tree, extra) in variants_mixed:
-                    cfg = {'n': 24, 'heavy': 8, 'route': route, 'config': config, 'threads': 4,
-                           'rate': round(base * 0.2, 1), 'pages': 128, **extra}
-                    cell = run('mixed', cfg, trees[tree])
-                    cell.update({'variant': name})
+                cells = repeated('mixed', [(name, trees[tree], {'n': 24, 'heavy': 8, 'route': route,
+                                                                'config': config, 'threads': 4,
+                                                                'rate': round(base * 0.2, 1), 'pages': 128,
+                                                                **extra})
+                                           for name, (tree, extra) in variants_mixed], args.repeats,
+                                 lambda r: r['light']['latency']['p99_ms'])
+                for cell in cells:
                     report['mixed'].append(cell)
-                    print(json.dumps({'mixed': route, 'variant': name, 'light_p99_ms': cell.get('light', {}).get(
-                        'latency', {}).get('p99_ms'), 'error': cell.get('error', '')[-200:]}), flush=True)
+                    print(json.dumps({'mixed': route, 'variant': cell['variant'], 'runs': cell['runs']}), flush=True)
             report['resident'] = [run('resident', {'n': resident, 'active': active, 'threads': 4, 'settle': True},
                                       ROOT)
                                   for resident in (1, 16, 64, 128, 256, 512, 1024)
@@ -426,13 +485,12 @@ def main(argv=None) -> int:
                     report['workload'].append(cell)
                     print(json.dumps({'workload': kind, 'variant': name, 'p99_ms': cell.get('latency', {}).get(
                         'p99_ms'), 'error': cell.get('error', '')[-200:]}), flush=True)
-            report['overload'] = []
-            for name, (tree, extra) in variants.items():
-                options = dict(extra.get('options', {}), queue_limit=2, max_pending=128)
-                cell = run('open_loop', {'n': n, 'threads': 4, 'rate': round(base * 1.5, 1),
-                                         **{**extra, 'options': options}}, trees[tree])
-                cell.update({'variant': name})
-                report['overload'].append(cell)
+            report['overload'] = repeated(
+                'open_loop', [(name, trees[tree], {'n': n, 'threads': 4, 'rate': round(base * 1.5, 1),
+                                                   **{**extra, 'options': dict(extra.get('options', {}),
+                                                                               queue_limit=2, max_pending=128)}})
+                              for name, (tree, extra) in variants.items()], args.repeats,
+                lambda r: r['completed'])
             report['budget'] = [run('open_loop', {'n': n, 'threads': 4, 'rate': round(base * load, 1),
                                                   'settle': True, 'options': {'latency_budget_us': budget}}, ROOT)
                                 for load in (0.5, 0.8) for budget in (2000.0, 5000.0)]
