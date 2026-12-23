@@ -81,12 +81,12 @@ def make_script(drone: int, steps: int, *, policies=POLICIES, temporal=True, tea
 class Reference:
     """One drone executed alone through ``TowerSession`` on its own tower."""
 
-    def __init__(self, config, pages, prefix, temporal_seed=None, *, ties=False):
+    def __init__(self, config, pages, prefix, temporal_seed=None, *, ties=False, tower=None):
         from elpis_unified.session import TowerSession
         from elpis_unified.temporal import TemporalChannel
         self.pages = pages
         self.channel = None if temporal_seed is None else TemporalChannel(history(temporal_seed))
-        self.session = TowerSession(frozen(config, ties=ties), temporal=self.channel)
+        self.session = TowerSession(tower or frozen(config, ties=ties), temporal=self.channel)
         self.session.admit_initial(pages, prefix)
         self.log: list = []
 
@@ -238,7 +238,10 @@ def same_state(reference, session) -> str | None:
     if a.resident_evidence is not None:
         b.materialize_evidence()                                  # the swarm builds it lazily
         ea, eb = a.resident_evidence, b.resident_evidence
-        if not torch.equal(ea.provider.bank, eb.provider.bank) or ea.index.end != eb.index.end:
+        if eb is None:                  # legitimate only after a weight transition (stale, never read)
+            if b._weight_generation == b.model.authority.generation:
+                return 'address bank missing'
+        elif not torch.equal(ea.provider.bank, eb.provider.bank) or ea.index.end != eb.index.end:
             return 'address bank differs'
     return None
 
@@ -448,6 +451,116 @@ def queued(suite, config, *, drones: int = 8, steps: int = 30):
                 problems.append(f'drone {i}: {difference}')
         suite.check(not problems, f'queued/{order}: {drones} drones with queued mixed scripts equal their references',
                     problems=problems[:4])
+
+
+def outcome(fn):
+    try:
+        return ('ok', fn())
+    except Exception as exc:
+        return ('raised', type(exc).__name__, str(exc))
+
+
+def weight_transition(suite):
+    """A controlled weight transition (advance + capture): every later operation of an existing drone
+    succeeds or is rejected exactly as in the reference session, and new drones match new sessions."""
+    from elpis_unified.session import TowerSession
+    from elpis_unified.swarm.runtime import SwarmRuntime
+    for name in ('core', 'evidence', 'full'):
+        config = configs()[name]
+        pages = context(100, 24)
+        prefix = pages.reshape(-1)[:40]
+        towers = [frozen(config), frozen(config)]
+        reference = TowerSession(towers[0])
+        reference.admit_initial(pages, prefix)
+        runtime = SwarmRuntime(towers[1])
+        ident = runtime.create(pages, prefix)
+        session = runtime.drones[ident].session
+
+        def ref_act(policy, **kwargs):
+            ticket, logits, report = reference.hypothesize(policy, **kwargs)
+            byte = int(logits[0].argmax())
+            reference.commit(ticket, torch.tensor([[byte]]))
+            return byte, report['route'], logits
+
+        def swarm_act(policy, **kwargs):
+            request = runtime.act(ident, policy, **kwargs)
+            runtime.run([request])
+            byte, logits, route = request.result()
+            return byte, route, logits
+
+        def swarm_observe(data):
+            request = runtime.observe(ident, data)
+            runtime.run([request])
+            return request.result()
+
+        ref_act('direct'), swarm_act('direct')
+        for tower in towers:
+            with torch.no_grad():
+                tower.core.backbone.embed.weight.add_(0.01)
+            tower.authority.advance()
+            tower.authority.capture()
+        recurrent = ['recurrent'] if config.evidence is not None else []
+        steps = ['direct', 'refined', *recurrent, 'observe', 'adaptive', 'direct', 'evict', *recurrent, 'direct']
+        problems = []
+        for k, step in enumerate(steps):
+            if step == 'observe':
+                a = outcome(lambda: reference.observe_external(b'external bytes after the transition' * 2))
+                b = outcome(lambda: swarm_observe(b'external bytes after the transition' * 2))
+            elif step == 'evict':
+                a, b = outcome(lambda: reference.evict_oldest(2)), outcome(lambda: session.evict_oldest(2))
+            else:
+                kwargs = {'prefix': pages[3, :24]} if step in ('refined', 'adaptive') else {}
+                a, b = outcome(lambda: ref_act(step, **kwargs)), outcome(lambda: swarm_act(step, **kwargs))
+            if a[0] != b[0] or (a[0] == 'raised' and a[1:] != b[1:]):
+                problems.append(f'{k} {step}: {b[:3] if b[0] == "raised" else b[0]} expected '
+                                f'{a[:3] if a[0] == "raised" else a[0]}')
+            elif a[0] == 'ok' and isinstance(a[1], tuple):
+                EXACT.logits(a[1][2], b[1][2])
+                if a[1][:2] != b[1][:2] or not torch.equal(a[1][2], b[1][2]):
+                    problems.append(f'{k} {step}: result differs')
+            elif a[0] == 'ok' and a[1] != b[1]:
+                problems.append(f'{k} {step}: {b[1]} expected {a[1]}')
+            if reference.revisions() != session.revisions():
+                problems.append(f'{k} {step}: revisions differ '
+                                f'{ {x: (session.revisions()[x], v) for x, v in reference.revisions().items() if session.revisions()[x] != v} }')
+        suite.check(not problems and same_state(reference, session) is None,
+                    f'transition/{name}: results, rejections, revisions and state equal the reference',
+                    problems=problems[:4])
+        twin = frozen(config)                    # same seed, then the same transition
+        with torch.no_grad():
+            twin.core.backbone.embed.weight.add_(0.01)
+        twin.authority.advance()
+        twin.authority.capture()
+        fresh = TowerSession(twin)
+        fresh.admit_initial(pages, prefix)
+        new = runtime.drones[runtime.create(pages, prefix)].session
+        difference = same_state(fresh, new)
+        suite.check(difference is None, f'transition/{name}: a new drone equals a new session', difference=difference)
+        runtime.close()
+
+
+def at_scale(suite, drones: int = 256, steps: int = 10):
+    """Each of ``drones`` swarm drones equals a reference session fed the same operations; the references
+    run one after another on one tower (the starting runtime holds one session per tower)."""
+    config = configs()['evidence']
+    specs = build_specs(drones, temporal=False)
+    scripts = [make_script(i, steps, temporal=False, observe_every=5) for i in range(drones)]
+    from ooda_dev.carrier import ResidentCarrier
+    swarm = SwarmDrones(frozen(config), specs)
+    logs = swarm.run(scripts)
+    tower = frozen(config)
+    problems = []
+    for i in range(drones):
+        tower.harp.resident = ResidentCarrier()          # its counters start at zero, as on a new tower
+        reference = Reference(config, specs[i][0], specs[i][1], tower=tower)
+        reference.run(scripts[i])
+        problem = compare_logs(reference.log, logs[i]) or same_state(reference.session, swarm.session(i))
+        if problem:
+            problems.append(f'drone {i}: {problem}')
+        reference.session.retire()
+    suite.check(not problems, f'scale: {drones} drones x {steps} mixed steps equal their reference sessions',
+                problems=problems[:4])
+    suite.metric('max_drones_conserved_end_to_end', drones)
 
 
 # ----------------------------------------------------------------- sections
@@ -839,6 +952,8 @@ def main() -> int:
     inexact_modes(suite)
     switches(suite)
     lazy_evidence(suite)
+    weight_transition(suite)
+    at_scale(suite)
     near_ties(suite)
     long_horizon(suite)
     sharing_invariants(suite)

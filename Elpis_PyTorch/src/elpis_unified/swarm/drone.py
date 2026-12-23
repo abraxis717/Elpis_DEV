@@ -142,7 +142,8 @@ class DroneSession(TowerSession):
         return self.resident_evidence is not None or self._pending_evidence is not None
 
     def materialize_evidence(self) -> None:
-        if self._pending_evidence is not None:
+        # not after a weight transition: the reference's bank is stale then and never read
+        if self._pending_evidence is not None and self._weight_generation == self.model.authority.generation:
             pages, key = self._pending_evidence
             with torch.no_grad():
                 self.resident_evidence = SharedEvidence(self.pool, self.model.evidence,
@@ -151,6 +152,7 @@ class DroneSession(TowerSession):
 
     def _evidence_bank(self):
         self.materialize_evidence()
+        need(self._pending_evidence is None, 'evidence bank stale: weight generation changed; re-admit')
         return super()._evidence_bank()
 
     def ingest_resident(self, data: bytes) -> int:

@@ -9,8 +9,9 @@ shared routed expert substrate.
 synthetic fixtures with freshly initialized weights. No GPU execution, no
 historical checkpoint parity and no generalization claim.
 
-Programme state: `DEV_STATE.json`. Final receipt: `SEND_BACK.md`. Remaining
-work: `CONTINUATION.md`. Process rules: `DEV_PROTOCOL.md`.
+Programme state: `DEV_STATE.json`. Receipts: `SEND_BACK.md` (R0–R9) and
+`evidence/R10/SEND_BACK_R10.md` (swarm runtime). Remaining work:
+`CONTINUATION.md`. Process rules: `DEV_PROTOCOL.md`.
 
 ## Canonical entry point
 
@@ -27,6 +28,22 @@ logits, _, state = tower(torch.tensor([list(b'hello')]))   # [1, 5, 256]
 `TowerSession` runs the OODA dependency graph over it with exactly-once
 commitment. `TowerConfig.full()` adds evidence recurrence and lexical fusion;
 experts are added with `TowerConfig(experts=ExpertConfig(sites=...))`.
+
+## Swarm runtime (many drones, one tower)
+
+```python
+from elpis_unified.swarm import SwarmRuntime
+
+runtime = SwarmRuntime(tower)                              # the sealed tower above
+a = runtime.create(pages, prefix)                          # one drone: its own context and state
+request = runtime.act(a)
+runtime.run([request])
+byte, logits, route = request.result()
+```
+
+Batched execution is bit-identical to each drone running alone in its own
+`TowerSession`. Interface, ownership, scheduling and limits: `SWARM.md`.
+Measured figures: `evidence/R10/RESULTS.md`.
 
 ## Install
 
@@ -59,6 +76,10 @@ pip install -e .
 | Profiling | `python -B tools/benchmark.py` |
 | Parameter inventory | `python tools/inventory.py --full --experts` |
 | Dependency graph | `python tools/dependency_graph.py` |
+| Swarm qualification | `python -B qualification/suites/q9_swarm.py` and `q10_device.py` |
+| Swarm benchmark (about 40 minutes) | `python -B tools/swarm_benchmark.py`, then `python -B tools/swarm_report.py` |
+| Execution-variant study | `python -B tools/kernel_study.py` |
+| Ownership and sharing | `python -B tools/runtime_ownership.py --runtime swarm`, `python -B tools/component_sharing.py` |
 | TEMP native differential oracle | `python tools/build_native_oracle.py` |
 
 Never commit checkpoints or run outputs (`reports/` is ignored by git).
@@ -77,7 +98,7 @@ Never commit checkpoints or run outputs (`reports/` is ignored by git).
 
 | Class | Paths | Rule |
 |---|---|---|
-| Canonical implementation | `src/elpis_unified/` | the only place new behavior goes |
+| Canonical implementation | `src/elpis_unified/` (swarm runtime: `swarm/`) | the only place new behavior goes |
 | Conserved dependencies, imported by it | `Tower/src/elpis_tower`, `OODA/src/elpis_ooda`, `OODA/Hermes/src/ooda_dev` | not modified (checked byte for byte by q0) |
 | Compatibility adapters | `UnifiedTower` subclasses `ooda_dev.OODAModel`; `TowerSession` subclasses `ooda_dev.OODASession` and drives its arithmetic through `_CoreView` / `_BackboneView`; `elpis_unified.checkpoint.load_ooda_core` | keep predecessor contracts over one parameter set |
 | Historical reference | `UCB/`, `src/elpis_torch/`, `reference/` | read and compared against; never imported as the Tower |
@@ -98,7 +119,7 @@ Never commit checkpoints or run outputs (`reports/` is ignored by git).
 | Chronos | blocked | bounded publication slot works with a stand-in; no live forecaster | R5 |
 | Expert bank / MoE | mechanism qualified, contribution failed (HOLD) | shared bank, routing, neutrality, bounds; under 5% held-out gain in 3 of 4 cells; no consistent gain in mixed training | R6, R7 |
 | Training | harness qualified | deterministic, resumable, ablations on synthetic assays | R4, R7 |
-| Performance | profiled on CPU | see `evidence/R8/`; no hardware qualification | R8 |
+| Performance | profiled on CPU | see `evidence/R8/` (single session) and `evidence/R10/RESULTS.md` (swarm); no hardware qualification | R8, R10 |
 
 ## External dependencies
 
@@ -115,5 +136,7 @@ training. Unpublished assets are declared with their SHA-256 pins in
 ## Inventories
 
 - Parameter ownership: `evidence/R9/parameter_inventory_*.json`
+- Runtime ownership per drone: `evidence/R10/RUNTIME_OWNERSHIP.json`
+- Component sharing: `evidence/R10/COMPONENT_SHARING_MATRIX.json`
 - Package and module dependencies: `evidence/R1/dependency_graph.json`
 - External assets: `evidence/R1/asset_inventory.json`

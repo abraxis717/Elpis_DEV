@@ -137,7 +137,7 @@ class SwarmRuntime:
         self._lock = threading.RLock()
         self.pending = 0
         self.counters = collections.Counter()
-        self.batches: collections.deque = collections.deque(maxlen=65536)  # (key kind, size, seconds, wait)
+        self.batches: collections.deque = collections.deque(maxlen=8192)  # recent (kind, size, seconds, wait, apply)
 
     # ------------------------------------------------------------- lifecycle
     def create(self, pages: torch.Tensor, prefix: torch.Tensor, *, temporal=None, profile: str = 'one') -> int:
