@@ -1,0 +1,720 @@
+{
+ "suite": "q10_swarm",
+ "phase": "R10",
+ "result": "PASS_WITH_BLOCKED_GATES",
+ "utc": "2026-12-23T04:12:19+00:00",
+ "seed": 40001,
+ "checks_total": 91,
+ "checks_passed": 91,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [
+  {
+   "gate": "cuda_execution",
+   "status": "BLOCKED",
+   "reason": "no CUDA device: the swarm runtime is unqualified on GPU"
+  }
+ ],
+ "metrics": {
+  "vector_block": {
+   "float32": 32,
+   "float64": 16
+  },
+  "core/mean_batch": 2.22,
+  "core/context_pool": {
+   "contexts": 5,
+   "address_banks": 0,
+   "chunks": 5,
+   "hits": 3,
+   "misses": 27
+  },
+  "evidence/mean_batch": 1.49,
+  "evidence/context_pool": {
+   "contexts": 5,
+   "address_banks": 5,
+   "chunks": 10,
+   "hits": 5,
+   "misses": 55
+  },
+  "full/mean_batch": 1.49,
+  "full/context_pool": {
+   "contexts": 5,
+   "address_banks": 5,
+   "chunks": 10,
+   "hits": 5,
+   "misses": 55
+  },
+  "experts/mean_batch": 1.56,
+  "experts/context_pool": {
+   "contexts": 5,
+   "address_banks": 5,
+   "chunks": 10,
+   "hits": 5,
+   "misses": 55
+  },
+  "core/plain-batched/max_logit_error": 4.76837158203125e-07,
+  "core/plain-batched/max_state_error": 3.5762786865234375e-07,
+  "core/compiled/max_logit_error": 4.917383193969727e-07,
+  "core/compiled/max_state_error": 4.76837158203125e-07,
+  "max_drones_conserved_end_to_end": 256,
+  "long_horizon_steps_per_drone": 1500,
+  "churn": {
+   "cycles": 60,
+   "drones_created": 482,
+   "retired": 480,
+   "pool": {
+    "contexts": 1,
+    "address_banks": 1,
+    "chunks": 0,
+    "hits": 454,
+    "misses": 535
+   }
+  },
+  "utility/local": {
+   "steps": 200,
+   "positions": 8,
+   "reference_correct": 2,
+   "swarm_correct": 2
+  },
+  "utility/retention": {
+   "steps": 200,
+   "positions": 8,
+   "reference_correct": 8,
+   "swarm_correct": 8
+  },
+  "utility/evidence": {
+   "steps": 400,
+   "positions": 8,
+   "reference_correct": 0,
+   "swarm_correct": 0
+  },
+  "exact_conservation": {
+   "compared_actions": 10913,
+   "top1_agreement": 1.0,
+   "max_abs_logit_error": 0.0,
+   "max_relative_logit_error": 0.0,
+   "max_kl_divergence": 0.0,
+   "max_recurrent_state_error": 0.0
+  }
+ },
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "fa72e0d444a030389e914e33c0eb096b00f90312",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "batched operators equal per-item operators (float32)",
+   "detail": {
+    "report": {
+     "ok": true,
+     "vector_block": 32,
+     "failures": []
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "batched operators equal per-item operators (float64)"
+  },
+  {
+   "ok": true,
+   "check": "core N=1: traced and eager kernels equal per-row canonical execution",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "core N=2: chunked ingestion equals each drone run alone",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "core N=2: traced and eager kernels equal per-row canonical execution",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "core N=17: chunked ingestion equals each drone run alone",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "core N=17: traced and eager kernels equal per-row canonical execution",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "core N=128: traced and eager kernels equal per-row canonical execution",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "core N=256: traced and eager kernels equal per-row canonical execution",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "full N=1: traced and eager kernels equal per-row canonical execution",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "full N=2: chunked ingestion equals each drone run alone",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "full N=2: traced and eager kernels equal per-row canonical execution",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "full N=17: chunked ingestion equals each drone run alone",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "full N=17: traced and eager kernels equal per-row canonical execution",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "full N=64: traced and eager kernels equal per-row canonical execution",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "experts N=1: traced and eager kernels equal per-row canonical execution",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "experts N=2: chunked ingestion equals each drone run alone",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "experts N=2: traced and eager kernels equal per-row canonical execution",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "experts N=17: chunked ingestion equals each drone run alone",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "experts N=17: traced and eager kernels equal per-row canonical execution",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "experts N=64: traced and eager kernels equal per-row canonical execution",
+   "detail": {
+    "rows_wrong": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "core/autoregressive: 6 drones x 24 steps equal their reference sessions bit for bit",
+   "detail": {
+    "acts": 144,
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "core: compatible operations were actually batched",
+   "detail": {
+    "largest": 5
+   }
+  },
+  {
+   "ok": true,
+   "check": "evidence/autoregressive: 6 drones x 24 steps equal their reference sessions bit for bit",
+   "detail": {
+    "acts": 144,
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "evidence: compatible operations were actually batched",
+   "detail": {
+    "largest": 4
+   }
+  },
+  {
+   "ok": true,
+   "check": "full/autoregressive: 6 drones x 24 steps equal their reference sessions bit for bit",
+   "detail": {
+    "acts": 144,
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "full: compatible operations were actually batched",
+   "detail": {
+    "largest": 4
+   }
+  },
+  {
+   "ok": true,
+   "check": "experts/autoregressive: 6 drones x 24 steps equal their reference sessions bit for bit",
+   "detail": {
+    "acts": 144,
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "experts: compatible operations were actually batched",
+   "detail": {
+    "largest": 4
+   }
+  },
+  {
+   "ok": true,
+   "check": "full/teacher-forced: 4 drones x 16 steps equal their reference sessions bit for bit",
+   "detail": {
+    "acts": 64,
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "full/immediate-dispatch: 6 drones x 24 steps equal their reference sessions bit for bit",
+   "detail": {
+    "acts": 144,
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "full/bounded-dispatch: 6 drones x 24 steps equal their reference sessions bit for bit",
+   "detail": {
+    "acts": 144,
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "core/permuted-submission: 6 drones x 24 steps equal their reference sessions bit for bit",
+   "detail": {
+    "acts": 144,
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "core/with-7-unrelated-drones: 6 drones x 24 steps equal their reference sessions bit for bit",
+   "detail": {
+    "acts": 144,
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "full/permuted-submission: 6 drones x 24 steps equal their reference sessions bit for bit",
+   "detail": {
+    "acts": 144,
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "full/with-7-unrelated-drones: 6 drones x 24 steps equal their reference sessions bit for bit",
+   "detail": {
+    "acts": 144,
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "core/eager-kernels: 6 drones x 24 steps equal their reference sessions bit for bit",
+   "detail": {
+    "acts": 144,
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "full/unshared-context: 6 drones x 24 steps equal their reference sessions bit for bit",
+   "detail": {
+    "acts": 144,
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "core/all-ties: 4 drones x 12 steps equal their reference sessions bit for bit",
+   "detail": {
+    "acts": 48,
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "queued/rotate: 8 drones with queued mixed scripts equal their references",
+   "detail": {
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "queued/oldest: 8 drones with queued mixed scripts equal their references",
+   "detail": {
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "core/plain-batched: bytes, routes, counters equal; logits and state within 0.0001",
+   "detail": {
+    "logit_error": 4.76837158203125e-07,
+    "state_error": 3.5762786865234375e-07,
+    "discrete": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "core/compiled: bytes, routes, counters equal; logits and state within 0.0001",
+   "detail": {
+    "logit_error": 4.917383193969727e-07,
+    "state_error": 4.76837158203125e-07,
+    "discrete": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "compiled kernels are refused in exact mode"
+  },
+  {
+   "ok": true,
+   "check": "switches/experts/on: admission follows the switch (reference equal)"
+  },
+  {
+   "ok": true,
+   "check": "switches/experts/off: admission follows the switch (reference equal)"
+  },
+  {
+   "ok": true,
+   "check": "switches/experts/on: admission follows the switch (reference equal)"
+  },
+  {
+   "ok": true,
+   "check": "switches/experts: the switch changes the state"
+  },
+  {
+   "ok": true,
+   "check": "switches/lexical/on: admission follows the switch (reference equal)"
+  },
+  {
+   "ok": true,
+   "check": "switches/lexical/off: admission follows the switch (reference equal)"
+  },
+  {
+   "ok": true,
+   "check": "switches/lexical/on: admission follows the switch (reference equal)"
+  },
+  {
+   "ok": true,
+   "check": "switches/lexical: the switch changes the state"
+  },
+  {
+   "ok": true,
+   "check": "lazy/use: nothing built at creation"
+  },
+  {
+   "ok": true,
+   "check": "lazy/use: the trigger built the bank"
+  },
+  {
+   "ok": true,
+   "check": "lazy/use: bank, state, logits and revisions equal the reference after every step",
+   "detail": {
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "lazy/append: nothing built at creation"
+  },
+  {
+   "ok": true,
+   "check": "lazy/append: the trigger built the bank"
+  },
+  {
+   "ok": true,
+   "check": "lazy/append: bank, state, logits and revisions equal the reference after every step",
+   "detail": {
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "lazy/evict: nothing built at creation"
+  },
+  {
+   "ok": true,
+   "check": "lazy/evict: the trigger built the bank"
+  },
+  {
+   "ok": true,
+   "check": "lazy/evict: bank, state, logits and revisions equal the reference after every step",
+   "detail": {
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "transition/core: results, rejections, revisions and state equal the reference",
+   "detail": {
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "transition/core: a new drone equals a new session",
+   "detail": {
+    "difference": null
+   }
+  },
+  {
+   "ok": true,
+   "check": "transition/evidence: results, rejections, revisions and state equal the reference",
+   "detail": {
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "transition/evidence: a new drone equals a new session",
+   "detail": {
+    "difference": null
+   }
+  },
+  {
+   "ok": true,
+   "check": "transition/full: results, rejections, revisions and state equal the reference",
+   "detail": {
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "transition/full: a new drone equals a new session",
+   "detail": {
+    "difference": null
+   }
+  },
+  {
+   "ok": true,
+   "check": "scale: 256 drones x 10 mixed steps equal their reference sessions",
+   "detail": {
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "adaptive decisions at tau equal to (and one ulp above) the margin match",
+   "detail": {
+    "agreed": 12
+   }
+  },
+  {
+   "ok": true,
+   "check": "core/long-horizon: 4 drones x 1500 steps equal their reference sessions bit for bit",
+   "detail": {
+    "acts": 6000,
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "no address bank is built before first use"
+  },
+  {
+   "ok": true,
+   "check": "every drone executes the shared parameter objects (no copies)"
+  },
+  {
+   "ok": true,
+   "check": "identical contexts share pages, keys, byte codes, address table and bank storage"
+  },
+  {
+   "ok": true,
+   "check": "one drone appending or evicting never alters another drone context"
+  },
+  {
+   "ok": true,
+   "check": "the appending drone owns its new extent"
+  },
+  {
+   "ok": true,
+   "check": "every retired session is reclaimed",
+   "detail": {
+    "alive": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "the context pool holds only the surviving drones content",
+   "detail": {
+    "pool": {
+     "contexts": 1,
+     "address_banks": 1,
+     "chunks": 0,
+     "hits": 454,
+     "misses": 535
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "a repeated commitment fails and is counted without affecting other drones"
+  },
+  {
+   "ok": true,
+   "check": "a non-finite row fails only its drone inside a shared batch",
+   "detail": {
+    "error": "finite logits"
+   }
+  },
+  {
+   "ok": true,
+   "check": "the drone continues after the failure"
+  },
+  {
+   "ok": true,
+   "check": "cancelled requests release their ticket and leave other requests intact",
+   "detail": {
+    "states": [
+     "done",
+     "cancelled",
+     "done",
+     "cancelled"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "a full per-drone queue applies backpressure",
+   "detail": {
+    "error": "queue full (drone 1: 4, total 4)"
+   }
+  },
+  {
+   "ok": true,
+   "check": "a suspended drone does not progress"
+  },
+  {
+   "ok": true,
+   "check": "a resumed drone progresses"
+  },
+  {
+   "ok": true,
+   "check": "retiring one drone leaves the others and shared weights intact"
+  },
+  {
+   "ok": true,
+   "check": "all 64 bytes commit while one forecaster is stalled",
+   "detail": {
+    "done": 64
+   }
+  },
+  {
+   "ok": true,
+   "check": "every submitted sample is processed or counted as dropped",
+   "detail": {
+    "note": {
+     "processed": 32,
+     "dropped": 0,
+     "errors": 0,
+     "queued": 0
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "local assay: swarm predictions and logits equal the reference session",
+   "detail": {
+    "scored": 96
+   }
+  },
+  {
+   "ok": true,
+   "check": "retention assay: swarm predictions and logits equal the reference session",
+   "detail": {
+    "scored": 64
+   }
+  },
+  {
+   "ok": true,
+   "check": "evidence assay: swarm predictions and logits equal the reference session",
+   "detail": {
+    "scored": 8
+   }
+  },
+  {
+   "ok": true,
+   "check": "every compared exact-mode action: zero logit and state error, identical top-1",
+   "detail": {
+    "compared_actions": 10913,
+    "top1_agreement": 1.0,
+    "max_abs_logit_error": 0.0,
+    "max_relative_logit_error": 0.0,
+    "max_kl_divergence": 0.0,
+    "max_recurrent_state_error": 0.0
+   }
+  }
+ ]
+}

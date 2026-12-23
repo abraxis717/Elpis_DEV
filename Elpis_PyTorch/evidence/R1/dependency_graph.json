@@ -1,5 +1,5 @@
 {
- "modules": 105,
+ "modules": 113,
  "package_edges": {
   "elpis_unified": [
    "elpis_ooda",
@@ -25,12 +25,14 @@
  "stdlib": [
   "collections",
   "contextlib",
+  "contextvars",
   "copy",
   "ctypes",
   "dataclasses",
   "datetime",
   "enum",
   "functools",
+  "gc",
   "hashlib",
   "importlib",
   "json",
@@ -43,7 +45,10 @@
   "resource",
   "threading",
   "time",
-  "typing"
+  "types",
+  "typing",
+  "warnings",
+  "weakref"
  ],
  "module_edges": {
   "elpis_torch.accounting": [
@@ -133,6 +138,40 @@
    "ooda_dev.decode",
    "ooda_dev.scheduler",
    "ooda_dev.session"
+  ],
+  "elpis_unified.swarm.context": [
+   "elpis_ooda.runtime",
+   "elpis_tower.components.exact_selection",
+   "elpis_tower.components.harp",
+   "elpis_unified.evidence",
+   "ooda_dev.carrier"
+  ],
+  "elpis_unified.swarm.drone": [
+   "elpis_ooda.runtime",
+   "elpis_tower.config",
+   "elpis_tower.interfaces.candidates",
+   "elpis_unified.evidence",
+   "elpis_unified.session",
+   "elpis_unified.swarm.context",
+   "ooda_dev.session"
+  ],
+  "elpis_unified.swarm.ops": [
+   "elpis_ooda.runtime",
+   "elpis_tower.components.ersa",
+   "elpis_unified.swarm.exact",
+   "ooda_dev.specialized"
+  ],
+  "elpis_unified.swarm.runtime": [
+   "elpis_ooda.runtime",
+   "elpis_unified.session",
+   "elpis_unified.swarm.context",
+   "elpis_unified.swarm.drone",
+   "elpis_unified.swarm.ops",
+   "ooda_dev.carrier",
+   "ooda_dev.decode"
+  ],
+  "elpis_unified.swarm.temporal": [
+   "elpis_unified.temporal"
   ],
   "elpis_unified.temporal": [
    "elpis_unified.assets"
@@ -337,6 +376,10 @@
   ],
   "elpis_unified.state": [
    "elpis_unified.temporal"
+  ],
+  "elpis_unified.swarm.runtime": [
+   "elpis_unified.swarm.ownership",
+   "elpis_unified.tower"
   ],
   "elpis_unified.training": [
    "elpis_unified.tower"

@@ -2,7 +2,7 @@
  "suite": "q5_geometry_temporal",
  "phase": "R5",
  "result": "PASS_WITH_BLOCKED_GATES",
- "utc": "2026-12-23T00:28:15+00:00",
+ "utc": "2026-12-23T03:45:26+00:00",
  "seed": 40001,
  "checks_total": 71,
  "checks_passed": 71,
@@ -31,9 +31,9 @@
    "bound": 4.0
   },
   "nonblocking": {
-   "stalled_32_bytes_s": 0.0899,
-   "control_32_bytes_s": 0.0919,
-   "submit_8_samples_s": 6.3e-05
+   "stalled_32_bytes_s": 0.0969,
+   "control_32_bytes_s": 0.0958,
+   "submit_8_samples_s": 6.1e-05
   },
   "interventions": {
    "40001": {
@@ -172,7 +172,7 @@
  ],
  "environment": {
   "python": "3.11.18",
-  "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
   "machine": "x86_64",
   "cpu_count": 4,
   "torch": "2.8.0+cu128",
@@ -181,7 +181,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "171fdfd6a5fe37b61d6d74735b78acdb091c9005",
+  "commit": "fa72e0d444a030389e914e33c0eb096b00f90312",
   "dirty": false
  },
  "checks": [
@@ -411,7 +411,7 @@
    "ok": true,
    "check": "submitting samples never waits for the stalled lane",
    "detail": {
-    "seconds": 6.251199920370709e-05
+    "seconds": 6.136000001788489e-05
    }
   },
   {
