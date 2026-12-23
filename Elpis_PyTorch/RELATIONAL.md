@@ -45,13 +45,21 @@ stale register reads as empty.
 
 ## Faculty substrates
 
-One network per faculty: an RMS-normalized input interface per typed input,
-projected to `width` (64), plus an embedding of the relationship being computed,
-a residual block (dense SwiGLU of 128 hidden, or a sparse bank of 4 experts of
-32 hidden with top-2 routing), and one head per relationship. Every head starts
-at zero, so an untrained substrate is exactly the frozen tower's direct action
-(bit for bit, `q12_routers`). `hybrid` puts sparse banks only at the listed
-faculties.
+One network per faculty: an RMS-normalized input interface per typed input
+(the integration normalizes each of the five messages on its own, so one large
+message cannot squash the others), projected to `width` (64), plus an embedding
+of the relationship being computed, a residual block (dense SwiGLU of 128
+hidden, or a sparse bank of 4 experts of 32 hidden with top-2 routing), and one
+head per relationship. Every head starts at zero, except that the publication
+gates start closed (bias −3), so an untrained substrate is exactly the frozen
+tower's direct action (bit for bit, `q12_routers`). `hybrid` puts sparse banks
+only at the listed faculties.
+
+Payloads are bounded in APRA's form: the integration correction to at most
+1×RMS(z), the evidence handed to APRA to 1×RMS(h), a stimulation to 1×RMS of the
+input embedding. Without the bound the correction grew to hundreds of times |z|
+in training (the frozen readout normalizes, so only direction matters and the
+frozen decode block's share shrinks), after which learning all but stopped.
 
 ## Parameter freezing
 
@@ -91,9 +99,17 @@ One run is one process with one thread and deterministic algorithms;
 `--run '<config json>'` reproduces it. `TrainSpec` (in `relational/training.py`):
 steps, learning rate, routing method (`expected`, `gumbel`, `reinforce`,
 `value`), hop and write prices, entropy bonus, exploration floor, curriculum on
-the number of resident keys, routes (`learned`, `value`, `oracle`, `fixed`,
-`random`), oracle pages, held ablations, joint. Checkpoints are exact resumes
-and refuse a tower whose frozen faculties differ.
+the number of resident keys, training mix, routes (`learned`, `value`, `oracle`,
+`fixed`, `random`), oracle pages, held ablations, joint. Checkpoints are exact
+resumes and refuse a tower whose frozen faculties differ.
+
+Choices made on calibration seed 1, which is not an evaluation seed: retrieval,
+two-hop and recall families are sampled more often (`fixtures.TRAIN_MIX`); the
+key-count curriculum applies to `lookup` and `chain` only (with one resident key
+the memory families could be answered by retrieving at the question mark, a
+strategy that turns wrong with two keys and did not recover); plan weights have
+an exploration floor of 0.2 annealed to 0.02 (without it routing collapsed to
+never retrieving); learning rate 3e-3 (1e-2 did not learn retrieval).
 
 Condition 2 (pretrained faculties) trains a core tower on the predecessor's
 assays plus a key-separation term, seeds disjoint from the relational fixtures,

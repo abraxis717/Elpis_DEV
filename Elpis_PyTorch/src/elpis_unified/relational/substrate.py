@@ -10,7 +10,9 @@ and ``*.gate`` heads decide.
 
 Every head starts at zero: payloads are zero (queries equal the orientation,
 messages and integration vanish) and routers answer 'no', so an untrained
-substrate is exactly neutral.
+substrate is exactly neutral. Publication gates start closed (``gate_bias``), so
+a published result is not washed out by half-open writes while training; an
+untrained gate publishes zeros, so neutrality is unaffected.
 """
 from __future__ import annotations
 
@@ -26,6 +28,9 @@ TEMPORAL_WIDTH = 2            # published signal and its presence
 
 # faculty -> (input interfaces {name: width}, relationship heads {name: output width; 0 = width})
 MESSAGES = ('orient.guide', 'decide.correct', 'geometry.condition', 'temporal.condition', 'state.recall')
+# the integration's input for each message, each normalized on its own: one large message must not squash
+# the others
+MESSAGE_INPUTS = ('guide', 'correct', 'geometry', 'temporal', 'recall')
 
 
 def faculty_layout(config: RelationalConfig) -> dict:
@@ -36,7 +41,7 @@ def faculty_layout(config: RelationalConfig) -> dict:
         'observe': ({'code': DIM, 'h': DIM}, {'observe.evidence': DIM, 'observe.publish': r,
                                               'observe.publish.gate': 1, 'observe.stimulate': DIM}),
         'decide': ({'d': DIM, 'z': DIM, 'h': DIM}, {'decide.correct': w, 'decide.continue': 1, 'decide.query': DIM}),
-        'act': ({'z': DIM, 'messages': len(MESSAGES) * w}, {'act.integrate': DIM}),
+        'act': ({'z': DIM, **{name: w for name in MESSAGE_INPUTS}}, {'act.integrate': DIM}),
         'geometry': ({'a': GEOMETRY_WIDTH}, {'geometry.condition': w}),
         'temporal': ({'s': TEMPORAL_WIDTH}, {'temporal.condition': w}),
         'state': ({'r': r}, {'state.recall': w}),
@@ -117,9 +122,9 @@ class FacultySubstrate(nn.Module):
         self.block = ExpertBlock(w, config.experts, config.expert_hidden, config.top_k, len(self.relations)) \
             if sparse else DenseBlock(w, config.dense_hidden)
         self.heads = nn.ModuleDict({h.replace('.', '_'): nn.Linear(w, size) for h, size in heads.items()})
-        for head in self.heads.values():
+        for name, head in self.heads.items():
             nn.init.zeros_(head.weight)
-            nn.init.zeros_(head.bias)
+            nn.init.constant_(head.bias, config.gate_bias if name.endswith('_gate') else 0.0)
 
     def project(self, values: dict) -> torch.Tensor:
         """The summed input interfaces, shared by every relationship of one call."""
@@ -164,6 +169,11 @@ class RelationalSubstrate(nn.Module):
 
     def emit(self, head: str, **values) -> torch.Tensor:
         return self.emit_many((head,), **values)[head]
+
+    def integrate(self, z: torch.Tensor, messages: torch.Tensor) -> torch.Tensor:
+        """The integration's raw correction from ``z`` and the concatenated ``messages``."""
+        parts = dict(zip(MESSAGE_INPUTS, messages.split(self.config.width, -1)))
+        return self.emit('act.integrate', z=z, **parts)
 
     def zero(self, like: torch.Tensor, width: int | None = None) -> torch.Tensor:
         return like.new_zeros(*like.shape[:-1], self.config.width if width is None else width)

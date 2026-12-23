@@ -259,10 +259,13 @@ def geometric(seed: int, rows: int = ROWS, length: int = LENGTH, **context) -> E
 FAMILIES = {f.__name__: f for f in (local, lookup, chain, register, register_lookup, delayed, temporal, geometric,
                                     register_chain)}
 TRAIN_FAMILIES = ('local', 'lookup', 'chain', 'register', 'register_lookup', 'delayed', 'temporal', 'geometric')
+# the training mix: retrieval, two-hop and recall, which need more examples to be discovered, come more often
+TRAIN_MIX = ('lookup', 'local', 'chain', 'lookup', 'register', 'chain', 'lookup', 'register_lookup', 'register',
+             'delayed', 'temporal', 'geometric')
 HELD_OUT_COMPOSITIONS = ('register_chain',)
 
 
-def training_episode(seed: int, step: int, families=TRAIN_FAMILIES, **options) -> Episode:
+def training_episode(seed: int, step: int, families=TRAIN_MIX, **options) -> Episode:
     if not 0 <= step < HELD_OFFSET:
         raise ValueError('training step outside the training seed range')
     family = families[step % len(families)]

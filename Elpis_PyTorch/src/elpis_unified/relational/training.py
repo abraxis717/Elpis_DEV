@@ -58,7 +58,7 @@ class TrainSpec:
     entropy: float = 0.02             # routing entropy bonus, annealed away over the first half
     explore: float = 0.2              # floor on every plan's training weight, so no path is starved...
     explore_final: float = 0.02       # ...annealed to this over the first 80% of the steps
-    families: tuple = fixtures.TRAIN_FAMILIES
+    families: tuple = fixtures.TRAIN_MIX
     routes: forward.Routes = forward.Routes()
     oracle_pages: bool = False        # controlled interfaces: the gold page instead of the query
     ablate: tuple = ()                # interventions held during training (trained-without controls)

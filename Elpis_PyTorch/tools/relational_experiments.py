@@ -145,15 +145,31 @@ def evaluate_direct(tower, episodes) -> dict:
 
 
 def train_shared_moe(tower, cfg: dict, train: dict) -> dict:
-    """Arm B: the conserved shared residual expert bank at every site, on the frozen base."""
+    """Arm B: the conserved shared residual expert bank at every site, on the frozen base.
+
+    The same episodes and curriculum as the relational arms; the predecessor forward reads exactly 16
+    pages, so curriculum contexts are padded by repeating their pages (any selection then reads a page
+    of the smaller context)."""
     import torch
     from elpis_unified.relational import fixtures
+    from elpis_unified.relational.training import TrainSpec
     from elpis_unified.training import Batch, Trainer, TrainingConfig
     spec_seed, steps = cfg['seed'], train['steps']
     trainer = Trainer(tower, TrainingConfig(only=('experts.',), tbptt=64, lr=train.get('lr', 3e-3)))
+    spec = TrainSpec(steps=steps, seed=spec_seed)
     losses: dict = {}
     for step in range(steps):
-        ep = fixtures.training_episode(spec_seed, step)
+        family = spec.families[step % len(spec.families)]
+        size = None
+        for fraction, keys in spec.curriculum:
+            if step >= fraction * steps:
+                size = keys
+        options = {} if size is None or size >= len(fixtures.KEYS) or family not in spec.curriculum_families \
+            else {'size': size}
+        ep = fixtures.training_episode(spec_seed, step, spec.families, **options)
+        if ep.pages.shape[1] < fixtures.PAGES:
+            repeat = -(-fixtures.PAGES // ep.pages.shape[1])
+            ep.pages = ep.pages.repeat(1, repeat, 1)[:, :fixtures.PAGES]
         report = trainer.step([Batch(ep.x, ep.y, mask=ep.mask, pages=ep.pages, signal=ep.signal)])
         losses.setdefault(ep.family, []).append(report['loss'])
     trainer.close()
@@ -331,14 +347,13 @@ def studies(hybrid_sites=('decide',), steps=STEPS) -> dict:
             principal.append(relational('no_faculty', condition, seed,
                                         train={'steps': steps, 'ablate': list(NO_FACULTY)},
                                         evaluation={'ablate_always': list(NO_FACULTY)}))
-            principal.append(relational('no_faculty_no_register', condition, seed,
-                                        train={'steps': steps, 'ablate': list(NO_FACULTY) + ['relation:state.recall']},
-                                        evaluation={'ablate_always': list(NO_FACULTY) + ['relation:state.recall']}))
     out['principal'] = principal
-    out['hybrid_sites'] = [relational(f'sparse_{site}', 'random', seed,
+    # site screening with one seed chooses where the hybrid puts its sparse bank; the hybrid itself is a
+    # principal arm with three seeds
+    out['hybrid_sites'] = [relational(f'sparse_{site}', 'random', SEEDS[0],
                                       relational_config={'substrate': 'hybrid', 'sparse': [site]},
                                       train={'steps': steps}, evaluation=LIGHT_EVAL)
-                           for site in ('orient', 'observe', 'decide', 'act') for seed in SEEDS]
+                           for site in ('orient', 'observe', 'decide', 'act')]
     out['hybrid'] = [relational('hybrid', condition, seed,
                                 relational_config={'substrate': 'hybrid', 'sparse': list(hybrid_sites)},
                                 train={'steps': steps}, evaluation=FULL_EVAL)
@@ -348,16 +363,18 @@ def studies(hybrid_sites=('decide',), steps=STEPS) -> dict:
         for method in ('gumbel', 'reinforce', 'value'):
             credit.append(relational(f'method_{method}', 'random', seed, train={'steps': steps, 'method': method},
                                      evaluation=LIGHT_EVAL))
-        for label, routes in (('fixed_act', {'mode': 'fixed', 'hops': 0}), ('fixed_one', {'mode': 'fixed', 'hops': 1}),
-                              ('fixed_two', {'mode': 'fixed', 'hops': 2}),
-                              ('random_routes', {'mode': 'random', 'probabilities': [0.25, 0.5, 0.05]}),
-                              ('oracle_routes', {'mode': 'oracle'})):
+        for label, routes in (('fixed_one', {'mode': 'fixed', 'hops': 1}), ('fixed_two', {'mode': 'fixed', 'hops': 2}),
+                              ('random_routes', {'mode': 'random', 'probabilities': [0.25, 0.5, 0.05]})):
             credit.append(relational(label, 'random', seed, train={'steps': steps, 'routes': routes}))
-        credit.append(relational('oracle_pages', 'random', seed, train={'steps': steps, 'oracle_pages': True}))
-        credit.append(relational('no_curriculum', 'random', seed, train={'steps': steps, 'curriculum': []}))
+    seed = SEEDS[0]                      # diagnostic bounds and variants: one seed
+    credit.append(relational('fixed_act', 'random', seed, train={'steps': steps, 'routes': {'mode': 'fixed'}}))
+    credit.append(relational('oracle_routes', 'random', seed, train={'steps': steps, 'routes': {'mode': 'oracle'}}))
+    credit.append(relational('oracle_pages', 'random', seed, train={'steps': steps, 'oracle_pages': True}))
+    credit.append(relational('no_curriculum', 'random', seed, train={'steps': steps, 'curriculum': []}))
     out['credit'] = credit
     out['economy'] = [relational(f'cost_{cost}', 'random', seed, train={'steps': steps, 'cost': cost})
-                      for cost in (0.03, 0.1, 0.3, 1.0) for seed in SEEDS]
+                      for cost in (0.03, 0.1, 0.3) for seed in SEEDS] \
+        + [relational('cost_1.0', 'random', SEEDS[0], train={'steps': steps, 'cost': 1.0})]
     without = []
     for label, ablate in (('harp', ['harp']), ('apra', ['apra']), ('ersa_recurrence', ['ersa_recurrence']),
                           ('geometry_temporal', ['geometry', 'temporal']),
@@ -375,7 +392,7 @@ def studies(hybrid_sites=('decide',), steps=STEPS) -> dict:
                                      train={'steps': steps, 'families': ['local', 'lookup', 'delayed', 'register']},
                                      evaluation={'interventions': ['relation:observe.stimulate', 'register',
                                                                    'ersa', 'harp']})
-                          for seed in SEEDS]
+                          for seed in SEEDS[:1]]
     return out
 
 
@@ -420,6 +437,7 @@ def main(argv=None) -> int:
     parser.add_argument('--workers', type=int, default=4)
     parser.add_argument('--steps', type=int, default=STEPS)
     parser.add_argument('--hybrid-sites', default='decide')
+    parser.add_argument('--only', default=None, help='comma-separated prefixes of run names to execute')
     parser.add_argument('--out', default=str(ROOT / 'evidence' / 'R12' / 'runs'))
     args = parser.parse_args(argv)
     cache = Path(args.cache)
@@ -442,6 +460,8 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     for name in args.study.split(','):
         configs = table[name]
+        if args.only:
+            configs = [c for c in configs if any(c['name'].startswith(p) for p in args.only.split(','))]
         started = time.perf_counter()
         report = {'schema': 'elpis-relational-study/1', 'study': name, 'environment': environment(),
                   'git': git_head(), 'steps': args.steps, 'seeds': list(SEEDS), 'runs': []}

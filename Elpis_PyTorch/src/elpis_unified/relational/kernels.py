@@ -91,8 +91,7 @@ class RelationalKernels:
                         sub.emit('geometry.condition', a=geometry) if cfg.enabled('geometry.condition') else zero,
                         sub.emit('temporal.condition', s=publication) if cfg.enabled('temporal.condition') else zero,
                         sub.emit('state.recall', r=recalled) if cfg.enabled('state.recall') else zero)
-            delta = ops.capped(sub.emit('act.integrate', z=z, messages=torch.cat(messages, -1)), z,
-                               cfg.integrate_cap)
+            delta = ops.capped(sub.integrate(z, torch.cat(messages, -1)), z, cfg.integrate_cap)
             logits = tower.act(z + delta)
         finite = torch.isfinite(logits).all(-1)
         return [(logits[i:i + 1].clone(), bool(finite[i])) for i in range(len(items))]

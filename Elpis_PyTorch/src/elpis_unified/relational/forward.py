@@ -76,8 +76,7 @@ class Trace:
 
 def act(tower, z: torch.Tensor, messages: torch.Tensor) -> torch.Tensor:
     """Decode integration of one latent and its messages: logits."""
-    delta = ops.capped(tower.relational.emit('act.integrate', z=z, messages=messages), z,
-                       tower.relational.config.integrate_cap)
+    delta = ops.capped(tower.relational.integrate(z, messages), z, tower.relational.config.integrate_cap)
     return ops.decode(tower, z + delta)
 
 

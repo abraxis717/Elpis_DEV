@@ -22,7 +22,7 @@ SEEDS = (40001, 7, 123)
 CONDITIONS = ('random', 'pretrained')
 TRAINED_KINDS = ('local', 'lookup1', 'lookup2', 'register', 'register_lookup', 'delayed', 'temporal', 'geometric')
 ARMS = {'A': 'frozen', 'B': 'shared_moe', 'C': 'dense', 'C_small': 'dense_small', 'D': 'sparse', 'E': 'hybrid',
-        'F': 'joint', 'G': 'no_faculty', 'G_strict': 'no_faculty_no_register'}
+        'F': 'joint', 'G': 'no_faculty'}
 # trained-without run for each faculty intervention
 WITHOUT = {'harp': 'without_harp', 'apra': 'without_apra', 'ersa_recurrence': 'without_ersa_recurrence',
            'register': 'without_register', 'relation:state.recall': 'without_register',
@@ -393,7 +393,7 @@ def main() -> int:
         frozen['qualification'] = {k: q[k] for k in ('result', 'checks_passed', 'checks_total', 'failed')}
     for condition in CONDITIONS:
         rows = {}
-        for label in ('dense', 'sparse', 'hybrid', 'dense_small', 'shared_moe', 'no_faculty'):
+        for label in ('dense', 'sparse', 'hybrid', 'dense_small', 'shared_moe', 'no_faculty', 'joint'):
             runs = table.seeds(label, condition)
             if runs:
                 rows[label] = [{'seed': r['config']['seed'], 'frozen': r.get('frozen'),

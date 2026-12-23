@@ -28,9 +28,10 @@ class RelationalConfig:
     register_width: int = 64
     max_hops: int = 2
     temperature: float = 20.0
-    integrate_cap: float = 4.0        # the integration correction stays within this multiple of RMS(z)
-    evidence_cap: float = 2.0         # the evidence handed to APRA within this multiple of RMS(h)
-    stimulus_cap: float = 1.0         # a stimulation within this multiple of the input embedding's RMS            # training relaxation of page selection
+    integrate_cap: float = 1.0        # the integration correction stays within this multiple of RMS(z)
+    evidence_cap: float = 1.0         # the evidence handed to APRA within this multiple of RMS(h)
+    stimulus_cap: float = 1.0         # a stimulation within this multiple of the input embedding's RMS
+    gate_bias: float = -3.0           # publication gates start closed, so published results persist            # training relaxation of page selection
     cursor: int = 24                     # value byte read from the selected page
     namespace: str = NAMESPACE           # 8-byte cue of the resident context
     relationships: tuple = tuple(n for n in RELATIONSHIPS if n != 'observe.stimulate')
