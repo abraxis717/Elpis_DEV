@@ -21,6 +21,7 @@ from elpis_tower.components.addressing import CHUNK
 from elpis_tower.components.exact_selection import gather_pages
 from elpis_tower.components.lexical_base import LIMIT, PAGE, grams, need, posting_shift
 from elpis_tower.config import CONTEXT_CAPACITIES
+from elpis_tower.interfaces.candidates import OVERLAP
 
 from ..evidence import ByteView, IncrementalAddressProvider, ResidentEvidence, _AddressModel
 from .context import Rows
@@ -81,24 +82,22 @@ def piecewise(parts: list, q: torch.Tensor, threads: int, partitioned: bool) -> 
     thread's range) are recomputed that way from a gathered window."""
     anchors, width = parts[0].shape[1:]
     total = sum(len(p) for p in parts)
-    out = parts[0].new_empty((total, anchors))
-    at = 0
+    values = []
     for part in parts:
         m = len(part)
         head = m - m % threads if partitioned else m
         if head:
-            torch.mv(part[:head].reshape(-1, width), q, out=out[at:at + head].view(-1))
+            values.append(torch.mv((part if head == m else part[:head]).reshape(-1, width), q))
         if head < m:
-            torch.mv(part[head:].reshape(-1, width), q, out=out[at + head:at + m].view(-1))
-        at += m
+            values.append(torch.mv(part[head:].reshape(-1, width), q))
+    flat = torch.cat(values)
     rows = total * anchors
     if partitioned and rows > ROWS_PER_THREAD * threads:
-        flat = out.view(-1)
         for a, b in partition(rows, threads):
             r = (b - a) % 4
             if r:
                 flat[b - r:b] = torch.mv(window(parts, b - r - 4, b), q)[-r:]
-    return out
+    return flat.view(total, anchors)
 
 
 class ExactProduct:
@@ -220,11 +219,11 @@ class SegmentedIndex:
     def __init__(self, evidence):
         self.evidence, self._head = evidence, None
 
-    def _first_page_grams(self) -> set:
+    def _first_page_grams(self) -> np.ndarray:
         origin = self.evidence.origin
         if self._head is None or self._head[0] != origin:
             page = self.evidence.carrier.gather_pages(0, 1).numpy().reshape(-1)
-            self._head = origin, set(grams(page.astype(np.uint32)).tolist())
+            self._head = origin, np.unique(grams(page.astype(np.uint32))).astype(np.uint64)
         return self._head[1]
 
     @property
@@ -238,30 +237,43 @@ class SegmentedIndex:
         live, origin = e.count, e.origin
         if not live:
             return torch.empty(0, dtype=torch.long), 0
-        head = self._first_page_grams() if origin else None
         keys = np.unique(grams(query[0].numpy())).astype(np.uint64)
-        bounds = np.stack((keys << SHIFT, (keys + np.uint64(1)) << SHIFT), axis=1)
-        arrays = [a for s in e.segments for a in s.posts]
-        ranges = [np.searchsorted(a, bounds).tolist() for a in arrays]
-        scores = np.zeros(live, np.float64)
+        lows, highs = keys << SHIFT, (keys + np.uint64(1)) << SHIFT
+        index = np.arange(len(keys))
+        pages, terms = [], []                      # one (page, key) pair per posting hit, per array
+        counts = np.zeros(len(keys), np.int64)
         visits = 0
-        for i, k in enumerate(keys.tolist()):
-            hits = []
-            for a, locations in zip(arrays, ranges):
-                lo, hi = locations[i]
-                if hi > lo:
-                    p = (a[lo:hi] & MASK).astype(np.int64)
-                    visits += len(p)
-                    if origin:
-                        p = p[p > origin] - origin
-                    if len(p):
-                        hits.append(p)
-            if head is not None and k in head:
-                hits.append(np.zeros(1, np.int64))
-                visits += 1
-            if hits:
-                ids = np.concatenate(hits)
-                scores[ids] += np.log1p(live / len(ids))
+        for segment in e.segments:
+            for a in segment.posts:
+                lo = np.searchsorted(a, lows)
+                lengths = np.searchsorted(a, highs) - lo
+                total = int(lengths.sum())
+                if not total:
+                    continue
+                visits += total
+                positions = np.arange(total) + np.repeat(lo - (np.cumsum(lengths) - lengths), lengths)
+                p, k = (a[positions] & MASK).astype(np.int64), np.repeat(index, lengths)
+                if origin:
+                    keep = p > origin
+                    p, k = p[keep] - origin, k[keep]
+                counts += np.bincount(k, minlength=len(keys))
+                pages.append(p)
+                terms.append(k)
+        if origin:
+            head = np.flatnonzero(np.isin(keys, self._first_page_grams()))
+            counts[head] += 1
+            visits += len(head)
+            pages.append(np.zeros(len(head), np.int64))
+            terms.append(head)
+        if not pages:
+            return torch.empty(0, dtype=torch.long), visits
+        # The contiguous index adds log1p(live/n) to each page hit, key by key in key order; a page's hits
+        # here are in key order too, and bincount adds them in sequence.
+        present = np.flatnonzero(counts)
+        weights = np.zeros(len(keys))
+        weights[present] = [np.log1p(live / n) for n in counts[present].tolist()]
+        p, k = np.concatenate(pages), np.concatenate(terms)
+        scores = np.bincount(p, weights=weights[k], minlength=live)
         ids = np.flatnonzero(scores > 0)
         ids = ids[np.lexsort((ids, -scores[ids]))[:LIMIT]]
         return torch.from_numpy(np.sort(ids) * PAGE), visits
@@ -305,9 +317,15 @@ class SegmentedEvidence(ResidentEvidence):
 
     def _read_many(self, ids: torch.Tensor):
         def read(pos):
-            page = torch.div(pos, PAGE, rounding_mode='floor')
-            unique, inverse = torch.unique(page, return_inverse=True)
-            return self.carrier.gather('pages', unique.numpy())[inverse, pos - page * PAGE].long()
+            # each row of pos is one page's window: the last bytes of the page before it (clamped to the
+            # first page, and masked by the caller), then the page
+            positions = pos.numpy()
+            before = self.carrier.page_rows(positions[:, 0] // PAGE)
+            page = self.carrier.page_rows(positions[:, OVERLAP] // PAGE)
+            found = np.concatenate((before[:, PAGE - OVERLAP:], page), 1)
+            if ids.numel() and ids[0] == 0:
+                found[0, :OVERLAP] = page[0, 0]          # the clamped position itself
+            return torch.from_numpy(found.astype(np.int64))
         return gather_pages(ids, self.provider.end, read)
 
     def parts(self) -> list:

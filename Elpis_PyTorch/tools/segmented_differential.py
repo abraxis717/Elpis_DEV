@@ -158,6 +158,11 @@ class Pair:
                 ea.query = eb.query = seed[None]
                 x = ea.provider(first, visited, z, address)
                 y = eb.provider(first, visited, z, address)
+            for length in (3, 40, 256):              # the lexical ranking on its own, short and long queries
+                at = rng.randrange(max(1, n * 32 - length))
+                query = a.pages.reshape(-1)[at:at + length].long()[None]
+                if query.shape[1] >= 3:
+                    assert torch.equal(ea._lexical(query, visited), eb._lexical(query, visited)), 'lexical'
             assert torch.equal(x.starts, y.starts), 'starts'
             assert torch.equal(x.tokens, y.tokens) and torch.equal(x.valid, y.valid), 'tokens'
             assert torch.equal(ea.provider.prior, eb.provider.prior), 'prior'

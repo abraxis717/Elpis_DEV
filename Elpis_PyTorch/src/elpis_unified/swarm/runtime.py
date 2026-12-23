@@ -30,6 +30,7 @@ from elpis_ooda.runtime import need
 from ooda_dev.carrier import KEY_BYTES
 from ooda_dev.decode import DEFAULT_TAU
 
+from ..evidence import EncodingCache, accelerated_hops
 from ..session import POLICIES
 from .context import ContextPool
 from .drone import AuthorityBoundary, DroneSession, DroneView, Recurrence
@@ -58,6 +59,8 @@ class RuntimeConfig:
     share_context: bool = True
     context: str = 'segmented'      # 'segmented' (shared blocks, private appends) | 'contiguous' (the
                                     # corrected contiguous carrier, kept as the reference)
+    encoding_cache_bytes: int = 32 << 20    # candidate-page encodings reused by recurrence hops (0: none)
+    fused_hops: bool = True         # exact fused frozen hop (False: the Tower's hop, the reference)
     prefix_cache: int = 64          # admitted-prefix states kept for later creations (0: none)
     freeze_heap: bool = False       # process-wide: move today's objects out of cyclic GC's sight, so
                                     # collections scan only what drones allocate (no long pauses)
@@ -66,6 +69,7 @@ class RuntimeConfig:
         need(self.policy in ('immediate', 'opportunistic', 'bounded'), 'unknown dispatch policy')
         need(self.order in ('rotate', 'oldest') and self.prefix_cache >= 0, 'dispatch order or prefix cache')
         need(self.context in ('segmented', 'contiguous'), 'context storage')
+        need(self.encoding_cache_bytes >= 0, 'encoding cache bound')
         need(self.capacity > 0 and self.max_batch > 0 and self.queue_limit > 0 and self.max_pending > 0
              and self.max_delay_us >= 0, 'runtime bounds')
 
@@ -129,6 +133,9 @@ class SwarmRuntime:
             gc.collect()
             gc.freeze()
         self.kernels = Kernels(tower, exact=config.exact, graph=config.graph)
+        self.encodings = None
+        if tower.evidence is not None and config.encoding_cache_bytes:
+            self.encodings = EncodingCache(lambda: tower.authority.generation, config.encoding_cache_bytes)
         store = SegmentPool if config.context == 'segmented' else ContextPool
         self.pool = store(tower, share=config.share_context)
         self.boundary = AuthorityBoundary(tower)
@@ -517,7 +524,11 @@ class SwarmRuntime:
                 q = k.project([op.data for op in ops])
                 return [q[i:i + 1].clone() for i in range(len(ops))]
             need(kind == 'hop' and len(ops) == 1, 'unknown operation')
-            ops[0].data.step()
+            if self.config.fused_hops:
+                with accelerated_hops(self.encodings):
+                    ops[0].data.step()
+            else:
+                ops[0].data.step()
             return [None]
         except Exception as exc:
             if len(ops) == 1:
@@ -642,7 +653,7 @@ class SwarmRuntime:
 
     def note(self) -> dict:
         return {'drones': len(self.drones), 'pending': self.pending, 'counters': dict(self.counters),
-                'context': self.pool.note()}
+                'context': self.pool.note(), 'encodings': None if self.encodings is None else self.encodings.note()}
 
 
 def measure_ownership(config, drones: int, pages: int, seed: int = 40001, *, identical: bool = True,

@@ -21,6 +21,7 @@ for cues that occur more than once; otherwise it is implied.
 """
 from __future__ import annotations
 
+import bisect
 import hashlib
 import weakref
 
@@ -265,6 +266,18 @@ class SegmentedCarrier(CorrectedCarrier):
                 parts.append(view[a:b])
             at += len(view)
         return torch.cat(parts) if parts else torch.empty((0, PAGE), dtype=torch.uint8)
+
+    def page_rows(self, logical: np.ndarray) -> np.ndarray:
+        """Page bytes ``[n, 32]`` of logical page ids (at most a few dozen at a time)."""
+        out = np.empty((len(logical), PAGE), np.uint8)
+        starts, arrays = self.starts, {}
+        for i, at in enumerate((logical + self.origin).tolist()):
+            block = bisect.bisect_right(starts, at) - 1
+            rows = arrays.get(block)
+            if rows is None:
+                rows = arrays[block] = self.blocks[block].pages.numpy()
+            out[i] = rows[at - starts[block]]
+        return out
 
     def gather(self, field: str, logical: np.ndarray) -> torch.Tensor:
         """Rows of ``pages`` or ``keys`` for logical page ids, in the order given."""
