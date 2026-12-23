@@ -429,6 +429,12 @@ def launch(cfg: dict, cache: Path) -> dict:
     return json.loads(proc.stdout.strip().splitlines()[-1])
 
 
+def same_sources(commit: str) -> bool:
+    """Whether ``src/`` is unchanged since ``commit`` (documentation and evidence commits do not matter)."""
+    proc = subprocess.run(['git', '-C', str(ROOT), 'diff', '--quiet', commit, '--', 'src'], capture_output=True)
+    return proc.returncode == 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--study', default=None, help='comma-separated study names')
@@ -470,7 +476,7 @@ def main(argv=None) -> int:
                   'git': head, 'steps': args.steps, 'seeds': list(SEEDS), 'runs': []}
         if target.is_file():                                # keep completed runs of an interrupted study
             previous = json.loads(target.read_text())
-            if previous['git'] == head and previous['steps'] == args.steps:
+            if previous['steps'] == args.steps and same_sources(previous['git']['commit']):
                 report['runs'] = [r for r in previous['runs'] if 'error' not in r]
                 report['pretraining'] = previous.get('pretraining')
         done_names = {r['config']['name'] for r in report['runs']}
