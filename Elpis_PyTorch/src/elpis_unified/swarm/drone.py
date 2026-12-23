@@ -101,6 +101,10 @@ class Recurrence:
         self.done = False
         self._candidates = None
 
+    @property
+    def retrieved(self) -> bool:
+        return self._candidates is not None
+
     @torch.no_grad()
     def step(self) -> bool:
         """One hop; returns True while further hops may follow."""

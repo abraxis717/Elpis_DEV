@@ -79,7 +79,7 @@ def interleaving(suite):
         runtime.step()
     light = [runtime.act(d) for d in ids[4:]]
     previous_bulk, violations, dispatches = False, 0, 0
-    bulk = ('retrieve', 'hop', 'ingest')
+    bulk = ('hop', 'ingest')
     while not all(r.done() for r in heavy + light):
         runtime._start()                                       # as step() does before choosing
         waiting = any(key[0] not in bulk and queue for key, queue in runtime._ready.items())
@@ -91,6 +91,22 @@ def interleaving(suite):
                 'direct requests overtake running recurrences')
     suite.check(violations == 0, 'no two bulk operations run back to back while interactive work waits',
                 violations=violations, dispatches=dispatches)
+
+    # interactive work that never stops arriving must not starve any recurrence or reorder them
+    heavy = [runtime.act(d, 'recurrent') for d in ids[:4]]
+    light = {d: runtime.act(d) for d in ids[4:]}
+    dispatches = 0
+    while not all(r.done() for r in heavy) and dispatches < 2000:
+        for d in ids[4:]:
+            if light[d].done():
+                light[d] = runtime.act(d)
+        runtime.step()
+        dispatches += 1
+    order = sorted(range(4), key=lambda i: heavy[i].finished if heavy[i].done() else float('inf'))
+    suite.check(all(r.done() for r in heavy) and order == [0, 1, 2, 3],
+                'under unending interactive load recurrences finish in the order they arrived',
+                order=order, done=[r.done() for r in heavy], dispatches=dispatches)
+    runtime.run(list(light.values()))
     runtime.close()
 
 

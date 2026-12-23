@@ -10,8 +10,13 @@ Every cell runs in its own process (the R10 commit from a temporary worktree):
                     split into queue wait and the rest, collector pauses recorded;
 * ``mixed``         direct requests while other drones run evidence recurrence continuously (head-of-line
                     blocking), and refined/adaptive mixes;
-* ``resident``      many resident drones with only some active each round;
+* ``resident``      many resident drones with only some active each round (1 to 1024 resident);
+* ``workload``      at half the R10 capacity: bursty arrivals, intermittent observations, unequal context
+                    lengths and drones created and retired during execution;
 * ``overload``      arrivals above capacity with short queues: refusals and bounded latency.
+
+Each open-loop cell splits the time spent inside ``step`` into kernel execution, publication (resuming the
+drones' programs) and the rest (selection and bookkeeping): the scheduling overhead per completed byte.
 """
 from __future__ import annotations
 
@@ -130,7 +135,7 @@ def arrivals(rate: float, n: int, seconds: float, rng: random.Random) -> list:
     return sorted(out)
 
 
-def drive(rt, ids, schedule: list, make) -> tuple:
+def drive(rt, ids, schedule: list, make, meter: dict | None = None) -> tuple:
     """Submit ``schedule`` (time, drone index) open loop and dispatch until done; ``make(rt, id, k)``
     returns a request or None. Returns (rows of (arrival, request), refusals, wall seconds)."""
     from elpis_unified.swarm.runtime import Backpressure
@@ -145,7 +150,11 @@ def drive(rt, ids, schedule: list, make) -> tuple:
                 rows.append((start + at, make(rt, ids[k], k)))
             except Backpressure:
                 refused += 1
-        if not rt.step() and i < len(schedule):
+        begin = time.perf_counter()
+        executed = rt.step()
+        if meter is not None:
+            meter['step'] = meter.get('step', 0.0) + time.perf_counter() - begin
+        if not executed and i < len(schedule):
             time.sleep(min(max(schedule[i][0] - (time.perf_counter() - start), 0.0), 5e-5))
     return rows, refused, time.perf_counter() - start
 
@@ -170,15 +179,104 @@ def outcome(rows, refused, wall, rt, deadline_us=DEADLINE_US) -> dict:
                         for k, v in batches.items()}}
 
 
+def overheads(rt, meter: dict, completed: int) -> dict:
+    """Per completed byte: kernel execution, publication and the remaining time inside ``step`` (µs)."""
+    if not completed or len(rt.batches) == rt.batches.maxlen:        # the log wrapped: not attributable
+        return {}
+    execute = sum(row[2] for row in rt.batches)
+    publish = sum(row[4] for row in rt.batches)
+    return {'execute_us_per_byte': round(execute / completed * 1e6, 1),
+            'publish_us_per_byte': round(publish / completed * 1e6, 1),
+            'scheduling_us_per_byte': round((meter.get('step', 0.0) - execute - publish) / completed * 1e6, 1)}
+
+
 def worker_open_loop(cfg: dict) -> dict:
     rt, ids = build(cfg)
     rng = random.Random(SEED)
     schedule = arrivals(cfg['rate'], len(ids), cfg.get('seconds', 6.0), rng)
     rt.batches.clear()
+    meter: dict = {}
     with GcClock() as clock:
-        rows, refused, wall = drive(rt, ids, schedule, lambda rt, d, k: rt.act(d))
+        rows, refused, wall = drive(rt, ids, schedule, lambda rt, d, k: rt.act(d), meter)
     out = outcome(rows, refused, wall, rt)
     out['collections'] = clock.note()
+    out['per_drone_bytes_per_second'] = round(out['throughput'] / len(ids), 2)
+    out['overhead'] = overheads(rt, meter, out['completed'])
+    out['peak_rss'] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
+    return out
+
+
+def bursts(rate: float, n: int, seconds: float, rng: random.Random, on: float = 0.05, off: float = 0.1) -> list:
+    """Poisson arrivals only during ``on`` seconds of every ``on + off``, at the same mean rate."""
+    period = on + off
+    squeezed = arrivals(rate * period / on, n, seconds * on / period, rng)
+    return [(int(t / on) * period + t % on, k) for t, k in squeezed]
+
+
+def worker_workload(cfg: dict) -> dict:
+    """One open-loop workload at a fixed rate (see the module documentation)."""
+    import torch
+    kind = cfg['kind']
+    torch.set_num_threads(cfg.get('threads', 4))
+    rt = make_runtime(cfg.get('options', {}), cfg.get('config', 'core'))
+    if hasattr(rt, 'warm_up'):
+        rt.warm_up()
+    n = cfg['n']
+    groups = (32, 128, 512) if kind == 'unequal' else (32,)
+    wanted = [specs(1, groups[i % len(groups)])[0] for i in range(n)]
+    ids = rt.create_many(wanted)
+    for _ in range(3):
+        rt.run([rt.act(d) for d in ids])
+    if kind == 'observations':
+        rt.run([rt.observe(d, bytes(range(32, 48))) for d in ids])
+    if cfg.get('settle') and hasattr(rt, 'settle'):
+        rt.settle()
+    rng, data = random.Random(SEED), random.Random(SEED + 1)
+    seconds = cfg.get('seconds', 6.0)
+    schedule = (bursts if kind == 'bursty' else arrivals)(cfg['rate'], n, seconds, rng)
+    observed, churn = [], {'created': 0, 'retired': 0, 'create_ms': []}
+    last: dict = {}
+    state = {'next': time.perf_counter() + 0.05, 'slot': 0}
+
+    def make(rt, d, k):
+        if kind == 'observations' and data.random() < 0.05:
+            request = rt.observe(d, bytes(data.randrange(32, 127) for _ in range(16)))
+            observed.append(request)
+            return request
+        if kind == 'churn' and time.perf_counter() >= state['next']:
+            state['next'] += 0.05
+            slot = state['slot'] = (state['slot'] + 7) % n
+            old = ids[slot]
+            if old in last and last[old].done():               # retire an idle drone, admit a new one
+                rt.retire(old)
+                begin = time.perf_counter()
+                ids[slot] = rt.create(**wanted[slot])
+                churn['create_ms'].append((time.perf_counter() - begin) * 1e3)
+                churn['retired'] += 1
+                churn['created'] += 1
+                if slot == k:
+                    d = ids[slot]
+        request = rt.act(d)
+        last[d] = request
+        return request
+    rt.batches.clear()
+    meter: dict = {}
+    with GcClock() as clock:
+        rows, refused, wall = drive(rt, ids, schedule, make, meter)
+    watched = set(map(id, observed))
+    out = outcome([(at, r) for at, r in rows if id(r) not in watched], refused, wall, rt)
+    if observed:
+        out['observations'] = outcome([(at, r) for at, r in rows if id(r) in watched], 0, wall, rt)
+        for key in ('batches', 'fairness_jain'):
+            out['observations'].pop(key)
+    if kind == 'churn':
+        times = sorted(churn.pop('create_ms'))
+        churn['create_p50_ms'] = round(times[len(times) // 2], 3) if times else None
+        out['churn'] = {**churn, 'resident_at_end': len(rt.drones)}
+    out['context_pages'] = list(groups)
+    out['collections'] = clock.note()
+    out['per_drone_bytes_per_second'] = round(out['throughput'] / n, 2)
+    out['overhead'] = overheads(rt, meter, out['completed'])
     out['peak_rss'] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
     return out
 
@@ -248,7 +346,7 @@ def worker_resident(cfg: dict) -> dict:
 
 
 WORKERS = {'capacity': worker_capacity, 'open_loop': worker_open_loop, 'mixed': worker_mixed,
-           'resident': worker_resident}
+           'resident': worker_resident, 'workload': worker_workload}
 
 
 def run(section: str, cfg: dict, tree: Path) -> dict:
@@ -302,8 +400,12 @@ def main(argv=None) -> int:
                         'p99_ms'), 'error': cell.get('error', '')[-200:]}), flush=True)
             report['mixed'] = []
             for route, config in (('recurrent', 'evidence'), ('refined', 'evidence'), ('adaptive', 'evidence')):
-                for name, (tree, extra) in (('r10', ('r10', {})), ('r11_unsplit', ('r11', {'options': {
-                        'split_hops': False}, 'settle': True})), ('r11', ('r11', {'settle': True}))):
+                variants_mixed = [('r10', ('r10', {})), ('r11_unsplit', ('r11', {'options': {
+                        'split_hops': False}, 'settle': True})), ('r11', ('r11', {'settle': True}))]
+                if route == 'recurrent':                # the interactive share is a latency/throughput choice
+                    variants_mixed += [(f'r11_share{k}', ('r11', {'options': {'interactive_per_bulk': k},
+                                                                  'settle': True})) for k in (1, 4)]
+                for name, (tree, extra) in variants_mixed:
                     cfg = {'n': 24, 'heavy': 8, 'route': route, 'config': config, 'threads': 4,
                            'rate': round(base * 0.2, 1), 'pages': 128, **extra}
                     cell = run('mixed', cfg, trees[tree])
@@ -311,9 +413,19 @@ def main(argv=None) -> int:
                     report['mixed'].append(cell)
                     print(json.dumps({'mixed': route, 'variant': name, 'light_p99_ms': cell.get('light', {}).get(
                         'latency', {}).get('p99_ms'), 'error': cell.get('error', '')[-200:]}), flush=True)
-            report['resident'] = [run('resident', {'n': resident, 'active': max(1, resident // div), 'threads': 4,
-                                                   'settle': True}, ROOT)
-                                  for resident in (16, 64, 128, 256) for div in (4, 2, 1)]
+            report['resident'] = [run('resident', {'n': resident, 'active': active, 'threads': 4, 'settle': True},
+                                      ROOT)
+                                  for resident in (1, 16, 64, 128, 256, 512, 1024)
+                                  for active in sorted({max(1, resident // 4), max(1, resident // 2), resident})]
+            report['workload'] = []
+            for kind in ('bursty', 'observations', 'unequal', 'churn'):
+                for name, (tree, extra) in (('r10', ('r10', {})), ('r11', ('r11', {'settle': True}))):
+                    cell = run('workload', {'kind': kind, 'n': n, 'threads': 4, 'rate': round(base * 0.5, 1),
+                                            **extra}, trees[tree])
+                    cell.update({'variant': name, 'kind': kind})
+                    report['workload'].append(cell)
+                    print(json.dumps({'workload': kind, 'variant': name, 'p99_ms': cell.get('latency', {}).get(
+                        'p99_ms'), 'error': cell.get('error', '')[-200:]}), flush=True)
             report['overload'] = []
             for name, (tree, extra) in variants.items():
                 options = dict(extra.get('options', {}), queue_limit=2, max_pending=128)

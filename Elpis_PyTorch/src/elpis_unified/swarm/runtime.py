@@ -13,12 +13,14 @@ its batch is full or its oldest operation has waited ``max_delay_us``).
 Keys are served in rotation (``order='rotate'``, the default), by the age of
 their oldest operation (``order='oldest'``) or by the earliest deadline of their
 head request (``order='deadline'``). Bulk operations (observation ingest and
-recurrence retrieval and interpretation) never run back to back while an
-interactive operation (decision, commit step, read) is ready, so direct requests
-are not queued behind all pending observations; bulk work still gets every other
-dispatch at least. A recurrence hop is two operations (``split_hops``), so an
-interactive operation waits for at most one of them. With a latency budget the
-batch size of each key adapts so that one dispatch stays near it.
+recurrence hops) never run back to back while an interactive operation
+(decision, commit step, read) is ready, so direct requests are not queued behind
+all pending observations; while interactive work waits, at most
+``interactive_per_bulk`` interactive dispatches go by before bulk work gets one.
+A recurrence hop is two operations (``split_hops``: retrieval, then
+interpretation, in one first-come queue), so an interactive operation waits for
+at most one of them. With a latency budget the batch size of a key adapts so that
+one dispatch stays near it, unless the key is backlogged.
 """
 from __future__ import annotations
 
@@ -42,8 +44,8 @@ from .ops import Kernels, all_finite, compact
 from .segmented import SegmentPool
 
 
-BULK = ('ingest', 'retrieve', 'hop')    # long, mostly unbatched operations
-SERIAL = ('retrieve', 'hop')            # one drone per dispatch
+BULK = ('ingest', 'hop')                # long, mostly unbatched operations
+SERIAL = ('hop',)                       # one drone per dispatch
 
 
 class Backpressure(RuntimeError):
@@ -57,6 +59,7 @@ class RuntimeConfig:
     policy: str = 'opportunistic'   # 'immediate' | 'opportunistic' | 'bounded'
     order: str = 'rotate'           # key order: 'rotate' | 'oldest' | 'deadline'
     split_hops: bool = True         # a recurrence hop is a retrieval and an interpretation operation
+    interactive_per_bulk: int = 2   # interactive dispatches between bulk ones while both are ready
     latency_budget_us: float = 0.0  # > 0: batch sizes adapt to keep one dispatch near this duration
     max_delay_us: float = 500.0     # 'bounded': longest a ready operation waits for company
     queue_limit: int = 64           # queued requests per drone
@@ -76,7 +79,7 @@ class RuntimeConfig:
         need(self.policy in ('immediate', 'opportunistic', 'bounded'), 'unknown dispatch policy')
         need(self.order in ('rotate', 'oldest', 'deadline') and self.prefix_cache >= 0,
              'dispatch order or prefix cache')
-        need(self.latency_budget_us >= 0, 'latency budget')
+        need(self.latency_budget_us >= 0 and self.interactive_per_bulk >= 1, 'latency budget or bulk share')
         need(self.context in ('segmented', 'contiguous'), 'context storage')
         need(self.encoding_cache_bytes >= 0, 'encoding cache bound')
         need(self.capacity > 0 and self.max_batch > 0 and self.queue_limit > 0 and self.max_pending > 0
@@ -153,7 +156,7 @@ class SwarmRuntime:
         self._next_id = 0
         self._ready: dict = {}                       # key -> deque of drone ids, oldest first
         self._rotation: collections.deque = collections.deque()
-        self._last_bulk = False
+        self._since_bulk = 0                         # interactive dispatches that passed over ready bulk work
         self._limits: dict = {}                      # key -> adaptive batch limit (latency budget)
         self._prefixes: collections.OrderedDict = collections.OrderedDict()
         self._startable: collections.deque = collections.deque()
@@ -475,9 +478,9 @@ class SwarmRuntime:
         bank.query = torch.tensor([list(s.recent)], dtype=torch.long)
         recurrence = Recurrence(self.tower.evidence, s._h, bank, hops, self.tower.hop_transform())
         while not recurrence.done:
-            if self.config.split_hops and not (yield Op(('retrieve',), recurrence)):
+            if self.config.split_hops and not (yield Op(('hop',), recurrence)):       # retrieval
                 break
-            yield Op(('hop',), recurrence)
+            yield Op(('hop',), recurrence)                                             # interpretation
         logits, finite = yield Op(('finish',), (s._h, recurrence.latent))
         return s.lean_prepare_recurrent(finite, recurrence.path), logits
 
@@ -542,7 +545,7 @@ class SwarmRuntime:
                 return [q[i:i + 1].clone() for i in range(len(ops))]
             need(kind in SERIAL and len(ops) == 1, 'unknown operation')
             recurrence = ops[0].data
-            if kind == 'retrieve':
+            if self.config.split_hops and not recurrence.retrieved:
                 return [recurrence.retrieve()]
             run = recurrence.interpret if self.config.split_hops else recurrence.step
             if self.config.fused_hops:
@@ -619,13 +622,17 @@ class SwarmRuntime:
                 deadline = drone.request.deadline
                 return (deadline is None, deadline or 0.0, drone.op.ready)
             keys.sort(key=head)
-        if self._last_bulk:
-            keys.sort(key=lambda k: k[0] in BULK)      # stable: interactive keys first, order kept
+        if any(k[0] in BULK for k in keys):
+            # interactive keys first until their share is used, then bulk first (stable: order kept)
+            owed = self._since_bulk >= config.interactive_per_bulk
+            keys.sort(key=lambda k: (k[0] in BULK) != owed)
         now = time.perf_counter()
         for key in keys:
             limit = 1 if config.policy == 'immediate' or key[0] in SERIAL else config.max_batch
             if limit > 1 and config.latency_budget_us:
-                limit = min(limit, self._limits.get(key, limit))
+                bounded = self._limits.get(key, limit)
+                if len(self._ready[key]) <= 2 * bounded:     # a backlog needs large batches to drain
+                    limit = min(limit, bounded)
             if config.policy == 'bounded' and len(self._ready[key]) < limit \
                     and (now - self.drones[self._ready[key][0]].op.ready) * 1e6 < config.max_delay_us:
                 continue                                 # this key waits for company
@@ -640,7 +647,8 @@ class SwarmRuntime:
             if selected is None:
                 return 0
             key, limit = selected
-            self._last_bulk = key[0] in BULK
+            passed_over = key[0] not in BULK and any(k[0] in BULK and q for k, q in self._ready.items())
+            self._since_bulk = self._since_bulk + 1 if passed_over else 0
             queue = self._ready[key]
             ids = [queue.popleft() for _ in range(min(limit, len(queue)))]
             self._rotation.remove(key)
