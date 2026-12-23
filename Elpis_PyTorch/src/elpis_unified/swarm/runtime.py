@@ -10,11 +10,15 @@ stay serialized; an exception fails only that request.
 Policies: ``immediate`` (one operation per dispatch), ``opportunistic`` (every
 ready operation of one key, the default), ``bounded`` (dispatch a key only when
 its batch is full or its oldest operation has waited ``max_delay_us``).
-Keys are served in rotation (``order='rotate'``, the default) or by the age of
-their oldest operation (``order='oldest'``). Bulk operations (observation ingest
-and recurrence hops) never run back to back while an interactive operation
-(decision, commit step, read) is ready, so direct requests are not queued behind
-all pending observations; bulk work still gets every other dispatch at least.
+Keys are served in rotation (``order='rotate'``, the default), by the age of
+their oldest operation (``order='oldest'``) or by the earliest deadline of their
+head request (``order='deadline'``). Bulk operations (observation ingest and
+recurrence retrieval and interpretation) never run back to back while an
+interactive operation (decision, commit step, read) is ready, so direct requests
+are not queued behind all pending observations; bulk work still gets every other
+dispatch at least. A recurrence hop is two operations (``split_hops``), so an
+interactive operation waits for at most one of them. With a latency budget the
+batch size of each key adapts so that one dispatch stays near it.
 """
 from __future__ import annotations
 
@@ -30,7 +34,7 @@ from elpis_ooda.runtime import need
 from ooda_dev.carrier import KEY_BYTES
 from ooda_dev.decode import DEFAULT_TAU
 
-from ..evidence import EncodingCache, accelerated_hops
+from ..evidence import ByteView, EncodingCache, accelerated_hops
 from ..session import POLICIES
 from .context import ContextPool
 from .drone import AuthorityBoundary, DroneSession, DroneView, Recurrence
@@ -38,7 +42,8 @@ from .ops import Kernels, all_finite
 from .segmented import SegmentPool
 
 
-BULK = ('ingest', 'hop')        # long, mostly unbatched operations
+BULK = ('ingest', 'retrieve', 'hop')    # long, mostly unbatched operations
+SERIAL = ('retrieve', 'hop')            # one drone per dispatch
 
 
 class Backpressure(RuntimeError):
@@ -50,7 +55,9 @@ class RuntimeConfig:
     capacity: int = 4096            # live drones
     max_batch: int = 256
     policy: str = 'opportunistic'   # 'immediate' | 'opportunistic' | 'bounded'
-    order: str = 'rotate'           # key order: 'rotate' | 'oldest'
+    order: str = 'rotate'           # key order: 'rotate' | 'oldest' | 'deadline'
+    split_hops: bool = True         # a recurrence hop is a retrieval and an interpretation operation
+    latency_budget_us: float = 0.0  # > 0: batch sizes adapt to keep one dispatch near this duration
     max_delay_us: float = 500.0     # 'bounded': longest a ready operation waits for company
     queue_limit: int = 64           # queued requests per drone
     max_pending: int = 65536        # queued requests in total
@@ -67,7 +74,9 @@ class RuntimeConfig:
 
     def __post_init__(self):
         need(self.policy in ('immediate', 'opportunistic', 'bounded'), 'unknown dispatch policy')
-        need(self.order in ('rotate', 'oldest') and self.prefix_cache >= 0, 'dispatch order or prefix cache')
+        need(self.order in ('rotate', 'oldest', 'deadline') and self.prefix_cache >= 0,
+             'dispatch order or prefix cache')
+        need(self.latency_budget_us >= 0, 'latency budget')
         need(self.context in ('segmented', 'contiguous'), 'context storage')
         need(self.encoding_cache_bytes >= 0, 'encoding cache bound')
         need(self.capacity > 0 and self.max_batch > 0 and self.queue_limit > 0 and self.max_pending > 0
@@ -77,12 +86,13 @@ class RuntimeConfig:
 class Request:
     """A submitted request; ``result()`` returns its value or raises its error."""
 
-    __slots__ = ('kind', 'drone', 'args', 'state', 'value', 'error', 'submitted', 'finished', 'waited')
+    __slots__ = ('kind', 'drone', 'args', 'state', 'value', 'error', 'submitted', 'finished', 'waited', 'deadline')
 
-    def __init__(self, kind, drone, args):
+    def __init__(self, kind, drone, args, deadline_us=None):
         self.kind, self.drone, self.args = kind, drone, args
         self.state, self.value, self.error = 'queued', None, None
         self.submitted, self.finished, self.waited = time.perf_counter(), None, 0.0
+        self.deadline = None if deadline_us is None else self.submitted + deadline_us * 1e-6
 
     def done(self) -> bool:
         return self.state in ('done', 'failed', 'cancelled')
@@ -144,6 +154,7 @@ class SwarmRuntime:
         self._ready: dict = {}                       # key -> deque of drone ids, oldest first
         self._rotation: collections.deque = collections.deque()
         self._last_bulk = False
+        self._limits: dict = {}                      # key -> adaptive batch limit (latency budget)
         self._prefixes: collections.OrderedDict = collections.OrderedDict()
         self._startable: collections.deque = collections.deque()
         self._lock = threading.RLock()
@@ -300,13 +311,13 @@ class SwarmRuntime:
         return drone
 
     # ------------------------------------------------------------- submission
-    def _submit(self, drone_id: int, kind: str, *args) -> Request:
+    def _submit(self, drone_id: int, kind: str, *args, deadline_us=None) -> Request:
         with self._lock:
             drone = self._drone(drone_id)
             if len(drone.queue) >= self.config.queue_limit or self.pending >= self.config.max_pending:
                 self.counters['backpressure'] += 1
                 raise Backpressure(f'queue full (drone {drone_id}: {len(drone.queue)}, total {self.pending})')
-            request = Request(kind, drone_id, args)
+            request = Request(kind, drone_id, args, deadline_us)
             drone.queue.append(request)
             self.pending += 1
             if drone.program is None and len(drone.queue) == 1 and not drone.suspended:
@@ -314,21 +325,21 @@ class SwarmRuntime:
             return request
 
     def propose(self, drone_id: int, policy: str = 'direct', *, prefix=None, cursor: int = 24,
-                tau: float = DEFAULT_TAU, hops=None) -> Request:
+                tau: float = DEFAULT_TAU, hops=None, deadline_us=None) -> Request:
         """``TowerSession.hypothesize``: the value is ``(ticket, logits, route)``."""
-        return self._submit(drone_id, 'propose', policy, prefix, cursor, tau, hops)
+        return self._submit(drone_id, 'propose', policy, prefix, cursor, tau, hops, deadline_us=deadline_us)
 
-    def commit(self, drone_id: int, ticket, byte: int) -> Request:
-        return self._submit(drone_id, 'commit', ticket, int(byte))
+    def commit(self, drone_id: int, ticket, byte: int, *, deadline_us=None) -> Request:
+        return self._submit(drone_id, 'commit', ticket, int(byte), deadline_us=deadline_us)
 
     def act(self, drone_id: int, policy: str = 'direct', *, byte=None, prefix=None, cursor: int = 24,
-            tau: float = DEFAULT_TAU, hops=None) -> Request:
+            tau: float = DEFAULT_TAU, hops=None, deadline_us=None) -> Request:
         """Propose and commit (``byte`` or the argmax): the value is ``(byte, logits, route)``."""
-        return self._submit(drone_id, 'act', policy, prefix, cursor, tau, hops, byte)
+        return self._submit(drone_id, 'act', policy, prefix, cursor, tau, hops, byte, deadline_us=deadline_us)
 
-    def observe(self, drone_id: int, data: bytes, *, resident: bool = True) -> Request:
+    def observe(self, drone_id: int, data: bytes, *, resident: bool = True, deadline_us=None) -> Request:
         """``TowerSession.observe_external``: the value is the number of resident pages added."""
-        return self._submit(drone_id, 'observe', data, resident)
+        return self._submit(drone_id, 'observe', data, resident, deadline_us=deadline_us)
 
     def discard(self, drone_id: int, ticket) -> Request:
         return self._submit(drone_id, 'discard', ticket)
@@ -464,6 +475,8 @@ class SwarmRuntime:
         bank.query = torch.tensor([list(s.recent)], dtype=torch.long)
         recurrence = Recurrence(self.tower.evidence, s._h, bank, hops, self.tower.hop_transform())
         while not recurrence.done:
+            if self.config.split_hops and not (yield Op(('retrieve',), recurrence)):
+                break
             yield Op(('hop',), recurrence)
         logits, finite = yield Op(('finish',), (s._h, recurrence.latent))
         return s.lean_prepare_recurrent(finite, recurrence.path), logits
@@ -523,12 +536,16 @@ class SwarmRuntime:
             if kind == 'project':
                 q = k.project([op.data for op in ops])
                 return [q[i:i + 1].clone() for i in range(len(ops))]
-            need(kind == 'hop' and len(ops) == 1, 'unknown operation')
+            need(kind in SERIAL and len(ops) == 1, 'unknown operation')
+            recurrence = ops[0].data
+            if kind == 'retrieve':
+                return [recurrence.retrieve()]
+            run = recurrence.interpret if self.config.split_hops else recurrence.step
             if self.config.fused_hops:
                 with accelerated_hops(self.encodings):
-                    ops[0].data.step()
+                    run()
             else:
-                ops[0].data.step()
+                run()
             return [None]
         except Exception as exc:
             if len(ops) == 1:
@@ -537,9 +554,9 @@ class SwarmRuntime:
             return [self._execute(key, [op])[0] for op in ops]
 
     def _enqueue(self, drone, op) -> None:
-        # a recurrence's next hop goes to the head of its (unbatched) queue: recurrences
+        # a recurrence's next operation goes to the head of its (unbatched) queue: recurrences
         # then finish first-come-first-served while the other keys keep rotating
-        continuing = op.key[0] == 'hop' and drone.op is not None and drone.op is not op and drone.op.key == op.key
+        continuing = op.key[0] in SERIAL and drone.op is not None and drone.op is not op and drone.op.data is op.data
         drone.op = op
         op.ready = time.perf_counter()
         queue = self._ready.get(op.key)
@@ -569,6 +586,8 @@ class SwarmRuntime:
         request.state, request.value, request.error = state, value, error
         request.finished = time.perf_counter()
         self.counters[state] += 1
+        if request.deadline is not None and request.finished > request.deadline:
+            self.counters['deadline_missed'] += 1
         drone.program = drone.request = drone.op = None
         if drone.queue and not drone.suspended:
             self._startable.append(drone.id)
@@ -590,11 +609,19 @@ class SwarmRuntime:
         keys = [k for k in self._rotation if self._ready[k]]
         if config.order == 'oldest':
             keys.sort(key=lambda k: self.drones[self._ready[k][0]].op.ready)
+        elif config.order == 'deadline':                      # earliest head deadline first; none last
+            def head(k):
+                drone = self.drones[self._ready[k][0]]
+                deadline = drone.request.deadline
+                return (deadline is None, deadline or 0.0, drone.op.ready)
+            keys.sort(key=head)
         if self._last_bulk:
             keys.sort(key=lambda k: k[0] in BULK)      # stable: interactive keys first, order kept
         now = time.perf_counter()
         for key in keys:
-            limit = 1 if config.policy == 'immediate' or key[0] == 'hop' else config.max_batch
+            limit = 1 if config.policy == 'immediate' or key[0] in SERIAL else config.max_batch
+            if limit > 1 and config.latency_budget_us:
+                limit = min(limit, self._limits.get(key, limit))
             if config.policy == 'bounded' and len(self._ready[key]) < limit \
                     and (now - self.drones[self._ready[key][0]].op.ready) * 1e6 < config.max_delay_us:
                 continue                                 # this key waits for company
@@ -623,12 +650,23 @@ class SwarmRuntime:
             waits = [started - op.ready for op in ops]
             results = self._execute(key, ops)
             executed = time.perf_counter()
+            if self.config.latency_budget_us and key[0] not in SERIAL:
+                self._adapt(key, len(ops), (executed - started) * 1e6)
             for drone, result, wait in zip(drones, results, waits):
                 drone.request.waited += wait
                 self._resume(drone, result)
             self.batches.append((key[0], len(ops), executed - started, sum(waits) / len(waits),
                                  time.perf_counter() - executed))
             return len(ops)
+
+    def _adapt(self, key, size: int, spent_us: float) -> None:
+        """Scale a key's batch limit down when a dispatch overruns the budget, up when a full batch
+        uses less than half of it."""
+        budget, limit = self.config.latency_budget_us, self._limits.get(key, self.config.max_batch)
+        if spent_us > budget and size > 1:
+            self._limits[key] = max(1, int(size * budget / spent_us))
+        elif spent_us < budget / 2 and size >= limit:
+            self._limits[key] = min(self.config.max_batch, 2 * limit)
 
     def busy(self) -> bool:
         with self._lock:
@@ -645,6 +683,31 @@ class SwarmRuntime:
                     need(requests is None, 'requests cannot progress (suspended drone?)')
                     return
                 self.step()
+
+    def warm_up(self) -> None:
+        """Run the one-time calibrations for the current thread count now instead of on first use."""
+        with self._lock:
+            device = torch.device(self.tower.device)
+            threads = torch.get_num_threads() if device.type == 'cpu' else 1
+            if self.encodings is not None:
+                refiner = self.tower.evidence
+                view = ByteView(self.tower.core.backbone.embed.weight, refiner.special)
+                self.encodings.exact_sizes(refiner.interpretation, view, threads, device)
+            if self.config.context == 'segmented' and self.tower.evidence is not None:
+                self.pool.product.mode(threads, device)
+
+    def settle(self) -> None:
+        """Move every object alive now out of the cyclic collector's sight (call after creating drones), so
+        later collections scan only what execution allocates. Retired drones are still reclaimed by
+        reference counting."""
+        with self._lock:
+            gc.collect()
+            gc.freeze()
+
+    def synchronize(self) -> None:
+        """Tally deferred expert accounting (between requests, off the byte path)."""
+        if self.tower.experts is not None:
+            self.tower.experts.flush()
 
     def close(self) -> None:
         with self._lock:

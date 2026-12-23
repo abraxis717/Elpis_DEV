@@ -506,4 +506,6 @@ class SegmentedEvidence(ResidentEvidence):
         for held in (*self.segments, *self.groups):
             held.owners -= 1
         self.segments, self.groups = [], []
-        self.provider = self.carrier = None
+        # break the back-references (index and provider to the evidence, pages view to the carrier), so
+        # reference counting reclaims everything at once
+        self.provider = self.carrier = self.index = self.pages = None

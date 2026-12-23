@@ -99,10 +99,16 @@ class Recurrence:
         self.visited: list = []
         self.seed = None
         self.done = False
+        self._candidates = None
 
     @torch.no_grad()
     def step(self) -> bool:
         """One hop; returns True while further hops may follow."""
+        return self.retrieve() and self.interpret()
+
+    @torch.no_grad()
+    def retrieve(self) -> bool:
+        """The hop's address proposal and candidate read; False when no candidate is left."""
         provider = self.bank.provider
         latent = getattr(provider, 'latent_aware', False)
         c = (provider(self.seed, tuple(self.visited), self.z, self.address) if latent
@@ -113,9 +119,17 @@ class Recurrence:
         if not c.starts.numel():
             self.done = True
             return False
+        self._candidates = c, provider.prior if latent else None
+        return True
+
+    @torch.no_grad()
+    def interpret(self) -> bool:
+        """The hop over the retrieved candidates."""
+        c, prior = self._candidates
+        self._candidates = None
         with hop_transform(self.transform):
             self.z, self.address, pick, _ = self.model._hop(self.z, self.address, self.bank.view, c, self.position,
-                                                            False, provider.prior if latent else None)
+                                                            False, prior)
         self.visited.append(int(c.starts[pick]))
         self.seed = c.tokens[pick, OVERLAP:].detach().cpu()
         self.done = len(self.visited) >= self.hops
