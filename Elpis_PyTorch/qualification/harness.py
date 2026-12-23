@@ -41,7 +41,9 @@ def git_head() -> dict:
                                   timeout=30).stdout.strip()
         except OSError:
             return ""
-    return {"commit": run("rev-parse", "HEAD"), "dirty": bool(run("status", "--porcelain", "--", "."))}
+    # dirty = the sources differ from the commit; receipts written by the run itself do not count
+    return {"commit": run("rev-parse", "HEAD"),
+            "dirty": bool(run("status", "--porcelain", "--", ".", ":(exclude)evidence"))}
 
 
 def environment() -> dict:

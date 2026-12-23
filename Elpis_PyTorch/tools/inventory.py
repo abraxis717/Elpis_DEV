@@ -2,6 +2,7 @@
 """Write the parameter ownership inventory of a tower configuration.
 
     python tools/inventory.py --full --out evidence/R2/parameter_inventory_full.json
+    python tools/inventory.py --full --experts --out evidence/R9/parameter_inventory_full_experts.json
 """
 from __future__ import annotations
 
@@ -13,12 +14,14 @@ from pathlib import Path
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--full', action='store_true', help='enable every optional component')
+    parser.add_argument('--experts', action='store_true', help='add the shared expert substrate at every site')
     parser.add_argument('--out')
     args = parser.parse_args()
-    from elpis_unified.config import TowerConfig
+    from elpis_unified.config import EXPERT_SITES, ExpertConfig, TowerConfig
     from elpis_unified.inventory import parameter_inventory
     from elpis_unified.tower import UnifiedTower
-    tower = UnifiedTower(TowerConfig.full() if args.full else TowerConfig())
+    extra = {'experts': ExpertConfig(sites=EXPERT_SITES)} if args.experts else {}
+    tower = UnifiedTower(TowerConfig.full(**extra) if args.full else TowerConfig(**extra))
     report = parameter_inventory(tower)
     text = json.dumps(report, indent=1) + '\n'
     if args.out:
