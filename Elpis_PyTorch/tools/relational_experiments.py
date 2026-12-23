@@ -466,12 +466,12 @@ def main(argv=None) -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     head = git_head()
-    for name in args.study.split(','):
+    reports, queue, started = {}, [], time.perf_counter()
+    for name in args.study.split(','):                # one pool for every requested study
         configs = table[name]
         if args.only:
             configs = [c for c in configs if any(c['name'].startswith(p) for p in args.only.split(','))]
         target = out / f'{name}.json'
-        started = time.perf_counter()
         report = {'schema': 'elpis-relational-study/1', 'study': name, 'environment': environment(),
                   'git': head, 'steps': args.steps, 'seeds': list(SEEDS), 'runs': []}
         if target.is_file():                                # keep completed runs of an interrupted study
@@ -480,24 +480,34 @@ def main(argv=None) -> int:
                 report['runs'] = [r for r in previous['runs'] if 'error' not in r]
                 report['pretraining'] = previous.get('pretraining')
         done_names = {r['config']['name'] for r in report['runs']}
-        todo = [c for c in configs if c['name'] not in done_names]
-        if any(c['condition'] == 'pretrained' for c in todo):
-            report['pretraining'] = pretrain_cache(cache, SEEDS, args.workers)
-        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-            futures = {pool.submit(launch, cfg, cache): cfg for cfg in todo}
-            for done, future in enumerate(concurrent.futures.as_completed(futures), 1):
-                result = future.result()
-                report['runs'].append(result)
-                report['runs'].sort(key=lambda r: r['config']['name'])
-                target.write_text(json.dumps(report, indent=1) + '\n')
-                pooled_ = result.get('held_out_pooled', {})
-                print(json.dumps({'done': f'{done}/{len(todo)}', 'name': result['config']['name'],
-                                  'seconds': result.get('seconds'),
-                                  'accuracy': {k: v['accuracy'] for k, v in pooled_.items()},
-                                  'error': result.get('error', '')[-500:]}), flush=True)
+        reports[name] = (target, report)
+        queue += [(name, c) for c in configs if c['name'] not in done_names]
+    if any(c['condition'] == 'pretrained' for _, c in queue):
+        pretraining = pretrain_cache(cache, SEEDS, args.workers)
+        for name, (target, report) in reports.items():
+            if any(n == name and c['condition'] == 'pretrained' for n, c in queue):
+                report['pretraining'] = pretraining
+
+    def save(name):
+        target, report = reports[name]
+        report['runs'].sort(key=lambda r: r['config']['name'])
         report['seconds'] = round(time.perf_counter() - started, 1)
         target.write_text(json.dumps(report, indent=1) + '\n')
-        print(f'{name}: {len(configs)} runs in {report["seconds"]}s -> {target}', flush=True)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+        futures = {pool.submit(launch, cfg, cache): name for name, cfg in queue}
+        for done, future in enumerate(concurrent.futures.as_completed(futures), 1):
+            name, result = futures[future], future.result()
+            reports[name][1]['runs'].append(result)
+            save(name)
+            pooled_ = result.get('held_out_pooled', {})
+            print(json.dumps({'done': f'{done}/{len(queue)}', 'study': name, 'name': result['config']['name'],
+                              'seconds': result.get('seconds'),
+                              'accuracy': {k: v['accuracy'] for k, v in pooled_.items()},
+                              'error': result.get('error', '')[-500:]}), flush=True)
+    for name in reports:
+        save(name)
+        print(f'{name}: {len(reports[name][1]["runs"])} runs -> {reports[name][0]}', flush=True)
     return 0
 
 
