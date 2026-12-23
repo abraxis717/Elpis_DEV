@@ -169,6 +169,31 @@ class SwarmDrones:
 
 
 # ----------------------------------------------------------------- comparisons
+class Conservation:
+    """Error figures over every action compared in exact mode (expected to stay at zero)."""
+
+    def __init__(self):
+        self.actions = self.top1 = 0
+        self.abs = self.rel = self.kl = self.state = 0.0
+
+    def logits(self, expected: torch.Tensor, got: torch.Tensor) -> None:
+        self.actions += 1
+        self.top1 += int(expected.argmax() == got.argmax())
+        difference = float((expected - got).abs().max())
+        self.abs = max(self.abs, difference)
+        self.rel = max(self.rel, difference / max(float(expected.abs().max()), 1e-12))
+        p, q = expected.double().log_softmax(-1), got.double().log_softmax(-1)
+        self.kl = max(self.kl, float((p.exp() * (p - q)).sum(-1).max()))
+
+    def note(self) -> dict:
+        return {'compared_actions': self.actions, 'top1_agreement': self.top1 / max(self.actions, 1),
+                'max_abs_logit_error': self.abs, 'max_relative_logit_error': self.rel,
+                'max_kl_divergence': self.kl, 'max_recurrent_state_error': self.state}
+
+
+EXACT = Conservation()
+
+
 def compare_logs(expected: list, got: list) -> str | None:
     if len(expected) != len(got):
         return f'{len(got)} events, expected {len(expected)}'
@@ -181,6 +206,7 @@ def compare_logs(expected: list, got: list) -> str | None:
             continue
         if a[1] != b[1] or a[2] != b[2] or a[4] != b[4]:
             return f'event {i}: byte/route/path {b[1], b[2], b[4]} expected {a[1], a[2], a[4]}'
+        EXACT.logits(a[3], b[3])
         if not torch.equal(a[3], b[3]):
             return f'event {i}: logits differ by {float((a[3] - b[3]).abs().max()):.3e}'
     return None
@@ -194,6 +220,8 @@ def same_state(reference, session) -> str | None:
     if history_a is not None:
         tensors.append(('history', history_a, history_b))
     for name, x, y in tensors:
+        if x.is_floating_point():
+            EXACT.state = max(EXACT.state, float((x - y).abs().max()))
         if not torch.equal(x, y):
             return f'{name} differs'
     if (a.position, bytes(a.recent)) != (b.position, bytes(b.recent)):
@@ -374,6 +402,52 @@ def lazy_evidence(suite):
                     problems=problems)
         runtime.retire(ident)
         reference.retire()
+
+
+def queued(suite, config, *, drones: int = 8, steps: int = 30):
+    """Every drone's whole script (mixed routes and observations) is queued up front, so the
+    scheduler alone decides the interleaving; each drone still equals its reference."""
+    from elpis_unified.swarm.runtime import RuntimeConfig
+    specs = build_specs(drones, temporal=False)
+    scripts = [[op for op in make_script(i, steps, temporal=False, observe_every=4, evict=False) if op[0] != 'seal']
+               for i in range(drones)]
+    expected = []
+    for i in range(drones):
+        reference = Reference(config, specs[i][0], specs[i][1])
+        reference.run(scripts[i])
+        expected.append(reference)
+    for order in ('rotate', 'oldest'):
+        swarm = SwarmDrones(frozen(config), specs, config=RuntimeConfig(order=order, queue_limit=4 * steps))
+        requests = []
+        for i, script in enumerate(scripts):
+            entries = []
+            for op in script:
+                if op[0] == 'observe':
+                    entries.append(('observe', swarm.runtime.observe(swarm.ids[i], op[1], resident=op[2])))
+                    continue
+                _, policy, page, byte = op
+                if policy == 'recurrent' and swarm.runtime.tower.evidence is None:
+                    policy = 'direct'
+                kwargs = {'prefix': specs[i][0][page, :24]} if policy in ('refined', 'adaptive') else {}
+                entries.append(('act', swarm.runtime.act(swarm.ids[i], policy, **kwargs)))
+            requests.append(entries)
+        swarm.runtime.run([r for entries in requests for _, r in entries])
+        problems = []
+        for i, entries in enumerate(requests):
+            log = [('observe', r.result()) if kind == 'observe' else ('act', *r.result()[0:1], r.result()[2],
+                                                                        r.result()[1]) for kind, r in entries]
+            wanted = [e if e[0] == 'observe' else e[:4] for e in expected[i].log]
+            for k, (a, b) in enumerate(zip(wanted, log)):
+                if a[0] == 'act':
+                    EXACT.logits(a[3], b[3])
+                if a[:3] != b[:3] or (a[0] == 'act' and not torch.equal(a[3], b[3])):
+                    problems.append(f'drone {i} event {k}')
+                    break
+            difference = same_state(expected[i].session, swarm.session(i))
+            if difference or len(log) != len(wanted):
+                problems.append(f'drone {i}: {difference}')
+        suite.check(not problems, f'queued/{order}: {drones} drones with queued mixed scripts equal their references',
+                    problems=problems[:4])
 
 
 # ----------------------------------------------------------------- sections
@@ -635,6 +709,8 @@ def utility(suite):
             results[runner] = predictions
         correct = {k: sum(int(p == y) for p, y, *_ in v) for k, v in results.items()}
         total = sum(len(_assay_positions(task, batch, row)) for row in range(len(batch.x)))
+        for a, b in zip(results['reference'], results['swarm']):
+            EXACT.logits(a[2], b[2])
         same = all(a[0] == b[0] and torch.equal(a[2], b[2]) for a, b in zip(results['reference'], results['swarm']))
         suite.check(same and len(results['reference']) == len(results['swarm']),
                     f'{task} assay: swarm predictions and logits equal the reference session', scored=total)
@@ -736,6 +812,17 @@ def exactness_kernels(suite):
                 if lexical:
                     same = same and torch.equal(s.history, a[3][i:i + 1])
                 worst += not same
+            chunked = 0
+            if n in (2, 17):
+                for length in (2, 5, 33, 70):
+                    chunk = torch.randint(0, 256, (n, length), generator=g).tolist()
+                    c = traced.advance(cells, tails, histories, chunk, signals)
+                    for i in range(n):
+                        d = traced.advance([cells[i]], [tails[i]], None if histories is None else [histories[i]],
+                                           [chunk[i]], [signals[i]])
+                        chunked += not all(torch.equal(x[i:i + 1], y) for x, y in zip(c[:3], d[:3]))
+                suite.check(chunked == 0, f'{name} N={n}: chunked ingestion equals each drone run alone',
+                            rows_wrong=chunked)
             batched = traced.decide([a[0][i:i + 1] for i in range(n)], 'one')[0]
             with torch.no_grad():
                 singles = torch.cat([tower.decision(a[0][i:i + 1], 'one', None, allow_plan=False) for i in range(n)])
@@ -748,6 +835,7 @@ def main() -> int:
     torch.manual_seed(SEED)
     exactness_kernels(suite)
     conservation(suite)
+    queued(suite, configs()['full'])
     inexact_modes(suite)
     switches(suite)
     lazy_evidence(suite)
@@ -757,6 +845,9 @@ def main() -> int:
     lifecycle(suite)
     temporal_nonblocking(suite)
     utility(suite)
+    suite.metric('exact_conservation', EXACT.note())
+    suite.check(EXACT.actions > 0 and EXACT.abs == 0.0 and EXACT.state == 0.0 and EXACT.top1 == EXACT.actions,
+                'every compared exact-mode action: zero logit and state error, identical top-1', **EXACT.note())
     suite.block('cuda_execution', 'no CUDA device: the swarm runtime is unqualified on GPU')
     return suite.finish()
 

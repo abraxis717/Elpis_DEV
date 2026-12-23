@@ -13,7 +13,10 @@ the orient expert after it in their canonical eager form, in the order of
 ``UnifiedTower.encode_bytes``. The decision is traced too (``Core.decision``)
 while no expert is active. Each graph exists for a single row (traced as is) and
 for batches (traced under ``RowExact``), retraced after a weight transition.
-Longer chunks and ``graph='eager'`` run the canonical code.
+Longer chunks and ``graph='eager'`` run the canonical code. A chunk of several
+bytes is not row-exact when batched (its conv outputs reach ``linear``
+transposed, which no batched product reproduces), so in exact mode each row's
+chunk runs alone.
 
 ``graph='compiled'`` (opt-in, ``exact=False`` only) runs ``torch.compile``
 graphs of the same two functions: about twice as fast, equal only to float32
@@ -49,7 +52,7 @@ class Kernels:
         self._traced = None
         self.compilations = 0
         if exact:
-            check = self_check(tower.dtype)
+            check = self_check(tower.dtype, str(tower.device))
             need(check['ok'], f'row-exact batching is not exact on this host: {check["failures"]}')
 
     def mode(self, rows: int):
@@ -212,6 +215,12 @@ class Kernels:
         Returns ``(h, cells, tails, history, finite per row, protected per row)``."""
         self._guard()
         n = len(data)
+        if self.exact and n > 1 and len(data[0]) > 1:           # chunks: one drone at a time (see above)
+            parts = [self.advance([cells[i]], [tails[i]], None if histories is None else [histories[i]],
+                                  [data[i]], [signals[i]]) for i in range(n)]
+            h, new_cells, new_tails, history = (None if part[0] is None else torch.cat(part)
+                                                for part in zip(*(p[:4] for p in parts)))
+            return h, new_cells, new_tails, history, [p[4][0] for p in parts], [p[5][0] for p in parts]
         old = torch.cat(cells) if n > 1 else cells[0]
         tail = torch.cat(tails) if n > 1 else tails[0]
         history = None if histories is None else (torch.cat(histories) if n > 1 else histories[0])

@@ -10,9 +10,11 @@ stay serialized; an exception fails only that request.
 Policies: ``immediate`` (one operation per dispatch), ``opportunistic`` (every
 ready operation of one key, the default), ``bounded`` (dispatch a key only when
 its batch is full or its oldest operation has waited ``max_delay_us``).
-Keys are served in rotation (``order='rotate'``, the default), so cheap batched
-operations are not queued behind expensive single ones, or strictly by the age
-of their oldest operation (``order='oldest'``); neither order starves a key.
+Keys are served in rotation (``order='rotate'``, the default) or by the age of
+their oldest operation (``order='oldest'``). Bulk operations (observation ingest
+and recurrence hops) never run back to back while an interactive operation
+(decision, commit step, read) is ready, so direct requests are not queued behind
+all pending observations; bulk work still gets every other dispatch at least.
 """
 from __future__ import annotations
 
@@ -32,6 +34,9 @@ from ..session import POLICIES
 from .context import ContextPool, SharedCarrier
 from .drone import AuthorityBoundary, DroneSession, DroneView, Recurrence
 from .ops import Kernels, all_finite
+
+
+BULK = ('ingest', 'hop')        # long, mostly unbatched operations
 
 
 class Backpressure(RuntimeError):
@@ -126,6 +131,7 @@ class SwarmRuntime:
         self._next_id = 0
         self._ready: dict = {}                       # key -> deque of drone ids, oldest first
         self._rotation: collections.deque = collections.deque()
+        self._last_bulk = False
         self._prefixes: collections.OrderedDict = collections.OrderedDict()
         self._startable: collections.deque = collections.deque()
         self._lock = threading.RLock()
@@ -553,6 +559,8 @@ class SwarmRuntime:
         keys = [k for k in self._rotation if self._ready[k]]
         if config.order == 'oldest':
             keys.sort(key=lambda k: self.drones[self._ready[k][0]].op.ready)
+        if self._last_bulk:
+            keys.sort(key=lambda k: k[0] in BULK)      # stable: interactive keys first, order kept
         now = time.perf_counter()
         for key in keys:
             limit = 1 if config.policy == 'immediate' or key[0] == 'hop' else config.max_batch
@@ -570,6 +578,7 @@ class SwarmRuntime:
             if selected is None:
                 return 0
             key, limit = selected
+            self._last_bulk = key[0] in BULK
             queue = self._ready[key]
             ids = [queue.popleft() for _ in range(min(limit, len(queue)))]
             self._rotation.remove(key)

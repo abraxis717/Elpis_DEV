@@ -95,10 +95,10 @@ class RowExact(TorchFunctionMode):
 
 
 @functools.lru_cache(maxsize=2)
-def self_check(dtype: torch.dtype = torch.float32) -> dict:
+def self_check(dtype: torch.dtype = torch.float32, device: str = 'cpu') -> dict:
     """Batched-in-mode against per-item results for every operator class the kernels rely on."""
     g = torch.Generator().manual_seed(1)
-    rand = lambda *s: torch.randn(*s, generator=g, dtype=dtype)                        # noqa: E731
+    rand = lambda *s: torch.randn(*s, generator=g, dtype=dtype).to(device)             # noqa: E731
     failures = []
 
     def same(name, fn, x):
@@ -118,7 +118,7 @@ def self_check(dtype: torch.dtype = torch.float32) -> dict:
         for width in (1, 4, 7, 8, 9, 15, 16, 17, 31, 32, 33, 48, 64, 96, 100, 256):
             for n in (2, 5, 33):
                 same(f'{op.__name__} width={width} n={n}', op, rand(n, 1, width))
-    conv = torch.nn.Conv1d(16, 16, 4, groups=16, bias=False).to(dtype)
+    conv = torch.nn.Conv1d(16, 16, 4, groups=16, bias=False).to(device=device, dtype=dtype)
     same('depthwise conv1d', conv, rand(9, 16, 8))
     state, key = rand(9, 4, 32, 32), rand(9, 4, 1, 32)
     with RowExact():

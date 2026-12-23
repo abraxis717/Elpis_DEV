@@ -11,6 +11,12 @@ reclaimed as soon as no drone references them.
 Content is encoded by the canonical code with the batch shape one drone would use
 (a whole admission or a whole appended chunk), so shared representations equal
 private ones bit for bit. Keys include the weight generation.
+
+Device contract: context bytes (pages) and the address directories (cues, order,
+pending lists, page ids used for indexing, the trigram index) stay on the host,
+as the predecessor's byte archives do; everything derived from the weights (page
+keys, byte-code table, address table and bank) lives on the model device. Each
+admission or appended chunk is uploaded once, to be encoded.
 """
 from __future__ import annotations
 
@@ -136,8 +142,9 @@ class ContextPool:
                 self.hits += 1
             return entry
 
-    def codes(self, harp, device) -> torch.Tensor:
+    def codes(self, harp) -> torch.Tensor:
         """The byte-code table, identical for every context (``ResidentCarrier._rebuild_byte_table``)."""
+        device = harp.embed.weight.device
         return self._table('codes', lambda: harp.code_proj(harp.embed(torch.arange(256, device=device))).tanh())
 
     def address_table(self, refiner, byte_weight) -> torch.Tensor:
@@ -154,11 +161,11 @@ class ContextPool:
                     table = self._tables[key] = build()
             return table
 
-    def ids(self, count: int) -> torch.Tensor:
-        """Absolute page addresses ``0, 32, ...`` (one shared, growing tensor)."""
+    def ids(self, count: int, device) -> torch.Tensor:
+        """Absolute page addresses ``0, 32, ...`` on the bank's device (one shared, growing tensor)."""
         with self._lock:
-            if count > len(self._ids):
-                self._ids = torch.arange(max(2 * count, 1024), dtype=torch.long) * PAGE
+            if count > len(self._ids) or self._ids.device != device:
+                self._ids = torch.arange(max(2 * count, 1024), dtype=torch.long, device=device) * PAGE
             return self._ids[:count]
 
     # ------------------------------------------------------------- carrier content
@@ -166,14 +173,14 @@ class ContextPool:
         def build():
             p = pages.clone()
             cues, order = carrier.cue(p).sort()
-            keys = carrier._encode_keys(harp, p, harp.embed.weight.dtype)
+            keys = carrier._encode_keys(harp, p.to(harp.embed.weight.device), harp.embed.weight.dtype)
             return Content(key, p, keys, Rows.wrap(p), Rows.wrap(keys), cues, order)
         key = digest(b'admit', self._weights(), pages)
         return self._lookup(self._contexts, key, build)
 
     def appended(self, carrier, harp, base: Content | None, pages_view, keys_view, new: torch.Tensor) -> Content:
         chunk = self._lookup(self._chunks, digest(b'keys', self._weights(), new),
-                             lambda: Chunk(carrier._encode_keys(harp, new, keys_view.dtype)))
+                             lambda: Chunk(carrier._encode_keys(harp, new.to(keys_view.device), keys_view.dtype)))
         base_key = base.key if base is not None else digest(b'private', self._weights(), pages_view)
 
         def build():
@@ -237,7 +244,7 @@ class SharedCarrier(ResidentCarrier):
             raise CarrierError('weight change during admission')
         self.content = content
         self.pages, self.keys, self.cues, self.order = content.pages, content.keys, content.cues, content.order
-        self.codes = self.pool.codes(harp, content.pages.device)
+        self.codes = self.pool.codes(harp)
         self._tail = bytearray()
         self._pending_cues, self._pending_pages = [], []
         self._stamp = stamp
@@ -298,7 +305,8 @@ class SharedEvidence(ResidentEvidence):
         provider.query, provider.read, provider.lexical = self._query, self._read, self._lexical
         provider.read_many = self._read_many
         provider.origin, provider.pinned_end, provider.end = 0, 0, pages.numel()
-        provider.table, provider.bank, provider.ids = table, content.bank, pool.ids(len(content.bank))
+        provider.table, provider.bank = table, content.bank
+        provider.ids = pool.ids(len(content.bank), content.bank.device)
         provider.builds, provider.calls = 1, 0
         provider.stamp = provider._stamp()
         self.provider = provider
@@ -320,7 +328,7 @@ class SharedEvidence(ResidentEvidence):
             self.content, self.index = content, content.index
             provider = self.provider
             provider.bank = content.bank
-            provider.ids = self.pool.ids(len(content.bank))
+            provider.ids = self.pool.ids(len(content.bank), content.bank.device)
             provider.end += new.numel()
             provider.stamp = provider._stamp()
             self.count = len(pages)
