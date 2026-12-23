@@ -8,6 +8,7 @@ is absent is reported as not executed, never filled in.
 """
 from __future__ import annotations
 
+import argparse
 import collections
 import hashlib
 import json
@@ -380,7 +381,13 @@ def results_md(table, gates, summaries, selected, methods, credit_gates, causal_
     return '\n'.join(out) + '\n'
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    global R12, RUNS
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--evidence', default=str(R12), help='the evidence/R12 directory to read and write')
+    args = parser.parse_args(argv)
+    R12 = Path(args.evidence)
+    RUNS = R12 / 'runs'
     gates = json.loads((R12 / 'predeclared_gates.json').read_text())
     thresholds = gates['meaningful_accuracy']
     gates['economy_tolerance'] = 0.02
