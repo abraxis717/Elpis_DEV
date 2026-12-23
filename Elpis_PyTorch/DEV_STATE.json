@@ -6,7 +6,7 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "NONE (delivered; R6 on HOLD)",
+ "active_phase": "NONE (R10 delivered; R6 on HOLD)",
  "completed_phases": [
   "R0",
   "R1",
@@ -17,7 +17,8 @@
   "R6",
   "R7",
   "R8",
-  "R9"
+  "R9",
+  "R10"
  ],
  "phase_status": {
   "R0": "PASS",
@@ -29,9 +30,10 @@
   "R6": "HOLD",
   "R7": "PASS",
   "R8": "PASS",
-  "R9": "PASS"
+  "R9": "PASS",
+  "R10": "PARTIAL"
  },
- "latest_implementation_commit": "171fdfd6a5fe37b61d6d74735b78acdb091c9005",
+ "latest_implementation_commit": "3ab30cd21c88a4a082a001243ad82834ae0b0996",
  "components": {
   "HARP": "SESSION_PASS_16_KEY_RETRIEVAL_AT_CHANCE",
   "ERSA": "GRADIENT_PASS",
@@ -45,7 +47,8 @@
   "EXPERT_BANK": "SHARED_SUBSTRATE_PASS",
   "MOE": "HOLD_CONTRIBUTION_GATE_UNMET",
   "TRAINING": "HARNESS_PASS",
-  "PERFORMANCE": "CPU_PROFILED_NO_HARDWARE_QUALIFICATION"
+  "PERFORMANCE": "CPU_SWARM_MEASURED_NO_HARDWARE_QUALIFICATION",
+  "SWARM_RUNTIME": "CPU_QUALIFIED_EXACT_CONSERVATION"
  },
  "predecessor_baseline": {
   "note": "UCB suites run unmodified on the untouched baseline with torch 2.8.0+cu128 / Python 3.11 (CPU)",
@@ -77,7 +80,8 @@
   "historical checkpoint parity (weights unpublished)",
   "W5C4D4 historical counts (scifact corpus, prefix8 weights unpublished)",
   "live Chronos serving",
-  "UCB suites DEPENDENCY_CLOSURE, W5C4D4_R1, W5C4D4_R2, BACKBONE, ARMS, CHRONOS (unpublished assets or sealed paths)"
+  "UCB suites DEPENDENCY_CLOSURE, W5C4D4_R1, W5C4D4_R2, BACKBONE, ARMS, CHRONOS (unpublished assets or sealed paths)",
+  "q10_device CUDA gates (no CUDA device)"
  ],
  "limitations": {
   "numerical": [
@@ -93,20 +97,47 @@
   ],
   "performance": [
    "CPU only; no GPU measurement, no hardware qualification",
-   "no byte path met the 1 ms p50 target in the recorded run (traced core path closest, about 1.2 ms)",
-   "shared virtual machine: single-run p50 latencies vary up to about 1.7x between runs",
-   "expert accounting costs about 0.1-0.15 ms per site per call on CPU"
+   "swarm single-drone byte about 1.0 ms p50 exact, 0.6-1.5 ms between processes on the measurement VM",
+   "open-loop p99 is dominated by cyclic-GC pauses unless RuntimeConfig(freeze_heap=True)",
+   "shared virtual machine: run-to-run latency varies up to about 2x",
+   "expert usage accounting costs about 0.7 ms per expert-enabled byte (experts.instrument = False removes it)"
   ]
  },
  "last_full_qualification": {
-  "commit": "171fdfd6a5fe37b61d6d74735b78acdb091c9005",
+  "commit": "3ab30cd21c88a4a082a001243ad82834ae0b0996",
   "dirty": false,
-  "checks_passed": 374,
-  "checks_total": 377,
-  "blocked_gates": 9,
+  "checks_passed": 472,
+  "checks_total": 475,
+  "blocked_gates": 14,
   "failed_suites": [
    "q6_experts"
   ]
  },
- "continuation": "CONTINUATION.md"
+ "continuation": "CONTINUATION.md",
+ "swarm_runtime_r10": {
+  "programme": "ELPIS_SWARM_RUNTIME_R10",
+  "start_commit": "38aa74fc399a035d94e846ad63a8065db4c0f578",
+  "phase_status": {
+   "R10A": "PASS",
+   "R10B": "PASS",
+   "R10C": "PASS",
+   "R10D": "PASS",
+   "R10E": "PASS",
+   "R10F": "PASS",
+   "R10G": "PASS",
+   "R10H": "PARTIAL",
+   "R10I": "PASS",
+   "R10J": "PASS",
+   "R10K": "PASS",
+   "R10L": "PARTIAL_CUDA_BLOCKED",
+   "R10M": "PASS_EXCEPT_PRIOR_Q6_GATE",
+   "R10N": "PASS"
+  },
+  "entry_point": "elpis_unified.swarm.SwarmRuntime (SWARM.md)",
+  "results": "evidence/R10/RESULTS.md",
+  "receipt": "evidence/R10/SEND_BACK_R10.md",
+  "reported_defects": [
+   "predecessor carrier seal() corrupts resident reads (evidence/R10/seal_defect.json)"
+  ]
+ }
 }
