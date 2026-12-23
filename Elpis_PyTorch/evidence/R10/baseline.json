@@ -1,0 +1,3626 @@
+{
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "38aa74fc399a035d94e846ad63a8065db4c0f578",
+  "dirty": true
+ },
+ "multiple_sessions_on_one_tower": {
+  "supported": false,
+  "error": "CarrierError: explicit retirement required"
+ },
+ "cells": [
+  {
+   "config": {
+    "n": 1,
+    "config": "core",
+    "identical": true
+   },
+   "memory_before_import": {
+    "rss": 501932032,
+    "pss": 496736256,
+    "peak": 501768192
+   },
+   "memory_after_import": {
+    "rss": 505712640,
+    "pss": 500516864,
+    "peak": 505479168
+   },
+   "memory_idle": {
+    "rss": 527958016,
+    "pss": 522762240,
+    "peak": 527585280
+   },
+   "creation": {
+    "n": 1,
+    "p50_us": 133207.2,
+    "p95_us": 133207.2,
+    "p99_us": 133207.2,
+    "max_us": 133207.2
+   },
+   "storage": {
+    "parameter_bytes": 2611888,
+    "operator_buffer_bytes": 3584,
+    "state_bytes": 18496,
+    "resident_carrier_bytes": 136704,
+    "of_which_byte_code_tables": 131072,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 1,
+    "rounds": 32,
+    "execution": {
+     "n": 32,
+     "p50_us": 1770.2,
+     "p95_us": 2165.0,
+     "p99_us": 3502.4,
+     "max_us": 3502.4
+    },
+    "completion": {
+     "n": 32,
+     "p50_us": 1772.1,
+     "p95_us": 2167.4,
+     "p99_us": 3502.8,
+     "max_us": 3502.8
+    },
+    "bytes_per_second": 536.4,
+    "memory_after": {
+     "rss": 527962112,
+     "pss": 522766336,
+     "peak": 527585280
+    }
+   },
+   "full": {
+    "active": 1,
+    "rounds": 32,
+    "execution": {
+     "n": 32,
+     "p50_us": 1793.7,
+     "p95_us": 2146.1,
+     "p99_us": 2441.6,
+     "max_us": 2441.6
+    },
+    "completion": {
+     "n": 32,
+     "p50_us": 1795.6,
+     "p95_us": 2148.5,
+     "p99_us": 2442.0,
+     "max_us": 2442.0
+    },
+    "bytes_per_second": 545.9,
+    "memory_after": {
+     "rss": 527962112,
+     "pss": 522766336,
+     "peak": 527585280
+    }
+   },
+   "temporary": {
+    "allocated_bytes_per_byte": 185925,
+    "peak_live_bytes": 90269,
+    "events": 369
+   },
+   "retirement": {
+    "n": 1,
+    "p50_us": 144.2,
+    "p95_us": 144.2,
+    "p99_us": 144.2,
+    "max_us": 144.2
+   },
+   "memory_after_retirement": {
+    "rss": 638443520,
+    "pss": 633218048,
+    "peak": 637976576
+   }
+  },
+  {
+   "config": {
+    "n": 1,
+    "config": "core",
+    "identical": false
+   },
+   "memory_before_import": {
+    "rss": 501878784,
+    "pss": 496660480,
+    "peak": 501731328
+   },
+   "memory_after_import": {
+    "rss": 505671680,
+    "pss": 500453376,
+    "peak": 505442304
+   },
+   "memory_idle": {
+    "rss": 527814656,
+    "pss": 522596352,
+    "peak": 527413248
+   },
+   "creation": {
+    "n": 1,
+    "p50_us": 138206.5,
+    "p95_us": 138206.5,
+    "p99_us": 138206.5,
+    "max_us": 138206.5
+   },
+   "storage": {
+    "parameter_bytes": 2611888,
+    "operator_buffer_bytes": 3584,
+    "state_bytes": 18496,
+    "resident_carrier_bytes": 136704,
+    "of_which_byte_code_tables": 131072,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 1,
+    "rounds": 32,
+    "execution": {
+     "n": 32,
+     "p50_us": 2012.7,
+     "p95_us": 2855.3,
+     "p99_us": 3901.2,
+     "max_us": 3901.2
+    },
+    "completion": {
+     "n": 32,
+     "p50_us": 2014.5,
+     "p95_us": 2857.6,
+     "p99_us": 3901.8,
+     "max_us": 3901.8
+    },
+    "bytes_per_second": 472.4,
+    "memory_after": {
+     "rss": 527818752,
+     "pss": 522600448,
+     "peak": 527413248
+    }
+   },
+   "full": {
+    "active": 1,
+    "rounds": 32,
+    "execution": {
+     "n": 32,
+     "p50_us": 2166.2,
+     "p95_us": 2808.8,
+     "p99_us": 5858.4,
+     "max_us": 5858.4
+    },
+    "completion": {
+     "n": 32,
+     "p50_us": 2167.9,
+     "p95_us": 2811.3,
+     "p99_us": 5860.2,
+     "max_us": 5860.2
+    },
+    "bytes_per_second": 432.3,
+    "memory_after": {
+     "rss": 527818752,
+     "pss": 522600448,
+     "peak": 527413248
+    }
+   },
+   "temporary": {
+    "allocated_bytes_per_byte": 185925,
+    "peak_live_bytes": 90269,
+    "events": 369
+   },
+   "retirement": {
+    "n": 1,
+    "p50_us": 214.6,
+    "p95_us": 214.6,
+    "p99_us": 214.6,
+    "max_us": 214.6
+   },
+   "memory_after_retirement": {
+    "rss": 638406656,
+    "pss": 633158656,
+    "peak": 637935616
+   }
+  },
+  {
+   "config": {
+    "n": 2,
+    "config": "core",
+    "identical": true
+   },
+   "memory_before_import": {
+    "rss": 501878784,
+    "pss": 496685056,
+    "peak": 501731328
+   },
+   "memory_after_import": {
+    "rss": 505647104,
+    "pss": 500453376,
+    "peak": 505442304
+   },
+   "memory_idle": {
+    "rss": 530944000,
+    "pss": 525714432,
+    "peak": 530214912
+   },
+   "creation": {
+    "n": 2,
+    "p50_us": 137805.2,
+    "p95_us": 140622.7,
+    "p99_us": 140622.7,
+    "max_us": 140622.7
+   },
+   "storage": {
+    "parameter_bytes": 5223776,
+    "operator_buffer_bytes": 7168,
+    "state_bytes": 36992,
+    "resident_carrier_bytes": 273408,
+    "of_which_byte_code_tables": 262144,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 1,
+    "rounds": 32,
+    "execution": {
+     "n": 32,
+     "p50_us": 1948.0,
+     "p95_us": 2171.2,
+     "p99_us": 2439.9,
+     "max_us": 2439.9
+    },
+    "completion": {
+     "n": 32,
+     "p50_us": 1949.9,
+     "p95_us": 2173.3,
+     "p99_us": 2442.8,
+     "max_us": 2442.8
+    },
+    "bytes_per_second": 519.8,
+    "memory_after": {
+     "rss": 530948096,
+     "pss": 525718528,
+     "peak": 530214912
+    }
+   },
+   "full": {
+    "active": 2,
+    "rounds": 32,
+    "execution": {
+     "n": 64,
+     "p50_us": 2099.6,
+     "p95_us": 2252.4,
+     "p99_us": 2525.6,
+     "max_us": 3110.0
+    },
+    "completion": {
+     "n": 64,
+     "p50_us": 4077.2,
+     "p95_us": 4310.4,
+     "p99_us": 4617.7,
+     "max_us": 5242.3
+    },
+    "bytes_per_second": 470.2,
+    "memory_after": {
+     "rss": 530952192,
+     "pss": 525722624,
+     "peak": 530214912
+    }
+   },
+   "retirement": {
+    "n": 2,
+    "p50_us": 69.6,
+    "p95_us": 159.0,
+    "p99_us": 159.0,
+    "max_us": 159.0
+   },
+   "memory_after_retirement": {
+    "rss": 530952192,
+    "pss": 525722624,
+    "peak": 530214912
+   }
+  },
+  {
+   "config": {
+    "n": 2,
+    "config": "core",
+    "identical": false
+   },
+   "memory_before_import": {
+    "rss": 501911552,
+    "pss": 496646144,
+    "peak": 501760000
+   },
+   "memory_after_import": {
+    "rss": 505704448,
+    "pss": 500439040,
+    "peak": 505470976
+   },
+   "memory_idle": {
+    "rss": 530649088,
+    "pss": 525383680,
+    "peak": 530186240
+   },
+   "creation": {
+    "n": 2,
+    "p50_us": 103514.9,
+    "p95_us": 105341.6,
+    "p99_us": 105341.6,
+    "max_us": 105341.6
+   },
+   "storage": {
+    "parameter_bytes": 5223776,
+    "operator_buffer_bytes": 7168,
+    "state_bytes": 36992,
+    "resident_carrier_bytes": 273408,
+    "of_which_byte_code_tables": 262144,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 1,
+    "rounds": 32,
+    "execution": {
+     "n": 32,
+     "p50_us": 2262.0,
+     "p95_us": 2902.8,
+     "p99_us": 3303.2,
+     "max_us": 3303.2
+    },
+    "completion": {
+     "n": 32,
+     "p50_us": 2264.5,
+     "p95_us": 2905.1,
+     "p99_us": 3305.7,
+     "max_us": 3305.7
+    },
+    "bytes_per_second": 428.6,
+    "memory_after": {
+     "rss": 530653184,
+     "pss": 525387776,
+     "peak": 530186240
+    }
+   },
+   "full": {
+    "active": 2,
+    "rounds": 32,
+    "execution": {
+     "n": 64,
+     "p50_us": 2101.5,
+     "p95_us": 2926.7,
+     "p99_us": 3028.7,
+     "max_us": 3249.5
+    },
+    "completion": {
+     "n": 64,
+     "p50_us": 3406.5,
+     "p95_us": 5586.8,
+     "p99_us": 5903.1,
+     "max_us": 6280.0
+    },
+    "bytes_per_second": 453.4,
+    "memory_after": {
+     "rss": 530657280,
+     "pss": 525391872,
+     "peak": 530186240
+    }
+   },
+   "retirement": {
+    "n": 2,
+    "p50_us": 48.8,
+    "p95_us": 136.9,
+    "p99_us": 136.9,
+    "max_us": 136.9
+   },
+   "memory_after_retirement": {
+    "rss": 530657280,
+    "pss": 525391872,
+    "peak": 530186240
+   }
+  },
+  {
+   "config": {
+    "n": 4,
+    "config": "core",
+    "identical": true
+   },
+   "memory_before_import": {
+    "rss": 501809152,
+    "pss": 496615424,
+    "peak": 501669888
+   },
+   "memory_after_import": {
+    "rss": 505589760,
+    "pss": 500396032,
+    "peak": 505380864
+   },
+   "memory_idle": {
+    "rss": 536813568,
+    "pss": 531584000,
+    "peak": 536293376
+   },
+   "creation": {
+    "n": 4,
+    "p50_us": 118356.7,
+    "p95_us": 134965.9,
+    "p99_us": 134965.9,
+    "max_us": 134965.9
+   },
+   "storage": {
+    "parameter_bytes": 10447552,
+    "operator_buffer_bytes": 14336,
+    "state_bytes": 73984,
+    "resident_carrier_bytes": 546816,
+    "of_which_byte_code_tables": 524288,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 1,
+    "rounds": 32,
+    "execution": {
+     "n": 32,
+     "p50_us": 1690.9,
+     "p95_us": 2142.9,
+     "p99_us": 2553.2,
+     "max_us": 2553.2
+    },
+    "completion": {
+     "n": 32,
+     "p50_us": 1692.4,
+     "p95_us": 2144.7,
+     "p99_us": 2553.7,
+     "max_us": 2553.7
+    },
+    "bytes_per_second": 573.6,
+    "memory_after": {
+     "rss": 536817664,
+     "pss": 531588096,
+     "peak": 536293376
+    }
+   },
+   "full": {
+    "active": 4,
+    "rounds": 32,
+    "execution": {
+     "n": 128,
+     "p50_us": 1860.3,
+     "p95_us": 2636.1,
+     "p99_us": 3049.4,
+     "max_us": 3291.9
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 4884.4,
+     "p95_us": 8693.6,
+     "p99_us": 10772.1,
+     "max_us": 11634.0
+    },
+    "bytes_per_second": 503.6,
+    "memory_after": {
+     "rss": 536829952,
+     "pss": 531600384,
+     "peak": 536293376
+    }
+   },
+   "retirement": {
+    "n": 4,
+    "p50_us": 51.5,
+    "p95_us": 141.5,
+    "p99_us": 141.5,
+    "max_us": 141.5
+   },
+   "memory_after_retirement": {
+    "rss": 536829952,
+    "pss": 531600384,
+    "peak": 536293376
+   }
+  },
+  {
+   "config": {
+    "n": 4,
+    "config": "core",
+    "identical": false
+   },
+   "memory_before_import": {
+    "rss": 501886976,
+    "pss": 496654336,
+    "peak": 501596160
+   },
+   "memory_after_import": {
+    "rss": 505671680,
+    "pss": 500439040,
+    "peak": 505307136
+   },
+   "memory_idle": {
+    "rss": 536666112,
+    "pss": 531433472,
+    "peak": 535949312
+   },
+   "creation": {
+    "n": 4,
+    "p50_us": 134008.1,
+    "p95_us": 138618.6,
+    "p99_us": 138618.6,
+    "max_us": 138618.6
+   },
+   "storage": {
+    "parameter_bytes": 10447552,
+    "operator_buffer_bytes": 14336,
+    "state_bytes": 73984,
+    "resident_carrier_bytes": 546816,
+    "of_which_byte_code_tables": 524288,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 1,
+    "rounds": 32,
+    "execution": {
+     "n": 32,
+     "p50_us": 2449.2,
+     "p95_us": 2862.4,
+     "p99_us": 3090.9,
+     "max_us": 3090.9
+    },
+    "completion": {
+     "n": 32,
+     "p50_us": 2451.0,
+     "p95_us": 2864.3,
+     "p99_us": 3091.5,
+     "max_us": 3091.5
+    },
+    "bytes_per_second": 412.9,
+    "memory_after": {
+     "rss": 536670208,
+     "pss": 531437568,
+     "peak": 535949312
+    }
+   },
+   "full": {
+    "active": 4,
+    "rounds": 32,
+    "execution": {
+     "n": 128,
+     "p50_us": 1906.5,
+     "p95_us": 2421.3,
+     "p99_us": 2557.1,
+     "max_us": 2585.9
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 5185.6,
+     "p95_us": 9127.1,
+     "p99_us": 9590.2,
+     "max_us": 9695.7
+    },
+    "bytes_per_second": 502.1,
+    "memory_after": {
+     "rss": 536682496,
+     "pss": 531449856,
+     "peak": 535949312
+    }
+   },
+   "retirement": {
+    "n": 4,
+    "p50_us": 74.9,
+    "p95_us": 179.4,
+    "p99_us": 179.4,
+    "max_us": 179.4
+   },
+   "memory_after_retirement": {
+    "rss": 536682496,
+    "pss": 531449856,
+    "peak": 535949312
+   }
+  },
+  {
+   "config": {
+    "n": 8,
+    "config": "core",
+    "identical": true
+   },
+   "memory_before_import": {
+    "rss": 501911552,
+    "pss": 496646144,
+    "peak": 501768192
+   },
+   "memory_after_import": {
+    "rss": 505712640,
+    "pss": 500447232,
+    "peak": 505479168
+   },
+   "memory_idle": {
+    "rss": 548773888,
+    "pss": 543508480,
+    "peak": 548270080
+   },
+   "creation": {
+    "n": 8,
+    "p50_us": 134173.3,
+    "p95_us": 149120.2,
+    "p99_us": 149120.2,
+    "max_us": 149120.2
+   },
+   "storage": {
+    "parameter_bytes": 20895104,
+    "operator_buffer_bytes": 28672,
+    "state_bytes": 147968,
+    "resident_carrier_bytes": 1093632,
+    "of_which_byte_code_tables": 1048576,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 2,
+    "rounds": 32,
+    "execution": {
+     "n": 64,
+     "p50_us": 1841.0,
+     "p95_us": 2717.3,
+     "p99_us": 3266.8,
+     "max_us": 3850.0
+    },
+    "completion": {
+     "n": 64,
+     "p50_us": 3289.6,
+     "p95_us": 4787.5,
+     "p99_us": 5955.6,
+     "max_us": 6498.7
+    },
+    "bytes_per_second": 504.7,
+    "memory_after": {
+     "rss": 548777984,
+     "pss": 543512576,
+     "peak": 548270080
+    }
+   },
+   "full": {
+    "active": 8,
+    "rounds": 32,
+    "execution": {
+     "n": 256,
+     "p50_us": 1981.9,
+     "p95_us": 2710.8,
+     "p99_us": 3229.2,
+     "max_us": 3874.5
+    },
+    "completion": {
+     "n": 256,
+     "p50_us": 9069.4,
+     "p95_us": 16983.7,
+     "p99_us": 19019.0,
+     "max_us": 19943.9
+    },
+    "bytes_per_second": 485.7,
+    "memory_after": {
+     "rss": 548798464,
+     "pss": 543533056,
+     "peak": 548270080
+    }
+   },
+   "retirement": {
+    "n": 8,
+    "p50_us": 48.6,
+    "p95_us": 142.1,
+    "p99_us": 142.1,
+    "max_us": 142.1
+   },
+   "memory_after_retirement": {
+    "rss": 548798464,
+    "pss": 543533056,
+    "peak": 548270080
+   }
+  },
+  {
+   "config": {
+    "n": 8,
+    "config": "core",
+    "identical": false
+   },
+   "memory_before_import": {
+    "rss": 501899264,
+    "pss": 496706560,
+    "peak": 501755904
+   },
+   "memory_after_import": {
+    "rss": 505659392,
+    "pss": 500466688,
+    "peak": 505466880
+   },
+   "memory_idle": {
+    "rss": 548769792,
+    "pss": 543544320,
+    "peak": 548012032
+   },
+   "creation": {
+    "n": 8,
+    "p50_us": 113960.9,
+    "p95_us": 118304.5,
+    "p99_us": 118304.5,
+    "max_us": 118304.5
+   },
+   "storage": {
+    "parameter_bytes": 20895104,
+    "operator_buffer_bytes": 28672,
+    "state_bytes": 147968,
+    "resident_carrier_bytes": 1093632,
+    "of_which_byte_code_tables": 1048576,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 2,
+    "rounds": 32,
+    "execution": {
+     "n": 64,
+     "p50_us": 1904.3,
+     "p95_us": 2696.8,
+     "p99_us": 3039.3,
+     "max_us": 3164.4
+    },
+    "completion": {
+     "n": 64,
+     "p50_us": 3174.7,
+     "p95_us": 5068.7,
+     "p99_us": 5126.9,
+     "max_us": 5223.4
+    },
+    "bytes_per_second": 487.0,
+    "memory_after": {
+     "rss": 548773888,
+     "pss": 543548416,
+     "peak": 548012032
+    }
+   },
+   "full": {
+    "active": 8,
+    "rounds": 32,
+    "execution": {
+     "n": 256,
+     "p50_us": 1936.0,
+     "p95_us": 3148.9,
+     "p99_us": 3482.7,
+     "max_us": 3701.9
+    },
+    "completion": {
+     "n": 256,
+     "p50_us": 9243.0,
+     "p95_us": 17693.5,
+     "p99_us": 22688.8,
+     "max_us": 25824.2
+    },
+    "bytes_per_second": 466.6,
+    "memory_after": {
+     "rss": 548794368,
+     "pss": 543568896,
+     "peak": 548012032
+    }
+   },
+   "retirement": {
+    "n": 8,
+    "p50_us": 48.8,
+    "p95_us": 134.0,
+    "p99_us": 134.0,
+    "max_us": 134.0
+   },
+   "memory_after_retirement": {
+    "rss": 548794368,
+    "pss": 543568896,
+    "peak": 548012032
+   }
+  },
+  {
+   "config": {
+    "n": 16,
+    "config": "core",
+    "identical": true
+   },
+   "memory_before_import": {
+    "rss": 501940224,
+    "pss": 496663552,
+    "peak": 501657600
+   },
+   "memory_after_import": {
+    "rss": 505700352,
+    "pss": 500423680,
+    "peak": 505368576
+   },
+   "memory_idle": {
+    "rss": 572895232,
+    "pss": 567618560,
+    "peak": 572624896
+   },
+   "creation": {
+    "n": 16,
+    "p50_us": 124624.7,
+    "p95_us": 153692.8,
+    "p99_us": 166413.2,
+    "max_us": 166413.2
+   },
+   "storage": {
+    "parameter_bytes": 41790208,
+    "operator_buffer_bytes": 57344,
+    "state_bytes": 295936,
+    "resident_carrier_bytes": 2187264,
+    "of_which_byte_code_tables": 2097152,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 4,
+    "rounds": 32,
+    "execution": {
+     "n": 128,
+     "p50_us": 2513.8,
+     "p95_us": 3228.4,
+     "p99_us": 4277.0,
+     "max_us": 4858.2
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 7032.6,
+     "p95_us": 11541.4,
+     "p99_us": 12545.8,
+     "max_us": 13402.1
+    },
+    "bytes_per_second": 378.9,
+    "memory_after": {
+     "rss": 572928000,
+     "pss": 567651328,
+     "peak": 572624896
+    }
+   },
+   "full": {
+    "active": 16,
+    "rounds": 32,
+    "execution": {
+     "n": 512,
+     "p50_us": 2470.0,
+     "p95_us": 3240.4,
+     "p99_us": 3904.4,
+     "max_us": 7083.8
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 21234.4,
+     "p95_us": 41006.9,
+     "p99_us": 46890.8,
+     "max_us": 50770.0
+    },
+    "bytes_per_second": 399.3,
+    "memory_after": {
+     "rss": 572964864,
+     "pss": 567688192,
+     "peak": 572624896
+    }
+   },
+   "retirement": {
+    "n": 16,
+    "p50_us": 57.8,
+    "p95_us": 94.5,
+    "p99_us": 151.8,
+    "max_us": 151.8
+   },
+   "memory_after_retirement": {
+    "rss": 572964864,
+    "pss": 567688192,
+    "peak": 572624896
+   }
+  },
+  {
+   "config": {
+    "n": 16,
+    "config": "core",
+    "identical": false
+   },
+   "memory_before_import": {
+    "rss": 501993472,
+    "pss": 496720896,
+    "peak": 501706752
+   },
+   "memory_after_import": {
+    "rss": 505757696,
+    "pss": 500485120,
+    "peak": 505417728
+   },
+   "memory_idle": {
+    "rss": 572932096,
+    "pss": 567659520,
+    "peak": 572416000
+   },
+   "creation": {
+    "n": 16,
+    "p50_us": 130283.5,
+    "p95_us": 142289.7,
+    "p99_us": 158299.7,
+    "max_us": 158299.7
+   },
+   "storage": {
+    "parameter_bytes": 41790208,
+    "operator_buffer_bytes": 57344,
+    "state_bytes": 295936,
+    "resident_carrier_bytes": 2187264,
+    "of_which_byte_code_tables": 2097152,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 4,
+    "rounds": 32,
+    "execution": {
+     "n": 128,
+     "p50_us": 1920.5,
+     "p95_us": 2057.7,
+     "p99_us": 2372.8,
+     "max_us": 2401.3
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 5653.8,
+     "p95_us": 7831.2,
+     "p99_us": 8122.4,
+     "max_us": 8235.7
+    },
+    "bytes_per_second": 516.7,
+    "memory_after": {
+     "rss": 572948480,
+     "pss": 567675904,
+     "peak": 572547072
+    }
+   },
+   "full": {
+    "active": 16,
+    "rounds": 32,
+    "execution": {
+     "n": 512,
+     "p50_us": 2028.3,
+     "p95_us": 2214.3,
+     "p99_us": 2661.5,
+     "max_us": 4258.7
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 17405.4,
+     "p95_us": 31652.5,
+     "p99_us": 33611.4,
+     "max_us": 36221.2
+    },
+    "bytes_per_second": 488.4,
+    "memory_after": {
+     "rss": 573001728,
+     "pss": 567729152,
+     "peak": 572547072
+    }
+   },
+   "retirement": {
+    "n": 16,
+    "p50_us": 43.4,
+    "p95_us": 61.2,
+    "p99_us": 175.0,
+    "max_us": 175.0
+   },
+   "memory_after_retirement": {
+    "rss": 573001728,
+    "pss": 567729152,
+    "peak": 572547072
+   }
+  },
+  {
+   "config": {
+    "n": 32,
+    "config": "core",
+    "identical": true
+   },
+   "memory_before_import": {
+    "rss": 501997568,
+    "pss": 496720896,
+    "peak": 501862400
+   },
+   "memory_after_import": {
+    "rss": 505741312,
+    "pss": 500464640,
+    "peak": 505573376
+   },
+   "memory_idle": {
+    "rss": 621207552,
+    "pss": 615930880,
+    "peak": 620728320
+   },
+   "creation": {
+    "n": 32,
+    "p50_us": 132707.6,
+    "p95_us": 171538.8,
+    "p99_us": 269635.2,
+    "max_us": 269635.2
+   },
+   "storage": {
+    "parameter_bytes": 83580416,
+    "operator_buffer_bytes": 114688,
+    "state_bytes": 591872,
+    "resident_carrier_bytes": 4374528,
+    "of_which_byte_code_tables": 4194304,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 8,
+    "rounds": 16,
+    "execution": {
+     "n": 128,
+     "p50_us": 2681.2,
+     "p95_us": 2904.0,
+     "p99_us": 3407.7,
+     "max_us": 3617.6
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 12882.7,
+     "p95_us": 21591.8,
+     "p99_us": 22467.1,
+     "max_us": 22598.5
+    },
+    "bytes_per_second": 369.0,
+    "memory_after": {
+     "rss": 621522944,
+     "pss": 616246272,
+     "peak": 620990464
+    }
+   },
+   "full": {
+    "active": 32,
+    "rounds": 16,
+    "execution": {
+     "n": 512,
+     "p50_us": 2529.5,
+     "p95_us": 3187.1,
+     "p99_us": 4208.0,
+     "max_us": 5460.3
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 41499.5,
+     "p95_us": 79576.5,
+     "p99_us": 85820.5,
+     "max_us": 93340.8
+    },
+    "bytes_per_second": 390.3,
+    "memory_after": {
+     "rss": 621670400,
+     "pss": 616393728,
+     "peak": 621121536
+    }
+   },
+   "retirement": {
+    "n": 32,
+    "p50_us": 67.5,
+    "p95_us": 109.2,
+    "p99_us": 148.7,
+    "max_us": 148.7
+   },
+   "memory_after_retirement": {
+    "rss": 621670400,
+    "pss": 616393728,
+    "peak": 621121536
+   }
+  },
+  {
+   "config": {
+    "n": 32,
+    "config": "core",
+    "identical": false
+   },
+   "memory_before_import": {
+    "rss": 501960704,
+    "pss": 496671744,
+    "peak": 501686272
+   },
+   "memory_after_import": {
+    "rss": 505769984,
+    "pss": 500481024,
+    "peak": 505397248
+   },
+   "memory_idle": {
+    "rss": 621277184,
+    "pss": 615988224,
+    "peak": 620695552
+   },
+   "creation": {
+    "n": 32,
+    "p50_us": 131407.6,
+    "p95_us": 160420.9,
+    "p99_us": 232284.3,
+    "max_us": 232284.3
+   },
+   "storage": {
+    "parameter_bytes": 83580416,
+    "operator_buffer_bytes": 114688,
+    "state_bytes": 591872,
+    "resident_carrier_bytes": 4374528,
+    "of_which_byte_code_tables": 4194304,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 8,
+    "rounds": 16,
+    "execution": {
+     "n": 128,
+     "p50_us": 2025.4,
+     "p95_us": 2222.6,
+     "p99_us": 2630.3,
+     "max_us": 2909.4
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 9926.0,
+     "p95_us": 16331.1,
+     "p99_us": 17318.5,
+     "max_us": 18523.7
+    },
+    "bytes_per_second": 487.5,
+    "memory_after": {
+     "rss": 621658112,
+     "pss": 616369152,
+     "peak": 621088768
+    }
+   },
+   "full": {
+    "active": 32,
+    "rounds": 16,
+    "execution": {
+     "n": 512,
+     "p50_us": 2208.2,
+     "p95_us": 3069.9,
+     "p99_us": 3818.9,
+     "max_us": 8112.2
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 38716.5,
+     "p95_us": 72404.0,
+     "p99_us": 81979.8,
+     "max_us": 90954.1
+    },
+    "bytes_per_second": 432.1,
+    "memory_after": {
+     "rss": 621723648,
+     "pss": 616434688,
+     "peak": 621088768
+    }
+   },
+   "retirement": {
+    "n": 32,
+    "p50_us": 50.1,
+    "p95_us": 88.7,
+    "p99_us": 138.6,
+    "max_us": 138.6
+   },
+   "memory_after_retirement": {
+    "rss": 621723648,
+    "pss": 616434688,
+    "peak": 621088768
+   }
+  },
+  {
+   "config": {
+    "n": 64,
+    "config": "core",
+    "identical": true
+   },
+   "memory_before_import": {
+    "rss": 501899264,
+    "pss": 496703488,
+    "peak": 501604352
+   },
+   "memory_after_import": {
+    "rss": 505675776,
+    "pss": 500480000,
+    "peak": 505315328
+   },
+   "memory_idle": {
+    "rss": 717807616,
+    "pss": 712611840,
+    "peak": 717361152
+   },
+   "creation": {
+    "n": 64,
+    "p50_us": 131805.1,
+    "p95_us": 164360.2,
+    "p99_us": 181966.8,
+    "max_us": 217481.4
+   },
+   "storage": {
+    "parameter_bytes": 167160832,
+    "operator_buffer_bytes": 229376,
+    "state_bytes": 1183744,
+    "resident_carrier_bytes": 8749056,
+    "of_which_byte_code_tables": 8388608,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 16,
+    "rounds": 8,
+    "execution": {
+     "n": 128,
+     "p50_us": 2401.8,
+     "p95_us": 3033.8,
+     "p99_us": 3484.1,
+     "max_us": 3541.0
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 19618.4,
+     "p95_us": 38896.3,
+     "p99_us": 43099.0,
+     "max_us": 43163.0
+    },
+    "bytes_per_second": 413.6,
+    "memory_after": {
+     "rss": 718692352,
+     "pss": 713496576,
+     "peak": 718147584
+    }
+   },
+   "full": {
+    "active": 64,
+    "rounds": 8,
+    "execution": {
+     "n": 512,
+     "p50_us": 2411.8,
+     "p95_us": 2953.2,
+     "p99_us": 3797.6,
+     "max_us": 5142.9
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 79425.1,
+     "p95_us": 149261.5,
+     "p99_us": 159443.0,
+     "max_us": 161751.7
+    },
+    "bytes_per_second": 413.2,
+    "memory_after": {
+     "rss": 718770176,
+     "pss": 713574400,
+     "peak": 718278656
+    }
+   },
+   "retirement": {
+    "n": 64,
+    "p50_us": 50.4,
+    "p95_us": 76.1,
+    "p99_us": 97.8,
+    "max_us": 126.1
+   },
+   "memory_after_retirement": {
+    "rss": 718770176,
+    "pss": 713574400,
+    "peak": 718278656
+   }
+  },
+  {
+   "config": {
+    "n": 64,
+    "config": "core",
+    "identical": false
+   },
+   "memory_before_import": {
+    "rss": 501972992,
+    "pss": 496776192,
+    "peak": 501825536
+   },
+   "memory_after_import": {
+    "rss": 505761792,
+    "pss": 500564992,
+    "peak": 505536512
+   },
+   "memory_idle": {
+    "rss": 717955072,
+    "pss": 712758272,
+    "peak": 717479936
+   },
+   "creation": {
+    "n": 64,
+    "p50_us": 130440.2,
+    "p95_us": 173722.1,
+    "p99_us": 174692.2,
+    "max_us": 291833.8
+   },
+   "storage": {
+    "parameter_bytes": 167160832,
+    "operator_buffer_bytes": 229376,
+    "state_bytes": 1183744,
+    "resident_carrier_bytes": 8749056,
+    "of_which_byte_code_tables": 8388608,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 16,
+    "rounds": 8,
+    "execution": {
+     "n": 128,
+     "p50_us": 1978.0,
+     "p95_us": 2673.5,
+     "p99_us": 2987.4,
+     "max_us": 3003.8
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 17961.6,
+     "p95_us": 32825.8,
+     "p99_us": 34761.4,
+     "max_us": 36936.8
+    },
+    "bytes_per_second": 482.0,
+    "memory_after": {
+     "rss": 718725120,
+     "pss": 713528320,
+     "peak": 718135296
+    }
+   },
+   "full": {
+    "active": 64,
+    "rounds": 8,
+    "execution": {
+     "n": 512,
+     "p50_us": 1920.9,
+     "p95_us": 2765.0,
+     "p99_us": 3068.6,
+     "max_us": 4708.0
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 65181.5,
+     "p95_us": 125381.7,
+     "p99_us": 140408.9,
+     "max_us": 147527.2
+    },
+    "bytes_per_second": 490.5,
+    "memory_after": {
+     "rss": 718970880,
+     "pss": 713774080,
+     "peak": 718397440
+    }
+   },
+   "retirement": {
+    "n": 64,
+    "p50_us": 51.4,
+    "p95_us": 81.5,
+    "p99_us": 98.6,
+    "max_us": 161.8
+   },
+   "memory_after_retirement": {
+    "rss": 718970880,
+    "pss": 713774080,
+    "peak": 718397440
+   }
+  },
+  {
+   "config": {
+    "n": 128,
+    "config": "core",
+    "identical": true
+   },
+   "memory_before_import": {
+    "rss": 501821440,
+    "pss": 496626688,
+    "peak": 501538816
+   },
+   "memory_after_import": {
+    "rss": 505610240,
+    "pss": 500415488,
+    "peak": 505249792
+   },
+   "memory_idle": {
+    "rss": 911233024,
+    "pss": 906009600,
+    "peak": 910798848
+   },
+   "creation": {
+    "n": 128,
+    "p50_us": 130730.5,
+    "p95_us": 149922.8,
+    "p99_us": 226435.7,
+    "max_us": 279900.9
+   },
+   "storage": {
+    "parameter_bytes": 334321664,
+    "operator_buffer_bytes": 458752,
+    "state_bytes": 2367488,
+    "resident_carrier_bytes": 17498112,
+    "of_which_byte_code_tables": 16777216,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 32,
+    "rounds": 4,
+    "execution": {
+     "n": 128,
+     "p50_us": 2661.6,
+     "p95_us": 3096.9,
+     "p99_us": 3481.5,
+     "max_us": 4105.8
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 43942.1,
+     "p95_us": 81143.1,
+     "p99_us": 86818.2,
+     "max_us": 89843.6
+    },
+    "bytes_per_second": 381.6,
+    "memory_after": {
+     "rss": 913162240,
+     "pss": 907934720,
+     "peak": 912896000
+    }
+   },
+   "full": {
+    "active": 128,
+    "rounds": 4,
+    "execution": {
+     "n": 512,
+     "p50_us": 2553.0,
+     "p95_us": 3256.4,
+     "p99_us": 3862.1,
+     "max_us": 10072.3
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 168907.2,
+     "p95_us": 319470.9,
+     "p99_us": 341723.1,
+     "max_us": 349672.8
+    },
+    "bytes_per_second": 384.5,
+    "memory_after": {
+     "rss": 913219584,
+     "pss": 907992064,
+     "peak": 913027072
+    }
+   },
+   "retirement": {
+    "n": 128,
+    "p50_us": 61.1,
+    "p95_us": 101.2,
+    "p99_us": 127.4,
+    "max_us": 129.0
+   },
+   "memory_after_retirement": {
+    "rss": 913223680,
+    "pss": 907996160,
+    "peak": 913027072
+   }
+  },
+  {
+   "config": {
+    "n": 128,
+    "config": "core",
+    "identical": false
+   },
+   "memory_before_import": {
+    "rss": 501821440,
+    "pss": 496627712,
+    "peak": 501542912
+   },
+   "memory_after_import": {
+    "rss": 505602048,
+    "pss": 500408320,
+    "peak": 505253888
+   },
+   "memory_idle": {
+    "rss": 911278080,
+    "pss": 906050560,
+    "peak": 910770176
+   },
+   "creation": {
+    "n": 128,
+    "p50_us": 133159.9,
+    "p95_us": 163956.3,
+    "p99_us": 256443.3,
+    "max_us": 269710.8
+   },
+   "storage": {
+    "parameter_bytes": 334321664,
+    "operator_buffer_bytes": 458752,
+    "state_bytes": 2367488,
+    "resident_carrier_bytes": 17498112,
+    "of_which_byte_code_tables": 16777216,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 32,
+    "rounds": 4,
+    "execution": {
+     "n": 128,
+     "p50_us": 2177.2,
+     "p95_us": 2800.7,
+     "p99_us": 3454.8,
+     "max_us": 5132.2
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 37413.6,
+     "p95_us": 69596.1,
+     "p99_us": 75226.2,
+     "max_us": 77922.5
+    },
+    "bytes_per_second": 440.7,
+    "memory_after": {
+     "rss": 913059840,
+     "pss": 907828224,
+     "peak": 912605184
+    }
+   },
+   "full": {
+    "active": 128,
+    "rounds": 4,
+    "execution": {
+     "n": 512,
+     "p50_us": 2241.1,
+     "p95_us": 3285.9,
+     "p99_us": 6961.9,
+     "max_us": 45955.4
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 164543.1,
+     "p95_us": 351321.9,
+     "p99_us": 417455.6,
+     "max_us": 429125.1
+    },
+    "bytes_per_second": 376.9,
+    "memory_after": {
+     "rss": 913121280,
+     "pss": 907889664,
+     "peak": 912736256
+    }
+   },
+   "retirement": {
+    "n": 128,
+    "p50_us": 74.6,
+    "p95_us": 118.7,
+    "p99_us": 143.7,
+    "max_us": 178.4
+   },
+   "memory_after_retirement": {
+    "rss": 913125376,
+    "pss": 907893760,
+    "peak": 912736256
+   }
+  },
+  {
+   "config": {
+    "n": 256,
+    "config": "core",
+    "identical": true
+   },
+   "memory_before_import": {
+    "rss": 501936128,
+    "pss": 496663552,
+    "peak": 501792768
+   },
+   "memory_after_import": {
+    "rss": 505724928,
+    "pss": 500452352,
+    "peak": 505503744
+   },
+   "memory_idle": {
+    "rss": 1298149376,
+    "pss": 1292794880,
+    "peak": 1297768448
+   },
+   "creation": {
+    "n": 256,
+    "p50_us": 149003.1,
+    "p95_us": 178241.3,
+    "p99_us": 198368.8,
+    "max_us": 344447.8
+   },
+   "storage": {
+    "parameter_bytes": 668643328,
+    "operator_buffer_bytes": 917504,
+    "state_bytes": 4734976,
+    "resident_carrier_bytes": 34996224,
+    "of_which_byte_code_tables": 33554432,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 64,
+    "rounds": 4,
+    "execution": {
+     "n": 256,
+     "p50_us": 2655.3,
+     "p95_us": 4496.2,
+     "p99_us": 5093.6,
+     "max_us": 9888.6
+    },
+    "completion": {
+     "n": 256,
+     "p50_us": 100145.1,
+     "p95_us": 184297.1,
+     "p99_us": 199066.1,
+     "max_us": 206979.5
+    },
+    "bytes_per_second": 332.4,
+    "memory_after": {
+     "rss": 1301622784,
+     "pss": 1296268288,
+     "peak": 1301307392
+    }
+   },
+   "full": {
+    "active": 256,
+    "rounds": 4,
+    "execution": {
+     "n": 1024,
+     "p50_us": 2532.1,
+     "p95_us": 4102.7,
+     "p99_us": 4979.1,
+     "max_us": 31673.8
+    },
+    "completion": {
+     "n": 1024,
+     "p50_us": 358350.2,
+     "p95_us": 683272.4,
+     "p99_us": 734728.9,
+     "max_us": 766065.1
+    },
+    "bytes_per_second": 356.9,
+    "memory_after": {
+     "rss": 1301778432,
+     "pss": 1296423936,
+     "peak": 1301438464
+    }
+   },
+   "retirement": {
+    "n": 256,
+    "p50_us": 74.7,
+    "p95_us": 120.3,
+    "p99_us": 126.1,
+    "max_us": 219.3
+   },
+   "memory_after_retirement": {
+    "rss": 1301782528,
+    "pss": 1296428032,
+    "peak": 1301438464
+   }
+  },
+  {
+   "config": {
+    "n": 256,
+    "config": "core",
+    "identical": false
+   },
+   "memory_before_import": {
+    "rss": 501964800,
+    "pss": 496602112,
+    "peak": 501817344
+   },
+   "memory_after_import": {
+    "rss": 505757696,
+    "pss": 500395008,
+    "peak": 505528320
+   },
+   "memory_idle": {
+    "rss": 1298124800,
+    "pss": 1292762112,
+    "peak": 1297788928
+   },
+   "creation": {
+    "n": 256,
+    "p50_us": 128845.0,
+    "p95_us": 161398.3,
+    "p99_us": 212538.8,
+    "max_us": 319339.2
+   },
+   "storage": {
+    "parameter_bytes": 668643328,
+    "operator_buffer_bytes": 917504,
+    "state_bytes": 4734976,
+    "resident_carrier_bytes": 34996224,
+    "of_which_byte_code_tables": 33554432,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 64,
+    "rounds": 4,
+    "execution": {
+     "n": 256,
+     "p50_us": 2010.1,
+     "p95_us": 3018.4,
+     "p99_us": 3821.9,
+     "max_us": 9253.6
+    },
+    "completion": {
+     "n": 256,
+     "p50_us": 75429.5,
+     "p95_us": 153378.8,
+     "p99_us": 182651.8,
+     "max_us": 191091.8
+    },
+    "bytes_per_second": 440.1,
+    "memory_after": {
+     "rss": 1303117824,
+     "pss": 1297755136,
+     "peak": 1302769664
+    }
+   },
+   "full": {
+    "active": 256,
+    "rounds": 4,
+    "execution": {
+     "n": 1024,
+     "p50_us": 1948.5,
+     "p95_us": 2882.3,
+     "p99_us": 3292.7,
+     "max_us": 9494.6
+    },
+    "completion": {
+     "n": 1024,
+     "p50_us": 264716.4,
+     "p95_us": 504097.6,
+     "p99_us": 584168.3,
+     "max_us": 615239.5
+    },
+    "bytes_per_second": 477.7,
+    "memory_after": {
+     "rss": 1303240704,
+     "pss": 1297878016,
+     "peak": 1302900736
+    }
+   },
+   "retirement": {
+    "n": 256,
+    "p50_us": 51.5,
+    "p95_us": 104.2,
+    "p99_us": 144.1,
+    "max_us": 886.5
+   },
+   "memory_after_retirement": {
+    "rss": 1303244800,
+    "pss": 1297882112,
+    "peak": 1302900736
+   }
+  },
+  {
+   "config": {
+    "n": 1,
+    "config": "core",
+    "identical": true,
+    "traced": true
+   },
+   "memory_before_import": {
+    "rss": 501862400,
+    "pss": 496583680,
+    "peak": 501592064
+   },
+   "memory_after_import": {
+    "rss": 505638912,
+    "pss": 500360192,
+    "peak": 505303040
+   },
+   "memory_idle": {
+    "rss": 534659072,
+    "pss": 529380352,
+    "peak": 534315008
+   },
+   "creation": {
+    "n": 1,
+    "p50_us": 268753.5,
+    "p95_us": 268753.5,
+    "p99_us": 268753.5,
+    "max_us": 268753.5
+   },
+   "storage": {
+    "parameter_bytes": 2611888,
+    "operator_buffer_bytes": 3584,
+    "state_bytes": 18496,
+    "resident_carrier_bytes": 136704,
+    "of_which_byte_code_tables": 131072,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 1,
+    "rounds": 32,
+    "execution": {
+     "n": 32,
+     "p50_us": 1199.1,
+     "p95_us": 1799.3,
+     "p99_us": 2533.3,
+     "max_us": 2533.3
+    },
+    "completion": {
+     "n": 32,
+     "p50_us": 1201.0,
+     "p95_us": 1801.7,
+     "p99_us": 2534.5,
+     "max_us": 2534.5
+    },
+    "bytes_per_second": 769.8,
+    "memory_after": {
+     "rss": 534663168,
+     "pss": 529384448,
+     "peak": 534315008
+    }
+   },
+   "full": {
+    "active": 1,
+    "rounds": 32,
+    "execution": {
+     "n": 32,
+     "p50_us": 1128.2,
+     "p95_us": 1511.8,
+     "p99_us": 21490.4,
+     "max_us": 21490.4
+    },
+    "completion": {
+     "n": 32,
+     "p50_us": 1130.3,
+     "p95_us": 1515.6,
+     "p99_us": 21492.2,
+     "max_us": 21492.2
+    },
+    "bytes_per_second": 559.3,
+    "memory_after": {
+     "rss": 534663168,
+     "pss": 529384448,
+     "peak": 534315008
+    }
+   },
+   "temporary": {
+    "allocated_bytes_per_byte": 178059,
+    "peak_live_bytes": 69656,
+    "events": 323
+   },
+   "retirement": {
+    "n": 1,
+    "p50_us": 141.6,
+    "p95_us": 141.6,
+    "p99_us": 141.6,
+    "max_us": 141.6
+   },
+   "memory_after_retirement": {
+    "rss": 644853760,
+    "pss": 639575040,
+    "peak": 644567040
+   }
+  },
+  {
+   "config": {
+    "n": 1,
+    "config": "core",
+    "identical": true,
+    "batched_admission": true
+   },
+   "memory_before_import": {
+    "rss": 501903360,
+    "pss": 496603136,
+    "peak": 501743616
+   },
+   "memory_after_import": {
+    "rss": 505700352,
+    "pss": 500400128,
+    "peak": 505454592
+   },
+   "memory_idle": {
+    "rss": 528027648,
+    "pss": 522727424,
+    "peak": 527773696
+   },
+   "creation": {
+    "n": 1,
+    "p50_us": 28540.0,
+    "p95_us": 28540.0,
+    "p99_us": 28540.0,
+    "max_us": 28540.0
+   },
+   "storage": {
+    "parameter_bytes": 2611888,
+    "operator_buffer_bytes": 3584,
+    "state_bytes": 18496,
+    "resident_carrier_bytes": 136704,
+    "of_which_byte_code_tables": 131072,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 1,
+    "rounds": 32,
+    "execution": {
+     "n": 32,
+     "p50_us": 1909.4,
+     "p95_us": 2424.7,
+     "p99_us": 2476.8,
+     "max_us": 2476.8
+    },
+    "completion": {
+     "n": 32,
+     "p50_us": 1910.9,
+     "p95_us": 2426.7,
+     "p99_us": 2478.5,
+     "max_us": 2478.5
+    },
+    "bytes_per_second": 509.2,
+    "memory_after": {
+     "rss": 528289792,
+     "pss": 522989568,
+     "peak": 528039936
+    }
+   },
+   "full": {
+    "active": 1,
+    "rounds": 32,
+    "execution": {
+     "n": 32,
+     "p50_us": 1686.6,
+     "p95_us": 1899.5,
+     "p99_us": 2619.8,
+     "max_us": 2619.8
+    },
+    "completion": {
+     "n": 32,
+     "p50_us": 1688.2,
+     "p95_us": 1901.2,
+     "p99_us": 2621.4,
+     "max_us": 2621.4
+    },
+    "bytes_per_second": 573.2,
+    "memory_after": {
+     "rss": 528289792,
+     "pss": 522989568,
+     "peak": 528039936
+    }
+   },
+   "temporary": {
+    "allocated_bytes_per_byte": 185925,
+    "peak_live_bytes": 90269,
+    "events": 369
+   },
+   "retirement": {
+    "n": 1,
+    "p50_us": 185.1,
+    "p95_us": 185.1,
+    "p99_us": 185.1,
+    "max_us": 185.1
+   },
+   "memory_after_retirement": {
+    "rss": 638930944,
+    "pss": 633601024,
+    "peak": 638619648
+   }
+  },
+  {
+   "config": {
+    "n": 1,
+    "config": "evidence",
+    "identical": true
+   },
+   "memory_before_import": {
+    "rss": 501981184,
+    "pss": 496632832,
+    "peak": 501837824
+   },
+   "memory_after_import": {
+    "rss": 505741312,
+    "pss": 500392960,
+    "peak": 505548800
+   },
+   "memory_idle": {
+    "rss": 541798400,
+    "pss": 536450048,
+    "peak": 541351936
+   },
+   "creation": {
+    "n": 1,
+    "p50_us": 197390.9,
+    "p95_us": 197390.9,
+    "p99_us": 197390.9,
+    "max_us": 197390.9
+   },
+   "storage": {
+    "parameter_bytes": 4358892,
+    "operator_buffer_bytes": 4740,
+    "state_bytes": 18496,
+    "resident_carrier_bytes": 136704,
+    "of_which_byte_code_tables": 131072,
+    "address_bank_bytes": 33024,
+    "address_table_bytes": 132608,
+    "trigram_index_bytes": 8184
+   },
+   "partial": {
+    "active": 1,
+    "rounds": 32,
+    "execution": {
+     "n": 32,
+     "p50_us": 2523.9,
+     "p95_us": 6389.7,
+     "p99_us": 16423.1,
+     "max_us": 16423.1
+    },
+    "completion": {
+     "n": 32,
+     "p50_us": 2526.1,
+     "p95_us": 6391.7,
+     "p99_us": 16425.1,
+     "max_us": 16425.1
+    },
+    "bytes_per_second": 272.5,
+    "memory_after": {
+     "rss": 541802496,
+     "pss": 536454144,
+     "peak": 541351936
+    }
+   },
+   "full": {
+    "active": 1,
+    "rounds": 32,
+    "execution": {
+     "n": 32,
+     "p50_us": 2017.1,
+     "p95_us": 3050.4,
+     "p99_us": 5791.1,
+     "max_us": 5791.1
+    },
+    "completion": {
+     "n": 32,
+     "p50_us": 2018.5,
+     "p95_us": 3052.4,
+     "p99_us": 5793.3,
+     "max_us": 5793.3
+    },
+    "bytes_per_second": 439.8,
+    "memory_after": {
+     "rss": 541802496,
+     "pss": 536454144,
+     "peak": 541351936
+    }
+   },
+   "temporary": {
+    "allocated_bytes_per_byte": 185925,
+    "peak_live_bytes": 90269,
+    "events": 369
+   },
+   "retirement": {
+    "n": 1,
+    "p50_us": 156.8,
+    "p95_us": 156.8,
+    "p99_us": 156.8,
+    "max_us": 156.8
+   },
+   "memory_after_retirement": {
+    "rss": 643346432,
+    "pss": 637998080,
+    "peak": 642764800
+   }
+  },
+  {
+   "config": {
+    "n": 1,
+    "config": "experts",
+    "identical": true
+   },
+   "memory_before_import": {
+    "rss": 502022144,
+    "pss": 496743424,
+    "peak": 501882880
+   },
+   "memory_after_import": {
+    "rss": 505769984,
+    "pss": 500491264,
+    "peak": 505593856
+   },
+   "memory_idle": {
+    "rss": 530182144,
+    "pss": 524903424,
+    "peak": 529809408
+   },
+   "creation": {
+    "n": 1,
+    "p50_us": 155256.7,
+    "p95_us": 155256.7,
+    "p99_us": 155256.7,
+    "max_us": 155256.7
+   },
+   "storage": {
+    "parameter_bytes": 3405488,
+    "operator_buffer_bytes": 3584,
+    "state_bytes": 18496,
+    "resident_carrier_bytes": 136704,
+    "of_which_byte_code_tables": 131072,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 1,
+    "rounds": 32,
+    "execution": {
+     "n": 32,
+     "p50_us": 4839.4,
+     "p95_us": 5342.5,
+     "p99_us": 6329.1,
+     "max_us": 6329.1
+    },
+    "completion": {
+     "n": 32,
+     "p50_us": 4841.4,
+     "p95_us": 5344.6,
+     "p99_us": 6331.1,
+     "max_us": 6331.1
+    },
+    "bytes_per_second": 214.0,
+    "memory_after": {
+     "rss": 530186240,
+     "pss": 524907520,
+     "peak": 529809408
+    }
+   },
+   "full": {
+    "active": 1,
+    "rounds": 32,
+    "execution": {
+     "n": 32,
+     "p50_us": 4909.9,
+     "p95_us": 5293.4,
+     "p99_us": 5757.9,
+     "max_us": 5757.9
+    },
+    "completion": {
+     "n": 32,
+     "p50_us": 4912.0,
+     "p95_us": 5295.7,
+     "p99_us": 5759.8,
+     "max_us": 5759.8
+    },
+    "bytes_per_second": 202.0,
+    "memory_after": {
+     "rss": 530186240,
+     "pss": 524907520,
+     "peak": 529809408
+    }
+   },
+   "temporary": {
+    "allocated_bytes_per_byte": 225077,
+    "peak_live_bytes": 90269,
+    "events": 1041
+   },
+   "retirement": {
+    "n": 1,
+    "p50_us": 245.8,
+    "p95_us": 245.8,
+    "p99_us": 245.8,
+    "max_us": 245.8
+   },
+   "memory_after_retirement": {
+    "rss": 643870720,
+    "pss": 638592000,
+    "peak": 643538944
+   }
+  },
+  {
+   "config": {
+    "n": 16,
+    "config": "core",
+    "identical": true,
+    "traced": true
+   },
+   "memory_before_import": {
+    "rss": 501895168,
+    "pss": 496589824,
+    "peak": 501612544
+   },
+   "memory_after_import": {
+    "rss": 505675776,
+    "pss": 500370432,
+    "peak": 505323520
+   },
+   "memory_idle": {
+    "rss": 656703488,
+    "pss": 651398144,
+    "peak": 656478208
+   },
+   "creation": {
+    "n": 16,
+    "p50_us": 165234.7,
+    "p95_us": 206250.2,
+    "p99_us": 216993.9,
+    "max_us": 216993.9
+   },
+   "storage": {
+    "parameter_bytes": 41790208,
+    "operator_buffer_bytes": 57344,
+    "state_bytes": 295936,
+    "resident_carrier_bytes": 2187264,
+    "of_which_byte_code_tables": 2097152,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 4,
+    "rounds": 32,
+    "execution": {
+     "n": 128,
+     "p50_us": 929.4,
+     "p95_us": 1414.1,
+     "p99_us": 1873.6,
+     "max_us": 2427.0
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 2556.0,
+     "p95_us": 4560.7,
+     "p99_us": 5167.5,
+     "max_us": 6008.1
+    },
+    "bytes_per_second": 1002.6,
+    "memory_after": {
+     "rss": 657018880,
+     "pss": 651713536,
+     "peak": 656740352
+    }
+   },
+   "full": {
+    "active": 16,
+    "rounds": 32,
+    "execution": {
+     "n": 512,
+     "p50_us": 934.2,
+     "p95_us": 1441.8,
+     "p99_us": 1568.6,
+     "max_us": 2027.8
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 8457.3,
+     "p95_us": 16242.1,
+     "p99_us": 18971.7,
+     "max_us": 23386.8
+    },
+    "bytes_per_second": 985.1,
+    "memory_after": {
+     "rss": 657330176,
+     "pss": 652024832,
+     "peak": 657002496
+    }
+   },
+   "retirement": {
+    "n": 16,
+    "p50_us": 58.6,
+    "p95_us": 105.2,
+    "p99_us": 141.7,
+    "max_us": 141.7
+   },
+   "memory_after_retirement": {
+    "rss": 657330176,
+    "pss": 652024832,
+    "peak": 657002496
+   }
+  },
+  {
+   "config": {
+    "n": 16,
+    "config": "core",
+    "identical": true,
+    "batched_admission": true
+   },
+   "memory_before_import": {
+    "rss": 501977088,
+    "pss": 496628736,
+    "peak": 501678080
+   },
+   "memory_after_import": {
+    "rss": 505737216,
+    "pss": 500388864,
+    "peak": 505389056
+   },
+   "memory_idle": {
+    "rss": 574476288,
+    "pss": 569127936,
+    "peak": 574001152
+   },
+   "creation": {
+    "n": 16,
+    "p50_us": 21936.3,
+    "p95_us": 28900.3,
+    "p99_us": 30485.3,
+    "max_us": 30485.3
+   },
+   "storage": {
+    "parameter_bytes": 41790208,
+    "operator_buffer_bytes": 57344,
+    "state_bytes": 295936,
+    "resident_carrier_bytes": 2187264,
+    "of_which_byte_code_tables": 2097152,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 4,
+    "rounds": 32,
+    "execution": {
+     "n": 128,
+     "p50_us": 1986.2,
+     "p95_us": 3015.7,
+     "p99_us": 5091.2,
+     "max_us": 14660.6
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 5337.6,
+     "p95_us": 10303.5,
+     "p99_us": 22176.6,
+     "max_us": 24189.6
+    },
+    "bytes_per_second": 451.9,
+    "memory_after": {
+     "rss": 574685184,
+     "pss": 569336832,
+     "peak": 574173184
+    }
+   },
+   "full": {
+    "active": 16,
+    "rounds": 32,
+    "execution": {
+     "n": 512,
+     "p50_us": 2107.4,
+     "p95_us": 3142.8,
+     "p99_us": 3746.8,
+     "max_us": 8388.8
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 19366.6,
+     "p95_us": 41170.0,
+     "p99_us": 45940.4,
+     "max_us": 48895.6
+    },
+    "bytes_per_second": 425.5,
+    "memory_after": {
+     "rss": 574722048,
+     "pss": 569373696,
+     "peak": 574173184
+    }
+   },
+   "retirement": {
+    "n": 16,
+    "p50_us": 51.7,
+    "p95_us": 83.2,
+    "p99_us": 468.3,
+    "max_us": 468.3
+   },
+   "memory_after_retirement": {
+    "rss": 574722048,
+    "pss": 569373696,
+    "peak": 574173184
+   }
+  },
+  {
+   "config": {
+    "n": 16,
+    "config": "evidence",
+    "identical": true
+   },
+   "memory_before_import": {
+    "rss": 501878784,
+    "pss": 496603136,
+    "peak": 501723136
+   },
+   "memory_after_import": {
+    "rss": 505647104,
+    "pss": 500371456,
+    "peak": 505434112
+   },
+   "memory_idle": {
+    "rss": 610402304,
+    "pss": 605088768,
+    "peak": 610095104
+   },
+   "creation": {
+    "n": 16,
+    "p50_us": 141097.0,
+    "p95_us": 191587.1,
+    "p99_us": 214202.3,
+    "max_us": 214202.3
+   },
+   "storage": {
+    "parameter_bytes": 69742272,
+    "operator_buffer_bytes": 75840,
+    "state_bytes": 295936,
+    "resident_carrier_bytes": 2187264,
+    "of_which_byte_code_tables": 2097152,
+    "address_bank_bytes": 528384,
+    "address_table_bytes": 2121728,
+    "trigram_index_bytes": 130944
+   },
+   "partial": {
+    "active": 4,
+    "rounds": 32,
+    "execution": {
+     "n": 128,
+     "p50_us": 1932.8,
+     "p95_us": 2836.2,
+     "p99_us": 3465.6,
+     "max_us": 3918.2
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 5234.8,
+     "p95_us": 9061.8,
+     "p99_us": 10754.1,
+     "max_us": 10792.0
+    },
+    "bytes_per_second": 490.8,
+    "memory_after": {
+     "rss": 610422784,
+     "pss": 605109248,
+     "peak": 610095104
+    }
+   },
+   "full": {
+    "active": 16,
+    "rounds": 32,
+    "execution": {
+     "n": 512,
+     "p50_us": 1919.1,
+     "p95_us": 2813.5,
+     "p99_us": 3192.0,
+     "max_us": 4127.1
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 17428.4,
+     "p95_us": 32376.6,
+     "p99_us": 37980.8,
+     "max_us": 46389.1
+    },
+    "bytes_per_second": 488.1,
+    "memory_after": {
+     "rss": 610463744,
+     "pss": 605150208,
+     "peak": 610095104
+    }
+   },
+   "retirement": {
+    "n": 16,
+    "p50_us": 46.8,
+    "p95_us": 93.7,
+    "p99_us": 125.8,
+    "max_us": 125.8
+   },
+   "memory_after_retirement": {
+    "rss": 609484800,
+    "pss": 604171264,
+    "peak": 610095104
+   }
+  },
+  {
+   "config": {
+    "n": 16,
+    "config": "experts",
+    "identical": true
+   },
+   "memory_before_import": {
+    "rss": 501972992,
+    "pss": 496610304,
+    "peak": 501841920
+   },
+   "memory_after_import": {
+    "rss": 505720832,
+    "pss": 500358144,
+    "peak": 505552896
+   },
+   "memory_idle": {
+    "rss": 587563008,
+    "pss": 582200320,
+    "peak": 587100160
+   },
+   "creation": {
+    "n": 16,
+    "p50_us": 187307.5,
+    "p95_us": 205278.2,
+    "p99_us": 208319.8,
+    "max_us": 208319.8
+   },
+   "storage": {
+    "parameter_bytes": 54487808,
+    "operator_buffer_bytes": 57344,
+    "state_bytes": 295936,
+    "resident_carrier_bytes": 2187264,
+    "of_which_byte_code_tables": 2097152,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 4,
+    "rounds": 32,
+    "execution": {
+     "n": 128,
+     "p50_us": 3524.4,
+     "p95_us": 5299.7,
+     "p99_us": 6207.7,
+     "max_us": 6321.9
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 9866.7,
+     "p95_us": 16943.7,
+     "p99_us": 20979.2,
+     "max_us": 21735.0
+    },
+    "bytes_per_second": 261.2,
+    "memory_after": {
+     "rss": 587583488,
+     "pss": 582220800,
+     "peak": 587100160
+    }
+   },
+   "full": {
+    "active": 16,
+    "rounds": 32,
+    "execution": {
+     "n": 512,
+     "p50_us": 3667.1,
+     "p95_us": 5098.9,
+     "p99_us": 5938.3,
+     "max_us": 6645.2
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 31560.5,
+     "p95_us": 60837.9,
+     "p99_us": 66040.0,
+     "max_us": 70007.6
+    },
+    "bytes_per_second": 260.9,
+    "memory_after": {
+     "rss": 587636736,
+     "pss": 582274048,
+     "peak": 587231232
+    }
+   },
+   "retirement": {
+    "n": 16,
+    "p50_us": 47.5,
+    "p95_us": 57.6,
+    "p99_us": 134.2,
+    "max_us": 134.2
+   },
+   "memory_after_retirement": {
+    "rss": 587636736,
+    "pss": 582274048,
+    "peak": 587231232
+   }
+  },
+  {
+   "config": {
+    "n": 64,
+    "config": "core",
+    "identical": true,
+    "traced": true
+   },
+   "memory_before_import": {
+    "rss": 502001664,
+    "pss": 496643072,
+    "peak": 501850112
+   },
+   "memory_after_import": {
+    "rss": 505798656,
+    "pss": 500440064,
+    "peak": 505561088
+   },
+   "memory_idle": {
+    "rss": 1047724032,
+    "pss": 1042365440,
+    "peak": 1047310336
+   },
+   "creation": {
+    "n": 64,
+    "p50_us": 139085.1,
+    "p95_us": 196269.4,
+    "p99_us": 227067.1,
+    "max_us": 296468.0
+   },
+   "storage": {
+    "parameter_bytes": 167160832,
+    "operator_buffer_bytes": 229376,
+    "state_bytes": 1183744,
+    "resident_carrier_bytes": 8749056,
+    "of_which_byte_code_tables": 8388608,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 16,
+    "rounds": 8,
+    "execution": {
+     "n": 128,
+     "p50_us": 1028.5,
+     "p95_us": 1392.2,
+     "p99_us": 1837.9,
+     "max_us": 1867.4
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 9490.5,
+     "p95_us": 16974.3,
+     "p99_us": 19516.4,
+     "max_us": 20575.3
+    },
+    "bytes_per_second": 929.4,
+    "memory_after": {
+     "rss": 1051283456,
+     "pss": 1045924864,
+     "peak": 1050849280
+    }
+   },
+   "full": {
+    "active": 64,
+    "rounds": 8,
+    "execution": {
+     "n": 512,
+     "p50_us": 1037.3,
+     "p95_us": 1659.9,
+     "p99_us": 1866.9,
+     "max_us": 4041.0
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 37105.2,
+     "p95_us": 68958.4,
+     "p99_us": 75725.6,
+     "max_us": 79220.4
+    },
+    "bytes_per_second": 893.8,
+    "memory_after": {
+     "rss": 1052893184,
+     "pss": 1047534592,
+     "peak": 1052422144
+    }
+   },
+   "retirement": {
+    "n": 64,
+    "p50_us": 51.5,
+    "p95_us": 91.6,
+    "p99_us": 122.4,
+    "max_us": 179.2
+   },
+   "memory_after_retirement": {
+    "rss": 1052893184,
+    "pss": 1047534592,
+    "peak": 1052422144
+   }
+  },
+  {
+   "config": {
+    "n": 64,
+    "config": "core",
+    "identical": true,
+    "batched_admission": true
+   },
+   "memory_before_import": {
+    "rss": 501927936,
+    "pss": 496653312,
+    "peak": 501637120
+   },
+   "memory_after_import": {
+    "rss": 505688064,
+    "pss": 500413440,
+    "peak": 505348096
+   },
+   "memory_idle": {
+    "rss": 722534400,
+    "pss": 717227008,
+    "peak": 722145280
+   },
+   "creation": {
+    "n": 64,
+    "p50_us": 26533.3,
+    "p95_us": 34426.3,
+    "p99_us": 53598.4,
+    "max_us": 155209.4
+   },
+   "storage": {
+    "parameter_bytes": 167160832,
+    "operator_buffer_bytes": 229376,
+    "state_bytes": 1183744,
+    "resident_carrier_bytes": 8749056,
+    "of_which_byte_code_tables": 8388608,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 16,
+    "rounds": 8,
+    "execution": {
+     "n": 128,
+     "p50_us": 1793.6,
+     "p95_us": 2921.9,
+     "p99_us": 3189.7,
+     "max_us": 3326.1
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 17421.3,
+     "p95_us": 35621.3,
+     "p99_us": 42126.2,
+     "max_us": 45176.6
+    },
+    "bytes_per_second": 497.4,
+    "memory_after": {
+     "rss": 722763776,
+     "pss": 717456384,
+     "peak": 722456576
+    }
+   },
+   "full": {
+    "active": 64,
+    "rounds": 8,
+    "execution": {
+     "n": 512,
+     "p50_us": 2507.0,
+     "p95_us": 3166.0,
+     "p99_us": 4266.3,
+     "max_us": 54898.9
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 83998.0,
+     "p95_us": 174251.9,
+     "p99_us": 199025.5,
+     "max_us": 211952.2
+    },
+    "bytes_per_second": 392.0,
+    "memory_after": {
+     "rss": 722837504,
+     "pss": 717612032,
+     "peak": 722456576
+    }
+   },
+   "retirement": {
+    "n": 64,
+    "p50_us": 58.5,
+    "p95_us": 96.7,
+    "p99_us": 110.4,
+    "max_us": 155.3
+   },
+   "memory_after_retirement": {
+    "rss": 722837504,
+    "pss": 717612032,
+    "peak": 722456576
+   }
+  },
+  {
+   "config": {
+    "n": 64,
+    "config": "evidence",
+    "identical": true
+   },
+   "memory_before_import": {
+    "rss": 501960704,
+    "pss": 496685056,
+    "peak": 501813248
+   },
+   "memory_after_import": {
+    "rss": 505745408,
+    "pss": 500469760,
+    "peak": 505524224
+   },
+   "memory_idle": {
+    "rss": 855814144,
+    "pss": 850538496,
+    "peak": 855543808
+   },
+   "creation": {
+    "n": 64,
+    "p50_us": 137804.3,
+    "p95_us": 179757.3,
+    "p99_us": 198081.8,
+    "max_us": 308407.0
+   },
+   "storage": {
+    "parameter_bytes": 278969088,
+    "operator_buffer_bytes": 303360,
+    "state_bytes": 1183744,
+    "resident_carrier_bytes": 8749056,
+    "of_which_byte_code_tables": 8388608,
+    "address_bank_bytes": 2113536,
+    "address_table_bytes": 8486912,
+    "trigram_index_bytes": 523776
+   },
+   "partial": {
+    "active": 16,
+    "rounds": 8,
+    "execution": {
+     "n": 128,
+     "p50_us": 2091.8,
+     "p95_us": 2871.3,
+     "p99_us": 3090.6,
+     "max_us": 4029.0
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 18612.8,
+     "p95_us": 35900.2,
+     "p99_us": 39912.8,
+     "max_us": 41657.1
+    },
+    "bytes_per_second": 452.5,
+    "memory_after": {
+     "rss": 855887872,
+     "pss": 850612224,
+     "peak": 855543808
+    }
+   },
+   "full": {
+    "active": 64,
+    "rounds": 8,
+    "execution": {
+     "n": 512,
+     "p50_us": 2290.3,
+     "p95_us": 3428.0,
+     "p99_us": 3874.1,
+     "max_us": 5753.5
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 79111.6,
+     "p95_us": 148465.1,
+     "p99_us": 163013.2,
+     "max_us": 174691.4
+    },
+    "bytes_per_second": 417.4,
+    "memory_after": {
+     "rss": 855961600,
+     "pss": 850690048,
+     "peak": 855674880
+    }
+   },
+   "retirement": {
+    "n": 64,
+    "p50_us": 52.3,
+    "p95_us": 72.3,
+    "p99_us": 89.9,
+    "max_us": 137.9
+   },
+   "memory_after_retirement": {
+    "rss": 854986752,
+    "pss": 849711104,
+    "peak": 855674880
+   }
+  },
+  {
+   "config": {
+    "n": 64,
+    "config": "experts",
+    "identical": true
+   },
+   "memory_before_import": {
+    "rss": 502034432,
+    "pss": 496799744,
+    "peak": 501735424
+   },
+   "memory_after_import": {
+    "rss": 505819136,
+    "pss": 500584448,
+    "peak": 505446400
+   },
+   "memory_idle": {
+    "rss": 772476928,
+    "pss": 767160320,
+    "peak": 772218880
+   },
+   "creation": {
+    "n": 64,
+    "p50_us": 181273.2,
+    "p95_us": 212063.7,
+    "p99_us": 220978.8,
+    "max_us": 306261.8
+   },
+   "storage": {
+    "parameter_bytes": 217951232,
+    "operator_buffer_bytes": 229376,
+    "state_bytes": 1183744,
+    "resident_carrier_bytes": 8749056,
+    "of_which_byte_code_tables": 8388608,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 16,
+    "rounds": 8,
+    "execution": {
+     "n": 128,
+     "p50_us": 3810.4,
+     "p95_us": 6304.7,
+     "p99_us": 6733.3,
+     "max_us": 6767.0
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 36108.0,
+     "p95_us": 75363.5,
+     "p99_us": 91711.9,
+     "max_us": 95899.3
+    },
+    "bytes_per_second": 231.0,
+    "memory_after": {
+     "rss": 773623808,
+     "pss": 768307200,
+     "peak": 773136384
+    }
+   },
+   "full": {
+    "active": 64,
+    "rounds": 8,
+    "execution": {
+     "n": 512,
+     "p50_us": 3586.2,
+     "p95_us": 5066.2,
+     "p99_us": 6250.1,
+     "max_us": 7669.8
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 124986.9,
+     "p95_us": 238148.5,
+     "p99_us": 257574.1,
+     "max_us": 269055.9
+    },
+    "bytes_per_second": 263.1,
+    "memory_after": {
+     "rss": 773873664,
+     "pss": 768557056,
+     "peak": 773529600
+    }
+   },
+   "retirement": {
+    "n": 64,
+    "p50_us": 60.6,
+    "p95_us": 99.6,
+    "p99_us": 108.7,
+    "max_us": 148.2
+   },
+   "memory_after_retirement": {
+    "rss": 773873664,
+    "pss": 768557056,
+    "peak": 773529600
+   }
+  },
+  {
+   "config": {
+    "n": 256,
+    "config": "core",
+    "identical": true,
+    "traced": true
+   },
+   "memory_before_import": {
+    "rss": 501882880,
+    "pss": 496604160,
+    "peak": 501604352
+   },
+   "memory_after_import": {
+    "rss": 505667584,
+    "pss": 500388864,
+    "peak": 505315328
+   },
+   "memory_idle": {
+    "rss": 2611064832,
+    "pss": 2605786112,
+    "peak": 2610671616
+   },
+   "creation": {
+    "n": 256,
+    "p50_us": 159168.4,
+    "p95_us": 201888.7,
+    "p99_us": 223510.5,
+    "max_us": 313564.3
+   },
+   "storage": {
+    "parameter_bytes": 668643328,
+    "operator_buffer_bytes": 917504,
+    "state_bytes": 4734976,
+    "resident_carrier_bytes": 34996224,
+    "of_which_byte_code_tables": 33554432,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 64,
+    "rounds": 4,
+    "execution": {
+     "n": 256,
+     "p50_us": 1755.5,
+     "p95_us": 2268.5,
+     "p99_us": 3054.6,
+     "max_us": 6547.2
+    },
+    "completion": {
+     "n": 256,
+     "p50_us": 58868.1,
+     "p95_us": 110019.9,
+     "p99_us": 126691.1,
+     "max_us": 133633.2
+    },
+    "bytes_per_second": 543.9,
+    "memory_after": {
+     "rss": 2628071424,
+     "pss": 2622796800,
+     "peak": 2627448832
+    }
+   },
+   "full": {
+    "active": 256,
+    "rounds": 4,
+    "execution": {
+     "n": 1024,
+     "p50_us": 1807.5,
+     "p95_us": 2422.0,
+     "p99_us": 4014.1,
+     "max_us": 10663.1
+    },
+    "completion": {
+     "n": 1024,
+     "p50_us": 236594.2,
+     "p95_us": 462230.6,
+     "p99_us": 497052.5,
+     "max_us": 515805.0
+    },
+    "bytes_per_second": 529.0,
+    "memory_after": {
+     "rss": 2630684672,
+     "pss": 2625410048,
+     "peak": 2630070272
+    }
+   },
+   "retirement": {
+    "n": 256,
+    "p50_us": 68.2,
+    "p95_us": 120.0,
+    "p99_us": 139.4,
+    "max_us": 232.8
+   },
+   "memory_after_retirement": {
+    "rss": 2626846720,
+    "pss": 2621568000,
+    "peak": 2630070272
+   }
+  },
+  {
+   "config": {
+    "n": 256,
+    "config": "core",
+    "identical": true,
+    "batched_admission": true
+   },
+   "memory_before_import": {
+    "rss": 501964800,
+    "pss": 496616448,
+    "peak": 501665792
+   },
+   "memory_after_import": {
+    "rss": 505716736,
+    "pss": 500368384,
+    "peak": 505376768
+   },
+   "memory_idle": {
+    "rss": 1315188736,
+    "pss": 1309923328,
+    "peak": 1314758656
+   },
+   "creation": {
+    "n": 256,
+    "p50_us": 23263.2,
+    "p95_us": 32266.2,
+    "p99_us": 85945.5,
+    "max_us": 185278.4
+   },
+   "storage": {
+    "parameter_bytes": 668643328,
+    "operator_buffer_bytes": 917504,
+    "state_bytes": 4734976,
+    "resident_carrier_bytes": 34996224,
+    "of_which_byte_code_tables": 33554432,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 64,
+    "rounds": 4,
+    "execution": {
+     "n": 256,
+     "p50_us": 1951.2,
+     "p95_us": 2868.3,
+     "p99_us": 3113.1,
+     "max_us": 3689.8
+    },
+    "completion": {
+     "n": 256,
+     "p50_us": 69395.9,
+     "p95_us": 131448.5,
+     "p99_us": 138915.1,
+     "max_us": 141088.0
+    },
+    "bytes_per_second": 473.8,
+    "memory_after": {
+     "rss": 1315434496,
+     "pss": 1310169088,
+     "peak": 1314930688
+    }
+   },
+   "full": {
+    "active": 256,
+    "rounds": 4,
+    "execution": {
+     "n": 1024,
+     "p50_us": 2142.5,
+     "p95_us": 3352.0,
+     "p99_us": 5199.7,
+     "max_us": 8396.9
+    },
+    "completion": {
+     "n": 1024,
+     "p50_us": 293660.2,
+     "p95_us": 600357.4,
+     "p99_us": 653248.7,
+     "max_us": 663878.8
+    },
+    "bytes_per_second": 425.1,
+    "memory_after": {
+     "rss": 1315565568,
+     "pss": 1310300160,
+     "peak": 1315061760
+    }
+   },
+   "retirement": {
+    "n": 256,
+    "p50_us": 51.3,
+    "p95_us": 101.1,
+    "p99_us": 163.5,
+    "max_us": 384.1
+   },
+   "memory_after_retirement": {
+    "rss": 1315569664,
+    "pss": 1310304256,
+    "peak": 1315061760
+   }
+  },
+  {
+   "config": {
+    "n": 256,
+    "config": "evidence",
+    "identical": true
+   },
+   "memory_before_import": {
+    "rss": 501886976,
+    "pss": 496655360,
+    "peak": 501723136
+   },
+   "memory_after_import": {
+    "rss": 505671680,
+    "pss": 500440064,
+    "peak": 505434112
+   },
+   "memory_idle": {
+    "rss": 1837694976,
+    "pss": 1832463360,
+    "peak": 1837387776
+   },
+   "creation": {
+    "n": 256,
+    "p50_us": 151153.3,
+    "p95_us": 182144.9,
+    "p99_us": 284667.5,
+    "max_us": 344697.7
+   },
+   "storage": {
+    "parameter_bytes": 1115876352,
+    "operator_buffer_bytes": 1213440,
+    "state_bytes": 4734976,
+    "resident_carrier_bytes": 34996224,
+    "of_which_byte_code_tables": 33554432,
+    "address_bank_bytes": 8454144,
+    "address_table_bytes": 33947648,
+    "trigram_index_bytes": 2095104
+   },
+   "partial": {
+    "active": 64,
+    "rounds": 4,
+    "execution": {
+     "n": 256,
+     "p50_us": 2049.6,
+     "p95_us": 3229.0,
+     "p99_us": 4727.6,
+     "max_us": 6312.1
+    },
+    "completion": {
+     "n": 256,
+     "p50_us": 78574.5,
+     "p95_us": 140324.9,
+     "p99_us": 152469.4,
+     "max_us": 159178.9
+    },
+    "bytes_per_second": 436.0,
+    "memory_after": {
+     "rss": 1840820224,
+     "pss": 1835588608,
+     "peak": 1840533504
+    }
+   },
+   "full": {
+    "active": 256,
+    "rounds": 4,
+    "execution": {
+     "n": 1024,
+     "p50_us": 2285.4,
+     "p95_us": 3303.7,
+     "p99_us": 4528.9,
+     "max_us": 5386.2
+    },
+    "completion": {
+     "n": 1024,
+     "p50_us": 301752.1,
+     "p95_us": 587450.6,
+     "p99_us": 645701.5,
+     "max_us": 678632.0
+    },
+    "bytes_per_second": 416.5,
+    "memory_after": {
+     "rss": 1840947200,
+     "pss": 1835715584,
+     "peak": 1840664576
+    }
+   },
+   "retirement": {
+    "n": 256,
+    "p50_us": 74.5,
+    "p95_us": 120.3,
+    "p99_us": 155.2,
+    "max_us": 284.1
+   },
+   "memory_after_retirement": {
+    "rss": 1839972352,
+    "pss": 1834740736,
+    "peak": 1840664576
+   }
+  },
+  {
+   "config": {
+    "n": 256,
+    "config": "experts",
+    "identical": true
+   },
+   "memory_before_import": {
+    "rss": 501964800,
+    "pss": 496769024,
+    "peak": 501669888
+   },
+   "memory_after_import": {
+    "rss": 505753600,
+    "pss": 500557824,
+    "peak": 505380864
+   },
+   "memory_idle": {
+    "rss": 1511903232,
+    "pss": 1506624512,
+    "peak": 1511612416
+   },
+   "creation": {
+    "n": 256,
+    "p50_us": 192748.3,
+    "p95_us": 239278.3,
+    "p99_us": 345938.2,
+    "max_us": 388087.5
+   },
+   "storage": {
+    "parameter_bytes": 871804928,
+    "operator_buffer_bytes": 917504,
+    "state_bytes": 4734976,
+    "resident_carrier_bytes": 34996224,
+    "of_which_byte_code_tables": 33554432,
+    "address_bank_bytes": 0,
+    "address_table_bytes": 0,
+    "trigram_index_bytes": 0
+   },
+   "partial": {
+    "active": 64,
+    "rounds": 4,
+    "execution": {
+     "n": 256,
+     "p50_us": 3539.9,
+     "p95_us": 5448.4,
+     "p99_us": 5961.2,
+     "max_us": 7673.0
+    },
+    "completion": {
+     "n": 256,
+     "p50_us": 125474.4,
+     "p95_us": 235137.5,
+     "p99_us": 247293.9,
+     "max_us": 254221.2
+    },
+    "bytes_per_second": 261.7,
+    "memory_after": {
+     "rss": 1517527040,
+     "pss": 1512248320,
+     "peak": 1517117440
+    }
+   },
+   "full": {
+    "active": 256,
+    "rounds": 4,
+    "execution": {
+     "n": 1024,
+     "p50_us": 4057.1,
+     "p95_us": 5460.1,
+     "p99_us": 6042.1,
+     "max_us": 11547.6
+    },
+    "completion": {
+     "n": 1024,
+     "p50_us": 554578.4,
+     "p95_us": 1029139.7,
+     "p99_us": 1131796.9,
+     "max_us": 1171392.6
+    },
+    "bytes_per_second": 237.1,
+    "memory_after": {
+     "rss": 1517658112,
+     "pss": 1512379392,
+     "peak": 1517248512
+    }
+   },
+   "retirement": {
+    "n": 256,
+    "p50_us": 52.5,
+    "p95_us": 86.4,
+    "p99_us": 134.6,
+    "max_us": 190.4
+   },
+   "memory_after_retirement": {
+    "rss": 1512742912,
+    "pss": 1507464192,
+    "peak": 1517248512
+   }
+  },
+  {
+   "config": {
+    "n": 16,
+    "config": "evidence",
+    "identical": true,
+    "pages": 128
+   },
+   "memory_before_import": {
+    "rss": 502087680,
+    "pss": 496732160,
+    "peak": 501936128
+   },
+   "memory_after_import": {
+    "rss": 505876480,
+    "pss": 500520960,
+    "peak": 505647104
+   },
+   "memory_idle": {
+    "rss": 612335616,
+    "pss": 606980096,
+    "peak": 616321024
+   },
+   "creation": {
+    "n": 16,
+    "p50_us": 155041.6,
+    "p95_us": 197079.5,
+    "p99_us": 239033.2,
+    "max_us": 239033.2
+   },
+   "storage": {
+    "parameter_bytes": 69742272,
+    "operator_buffer_bytes": 75840,
+    "state_bytes": 295936,
+    "resident_carrier_bytes": 2457600,
+    "of_which_byte_code_tables": 2097152,
+    "address_bank_bytes": 2113536,
+    "address_table_bytes": 2121728,
+    "trigram_index_bytes": 524160
+   },
+   "partial": {
+    "active": 4,
+    "rounds": 32,
+    "execution": {
+     "n": 128,
+     "p50_us": 2336.4,
+     "p95_us": 3094.8,
+     "p99_us": 3366.4,
+     "max_us": 4316.4
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 6057.3,
+     "p95_us": 10781.6,
+     "p99_us": 11452.3,
+     "max_us": 11654.9
+    },
+    "bytes_per_second": 409.5,
+    "memory_after": {
+     "rss": 612425728,
+     "pss": 607070208,
+     "peak": 616321024
+    }
+   },
+   "full": {
+    "active": 16,
+    "rounds": 32,
+    "execution": {
+     "n": 512,
+     "p50_us": 2392.3,
+     "p95_us": 3110.1,
+     "p99_us": 3605.0,
+     "max_us": 6668.8
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 20613.4,
+     "p95_us": 38457.4,
+     "p99_us": 41841.6,
+     "max_us": 45167.3
+    },
+    "bytes_per_second": 409.4,
+    "memory_after": {
+     "rss": 612499456,
+     "pss": 607143936,
+     "peak": 616321024
+    }
+   },
+   "retirement": {
+    "n": 16,
+    "p50_us": 43.9,
+    "p95_us": 89.1,
+    "p99_us": 119.6,
+    "max_us": 119.6
+   },
+   "memory_after_retirement": {
+    "rss": 611520512,
+    "pss": 606164992,
+    "peak": 616321024
+   }
+  },
+  {
+   "config": {
+    "n": 16,
+    "config": "evidence",
+    "identical": true,
+    "pages": 512
+   },
+   "memory_before_import": {
+    "rss": 501882880,
+    "pss": 496579584,
+    "peak": 501600256
+   },
+   "memory_after_import": {
+    "rss": 505659392,
+    "pss": 500356096,
+    "peak": 505311232
+   },
+   "memory_idle": {
+    "rss": 625053696,
+    "pss": 619750400,
+    "peak": 640958464
+   },
+   "creation": {
+    "n": 16,
+    "p50_us": 186220.1,
+    "p95_us": 221500.4,
+    "p99_us": 337782.5,
+    "max_us": 337782.5
+   },
+   "storage": {
+    "parameter_bytes": 69742272,
+    "operator_buffer_bytes": 75840,
+    "state_bytes": 295936,
+    "resident_carrier_bytes": 3538944,
+    "of_which_byte_code_tables": 2097152,
+    "address_bank_bytes": 8454144,
+    "address_table_bytes": 2121728,
+    "trigram_index_bytes": 2097024
+   },
+   "partial": {
+    "active": 4,
+    "rounds": 32,
+    "execution": {
+     "n": 128,
+     "p50_us": 2421.9,
+     "p95_us": 3122.2,
+     "p99_us": 3751.9,
+     "max_us": 4386.3
+    },
+    "completion": {
+     "n": 128,
+     "p50_us": 6764.4,
+     "p95_us": 10620.3,
+     "p99_us": 11395.9,
+     "max_us": 12635.1
+    },
+    "bytes_per_second": 400.7,
+    "memory_after": {
+     "rss": 625070080,
+     "pss": 619766784,
+     "peak": 640958464
+    }
+   },
+   "full": {
+    "active": 16,
+    "rounds": 32,
+    "execution": {
+     "n": 512,
+     "p50_us": 2318.5,
+     "p95_us": 3192.1,
+     "p99_us": 3706.7,
+     "max_us": 4568.2
+    },
+    "completion": {
+     "n": 512,
+     "p50_us": 20132.1,
+     "p95_us": 39054.4,
+     "p99_us": 44293.5,
+     "max_us": 47649.5
+    },
+    "bytes_per_second": 416.6,
+    "memory_after": {
+     "rss": 625115136,
+     "pss": 619811840,
+     "peak": 640958464
+    }
+   },
+   "retirement": {
+    "n": 16,
+    "p50_us": 72.9,
+    "p95_us": 121.3,
+    "p99_us": 187.3,
+    "max_us": 187.3
+   },
+   "memory_after_retirement": {
+    "rss": 624136192,
+    "pss": 618832896,
+    "peak": 640958464
+   }
+  }
+ ]
+}

@@ -1,0 +1,782 @@
+{
+ "schema": "elpis-runtime-ownership/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "38aa74fc399a035d94e846ad63a8065db4c0f578",
+  "dirty": true
+ },
+ "classes": "``global`` (shareable by every drone of a tower), ``configuration``\n(shareable among drones with a compatible configuration or identical content),\n``drone`` (owned per drone), ``operation`` (owned per in-flight operation),\n``temporary``, ``pooled`` (reusable from a bounded pool), ``lazy`` (created on\nfirst use) and ``unshareable`` (not safely shareable in the current code).",
+ "items": [
+  {
+   "item": "learned parameters (core, harp, geometry, evidence, lexical, experts)",
+   "held_by": "UnifiedTower",
+   "starting_class": "global",
+   "swarm_class": "global",
+   "note": "frozen for inference; the starting runtime forces one tower per drone, so they are copied per drone"
+  },
+  {
+   "item": "deterministic operator tables (walsh, geometry.key)",
+   "held_by": "UnifiedTower buffers",
+   "starting_class": "global",
+   "swarm_class": "global",
+   "note": ""
+  },
+  {
+   "item": "inference plan (traced graphs)",
+   "held_by": "OODAModel._plan",
+   "starting_class": "global",
+   "swarm_class": "global",
+   "note": "core configuration only"
+  },
+  {
+   "item": "byte-code table codes [256,128]",
+   "held_by": "harp.resident.codes",
+   "starting_class": "drone",
+   "swarm_class": "global",
+   "note": "function of the weights only; identical for every drone of one weight generation"
+  },
+  {
+   "item": "address token table [259,128]",
+   "held_by": "AddressProvider.table",
+   "starting_class": "drone",
+   "swarm_class": "global",
+   "note": "function of the weights only"
+  },
+  {
+   "item": "resident pages and page keys",
+   "held_by": "harp.resident (model submodule)",
+   "starting_class": "unshareable",
+   "swarm_class": "configuration",
+   "note": "the starting carrier lives on the model: one context per tower. Identical content is shared copy-on-write"
+  },
+  {
+   "item": "resident directory (sorted cues, order) and pending lists",
+   "held_by": "harp.resident",
+   "starting_class": "unshareable",
+   "swarm_class": "configuration",
+   "note": ""
+  },
+  {
+   "item": "address bank rows [pages,4,64] and ids",
+   "held_by": "ResidentEvidence.provider",
+   "starting_class": "drone",
+   "swarm_class": "configuration",
+   "note": "function of weights and page bytes; shared for identical content"
+  },
+  {
+   "item": "trigram index postings",
+   "held_by": "ResidentEvidence.index",
+   "starting_class": "drone",
+   "swarm_class": "configuration",
+   "note": "copied before the first append"
+  },
+  {
+   "item": "evidence query bytes",
+   "held_by": "ResidentEvidence.query",
+   "starting_class": "operation",
+   "swarm_class": "operation",
+   "note": ""
+  },
+  {
+   "item": "ERSA cells [1,4,32,32], conv tail [1,3,128], hidden h [1,128]",
+   "held_by": "Session._s / _h",
+   "starting_class": "drone",
+   "swarm_class": "drone",
+   "note": "immutable by convention: identical states may alias until a drone diverges"
+  },
+  {
+   "item": "n-gram history [1,max_order-1]",
+   "held_by": "State.history",
+   "starting_class": "drone",
+   "swarm_class": "drone",
+   "note": "lexical configurations only"
+  },
+  {
+   "item": "recent bytes (<=64)",
+   "held_by": "TowerSession.recent",
+   "starting_class": "drone",
+   "swarm_class": "drone",
+   "note": ""
+  },
+  {
+   "item": "revision and accounting counters, rejection log",
+   "held_by": "Session/OODASession/TowerSession",
+   "starting_class": "drone",
+   "swarm_class": "drone",
+   "note": ""
+  },
+  {
+   "item": "action ticket and pending logits",
+   "held_by": "Session._pending",
+   "starting_class": "operation",
+   "swarm_class": "operation",
+   "note": ""
+  },
+  {
+   "item": "resident evidence product (code, selection, revisions)",
+   "held_by": "OODASession.evidence",
+   "starting_class": "operation",
+   "swarm_class": "operation",
+   "note": ""
+  },
+  {
+   "item": "temporal history window, policy state, publication log",
+   "held_by": "TemporalChannel",
+   "starting_class": "drone",
+   "swarm_class": "drone",
+   "note": "a channel may be subscribed by several drones observing one series"
+  },
+  {
+   "item": "temporal worker thread and queue",
+   "held_by": "TemporalLane",
+   "starting_class": "drone",
+   "swarm_class": "global",
+   "note": "one shared executor for all channels"
+  },
+  {
+   "item": "hop transform",
+   "held_by": "EvidenceRefiner.interpretation.hop_transform",
+   "starting_class": "unshareable",
+   "swarm_class": "operation",
+   "note": "was assigned on the shared module during each call; now a context variable"
+  },
+  {
+   "item": "expert usage tallies",
+   "held_by": "ExpertSubstrate.usage_by_site",
+   "starting_class": "global",
+   "swarm_class": "global",
+   "note": "accounting over all drones; unsynchronized under concurrent execution"
+  },
+  {
+   "item": "expert ablation switch",
+   "held_by": "ExpertSubstrate.disabled",
+   "starting_class": "global",
+   "swarm_class": "global",
+   "note": "a configuration, not per drone"
+  },
+  {
+   "item": "PLE report / last_gate diagnostics",
+   "held_by": "PLE.report, PLE.last_gate",
+   "starting_class": "unshareable",
+   "swarm_class": "global",
+   "note": "overwritten per call on the shared module; diagnostic only, outputs unaffected"
+  },
+  {
+   "item": "authority counters",
+   "held_by": "Authority.cheap_checks",
+   "starting_class": "global",
+   "swarm_class": "global",
+   "note": "diagnostic"
+  },
+  {
+   "item": "kernel intermediates (gathered state, activations)",
+   "held_by": "call frames",
+   "starting_class": "temporary",
+   "swarm_class": "temporary",
+   "note": ""
+  }
+ ],
+ "measured": {
+  "starting/core/4drones/128pages": {
+   "tower_bytes": 2615472,
+   "private_bytes_per_drone": {
+    "drone0": 172608,
+    "drone1": 2788080,
+    "drone2": 2788080,
+    "drone3": 2788080
+   },
+   "shared_between_drones_bytes": 0,
+   "duplicated_content_redundant_bytes": 6280192,
+   "duplicated_content": [
+    {
+     "bytes": 393216,
+     "copies": 6,
+     "path": "drone._modules['core']._modules['correction']._modules['1']._parameters['weight']",
+     "redundant_bytes": 1966080
+    },
+    {
+     "bytes": 131072,
+     "copies": 6,
+     "path": "drone._modules['core']._modules['correction']._modules['3']._parameters['weight']",
+     "redundant_bytes": 655360
+    },
+    {
+     "bytes": 262144,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['substrate']._modules['up']._parameters['weight']",
+     "redundant_bytes": 524288
+    },
+    {
+     "bytes": 262144,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['blocks']._modules['0']._modules['channel']._modules['up']._parameters['weight']",
+     "redundant_bytes": 524288
+    },
+    {
+     "bytes": 131072,
+     "copies": 4,
+     "path": "drone._buffers['codes']",
+     "redundant_bytes": 393216
+    },
+    {
+     "bytes": 131072,
+     "copies": 3,
+     "path": "drone.authority._first_ref",
+     "redundant_bytes": 262144
+    },
+    {
+     "bytes": 131072,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['substrate']._modules['down']._parameters['weight']",
+     "redundant_bytes": 262144
+    },
+    {
+     "bytes": 131072,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['query']._modules['1']._parameters['weight']",
+     "redundant_bytes": 262144
+    },
+    {
+     "bytes": 131072,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['writer']._modules['1']._parameters['weight']",
+     "redundant_bytes": 262144
+    },
+    {
+     "bytes": 131072,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['blocks']._modules['0']._modules['channel']._modules['down']._parameters['weight']",
+     "redundant_bytes": 262144
+    },
+    {
+     "bytes": 65536,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['blocks']._modules['0']._modules['ersa']._modules['out']._parameters['weight']",
+     "redundant_bytes": 131072
+    },
+    {
+     "bytes": 65536,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['blocks']._modules['0']._modules['ersa']._modules['v']._parameters['weight']",
+     "redundant_bytes": 131072
+    },
+    {
+     "bytes": 65536,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['blocks']._modules['0']._modules['ersa']._modules['k']._parameters['weight']",
+     "redundant_bytes": 131072
+    },
+    {
+     "bytes": 65536,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['blocks']._modules['0']._modules['ersa']._modules['q']._parameters['weight']",
+     "redundant_bytes": 131072
+    },
+    {
+     "bytes": 32768,
+     "copies": 3,
+     "path": "drone._modules['harp']._modules['embed']._parameters['weight']",
+     "redundant_bytes": 65536
+    },
+    {
+     "bytes": 16384,
+     "copies": 4,
+     "path": "drone._buffers['keys']",
+     "redundant_bytes": 49152
+    },
+    {
+     "bytes": 16384,
+     "copies": 4,
+     "path": "drone._s.cells",
+     "redundant_bytes": 49152
+    },
+    {
+     "bytes": 16384,
+     "copies": 3,
+     "path": "drone._modules['harp']._modules['resident']._parameters['_last_ref']",
+     "redundant_bytes": 32768
+    },
+    {
+     "bytes": 16384,
+     "copies": 3,
+     "path": "drone._modules['harp']._modules['query_proj']._parameters['weight']",
+     "redundant_bytes": 32768
+    },
+    {
+     "bytes": 8192,
+     "copies": 3,
+     "path": "drone._modules['harp']._modules['page_ff']._modules['2']._parameters['weight']",
+     "redundant_bytes": 16384
+    },
+    {
+     "bytes": 8192,
+     "copies": 3,
+     "path": "drone._modules['harp']._modules['page_ff']._modules['0']._parameters['weight']",
+     "redundant_bytes": 16384
+    },
+    {
+     "bytes": 4096,
+     "copies": 4,
+     "path": "drone._buffers['pages']",
+     "redundant_bytes": 12288
+    },
+    {
+     "bytes": 4096,
+     "copies": 3,
+     "path": "drone._modules['harp']._modules['page_att']._modules['o']._parameters['weight']",
+     "redundant_bytes": 8192
+    },
+    {
+     "bytes": 4096,
+     "copies": 3,
+     "path": "drone._modules['harp']._modules['page_att']._modules['v']._parameters['weight']",
+     "redundant_bytes": 8192
+    },
+    {
+     "bytes": 4096,
+     "copies": 3,
+     "path": "drone._modules['harp']._modules['page_att']._modules['k']._parameters['weight']",
+     "redundant_bytes": 8192
+    },
+    {
+     "bytes": 4096,
+     "copies": 3,
+     "path": "drone._modules['harp']._modules['page_att']._modules['q']._parameters['weight']",
+     "redundant_bytes": 8192
+    },
+    {
+     "bytes": 1024,
+     "copies": 9,
+     "path": "drone._modules['harp']._parameters['byte_pos']",
+     "redundant_bytes": 8192
+    },
+    {
+     "bytes": 4096,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['blocks']._modules['0']._modules['ersa']._modules['gates']._parameters['weight']",
+     "redundant_bytes": 8192
+    },
+    {
+     "bytes": 1536,
+     "copies": 6,
+     "path": "drone._modules['core']._modules['correction']._modules['0']._parameters['weight']",
+     "redundant_bytes": 7680
+    },
+    {
+     "bytes": 2048,
+     "copies": 4,
+     "path": "drone._s.tails",
+     "redundant_bytes": 6144
+    },
+    {
+     "bytes": 3072,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._buffers['walsh']",
+     "redundant_bytes": 6144
+    },
+    {
+     "bytes": 512,
+     "copies": 12,
+     "path": "drone._modules['core']._modules['backbone']._modules['final']._parameters['weight']",
+     "redundant_bytes": 5632
+    },
+    {
+     "bytes": 1024,
+     "copies": 6,
+     "path": "drone._modules['core']._modules['correction']._modules['1']._parameters['bias']",
+     "redundant_bytes": 5120
+    },
+    {
+     "bytes": 1024,
+     "copies": 6,
+     "path": "drone._modules['core']._modules['backbone']._modules['query']._modules['0']._parameters['bias']",
+     "redundant_bytes": 5120
+    },
+    {
+     "bytes": 2048,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['blocks']._modules['0']._modules['ersa']._modules['og']._parameters['weight']",
+     "redundant_bytes": 4096
+    },
+    {
+     "bytes": 2048,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['blocks']._modules['0']._modules['ersa']._modules['conv']._parameters['weight']",
+     "redundant_bytes": 4096
+    },
+    {
+     "bytes": 1024,
+     "copies": 4,
+     "path": "drone._buffers['order']",
+     "redundant_bytes": 3072
+    },
+    {
+     "bytes": 1024,
+     "copies": 4,
+     "path": "drone._buffers['cues']",
+     "redundant_bytes": 3072
+    },
+    {
+     "bytes": 512,
+     "copies": 6,
+     "path": "drone.authority._last_ref",
+     "redundant_bytes": 2560
+    },
+    {
+     "bytes": 512,
+     "copies": 4,
+     "path": "drone._h",
+     "redundant_bytes": 1536
+    }
+   ],
+   "private_and_shared_bytes_by_path": {
+    "drone._modules[core]._modules[correction]._modules[1]._parameters[weight]": 1179648,
+    "drone._modules[core]._modules[backbone]._modules[apra]._modules[1]._parameters[weight]": 1179648,
+    "drone._modules[core]._modules[backbone]._modules[substrate]._modules[up]._parameters[weight]": 786432,
+    "drone._modules[core]._modules[backbone]._modules[blocks]._modules[0]._modules[channel]._modules[up]._parameters[weight]": 786432,
+    "drone.authority._first_ref": 393216,
+    "drone._modules[harp]._modules[resident]._buffers[codes]": 393216,
+    "drone._modules[core]._modules[correction]._modules[3]._parameters[weight]": 393216,
+    "drone._modules[core]._modules[backbone]._modules[substrate]._modules[down]._parameters[weight]": 393216,
+    "drone._modules[core]._modules[backbone]._modules[apra]._modules[3]._parameters[weight]": 393216,
+    "drone._modules[core]._modules[backbone]._modules[query]._modules[1]._parameters[weight]": 393216,
+    "drone._modules[core]._modules[backbone]._modules[writer]._modules[1]._parameters[weight]": 393216,
+    "drone._modules[core]._modules[backbone]._modules[blocks]._modules[0]._modules[channel]._modules[down]._parameters[weight]": 393216,
+    "drone._modules[core]._modules[backbone]._modules[blocks]._modules[0]._modules[ersa]._modules[out]._parameters[weight]": 196608,
+    "drone._modules[core]._modules[backbone]._modules[blocks]._modules[0]._modules[ersa]._modules[v]._parameters[weight]": 196608,
+    "drone._modules[core]._modules[backbone]._modules[blocks]._modules[0]._modules[ersa]._modules[k]._parameters[weight]": 196608,
+    "drone._modules[core]._modules[backbone]._modules[blocks]._modules[0]._modules[ersa]._modules[q]._parameters[weight]": 196608,
+    "drone._buffers[codes]": 131072,
+    "drone._modules[harp]._modules[embed]._parameters[weight]": 98304,
+    "drone._s.cells": 65536,
+    "drone._modules[harp]._modules[resident]._buffers[keys]": 49152,
+    "drone._modules[harp]._modules[resident]._parameters[_last_ref]": 49152,
+    "drone._modules[harp]._modules[query_proj]._parameters[weight]": 49152,
+    "drone._modules[harp]._modules[page_ff]._modules[2]._parameters[weight]": 24576,
+    "drone._modules[harp]._modules[page_ff]._modules[0]._parameters[weight]": 24576,
+    "drone._buffers[keys]": 16384,
+    "drone._modules[harp]._modules[resident]._buffers[pages]": 12288,
+    "drone._modules[harp]._modules[page_att]._modules[o]._parameters[weight]": 12288,
+    "drone._modules[harp]._modules[page_att]._modules[v]._parameters[weight]": 12288,
+    "drone._modules[harp]._modules[page_att]._modules[k]._parameters[weight]": 12288,
+    "drone._modules[harp]._modules[page_att]._modules[q]._parameters[weight]": 12288,
+    "drone._modules[core]._modules[backbone]._modules[blocks]._modules[0]._modules[ersa]._modules[gates]._parameters[weight]": 12288,
+    "drone._modules[core]._modules[backbone]._buffers[walsh]": 9216,
+    "drone._s.tails": 8192,
+    "drone._modules[core]._modules[backbone]._modules[blocks]._modules[0]._modules[ersa]._modules[og]._parameters[weight]": 6144,
+    "drone._modules[core]._modules[backbone]._modules[blocks]._modules[0]._modules[ersa]._modules[conv]._parameters[weight]": 6144,
+    "drone._modules[core]._modules[correction]._modules[0]._parameters[weight]": 4608,
+    "drone._modules[core]._modules[backbone]._modules[apra]._modules[0]._parameters[weight]": 4608,
+    "drone._buffers[pages]": 4096,
+    "drone._modules[harp]._modules[resident]._buffers[order]": 3072,
+    "drone._modules[harp]._modules[resident]._buffers[cues]": 3072
+   },
+   "note": "drone0 is charged no parameters; drone i>0 is charged its own tower (identical weights)"
+  },
+  "starting/evidence/4drones/128pages": {
+   "tower_bytes": 4363632,
+   "private_bytes_per_drone": {
+    "drone0": 470080,
+    "drone1": 4833712,
+    "drone2": 4833712,
+    "drone3": 4833712
+   },
+   "shared_between_drones_bytes": 0,
+   "duplicated_content_redundant_bytes": 10670040,
+   "duplicated_content": [
+    {
+     "bytes": 393216,
+     "copies": 6,
+     "path": "drone._modules['core']._modules['correction']._modules['1']._parameters['weight']",
+     "redundant_bytes": 1966080
+    },
+    {
+     "bytes": 974848,
+     "copies": 3,
+     "path": "drone._modules['evidence']._modules['addressing']._modules['query']._modules['0']._parameters['weight']",
+     "redundant_bytes": 1949696
+    },
+    {
+     "bytes": 131072,
+     "copies": 6,
+     "path": "drone._modules['core']._modules['correction']._modules['3']._parameters['weight']",
+     "redundant_bytes": 655360
+    },
+    {
+     "bytes": 262144,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['substrate']._modules['up']._parameters['weight']",
+     "redundant_bytes": 524288
+    },
+    {
+     "bytes": 262144,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['blocks']._modules['0']._modules['channel']._modules['up']._parameters['weight']",
+     "redundant_bytes": 524288
+    },
+    {
+     "bytes": 229376,
+     "copies": 3,
+     "path": "drone._modules['evidence']._modules['addressing']._modules['query']._modules['2']._parameters['weight']",
+     "redundant_bytes": 458752
+    },
+    {
+     "bytes": 132608,
+     "copies": 4,
+     "path": "drone.resident_evidence.provider.table",
+     "redundant_bytes": 397824
+    },
+    {
+     "bytes": 131072,
+     "copies": 4,
+     "path": "drone._buffers['codes']",
+     "redundant_bytes": 393216
+    },
+    {
+     "bytes": 131072,
+     "copies": 4,
+     "path": "drone.resident_evidence.provider.bank",
+     "redundant_bytes": 393216
+    },
+    {
+     "bytes": 196608,
+     "copies": 3,
+     "path": "drone._modules['evidence']._modules['addressing']._modules['page']._modules['0']._parameters['weight']",
+     "redundant_bytes": 393216
+    },
+    {
+     "bytes": 131072,
+     "copies": 3,
+     "path": "drone.authority._first_ref",
+     "redundant_bytes": 262144
+    },
+    {
+     "bytes": 131072,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['substrate']._modules['down']._parameters['weight']",
+     "redundant_bytes": 262144
+    },
+    {
+     "bytes": 131072,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['query']._modules['1']._parameters['weight']",
+     "redundant_bytes": 262144
+    },
+    {
+     "bytes": 131072,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['writer']._modules['1']._parameters['weight']",
+     "redundant_bytes": 262144
+    },
+    {
+     "bytes": 131072,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['blocks']._modules['0']._modules['channel']._modules['down']._parameters['weight']",
+     "redundant_bytes": 262144
+    },
+    {
+     "bytes": 98304,
+     "copies": 3,
+     "path": "drone._modules['evidence']._modules['addressing']._modules['page']._modules['2']._parameters['weight']",
+     "redundant_bytes": 196608
+    },
+    {
+     "bytes": 65536,
+     "copies": 3,
+     "path": "drone._modules['evidence']._modules['addressing']._modules['token']._parameters['weight']",
+     "redundant_bytes": 131072
+    },
+    {
+     "bytes": 65536,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['blocks']._modules['0']._modules['ersa']._modules['out']._parameters['weight']",
+     "redundant_bytes": 131072
+    },
+    {
+     "bytes": 65536,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['blocks']._modules['0']._modules['ersa']._modules['v']._parameters['weight']",
+     "redundant_bytes": 131072
+    },
+    {
+     "bytes": 65536,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['blocks']._modules['0']._modules['ersa']._modules['k']._parameters['weight']",
+     "redundant_bytes": 131072
+    },
+    {
+     "bytes": 65536,
+     "copies": 3,
+     "path": "drone._modules['core']._modules['backbone']._modules['blocks']._modules['0']._modules['ersa']._modules['q']._parameters['weight']",
+     "redundant_bytes": 131072
+    },
+    {
+     "bytes": 32752,
+     "copies": 4,
+     "path": "drone.resident_evidence.index.base",
+     "redundant_bytes": 98256
+    },
+    {
+     "bytes": 33152,
+     "copies": 3,
+     "path": "drone._modules['evidence']._modules['interpretation']._modules['encoder']._modules['delta']._parameters['weight']",
+     "redundant_bytes": 66304
+    },
+    {
+     "bytes": 32768,
+     "copies": 3,
+     "path": "drone._modules['harp']._modules['embed']._parameters['weight']",
+     "redundant_bytes": 65536
+    },
+    {
+     "bytes": 16384,
+     "copies": 4,
+     "path": "drone._buffers['keys']",
+     "redundant_bytes": 49152
+    },
+    {
+     "bytes": 16384,
+     "copies": 4,
+     "path": "drone._s.cells",
+     "redundant_bytes": 49152
+    },
+    {
+     "bytes": 16384,
+     "copies": 3,
+     "path": "drone._modules['evidence']._modules['interpretation']._modules['encoder']._modules['down']._parameters['weight']",
+     "redundant_bytes": 32768
+    },
+    {
+     "bytes": 16384,
+     "copies": 3,
+     "path": "drone._modules['harp']._modules['resident']._parameters['_last_ref']",
+     "redundant_bytes": 32768
+    },
+    {
+     "bytes": 16384,
+     "copies": 3,
+     "path": "drone._modules['harp']._modules['query_proj']._parameters['weight']",
+     "redundant_bytes": 32768
+    },
+    {
+     "bytes": 12288,
+     "copies": 3,
+     "path": "drone._modules['evidence']._modules['interpretation']._modules['encoder']._modules['layers']._modules['0']._modules['qkv']._parameters['weight']",
+     "redundant_bytes": 24576
+    },
+    {
+     "bytes": 10880,
+     "copies": 3,
+     "path": "drone._modules['evidence']._modules['interpretation']._modules['encoder']._modules['layers']._modules['0']._modules['channel']._modules['ffn']._modules['out']._parameters['weight']",
+     "redundant_bytes": 21760
+    },
+    {
+     "bytes": 10880,
+     "copies": 3,
+     "path": "drone._modules['evidence']._modules['interpretation']._modules['encoder']._modules['layers']._modules['0']._modules['channel']._modules['ffn']._modules['up']._parameters['weight']",
+     "redundant_bytes": 21760
+    },
+    {
+     "bytes": 10880,
+     "copies": 3,
+     "path": "drone._modules['evidence']._modules['interpretation']._modules['encoder']._modules['layers']._modules['0']._modules['channel']._modules['ffn']._modules['gate']._parameters['weight']",
+     "redundant_bytes": 21760
+    },
+    {
+     "bytes": 8192,
+     "copies": 3,
+     "path": "drone._modules['evidence']._modules['interpretation']._modules['head']._modules['out']._parameters['weight']",
+     "redundant_bytes": 16384
+    },
+    {
+     "bytes": 8192,
+     "copies": 3,
+     "path": "drone._modules['evidence']._modules['interpretation']._modules['head']._modules['q']._parameters['weight']",
+     "redundant_bytes": 16384
+    },
+    {
+     "bytes": 8192,
+     "copies": 3,
+     "path": "drone._modules['evidence']._modules['interpretation']._modules['head']._modules['fine_q']._parameters['weight']",
+     "redundant_bytes": 16384
+    },
+    {
+     "bytes": 8192,
+     "copies": 3,
+     "path": "drone._modules['evidence']._modules['interpretation']._modules['head']._modules['coarse_q']._parameters['weight']",
+     "redundant_bytes": 16384
+    },
+    {
+     "bytes": 8192,
+     "copies": 3,
+     "path": "drone._modules['harp']._modules['page_ff']._modules['2']._parameters['weight']",
+     "redundant_bytes": 16384
+    },
+    {
+     "bytes": 8192,
+     "copies": 3,
+     "path": "drone._modules['harp']._modules['page_ff']._modules['0']._parameters['weight']",
+     "redundant_bytes": 16384
+    },
+    {
+     "bytes": 4096,
+     "copies": 4,
+     "path": "drone._buffers['pages']",
+     "redundant_bytes": 12288
+    }
+   ],
+   "private_and_shared_bytes_by_path": {
+    "drone._modules[evidence]._modules[addressing]._modules[query]._modules[0]._parameters[weight]": 2924544,
+    "drone._modules[core]._modules[correction]._modules[1]._parameters[weight]": 1179648,
+    "drone._modules[core]._modules[backbone]._modules[apra]._modules[1]._parameters[weight]": 1179648,
+    "drone._modules[core]._modules[backbone]._modules[substrate]._modules[up]._parameters[weight]": 786432,
+    "drone._modules[core]._modules[backbone]._modules[blocks]._modules[0]._modules[channel]._modules[up]._parameters[weight]": 786432,
+    "drone._modules[evidence]._modules[addressing]._modules[query]._modules[2]._parameters[weight]": 688128,
+    "drone._modules[evidence]._modules[addressing]._modules[page]._modules[0]._parameters[weight]": 589824,
+    "drone.resident_evidence.provider.table": 530432,
+    "drone.resident_evidence.provider.bank": 524288,
+    "drone.authority._first_ref": 393216,
+    "drone._modules[harp]._modules[resident]._buffers[codes]": 393216,
+    "drone._modules[core]._modules[correction]._modules[3]._parameters[weight]": 393216,
+    "drone._modules[core]._modules[backbone]._modules[substrate]._modules[down]._parameters[weight]": 393216,
+    "drone._modules[core]._modules[backbone]._modules[apra]._modules[3]._parameters[weight]": 393216,
+    "drone._modules[core]._modules[backbone]._modules[query]._modules[1]._parameters[weight]": 393216,
+    "drone._modules[core]._modules[backbone]._modules[writer]._modules[1]._parameters[weight]": 393216,
+    "drone._modules[core]._modules[backbone]._modules[blocks]._modules[0]._modules[channel]._modules[down]._parameters[weight]": 393216,
+    "drone._modules[evidence]._modules[addressing]._modules[page]._modules[2]._parameters[weight]": 294912,
+    "drone._modules[evidence]._modules[addressing]._modules[token]._parameters[weight]": 196608,
+    "drone._modules[core]._modules[backbone]._modules[blocks]._modules[0]._modules[ersa]._modules[out]._parameters[weight]": 196608,
+    "drone._modules[core]._modules[backbone]._modules[blocks]._modules[0]._modules[ersa]._modules[v]._parameters[weight]": 196608,
+    "drone._modules[core]._modules[backbone]._modules[blocks]._modules[0]._modules[ersa]._modules[k]._parameters[weight]": 196608,
+    "drone._modules[core]._modules[backbone]._modules[blocks]._modules[0]._modules[ersa]._modules[q]._parameters[weight]": 196608,
+    "drone._buffers[codes]": 131072,
+    "drone.resident_evidence.index.base": 131008,
+    "drone._modules[evidence]._modules[interpretation]._modules[encoder]._modules[delta]._parameters[weight]": 99456,
+    "drone._modules[harp]._modules[embed]._parameters[weight]": 98304,
+    "drone._s.cells": 65536,
+    "drone._modules[evidence]._modules[interpretation]._modules[encoder]._modules[down]._parameters[weight]": 49152,
+    "drone._modules[harp]._modules[resident]._buffers[keys]": 49152,
+    "drone._modules[harp]._modules[resident]._parameters[_last_ref]": 49152,
+    "drone._modules[harp]._modules[query_proj]._parameters[weight]": 49152,
+    "drone._modules[evidence]._modules[interpretation]._modules[encoder]._modules[layers]._modules[0]._modules[qkv]._parameters[weight]": 36864,
+    "drone._modules[evidence]._modules[interpretation]._modules[encoder]._modules[layers]._modules[0]._modules[channel]._modules[ffn]._modules[out]._parameters[weight]": 32640,
+    "drone._modules[evidence]._modules[interpretation]._modules[encoder]._modules[layers]._modules[0]._modules[channel]._modules[ffn]._modules[up]._parameters[weight]": 32640,
+    "drone._modules[evidence]._modules[interpretation]._modules[encoder]._modules[layers]._modules[0]._modules[channel]._modules[ffn]._modules[gate]._parameters[weight]": 32640,
+    "drone._modules[evidence]._modules[interpretation]._modules[head]._modules[out]._parameters[weight]": 24576,
+    "drone._modules[evidence]._modules[interpretation]._modules[head]._modules[q]._parameters[weight]": 24576,
+    "drone._modules[evidence]._modules[interpretation]._modules[head]._modules[fine_q]._parameters[weight]": 24576,
+    "drone._modules[evidence]._modules[interpretation]._modules[head]._modules[coarse_q]._parameters[weight]": 24576
+   },
+   "note": "drone0 is charged no parameters; drone i>0 is charged its own tower (identical weights)"
+  }
+ }
+}
