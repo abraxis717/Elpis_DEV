@@ -161,20 +161,23 @@ class ExpertSubstrate(nn.Module):
         scale = (self.config.cap * mean_square.clamp_min(1e-20).sqrt() / _rms(out)).clamp(max=1.0)
         residual = out * scale
         if self.instrument:
-            with torch.no_grad():
-                if route is None:                   # sparse training: route again without its bookkeeping
+            if route is None:                       # sparse training: route again without its bookkeeping
+                with torch.no_grad():
                     seen = inputs.detach()
                     route = self.bank.selection(seen)[0], self.bank.router(seen)
-                ids, scores = route
-                # fresh tensors only: the target itself may be a state buffer that is updated in place
-                size = (mean_square.detach()[:, 0].sqrt() if flat.dtype == torch.float32
-                        else flat.detach().float().square().mean(-1).sqrt())
-                record = (site, ids, scores.detach(), size, residual.detach(), scale.detach() < 1.0)
-                if self.deferred and ids.device.type == 'cpu':
-                    self.pending.append(record)
-                    if len(self.pending) > PENDING_LIMIT:
-                        self.flush(DRAIN)
-                else:
+            ids, scores = route
+            # fresh tensors only (the target itself may be a state buffer that is updated in place); what the
+            # tally derives from them is derived when tallying
+            energy = mean_square if flat.dtype == torch.float32 else flat.detach().float().square().mean(-1, True)
+            record = (site, ids, scores, energy, residual, scale)
+            if torch.is_grad_enabled():             # hold no autograd graph
+                record = (site, ids, scores.detach(), energy.detach(), residual.detach(), scale.detach())
+            if self.deferred and ids.device.type == 'cpu':
+                self.pending.append(record)
+                if len(self.pending) > PENDING_LIMIT:
+                    self.flush(DRAIN)
+            else:
+                with torch.no_grad():
                     self._tally(record)
         return residual.reshape(target.shape)
 
@@ -203,8 +206,8 @@ class ExpertSubstrate(nn.Module):
         return y, (ids, scores)
 
     def _tally(self, record) -> None:
-        site, ids, scores, size, residual, capped = record
-        self.usage_by_site[site].record(ids, scores, None, residual, capped, size=size)
+        site, ids, scores, energy, residual, scale = record
+        self.usage_by_site[site].record(ids, scores, None, residual, scale < 1.0, size=energy[:, 0].sqrt())
 
     def flush(self, count: int | None = None) -> None:
         """Tally deferred records, oldest first (all of them, or ``count``)."""
