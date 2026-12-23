@@ -11,7 +11,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "901631d74b45ccea1137b19efaa3c2fed2cc19f7",
+  "commit": "08691c0327e1405f53930686dc2a2a446d0ad383",
   "dirty": false
  },
  "classes": "``global`` (shareable by every drone of a tower), ``configuration``\n(shareable among drones with a compatible configuration or identical content),\n``drone`` (owned per drone), ``operation`` (owned per in-flight operation),\n``temporary``, ``pooled`` (reusable from a bounded pool), ``lazy`` (created on\nfirst use) and ``unshareable`` (not safely shareable in the current code).",
@@ -224,7 +224,7 @@
    "held_by": "SwarmRuntime",
    "starting_class": "operation",
    "swarm_class": "pooled",
-   "note": "bounded by queue_limit, max_pending and a 65536-record batch log"
+   "note": "bounded by queue_limit, max_pending and an 8192-record batch log"
   },
   {
    "item": "Python objects (session, view, carrier, drone record)",

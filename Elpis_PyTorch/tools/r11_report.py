@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -289,6 +290,16 @@ def qualification() -> list:
     return ['## Qualification', table(['suite', 'status', 'checks', 'blocked'], rows)]
 
 
+def commits() -> str:
+    """The commits the evidence files record, and whether the runtime sources differ between them."""
+    seen = sorted({str(json.loads(p.read_text()).get('git', {}).get('commit', ''))[:7]
+                   for p in EVIDENCE.glob('*.json')} - {''})
+    same = all(subprocess.run(['git', '-C', str(ROOT), 'diff', '--quiet', seen[0], c, '--', 'src', 'Tower', 'OODA',
+                               'UCB', 'qualification'], capture_output=True).returncode == 0 for c in seen[1:])
+    return (f"Evidence commits: {', '.join(seen)}; runtime sources, conserved trees and suites "
+            f"{'identical' if same else 'DIFFER'} across them.")
+
+
 def main(argv=None) -> int:
     global EVIDENCE
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -298,7 +309,7 @@ def main(argv=None) -> int:
     lines = ['# R11 results', '',
              'CPU only, shared virtual machine; latency varies between runs up to about 2×. '
              'Nothing here is a production or hardware qualification.',
-             f"Host: {json.dumps(head.get('environment', {}))}", f"Commit: {head.get('git')}"]
+             f"Host: {json.dumps(head.get('environment', {}))}", commits()]
     for section in (seal, divergence, geometry, addressing, recurrence, ersa, experts, scheduler, allocation, scaling,
                     conservation, device, qualification):
         lines += ['', *section()]

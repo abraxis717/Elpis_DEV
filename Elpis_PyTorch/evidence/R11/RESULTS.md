@@ -2,7 +2,7 @@
 
 CPU only, shared virtual machine; latency varies between runs up to about 2×. Nothing here is a production or hardware qualification.
 Host: {"python": "3.11.18", "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39", "machine": "x86_64", "cpu_count": 4, "torch": "2.8.0+cu128", "torch_cuda_available": false, "torch_threads": 4, "numpy": "2.4.6"}
-Commit: {'commit': '901631d74b45ccea1137b19efaa3c2fed2cc19f7', 'dirty': False}
+Evidence commits: 08691c0, 20c308e, 2306b59, 381ab10, 901631d, 95d7c95, b0f9856; runtime sources, conserved trees and suites identical across them.
 
 ## Seal correction (R11A)
 | case | reads | correct | wrong page | unexpected absent |
@@ -411,3 +411,10 @@ CUDA available: False; every CUDA entry BLOCKED without a device.
 | q8_performance | PASS | 47/47 | 0 |
 | q10_device | PASS_WITH_BLOCKED_GATES | 1/1 | 4 |
 | q10_swarm | PASS_WITH_BLOCKED_GATES | 97/97 | 1 |
+| q11_conservation | PASS | 6/6 | 0 |
+| q11_context | PASS | 28/28 | 0 |
+| q11_device | PASS_WITH_BLOCKED_GATES | 3/3 | 7 |
+| q11_experts | PASS | 16/16 | 0 |
+| q11_kernels | PASS | 10/10 | 0 |
+| q11_runtime | PASS | 14/14 | 0 |
+| q11_scaling | PASS | 13/13 | 0 |
