@@ -6,7 +6,7 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "NONE (R10 delivered; R6 on HOLD)",
+ "active_phase": "NONE (R11 delivered; R6 on HOLD)",
  "completed_phases": [
   "R0",
   "R1",
@@ -18,7 +18,8 @@
   "R7",
   "R8",
   "R9",
-  "R10"
+  "R10",
+  "R11"
  ],
  "phase_status": {
   "R0": "PASS",
@@ -31,11 +32,12 @@
   "R7": "PASS",
   "R8": "PASS",
   "R9": "PASS",
-  "R10": "PARTIAL"
+  "R10": "PARTIAL",
+  "R11": "PARTIAL"
  },
- "latest_implementation_commit": "3ab30cd21c88a4a082a001243ad82834ae0b0996",
+ "latest_implementation_commit": "65fd9766d030ab42d55341c8b39687e1c7ec64c8",
  "components": {
-  "HARP": "SESSION_PASS_16_KEY_RETRIEVAL_AT_CHANCE",
+  "HARP": "SESSION_PASS_SWARM_SEAL_CORRECTED_16_KEY_RETRIEVAL_AT_CHANCE",
   "ERSA": "GRADIENT_PASS",
   "APRA": "PASS_REFINEMENT_LEARNED_1_OF_2_SEEDS",
   "DECODE": "SESSION_PASS",
@@ -47,8 +49,8 @@
   "EXPERT_BANK": "SHARED_SUBSTRATE_PASS",
   "MOE": "HOLD_CONTRIBUTION_GATE_UNMET",
   "TRAINING": "HARNESS_PASS",
-  "PERFORMANCE": "CPU_SWARM_MEASURED_NO_HARDWARE_QUALIFICATION",
-  "SWARM_RUNTIME": "CPU_QUALIFIED_EXACT_CONSERVATION"
+  "PERFORMANCE": "CPU_SWARM_MEASURED_TARGETS_PARTLY_UNMET_NO_HARDWARE_QUALIFICATION",
+  "SWARM_RUNTIME": "CPU_QUALIFIED_EXACT_CONSERVATION_SEGMENTED_CONTEXT"
  },
  "predecessor_baseline": {
   "note": "UCB suites run unmodified on the untouched baseline with torch 2.8.0+cu128 / Python 3.11 (CPU)",
@@ -81,7 +83,7 @@
   "W5C4D4 historical counts (scifact corpus, prefix8 weights unpublished)",
   "live Chronos serving",
   "UCB suites DEPENDENCY_CLOSURE, W5C4D4_R1, W5C4D4_R2, BACKBONE, ARMS, CHRONOS (unpublished assets or sealed paths)",
-  "q10_device CUDA gates (no CUDA device)"
+  "q10_device and q11_device CUDA gates, device_entry CUDA entries (no CUDA device)"
  ],
  "limitations": {
   "numerical": [
@@ -93,22 +95,25 @@
    "Batched page encoding and opt-in batched admission match the per-item paths to float32 rounding; training trajectories differ accordingly.",
    "Mixed-run model comparisons use one seed and reverse under rounding-level perturbation.",
    "HARP product of cosine softmaxes puts at most about 0.5 weight on one page; 16-key retrieval stays at chance.",
-   "The evidence read collapses onto its null slot when a distractor page is present."
+   "The evidence read collapses onto its null slot when a distractor page is present.",
+   "segmented bank products and cached encodings are bit-exact only where calibrated per thread count; the encoding cache is off at 4 threads on this host",
+   "pages whose first 24 bytes agree have equal keys: the selected page depends on admission history (inherited from the predecessor)"
   ],
   "performance": [
    "CPU only; no GPU measurement, no hardware qualification",
-   "swarm single-drone byte about 1.0 ms p50 exact, 0.6-1.5 ms between processes on the measurement VM",
-   "open-loop p99 is dominated by cyclic-GC pauses unless RuntimeConfig(freeze_heap=True)",
-   "shared virtual machine: run-to-run latency varies up to about 2x",
-   "expert usage accounting costs about 0.7 ms per expert-enabled byte (experts.instrument = False removes it)"
+   "evidence recurrence about 1.7x R10 at 128 pages and 1 thread, about 0.9x at 32768 pages (2x target unmet)",
+   "full-Tower direct byte about 1.2 ms (1 ms stretch unmet); core byte about 0.7-0.8 ms p50 depending on host state",
+   "homogeneous open-loop p99 at half sustainable capacity: 4.4 ms median (6.4 ms with settle), not reliably under 5 ms",
+   "expert overhead 44% lower than R10 (50% target unmet); synchronous accounting 94% lower",
+   "shared virtual machine with two speed states: run-to-run latency varies up to about 2x"
   ]
  },
  "last_full_qualification": {
-  "commit": "3ab30cd21c88a4a082a001243ad82834ae0b0996",
+  "commit": "381ab100cfff0d1f751f5d66938a1a8120ab8d37",
   "dirty": false,
-  "checks_passed": 472,
-  "checks_total": 475,
-  "blocked_gates": 14,
+  "checks_passed": 562,
+  "checks_total": 565,
+  "blocked_gates": 21,
   "failed_suites": [
    "q6_experts"
   ]
@@ -138,6 +143,35 @@
   "receipt": "evidence/R10/SEND_BACK_R10.md",
   "reported_defects": [
    "predecessor carrier seal() corrupts resident reads (evidence/R10/seal_defect.json)"
+  ]
+ },
+ "swarm_runtime_r11": {
+  "programme": "ELPIS_SWARM_RUNTIME_R11",
+  "start_commit": "66e0c0494eff996288e8efd54ef2c8f36092d9c1",
+  "phase_status": {
+   "R11A": "PASS",
+   "R11B": "PARTIAL",
+   "R11C": "PASS",
+   "R11D": "PARTIAL",
+   "R11E": "PARTIAL",
+   "R11F": "PARTIAL",
+   "R11G": "PASS",
+   "R11H": "PARTIAL",
+   "R11I": "PASS",
+   "R11J": "PASS",
+   "R11K": "PARTIAL_CUDA_BLOCKED",
+   "R11L": "PASS_EXCEPT_PRIOR_Q6_GATE"
+  },
+  "entry_point": "elpis_unified.swarm.SwarmRuntime (SWARM.md, CONTEXT_STORAGE.md)",
+  "results": "evidence/R11/RESULTS.md",
+  "receipt": "evidence/R11/SEND_BACK_R11.md",
+  "authorized_divergence": "resident reads after seal() follow the corrected carrier (evidence/R11/seal_correction.json)",
+  "unmet_targets": [
+   "evidence recurrence >= 2x R10 (1.72x at 128 pages)",
+   "expert overhead >= 50% lower (44%)",
+   "full-Tower direct byte < 1 ms (1.22 ms)",
+   "open-loop p99 < 5 ms at 50% load (not reliably)",
+   "95% divergence saving for 4-16 KiB appends on short prefixes"
   ]
  }
 }
