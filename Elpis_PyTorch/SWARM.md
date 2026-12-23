@@ -67,6 +67,16 @@ a batch that raises is retried drone by drone.
 | `prefix_cache` | admitted-prefix states reused for later creations (bounded) |
 | `freeze_heap=True` | process-wide `gc.freeze()` at start: removes long generation-2 pauses in large swarms |
 
+**Compatibility keys.** Operations batch under (operation, decision profile or
+chunk length). Everything else that must match (parameters and weight
+generation, device, dtype, tensor layout, state geometry) is fixed for one
+runtime: one tower, guarded by its authority at every kernel call. Packed
+variable-length batching is not used, because padding or splitting a chunk
+changes float results.
+
+**Threads.** Any thread may submit and run requests; one lock serializes
+dispatch. Do not call session methods directly while another thread dispatches.
+
 ## State ownership
 
 `evidence/R10/RUNTIME_OWNERSHIP.json` classifies every item and measures bytes.
@@ -144,6 +154,12 @@ reference. No GPU has executed this runtime.
   `evidence/R10/seal_defect.json`); the swarm inherits it unchanged to conserve
   behaviour.
 
+## Reproduce
+
+`environment/setup_env.sh` pins Python and torch. Suites and benchmarks use
+fixed seeds (40001) and record their configuration, environment and git commit
+in each JSON receipt.
+
 ## Commands
 
 ```bash
@@ -156,5 +172,6 @@ python -B tools/component_sharing.py
 python -B tools/seal_probe.py                       # the predecessor seal() defect
 git worktree add /tmp/elpis-start 38aa74f           # then: conservation against the starting code
 python -B tools/starting_parity.py --start /tmp/elpis-start/Elpis_PyTorch
+python -B tools/scheduler_profile.py                # batch formation, shares, page faults, Python heap
 python -B tools/swarm_report.py                     # render RESULTS.md from the JSON files
 ```

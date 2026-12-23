@@ -607,12 +607,13 @@ class SwarmRuntime:
         """Dispatch until ``requests`` are done (or nothing is runnable)."""
         requests = None if requests is None else list(requests)
         while True:
-            if requests is not None and all(r.done() for r in requests):
-                return
-            if not self.busy():
-                need(requests is None, 'requests cannot progress (suspended drone?)')
-                return
-            self.step()
+            with self._lock:            # judged together: another thread may finish these requests
+                if requests is not None and all(r.done() for r in requests):
+                    return
+                if not self.busy():
+                    need(requests is None, 'requests cannot progress (suspended drone?)')
+                    return
+                self.step()
 
     def close(self) -> None:
         with self._lock:

@@ -13,6 +13,7 @@ from __future__ import annotations
 import gc
 import random
 import sys
+import time
 import weakref
 from pathlib import Path
 
@@ -563,6 +564,148 @@ def at_scale(suite, drones: int = 256, steps: int = 10):
     suite.metric('max_drones_conserved_end_to_end', drones)
 
 
+def concurrent_clients(suite, threads: int = 4, per_thread: int = 2, steps: int = 30):
+    """Client threads submit to and drive one runtime at the same time; each drone equals its
+    reference, and no drone state keeps an autograd graph."""
+    import threading
+    config = configs()['full']
+    drones = threads * per_thread
+    specs = build_specs(drones, temporal=False)
+    scripts = [[op for op in make_script(i, steps, temporal=False, observe_every=6, evict=False) if op[0] != 'seal']
+               for i in range(drones)]
+    expected = []
+    for i in range(drones):
+        reference = Reference(config, specs[i][0], specs[i][1])
+        reference.run(scripts[i])
+        expected.append(reference)
+    swarm = SwarmDrones(frozen(config), specs)
+    rt = swarm.runtime
+    logs: list = [[] for _ in range(drones)]
+    errors: list = []
+    barrier = threading.Barrier(threads)
+
+    def client(t: int) -> None:
+        try:
+            barrier.wait()
+            mine = range(t * per_thread, (t + 1) * per_thread)
+            for j in range(len(scripts[0])):
+                submitted = []
+                for i in mine:
+                    op = scripts[i][j]
+                    if op[0] == 'observe':
+                        submitted.append((i, 'observe', rt.observe(swarm.ids[i], op[1], resident=op[2])))
+                        continue
+                    _, policy, page, byte = op
+                    if policy == 'recurrent' and rt.tower.evidence is None:
+                        policy = 'direct'
+                    kwargs = {'prefix': specs[i][0][page, :24]} if policy in ('refined', 'adaptive') else {}
+                    submitted.append((i, 'act', rt.act(swarm.ids[i], policy, **kwargs)))
+                rt.run([r for _, _, r in submitted])
+                for i, kind, r in submitted:
+                    if kind == 'observe':
+                        logs[i].append(('observe', r.result()))
+                    else:
+                        byte, logits, route = r.result()
+                        path = getattr(swarm.session(i), 'last_evidence_path', None)
+                        logs[i].append(('act', byte, route, logits, path))
+        except Exception as exc:                             # surfaced as a failed check
+            errors.append(f'thread {t}: {type(exc).__name__}: {exc}')
+    workers = [threading.Thread(target=client, args=(t,)) for t in range(threads)]
+    for w in workers:
+        w.start()
+    for w in workers:
+        w.join(600)
+    problems = list(errors)
+    for i in range(drones):
+        problem = compare_logs(expected[i].log, logs[i]) or same_state(expected[i].session, swarm.session(i))
+        if problem:
+            problems.append(f'drone {i}: {problem}')
+    suite.check(not problems, f'concurrency: {threads} client threads over {drones} drones equal the references',
+                problems=problems[:4])
+    graphs = []
+    for i in range(drones):
+        s = swarm.session(i)
+        tensors = [s._h, *s._s.cells, *s._s.tails, s.model.resident.keys]
+        if s.resident_evidence is not None:
+            tensors.append(s.resident_evidence.provider.bank)
+        graphs += [i for t in tensors if t.requires_grad or t.grad_fn is not None]
+    suite.check(not graphs, 'no drone state retains an autograd graph', drones=sorted(set(graphs)))
+
+
+def removal(suite):
+    """Retiring unrelated drones mid-run, and admitting others, leaves every remaining drone on its
+    reference trajectory."""
+    config = configs()['core']
+    specs = build_specs(10)
+    scripts = [make_script(i, 24) for i in range(10)]
+    expected = []
+    for i in range(4):
+        reference = Reference(config, specs[i][0], specs[i][1], specs[i][2])
+        reference.run(scripts[i])
+        expected.append(reference)
+    swarm = SwarmDrones(frozen(config), specs)
+    half = [len(s) // 2 for s in scripts]
+    swarm.run([s[:h] for s, h in zip(scripts, half)])
+    for k in range(4, 10):
+        swarm.runtime.retire(swarm.ids[k])
+    for _ in range(3):
+        ctx = context(300, 32)
+        swarm.runtime.create(ctx, ctx.reshape(-1)[:48])
+    logs = swarm.run([s[h:] for s, h in zip(scripts[:4], half[:4])])
+    problems = []
+    for i in range(4):
+        problem = compare_logs(expected[i].log, logs[i]) or same_state(expected[i].session, swarm.session(i))
+        if problem:
+            problems.append(f'drone {i}: {problem}')
+    suite.check(not problems, 'retiring and admitting unrelated drones leaves the others unchanged',
+                problems=problems[:4])
+
+
+def scaling(suite):
+    """Memory, throughput and latency against drone count (predeclared: each added drone adds the same
+    storage, tower storage constant, batched throughput at 64 drones at least twice one drone's)."""
+    from elpis_unified.swarm.ownership import analyse
+    from elpis_unified.swarm.runtime import SwarmRuntime
+    tower = frozen(configs()['core'])
+    runtime = SwarmRuntime(tower)
+    ctx = context(7, 32)
+    private, total, towers, rate, latency = {}, {}, {}, {}, {}
+    for n in (1, 16, 64):
+        ids = runtime.create_many([dict(pages=ctx, prefix=ctx.reshape(-1)[:64])] * n)
+        for _ in range(3):
+            runtime.run([runtime.act(i) for i in ids])
+        report = analyse([tower], {f'd{i}': [runtime.drones[i].session, runtime.drones[i].session.model.resident]
+                                   for i in ids})
+        private[n] = sorted(set(report['private_bytes_per_drone'].values()))
+        total[n] = sum(report['private_bytes_per_drone'].values()) + report['shared_between_drones_bytes']
+        towers[n] = report['tower_bytes']
+        samples = []
+        started = time.perf_counter()
+        for _ in range(max(10, 320 // n)):
+            at = time.perf_counter()
+            requests = [runtime.act(i) for i in ids]
+            runtime.run(requests)
+            samples += [r.finished - at for r in requests]
+        rate[n] = len(samples) / (time.perf_counter() - started)
+        samples.sort()
+        latency[n] = {'p50_ms': round(samples[len(samples) // 2] * 1e3, 3),
+                      'p99_ms': round(samples[int(len(samples) * 0.99)] * 1e3, 3)}
+        for i in ids:
+            runtime.retire(i)
+    suite.metric('scaling/private_bytes_per_drone', private)
+    suite.metric('scaling/bytes_per_second', {n: round(v, 1) for n, v in rate.items()})
+    suite.metric('scaling/latency', latency)
+    marginal = ((total[16] - total[1]) / 15, (total[64] - total[16]) / 48)
+    suite.metric('scaling/drone_storage_total', total)
+    suite.metric('scaling/marginal_storage_per_drone', marginal)
+    suite.check(marginal[0] == marginal[1] == private[64][-1] and private[16] == private[64],
+                'every added drone adds the same private storage, independent of the count',
+                marginal=marginal, private=private)
+    suite.check(towers[1] == towers[16] == towers[64], 'tower storage does not grow with the number of drones')
+    suite.check(rate[64] >= 2 * rate[1], 'batched execution at 64 drones commits at least twice as fast',
+                rate=rate)
+
+
 # ----------------------------------------------------------------- sections
 def conservation(suite):
     from elpis_unified.swarm.runtime import RuntimeConfig
@@ -954,6 +1097,9 @@ def main() -> int:
     lazy_evidence(suite)
     weight_transition(suite)
     at_scale(suite)
+    concurrent_clients(suite)
+    removal(suite)
+    scaling(suite)
     near_ties(suite)
     long_horizon(suite)
     sharing_invariants(suite)
