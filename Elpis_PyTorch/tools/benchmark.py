@@ -82,11 +82,11 @@ class ReferenceSiteUsage:
         self.entropy = self.contribution = 0.0
         self.selections = torch.zeros(experts, dtype=torch.long)
 
-    def record(self, ids, logits, target, residual, capped):
+    def record(self, ids, logits, target, residual, capped, *, size=None):
         import torch
 
         from elpis_unified.experts import LIVE_RMS
-        size = target.float().square().mean(-1).sqrt()
+        size = target.float().square().mean(-1).sqrt() if size is None else size
         live = size > LIVE_RMS
         self.live += int(live.sum())
         self.contribution += float((residual.float().square().mean(-1).sqrt()[live] / size[live]).sum())

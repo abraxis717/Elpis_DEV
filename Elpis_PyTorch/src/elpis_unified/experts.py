@@ -2,7 +2,11 @@
 
 One Tower ``PackedBank`` (state-conditioned top-2, or hybrid: expert 0 plus
 the best routed expert) is shared by every site; each site has its own input
-RMSNorm. A site output is ``target + r`` with ``r = bank(norm(source))`` capped
+RMSNorm. Outside sparse training the routing is evaluated once per call and
+reused by the accounting, and accounting is deferred by default: each call keeps
+fresh tensors it already computed, and the statistics are tallied in call order
+at the next synchronization (``usage``, ``flush``), a bounded number of calls
+later at the latest. A site output is ``target + r`` with ``r = bank(norm(source))`` capped
 to ``cap * rms(target)`` per row, so existing operator semantics are only
 perturbed boundedly. The bank's output projection starts at zero: a fresh
 substrate is exactly neutral. Sites are independent; routing never synchronizes
@@ -20,6 +24,7 @@ decode    latent entering the tied Decode readout
 """
 from __future__ import annotations
 
+import collections
 import math
 
 import torch
@@ -35,6 +40,8 @@ def _rms(x):
 
 
 LIVE_RMS = 1e-6     # below this a target carries no signal; its contribution ratio is not defined
+PENDING_LIMIT = 1024    # deferred records held before the oldest are tallied on the spot
+DRAIN = 4               # records tallied per call once the limit is reached
 
 
 class SiteUsage:
@@ -50,33 +57,55 @@ class SiteUsage:
 
     def reset(self):
         self.calls = self.rows = 0
-        self.tallies = None         # [live rows, capped live rows], [contribution, entropy], selections
+        self.live = self.capped = 0                 # host tallies (CPU execution)
+        self.contribution = self.entropy = 0.0
+        self.selected = [0] * self.experts
+        self.tallies = None                         # device tallies (accelerator execution)
 
-    def record(self, ids, logits, target, residual, capped):
-        size = target.float().square().mean(-1).sqrt()
+    def record(self, ids, logits, target, residual, capped, *, size=None):
+        """Tally one call. ``size`` is ``target``'s per-row RMS when already computed."""
+        if size is None:
+            size = target.float().square().mean(-1).sqrt()
         live = size > LIVE_RMS
         ratio = (residual.float().square().mean(-1).sqrt() / size.clamp_min(LIVE_RMS)).masked_fill(~live, 0.0)
         p = logits.float().softmax(-1)
         flat = ids.reshape(-1)
+        entropy = -(p * p.clamp_min(1e-30).log()).sum()
+        self.calls += 1
+        self.rows += len(ids)
+        if flat.device.type == 'cpu':
+            # the same float32 sums, accumulated in double in call order, as the device tallies hold
+            if len(ids) == 1:
+                is_live = live.item()
+                self.live += is_live
+                self.capped += is_live and capped.reshape(-1).item()
+                self.contribution += ratio.item()
+            else:
+                self.live += int(live.sum())
+                self.capped += int((capped.reshape(-1) & live).sum())
+                self.contribution += ratio.sum().item()
+            self.entropy += entropy.item()
+            for i in flat.tolist():
+                self.selected[i] += 1
+            return
         if self.tallies is None or self.tallies[0].device != flat.device:
             old = self.tallies or (torch.zeros(2, dtype=torch.long), torch.zeros(2, dtype=torch.float64),
                                    torch.zeros(self.experts, dtype=torch.long))
             self.tallies = tuple(t.to(flat.device) for t in old)
         counts, sums, selections = self.tallies
         counts += torch.stack((live.sum(), (capped.reshape(-1) & live).sum()))
-        sums += torch.stack((ratio.sum(), -(p * p.clamp_min(1e-30).log()).sum())).double()
+        sums += torch.stack((ratio.sum(), entropy)).double()
         selections.scatter_add_(0, flat, torch.ones_like(flat))
-        self.calls += 1
-        self.rows += len(ids)
 
     def summary(self) -> dict:
-        if self.tallies is None:
-            live = capped = 0
-            contribution = entropy = 0.0
-            selections = torch.zeros(self.experts, dtype=torch.long)
-        else:
-            counts, sums, selections = (t.cpu() for t in self.tallies)
-            (live, capped), (contribution, entropy) = counts.tolist(), sums.tolist()
+        live, capped, contribution, entropy = self.live, self.capped, self.contribution, self.entropy
+        selections = torch.tensor(self.selected, dtype=torch.long)
+        if self.tallies is not None:
+            counts, sums, chosen = (t.cpu() for t in self.tallies)
+            (more_live, more_capped), (more_contribution, more_entropy) = counts.tolist(), sums.tolist()
+            live, capped = live + more_live, capped + more_capped
+            contribution, entropy = contribution + more_contribution, entropy + more_entropy
+            selections = selections + chosen
         total = int(selections.sum())
         load = (selections.double() / total) if total else selections.double()
         norm = math.log(self.experts)
@@ -100,6 +129,8 @@ class ExpertSubstrate(nn.Module):
         self.norms = nn.ModuleDict({site: nn.RMSNorm(DIM, eps=1e-6) for site in config.sites})
         self.disabled: set = set()          # runtime ablation switch (not serialized)
         self.instrument = True
+        self.deferred = True                # tally at synchronization points, not on the byte path
+        self.pending: collections.deque = collections.deque()
         self.usage_by_site = {site: SiteUsage(config.experts) for site in config.sites}
 
     @torch.no_grad()
@@ -125,16 +156,62 @@ class ExpertSubstrate(nn.Module):
         flat = target.reshape(-1, DIM)
         origin = flat if source is None else source.reshape(-1, DIM)
         inputs = self.norms[site](origin)
-        out = self.bank(inputs)
-        scale = (self.config.cap * _rms(flat) / _rms(out)).clamp(max=1.0)
+        out, route = self._bank(inputs)
+        mean_square = flat.square().mean(-1, keepdim=True)
+        scale = (self.config.cap * mean_square.clamp_min(1e-20).sqrt() / _rms(out)).clamp(max=1.0)
         residual = out * scale
         if self.instrument:
             with torch.no_grad():
-                seen = inputs.detach()
-                ids, _ = self.bank.selection(seen)
-                self.usage_by_site[site].record(ids, self.bank.router(seen), flat.detach(), residual.detach(),
-                                                scale.detach() < 1.0)
+                if route is None:                   # sparse training: route again without its bookkeeping
+                    seen = inputs.detach()
+                    route = self.bank.selection(seen)[0], self.bank.router(seen)
+                ids, scores = route
+                # fresh tensors only: the target itself may be a state buffer that is updated in place
+                size = (mean_square.detach()[:, 0].sqrt() if flat.dtype == torch.float32
+                        else flat.detach().float().square().mean(-1).sqrt())
+                record = (site, ids, scores.detach(), size, residual.detach(), scale.detach() < 1.0)
+                if self.deferred and ids.device.type == 'cpu':
+                    self.pending.append(record)
+                    if len(self.pending) > PENDING_LIMIT:
+                        self.flush(DRAIN)
+                else:
+                    self._tally(record)
         return residual.reshape(target.shape)
+
+    def _bank(self, x: torch.Tensor):
+        """``bank(x)`` and, outside sparse training, the routing it used (``ids``, router ``scores``)."""
+        bank = self.bank
+        if bank.sparse_training:                    # its bookkeeping and casts stay the bank's own
+            return bank(x), None
+        scores = bank.router(x)
+        if bank.hybrid:
+            j = scores[:, 1:].argmax(-1, keepdim=True) + 1
+            ids = torch.cat((torch.zeros_like(j), j), -1)
+            values = scores.gather(-1, ids)
+        else:
+            values, ids = scores.topk(2, dim=-1, sorted=True)
+        p = values.softmax(-1)
+        if x.shape[0] == 1:
+            i, j = ids[0].tolist()
+            return p[0, 0] * bank.expert(x, i) + p[0, 1] * bank.expert(x, j), (ids, scores)
+        if bank.grouped_dispatch:
+            return bank(x), (ids, scores)
+        y = torch.zeros_like(x)
+        for i in ids.unique().tolist():
+            row, slot = (ids == i).nonzero(as_tuple=True)
+            y = y.index_add(0, row, bank.expert(x.index_select(0, row), i) * p[row, slot, None])
+        return y, (ids, scores)
+
+    def _tally(self, record) -> None:
+        site, ids, scores, size, residual, capped = record
+        self.usage_by_site[site].record(ids, scores, None, residual, capped, size=size)
+
+    def flush(self, count: int | None = None) -> None:
+        """Tally deferred records, oldest first (all of them, or ``count``)."""
+        with torch.no_grad():
+            while self.pending and (count is None or count > 0):
+                self._tally(self.pending.popleft())
+                count = None if count is None else count - 1
 
     def apply(self, site: str, target: torch.Tensor, source: torch.Tensor | None = None) -> torch.Tensor:
         residual = self.residual(site, target, source)
@@ -142,9 +219,11 @@ class ExpertSubstrate(nn.Module):
 
     # ------------------------------------------------------------ accounting
     def usage(self) -> dict:
+        self.flush()
         return {site: stats.summary() for site, stats in self.usage_by_site.items()}
 
     def reset_usage(self) -> None:
+        self.pending.clear()
         for stats in self.usage_by_site.values():
             stats.reset()
 
