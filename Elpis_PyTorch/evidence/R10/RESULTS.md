@@ -342,6 +342,20 @@ One drone, one byte (decision + ERSA step):
 | threads4 | optimize_for_inference | 0.377 | False | 0.07 |
 | threads4 | torch_compile | 0.204 | False | 0.21 |
 
+The runtime's single-row ERSA step, piece by piece (µs, medians):
+
+| piece | threads1 | threads4 |
+|---|---|---|
+| authority_check | 8.0 | 9.2 |
+| input_tensor | 9.8 | 12.4 |
+| embed | 18.3 | 22.2 |
+| traced_ersa_block | 246.4 | 310.2 |
+| orient_site | 7.4 | 10.4 |
+| finite_checks | 33.2 | 42.0 |
+| protected_check | 12.8 | 14.5 |
+| row_clones | 9.7 | 10.6 |
+| advance_kernel | 469.0 | 528.0 |
+
 Intra-op threads by batch size:
 
 | batch | 1 thread ms | 2 threads ms | 4 threads ms |

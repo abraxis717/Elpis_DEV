@@ -11,7 +11,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "622e2a3059642cd83c9c6c9e63a99fb6744917cb",
+  "commit": "0a9405bc6e8c03f24ee381ba616f0a496735caa6",
   "dirty": false
  },
  "sections": {
@@ -320,6 +320,30 @@
     "2": 2.3
    },
    "frozen_objects": 154442
+  },
+  "single_row_parts": {
+   "threads1": {
+    "authority_check_us": 8.0,
+    "input_tensor_us": 9.8,
+    "embed_us": 18.3,
+    "traced_ersa_block_us": 246.4,
+    "orient_site_us": 7.4,
+    "finite_checks_us": 33.2,
+    "protected_check_us": 12.8,
+    "row_clones_us": 9.7,
+    "advance_kernel_us": 469.0
+   },
+   "threads4": {
+    "authority_check_us": 9.2,
+    "input_tensor_us": 12.4,
+    "embed_us": 22.2,
+    "traced_ersa_block_us": 310.2,
+    "orient_site_us": 10.4,
+    "finite_checks_us": 42.0,
+    "protected_check_us": 14.5,
+    "row_clones_us": 10.6,
+    "advance_kernel_us": 528.0
+   }
   }
  }
 }
