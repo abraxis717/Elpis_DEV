@@ -3,6 +3,9 @@
 
     python -B tools/scheduler_profile.py          # -> evidence/R10/scheduler_profile.json
 
+A final section reruns 256-drone rounds with glibc told to keep large buffers
+(``GLIBC_TUNABLES``), alternating with the default allocator.
+
 Formation is the choice of the next key (timed around the scheduler's selection);
 ``apply`` covers per-drone bookkeeping after a kernel, including enqueueing the
 next operation. Minor page faults per round show whether temporary batch buffers
@@ -12,7 +15,9 @@ gives the Python-heap overhead per idle drone, beyond tensor storage.
 from __future__ import annotations
 
 import json
+import os
 import resource
+import subprocess
 import sys
 import time
 import tracemalloc
@@ -20,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = 40001
+TUNABLES = 'glibc.malloc.trim_threshold=536870912:glibc.malloc.mmap_threshold=536870912'
 
 
 def pct(values, q):
@@ -27,7 +33,50 @@ def pct(values, q):
     return ordered[min(len(ordered) - 1, int(round(q * (len(ordered) - 1))))]
 
 
+def large_rounds() -> dict:
+    """256-drone rounds in this process: median time, minor page faults and resident memory."""
+    import torch
+
+    from elpis_unified import TowerConfig, UnifiedTower
+    from elpis_unified.swarm.runtime import SwarmRuntime
+    torch.set_num_threads(4)
+    tower = UnifiedTower(TowerConfig()).eval().requires_grad_(False)
+    tower.authority.capture()
+    ctx = torch.randint(32, 127, (32, 32), dtype=torch.uint8, generator=torch.Generator().manual_seed(SEED))
+    runtime = SwarmRuntime(tower)
+    ids = runtime.create_many([dict(pages=ctx, prefix=ctx.reshape(-1)[:64])] * 256)
+    for _ in range(3):
+        runtime.run([runtime.act(i) for i in ids])
+    samples = []
+    faults = resource.getrusage(resource.RUSAGE_SELF).ru_minflt
+    for _ in range(40):
+        start = time.perf_counter()
+        runtime.run([runtime.act(i) for i in ids])
+        samples.append(time.perf_counter() - start)
+    faults = (resource.getrusage(resource.RUSAGE_SELF).ru_minflt - faults) / 40
+    with open('/proc/self/statm') as f:
+        rss = int(f.read().split()[1]) * resource.getpagesize()
+    return {'round_p50_ms': round(pct(samples, 0.5) * 1e3, 3), 'minor_faults_per_round': round(faults), 'rss': rss}
+
+
+def allocator_comparison(repeats: int = 3) -> dict:
+    results = {'default': [], 'tuned': []}
+    for _ in range(repeats):
+        for name in results:
+            env = dict(os.environ)
+            env.pop('GLIBC_TUNABLES', None)
+            if name == 'tuned':
+                env['GLIBC_TUNABLES'] = TUNABLES
+            proc = subprocess.run([sys.executable, '-B', __file__, '--large-rounds'], env=env, capture_output=True,
+                                  text=True, check=True, cwd=str(ROOT))
+            results[name].append(json.loads(proc.stdout.strip().splitlines()[-1]))
+    return {'environment_variable': f'GLIBC_TUNABLES={TUNABLES}', 'drones': 256, **results}
+
+
 def main() -> int:
+    if '--large-rounds' in sys.argv:
+        print(json.dumps(large_rounds()))
+        return 0
     sys.path.insert(0, str(ROOT / 'qualification'))
     import torch
     from harness import environment, git_head
@@ -86,12 +135,15 @@ def main() -> int:
     tracemalloc.stop()
     delta = sum(s.size_diff for s in after.compare_to(before, 'filename'))
     report['python_heap_bytes_per_drone'] = round(delta / 256)
+    runtime.close()
+    report['allocator'] = allocator_comparison()
     report.update(environment=environment(), git=git_head())
     out = ROOT / 'evidence' / 'R10' / 'scheduler_profile.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=1) + '\n')
     print(json.dumps(report['rounds'], indent=1))
     print('python heap per idle drone', report['python_heap_bytes_per_drone'], 'B')
+    print(json.dumps(report['allocator']))
     return 0
 
 

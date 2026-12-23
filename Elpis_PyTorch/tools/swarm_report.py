@@ -242,6 +242,23 @@ def ownership_section(r: dict) -> list:
                    'redundant identical content B'], rows)]
 
 
+def profile_section(p: dict) -> list:
+    if not p:
+        return []
+    rows = [[name[1:], v['round_ms'], v['formation_us_p50'], v['formation_us_p99'], f"{v['kernel_share']:.0%}",
+             f"{v['apply_share']:.0%}", v['other_us_per_byte'], v['minor_faults_per_round']]
+            for name, v in p['rounds'].items()]
+    a = p['allocator']
+    alloc = [[name, x['round_p50_ms'], x['minor_faults_per_round'], mib(x['rss'])] for name in ('default', 'tuned')
+             for x in a[name]]
+    return ['## Scheduler and allocation profile (`tools/scheduler_profile.py`)',
+            table(['drones', 'round ms', 'formation p50 µs', 'formation p99 µs', 'kernels', 'bookkeeping',
+                   'other µs/byte', 'minor faults/round'], rows),
+            f"Python heap per idle drone: {p['python_heap_bytes_per_drone']} B. Keeping large buffers "
+            f"(`{a['environment_variable']}`), 256 drones, alternated runs:",
+            table(['allocator', 'round p50 ms', 'minor faults/round', 'RSS MiB'], alloc)]
+
+
 def sharing_section(m: dict) -> list:
     rows = []
     for name, c in m.get('components', {}).items():
@@ -276,6 +293,7 @@ def main() -> int:
     out += ownership_section(load('RUNTIME_OWNERSHIP.json'))
     out += sharing_section(load('COMPONENT_SHARING_MATRIX.json'))
     out += kernel_sections(load('kernel_study.json'))
+    out += profile_section(load('scheduler_profile.json'))
     (E / 'RESULTS.md').write_text('\n\n'.join(out) + '\n')
     print(f'wrote {E / "RESULTS.md"}')
     return 0

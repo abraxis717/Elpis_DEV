@@ -67,6 +67,12 @@ a batch that raises is retried drone by drone.
 | `prefix_cache` | admitted-prefix states reused for later creations (bounded) |
 | `freeze_heap=True` | process-wide `gc.freeze()` at start: removes long generation-2 pauses in large swarms |
 
+Large swarms re-fault their temporary batch buffers each round unless glibc
+keeps them: starting the process with
+`GLIBC_TUNABLES=glibc.malloc.trim_threshold=536870912:glibc.malloc.mmap_threshold=536870912`
+removes the faults and made 256-drone rounds about 20% faster, for ~17 MiB more
+resident memory (`evidence/R10/scheduler_profile.json`).
+
 **Compatibility keys.** Operations batch under (operation, decision profile or
 chunk length). Everything else that must match (parameters and weight
 generation, device, dtype, tensor layout, state geometry) is fixed for one
