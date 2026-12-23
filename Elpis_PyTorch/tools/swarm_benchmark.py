@@ -484,10 +484,10 @@ def main(argv=None) -> int:
         if section == 'policies':                       # offered load relative to the closed-loop capacity
             probe = run('scaling', {'n': 32})
             result['capacity'] = probe.get('full', {}).get('bytes_per_second', 1000.0)
-        cells = []
+        result.update(environment=environment(), git=git_head(), cells=[])
         for cfg in matrix(section, result):
             cell = run(section, cfg)
-            cells.append(cell)
+            result['cells'].append(cell)
             summary = cell.get('error', '')[-300:] or json.dumps(
                 {k: cell.get(k) for k in ('bytes_per_second', 'throughput') if k in cell}
                 or {k: cell[k].get('p50_us') for k in cell if isinstance(cell.get(k), dict) and 'p50_us' in cell[k]}
@@ -495,9 +495,8 @@ def main(argv=None) -> int:
                     'p50': cell.get('full', {}).get('completion', {}).get('p50_us'),
                     'rss_mib': cell.get('memory_idle', {}).get('rss', 0) >> 20})
             print(section, json.dumps(cfg), summary, flush=True)
-        result['cells'] = cells
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(report, indent=1) + '\n')
+            out.parent.mkdir(parents=True, exist_ok=True)             # a partial run keeps its cells
+            out.write_text(json.dumps(report, indent=1) + '\n')
     print(f'wrote {out}')
     return 0
 
