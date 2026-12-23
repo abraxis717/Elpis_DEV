@@ -274,7 +274,8 @@ def run(cfg: dict, cache: Path) -> dict:
             kwargs.setdefault('routes', routes)
             kwargs['ablate'] = tuple(kwargs.get('ablate', ())) + always
             generator = torch.Generator().manual_seed(seed)
-            return evaluate(tower, episodes, oracle_pages=oracle_pages, generator=generator, **kwargs)
+            return evaluate(tower, episodes, oracle_pages=oracle_pages, generator=generator,
+                            gate_temperature=spec.gate_temperature, **kwargs)
         return evaluate_direct(tower, episodes)
 
     results = {f: measure(held[f]) for f in EVAL_FAMILIES}
@@ -458,29 +459,39 @@ def main(argv=None) -> int:
     table = studies(tuple(args.hybrid_sites.split(',')), args.steps)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    head = git_head()
     for name in args.study.split(','):
         configs = table[name]
         if args.only:
             configs = [c for c in configs if any(c['name'].startswith(p) for p in args.only.split(','))]
+        target = out / f'{name}.json'
         started = time.perf_counter()
         report = {'schema': 'elpis-relational-study/1', 'study': name, 'environment': environment(),
-                  'git': git_head(), 'steps': args.steps, 'seeds': list(SEEDS), 'runs': []}
-        if any(c['condition'] == 'pretrained' for c in configs):
+                  'git': head, 'steps': args.steps, 'seeds': list(SEEDS), 'runs': []}
+        if target.is_file():                                # keep completed runs of an interrupted study
+            previous = json.loads(target.read_text())
+            if previous['git'] == head and previous['steps'] == args.steps:
+                report['runs'] = [r for r in previous['runs'] if 'error' not in r]
+                report['pretraining'] = previous.get('pretraining')
+        done_names = {r['config']['name'] for r in report['runs']}
+        todo = [c for c in configs if c['name'] not in done_names]
+        if any(c['condition'] == 'pretrained' for c in todo):
             report['pretraining'] = pretrain_cache(cache, SEEDS, args.workers)
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-            futures = {pool.submit(launch, cfg, cache): cfg for cfg in configs}
+            futures = {pool.submit(launch, cfg, cache): cfg for cfg in todo}
             for done, future in enumerate(concurrent.futures.as_completed(futures), 1):
                 result = future.result()
                 report['runs'].append(result)
+                report['runs'].sort(key=lambda r: r['config']['name'])
+                target.write_text(json.dumps(report, indent=1) + '\n')
                 pooled_ = result.get('held_out_pooled', {})
-                print(json.dumps({'done': f'{done}/{len(configs)}', 'name': result['config']['name'],
+                print(json.dumps({'done': f'{done}/{len(todo)}', 'name': result['config']['name'],
                                   'seconds': result.get('seconds'),
                                   'accuracy': {k: v['accuracy'] for k, v in pooled_.items()},
                                   'error': result.get('error', '')[-500:]}), flush=True)
-        report['runs'].sort(key=lambda r: r['config']['name'])
         report['seconds'] = round(time.perf_counter() - started, 1)
-        (out / f'{name}.json').write_text(json.dumps(report, indent=1) + '\n')
-        print(f'{name}: {len(configs)} runs in {report["seconds"]}s -> {out / f"{name}.json"}', flush=True)
+        target.write_text(json.dumps(report, indent=1) + '\n')
+        print(f'{name}: {len(configs)} runs in {report["seconds"]}s -> {target}', flush=True)
     return 0
 
 

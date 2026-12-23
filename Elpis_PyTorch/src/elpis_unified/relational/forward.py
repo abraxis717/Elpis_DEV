@@ -97,7 +97,7 @@ def _bernoulli(p: torch.Tensor, generator) -> torch.Tensor:
 
 
 def run(tower, ep, *, routes: Routes = Routes(), decisions: str = 'soft', oracle_pages: bool = False,
-        ablate=frozenset(), generator: torch.Generator | None = None) -> Trace:
+        ablate=frozenset(), generator: torch.Generator | None = None, gate_temperature: float = 1.0) -> Trace:
     """Execute every plan of episode ``ep`` (see ``fixtures.Episode``) on ``tower``."""
     if decisions not in DECISIONS:
         raise ValueError(f'decisions in {DECISIONS}')
@@ -263,8 +263,8 @@ def run(tower, ep, *, routes: Routes = Routes(), decisions: str = 'soft', oracle
             return oracle.to(h.dtype)
         if writes == 'random':
             return _bernoulli(torch.full_like(logit, routes.probabilities[2]), generator)
-        if decisions == 'soft':
-            return torch.sigmoid(logit)
+        if decisions == 'soft':                       # annealed towards the serving threshold during training
+            return torch.sigmoid(logit / gate_temperature)
         if decisions == 'hard':
             return (logit > 0).to(logit.dtype)
         p = torch.sigmoid(logit)

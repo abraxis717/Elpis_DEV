@@ -58,6 +58,7 @@ class TrainSpec:
     entropy: float = 0.02             # routing entropy bonus, annealed away over the first half
     explore: float = 0.2              # floor on every plan's training weight, so no path is starved...
     explore_final: float = 0.02       # ...annealed to this over the first 80% of the steps
+    gate_temperature: float = 0.1     # publication gates anneal from temperature 1 to this (serving thresholds)
     families: tuple = fixtures.TRAIN_MIX
     routes: forward.Routes = forward.Routes()
     oracle_pages: bool = False        # controlled interfaces: the gold page instead of the query
@@ -79,6 +80,7 @@ class TrainSpec:
         need(self.method in METHODS, f'method in {METHODS}')
         need(self.steps >= 1 and self.lr > 0 and self.cost >= 0 and self.entropy >= 0, 'training spec')
         need(0 <= self.explore_final <= self.explore < 1, 'exploration floor')
+        need(0 < self.gate_temperature <= 1, 'gate temperature')
 
     def to_dict(self) -> dict:
         out = dataclasses.asdict(self)
@@ -139,6 +141,10 @@ class Objective:
 
     def decisions(self) -> str:
         return 'sample' if self.spec.method == 'reinforce' else 'soft'
+
+    def temperature(self, step: int) -> float:
+        through = min(1.0, step / max(1.0, 0.8 * self.spec.steps))
+        return self.spec.gate_temperature ** through
 
     def floor(self, step: int) -> float:
         spec = self.spec
@@ -288,7 +294,8 @@ class FrozenTrainer:
         if spec.method == 'reinforce' and routes.mode == 'learned':
             routes = dataclasses.replace(routes, explore=self.objective.floor(step))
         trace = forward.run(self.tower, ep, routes=routes, decisions=self.objective.decisions(),
-                            oracle_pages=spec.oracle_pages, ablate=frozenset(spec.ablate), generator=generator)
+                            oracle_pages=spec.oracle_pages, ablate=frozenset(spec.ablate), generator=generator,
+                            gate_temperature=self.objective.temperature(step))
         loss, metrics = self.objective(ep, trace, step, generator)
         need(torch.isfinite(loss), 'non-finite loss')
         loss.backward()
@@ -376,7 +383,7 @@ class FrozenTrainer:
 # ---------------------------------------------------------------- evaluation
 @torch.no_grad()
 def evaluate(tower, episodes, *, routes: forward.Routes | None = None, ablate=(), oracle_pages: bool = False,
-             decisions: str = 'hard', generator=None) -> dict:
+             decisions: str = 'hard', generator=None, gate_temperature: float = 1.0) -> dict:
     """Held-out measurement with hard execution of the selected plans.
 
     Per kind of scored position: accuracy, cross entropy, the probability-weighted
@@ -388,7 +395,7 @@ def evaluate(tower, episodes, *, routes: forward.Routes | None = None, ablate=()
     usage = {'plan_counts': [0, 0, 0]}
     for ep in episodes:
         trace = forward.run(tower, ep, routes=routes, decisions=decisions, oracle_pages=oracle_pages,
-                            ablate=frozenset(ablate), generator=generator)
+                            ablate=frozenset(ablate), generator=generator, gate_temperature=gate_temperature)
         logits = forward.plan_logits(tower, trace)                               # [3, B, T, 256]
         plan = trace.plan()
         selected = torch.gather(logits, 0, plan[None, :, :, None].expand(1, *logits.shape[1:]))[0]
@@ -396,7 +403,8 @@ def evaluate(tower, episodes, *, routes: forward.Routes | None = None, ablate=()
         correct = selected.argmax(-1) == ep.y
         # soft: the probability-weighted accuracy of every plan's prediction
         soft_trace = forward.run(tower, ep, routes=routes, decisions='soft', oracle_pages=oracle_pages,
-                                 ablate=frozenset(ablate), generator=generator) if routes.mode == 'learned' else None
+                                 ablate=frozenset(ablate), generator=generator,
+                                 gate_temperature=gate_temperature) if routes.mode == 'learned' else None
         if soft_trace is not None:
             soft_logits = forward.plan_logits(tower, soft_trace)
             soft_correct = (soft_trace.plan_probabilities() * (soft_logits.argmax(-1) == ep.y)).sum(0)
