@@ -161,6 +161,53 @@ def section_single_row() -> dict:
     return out
 
 
+def section_single_row_parts() -> dict:
+    """Where one drone's ERSA step goes in the runtime's advance kernel."""
+    import torch
+
+    from elpis_unified.swarm.ops import Kernels, all_finite
+    out = {}
+    for threads in (1, 4):
+        torch.set_num_threads(threads)
+        tower = sealed()
+        kernels = Kernels(tower)
+        kernels.warm_up()
+        encode, _ = kernels.traced(1)
+        s = states(tower, 1, torch.Generator().manual_seed(SEED))
+        cells, tails = s.cells[0].clone(), s.tails[0].clone()
+        parts: dict = {}
+
+        def mark(name, since):
+            now = time.perf_counter()
+            parts.setdefault(name, []).append(now - since)
+            return now
+        with torch.no_grad():
+            for _ in range(1500):
+                a = time.perf_counter()
+                tower.authority.check()
+                a = mark('authority_check', a)
+                x = torch.tensor([[65]], dtype=torch.long)
+                a = mark('input_tensor', a)
+                z = tower.core.backbone.embed(x)
+                a = mark('embed', a)
+                z, c, t = encode(z, cells, tails)
+                a = mark('traced_ersa_block', a)
+                h = tower.expert('orient', z)[:, -1]
+                a = mark('orient_site', a)
+                (all_finite(h) & all_finite(c)).tolist()
+                a = mark('finite_checks', a)
+                (c[..., :3] == cells[..., :3]).flatten(1).all(1).tolist()
+                a = mark('protected_check', a)
+                (h[0:1].clone(), c[0:1].clone(), t[0:1].clone())
+                a = mark('row_clones', a)
+        row = {f'{k}_us': round(sorted(v[100:])[len(v[100:]) // 2] * 1e6, 1) for k, v in parts.items()}
+        row['advance_kernel_us'] = round(median_ms(
+            lambda: kernels.advance([cells], [tails], None, [[65]], [None]), 400) * 1e3, 1)
+        out[f'threads{threads}'] = row
+    torch.set_num_threads(4)
+    return out
+
+
 def section_threads() -> dict:
     """One decision plus one ERSA step for n drones at 1, 2 and 4 intra-op threads, interleaved."""
     import torch
@@ -316,7 +363,8 @@ def section_heap(freeze: bool) -> dict:
             'frozen_objects': gc.get_freeze_count()}
 
 
-SECTIONS = {'vmap': section_vmap, 'single_row': section_single_row, 'threads': section_threads,
+SECTIONS = {'vmap': section_vmap, 'single_row': section_single_row, 'single_row_parts': section_single_row_parts,
+            'threads': section_threads,
             'chunks': section_chunks, 'temporal': section_temporal, 'evidence_encoder': section_evidence_encoder,
             'heap': lambda: section_heap(False), 'heap_frozen': lambda: section_heap(True)}
 

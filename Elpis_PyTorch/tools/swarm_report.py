@@ -203,6 +203,11 @@ def kernel_sections(k: dict) -> list:
                  v.get('build_seconds', '')] for threads, d in s['single_row'].items() for name, v in d.items()]
         out += ['One drone, one byte (decision + ERSA step):', table(['threads', 'variant', 'ms', 'exact', 'build s'],
                                                                      rows)]
+    if 'single_row_parts' in s:
+        parts = s['single_row_parts']
+        names = list(parts['threads1'])
+        out += ['The runtime\'s single-row ERSA step, piece by piece (µs, medians):',
+                table(['piece'] + list(parts), [[n[:-3]] + [parts[t][n] for t in parts] for n in names])]
     if 'threads' in s:
         rows = [[n, v['threads1_ms'], v['threads2_ms'], v['threads4_ms']] for n, v in s['threads'].items()]
         out += ['Intra-op threads by batch size:', table(['batch', '1 thread ms', '2 threads ms', '4 threads ms'], rows)]
