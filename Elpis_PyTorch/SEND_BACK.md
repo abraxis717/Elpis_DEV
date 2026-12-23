@@ -11,11 +11,11 @@ STATUS=PARTIAL
 ===== REPOSITORY =====
 BRANCH=pytorch/claude-dev
 BASE_COMMIT=742710fe02a3a03040fc244ae40f0ae6f576e4a4
-HEAD_COMMIT=8b797629ca97b403c1f6d952eac3b3a364bb1759
-REMOTE_COMMIT=8b797629ca97b403c1f6d952eac3b3a364bb1759
+HEAD_COMMIT=eaadfdf7fc58e7f18530efa302afe02a566f37c2
+REMOTE_COMMIT=eaadfdf7fc58e7f18530efa302afe02a566f37c2
 REMOTE_PARITY=true
 WORKTREE_CLEAN=true
-COMMITS_CREATED=19
+COMMITS_CREATED=21
 
 ===== PHASE STATUS =====
 R0_INFRASTRUCTURE=PASS
@@ -106,8 +106,8 @@ PEAK_MEMORY_BYTES=1024966656 benchmark process; serving-only RSS 559624192
 MISSING_DEPENDENCIES=OODA R4A/R4C weights, HARP prefix8 weights, SciFact corpus, Chronos3 model/config/source, Sophontic authority source, historical TEMP binding fixture (SHA256 pins in elpis_unified.assets)
 FAILED_GATES=R6 q6_experts 37/40: expert contribution >=5% (smallsum/seed40001, delay4/seed40001, delay4/seed7)
 UNEXECUTED_TESTS=any GPU execution or hardware qualification; historical checkpoint parity; W5C4D4 historical counts; live Chronos serving; 6 UCB suites
-LIMITATIONS=synthetic fixtures and fresh weights only; shared VM latencies vary run to run by up to 70%; byte indices are CPU-only by contract; batched admission equals per-byte admission only to float32 rounding
-NEGATIVE_RESULTS=no demonstrated expert benefit (gate unmet; mixed-run comparison unresolved: one seed, and it reverses under float rounding); APRA unused on the local byte task; evidence refinement unlearned in 1/2 seeds, in mixed training and with 2 or 8 pages (null-slot collapse); 16-key retrieval at chance (HARP cosine selectivity); grouped expert dispatch and deferred accounting give no CPU speedup; predecessor L1/L2 expert negatives reproduced
+LIMITATIONS=synthetic fixtures and fresh weights only; shared VM latencies vary up to about 1.7x between runs; byte indices are CPU-only by contract; batched admission equals per-byte admission only to float32 rounding
+NEGATIVE_RESULTS=1 ms complete-byte target not met (traced p50 1178 us); no demonstrated expert benefit (gate unmet; mixed-run comparison unresolved: one seed, and it reverses under float rounding); APRA unused on the local byte task; evidence refinement unlearned in 1/2 seeds, in mixed training and with 2 or 8 pages (null-slot collapse); 16-key retrieval at chance (HARP cosine selectivity); grouped expert dispatch and deferred accounting give no CPU speedup; predecessor L1/L2 expert negatives reproduced
 
 ===== EVIDENCE =====
 QUALIFICATION_COMMANDS=python -B qualification/run_all.py ; python -B tools/benchmark.py (from Elpis_PyTorch/)
