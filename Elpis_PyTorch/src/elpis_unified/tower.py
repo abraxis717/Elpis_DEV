@@ -33,6 +33,7 @@ from ooda_dev.apra import refine_state
 from ooda_dev.harp import Observe
 from ooda_dev.model import OODAModel
 
+from .carrier import CorrectedCarrier
 from .config import DIM, TowerConfig
 from .evidence import EvidenceRefiner
 from .experts import ExpertSubstrate
@@ -68,6 +69,7 @@ class UnifiedTower(OODAModel):
         with seeded(config.seed, 'harp'):
             harp = Observe()
         super().__init__(core, harp)          # also installs harp.resident (bounded carrier)
+        harp.resident = CorrectedCarrier()    # the successor carrier: seal() keeps reads exact
         self.config = config
         self.geometry = GeometricConditioner(config.geometry)
         self.evidence = None

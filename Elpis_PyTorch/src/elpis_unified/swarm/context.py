@@ -29,8 +29,9 @@ import torch
 from elpis_ooda.runtime import need
 from elpis_tower.components.exact_selection import gather_pages
 from elpis_tower.components.harp import Index
-from ooda_dev.carrier import CAPACITY, PAGE, PENDING_SEAL_LIMIT, CarrierError, ResidentCarrier
+from ooda_dev.carrier import CAPACITY, PAGE, PENDING_SEAL_LIMIT, CarrierError
 
+from ..carrier import CorrectedCarrier
 from ..evidence import ByteView, IncrementalAddressProvider, ResidentEvidence, _AddressModel
 
 
@@ -219,11 +220,12 @@ class ContextPool:
                 'hits': self.hits, 'misses': self.misses}
 
 
-class SharedCarrier(ResidentCarrier):
-    """The predecessor carrier for one drone, holding content that other drones may share.
+class SharedCarrier(CorrectedCarrier):
+    """The successor carrier for one drone, holding content that other drones may share.
 
     Every operation keeps the predecessor's checks, counters and arithmetic;
-    ``read``, ``feed``, ``seal`` and ``note`` are inherited unchanged."""
+    ``read``, ``feed`` and ``note`` are inherited unchanged, ``seal`` is the
+    corrected one."""
 
     def __init__(self, pool: ContextPool):
         super().__init__()

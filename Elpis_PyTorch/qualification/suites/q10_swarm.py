@@ -546,13 +546,13 @@ def at_scale(suite, drones: int = 256, steps: int = 10):
     config = configs()['evidence']
     specs = build_specs(drones, temporal=False)
     scripts = [make_script(i, steps, temporal=False, observe_every=5) for i in range(drones)]
-    from ooda_dev.carrier import ResidentCarrier
+    from elpis_unified.carrier import CorrectedCarrier
     swarm = SwarmDrones(frozen(config), specs)
     logs = swarm.run(scripts)
     tower = frozen(config)
     problems = []
     for i in range(drones):
-        tower.harp.resident = ResidentCarrier()          # its counters start at zero, as on a new tower
+        tower.harp.resident = CorrectedCarrier()         # its counters start at zero, as on a new tower
         reference = Reference(config, specs[i][0], specs[i][1], tower=tower)
         reference.run(scripts[i])
         problem = compare_logs(reference.log, logs[i]) or same_state(reference.session, swarm.session(i))

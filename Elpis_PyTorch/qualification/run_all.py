@@ -40,7 +40,7 @@ def discover() -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phase", help="run only this phase (R0..R10 or predecessor)")
+    parser.add_argument("--phase", help="run only this phase (R0..R11 or predecessor)")
     parser.add_argument("--only", nargs="+", help="run only these suites")
     parser.add_argument("--evidence", default=str(DEFAULT_EVIDENCE))
     parser.add_argument("--list", action="store_true")
