@@ -226,9 +226,13 @@ class EncodingCache:
     such batch (and identical between those counts) on this device and thread count; missing pages are
     encoded in a batch of one of those sizes. Elsewhere the hop computes as before. Keys are the
     candidate's exact tokens and validity and the weight generation. Entries live in preallocated
-    arenas (grown by doubling up to ``capacity_bytes``), evicted least recently used."""
+    arenas (grown by doubling up to ``capacity_bytes``), evicted least recently used. When fewer than
+    half the candidates are found, the cache pauses (hops compute as before) and tries again later."""
 
     SIZES = (10, 16, 26, 32)          # candidate counts and padded batch sizes considered
+    WINDOW = 64 * 32                  # candidates between hit-rate reviews
+    MIN_HIT_RATE = 0.5                # below this a lookup costs more than it saves
+    PAUSE = 512                       # hops computed without the cache before trying it again
 
     def __init__(self, generation, capacity_bytes: int = 32 << 20):
         self.generation = generation            # callable: the weight generation of the tower
@@ -236,7 +240,8 @@ class EncodingCache:
         self.slots: collections.OrderedDict = collections.OrderedDict()     # key -> arena row
         self.arenas = None                      # (states, descriptors, fine keys)
         self.capacity = 0                       # rows allowed (set from the first entry's size)
-        self.hits = self.misses = self.encoded_rows = self.bypasses = 0
+        self.hits = self.misses = self.encoded_rows = self.bypasses = self.pauses = 0
+        self._seen = self._found = self._pause = 0
         self.sizes: dict = {}                   # (threads, device) -> exact candidate counts
         self._lock = threading.Lock()
 
@@ -280,8 +285,9 @@ class EncodingCache:
         device = c.tokens.device
         threads = torch.get_num_threads() if device.type == 'cpu' else 1
         sizes = self.exact_sizes(model, embedding, threads, device)
-        if n not in sizes:
+        if n not in sizes or self._pause:
             self.bypasses += 1
+            self._pause -= bool(self._pause)
             return None
         tokens, valid = c.tokens.cpu().numpy(), c.valid.cpu().numpy()
         generation = self.generation()
@@ -297,6 +303,12 @@ class EncodingCache:
                 rows.append(row)
             self.hits += n - len(missing)
             self.misses += len(missing)
+            self._seen += n
+            self._found += n - len(missing)
+            if self._seen >= self.WINDOW:
+                if self._found < self.MIN_HIT_RATE * self._seen:
+                    self._pause, self.pauses = self.PAUSE, self.pauses + 1
+                self._seen = self._found = 0
             if missing:
                 size = min(s for s in sizes if s >= len(missing))
                 index = torch.tensor(missing, device=device)
@@ -346,6 +358,7 @@ class EncodingCache:
         size = 0 if self.arenas is None else sum(a.numel() * a.element_size() for a in self.arenas)
         return {'entries': len(self.slots), 'capacity': self.capacity, 'arena_bytes': size, 'hits': self.hits,
                 'misses': self.misses, 'encoded_rows': self.encoded_rows, 'bypasses': self.bypasses,
+                'pauses': self.pauses,
                 'exact_sizes': {f'{k[1]}@{k[0]}': sorted(v) for k, v in self.sizes.items()}}
 
 

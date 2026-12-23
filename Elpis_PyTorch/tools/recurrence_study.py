@@ -3,9 +3,10 @@
 
     python -B tools/recurrence_study.py          # -> evidence/R11/apra_recurrence_performance.json
 
-Latency is measured on a single drone (one recurrent act per step), the R10
-commit from a git worktree and the current tree's variants in alternating
-processes and, within a process, in alternating blocks:
+Latency is measured on a single drone (one recurrent act per step). Every
+variant, the R10 commit (from a git worktree) among them, runs alone in its own
+process; processes are repeated in rotating order, and speedups compare the
+median of the per-process medians. Variants:
 
 * ``reference``      contiguous storage, the Tower's hop, no cache (R10 arithmetic);
 * ``fused``          contiguous storage, fused frozen hop, no cache;
@@ -88,17 +89,12 @@ def worker_latency(cfg: dict) -> dict:
             for _ in range(5):
                 act(rt, drone)
             built[name] = (rt, drone, [])
-        rounds = cfg['rounds'] if pages < 8192 else max(4, cfg['rounds'] // 2)
-        for k in range(rounds):
-            order = list(built)
-            if k % 2:
-                order.reverse()
-            for name in order:
-                rt, drone, samples = built[name]
-                for _ in range(5):
-                    start = time.perf_counter()
-                    act(rt, drone)
-                    samples.append(time.perf_counter() - start)
+        steps = cfg['steps'] if pages < 8192 else cfg['steps'] // 2
+        for name, (rt, drone, samples) in built.items():
+            for _ in range(steps):
+                start = time.perf_counter()
+                act(rt, drone)
+                samples.append(time.perf_counter() - start)
         out[str(pages)] = {name: {'samples': samples, 'cache': rt.note().get('encodings')}
                            for name, (rt, drone, samples) in built.items()}
         for rt, drone, _ in built.values():
@@ -279,7 +275,8 @@ def run(section: str, cfg: dict, tree: Path) -> dict:
 
 
 def pooled(runs: list) -> dict:
-    """``{pages: {variant: summary}}`` over every process's samples, with each process's median."""
+    """``{pages: {variant: summary}}`` over every process's samples, with each process's median and the
+    median of those (``p50_of_runs_ms``, robust to a slow process)."""
     out: dict = {}
     for result in runs:
         for pages, variants in result.items():
@@ -291,6 +288,7 @@ def pooled(runs: list) -> dict:
     for pages in out:
         for name, entry in out[pages].items():
             entry.update(summary(entry.pop('samples')))
+            entry['p50_of_runs_ms'] = round(statistics.median(entry['medians_ms']), 3)
     return out
 
 
@@ -298,8 +296,8 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--worker', default=None)
     parser.add_argument('--start', default=None, help='a checkout of the R10 commit (default: a temporary worktree)')
-    parser.add_argument('--repeats', type=int, default=3)
-    parser.add_argument('--rounds', type=int, default=20)
+    parser.add_argument('--repeats', type=int, default=5)
+    parser.add_argument('--steps', type=int, default=80)
     parser.add_argument('--threads', default='1,4')
     parser.add_argument('--out', default=str(ROOT / 'evidence' / 'R11' / 'apra_recurrence_performance.json'))
     args = parser.parse_args(argv)
@@ -320,17 +318,18 @@ def main(argv=None) -> int:
                             R10_COMMIT], check=True, capture_output=True)
         try:
             report['latency'] = {}
+            names = ['r10', *VARIANTS]
             for threads in [int(x) for x in args.threads.split(',')]:
                 runs = []
-                for _ in range(args.repeats):
-                    base = {'threads': threads, 'pages': PAGES, 'rounds': args.rounds}
-                    runs.append(run('latency', {**base, 'variants': ['r10']}, start))
-                    runs.append(run('latency', {**base, 'variants': list(VARIANTS)}, ROOT))
-                    print(json.dumps({'latency': threads, 'done': len(runs) // 2}), flush=True)
+                for k in range(args.repeats):
+                    for name in names[k % len(names):] + names[:k % len(names)]:
+                        cfg = {'threads': threads, 'pages': PAGES, 'steps': args.steps, 'variants': [name]}
+                        runs.append(run('latency', cfg, start if name == 'r10' else ROOT))
+                    print(json.dumps({'latency': threads, 'repeat': k + 1}), flush=True)
                 table = pooled(runs)
                 for pages, rows in table.items():
                     for name, row in rows.items():
-                        row['speedup_over_r10'] = round(rows['r10']['p50_ms'] / row['p50_ms'], 2)
+                        row['speedup_over_r10'] = round(rows['r10']['p50_of_runs_ms'] / row['p50_of_runs_ms'], 2)
                 report['latency'][f'{threads}_threads'] = table
         finally:
             if not args.start:
@@ -346,7 +345,7 @@ def main(argv=None) -> int:
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(report, indent=1) + '\n')
     one = report['latency'].get('1_threads', {})
-    print(json.dumps({p: {n: (r['p50_ms'], r['speedup_over_r10']) for n, r in rows.items()}
+    print(json.dumps({p: {n: (r['p50_of_runs_ms'], r['speedup_over_r10']) for n, r in rows.items()}
                       for p, rows in one.items()}))
     return 0
 
