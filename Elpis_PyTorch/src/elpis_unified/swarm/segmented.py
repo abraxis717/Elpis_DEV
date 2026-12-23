@@ -102,6 +102,7 @@ class SegmentPool(ContextPool):
         self.blocks_store = weakref.WeakValueDictionary()
         self.directory_store = weakref.WeakValueDictionary()
         self.segment_store = weakref.WeakValueDictionary()      # evidence segments (segmented_evidence)
+        self.group_store = weakref.WeakValueDictionary()        # evidence posting groups
         self._admissions: dict = {}                             # admission digest -> (block refs, overlay)
 
     def peek(self, store, key):
@@ -178,7 +179,7 @@ class SegmentPool(ContextPool):
     def note(self) -> dict:
         report = super().note()
         report.update({'blocks': len(self.blocks_store), 'directories': len(self.directory_store),
-                       'evidence_segments': len(self.segment_store)})
+                       'evidence_segments': len(self.segment_store), 'posting_groups': len(self.group_store)})
         return report
 
 
@@ -485,8 +486,11 @@ class SegmentedCarrier(CorrectedCarrier):
         cand = self.candidates(cue)
         if not 0 < len(cand) <= CANDIDATE_CAP:
             raise LookupError('candidate bound')
-        sel = int(cand[int((self.gather('keys', cand) @ q[0]).argmax())])
-        code = self.codes[self.gather('pages', np.array([sel]))[0, cursor].long()][None]
+        # one candidate needs no scoring: the argmax over it is that page
+        sel = int(cand[0] if len(cand) == 1 else cand[int((self.gather('keys', cand) @ q[0]).argmax())])
+        absolute = sel + self.origin
+        block = bisect.bisect_right(self.starts, absolute) - 1
+        code = self.codes[self.blocks[block].pages[absolute - self.starts[block], cursor].long()][None]
         self.reads += 1
         return sel, code.clone()
 
