@@ -18,8 +18,8 @@
   - per-row page sets encoded together: retrieval 6.3 -> 1.5 ms (4.18x), training step 98 -> 50 ms (1.95x). Outputs equal; gradients differ by rounding only (relative 4.5e-06 float32, 8.2e-15 float64)
   - batched admission (opt-in): 4.73x; same revisions and accounting, state and 16 committed actions equal to float32 rounding
   - expert accounting without per-call host conversion: 0.99x on CPU (no gain here; accelerator effect unmeasured)
-- NEGATIVE_RESULTS: grouped (packed) expert dispatch gave a 0.92x speedup over per-expert dispatch (no reliable gain) and stays off; only the traced core path is under 1 ms per byte; in this run experts on six sites added 1.8 ms and the full configuration 0.3 ms to the p50 byte
-- VARIANCE: shared virtual machine; repeated development runs of the same byte path differed by up to 70% in p50 (only the last run is stored). Treat single-run latencies as indicative
+- NEGATIVE_RESULTS: grouped (packed) expert dispatch gave a 0.92x speedup over per-expert dispatch (no reliable gain) and stays off; no byte path met the 1 ms p50 target in this run (traced core closest at 1178 us); in this run experts on six sites added 1.8 ms and the full configuration 0.3 ms to the p50 byte
+- VARIANCE: shared virtual machine; repeated development runs of the same byte path differed by up to about 1.7x in p50 (only the last run is stored). Treat single-run latencies as indicative
 - DOMINANT_COSTS: ERSA step (depthwise convolution, chunked scan, RMS norm) inside commitment; recurrent evidence reading for the recurrent policy; per-byte prefix admission at session start
 - PEAK_MEMORY: benchmark process 1,024,966,656 B; serving-only process RSS 501,522,432 after torch import, 559,624,192 after admitting 512 pages and serving; optimizer state 6,917,556 B; resident carrier 221,184 B for 512 pages
 - COMMIT_SHA: see DEV_STATE.json

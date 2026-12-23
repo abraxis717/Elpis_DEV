@@ -31,9 +31,10 @@ it; a different question needs a new, predeclared assay.
 6. **APRA on the byte path.** It carries retrieved evidence, but the local byte
    task is learned without it.
 7. **Latency.** The byte path is dominated by the ERSA step (depthwise
-   convolution, chunked scan, RMS norm). Only the traced core path is under
-   1 ms here. A compiled kernel was not tried. Expert accounting costs about
-   0.1 ms per site per call on CPU (`experts.instrument = False` turns it off).
+   convolution, chunked scan, RMS norm). The 1 ms per-byte target was not met
+   in the recorded run; the traced core path was closest, at about 1.2 ms. A
+   compiled kernel was not tried. Expert accounting costs 0.1 to 0.15 ms per
+   site per call on CPU (`experts.instrument = False` turns it off).
 8. **Batched admission** is opt-in because its state differs from per-byte
    admission at float32 rounding. Making it the default is a contract decision.
 

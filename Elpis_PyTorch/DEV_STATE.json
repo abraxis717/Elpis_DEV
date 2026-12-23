@@ -93,8 +93,8 @@
   ],
   "performance": [
    "CPU only; no GPU measurement, no hardware qualification",
-   "only the traced core byte path is under 1 ms p50 on the development host",
-   "shared virtual machine: single-run p50 latencies vary by up to about 70% between runs",
+   "no byte path met the 1 ms p50 target in the recorded run (traced core path closest, about 1.2 ms)",
+   "shared virtual machine: single-run p50 latencies vary up to about 1.7x between runs",
    "expert accounting costs about 0.1-0.15 ms per site per call on CPU"
   ]
  },
