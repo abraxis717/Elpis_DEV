@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import collections
 import dataclasses
+import gc
 import threading
 import time
 
@@ -50,6 +51,8 @@ class RuntimeConfig:
     graph: str = 'auto'             # kernel graphs: 'auto' (traced, core only), 'eager', 'traced', 'compiled'
     share_context: bool = True
     prefix_cache: int = 64          # admitted-prefix states kept for later creations (0: none)
+    freeze_heap: bool = False       # process-wide: move today's objects out of cyclic GC's sight, so
+                                    # collections scan only what drones allocate (no long pauses)
 
     def __post_init__(self):
         need(self.policy in ('immediate', 'opportunistic', 'bounded'), 'unknown dispatch policy')
@@ -113,6 +116,9 @@ class SwarmRuntime:
         need(not tower.training and all(not p.requires_grad for p in tower.parameters()), 'frozen eval tower')
         need(tower.evidence is None or not tower.evidence.training, 'evidence component in eval mode')
         self.tower, self.config = tower, config
+        if config.freeze_heap:
+            gc.collect()
+            gc.freeze()
         self.kernels = Kernels(tower, exact=config.exact, graph=config.graph)
         self.pool = ContextPool(tower, share=config.share_context)
         self.boundary = AuthorityBoundary(tower)
@@ -416,7 +422,7 @@ class SwarmRuntime:
     def _recurrent(self, drone, hops):
         s = drone.session
         if not (s.live() and s._pending is None and s._h is not None and len(s._h) == 1 and len(s.recent) > 0
-                and s.resident_evidence is not None):
+                and s.has_evidence):
             return s.prepare_recurrent(hops)
         try:
             bank = s._evidence_bank()

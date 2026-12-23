@@ -208,6 +208,7 @@ def same_state(reference, session) -> str | None:
     if (ca._pending_pages, ca._pending_cues, bytes(ca._tail)) != (cb._pending_pages, cb._pending_cues, bytes(cb._tail)):
         return 'resident pending directory or tail differs'
     if a.resident_evidence is not None:
+        b.materialize_evidence()                                  # the swarm builds it lazily
         ea, eb = a.resident_evidence, b.resident_evidence
         if not torch.equal(ea.provider.bank, eb.provider.bank) or ea.index.end != eb.index.end:
             return 'address bank differs'
@@ -325,6 +326,54 @@ def switches(suite):
             reference.retire()
         suite.check(not torch.equal(states[True], states[False]), f'switches/{name}: the switch changes the state')
         runtime.close()
+
+
+def lazy_evidence(suite):
+    """Whatever triggers the lazy build (first use, first append or first eviction), the bank and every
+    later bank update equal the reference built at admission."""
+    from elpis_unified.session import TowerSession
+    from elpis_unified.swarm.runtime import SwarmRuntime
+    config = configs()['evidence']
+    pages = context(100, 24)
+    prefix = pages.reshape(-1)[:40]
+    runtime = SwarmRuntime(frozen(config))
+    data = bytes(range(32, 127))
+    for trigger in ('use', 'append', 'evict'):
+        reference = TowerSession(frozen(config))
+        reference.admit_initial(pages, prefix)
+        ident = runtime.create(pages, prefix)
+        session = runtime.drones[ident].session
+        suite.check(session.resident_evidence is None, f'lazy/{trigger}: nothing built at creation')
+        ops = {'use': [('use',), ('append',), ('evict',)], 'append': [('append',), ('use',), ('evict',)],
+               'evict': [('evict',), ('append',), ('use',)]}[trigger]
+        problems = []
+        for k, op in enumerate(ops):
+            if op[0] == 'append':
+                reference.observe_external(data)
+                runtime.run([runtime.observe(ident, data)])
+            elif op[0] == 'evict':
+                reference.evict_oldest(2)
+                session.evict_oldest(2)
+            else:
+                expected_ticket, expected_logits = reference.prepare_recurrent(3)
+                request = runtime.propose(ident, 'recurrent', hops=3)
+                runtime.run([request])
+                ticket, logits, _ = request.result()
+                if not torch.equal(logits, expected_logits):
+                    problems.append(f'{op[0]}: logits differ')
+                runtime.run([runtime.discard(ident, ticket)])
+                reference.discard(expected_ticket)
+            if k == 0:
+                suite.check(session.resident_evidence is not None, f'lazy/{trigger}: the trigger built the bank')
+            difference = same_state(reference, session)
+            if difference:
+                problems.append(f'{op[0]}: {difference}')
+        a, b = reference.resident_evidence, session.resident_evidence
+        suite.check(not problems and torch.equal(a.provider.bank, b.provider.bank) and a.pages_encoded == b.pages_encoded,
+                    f'lazy/{trigger}: bank, state, logits and revisions equal the reference after every step',
+                    problems=problems)
+        runtime.retire(ident)
+        reference.retire()
 
 
 # ----------------------------------------------------------------- sections
@@ -488,6 +537,10 @@ def sharing_invariants(suite):
     pages = context(100)
     ids = runtime.create_many([dict(pages=pages, prefix=pages.reshape(-1)[:32])] * 3)
     sessions = [runtime.drones[i].session for i in ids]
+    suite.check(all(s.resident_evidence is None and s.has_evidence for s in sessions),
+                'no address bank is built before first use')
+    for s in sessions:
+        s.materialize_evidence()
     names = {id(p) for p in tower.parameters()}
     suite.check(all({id(p) for p in s.model.parameters()} == names for s in sessions),
                 'every drone executes the shared parameter objects (no copies)')
@@ -697,6 +750,7 @@ def main() -> int:
     conservation(suite)
     inexact_modes(suite)
     switches(suite)
+    lazy_evidence(suite)
     near_ties(suite)
     long_horizon(suite)
     sharing_invariants(suite)

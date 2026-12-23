@@ -56,14 +56,16 @@ class Rows:
     @staticmethod
     def extend(buffer: 'Rows | None', view: torch.Tensor, rows: torch.Tensor):
         """``view`` followed by ``rows``: written into spare capacity when ``view`` is the buffer's full
-        extent, else copied into a new buffer with room to grow. Returns ``(buffer, new view)``."""
+        extent, else copied into a new buffer with 1/8 spare (8 rows at least), which bounds what a
+        diverged drone holds beyond its rows and keeps appends amortized constant time.
+        Returns ``(buffer, new view)``."""
         start, end = len(view), len(view) + len(rows)
         if buffer is not None and view.data_ptr() == buffer.data.data_ptr() and buffer.used == start \
                 and end <= len(buffer.data):
             buffer.data.data[start:end] = rows          # beyond every existing view; versions unchanged
             buffer.used = end
         else:
-            data = view.new_empty((max(2 * end, 64), *view.shape[1:]))
+            data = view.new_empty((end + max(end // 8, 8), *view.shape[1:]))
             data[:start] = view
             data[start:end] = rows
             buffer = Rows(data, end)

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""R10F/H/I: scaling, workloads, dispatch policies and single-drone latency of the swarm runtime.
+"""R10F/G/H/I: scaling, context memory, workloads, dispatch policies and single-drone latency of the
+swarm runtime.
 
     python -B tools/swarm_benchmark.py                       # -> evidence/R10/swarm_benchmark.json
     python -B tools/swarm_benchmark.py --sections scaling    # a subset
@@ -86,7 +87,7 @@ def runtime_for(cfg: dict):
     mode = cfg.get('mode', 'exact')
     options = {'exact': mode == 'exact', 'graph': 'compiled' if mode == 'compiled' else 'auto',
                'policy': cfg.get('policy', 'opportunistic'), 'max_delay_us': cfg.get('max_delay_us', 500.0),
-               'queue_limit': cfg.get('queue_limit', 64)}
+               'queue_limit': cfg.get('queue_limit', 64), 'freeze_heap': cfg.get('freeze', False)}
     tower = sealed(tower_config(cfg.get('config', 'core')))
     rt = SwarmRuntime(tower, RuntimeConfig(**options))
     start = time.perf_counter()
@@ -304,6 +305,56 @@ def worker_workload(cfg: dict) -> dict:
     return out
 
 
+def worker_context(cfg: dict) -> dict:
+    """Memory of ``n`` drones holding ``pages``-page contexts, identical or distinct, before and after
+    each drone appends its own 64 bytes (and, for evidence, builds its address bank)."""
+    import torch
+    torch.set_num_threads(4)
+    from elpis_unified.swarm.ownership import analyse
+    rt, _ = runtime_for(cfg)
+    n, pages = cfg['n'], cfg['pages']
+    warm = rt.create(context(pages, SEED - 1), context(pages, SEED - 1).reshape(-1)[:64])
+    if rt.tower.evidence is not None:
+        rt.run([rt.act(warm, 'recurrent')])
+    rt.retire(warm)
+    gc.collect()
+
+    def measure(before: dict) -> dict:
+        gc.collect()
+        now = memory()
+        roots = {f'drone{i}': [rt.drones[i].session, rt.drones[i].session.model.resident] for i in ids}
+        report = analyse([rt.tower], roots)
+        private = list(report['private_bytes_per_drone'].values())
+        return {'rss_delta_bytes': now['rss'] - before['rss'],
+                'rss_per_drone': round((now['rss'] - before['rss']) / n),
+                'private_bytes_per_drone_mean': round(sum(private) / n),
+                'private_bytes_per_drone_max': max(private),
+                'shared_between_drones_bytes': report['shared_between_drones_bytes'],
+                'bytes_by_path': dict(list(report['private_and_shared_bytes_by_path'].items())[:10]),
+                'context_pool': rt.pool.note()}
+
+    specs = specs_for(n, pages, cfg['identical'])
+    before = memory()
+    start = time.perf_counter()
+    ids = rt.create_many(specs)
+    out = {'config': cfg, 'creation_ms_per_drone': round((time.perf_counter() - start) / n * 1e3, 3)}
+    del specs
+    for d in ids:                                              # a few actions so every drone is live
+        rt.act(d)
+    rt.run()
+    out['created'] = measure(before)
+    if rt.tower.evidence is not None:
+        for d in ids:
+            rt.drones[d].session.materialize_evidence()
+        out['with_address_banks'] = measure(before)
+    for k, d in enumerate(ids):                                # every drone diverges
+        rt.observe(d, bytes(33 + (k * 7 + j) % 94 for j in range(64)))
+    rt.run()
+    out['after_divergent_append'] = measure(before)
+    out['raw_context_bytes_per_drone'] = pages * 32
+    return out
+
+
 def worker_latency(cfg: dict) -> dict:
     """Single-drone complete byte and Observe publication, per execution variant."""
     import torch
@@ -362,7 +413,7 @@ def worker_latency(cfg: dict) -> dict:
 
 
 WORKERS = {'scaling': worker_scaling, 'policies': worker_policies, 'workload': worker_workload,
-           'latency': worker_latency}
+           'latency': worker_latency, 'context': worker_context}
 
 
 def run(section: str, cfg: dict) -> dict:
@@ -377,6 +428,8 @@ def matrix(section: str, result: dict) -> list:
     if section == 'scaling':
         cells = [{'n': n, 'identical': True} for n in COUNTS] + [{'n': n, 'identical': False} for n in COUNTS]
         cells += [{'n': n, 'identical': True, 'mode': m} for m in ('fast', 'compiled') for n in COUNTS]
+        cells += [{'n': n, 'identical': True, 'freeze': True} for n in (16, 64, 256)]
+        cells += [{'n': n, 'config': 'full'} for n in (1, 16, 64, 256)]
         cells += [{'n': n, 'config': 'experts'} for n in (1, 16, 64, 256)]
         cells += [{'n': n, 'config': 'evidence'} for n in (1, 16, 64, 256)]
         cells += [{'n': 64, 'pages': p, 'identical': i, 'config': 'evidence'} for p in (128, 512) for i in (True, False)]
@@ -386,6 +439,12 @@ def matrix(section: str, result: dict) -> list:
         return [{'n': 32, 'policy': policy, 'max_delay_us': delay, 'load': load, 'rate': round(capacity * load, 1)}
                 for load in (0.2, 0.5, 0.8, 1.2)
                 for policy, delay in (('immediate', 0), ('opportunistic', 0), ('bounded', 500), ('bounded', 3000))]
+    if section == 'context':
+        cells = [{'n': n, 'pages': pages, 'identical': identical, 'config': config}
+                 for config in ('core', 'evidence') for pages in (16, 128, 1024) for n in (16, 64)
+                 for identical in (True, False)]
+        return cells + [{'n': n, 'pages': 8192, 'identical': identical, 'config': 'evidence'}
+                        for n in (1, 16) for identical in (True, False)]
     if section == 'workload':
         cells = [{'kind': kind, 'n': n, 'config': 'evidence' if kind == 'routes' else 'core'}
                  for kind in ('routes', 'observe', 'unequal', 'idle', 'temporal', 'churn') for n in (8, 64)]
@@ -397,7 +456,7 @@ def matrix(section: str, result: dict) -> list:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--worker', default=None)
-    parser.add_argument('--sections', default='latency,scaling,policies,workload')
+    parser.add_argument('--sections', default='latency,scaling,context,policies,workload')
     parser.add_argument('--out', default=str(ROOT / 'evidence' / 'R10' / 'swarm_benchmark.json'))
     args = parser.parse_args(argv)
     if args.worker is not None:

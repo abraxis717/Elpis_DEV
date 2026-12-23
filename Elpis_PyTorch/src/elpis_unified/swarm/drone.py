@@ -1,5 +1,10 @@
 """One drone: a ``TowerSession`` over a view of the shared tower with its own resident context.
 
+The APRA evidence bank is built lazily: at first use, or just before the first
+append or eviction, always from the admission pages, so it is bit-identical to
+the bank the reference builds at admission. A drone that never recurs and never
+changes its context builds none.
+
 The session's contracts (single-use tickets, revisions, protected columns,
 rejection accounting) are the predecessor's and are inherited unchanged. The
 ``lean_*`` methods perform the same bookkeeping around kernel results computed
@@ -129,15 +134,43 @@ class DroneSession(TowerSession):
     def __init__(self, view: DroneView, pool, *, temporal=None, profile: str = 'one', specialized: bool = False):
         super().__init__(view, 1, profile, temporal=temporal, specialized=specialized)
         self.pool = pool
+        self._pending_evidence = None       # (admission pages, their content key) until the bank is built
 
-    def _new_resident_evidence(self):
-        carrier = self.model.resident
-        key = None if carrier.content is None else carrier.content.key
-        return SharedEvidence(self.pool, self.model.evidence, self.model.core.backbone.embed.weight, carrier.pages, key)
+    # ------------------------------------------------------------- evidence bank
+    @property
+    def has_evidence(self) -> bool:
+        return self.resident_evidence is not None or self._pending_evidence is not None
+
+    def materialize_evidence(self) -> None:
+        if self._pending_evidence is not None:
+            pages, key = self._pending_evidence
+            with torch.no_grad():
+                self.resident_evidence = SharedEvidence(self.pool, self.model.evidence,
+                                                        self.model.core.backbone.embed.weight, pages, key)
+            self._pending_evidence = None
+
+    def _evidence_bank(self):
+        self.materialize_evidence()
+        return super()._evidence_bank()
+
+    def ingest_resident(self, data: bytes) -> int:
+        self.materialize_evidence()         # before the append: admission pages stay their own batch
+        return super().ingest_resident(data)
+
+    def evict_oldest(self, count: int) -> int:
+        self.materialize_evidence()
+        return super().evict_oldest(count)
+
+    def revisions(self):
+        report = super().revisions()
+        if self._pending_evidence is not None:
+            report['evidence_pages_encoded'] = len(self._pending_evidence[0])     # as built at admission
+        return report
 
     def retire(self):
         evidence = self.resident_evidence
         super().retire()                    # raises, keeping everything, while an action is pending
+        self._pending_evidence = None
         if evidence is not None:
             evidence.close()
 
@@ -260,8 +293,8 @@ class DroneSession(TowerSession):
         self._weight_generation = self.model.authority.generation
         self._remember(prefix.long())
         if self.model.evidence is not None:
-            with torch.no_grad():
-                self.resident_evidence = self._new_resident_evidence()
+            carrier = self.model.resident
+            self._pending_evidence = (carrier.pages, None if carrier.content is None else carrier.content.key)
         self.full_context_admissions += 1
         return self._resident_generation
 
