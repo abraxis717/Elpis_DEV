@@ -2,10 +2,10 @@
  "suite": "q10_swarm",
  "phase": "R10",
  "result": "PASS_WITH_BLOCKED_GATES",
- "utc": "2026-12-23T04:12:19+00:00",
+ "utc": "2026-12-23T04:21:56+00:00",
  "seed": 40001,
- "checks_total": 91,
- "checks_passed": 91,
+ "checks_total": 97,
+ "checks_passed": 97,
  "checks_failed": 0,
  "failed": [],
  "blocked": [
@@ -57,6 +57,45 @@
   "core/compiled/max_logit_error": 4.917383193969727e-07,
   "core/compiled/max_state_error": 4.76837158203125e-07,
   "max_drones_conserved_end_to_end": 256,
+  "scaling/private_bytes_per_drone": {
+   "1": [
+    155232
+   ],
+   "16": [
+    18496
+   ],
+   "64": [
+    18496
+   ]
+  },
+  "scaling/bytes_per_second": {
+   "1": 937.2,
+   "16": 5774.9,
+   "64": 8747.0
+  },
+  "scaling/latency": {
+   "1": {
+    "p50_ms": 0.975,
+    "p99_ms": 1.722
+   },
+   "16": {
+    "p50_ms": 2.577,
+    "p99_ms": 3.77
+   },
+   "64": {
+    "p50_ms": 6.577,
+    "p99_ms": 8.827
+   }
+  },
+  "scaling/drone_storage_total": {
+   "1": 155232,
+   "16": 432672,
+   "64": 1320480
+  },
+  "scaling/marginal_storage_per_drone": [
+   18496.0,
+   18496.0
+  ],
   "long_horizon_steps_per_drone": 1500,
   "churn": {
    "cycles": 60,
@@ -89,7 +128,7 @@
    "swarm_correct": 0
   },
   "exact_conservation": {
-   "compared_actions": 10913,
+   "compared_actions": 11249,
    "top1_agreement": 1.0,
    "max_abs_logit_error": 0.0,
    "max_relative_logit_error": 0.0,
@@ -109,8 +148,8 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "fa72e0d444a030389e914e33c0eb096b00f90312",
-  "dirty": false
+  "commit": "0f3641b40c1fac7b62e2dc312d2b68c65890b7ca",
+  "dirty": true
  },
  "checks": [
   {
@@ -565,6 +604,63 @@
   },
   {
    "ok": true,
+   "check": "concurrency: 4 client threads over 8 drones equal the references",
+   "detail": {
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "no drone state retains an autograd graph",
+   "detail": {
+    "drones": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "retiring and admitting unrelated drones leaves the others unchanged",
+   "detail": {
+    "problems": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "every added drone adds the same private storage, independent of the count",
+   "detail": {
+    "marginal": [
+     18496.0,
+     18496.0
+    ],
+    "private": {
+     "1": [
+      155232
+     ],
+     "16": [
+      18496
+     ],
+     "64": [
+      18496
+     ]
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "tower storage does not grow with the number of drones"
+  },
+  {
+   "ok": true,
+   "check": "batched execution at 64 drones commits at least twice as fast",
+   "detail": {
+    "rate": {
+     "1": 937.2413634882959,
+     "16": 5774.919377177926,
+     "64": 8747.031117541745
+    }
+   }
+  },
+  {
+   "ok": true,
    "check": "adaptive decisions at tau equal to (and one ulp above) the margin match",
    "detail": {
     "agreed": 12
@@ -708,7 +804,7 @@
    "ok": true,
    "check": "every compared exact-mode action: zero logit and state error, identical top-1",
    "detail": {
-    "compared_actions": 10913,
+    "compared_actions": 11249,
     "top1_agreement": 1.0,
     "max_abs_logit_error": 0.0,
     "max_relative_logit_error": 0.0,

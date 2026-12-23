@@ -70,8 +70,9 @@ a batch that raises is retried drone by drone.
 Large swarms re-fault their temporary batch buffers each round unless glibc
 keeps them: starting the process with
 `GLIBC_TUNABLES=glibc.malloc.trim_threshold=536870912:glibc.malloc.mmap_threshold=536870912`
-removes the faults and made 256-drone rounds about 20% faster, for ~17 MiB more
-resident memory (`evidence/R10/scheduler_profile.json`).
+removes the faults; over three alternated runs the median 256-drone round was
+about 20% shorter (one tuned run was no faster), for about 25 MiB more resident
+memory (`evidence/R10/scheduler_profile.json`).
 
 **Compatibility keys.** Operations batch under (operation, decision profile or
 chunk length). Everything else that must match (parameters and weight
