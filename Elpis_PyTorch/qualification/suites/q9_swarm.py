@@ -249,6 +249,58 @@ def equivalence(suite, label: str, config, *, drones: int, steps: int, runtime_c
     return expected, swarm, stats
 
 
+TOLERANCE = 1e-4       # predeclared, non-exact kernels only: logit and state absolute error
+
+
+def tolerant(suite, label: str, config, runtime_config, *, drones: int, steps: int, expected=None):
+    """Non-exact kernels: same bytes, routes, paths and counters; logits and state within ``TOLERANCE``."""
+    specs = build_specs(drones)
+    scripts = [make_script(i, steps) for i in range(drones)]
+    if expected is None:
+        expected = []
+        for i in range(drones):
+            reference = Reference(config, specs[i][0], specs[i][1], specs[i][2])
+            reference.run(scripts[i])
+            expected.append(reference)
+    swarm = SwarmDrones(frozen(config), specs, config=runtime_config)
+    logs = swarm.run(scripts)
+    worst_logit = worst_state = 0.0
+    discrete = []
+    for i in range(drones):
+        for a, b in zip(expected[i].log, logs[i]):
+            if a[0] != 'act':
+                if a[1] != b[1]:
+                    discrete.append((i, a[0]))
+                continue
+            if (a[1], a[2], a[4]) != (b[1], b[2], b[4]):
+                discrete.append((i, 'byte/route/path', a[1], b[1]))
+                break
+            worst_logit = max(worst_logit, float((a[3] - b[3]).abs().max()))
+        ref, got = expected[i].session, swarm.session(i)
+        worst_state = max(worst_state, float((ref._h - got._h).abs().max()),
+                          float((ref._s.cells[0] - got._s.cells[0]).abs().max()))
+        if ref.revisions() != got.revisions():
+            discrete.append((i, 'revisions'))
+    suite.check(not discrete and worst_logit <= TOLERANCE and worst_state <= TOLERANCE,
+                f'{label}: bytes, routes, counters equal; logits and state within {TOLERANCE}',
+                logit_error=worst_logit, state_error=worst_state, discrete=discrete[:4])
+    suite.metric(f'{label}/max_logit_error', worst_logit)
+    suite.metric(f'{label}/max_state_error', worst_state)
+    return expected
+
+
+def inexact_modes(suite):
+    from elpis_unified.swarm.runtime import RuntimeConfig
+    config = configs()['core']
+    expected = tolerant(suite, 'core/plain-batched', config, RuntimeConfig(exact=False), drones=6, steps=200)
+    tolerant(suite, 'core/compiled', config, RuntimeConfig(exact=False, graph='compiled'), drones=6, steps=200,
+             expected=expected)
+    suite.expect_raise(lambda: RuntimeConfig(graph='compiled') and __import__(
+        'elpis_unified.swarm.runtime', fromlist=['SwarmRuntime']).SwarmRuntime(frozen(config),
+                                                                             RuntimeConfig(graph='compiled')),
+        RuntimeError, 'compiled kernels are refused in exact mode')
+
+
 # ----------------------------------------------------------------- sections
 def conservation(suite):
     from elpis_unified.swarm.runtime import RuntimeConfig
@@ -605,6 +657,7 @@ def main() -> int:
     torch.manual_seed(SEED)
     exactness_kernels(suite)
     conservation(suite)
+    inexact_modes(suite)
     near_ties(suite)
     long_horizon(suite)
     sharing_invariants(suite)

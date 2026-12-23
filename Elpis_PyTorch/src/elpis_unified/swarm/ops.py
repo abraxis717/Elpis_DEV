@@ -9,9 +9,14 @@ float rounding) and exists for comparison.
 
 For the core configuration (no lexical fusion, no experts) the ERSA step and the
 decision run as traced graphs of the qualified exact T=1 specialization
-(``ooda_dev.specialized``) and of ``Core.decision``, traced under ``RowExact``;
-they are retraced after a weight transition. Other configurations run the
-canonical eager code, whose control flow depends on the data.
+(``ooda_dev.specialized``) and of ``Core.decision``: one graph for a single row
+(traced as is) and one for batches (traced under ``RowExact``), retraced after a
+weight transition. Other configurations run the canonical eager code, whose
+control flow depends on the data.
+
+``graph='compiled'`` (opt-in, ``exact=False`` only) runs ``torch.compile``
+graphs of the same two functions: about twice as fast, equal only to float32
+rounding, and compiled once per process (tens of seconds; see ``warm_up``).
 """
 from __future__ import annotations
 
@@ -27,7 +32,7 @@ from ooda_dev import specialized
 from .exact import RowExact, self_check
 
 CHUNK = 64
-GRAPHS = ('auto', 'traced', 'eager')
+GRAPHS = ('auto', 'traced', 'eager', 'compiled')
 
 
 def all_finite(x: torch.Tensor) -> torch.Tensor:
@@ -38,6 +43,7 @@ def all_finite(x: torch.Tensor) -> torch.Tensor:
 class Kernels:
     def __init__(self, tower, *, exact: bool = True, graph: str = 'auto'):
         need(graph in GRAPHS, 'unknown kernel graph')
+        need(graph != 'compiled' or not exact, 'compiled kernels are not bit-exact: pass exact=False')
         self.tower, self.exact, self.graph = tower, exact, graph
         self._traced = None
         self.compilations = 0
@@ -52,29 +58,61 @@ class Kernels:
         tower = self.tower
         return tower.lexical is None and not tower.modulated() and len(tower.core.backbone.blocks) == 1
 
-    def traced(self):
-        """``(encode(x, cells, tails), decide(h))`` for the current weight generation, or None."""
+    def traced(self, rows: int):
+        """``(encode(x, cells, tails), decide(h))`` for ``rows`` and the current generation, or None."""
         if self.graph == 'eager' or not self.traceable():
-            need(self.graph != 'traced', 'this configuration has data-dependent control flow')
+            need(self.graph not in ('traced', 'compiled'), 'this configuration has data-dependent control flow')
             return None
         generation = self.tower.authority.generation
         if self._traced is None or self._traced[0] != generation:
-            m = self.tower.core.backbone
-            block = m.blocks[0]
-            graph = specialized.build_block_graph(block.ersa, block, dtype=self.tower.dtype)
-            x = torch.zeros(3, 1, dtype=torch.long, device=self.tower.device)
-            cells = m.blocks[0].ersa.new_state(3)
-            tails = m.blocks[0].ersa.new_tail(3)
-            mode = RowExact if self.exact else contextlib.nullcontext
-            with torch.no_grad(), mode(), warnings.catch_warnings():
-                warnings.simplefilter('ignore', torch.jit.TracerWarning)
-                encode = torch.jit.trace(lambda x, c, t: graph(m.embed(x), c, t), (x, cells, tails),
-                                         check_trace=False)
-                decide = torch.jit.trace(lambda h: self.tower.core.decision(h, 'one', None),
-                                         (m.embed(x)[:, -1],), check_trace=False)
-            self._traced = (generation, encode, decide)
-            self.compilations += 1
-        return self._traced[1:]
+            self._traced = (generation, {})
+        graphs = self._traced[1]
+        kind = 'compiled' if self.graph == 'compiled' else 'single' if rows == 1 else 'batch'
+        if kind not in graphs:
+            graphs[kind] = self._compile() if kind == 'compiled' else self._trace(1 if rows == 1 else 3)
+        return graphs[kind]
+
+    def warm_up(self) -> None:
+        """Build the graphs now (first use of compiled kernels takes tens of seconds)."""
+        for rows in (1, 2):
+            traced = self.traced(rows)
+            if traced is None:
+                return
+            block = self.tower.core.backbone.blocks[0]
+            with torch.no_grad():
+                z, _, _ = traced[0](torch.zeros(rows, 1, dtype=torch.long, device=self.tower.device),
+                                    block.ersa.new_state(rows), block.ersa.new_tail(rows))
+                traced[1](z[:, -1])
+
+    def _functions(self):
+        m = self.tower.core.backbone
+        block = m.blocks[0]
+        graph = specialized.build_block_graph(block.ersa, block, dtype=self.tower.dtype)
+
+        def encode(x, cells, tails):
+            return graph(m.embed(x), cells, tails)
+
+        def decide(h):
+            return self.tower.core.decision(h, 'one', None)
+        return encode, decide
+
+    def _compile(self):
+        encode, decide = self._functions()
+        self.compilations += 1
+        return torch.compile(encode, dynamic=True), torch.compile(decide, dynamic=True)
+
+    def _trace(self, rows: int):
+        encode, decide = self._functions()
+        m = self.tower.core.backbone
+        block = m.blocks[0]
+        x = torch.zeros(rows, 1, dtype=torch.long, device=self.tower.device)
+        cells, tails = block.ersa.new_state(rows), block.ersa.new_tail(rows)
+        with torch.no_grad(), self.mode(rows), warnings.catch_warnings():
+            warnings.simplefilter('ignore', torch.jit.TracerWarning)
+            encode = torch.jit.trace(encode, (x, cells, tails), check_trace=False)
+            decide = torch.jit.trace(decide, (m.embed(x)[:, -1],), check_trace=False)
+        self.compilations += 1
+        return encode, decide
 
     def state(self, cells, tails, history) -> State:
         """A batched recurrent state over existing tensors (nothing allocated)."""
@@ -93,7 +131,7 @@ class Kernels:
         self._guard()
         n = len(hs)
         h = torch.cat(hs) if n > 1 else hs[0]
-        traced = self.traced() if profile == 'one' else None
+        traced = self.traced(n) if profile == 'one' else None
         if traced is not None:
             logits = traced[1](h)
         else:
@@ -149,7 +187,7 @@ class Kernels:
         """One ERSA step of a batched state by one chunk ``x [N,T]``, conditioned first.
 
         Returns ``(h [N,128], cells, tails, history)``."""
-        traced = self.traced() if x.shape[1] == 1 else None
+        traced = self.traced(len(x)) if x.shape[1] == 1 else None
         if traced is not None:
             with self.mode(len(x)):
                 cells = self.condition(cells, signals)

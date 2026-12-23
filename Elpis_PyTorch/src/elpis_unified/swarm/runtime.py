@@ -44,7 +44,7 @@ class RuntimeConfig:
     queue_limit: int = 64           # queued requests per drone
     max_pending: int = 65536        # queued requests in total
     exact: bool = True              # row-exact batched kernels
-    graph: str = 'auto'             # kernel graphs: 'auto' (traced for the core configuration), 'eager', 'traced'
+    graph: str = 'auto'             # kernel graphs: 'auto' (traced, core only), 'eager', 'traced', 'compiled'
     share_context: bool = True
 
     def __post_init__(self):
