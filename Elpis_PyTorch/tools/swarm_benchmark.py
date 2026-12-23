@@ -174,7 +174,7 @@ def worker_scaling(cfg: dict) -> dict:
     rt.retire(extra)
     gc.collect()
     out['memory_idle'] = memory()
-    count = max(8, min(64, 1024 // n))
+    count = max(32, min(512, 8192 // n))
     rounds(rt, ids, n, 2)
     out['partial'] = rounds(rt, ids, max(1, n // 4), count)
     out['full'] = rounds(rt, ids, n, count)
@@ -356,25 +356,20 @@ def worker_context(cfg: dict) -> dict:
 
 
 def worker_latency(cfg: dict) -> dict:
-    """Single-drone complete byte and Observe publication, per execution variant."""
+    """Single-drone complete byte and Observe publication, per execution variant.
+
+    All variants are built first and then measured in alternating blocks, so drift of the host
+    affects them alike."""
     import torch
     torch.set_num_threads(cfg.get('threads', 4))
-    n = cfg.get('iterations', 600)
+    from elpis_unified.session import TowerSession
     ctx = context(128, SEED)
     stream = ctx.reshape(-1).tolist() * 8
-    out = {'config': cfg}
+    variants, weight, notes = {}, {}, {}
 
-    def timed(fn, count=n):
-        for _ in range(20):
-            fn()
-        samples = []
-        for _ in range(count):
-            start = time.perf_counter()
-            fn()
-            samples.append(time.perf_counter() - start)
-        return stats(samples)
+    def add(name, fn, blocks=1.0):
+        variants[name], weight[name] = fn, blocks
 
-    from elpis_unified.session import TowerSession
     for label, plan in (('reference_canonical', False), ('reference_traced_plan', True)):
         session = TowerSession(sealed(tower_config('core'), plan), specialized=plan)
         session.admit_initial(ctx, ctx.reshape(-1)[:64])
@@ -383,34 +378,47 @@ def worker_latency(cfg: dict) -> dict:
         def act(session=session, feed=feed):
             ticket, _, _ = session.hypothesize('direct')
             session.commit(ticket, torch.tensor([[next(feed)]]))
-        out[label] = timed(act)
-        session.retire()
+        add(label, act)
+    runtimes = {}
     for mode in cfg.get('modes', ('exact', 'fast', 'compiled')):
         rt, warm = runtime_for({'mode': mode, 'config': 'core'})
         d = rt.create(ctx, ctx.reshape(-1)[:64])
         feed = iter(stream)
-        out[f'swarm_{mode}'] = timed(lambda: rt.run([rt.act(d, byte=next(feed))]))
-        out[f'swarm_{mode}']['warm_up_seconds'] = round(warm, 3)
+        add(f'swarm_{mode}', lambda rt=rt, d=d, feed=feed: rt.run([rt.act(d, byte=next(feed))]))
+        add(f'swarm_{mode}_observe_64_bytes', lambda rt=rt, d=d: rt.run([rt.observe(d, bytes(stream[:64]))]), 0.1)
+        runtimes[mode] = (rt, d)
+        notes[f'swarm_{mode}_warm_up_seconds'] = round(warm, 3)
+    if 'exact' in runtimes:
+        for label, config, accounting in (('evidence', 'evidence', True), ('full', 'full', True),
+                                          ('experts', 'experts', True), ('experts_unaccounted', 'experts', False)):
+            rt, _ = runtime_for({'mode': 'exact', 'config': config})
+            if not accounting:
+                rt.tower.experts.instrument = False            # usage statistics off; outputs unchanged
+            d = rt.create(ctx, ctx.reshape(-1)[:64])
+            add(f'swarm_{label}_direct', lambda rt=rt, d=d: rt.run([rt.act(d)]), 0.5)
+            if label == 'evidence':
+                add('swarm_evidence_recurrent', lambda rt=rt, d=d: rt.run([rt.act(d, 'recurrent')]), 0.1)
+                add('swarm_evidence_refined', lambda rt=rt, d=d: rt.run([rt.act(d, 'refined', prefix=ctx[9, :24])]),
+                    0.3)
+    samples = collections.defaultdict(list)
+    blocks, size = cfg.get('blocks', 12), cfg.get('block_size', 50)
+    for _ in range(blocks):
+        for name, fn in variants.items():
+            for _ in range(3):
+                fn()
+            for _ in range(max(1, int(size * weight[name]))):
+                start = time.perf_counter()
+                fn()
+                samples[name].append(time.perf_counter() - start)
+    out = {'config': cfg, **notes}
+    out.update({name: stats(v) for name, v in samples.items()})
+    for mode, (rt, d) in runtimes.items():
         rt.batches.clear()
         for _ in range(200):
             rt.run([rt.act(d)])
-        out[f'swarm_{mode}']['kernels'] = batch_stats(rt, 200)
-        out[f'swarm_{mode}_observe_64_bytes'] = timed(lambda: rt.run([rt.observe(d, bytes(stream[:64]))]), 50)
-        rt.retire(d)
-    for label, config, accounting in (('evidence', 'evidence', True), ('full', 'full', True),
-                                      ('experts', 'experts', True), ('experts_unaccounted', 'experts', False)):
-        rt, _ = runtime_for({'mode': 'exact', 'config': config})
-        if not accounting:
-            rt.tower.experts.instrument = False            # usage statistics off; outputs unchanged
-        d = rt.create(ctx, ctx.reshape(-1)[:64])
-        if label == 'evidence':
-            out['swarm_evidence_recurrent'] = timed(lambda: rt.run([rt.act(d, 'recurrent')]), 60)
-            out['swarm_evidence_refined'] = timed(lambda: rt.run([rt.act(d, 'refined', prefix=ctx[9, :24])]), 200)
-        out[f'swarm_{label}_direct'] = timed(lambda: rt.run([rt.act(d)]), 300)
-        rt.retire(d)
+        out[f'swarm_{mode}_kernels'] = batch_stats(rt, 200)
     out['memory'] = memory()
     return out
-
 
 WORKERS = {'scaling': worker_scaling, 'policies': worker_policies, 'workload': worker_workload,
            'latency': worker_latency, 'context': worker_context}
@@ -436,9 +444,11 @@ def matrix(section: str, result: dict) -> list:
         return cells
     if section == 'policies':
         capacity = result['capacity']
-        return [{'n': 32, 'policy': policy, 'max_delay_us': delay, 'load': load, 'rate': round(capacity * load, 1)}
-                for load in (0.2, 0.5, 0.8, 1.2)
-                for policy, delay in (('immediate', 0), ('opportunistic', 0), ('bounded', 500), ('bounded', 3000))]
+        cells = [{'n': 32, 'policy': policy, 'max_delay_us': delay, 'load': load, 'rate': round(capacity * load, 1)}
+                 for load in (0.2, 0.5, 0.8, 1.2)
+                 for policy, delay in (('immediate', 0), ('opportunistic', 0), ('bounded', 500), ('bounded', 3000))]
+        return cells + [{'n': 32, 'policy': 'opportunistic', 'max_delay_us': 0, 'load': load, 'freeze': True,
+                         'rate': round(capacity * load, 1)} for load in (0.2, 0.5, 0.8)]
     if section == 'context':
         cells = [{'n': n, 'pages': pages, 'identical': identical, 'config': config}
                  for config in ('core', 'evidence') for pages in (16, 128, 1024) for n in (16, 64)
@@ -450,7 +460,7 @@ def matrix(section: str, result: dict) -> list:
                  for kind in ('routes', 'observe', 'unequal', 'idle', 'temporal', 'churn') for n in (8, 64)]
         return cells + [{'kind': 'routes', 'n': 64, 'config': 'evidence', 'policy': 'immediate'},
                         {'kind': 'churn', 'n': 64, 'config': 'core', 'rounds': 400}]
-    return [{'iterations': 600}, {'iterations': 600, 'threads': 1, 'modes': ['exact']}]
+    return [{'blocks': 12, 'block_size': 50}, {'blocks': 12, 'block_size': 50, 'threads': 1, 'modes': ['exact']}]
 
 
 def main(argv=None) -> int:

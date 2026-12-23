@@ -19,8 +19,9 @@ transposed, which no batched product reproduces), so in exact mode each row's
 chunk runs alone.
 
 ``graph='compiled'`` (opt-in, ``exact=False`` only) runs ``torch.compile``
-graphs of the same two functions: about twice as fast, equal only to float32
-rounding, and compiled once per process (tens of seconds; see ``warm_up``).
+graphs of the same two functions: the ERSA block runs about 1.6 times faster
+(about a fifth off a single-drone byte), results equal only to float32 rounding,
+and compilation takes tens of seconds once per process (see ``warm_up``).
 """
 from __future__ import annotations
 
