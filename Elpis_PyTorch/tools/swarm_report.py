@@ -209,7 +209,7 @@ def kernel_sections(k: dict) -> list:
     if 'chunks' in s:
         rows = [[name, v['per_row_ms'], v['batched']['ms'], f"{v['batched']['h_error']:.1e}", v['row_exact']['ms'],
                  f"{v['row_exact']['h_error']:.1e}"] for name, v in s['chunks'].items()]
-        out += ['Multi-byte chunks batched (not exact, so exact mode ingests one drone at a time):',
+        out += ['Multi-byte chunks batched: exact for some shapes only, so exact mode ingests one drone at a time.',
                 table(['case', 'per-row ms', 'batched ms', 'error', 'row-exact ms', 'error'], rows)]
     if 'temporal' in s:
         t = s['temporal']

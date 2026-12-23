@@ -258,6 +258,7 @@ def section_evidence_encoder() -> dict:
     """The hop's candidate encoder for one drone against several drones' candidates in one call."""
     import torch
 
+    from elpis_tower.interfaces.candidates import OVERLAP, PAGE
     from elpis_unified import EvidenceRefinerConfig, TowerConfig
     from elpis_unified.evidence import ByteView
     torch.set_num_threads(4)
@@ -267,7 +268,7 @@ def section_evidence_encoder() -> dict:
     g = torch.Generator().manual_seed(SEED)
     out = {}
     for drones in (2, 8):
-        tokens = torch.randint(0, 256, (32 * drones, 40), generator=g)
+        tokens = torch.randint(0, 256, (32 * drones, PAGE + OVERLAP), generator=g)
         valid = torch.ones_like(tokens, dtype=torch.bool)
 
         def encode(lo, hi):
