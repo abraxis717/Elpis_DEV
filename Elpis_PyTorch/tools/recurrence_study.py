@@ -31,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 R10_COMMIT = '66e0c0494eff996288e8efd54ef2c8f36092d9c1'
 PATHS = ('src', 'Tower/src', 'OODA/src', 'OODA/Hermes/src', 'UCB/src')
-PAGES = (128, 1024, 8192)
+PAGES = (128, 1024, 8192, 32768)
 VARIANTS = {'reference': dict(context='contiguous', fused_hops=False, encoding_cache_bytes=0),
             'fused': dict(context='contiguous', fused_hops=True, encoding_cache_bytes=0),
             'fused_cache': dict(context='contiguous', fused_hops=True),
