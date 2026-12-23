@@ -7,7 +7,9 @@ Every cell runs in its own process (the R10 commit from a temporary worktree):
 
 * ``capacity``      closed-loop rate of ``n`` drones requesting one byte per round;
 * ``open_loop``     Poisson arrivals at a fraction of that capacity, homogeneous direct bytes; latency
-                    split into queue wait and the rest, collector pauses recorded;
+                    split into queue wait and the rest, collector pauses recorded. Closed-loop rounds batch
+                    better than spread arrivals, so the sustainable open-loop capacity is lower: the highest
+                    throughput measured under overload, at 50% and 80% of which further cells run;
 * ``mixed``         direct requests while other drones run evidence recurrence continuously (head-of-line
                     blocking), and refined/adaptive mixes;
 * ``resident``      many resident drones with only some active each round (1 to 1024 resident);
@@ -17,8 +19,8 @@ Every cell runs in its own process (the R10 commit from a temporary worktree):
 
 Each open-loop cell splits the time spent inside ``step`` into kernel execution, publication (resuming the
 drones' programs) and the rest (selection and bookkeeping): the scheduling overhead per completed byte.
-Open-loop, mixed and overload cells run ``--repeats`` times in rotating variant order and report the run with
-the median latency (every run's figures are kept). The harness releases each request as it completes, so it
+Every cell but the capacity runs ``--repeats`` times in rotating variant order and reports the run with
+the median latency or throughput (every run's figures are kept). The harness releases each request as it completes, so it
 adds no live objects for the cyclic collector to traverse.
 """
 from __future__ import annotations
@@ -393,6 +395,8 @@ def brief(row: dict) -> dict:
                 'light_p99_ms': row['light']['latency'].get('p99_ms'),
                 'heavy_per_second': row['heavy'].get('throughput'),
                 'heavy_max_ms': row['heavy']['latency'].get('max_ms')}
+    if 'bytes_per_second' in row:
+        return {'bytes_per_second': row['bytes_per_second'], 'p99_ms': row.get('latency', {}).get('p99_ms')}
     return {'throughput': row.get('throughput'), 'p50_ms': row.get('latency', {}).get('p50_ms'),
             'p99_ms': row.get('latency', {}).get('p99_ms'), 'completed': row.get('completed'),
             'refused': row.get('refused')}
@@ -456,6 +460,19 @@ def main(argv=None) -> int:
                     report['open_loop'].append(cell)
                     print(json.dumps({'open_loop': load, 'variant': cell['variant'], 'runs': cell['runs']}),
                           flush=True)
+            sustainable = max(c['throughput'] for c in report['open_loop'] if c['load_of_r10_capacity'] == 1.2)
+            report['sustainable_capacity'] = sustainable
+            report['open_loop_sustainable'] = []
+            for load in (0.5, 0.8):
+                rate = round(sustainable * load, 1)
+                cells = repeated('open_loop', [(name, trees[tree], {'n': n, 'threads': 4, 'rate': rate, **extra})
+                                               for name, (tree, extra) in variants.items()], args.repeats,
+                                 lambda r: r['latency']['p99_ms'])
+                for cell in cells:
+                    cell['load_of_sustainable'] = load
+                    report['open_loop_sustainable'].append(cell)
+                    print(json.dumps({'open_loop_sustainable': load, 'variant': cell['variant'],
+                                      'runs': cell['runs']}), flush=True)
             report['mixed'] = []
             for route, config in (('recurrent', 'evidence'), ('refined', 'evidence'), ('adaptive', 'evidence')):
                 variants_mixed = [('r10', ('r10', {})), ('r11_unsplit', ('r11', {'options': {
@@ -472,19 +489,22 @@ def main(argv=None) -> int:
                 for cell in cells:
                     report['mixed'].append(cell)
                     print(json.dumps({'mixed': route, 'variant': cell['variant'], 'runs': cell['runs']}), flush=True)
-            report['resident'] = [run('resident', {'n': resident, 'active': active, 'threads': 4, 'settle': True},
-                                      ROOT)
+            report['resident'] = [repeated('resident', [('r11', ROOT, {'n': resident, 'active': active, 'threads': 4,
+                                                                      'settle': True})], args.repeats,
+                                           lambda r: r['bytes_per_second'])[0]
                                   for resident in (1, 16, 64, 128, 256, 512, 1024)
                                   for active in sorted({max(1, resident // 4), max(1, resident // 2), resident})]
             report['workload'] = []
             for kind in ('bursty', 'observations', 'unequal', 'churn'):
-                for name, (tree, extra) in (('r10', ('r10', {})), ('r11', ('r11', {'settle': True}))):
-                    cell = run('workload', {'kind': kind, 'n': n, 'threads': 4, 'rate': round(base * 0.5, 1),
-                                            **extra}, trees[tree])
-                    cell.update({'variant': name, 'kind': kind})
+                for cell in repeated('workload', [(name, trees[tree], {'kind': kind, 'n': n, 'threads': 4,
+                                                                       'rate': round(sustainable * 0.5, 1), **extra})
+                                                  for name, (tree, extra) in (('r10', ('r10', {})),
+                                                                              ('r11', ('r11', {'settle': True})))],
+                                     args.repeats, lambda r: r['latency']['p99_ms']):
+                    cell['kind'] = kind
                     report['workload'].append(cell)
-                    print(json.dumps({'workload': kind, 'variant': name, 'p99_ms': cell.get('latency', {}).get(
-                        'p99_ms'), 'error': cell.get('error', '')[-200:]}), flush=True)
+                    print(json.dumps({'workload': kind, 'variant': cell['variant'], 'runs': cell['runs']}),
+                          flush=True)
             report['overload'] = repeated(
                 'open_loop', [(name, trees[tree], {'n': n, 'threads': 4, 'rate': round(base * 1.5, 1),
                                                    **{**extra, 'options': dict(extra.get('options', {}),
