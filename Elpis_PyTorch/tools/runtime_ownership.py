@@ -32,8 +32,8 @@ ITEMS = [
     ('resident pages and page keys', 'harp.resident (model submodule)', 'unshareable', 'configuration',
      'the starting carrier lives on the model: one context per tower. Identical content is shared copy-on-write'),
     ('resident directory (sorted cues, order) and pending lists', 'harp.resident', 'unshareable', 'configuration', ''),
-    ('address bank rows [pages,4,64] and ids', 'ResidentEvidence.provider', 'drone', 'configuration',
-     'function of weights and page bytes; shared for identical content'),
+    ('address bank rows [pages,4,64] and ids', 'ResidentEvidence.provider', 'drone', 'lazy',
+     'function of weights and page bytes; built at first use, append or eviction; shared for identical content'),
     ('trigram index postings', 'ResidentEvidence.index', 'drone', 'configuration', 'copied before the first append'),
     ('evidence query bytes', 'ResidentEvidence.query', 'operation', 'operation', ''),
     ('ERSA cells [1,4,32,32], conv tail [1,3,128], hidden h [1,128]', 'Session._s / _h', 'drone', 'drone',
@@ -54,6 +54,13 @@ ITEMS = [
     ('PLE report / last_gate diagnostics', 'PLE.report, PLE.last_gate', 'unshareable', 'global',
      'overwritten per call on the shared module; diagnostic only, outputs unaffected'),
     ('authority counters', 'Authority.cheap_checks', 'global', 'global', 'diagnostic'),
+    ('batched kernel graphs (single, batch, compiled)', 'swarm.Kernels', 'global', 'global',
+     'built per weight generation'),
+    ('admitted-prefix states', 'SwarmRuntime._prefixes', 'pooled', 'pooled', 'bounded LRU (prefix_cache)'),
+    ('request queues, ready queues, batch records', 'SwarmRuntime', 'operation', 'pooled',
+     'bounded by queue_limit, max_pending and a 65536-record batch log'),
+    ('append buffers (copy-on-write spare capacity)', 'swarm.context.Rows', 'drone', 'drone',
+     'shared while contexts are identical; a diverged drone holds its own with 1/8 spare'),
     ('kernel intermediates (gathered state, activations)', 'call frames', 'temporary', 'temporary', ''),
 ]
 
@@ -113,7 +120,12 @@ def main(argv=None) -> int:
             from elpis_unified.swarm.runtime import measure_ownership
 
             from swarm_baseline import tower_config
-            report['measured'][key] = measure_ownership(tower_config(config), args.drones, args.pages)
+            for suffix, options in (('', {}), ('/distinct', {'identical': False})):
+                report['measured'][key + suffix] = measure_ownership(tower_config(config), args.drones,
+                                                                     args.pages, **options)
+                if config == 'evidence':
+                    report['measured'][key + suffix + '/after_recurrence'] = measure_ownership(
+                        tower_config(config), args.drones, args.pages, recurrence=True, **options)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=1) + '\n')
     for key, m in report['measured'].items():

@@ -11,7 +11,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "38aa74fc399a035d94e846ad63a8065db4c0f578",
+  "commit": "e3ac4ff55cc892bf8c125fee76e7a51bed2905a1",
   "dirty": true
  },
  "classes": "``global`` (shareable by every drone of a tower), ``configuration``\n(shareable among drones with a compatible configuration or identical content),\n``drone`` (owned per drone), ``operation`` (owned per in-flight operation),\n``temporary``, ``pooled`` (reusable from a bounded pool), ``lazy`` (created on\nfirst use) and ``unshareable`` (not safely shareable in the current code).",
@@ -69,8 +69,8 @@
    "item": "address bank rows [pages,4,64] and ids",
    "held_by": "ResidentEvidence.provider",
    "starting_class": "drone",
-   "swarm_class": "configuration",
-   "note": "function of weights and page bytes; shared for identical content"
+   "swarm_class": "lazy",
+   "note": "function of weights and page bytes; built at first use, append or eviction; shared for identical content"
   },
   {
    "item": "trigram index postings",
@@ -176,6 +176,34 @@
    "starting_class": "global",
    "swarm_class": "global",
    "note": "diagnostic"
+  },
+  {
+   "item": "batched kernel graphs (single, batch, compiled)",
+   "held_by": "swarm.Kernels",
+   "starting_class": "global",
+   "swarm_class": "global",
+   "note": "built per weight generation"
+  },
+  {
+   "item": "admitted-prefix states",
+   "held_by": "SwarmRuntime._prefixes",
+   "starting_class": "pooled",
+   "swarm_class": "pooled",
+   "note": "bounded LRU (prefix_cache)"
+  },
+  {
+   "item": "request queues, ready queues, batch records",
+   "held_by": "SwarmRuntime",
+   "starting_class": "operation",
+   "swarm_class": "pooled",
+   "note": "bounded by queue_limit, max_pending and a 65536-record batch log"
+  },
+  {
+   "item": "append buffers (copy-on-write spare capacity)",
+   "held_by": "swarm.context.Rows",
+   "starting_class": "drone",
+   "swarm_class": "drone",
+   "note": "shared while contexts are identical; a diverged drone holds its own with 1/8 spare"
   },
   {
    "item": "kernel intermediates (gathered state, activations)",
@@ -777,6 +805,230 @@
     "drone._modules[evidence]._modules[interpretation]._modules[head]._modules[coarse_q]._parameters[weight]": 24576
    },
    "note": "drone0 is charged no parameters; drone i>0 is charged its own tower (identical weights)"
+  },
+  "swarm/core/4drones/128pages": {
+   "tower_bytes": 2615472,
+   "private_bytes_per_drone": {
+    "drone0": 18496,
+    "drone1": 18496,
+    "drone2": 18496,
+    "drone3": 18496
+   },
+   "shared_between_drones_bytes": 153632,
+   "duplicated_content_redundant_bytes": 55296,
+   "duplicated_content": [
+    {
+     "bytes": 16384,
+     "copies": 4,
+     "path": "drone._s.cells",
+     "redundant_bytes": 49152
+    },
+    {
+     "bytes": 1536,
+     "copies": 4,
+     "path": "drone._s.tails",
+     "redundant_bytes": 4608
+    },
+    {
+     "bytes": 512,
+     "copies": 4,
+     "path": "drone._h",
+     "redundant_bytes": 1536
+    }
+   ],
+   "private_and_shared_bytes_by_path": {
+    "drone.pool._tables": 131072,
+    "drone._s.cells": 65536,
+    "drone.content.key_rows.data": 16384,
+    "drone._s.tails": 6144,
+    "drone.content.page_rows.data": 4096,
+    "drone._h": 2048,
+    "drone.content.order": 1024,
+    "drone.content.cues": 1024,
+    "drone.recent": 256,
+    "drone.content.__weakref__.key": 32
+   }
+  },
+  "swarm/core/4drones/128pages/distinct": {
+   "tower_bytes": 2615472,
+   "private_bytes_per_drone": {
+    "drone0": 41024,
+    "drone1": 41024,
+    "drone2": 41024,
+    "drone3": 41024
+   },
+   "shared_between_drones_bytes": 131200,
+   "duplicated_content_redundant_bytes": 0,
+   "duplicated_content": [],
+   "private_and_shared_bytes_by_path": {
+    "drone.pool._tables": 131072,
+    "drone.content.key_rows.data": 65536,
+    "drone._s.cells": 65536,
+    "drone.content.page_rows.data": 16384,
+    "drone._s.tails": 6144,
+    "drone.content.order": 4096,
+    "drone.content.cues": 4096,
+    "drone._h": 2048,
+    "drone.recent": 256,
+    "drone.pool._contexts.data.key": 96,
+    "drone.content.__weakref__.key": 32
+   }
+  },
+  "swarm/evidence/4drones/128pages": {
+   "tower_bytes": 4363632,
+   "private_bytes_per_drone": {
+    "drone0": 18496,
+    "drone1": 18496,
+    "drone2": 18496,
+    "drone3": 18496
+   },
+   "shared_between_drones_bytes": 153632,
+   "duplicated_content_redundant_bytes": 55296,
+   "duplicated_content": [
+    {
+     "bytes": 16384,
+     "copies": 4,
+     "path": "drone._s.cells",
+     "redundant_bytes": 49152
+    },
+    {
+     "bytes": 1536,
+     "copies": 4,
+     "path": "drone._s.tails",
+     "redundant_bytes": 4608
+    },
+    {
+     "bytes": 512,
+     "copies": 4,
+     "path": "drone._h",
+     "redundant_bytes": 1536
+    }
+   ],
+   "private_and_shared_bytes_by_path": {
+    "drone.pool._tables": 131072,
+    "drone._s.cells": 65536,
+    "drone.content.key_rows.data": 16384,
+    "drone._s.tails": 6144,
+    "drone.content.page_rows.data": 4096,
+    "drone._h": 2048,
+    "drone.content.order": 1024,
+    "drone.content.cues": 1024,
+    "drone.recent": 256,
+    "drone.content.__weakref__.key": 32
+   }
+  },
+  "swarm/evidence/4drones/128pages/after_recurrence": {
+   "tower_bytes": 4363632,
+   "private_bytes_per_drone": {
+    "drone0": 19136,
+    "drone1": 19136,
+    "drone2": 19136,
+    "drone3": 19136
+   },
+   "shared_between_drones_bytes": 458296,
+   "duplicated_content_redundant_bytes": 56832,
+   "duplicated_content": [
+    {
+     "bytes": 16384,
+     "copies": 4,
+     "path": "drone._s.cells",
+     "redundant_bytes": 49152
+    },
+    {
+     "bytes": 1536,
+     "copies": 4,
+     "path": "drone._s.tails",
+     "redundant_bytes": 4608
+    },
+    {
+     "bytes": 512,
+     "copies": 4,
+     "path": "drone.resident_evidence.query",
+     "redundant_bytes": 1536
+    },
+    {
+     "bytes": 512,
+     "copies": 4,
+     "path": "drone._h",
+     "redundant_bytes": 1536
+    }
+   ],
+   "private_and_shared_bytes_by_path": {
+    "drone.pool._tables": 263680,
+    "drone.resident_evidence.provider.bank": 131072,
+    "drone._s.cells": 65536,
+    "drone.resident_evidence.index.base": 32752,
+    "drone.content.key_rows.data": 16384,
+    "drone.pool._ids": 8192,
+    "drone._s.tails": 6144,
+    "drone.content.page_rows.data": 4096,
+    "drone.resident_evidence.query": 2048,
+    "drone._h": 2048,
+    "drone.content.order": 1024,
+    "drone.content.cues": 1024,
+    "drone.resident_evidence.provider.prior": 512,
+    "drone.recent": 256,
+    "drone.content.__weakref__.key": 32,
+    "drone.pool._addresses.data.key": 32,
+    "drone.resident_evidence.index.last": 8
+   }
+  },
+  "swarm/evidence/4drones/128pages/distinct": {
+   "tower_bytes": 4363632,
+   "private_bytes_per_drone": {
+    "drone0": 41024,
+    "drone1": 41024,
+    "drone2": 41024,
+    "drone3": 41024
+   },
+   "shared_between_drones_bytes": 131200,
+   "duplicated_content_redundant_bytes": 0,
+   "duplicated_content": [],
+   "private_and_shared_bytes_by_path": {
+    "drone.pool._tables": 131072,
+    "drone.content.key_rows.data": 65536,
+    "drone._s.cells": 65536,
+    "drone.content.page_rows.data": 16384,
+    "drone._s.tails": 6144,
+    "drone.content.order": 4096,
+    "drone.content.cues": 4096,
+    "drone._h": 2048,
+    "drone.recent": 256,
+    "drone.pool._contexts.data.key": 96,
+    "drone.content.__weakref__.key": 32
+   }
+  },
+  "swarm/evidence/4drones/128pages/distinct/after_recurrence": {
+   "tower_bytes": 4363632,
+   "private_bytes_per_drone": {
+    "drone0": 205496,
+    "drone1": 205496,
+    "drone2": 205496,
+    "drone3": 205496
+   },
+   "shared_between_drones_bytes": 272128,
+   "duplicated_content_redundant_bytes": 0,
+   "duplicated_content": [],
+   "private_and_shared_bytes_by_path": {
+    "drone.resident_evidence.provider.bank": 524288,
+    "drone.pool._tables": 263680,
+    "drone.resident_evidence.index.base": 131008,
+    "drone.content.key_rows.data": 65536,
+    "drone._s.cells": 65536,
+    "drone.content.page_rows.data": 16384,
+    "drone.pool._ids": 8192,
+    "drone._s.tails": 6144,
+    "drone.content.order": 4096,
+    "drone.content.cues": 4096,
+    "drone.resident_evidence.query": 2048,
+    "drone._h": 2048,
+    "drone.resident_evidence.provider.prior": 512,
+    "drone.recent": 256,
+    "drone.pool._addresses.data.key": 128,
+    "drone.pool._contexts.data.key": 96,
+    "drone.content.__weakref__.key": 32,
+    "drone.resident_evidence.index.last": 32
+   }
   }
  }
 }

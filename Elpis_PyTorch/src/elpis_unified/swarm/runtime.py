@@ -615,17 +615,24 @@ class SwarmRuntime:
                 'context': self.pool.note()}
 
 
-def measure_ownership(config, drones: int, pages: int, seed: int = 40001) -> dict:
-    """Storage ownership of ``drones`` identical-context drones on one shared tower (R10A)."""
+def measure_ownership(config, drones: int, pages: int, seed: int = 40001, *, identical: bool = True,
+                      recurrence: bool = False) -> dict:
+    """Storage ownership of ``drones`` drones on one shared tower after a few actions (R10A), with identical
+    or distinct contexts, optionally after one evidence recurrence each (which builds the banks)."""
     from ..tower import UnifiedTower
     from .ownership import analyse
     tower = UnifiedTower(config).eval().requires_grad_(False)
     tower.authority.capture()
     runtime = SwarmRuntime(tower)
     g = torch.Generator().manual_seed(seed)
-    context = torch.randint(32, 127, (pages, 32), dtype=torch.uint8, generator=g)
-    ids = runtime.create_many([dict(pages=context, prefix=context.reshape(-1)[:64])] * drones)
+    contexts = [torch.randint(32, 127, (pages, 32), dtype=torch.uint8, generator=g)
+                for _ in range(1 if identical else drones)]
+    ids = runtime.create_many([dict(pages=c, prefix=c.reshape(-1)[:64])
+                               for c in (contexts * drones if identical else contexts)])
+    del contexts
     for _ in range(4):
         runtime.run([runtime.act(i) for i in ids])
+    if recurrence:
+        runtime.run([runtime.act(i, 'recurrent') for i in ids])
     roots = {f'drone{i}': [runtime.drones[i].session, runtime.drones[i].session.model.resident] for i in ids}
     return analyse([tower], roots)
