@@ -29,12 +29,20 @@ ITEMS = [
     ('byte-code table codes [256,128]', 'harp.resident.codes', 'drone', 'global',
      'function of the weights only; identical for every drone of one weight generation'),
     ('address token table [259,128]', 'AddressProvider.table', 'drone', 'global', 'function of the weights only'),
-    ('resident pages and page keys', 'harp.resident (model submodule)', 'unshareable', 'configuration',
-     'the starting carrier lives on the model: one context per tower. Identical content is shared copy-on-write'),
-    ('resident directory (sorted cues, order) and pending lists', 'harp.resident', 'unshareable', 'configuration', ''),
-    ('address bank rows [pages,4,64] and ids', 'ResidentEvidence.provider', 'drone', 'lazy',
-     'function of weights and page bytes; built at first use, append or eviction; shared for identical content'),
-    ('trigram index postings', 'ResidentEvidence.index', 'drone', 'configuration', 'copied before the first append'),
+    ('resident pages and page keys', 'swarm.segmented.Block', 'unshareable', 'configuration',
+     'blocks of 512 pages shared by content across contexts; an appended block belongs to the drone that '
+     'appends and is never modified once a second context holds it (R11; context="contiguous" keeps R10)'),
+    ('cue directory of admitted pages', 'swarm.segmented.Directory', 'unshareable', 'configuration',
+     'one sorted directory per group of 8 blocks, shared by content; duplicate-cue order per admission'),
+    ('appended cues, block chain, origin, pending count, eviction overlay', 'swarm.segmented.SegmentedCarrier',
+     'unshareable', 'drone', 'the only context state that is private unless a drone appends'),
+    ('address bank rows [pages,4,64]', 'swarm.segmented_evidence.Segment', 'drone', 'lazy',
+     'admitted chunks: one tensor per 4096-page group, shared by content; appended rows owned by the drone'),
+    ('trigram postings', 'swarm.segmented_evidence.PostingGroup / Segment.posts', 'drone', 'configuration',
+     'one array per admitted group, shared by content; appended arrays owned by the drone, never mutated'),
+    ('candidate-page encodings (states, descriptors, fine keys)', 'evidence.EncodingCache', 'temporary', 'pooled',
+     'R11: arenas bounded by encoding_cache_bytes, keyed by exact tokens and weight generation; used only '
+     'where batch rows are calibrated identical; pauses at low hit rates'),
     ('evidence query bytes', 'ResidentEvidence.query', 'operation', 'operation', ''),
     ('ERSA cells [1,4,32,32], conv tail [1,3,128], hidden h [1,128]', 'Session._s / _h', 'drone', 'drone',
      'immutable by convention: identical states may alias until a drone diverges'),
@@ -49,7 +57,11 @@ ITEMS = [
     ('hop transform', 'EvidenceRefiner.interpretation.hop_transform', 'unshareable', 'operation',
      'was assigned on the shared module during each call; now a context variable'),
     ('expert usage tallies', 'ExpertSubstrate.usage_by_site', 'global', 'global',
-     'accounting over all drones; unsynchronized under concurrent execution'),
+     'accounting over all drones'),
+    ('deferred accounting records', 'ExpertSubstrate.pending', 'temporary', 'pooled',
+     'R11: fresh per-call tensors held until usage()/flush(), bounded at PENDING_LIMIT'),
+    ('batch limits, deadlines', 'SwarmRuntime._limits, Request.deadline', 'global', 'global',
+     'R11 adaptive batching and deadline order'),
     ('expert ablation switch', 'ExpertSubstrate.disabled', 'global', 'global', 'a configuration, not per drone'),
     ('PLE report / last_gate diagnostics', 'PLE.report, PLE.last_gate', 'unshareable', 'global',
      'overwritten per call on the shared module; diagnostic only, outputs unaffected'),
@@ -61,8 +73,8 @@ ITEMS = [
      'bounded by queue_limit, max_pending and a 65536-record batch log'),
     ('Python objects (session, view, carrier, drone record)', 'per drone', 'drone', 'drone',
      'about 10 KB of Python heap per idle drone beyond tensor storage (scheduler_profile.json)'),
-    ('append buffers (copy-on-write spare capacity)', 'swarm.context.Rows', 'drone', 'drone',
-     'shared while contexts are identical; a diverged drone holds its own with 1/8 spare'),
+    ('append buffers (spare capacity)', 'swarm.context.Rows', 'drone', 'drone',
+     'a drone\'s own appended block and segment grow with 1/8 spare; shared content is never copied'),
     ('kernel intermediates (gathered state, activations)', 'call frames', 'temporary', 'temporary', ''),
 ]
 
@@ -104,7 +116,7 @@ def main(argv=None) -> int:
     parser.add_argument('--runtime', choices=('starting', 'swarm'), default='starting')
     parser.add_argument('--drones', type=int, default=4)
     parser.add_argument('--pages', type=int, default=128)
-    parser.add_argument('--out', default=str(ROOT / 'evidence' / 'R10' / 'RUNTIME_OWNERSHIP.json'))
+    parser.add_argument('--out', default=str(ROOT / 'evidence' / 'R11' / 'RUNTIME_OWNERSHIP.json'))
     args = parser.parse_args(argv)
     sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'qualification')]
     from harness import environment, git_head

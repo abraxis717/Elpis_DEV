@@ -241,6 +241,24 @@ def build() -> dict:
 
     add('HARP resident retrieval', measure([shared], shared, read, list(enumerate(hs))),
         note='per-drone carrier over shared content; candidate sets are per drone (not batched)')
+
+    from elpis_unified.swarm.segmented import SegmentPool
+    segments = SegmentPool(shared)
+    chains = []
+    for i in range(ITEMS):
+        chain = segments.carrier()
+        chain.admit(shared.harp, pages[i % 3], authority=shared.authority)
+        chains.append(chain)
+
+    def segmented_read(tower, item):
+        k, h = item
+        try:
+            return chains[k].read(tower.harp, pages[k % 3][3, :24], h, generation=chains[k].generation,
+                                  requested=True)
+        except LookupError:
+            return -1
+    add('HARP resident retrieval (segmented)', measure([shared], shared, segmented_read, list(enumerate(hs))),
+        note='per-drone chain over content-addressed blocks and directories')
     add('ERSA recurrent transition', measure(refs, shared, ersa, pairs, batched=ersa_batched))
     one, batch = simple(lambda t, h: t.latent(h))
     add('APRA decision latent', measure(refs, shared, one, hs, batched=batch))
@@ -292,7 +310,7 @@ def build() -> dict:
     add('expert substrate', results, mutable=['ExpertSubstrate.usage_by_site (global tallies)',
                                              'ExpertSubstrate.disabled (configuration)'],
         note=f'outputs are exact in every mode; usage tallies counted {shared.experts.usage()["decide"]["rows"]} '
-             f'of {expected_rows} rows (unsynchronized under threads)')
+             f'of {expected_rows} rows (R11 defers tallies; appends to the queue are atomic)')
 
     refiner = shared.evidence
     transforms = [None, lambda z: z * 0.5, lambda z: z + 0.25, lambda z: -z]
@@ -351,7 +369,7 @@ def ooda(result: dict) -> None:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--out', default=str(ROOT / 'evidence' / 'R10' / 'COMPONENT_SHARING_MATRIX.json'))
+    parser.add_argument('--out', default=str(ROOT / 'evidence' / 'R11' / 'COMPONENT_SHARING_MATRIX.json'))
     args = parser.parse_args(argv)
     sys.path.insert(0, str(ROOT / 'qualification'))
     from harness import environment, git_head
