@@ -1,0 +1,341 @@
+{
+ "schema": "elpis-seal-correction/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "676a52eb98d27db67fe05c1cc574da622ac2da3d",
+  "dirty": false
+ },
+ "mechanism": {
+  "values": "seal() stores concat(sorted base cues, unsorted pending cues) as the directory values: not sorted, so searchsorted misses",
+  "mapping": "it stores the argsort of that concatenation as page ids: positions in the sorted base are ranks, not page ids",
+  "triggers": "explicit seal(); ingest_resident past 4096 pending pages; evict_oldest (which then rebuilds the directory from the pages and hides it)"
+ },
+ "correction": "stable sort of the existing directory followed by the pending entries, ids carried with their cues; admission, reads, appends and eviction unchanged",
+ "authorized_divergences": [
+  "reads after seal(): the predecessor selects wrong pages or raises LookupError; the successor selects what it selected before the seal (defect correction)"
+ ],
+ "results": {
+  "reproduction": {
+   "before_seal": {
+    "reads": 48,
+    "correct": 48,
+    "wrong_page": 0,
+    "unexpected_absent": 0
+   },
+   "predecessor_after_seal": {
+    "reads": 48,
+    "correct": 0,
+    "wrong_page": 37,
+    "unexpected_absent": 11
+   },
+   "predecessor_cues_sorted": false,
+   "only_values_sorted": {
+    "reads": 48,
+    "correct": 9,
+    "wrong_page": 39,
+    "unexpected_absent": 0
+   },
+   "only_ids_mapped": {
+    "reads": 48,
+    "correct": 9,
+    "wrong_page": 28,
+    "unexpected_absent": 11
+   },
+   "corrected": {
+    "pages": 48,
+    "pending_before_seal": 8,
+    "before_seal": {
+     "reads": 48,
+     "correct": 48,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "sealed_pages": 48,
+    "after_seal": {
+     "reads": 48,
+     "correct": 48,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "selections_identical_across_seal": true,
+    "cues_sorted": true,
+    "ids_are_a_permutation": true,
+    "each_id_has_its_cue": true,
+    "pages_in_logical_order": true,
+    "single_shot": {
+     "reads": 48,
+     "correct": 48,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "single_shot_selection_differences": 0,
+    "single_shot_code_differences": 0
+   }
+  },
+  "incremental": {
+   "initial_admission_only": {
+    "pages": 64,
+    "pending_before_seal": 0,
+    "before_seal": {
+     "reads": 64,
+     "correct": 64,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "sealed_pages": 0,
+    "after_seal": {
+     "reads": 64,
+     "correct": 64,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "selections_identical_across_seal": true,
+    "cues_sorted": true,
+    "ids_are_a_permutation": true,
+    "each_id_has_its_cue": true,
+    "pages_in_logical_order": true,
+    "single_shot": {
+     "reads": 64,
+     "correct": 64,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "single_shot_selection_differences": 0,
+    "single_shot_code_differences": 0
+   },
+   "empty_pending_seal_returns_zero": true,
+   "single_pending_page": {
+    "pages": 41,
+    "pending_before_seal": 1,
+    "before_seal": {
+     "reads": 41,
+     "correct": 41,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "sealed_pages": 41,
+    "after_seal": {
+     "reads": 41,
+     "correct": 41,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "selections_identical_across_seal": true,
+    "cues_sorted": true,
+    "ids_are_a_permutation": true,
+    "each_id_has_its_cue": true,
+    "pages_in_logical_order": true,
+    "single_shot": {
+     "reads": 41,
+     "correct": 41,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "single_shot_selection_differences": 0,
+    "single_shot_code_differences": 0
+   },
+   "incremental_appends": {
+    "pages": 65,
+    "pending_before_seal": 25,
+    "before_seal": {
+     "reads": 65,
+     "correct": 65,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "sealed_pages": 65,
+    "after_seal": {
+     "reads": 65,
+     "correct": 65,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "selections_identical_across_seal": true,
+    "cues_sorted": true,
+    "ids_are_a_permutation": true,
+    "each_id_has_its_cue": true,
+    "pages_in_logical_order": true,
+    "single_shot": {
+     "reads": 65,
+     "correct": 65,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "single_shot_selection_differences": 0,
+    "single_shot_code_differences": 0
+   },
+   "multiple_seals": {
+    "cycles": 10,
+    "all_good": true,
+    "seals": 10
+   }
+  },
+  "ties": {
+   "duplicate_cues": {
+    "pages": 180,
+    "pending_before_seal": 37,
+    "before_seal": {
+     "reads": 180,
+     "correct": 180,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "sealed_pages": 180,
+    "after_seal": {
+     "reads": 180,
+     "correct": 180,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "selections_identical_across_seal": true,
+    "cues_sorted": true,
+    "ids_are_a_permutation": true,
+    "each_id_has_its_cue": true,
+    "pages_in_logical_order": true,
+    "single_shot": {
+     "reads": 180,
+     "correct": 180,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "single_shot_selection_differences": 0,
+    "single_shot_code_differences": 0
+   },
+   "equal_scores": {
+    "pages": 180,
+    "pending_before_seal": 37,
+    "before_seal": {
+     "reads": 180,
+     "correct": 180,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "sealed_pages": 180,
+    "after_seal": {
+     "reads": 180,
+     "correct": 180,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "selections_identical_across_seal": true,
+    "cues_sorted": true,
+    "ids_are_a_permutation": true,
+    "each_id_has_its_cue": true,
+    "pages_in_logical_order": true,
+    "single_shot": {
+     "reads": 180,
+     "correct": 180,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "single_shot_selection_differences": 540,
+    "single_shot_code_differences": 540
+   },
+   "equal_scores_small_groups": {
+    "pages": 64,
+    "pending_before_seal": 32,
+    "before_seal": {
+     "reads": 64,
+     "correct": 64,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "sealed_pages": 64,
+    "after_seal": {
+     "reads": 64,
+     "correct": 64,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "selections_identical_across_seal": true,
+    "cues_sorted": true,
+    "ids_are_a_permutation": true,
+    "each_id_has_its_cue": true,
+    "pages_in_logical_order": true,
+    "single_shot": {
+     "reads": 64,
+     "correct": 64,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "single_shot_selection_differences": 132,
+    "single_shot_code_differences": 132
+   }
+  },
+  "eviction": {
+   "after_eviction": {
+    "evicted": 20,
+    "judge": {
+     "reads": 110,
+     "correct": 110,
+     "wrong_page": 0,
+     "unexpected_absent": 0
+    },
+    "identical_across_seal": true,
+    "address_epoch": 1,
+    "cues_sorted": true,
+    "ids_are_a_permutation": true,
+    "each_id_has_its_cue": true,
+    "pages_in_logical_order": true
+   }
+  },
+  "automatic_seal_corrected": {
+   "pending_limit": 4096,
+   "pages": 4264,
+   "automatic_seals": 1,
+   "judge": {
+    "reads": 4264,
+    "correct": 4264,
+    "wrong_page": 0,
+    "unexpected_absent": 0
+   }
+  },
+  "automatic_seal_predecessor": {
+   "pending_limit": 4096,
+   "pages": 4264,
+   "automatic_seals": 1,
+   "judge": {
+    "reads": 4264,
+    "correct": 104,
+    "wrong_page": 7,
+    "unexpected_absent": 4153
+   }
+  },
+  "shared_and_divergent": {
+   "untouched_drone_unchanged": true,
+   "drone0": {
+    "reads": 80,
+    "correct": 80,
+    "wrong_page": 0,
+    "unexpected_absent": 0
+   },
+   "drone1": {
+    "reads": 80,
+    "correct": 80,
+    "wrong_page": 0,
+    "unexpected_absent": 0
+   },
+   "drone1_after_seal": {
+    "reads": 80,
+    "correct": 80,
+    "wrong_page": 0,
+    "unexpected_absent": 0
+   }
+  },
+  "persistence": {
+   "reads_identical": true,
+   "state_identical": true,
+   "counters_identical": true,
+   "other_weights_refused": true
+  }
+ }
+}
