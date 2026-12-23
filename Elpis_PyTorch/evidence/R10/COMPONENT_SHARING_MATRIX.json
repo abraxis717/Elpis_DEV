@@ -2,7 +2,7 @@
  "schema": "elpis-component-sharing/1",
  "environment": {
   "python": "3.11.18",
-  "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
   "machine": "x86_64",
   "cpu_count": 4,
   "torch": "2.8.0+cu128",
@@ -11,8 +11,8 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "68bd794918033a28ad5e50eb9376e309b60d9518",
-  "dirty": true
+  "commit": "7a30cedd2b3f3cc9bcfcbd60899b728ae206c694",
+  "dirty": false
  },
  "items": 16,
  "threads": 4,
@@ -22,33 +22,33 @@
    "modes": {
     "independent": {
      "exact": true,
-     "us_per_item": 584.1
+     "us_per_item": 295.8
     },
     "serial": {
      "exact": true,
-     "us_per_item": 515.3
+     "us_per_item": 258.3
     },
     "interleaved": {
      "exact": true,
-     "us_per_item": 523.3
+     "us_per_item": 261.8
     },
     "batched": {
      "exact": true,
-     "us_per_item": 197.1
+     "us_per_item": 147.0
     },
     "concurrent": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 1766.1
+     "us_per_item": 1836.6
     },
     "concurrent_one_intraop_thread": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 1807.8
+     "us_per_item": 1696.3
     }
    },
    "verdict": "shared_batched_and_concurrent",
@@ -59,33 +59,33 @@
    "modes": {
     "independent": {
      "exact": true,
-     "us_per_item": 50.8
+     "us_per_item": 32.3
     },
     "serial": {
      "exact": true,
-     "us_per_item": 29.1
+     "us_per_item": 16.4
     },
     "interleaved": {
      "exact": true,
-     "us_per_item": 38.2
+     "us_per_item": 16.8
     },
     "batched": {
      "exact": true,
-     "us_per_item": 41.3
+     "us_per_item": 25.8
     },
     "concurrent": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 102.4
+     "us_per_item": 56.3
     },
     "concurrent_one_intraop_thread": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 295.3
+     "us_per_item": 232.3
     }
    },
    "verdict": "shared_batched_and_concurrent",
@@ -96,15 +96,15 @@
    "modes": {
     "independent": {
      "exact": true,
-     "us_per_item": 179.4
+     "us_per_item": 98.4
     },
     "serial": {
      "exact": true,
-     "us_per_item": 122.1
+     "us_per_item": 80.9
     },
     "interleaved": {
      "exact": true,
-     "us_per_item": 108.2
+     "us_per_item": 78.2
     },
     "batched": {
      "exact": null,
@@ -115,14 +115,14 @@
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 1084.2
+     "us_per_item": 989.1
     },
     "concurrent_one_intraop_thread": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 1164.5
+     "us_per_item": 998.7
     }
    },
    "verdict": "shared_concurrent",
@@ -133,33 +133,33 @@
    "modes": {
     "independent": {
      "exact": true,
-     "us_per_item": 3031.9
+     "us_per_item": 2338.5
     },
     "serial": {
      "exact": true,
-     "us_per_item": 2960.0
+     "us_per_item": 1958.5
     },
     "interleaved": {
      "exact": true,
-     "us_per_item": 2811.2
+     "us_per_item": 2054.1
     },
     "batched": {
      "exact": true,
-     "us_per_item": 714.5
+     "us_per_item": 507.1
     },
     "concurrent": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 12803.3
+     "us_per_item": 12607.1
     },
     "concurrent_one_intraop_thread": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 12990.1
+     "us_per_item": 14445.4
     }
    },
    "verdict": "shared_batched_and_concurrent",
@@ -170,33 +170,33 @@
    "modes": {
     "independent": {
      "exact": true,
-     "us_per_item": 1416.9
+     "us_per_item": 1583.5
     },
     "serial": {
      "exact": true,
-     "us_per_item": 971.7
+     "us_per_item": 1611.1
     },
     "interleaved": {
      "exact": true,
-     "us_per_item": 1121.4
+     "us_per_item": 1617.0
     },
     "batched": {
      "exact": true,
-     "us_per_item": 432.8
+     "us_per_item": 412.3
     },
     "concurrent": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 6418.8
+     "us_per_item": 6654.5
     },
     "concurrent_one_intraop_thread": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 6254.9
+     "us_per_item": 6590.5
     }
    },
    "verdict": "shared_batched_and_concurrent",
@@ -207,33 +207,33 @@
    "modes": {
     "independent": {
      "exact": true,
-     "us_per_item": 3141.2
+     "us_per_item": 3629.7
     },
     "serial": {
      "exact": true,
-     "us_per_item": 2555.7
+     "us_per_item": 3380.1
     },
     "interleaved": {
      "exact": true,
-     "us_per_item": 2774.4
+     "us_per_item": 3385.5
     },
     "batched": {
      "exact": true,
-     "us_per_item": 1087.6
+     "us_per_item": 1030.4
     },
     "concurrent": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 13861.8
+     "us_per_item": 14474.1
     },
     "concurrent_one_intraop_thread": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 13642.8
+     "us_per_item": 13912.3
     }
    },
    "verdict": "shared_batched_and_concurrent",
@@ -244,33 +244,33 @@
    "modes": {
     "independent": {
      "exact": true,
-     "us_per_item": 821.0
+     "us_per_item": 469.9
     },
     "serial": {
      "exact": true,
-     "us_per_item": 872.9
+     "us_per_item": 338.5
     },
     "interleaved": {
      "exact": true,
-     "us_per_item": 558.2
+     "us_per_item": 355.5
     },
     "batched": {
      "exact": true,
-     "us_per_item": 165.7
+     "us_per_item": 174.8
     },
     "concurrent": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 3232.0
+     "us_per_item": 3424.9
     },
     "concurrent_one_intraop_thread": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 3235.4
+     "us_per_item": 3379.0
     }
    },
    "verdict": "shared_batched_and_concurrent",
@@ -281,15 +281,15 @@
    "modes": {
     "independent": {
      "exact": true,
-     "us_per_item": 21349.2
+     "us_per_item": 18340.8
     },
     "serial": {
      "exact": true,
-     "us_per_item": 18254.9
+     "us_per_item": 15208.2
     },
     "interleaved": {
      "exact": true,
-     "us_per_item": 17908.4
+     "us_per_item": 15446.2
     },
     "batched": {
      "exact": null,
@@ -300,14 +300,14 @@
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 72722.1
+     "us_per_item": 66443.0
     },
     "concurrent_one_intraop_thread": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 71798.3
+     "us_per_item": 58083.2
     }
    },
    "verdict": "shared_concurrent",
@@ -320,33 +320,33 @@
    "modes": {
     "independent": {
      "exact": true,
-     "us_per_item": 1152.9
+     "us_per_item": 604.7
     },
     "serial": {
      "exact": true,
-     "us_per_item": 1283.4
+     "us_per_item": 580.3
     },
     "interleaved": {
      "exact": true,
-     "us_per_item": 1258.8
+     "us_per_item": 545.5
     },
     "batched": {
      "exact": true,
-     "us_per_item": 300.1
+     "us_per_item": 171.2
     },
     "concurrent": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 5003.0
+     "us_per_item": 3952.1
     },
     "concurrent_one_intraop_thread": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 5037.0
+     "us_per_item": 3975.1
     }
    },
    "verdict": "shared_batched_and_concurrent",
@@ -357,33 +357,33 @@
    "modes": {
     "independent": {
      "exact": true,
-     "us_per_item": 654.2
+     "us_per_item": 919.0
     },
     "serial": {
      "exact": true,
-     "us_per_item": 626.7
+     "us_per_item": 240.1
     },
     "interleaved": {
      "exact": true,
-     "us_per_item": 641.8
+     "us_per_item": 220.2
     },
     "batched": {
      "exact": true,
-     "us_per_item": 228.8
+     "us_per_item": 105.5
     },
     "concurrent": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 2877.5
+     "us_per_item": 2277.6
     },
     "concurrent_one_intraop_thread": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 2943.8
+     "us_per_item": 2393.4
     }
    },
    "verdict": "shared_batched_and_concurrent",
@@ -397,15 +397,15 @@
    "modes": {
     "independent": {
      "exact": true,
-     "us_per_item": 18435.1
+     "us_per_item": 10171.4
     },
     "serial": {
      "exact": true,
-     "us_per_item": 17494.8
+     "us_per_item": 9717.6
     },
     "interleaved": {
      "exact": true,
-     "us_per_item": 18274.0
+     "us_per_item": 9582.1
     },
     "batched": {
      "exact": null,
@@ -416,14 +416,14 @@
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 60894.5
+     "us_per_item": 50575.2
     },
     "concurrent_one_intraop_thread": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 59449.8
+     "us_per_item": 50438.7
     }
    },
    "verdict": "shared_concurrent",
@@ -434,15 +434,15 @@
    "modes": {
     "independent": {
      "exact": true,
-     "us_per_item": 3123.1
+     "us_per_item": 1897.6
     },
     "serial": {
      "exact": true,
-     "us_per_item": 2629.9
+     "us_per_item": 1849.6
     },
     "interleaved": {
      "exact": true,
-     "us_per_item": 2801.5
+     "us_per_item": 1669.6
     },
     "batched": {
      "exact": null,
@@ -453,14 +453,14 @@
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 19321.8
+     "us_per_item": 18714.4
     },
     "concurrent_one_intraop_thread": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 19449.3
+     "us_per_item": 21180.3
     }
    },
    "verdict": "shared_concurrent",
@@ -471,15 +471,15 @@
    "modes": {
     "independent": {
      "exact": true,
-     "us_per_item": 3025.9
+     "us_per_item": 2039.3
     },
     "serial": {
      "exact": true,
-     "us_per_item": 2830.1
+     "us_per_item": 1912.6
     },
     "interleaved": {
      "exact": true,
-     "us_per_item": 2778.9
+     "us_per_item": 2677.4
     },
     "batched": {
      "exact": null,
@@ -490,14 +490,14 @@
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 21673.8
+     "us_per_item": 20845.1
     },
     "concurrent_one_intraop_thread": {
      "exact": true,
      "mismatches": 0,
      "calls": 400,
      "errors": [],
-     "us_per_item": 21184.4
+     "us_per_item": 21753.1
     }
    },
    "verdict": "shared_concurrent",
@@ -507,13 +507,16 @@
   "OODA sessions and scheduling": {
    "modes": {
     "independent": {
-     "exact": true
+     "exact": true,
+     "evidence": "evidence/R10/q10_swarm.json"
     },
     "interleaved": {
-     "exact": true
+     "exact": true,
+     "evidence": "evidence/R10/q10_swarm.json"
     },
     "batched": {
-     "exact": true
+     "exact": true,
+     "evidence": "evidence/R10/q10_swarm.json"
     },
     "concurrent": {
      "exact": null,
@@ -524,7 +527,7 @@
    "mutable_attributes": [
     "harp.resident (per-context state on the model; each drone has its own carrier)"
    ],
-   "note": "each drone keeps its own session state; conservation qualified in q9_swarm"
+   "note": "each drone keeps its own session state"
   }
  },
  "module_attributes_changed_by_execution": [
