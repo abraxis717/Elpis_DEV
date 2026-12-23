@@ -31,9 +31,10 @@ from ooda_dev.carrier import KEY_BYTES
 from ooda_dev.decode import DEFAULT_TAU
 
 from ..session import POLICIES
-from .context import ContextPool, SharedCarrier
+from .context import ContextPool
 from .drone import AuthorityBoundary, DroneSession, DroneView, Recurrence
 from .ops import Kernels, all_finite
+from .segmented import SegmentPool
 
 
 BULK = ('ingest', 'hop')        # long, mostly unbatched operations
@@ -55,6 +56,8 @@ class RuntimeConfig:
     exact: bool = True              # row-exact batched kernels
     graph: str = 'auto'             # kernel graphs: 'auto' (traced, core only), 'eager', 'traced', 'compiled'
     share_context: bool = True
+    context: str = 'segmented'      # 'segmented' (shared blocks, private appends) | 'contiguous' (the
+                                    # corrected contiguous carrier, kept as the reference)
     prefix_cache: int = 64          # admitted-prefix states kept for later creations (0: none)
     freeze_heap: bool = False       # process-wide: move today's objects out of cyclic GC's sight, so
                                     # collections scan only what drones allocate (no long pauses)
@@ -62,6 +65,7 @@ class RuntimeConfig:
     def __post_init__(self):
         need(self.policy in ('immediate', 'opportunistic', 'bounded'), 'unknown dispatch policy')
         need(self.order in ('rotate', 'oldest') and self.prefix_cache >= 0, 'dispatch order or prefix cache')
+        need(self.context in ('segmented', 'contiguous'), 'context storage')
         need(self.capacity > 0 and self.max_batch > 0 and self.queue_limit > 0 and self.max_pending > 0
              and self.max_delay_us >= 0, 'runtime bounds')
 
@@ -125,7 +129,8 @@ class SwarmRuntime:
             gc.collect()
             gc.freeze()
         self.kernels = Kernels(tower, exact=config.exact, graph=config.graph)
-        self.pool = ContextPool(tower, share=config.share_context)
+        store = SegmentPool if config.context == 'segmented' else ContextPool
+        self.pool = store(tower, share=config.share_context)
         self.boundary = AuthorityBoundary(tower)
         self.drones: dict[int, Drone] = {}
         self._next_id = 0
@@ -152,7 +157,7 @@ class SwarmRuntime:
             try:
                 with self.boundary:
                     for spec in specs:
-                        view = DroneView(self.tower, SharedCarrier(self.pool), self.boundary)
+                        view = DroneView(self.tower, self.pool.carrier(), self.boundary)
                         session = DroneSession(view, self.pool, temporal=spec.get('temporal'),
                                                profile=spec.get('profile', 'one'))
                         session.publish_initial(spec['pages'])
@@ -222,6 +227,21 @@ class SwarmRuntime:
         return (self.tower.authority.generation,
                 None if experts is None else frozenset(experts.disabled),
                 None if lexical is None else bool(lexical.enabled))
+
+    def fork(self, drone_id: int) -> int:
+        """A new drone continuing from an idle drone's current state: same recurrent state, counters and
+        resident context; the context blocks become shared and each side appends to its own."""
+        with self._lock:
+            need(self.config.context == 'segmented', 'forking needs the segmented context')
+            drone = self._drone(drone_id)
+            need(drone.request is None and not drone.queue, 'fork at an idle boundary')
+            need(len(self.drones) < self.config.capacity, 'drone capacity')
+            child = Drone(self._next_id, drone.session.fork())
+            child.committed = drone.committed
+            self.drones[child.id] = child
+            self._next_id += 1
+            self.counters['forked'] += 1
+            return child.id
 
     def retire(self, drone_id: int) -> None:
         """Cancel the drone's requests, release a pending action and retire its session."""

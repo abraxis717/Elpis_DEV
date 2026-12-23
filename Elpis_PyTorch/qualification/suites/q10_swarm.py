@@ -169,6 +169,25 @@ class SwarmDrones:
         return self.runtime.drones[self.ids[k]].session
 
 
+# ----------------------------------------------------------------- storage (contiguous or segmented)
+def resident_tensors(carrier) -> dict:
+    """The resident context in the contiguous carrier's form (the segmented one materialized)."""
+    if hasattr(carrier, 'materialize'):
+        return carrier.materialize()
+    return {name: getattr(carrier, name) for name in ('pages', 'keys', 'cues', 'order', 'codes')}
+
+
+def bank_of(evidence) -> torch.Tensor:
+    """The retained address-bank rows as one tensor."""
+    return torch.cat(evidence.parts()) if hasattr(evidence, 'parts') else evidence.provider.bank
+
+
+def storage_tensors(carrier) -> list:
+    if hasattr(carrier, 'blocks'):
+        return [t for block in carrier.blocks for t in block.tensors()]
+    return [carrier.pages, carrier.keys]
+
+
 # ----------------------------------------------------------------- comparisons
 class Conservation:
     """Error figures over every action compared in exact mode (expected to stay at zero)."""
@@ -231,10 +250,12 @@ def same_state(reference, session) -> str | None:
     if ra != rb:
         return f'revisions differ: { {k: (rb[k], ra[k]) for k in ra if ra[k] != rb[k]} }'
     ca, cb = a.model.resident, b.model.resident
+    expected, got = resident_tensors(ca), resident_tensors(cb)
     for name in ('pages', 'keys', 'cues', 'order', 'codes'):
-        if not torch.equal(getattr(ca, name), getattr(cb, name)):
+        if not torch.equal(expected[name], got[name]):
             return f'resident {name} differ'
-    if (ca._pending_pages, ca._pending_cues, bytes(ca._tail)) != (cb._pending_pages, cb._pending_cues, bytes(cb._tail)):
+    if (list(ca._pending_pages), ca._pending_cues, bytes(ca._tail)) != \
+            (list(cb._pending_pages), cb._pending_cues, bytes(cb._tail)):
         return 'resident pending directory or tail differs'
     if a.resident_evidence is not None:
         b.materialize_evidence()                                  # the swarm builds it lazily
@@ -242,7 +263,7 @@ def same_state(reference, session) -> str | None:
         if eb is None:                  # legitimate only after a weight transition (stale, never read)
             if b._weight_generation == b.model.authority.generation:
                 return 'address bank missing'
-        elif not torch.equal(ea.provider.bank, eb.provider.bank) or ea.index.end != eb.index.end:
+        elif not torch.equal(bank_of(ea), bank_of(eb)) or ea.provider.end != eb.provider.end:
             return 'address bank differs'
     return None
 
@@ -401,7 +422,7 @@ def lazy_evidence(suite):
             if difference:
                 problems.append(f'{op[0]}: {difference}')
         a, b = reference.resident_evidence, session.resident_evidence
-        suite.check(not problems and torch.equal(a.provider.bank, b.provider.bank) and a.pages_encoded == b.pages_encoded,
+        suite.check(not problems and torch.equal(bank_of(a), bank_of(b)) and a.pages_encoded == b.pages_encoded,
                     f'lazy/{trigger}: bank, state, logits and revisions equal the reference after every step',
                     problems=problems)
         runtime.retire(ident)
@@ -625,9 +646,9 @@ def concurrent_clients(suite, threads: int = 4, per_thread: int = 2, steps: int 
     graphs = []
     for i in range(drones):
         s = swarm.session(i)
-        tensors = [s._h, *s._s.cells, *s._s.tails, s.model.resident.keys]
+        tensors = [s._h, *s._s.cells, *s._s.tails, *storage_tensors(s.model.resident)]
         if s.resident_evidence is not None:
-            tensors.append(s.resident_evidence.provider.bank)
+            tensors.append(bank_of(s.resident_evidence))
         graphs += [i for t in tensors if t.requires_grad or t.grad_fn is not None]
     suite.check(not graphs, 'no drone state retains an autograd graph', drones=sorted(set(graphs)))
 
@@ -779,7 +800,7 @@ def lifecycle(suite):
     runtime = SwarmRuntime(tower, RuntimeConfig(queue_limit=4))
     pages = [context(100 + i) for i in range(4)]
     keep = runtime.create_many([dict(pages=pages[0], prefix=pages[0].reshape(-1)[:32])] * 2)
-    refs, sessions = [], []
+    sessions = []
     rng = random.Random(3)
     for cycle in range(60):
         ids = runtime.create_many([dict(pages=pages[rng.randrange(4)], prefix=pages[0].reshape(-1)[:8 + cycle % 3])
@@ -790,14 +811,15 @@ def lifecycle(suite):
         sessions.extend(weakref.ref(runtime.drones[i].session) for i in ids)
         for i in ids:
             runtime.retire(i)
-        if cycle == 0:
-            refs.append(len(runtime.pool._contexts) + len(runtime.pool._addresses))
     gc.collect()
     alive = sum(1 for r in sessions if r() is not None)
     pool = runtime.pool.note()
     suite.check(alive == 0, 'every retired session is reclaimed', alive=alive)
-    suite.check(pool['contexts'] == 1 and pool['address_banks'] == 1,
-                'the context pool holds only the surviving drones content', pool=pool)
+    if runtime.config.context == 'segmented':      # one admission: its block, directory and evidence segment
+        holds = (pool['blocks'], pool['directories'], pool['evidence_segments']) == (1, 1, 1)
+    else:
+        holds = pool['contexts'] == 1 and pool['address_banks'] == 1
+    suite.check(holds, 'the context pool holds only the surviving drones content', pool=pool)
     suite.metric('churn', {'cycles': 60, 'drones_created': runtime.counters['created'],
                            'retired': runtime.counters['retired'], 'pool': pool})
 
@@ -876,20 +898,33 @@ def sharing_invariants(suite):
                 'every drone executes the shared parameter objects (no copies)')
     carriers = [s.model.resident for s in sessions]
     banks = [s.resident_evidence.provider for s in sessions]
-    suite.check(all(c.pages.data_ptr() == carriers[0].pages.data_ptr() and c.codes is carriers[0].codes
-                    for c in carriers) and all(p.bank.data_ptr() == banks[0].bank.data_ptr()
-                                               and p.table is banks[0].table for p in banks),
+    segmented = runtime.config.context == 'segmented'
+
+    def storage(k):
+        if segmented:
+            return [*carriers[k].blocks, *sessions[k].resident_evidence.segments]
+        return [carriers[k].pages.data_ptr(), banks[k].bank.data_ptr()]
+    suite.check(all(storage(k) == storage(0) and carriers[k].codes is carriers[0].codes
+                    and banks[k].table is banks[0].table for k in range(3)),
                 'identical contexts share pages, keys, byte codes, address table and bank storage')
-    before = [(c.pages.clone(), c.keys.clone(), p.bank.clone()) for c, p in zip(carriers, banks)]
+
+    def content(k):
+        data = resident_tensors(carriers[k])
+        return data['pages'].clone(), data['keys'].clone(), bank_of(sessions[k].resident_evidence).clone()
+    before = content(2)
     runtime.run([runtime.observe(ids[0], bytes(range(32, 127)) * 2)])
     sessions[1].evict_oldest(3)
-    unchanged = torch.equal(carriers[2].pages, before[2][0]) and torch.equal(carriers[2].keys, before[2][1]) \
-        and torch.equal(banks[2].bank, before[2][2])
+    unchanged = all(torch.equal(x, y) for x, y in zip(content(2), before))
     suite.check(unchanged and len(carriers[0].pages) > 32 and len(carriers[1].pages) == 29,
                 'one drone appending or evicting never alters another drone context')
-    first = sessions[0].resident_evidence.provider
-    suite.check(carriers[0].pages.data_ptr() != carriers[2].pages.data_ptr()
-                and first.bank.data_ptr() != banks[2].bank.data_ptr(), 'the appending drone owns its new extent')
+    if segmented:           # the shared prefix stays; only the appended block and segment are new
+        owns = (storage(0)[0] is storage(2)[0] and len(carriers[0].blocks) == 2
+                and carriers[0].blocks[1] not in carriers[2].blocks
+                and len(sessions[0].resident_evidence.segments) == 2
+                and sessions[0].resident_evidence.segments[0] is sessions[2].resident_evidence.segments[0])
+    else:
+        owns = all(x != y for x, y in zip(storage(0), storage(2)))
+    suite.check(owns, 'the appending drone owns its new extent')
 
 
 def temporal_nonblocking(suite):

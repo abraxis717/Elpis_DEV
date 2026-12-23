@@ -56,13 +56,20 @@ def placement(suite, device: str):
     for i in ids:
         s = runtime.drones[i].session
         c, p = s.model.resident, s.resident_evidence.provider
-        host = {'pages': c.pages, 'cues': c.cues, 'order': c.order}
-        model = {'keys': c.keys, 'codes': c.codes, 'bank': p.bank, 'ids': p.ids, 'table': p.table,
-                 'hidden': s._h, 'cells': s._s.cells[0], 'tails': s._s.tails[0], 'history': s._s.history}
-        wrong += [f'drone {i} {n} on {t.device}' for n, t in host.items() if t.device.type != 'cpu']
-        wrong += [f'drone {i} {n} on {t.device}' for n, t in model.items() if t.device.type != kind]
-        inventory = {n: {'side': side, 'device': str(t.device), 'dtype': str(t.dtype), 'shape': list(t.shape)}
-                     for side, group in (('host', host), ('model', model)) for n, t in group.items()}
+        if hasattr(c, 'blocks'):              # segmented: every block and segment (cue directories are numpy)
+            host = {'pages': [b.pages for b in c.blocks], 'appended cues': [b.cues for b in c.blocks
+                                                                           if b.cues is not None]}
+            resident = {'keys': [b.keys for b in c.blocks], 'bank': [g.bank for g in s.resident_evidence.segments]}
+        else:
+            host = {'pages': [c.pages], 'cues': [c.cues], 'order': [c.order]}
+            resident = {'keys': [c.keys], 'bank': [p.bank]}
+        model = {**resident, 'codes': [c.codes], 'ids': [p.ids], 'table': [p.table], 'hidden': [s._h],
+                 'cells': [s._s.cells[0]], 'tails': [s._s.tails[0]], 'history': [s._s.history]}
+        wrong += [f'drone {i} {n} on {t.device}' for n, ts in host.items() for t in ts if t.device.type != 'cpu']
+        wrong += [f'drone {i} {n} on {t.device}' for n, ts in model.items() for t in ts if t.device.type != kind]
+        inventory = {n: {'side': side, 'device': str(ts[0].device), 'dtype': str(ts[0].dtype),
+                         'shape': list(ts[0].shape), 'tensors': len(ts)}
+                     for side, group in (('host', host), ('model', model)) for n, ts in group.items() if ts}
     inventory.update({n: {'side': 'host', 'kind': what} for n, what in (
         ('pending_cues, pending_pages', 'python ints'), ('tail bytes, recent bytes', 'bytearray'),
         ('evidence trigram index', 'numpy'), ('evidence query bytes', 'int64 tensor built per recurrence'))})

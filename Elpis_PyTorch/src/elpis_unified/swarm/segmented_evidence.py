@@ -1,0 +1,423 @@
+"""APRA evidence over a segmented context: the contiguous provider's results, bit for bit, from
+address-bank and posting segments that drones share.
+
+The unchanged ``AddressProvider`` runs over two stand-ins: a bank that scores
+``bank @ q`` piece by piece (``ExactProduct``) and a trigram index that ranks
+over the pieces' posting arrays with the contiguous index's arithmetic. A segment
+is one encoding batch run of the contiguous reference (its admission chunks, then
+one batch per ingest), so every bank row is the reference's row.
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import threading
+
+import numpy as np
+import torch
+from torch.nn import functional as F
+
+from elpis_tower.components.addressing import CHUNK
+from elpis_tower.components.exact_selection import gather_pages
+from elpis_tower.components.lexical_base import LIMIT, PAGE, grams, need, posting_shift
+from elpis_tower.config import CONTEXT_CAPACITIES
+
+from ..evidence import ByteView, IncrementalAddressProvider, ResidentEvidence, _AddressModel
+from .context import Rows
+from .segmented import feed
+
+SHIFT = np.uint64(posting_shift(CONTEXT_CAPACITIES[-1]))       # the contiguous Index's posting layout
+MASK = np.uint64((1 << posting_shift(CONTEXT_CAPACITIES[-1])) - 1)
+ROWS_PER_THREAD = 64                                           # threaded when rows > 64 per thread
+
+
+def postings(pages: np.ndarray, prev2: np.ndarray, first: int) -> np.ndarray:
+    """Sorted ``trigram << SHIFT | page`` of ``pages [m, 32]`` numbered from ``first``. A trigram belongs
+    to the page holding its last byte; ``prev2`` are the two bytes before the pages (or none)."""
+    a = pages.reshape(-1).astype(np.uint32)
+    g = grams(np.concatenate((prev2, a))).astype(np.uint64)
+    ids = (np.arange(2 - len(prev2), len(a)) // PAGE + first).astype(np.uint64)
+    need(len(g) == len(ids), 'posting geometry')
+    return np.unique((g << SHIFT) | ids)
+
+
+def compacted(arrays: list) -> list:
+    """Merge sorted posting arrays while the newest is at least half its predecessor (never in place)."""
+    while len(arrays) >= 2 and 2 * len(arrays[-1]) >= len(arrays[-2]):
+        merged = np.concatenate((arrays.pop(-2), arrays.pop()))
+        merged.sort()
+        arrays.append(merged)
+    return arrays
+
+
+# ------------------------------------------------------------- the exact product
+def partition(rows: int, threads: int):
+    size, extra = divmod(rows, threads)
+    at = 0
+    for k in range(threads):
+        end = at + size + (k < extra)
+        yield at, end
+        at = end
+
+
+def window(parts: list, lo: int, hi: int) -> torch.Tensor:
+    """Rows ``[lo, hi)`` of the flattened concatenation of ``parts``, gathered."""
+    out, at = [], 0
+    for part in parts:
+        flat = part.reshape(-1, part.shape[-1])
+        a, b = max(lo - at, 0), min(hi - at, len(flat))
+        if a < b:
+            out.append(flat[a:b])
+        at += len(flat)
+    return torch.cat(out)
+
+
+def piecewise(parts: list, q: torch.Tensor, threads: int, partitioned: bool) -> torch.Tensor:
+    """``torch.cat(parts) @ q`` computed piece by piece (``[sum m_i, 4]``).
+
+    With ``partitioned`` every row is first computed by the path the product takes for complete
+    groups of four rows (pieces split so that no thread's range ends inside a group); then the rows
+    that the contiguous product computes with its remainder path (the last ``size % 4`` rows of each
+    thread's range) are recomputed that way from a gathered window."""
+    anchors, width = parts[0].shape[1:]
+    total = sum(len(p) for p in parts)
+    out = parts[0].new_empty((total, anchors))
+    at = 0
+    for part in parts:
+        m = len(part)
+        head = m - m % threads if partitioned else m
+        if head:
+            torch.mv(part[:head].reshape(-1, width), q, out=out[at:at + head].view(-1))
+        if head < m:
+            torch.mv(part[head:].reshape(-1, width), q, out=out[at + head:at + m].view(-1))
+        at += m
+    rows = total * anchors
+    if partitioned and rows > ROWS_PER_THREAD * threads:
+        flat = out.view(-1)
+        for a, b in partition(rows, threads):
+            r = (b - a) % 4
+            if r:
+                flat[b - r:b] = torch.mv(window(parts, b - r - 4, b), q)[-r:]
+    return out
+
+
+class ExactProduct:
+    """``bank @ q`` for a bank held in pieces, equal bit for bit to the product over the contiguous bank.
+
+    The rule (``piecewise``) is checked against the real product for the running thread count and device
+    before its first use; where it does not hold, the product is taken over a temporary contiguous copy
+    of the pieces instead (exact by construction, and counted in ``materializations``)."""
+
+    def __init__(self):
+        self.modes: dict = {}
+        self.materializations = 0
+        self._lock = threading.Lock()
+
+    def __call__(self, parts: list, q: torch.Tensor) -> torch.Tensor:
+        if len(parts) == 1:
+            return parts[0] @ q
+        device = parts[0].device
+        threads = torch.get_num_threads() if device.type == 'cpu' else 1
+        mode = self.mode(threads, device, parts[0].shape[1:])
+        if mode == 'contiguous':
+            self.materializations += 1
+            return torch.cat(parts) @ q
+        return piecewise(parts, q, threads, mode == 'partitioned')
+
+    def mode(self, threads: int, device: torch.device, shape=(4, 64)) -> str:
+        key = (threads, device.type, tuple(shape))
+        mode = self.modes.get(key)
+        if mode is None:
+            with self._lock:
+                mode = self.modes.get(key) or self._calibrate(threads, device, tuple(shape))
+                self.modes[key] = mode
+        return mode
+
+    @torch.no_grad()
+    def _calibrate(self, threads: int, device: torch.device, shape) -> str:
+        g = torch.Generator().manual_seed(1707)
+        edge = ROWS_PER_THREAD * threads // shape[0]
+        sizes = sorted({max(2, n) for n in (2, 3, 7, edge - 1, edge, edge + 1, edge + 2, edge + 3, 3 * edge + 1,
+                                            257, 1000, 1023, 2050, 4099)})
+        bank = F.normalize(torch.randn(sizes[-1], *shape, generator=g), dim=-1).to(device)
+        queries = F.normalize(torch.randn(3, shape[-1], generator=g), dim=-1).to(device)
+        for partitioned in ((False, True) if threads > 1 else (False,)):
+            def holds(n):
+                cuts = sorted({n // 3, n // 2, (5 * n) // 7} - {0, n})
+                parts = [bank[a:b] for a, b in zip([0, *cuts], [*cuts, n])]
+                return all(torch.equal(piecewise(parts, q, threads, partitioned), bank[:n] @ q) for q in queries)
+            if all(holds(n) for n in sizes):
+                return 'partitioned' if partitioned else 'pieces'
+        return 'contiguous'
+
+
+# ------------------------------------------------------------- segments
+class Segment:
+    """Address-bank rows and postings of a run of pages: one reference encoding run."""
+
+    __slots__ = ('bank', 'bank_rows', 'posts', 'start', 'admitted', 'owners', 'key', 'hasher', 'last2',
+                 '__weakref__')
+
+    def __init__(self, bank, posts, start, last2, key, *, admitted: bool, hasher=None):
+        self.bank, self.bank_rows, self.posts = bank, Rows.wrap(bank), posts
+        self.start, self.last2, self.key, self.hasher = start, last2, key, hasher
+        self.admitted, self.owners = admitted, 0
+
+    @property
+    def length(self) -> int:
+        return len(self.bank)
+
+    def extend(self, rows, posts, last2, key, hasher) -> None:
+        self.bank_rows, self.bank = Rows.extend(self.bank_rows, self.bank, rows)
+        self.posts = compacted(self.posts + [posts])
+        self.last2, self.key, self.hasher = last2, key, hasher
+
+    def nbytes(self) -> int:
+        return self.bank.numel() * self.bank.element_size() + sum(a.nbytes for a in self.posts)
+
+
+def _last2(pages: torch.Tensor) -> np.ndarray:
+    return pages.reshape(-1)[-2:].numpy().astype(np.uint32)
+
+
+class SegmentedBank:
+    """What ``AddressProvider`` reads of its bank, over the evidence segments."""
+
+    __slots__ = ('evidence', '_version')
+
+    def __init__(self, evidence):
+        self.evidence, self._version = evidence, 0
+
+    def __len__(self) -> int:
+        return self.evidence.count
+
+    @property
+    def device(self):
+        return self.evidence.segments[0].bank.device
+
+    def new_empty(self, shape):
+        return self.evidence.segments[0].bank.new_empty(shape)
+
+    def data_ptr(self) -> int:
+        return id(self)
+
+    def __matmul__(self, q: torch.Tensor) -> torch.Tensor:
+        parts = self.evidence.parts()
+        if not parts:
+            return self.new_empty((0, self.evidence.segments[0].bank.shape[1]))
+        return self.evidence.pool.product(parts, q)
+
+
+class SegmentedIndex:
+    """``Index.select`` over the segments' posting arrays, numbering the retained pages from zero.
+
+    After an eviction the contiguous index is rebuilt from the retained pages, so trigrams reaching
+    back across the eviction boundary disappear: the first retained page's own trigrams replace its
+    postings."""
+
+    __slots__ = ('evidence', '_head')
+
+    def __init__(self, evidence):
+        self.evidence, self._head = evidence, None
+
+    def _first_page_grams(self) -> set:
+        origin = self.evidence.origin
+        if self._head is None or self._head[0] != origin:
+            page = self.evidence.carrier.gather_pages(0, 1).numpy().reshape(-1)
+            self._head = origin, set(grams(page.astype(np.uint32)).tolist())
+        return self._head[1]
+
+    @property
+    def nbytes(self) -> int:
+        return sum(a.nbytes for s in self.evidence.segments for a in s.posts)
+
+    def select(self, query: torch.Tensor, tail: torch.Tensor):
+        need(query.dtype == torch.long and query.ndim == 2 and query.shape[0] == 1 and not tail.numel(),
+             'query geometry')
+        e = self.evidence
+        live, origin = e.count, e.origin
+        if not live:
+            return torch.empty(0, dtype=torch.long), 0
+        head = self._first_page_grams() if origin else None
+        keys = np.unique(grams(query[0].numpy())).astype(np.uint64)
+        bounds = np.stack((keys << SHIFT, (keys + np.uint64(1)) << SHIFT), axis=1)
+        arrays = [a for s in e.segments for a in s.posts]
+        ranges = [np.searchsorted(a, bounds).tolist() for a in arrays]
+        scores = np.zeros(live, np.float64)
+        visits = 0
+        for i, k in enumerate(keys.tolist()):
+            hits = []
+            for a, locations in zip(arrays, ranges):
+                lo, hi = locations[i]
+                if hi > lo:
+                    p = (a[lo:hi] & MASK).astype(np.int64)
+                    visits += len(p)
+                    if origin:
+                        p = p[p > origin] - origin
+                    if len(p):
+                        hits.append(p)
+            if head is not None and k in head:
+                hits.append(np.zeros(1, np.int64))
+                visits += 1
+            if hits:
+                ids = np.concatenate(hits)
+                scores[ids] += np.log1p(live / len(ids))
+        ids = np.flatnonzero(scores > 0)
+        ids = ids[np.lexsort((ids, -scores[ids]))[:LIMIT]]
+        return torch.from_numpy(np.sort(ids) * PAGE), visits
+
+
+class SegmentedEvidence(ResidentEvidence):
+    """``ResidentEvidence`` for a segmented context, computing what the contiguous one computes."""
+
+    def __init__(self, pool, refiner, byte_weight, carrier, count: int):
+        self.pool, self.refiner, self.carrier = pool, refiner, carrier
+        self.pages = carrier.pages
+        self.query = torch.zeros(1, 1, dtype=torch.long)
+        self.view = ByteView(byte_weight, refiner.special)
+        self.table = pool.address_table(refiner, byte_weight)
+        self.segments: list = []
+        self.origin = 0                    # evicted pages before the first retained one
+        self.count = 0
+        self.index = SegmentedIndex(self)
+        with torch.no_grad():
+            start, prev2 = 0, np.empty(0, np.uint32)
+            for at in range(0, count, CHUNK):          # the reference's one build, in its encoding chunks
+                part = carrier.gather_pages(at, min(at + CHUNK, count))
+                segment = self._segment(part, start, prev2, admitted=True)
+                self.segments.append(self._hold(segment))
+                start, prev2 = start + segment.length, segment.last2
+        self.count = self.pages_encoded = count
+        provider = IncrementalAddressProvider.__new__(IncrementalAddressProvider)
+        provider.model = _AddressModel(refiner.addressing, self.view)
+        provider.query, provider.read, provider.lexical = self._query, self._read, self._lexical
+        provider.read_many = self._read_many
+        provider.origin, provider.pinned_end, provider.end = 0, 0, count * PAGE
+        provider.table, provider.bank = self.table, SegmentedBank(self)
+        provider.ids = pool.ids(count, self.segments[0].bank.device)
+        provider.builds, provider.calls = 1, 0
+        provider.stamp = provider._stamp()
+        self.provider = provider
+
+    # ------------------------------------------------------------- provider callbacks
+    def _query(self):
+        return self.query
+
+    def _read_many(self, ids: torch.Tensor):
+        def read(pos):
+            page = torch.div(pos, PAGE, rounding_mode='floor')
+            unique, inverse = torch.unique(page, return_inverse=True)
+            return self.carrier.gather('pages', unique.numpy())[inverse, pos - page * PAGE].long()
+        return gather_pages(ids, self.provider.end, read)
+
+    def parts(self) -> list:
+        """The retained bank rows, segment by segment."""
+        out = []
+        for segment in self.segments:
+            lo = max(0, self.origin - segment.start)
+            if lo < segment.length:
+                out.append(segment.bank[lo:] if lo else segment.bank)
+        return out
+
+    # ------------------------------------------------------------- segments
+    @staticmethod
+    def _hold(segment):
+        segment.owners += 1
+        return segment
+
+    def _encode(self, pages: torch.Tensor) -> torch.Tensor:
+        return self.refiner.addressing.encode_pages(pages.reshape(1, -1).long(), self.table)
+
+    def _segment(self, pages: torch.Tensor, start: int, prev2: np.ndarray, *, admitted: bool) -> Segment:
+        hasher = hashlib.sha256(repr((b'segment', *self.pool._weights(), start, prev2.tolist())).encode())
+        feed(hasher, pages)
+        key = hasher.digest()
+
+        def build():
+            return Segment(self._encode(pages), [postings(pages.numpy(), prev2, start)], start, _last2(pages), key,
+                           admitted=admitted, hasher=hasher)
+        return self.pool._lookup(self.pool.segment_store, key, build)
+
+    def _append(self, pages: torch.Tensor) -> None:
+        """Encode one appended batch: into the owned tip segment, or as a segment of its own."""
+        tip = self.segments[-1]
+        if not tip.admitted:
+            hasher = tip.hasher.copy()
+            feed(hasher, pages)
+            found = self.pool.peek(self.pool.segment_store, hasher.digest())
+            if found is not None and found is not tip:
+                tip.owners -= 1
+                self.segments[-1] = self._hold(found)
+                return
+            if tip.owners == 1:
+                self.pool.forget(self.pool.segment_store, tip.key, tip)
+                posts = postings(pages.numpy(), tip.last2, tip.start + tip.length)
+                tip.extend(self._encode(pages), posts, _last2(pages), hasher.digest(), hasher)
+                self.pool.register(self.pool.segment_store, tip.key, tip)
+                return
+        self.segments.append(self._hold(self._segment(pages, tip.start + tip.length, tip.last2, admitted=False)))
+
+    def _compact(self) -> None:
+        """As the carrier's appended blocks: merge the last two appended segments while geometric."""
+        while len(self.segments) >= 2 and not self.segments[-2].admitted and not self.segments[-1].admitted \
+                and 2 * self.segments[-1].length >= self.segments[-2].length:
+            older, newer = self.segments[-2], self.segments[-1]
+            key = hashlib.sha256(b'merge' + older.key + newer.key).digest()
+
+            def build(older=older, newer=newer, key=key):
+                return Segment(torch.cat((older.bank, newer.bank)), compacted(older.posts + newer.posts),
+                               older.start, newer.last2, key, admitted=False, hasher=hashlib.sha256(key))
+            merged = self.pool._lookup(self.pool.segment_store, key, build)
+            older.owners -= 1
+            newer.owners -= 1
+            self.segments[-2:] = [self._hold(merged)]
+
+    def _refresh(self) -> None:
+        provider = self.provider
+        provider.ids = self.pool.ids(self.count, self.segments[0].bank.device)
+        provider.end = self.count * PAGE
+        provider.bank._version += 1
+        provider.stamp = provider._stamp()
+
+    # ------------------------------------------------------------- the session's operations
+    def extend(self, pages) -> int:
+        """``pages`` is the carrier's page view; only rows past ``count`` are encoded (as one batch)."""
+        new = pages[self.count:]
+        self.pages = pages
+        if len(new):
+            with torch.no_grad():
+                self._append(new)
+                self._compact()
+            self.count += len(new)
+            self.pages_encoded += len(new)
+            self._refresh()
+        return len(new)
+
+    def evict(self, pages, count: int) -> None:
+        self.pages = pages
+        self.origin += count
+        self.count = len(pages)
+        while len(self.segments) > 1 and self.segments[0].start + self.segments[0].length <= self.origin:
+            self.segments.pop(0).owners -= 1
+        self._refresh()
+
+    def fork(self, carrier) -> 'SegmentedEvidence':
+        """The same evidence over a forked context: shared segments, its own query, index and provider."""
+        child = SegmentedEvidence.__new__(SegmentedEvidence)
+        child.__dict__.update(self.__dict__)
+        child.carrier, child.pages = carrier, carrier.pages
+        child.query = self.query.clone()
+        child.segments = [child._hold(s) for s in self.segments]
+        child.index = SegmentedIndex(child)
+        provider = copy.copy(self.provider)
+        provider.query, provider.read, provider.lexical = child._query, child._read, child._lexical
+        provider.read_many, provider.bank = child._read_many, SegmentedBank(child)
+        provider.stamp = provider._stamp()
+        child.provider = provider
+        return child
+
+    def close(self) -> None:
+        for segment in self.segments:
+            segment.owners -= 1
+        self.segments = []
+        self.provider = self.carrier = None

@@ -270,22 +270,27 @@ def automatic_seal(t, *, predecessor: bool) -> dict:
     return result
 
 
-def shared_and_divergent(t) -> dict:
+def shared_and_divergent(t, context: str = 'segmented') -> dict:
     """Swarm drones sharing immutable context: one appends and seals; the others are untouched."""
-    from elpis_unified.swarm.runtime import SwarmRuntime
-    runtime = SwarmRuntime(t)
+    from elpis_unified.swarm.runtime import RuntimeConfig, SwarmRuntime
+    runtime = SwarmRuntime(t, RuntimeConfig(context=context))
+
+    def storage(c):
+        if context == 'segmented':
+            return [*c.blocks, *(d for d, _, _ in c.directories)]
+        return [c.pages.data_ptr(), c.cues.data_ptr()]
     pages = random_pages(96, SEED + 6)
     ids = runtime.create_many([dict(pages=pages[:64], prefix=pages[:2].reshape(-1)[:64])] * 3)
     pooled = pooled_vectors(1)[0]
     carriers = [runtime.drones[i].session.model.resident for i in ids]
     queries = [pages[i, :24] for i in range(64)]
     before = [reads(t, c, queries, pooled) for c in carriers]
-    shared = (carriers[1].pages.data_ptr(), carriers[1].cues.data_ptr())
+    shared = storage(carriers[1])
     runtime.run([runtime.observe(ids[0], bytes(pages[64:80].reshape(-1).tolist()))])
     runtime.run([runtime.observe(ids[1], bytes(pages[80:96].reshape(-1).tolist()))])
     runtime.drones[ids[0]].session.seal()
     out = {'untouched_drone_unchanged': reads(t, carriers[2], queries, pooled) == before[2]
-           and (carriers[2].pages.data_ptr(), carriers[2].cues.data_ptr()) == shared}
+           and storage(carriers[2]) == shared}
     for k, extra in ((0, pages[64:80]), (1, pages[80:96])):
         own = torch.cat((pages[:64], extra))
         q = [own[i, :24] for i in range(len(own))]
@@ -336,7 +341,9 @@ def run_fixtures() -> dict:
         return {'reproduction': reproduction(t), 'incremental': incremental_cases(t), 'ties': tie_cases(t),
                 'eviction': eviction_cases(t), 'automatic_seal_corrected': automatic_seal(t, predecessor=False),
                 'automatic_seal_predecessor': automatic_seal(t, predecessor=True),
-                'shared_and_divergent': shared_and_divergent(t), 'persistence': persistence(t)}
+                'shared_and_divergent': shared_and_divergent(t),
+                'shared_and_divergent_contiguous': shared_and_divergent(t, 'contiguous'),
+                'persistence': persistence(t)}
 
 
 AUTHORIZED_DIVERGENCES = [

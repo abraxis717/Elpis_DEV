@@ -14,6 +14,7 @@ and accounts for the rejection itself.
 """
 from __future__ import annotations
 
+import collections
 import copy
 
 import torch
@@ -24,8 +25,7 @@ from elpis_tower.interfaces.candidates import OVERLAP
 from ooda_dev.session import ActionTicket
 
 from ..evidence import hop_transform
-from ..session import RECENT_BYTES, TowerSession
-from .context import SharedEvidence
+from ..session import RECENT_BYTES, TowerSession, _CoreView
 
 
 class AuthorityBoundary:
@@ -144,16 +144,39 @@ class DroneSession(TowerSession):
     def materialize_evidence(self) -> None:
         # not after a weight transition: the reference's bank is stale then and never read
         if self._pending_evidence is not None and self._weight_generation == self.model.authority.generation:
-            pages, key = self._pending_evidence
             with torch.no_grad():
-                self.resident_evidence = SharedEvidence(self.pool, self.model.evidence,
-                                                        self.model.core.backbone.embed.weight, pages, key)
+                self.resident_evidence = self.pool.evidence(self.model.evidence,
+                                                            self.model.core.backbone.embed.weight,
+                                                            self._pending_evidence)
             self._pending_evidence = None
 
     def _evidence_bank(self):
         self.materialize_evidence()
         need(self._pending_evidence is None, 'evidence bank stale: weight generation changed; re-admit')
         return super()._evidence_bank()
+
+    def fork(self) -> 'DroneSession':
+        """A session continuing from this one's state over a fork of its context (idle boundary only)."""
+        need(self._pending is None, 'a pending action blocks forking')
+        self._live()
+        carrier = self.model.resident.fork()
+        child = DroneSession.__new__(DroneSession)
+        child.__dict__.update(self.__dict__)
+        child.model = DroneView(self.model.tower, carrier, self.model._boundary)
+        child.core = _CoreView(self.model.tower, self.core.specialized)
+        state = copy.copy(self._s)
+        state.cells, state.tails = [c.clone() for c in self._s.cells], [t.clone() for t in self._s.tails]
+        if getattr(state, 'history', None) is not None:
+            state.history = state.history.clone()
+        child._s = state
+        child._h = None if self._h is None else self._h.clone()
+        child.recent = bytearray(self.recent)
+        child.rejection_log = collections.deque(self.rejection_log, maxlen=self.rejection_log.maxlen)
+        if self.resident_evidence is not None:
+            child.resident_evidence = self.resident_evidence.fork(carrier)
+        if self._pending_evidence is not None:
+            child._pending_evidence = (self._pending_evidence[0], carrier)     # the same admitted pages
+        return child
 
     def ingest_resident(self, data: bytes) -> int:
         self.materialize_evidence()         # before the append: admission pages stay their own batch
@@ -166,7 +189,7 @@ class DroneSession(TowerSession):
     def revisions(self):
         report = super().revisions()
         if self._pending_evidence is not None:
-            report['evidence_pages_encoded'] = len(self._pending_evidence[0])     # as built at admission
+            report['evidence_pages_encoded'] = self._pending_evidence[0]     # as built at admission
         return report
 
     def retire(self):
@@ -295,8 +318,7 @@ class DroneSession(TowerSession):
         self._weight_generation = self.model.authority.generation
         self._remember(prefix.long())
         if self.model.evidence is not None:
-            carrier = self.model.resident
-            self._pending_evidence = (carrier.pages, None if carrier.content is None else carrier.content.key)
+            self._pending_evidence = self.model.resident.evidence_source()
         self.full_context_admissions += 1
         return self._resident_generation
 

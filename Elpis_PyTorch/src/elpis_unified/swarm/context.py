@@ -215,6 +215,13 @@ class ContextPool:
         key = digest(b'address-append', base_key, new)
         return self._lookup(self._addresses, key, build)
 
+    def carrier(self):
+        return SharedCarrier(self)
+
+    def evidence(self, refiner, byte_weight, source):
+        count, (pages, key) = source
+        return SharedEvidence(self, refiner, byte_weight, pages, key)
+
     def note(self) -> dict:
         return {'contexts': len(self._contexts), 'address_banks': len(self._addresses), 'chunks': len(self._chunks),
                 'hits': self.hits, 'misses': self.misses}
@@ -278,6 +285,9 @@ class SharedCarrier(CorrectedCarrier):
         self.appends += 1
         self.context_revision += 1
         return len(self.pages)
+
+    def evidence_source(self):
+        return len(self.pages), (self.pages, None if self.content is None else self.content.key)
 
     def evict_oldest(self, count):
         retained = super().evict_oldest(count)
