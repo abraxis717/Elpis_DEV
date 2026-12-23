@@ -2,7 +2,7 @@
  "suite": "q8_performance",
  "phase": "R8",
  "result": "PASS",
- "utc": "2026-12-23T04:08:38+00:00",
+ "utc": "2026-12-23T04:48:31+00:00",
  "seed": 40001,
  "checks_total": 47,
  "checks_passed": 47,
@@ -11,12 +11,12 @@
  "blocked": [],
  "metrics": {
   "before_after_p50_speedup": {
-   "retrieve_sequence": 3.66,
-   "training_step_retrieval": 1.98,
-   "direct_byte_traced_over_canonical": 1.96,
-   "initial_admission_batched": 3.89,
-   "expert_instrumentation_deferred": 1.01,
-   "expert_dispatch_grouped": 0.98
+   "retrieve_sequence": 4.23,
+   "training_step_retrieval": 1.96,
+   "direct_byte_traced_over_canonical": 2.09,
+   "initial_admission_batched": 4.25,
+   "expert_instrumentation_deferred": 1.02,
+   "expert_dispatch_grouped": 1.05
   },
   "development_targets_cpu": {
    "sub_second_observe_publication": true,
@@ -33,7 +33,7 @@
     "experts_all_sites/direct": false
    }
   },
-  "profile_sha256": "3500ccdb0ea89437735afe0acc81afc19fe46db49ac261c59c6b666a119c54aa"
+  "profile_sha256": "0f08d5f4041e1fc1430c0ef9d1699b3a8d0ad099d95b17582ce7bad2fe75f948"
  },
  "notes": [
   "Targets are development objectives measured on this CPU host, not hardware qualification: {'sub_second_observe_publication': True, 'sub_millisecond_complete_byte_p50': {'core_canonical/direct': False, 'core_specialized/direct': True, 'full_canonical/direct': False, 'experts_all_sites/direct': False}, 'sub_millisecond_complete_byte_p99': {'core_canonical/direct': False, 'core_specialized/direct': True, 'full_canonical/direct': False, 'experts_all_sites/direct': False}}"
@@ -49,7 +49,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "fa72e0d444a030389e914e33c0eb096b00f90312",
+  "commit": "3ab30cd21c88a4a082a001243ad82834ae0b0996",
   "dirty": false
  },
  "checks": [
