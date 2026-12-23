@@ -70,7 +70,7 @@ ITEMS = [
      'built per weight generation'),
     ('admitted-prefix states', 'SwarmRuntime._prefixes', 'pooled', 'pooled', 'bounded LRU (prefix_cache)'),
     ('request queues, ready queues, batch records', 'SwarmRuntime', 'operation', 'pooled',
-     'bounded by queue_limit, max_pending and a 65536-record batch log'),
+     'bounded by queue_limit, max_pending and an 8192-record batch log'),
     ('Python objects (session, view, carrier, drone record)', 'per drone', 'drone', 'drone',
      'about 10 KB of Python heap per idle drone beyond tensor storage (scheduler_profile.json)'),
     ('append buffers (spare capacity)', 'swarm.context.Rows', 'drone', 'drone',
