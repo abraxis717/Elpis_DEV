@@ -337,13 +337,16 @@ def build() -> dict:
 
 
 def ooda(result: dict) -> None:
-    """The OODA session layer: independent sessions against the swarm (from qualification q9 evidence)."""
+    """The OODA session layer: independent sessions against the swarm, as measured by ``q10_swarm``."""
+    receipt = ROOT / 'evidence' / 'R10' / 'q10_swarm.json'
+    exact = json.loads(receipt.read_text())['checks_failed'] == 0 if receipt.is_file() else None
+    source = {'exact': exact, 'evidence': 'evidence/R10/q10_swarm.json'}
     result['components']['OODA sessions and scheduling'] = {
-        'modes': {'independent': {'exact': True}, 'interleaved': {'exact': True}, 'batched': {'exact': True},
+        'modes': {'independent': source, 'interleaved': source, 'batched': source,
                   'concurrent': {'exact': None, 'reason': 'one executor thread per runtime by design'}},
-        'verdict': 'shared_batched',
+        'verdict': 'shared_batched' if exact else 'unqualified',
         'mutable_attributes': ['harp.resident (per-context state on the model; each drone has its own carrier)'],
-        'note': 'each drone keeps its own session state; conservation qualified in q9_swarm'}
+        'note': 'each drone keeps its own session state'}
 
 
 def main(argv=None) -> int:

@@ -26,10 +26,10 @@ DRONES, STEPS = 6, 30
 
 def plan():
     sys.path[:0] = [str(ROOT / 'qualification' / 'suites'), str(ROOT / 'qualification')]
-    import q9_swarm
-    specs = q9_swarm.build_specs(DRONES)
-    scripts = [q9_swarm.make_script(i, STEPS) for i in range(DRONES)]
-    return q9_swarm, specs, scripts
+    import q10_swarm
+    specs = q10_swarm.build_specs(DRONES)
+    scripts = [q10_swarm.make_script(i, STEPS) for i in range(DRONES)]
+    return q10_swarm, specs, scripts
 
 
 def final_state(session) -> dict:
@@ -42,13 +42,13 @@ def emit(out: str) -> int:
     import torch
 
     import elpis_unified
-    q9, specs, scripts = plan()
+    q10, specs, scripts = plan()
     result = {'sources': str(Path(elpis_unified.__file__).resolve().parents[2])}
     for name in CONFIGS:
-        config = q9.configs()[name]
+        config = q10.configs()[name]
         drones = []
         for i in range(DRONES):
-            reference = q9.Reference(config, specs[i][0], specs[i][1], specs[i][2])
+            reference = q10.Reference(config, specs[i][0], specs[i][1], specs[i][2])
             reference.run(scripts[i])
             drones.append((reference.log, final_state(reference.session)))
         result[name] = drones
@@ -58,7 +58,7 @@ def emit(out: str) -> int:
 
 def compare(start: Path, out: Path) -> int:
     import torch
-    q9, specs, scripts = plan()
+    q10, specs, scripts = plan()
     from harness import environment, git_head
     paths = os.pathsep.join(str(start / p) for p in ('src', 'Tower/src', 'OODA/src', 'OODA/Hermes/src'))
     with tempfile.TemporaryDirectory() as tmp:
@@ -71,7 +71,7 @@ def compare(start: Path, out: Path) -> int:
     assert Path(reference['sources']) == start.resolve(), f"child imported {reference['sources']}"
     report = {'start_commit': start_commit, 'reference_sources': reference['sources'], 'configs': {}}
     for name in CONFIGS:
-        swarm = q9.SwarmDrones(q9.frozen(q9.configs()[name]), specs)
+        swarm = q10.SwarmDrones(q10.frozen(q10.configs()[name]), specs)
         logs = swarm.run(scripts)
         acts, problems, error = 0, [], 0.0
         for i, (expected_log, expected) in enumerate(reference[name]):

@@ -23,7 +23,7 @@ from harness import Suite, run_main  # noqa: E402
 
 import torch  # noqa: E402
 
-from q9_swarm import POLICIES, configs, context  # noqa: E402
+from q10_swarm import POLICIES, configs, context  # noqa: E402
 
 SEED = 40001
 CROSS_DEVICE_TOLERANCE = 1e-4     # max absolute logit difference, CUDA swarm against the CPU reference
@@ -61,6 +61,14 @@ def placement(suite, device: str):
                  'hidden': s._h, 'cells': s._s.cells[0], 'tails': s._s.tails[0], 'history': s._s.history}
         wrong += [f'drone {i} {n} on {t.device}' for n, t in host.items() if t.device.type != 'cpu']
         wrong += [f'drone {i} {n} on {t.device}' for n, t in model.items() if t.device.type != kind]
+        inventory = {n: {'side': side, 'device': str(t.device), 'dtype': str(t.dtype), 'shape': list(t.shape)}
+                     for side, group in (('host', host), ('model', model)) for n, t in group.items()}
+    inventory.update({n: {'side': 'host', 'kind': what} for n, what in (
+        ('pending_cues, pending_pages', 'python ints'), ('tail bytes, recent bytes', 'bytearray'),
+        ('evidence trigram index', 'numpy'), ('evidence query bytes', 'int64 tensor built per recurrence'))})
+    inventory.update({n: {'side': 'model', 'kind': what} for n, what in (
+        ('parameters and buffers', 'shared by every drone'), ('kernel graphs', 'per weight generation'))})
+    suite.metric(f'{kind}/placement_inventory', inventory)
     suite.check(not wrong, f'{kind}: every tensor is on the side the contract assigns it', wrong=wrong[:8])
     runtime.close()
 

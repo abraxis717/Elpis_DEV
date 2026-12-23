@@ -76,7 +76,7 @@ pip install -e .
 | Profiling | `python -B tools/benchmark.py` |
 | Parameter inventory | `python tools/inventory.py --full --experts` |
 | Dependency graph | `python tools/dependency_graph.py` |
-| Swarm qualification | `python -B qualification/suites/q9_swarm.py` and `q10_device.py` |
+| Swarm qualification | `python -B qualification/suites/q10_swarm.py` and `q10_device.py` |
 | Swarm benchmark (about 40 minutes) | `python -B tools/swarm_benchmark.py`, then `python -B tools/swarm_report.py` |
 | Execution-variant study | `python -B tools/kernel_study.py` |
 | Ownership and sharing | `python -B tools/runtime_ownership.py --runtime swarm`, `python -B tools/component_sharing.py` |

@@ -944,7 +944,7 @@ def exactness_kernels(suite):
 
 
 def main() -> int:
-    suite = Suite('q9_swarm', 'R10', seed=SEED)
+    suite = Suite('q10_swarm', 'R10', seed=SEED)
     torch.manual_seed(SEED)
     exactness_kernels(suite)
     conservation(suite)

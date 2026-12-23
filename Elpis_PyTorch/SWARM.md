@@ -78,6 +78,9 @@ a batch that raises is retried drone by drone.
 | drone | ERSA cells and tails, hidden state, lexical history, recent bytes, counters, directory overlays after appends, temporal channel subscription |
 | operation | ticket, pending logits, evidence product, recurrence state, query |
 
+There is no random state: decisions are deterministic, and sampling, if any, is
+the caller's (pass `byte=` to `act`, or use `propose` and `commit`).
+
 ## Exactness
 
 A batched call of the canonical code is not bit-identical to single calls on
@@ -85,9 +88,13 @@ CPU: MKL picks its matrix kernel by row count, and element-wise ops vectorize
 different elements. `swarm.exact.RowExact` computes each row the way it would be
 computed alone while running the unchanged canonical code; `self_check` verifies
 this on the host and tower device at runtime creation and refuses exact mode if
-it fails. Two cases are deliberately not batched because no batched form is
-exact: multi-byte observation chunks (conv outputs reach `linear` transposed),
-which run one drone at a time, and evidence-recurrence hops.
+it fails. MKL results can depend on the host and intra-op thread count, so run
+`q10_swarm.py` on any new host; it was qualified here at 4 threads.
+
+Two cases are deliberately not batched because batching is not reliably exact:
+multi-byte observation chunks (conv outputs reach `linear` transposed; exact
+for some shapes only), which run one drone at a time, and evidence-recurrence
+hops.
 
 Single-byte ERSA steps run as traced graphs of the predecessor's exact
 specialization, for every single-block configuration (lexical fusion before the
@@ -122,6 +129,11 @@ reference. No GPU has executed this runtime.
 ## Limitations
 
 - CPU only; CUDA execution is unverified.
+- A single-drone byte is about 1.0 ms p50 exact, 0.6 to 1.5 ms between
+  processes on the measurement VM: the sub-millisecond target is not reliably
+  met.
+- Under open-loop load without `freeze_heap=True`, p99 latency is dominated by
+  Python cyclic-GC pauses (80 to 180 ms against 7 to 21 ms with it).
 - With experts active, the decision runs eagerly and observations go through the
   reference session path one drone at a time.
 - Concurrent multi-threaded execution is exact but several times slower than
@@ -135,11 +147,14 @@ reference. No GPU has executed this runtime.
 ## Commands
 
 ```bash
-python -B qualification/suites/q9_swarm.py          # swarm conservation and lifecycle
+python -B qualification/suites/q10_swarm.py          # swarm conservation and lifecycle
 python -B qualification/suites/q10_device.py        # device contract (CUDA gates BLOCKED without a GPU)
 python -B tools/swarm_benchmark.py                  # latency, scaling, context, policies, workloads
 python -B tools/kernel_study.py                     # batching and compilation experiments
 python -B tools/runtime_ownership.py --runtime swarm
 python -B tools/component_sharing.py
+python -B tools/seal_probe.py                       # the predecessor seal() defect
+git worktree add /tmp/elpis-start 38aa74f           # then: conservation against the starting code
+python -B tools/starting_parity.py --start /tmp/elpis-start/Elpis_PyTorch
 python -B tools/swarm_report.py                     # render RESULTS.md from the JSON files
 ```

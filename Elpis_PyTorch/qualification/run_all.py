@@ -32,7 +32,7 @@ SUITES = {
 
 def discover() -> dict:
     found = dict(SUITES)
-    for path in sorted((HERE / "suites").glob("q*.py")):
+    for path in sorted((HERE / "suites").glob("q*.py"), key=lambda p: (int(p.stem.split("_")[0][1:]), p.stem)):
         phase = "R" + path.stem.split("_")[0][1:]
         found[path.stem] = (phase, f"suites/{path.name}", [])
     return found
@@ -40,7 +40,7 @@ def discover() -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phase", help="run only this phase (R1..R9 or predecessor)")
+    parser.add_argument("--phase", help="run only this phase (R0..R10 or predecessor)")
     parser.add_argument("--only", nargs="+", help="run only these suites")
     parser.add_argument("--evidence", default=str(DEFAULT_EVIDENCE))
     parser.add_argument("--list", action="store_true")
