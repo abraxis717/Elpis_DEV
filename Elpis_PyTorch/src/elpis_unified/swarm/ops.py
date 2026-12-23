@@ -45,6 +45,20 @@ def all_finite(x: torch.Tensor) -> torch.Tensor:
     return torch.isfinite(x.flatten(1).abs().amax(1))
 
 
+def compact(x):
+    """``x`` if it owns exactly its storage, else a copy (so no drone keeps a larger buffer alive)."""
+    if x is None or x.untyped_storage().nbytes() == x.numel() * x.element_size():
+        return x
+    return x.clone()
+
+
+def rows_finite(x: torch.Tensor) -> list:
+    """``all_finite(x).tolist()``; a single row is one ``isfinite().all()``, the same predicate."""
+    if len(x) == 1:
+        return [bool(torch.isfinite(x).all())]
+    return all_finite(x).tolist()
+
+
 class Kernels:
     def __init__(self, tower, *, exact: bool = True, graph: str = 'auto'):
         need(graph in GRAPHS, 'unknown kernel graph')
@@ -138,7 +152,7 @@ class Kernels:
         else:
             with self.mode(n):
                 logits = self.tower.decision(h, profile, None, allow_plan=n == 1)
-        return logits, all_finite(logits).tolist()
+        return logits, rows_finite(logits)
 
     @torch.no_grad()
     def refined(self, hs: list, codes: list):
@@ -147,7 +161,7 @@ class Kernels:
         h, code = (torch.cat(hs), torch.cat(codes)) if n > 1 else (hs[0], codes[0])
         with self.mode(n):
             logits = self.tower.refined_logits(h, code)
-        return logits, all_finite(logits).tolist()
+        return logits, rows_finite(logits)
 
     @torch.no_grad()
     def finish(self, hs: list, zs: list):
@@ -157,7 +171,7 @@ class Kernels:
         h, z = (torch.cat(hs), torch.cat(zs)) if n > 1 else (hs[0], zs[0])
         with self.mode(n):
             logits = self.tower.act(self.tower.finish(h, z))
-        return logits, all_finite(logits).tolist()
+        return logits, rows_finite(logits)
 
     @torch.no_grad()
     def project(self, hs: list) -> torch.Tensor:
@@ -227,6 +241,10 @@ class Kernels:
         history = None if histories is None else (torch.cat(histories) if n > 1 else histories[0])
         x = torch.tensor(data, dtype=torch.long, device=old.device).reshape(n, -1)
         h, new_cells, new_tails, history = self.step(old, tail, history, x, signals)
-        finite = (all_finite(h) & all_finite(new_cells)).tolist()
-        protected = (new_cells[..., :3] == old[..., :3]).flatten(1).all(1).tolist()
+        if n == 1:          # the same predicates with fewer operations
+            finite = [bool(torch.isfinite(h).all()) and bool(torch.isfinite(new_cells).all())]
+            protected = [torch.equal(new_cells[..., :3], old[..., :3])]
+        else:
+            finite = (all_finite(h) & all_finite(new_cells)).tolist()
+            protected = (new_cells[..., :3] == old[..., :3]).flatten(1).all(1).tolist()
         return h, new_cells, new_tails, history, finite, protected

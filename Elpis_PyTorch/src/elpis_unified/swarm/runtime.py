@@ -38,7 +38,7 @@ from ..evidence import ByteView, EncodingCache, accelerated_hops
 from ..session import POLICIES
 from .context import ContextPool
 from .drone import AuthorityBoundary, DroneSession, DroneView, Recurrence
-from .ops import Kernels, all_finite
+from .ops import Kernels, all_finite, compact
 from .segmented import SegmentPool
 
 
@@ -514,6 +514,8 @@ class SwarmRuntime:
         try:
             if kind == 'decide':
                 logits, finite = k.decide([op.data for op in ops], key[1])
+                if len(ops) == 1:                           # a fresh tensor: handed over, not copied
+                    return [(logits, finite[0], int(logits.argmax(-1)))]
                 best = logits.argmax(-1).tolist()
                 return [(logits[i:i + 1].clone(), finite[i], best[i]) for i in range(len(ops))]
             if kind in ('advance', 'ingest'):
@@ -524,6 +526,8 @@ class SwarmRuntime:
                 h, cells, tails, history, finite, protected = k.advance(
                     [s.cells[0] for s in states], [s.tails[0] for s in states], histories,
                     [list(op.data[1]) for op in ops], [op.data[2] for op in ops])
+                if len(ops) == 1:                           # this row's own tensors, copied only if views
+                    return [(compact(h), compact(cells), compact(tails), compact(history), finite[0], protected[0])]
                 return [(h[i:i + 1].clone(), cells[i:i + 1].clone(), tails[i:i + 1].clone(),
                          None if history is None else history[i:i + 1].clone(), finite[i], protected[i])
                         for i in range(len(ops))]
