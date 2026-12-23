@@ -99,6 +99,23 @@ Never commit checkpoints or run outputs (`reports/` is ignored by git).
   unpublished weights and fails closed without them. A fresh tower is never a
   substitute.
 
+## Relational substrate (frozen faculties)
+
+```python
+from elpis_unified import TowerConfig, UnifiedTower
+from elpis_unified.relational import RelationalConfig, RelationalSession
+
+tower = UnifiedTower(TowerConfig(relational=RelationalConfig())).eval().requires_grad_(False)
+session = RelationalSession(tower)
+session.admit_initial(pages, prefix)
+ticket, logits, report = session.prepare_relational()   # act, retrieve once or twice, then decode
+```
+
+Faculty-specific interfaces and routers learn which relationship between the
+frozen faculties to use; untrained, they are exactly the direct action. Training
+(`tools/relational_experiments.py`), relationships, freezing and ownership:
+`RELATIONAL.md`; measured results and failed gates: `evidence/R12/RESULTS.md`.
+
 ## What is canonical
 
 | Class | Paths | Rule |

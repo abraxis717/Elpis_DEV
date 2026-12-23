@@ -73,6 +73,27 @@ schedulable as two operations; expert accounting is deferred.
    (about 10 KB of Python objects at 325,632 pages). A persistent chain shared by
    identical contexts would remove the growth with the number of blocks.
 
+## Relational substrate (R12)
+
+Start with `RELATIONAL.md`, then `evidence/R12/RESULTS.md` (what passed, what
+failed, with per-seed numbers). Requalify with `qualification/run_all.py`
+(`q12_*`); reproduce experiments with `tools/relational_experiments.py` and
+judge them against `evidence/R12/predeclared_gates.json` with
+`tools/r12_report.py`. Do not change the gates after seeing results; a new
+question needs a new, predeclared assay.
+
+1. **Long contexts.** The query is learned, the 8-byte cue is configured (the
+   fixture namespace). The carrier refuses more than 64 pages under one cue, so
+   relational retrieval fails closed (direct action) on long single-namespace
+   contexts. A learned or constructed cue is a new relationship with its own
+   contract.
+2. **Pretrained faculties.** Condition 2 pretrains a small tower on the
+   predecessor's assays; historical checkpoints are unpublished (blocked).
+3. **Stimulation** (`observe.stimulate`) is optional, off by default, screened
+   with one seed only.
+4. **GPU.** `q12_device.py` compares CPU and CUDA when a device exists; nothing
+   has run on one.
+
 ## Boundaries to keep
 
 - New behavior goes in `src/elpis_unified/`; conserved trees stay byte-identical.
