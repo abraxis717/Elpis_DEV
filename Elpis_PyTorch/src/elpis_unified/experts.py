@@ -38,42 +38,57 @@ LIVE_RMS = 1e-6     # below this a target carries no signal; its contribution ra
 
 
 class SiteUsage:
-    """Bounded running statistics of one site (accounting, never serialized)."""
+    """Bounded running statistics of one site (accounting, never serialized).
+
+    Tallies accumulate as tensors on the execution device; nothing is converted on the
+    host until ``summary`` is read, so recording never synchronizes an accelerator.
+    """
 
     def __init__(self, experts: int):
         self.experts = experts
         self.reset()
 
     def reset(self):
-        self.calls = self.rows = self.live = self.capped = 0
-        self.entropy = self.contribution = 0.0
-        self.selections = torch.zeros(self.experts, dtype=torch.long)
+        self.calls = self.rows = 0
+        self.tallies = None         # [live rows, capped live rows], [contribution, entropy], selections
 
     def record(self, ids, logits, target, residual, capped):
         size = target.float().square().mean(-1).sqrt()
         live = size > LIVE_RMS
-        self.live += int(live.sum())
-        self.contribution += float((residual.float().square().mean(-1).sqrt()[live] / size[live]).sum())
-        self.capped += int(capped.reshape(-1)[live].sum())
+        ratio = (residual.float().square().mean(-1).sqrt() / size.clamp_min(LIVE_RMS)).masked_fill(~live, 0.0)
+        p = logits.float().softmax(-1)
+        flat = ids.reshape(-1)
+        if self.tallies is None or self.tallies[0].device != flat.device:
+            old = self.tallies or (torch.zeros(2, dtype=torch.long), torch.zeros(2, dtype=torch.float64),
+                                   torch.zeros(self.experts, dtype=torch.long))
+            self.tallies = tuple(t.to(flat.device) for t in old)
+        counts, sums, selections = self.tallies
+        counts += torch.stack((live.sum(), (capped.reshape(-1) & live).sum()))
+        sums += torch.stack((ratio.sum(), -(p * p.clamp_min(1e-30).log()).sum())).double()
+        selections.scatter_add_(0, flat, torch.ones_like(flat))
         self.calls += 1
         self.rows += len(ids)
-        self.selections += torch.bincount(ids.flatten().cpu(), minlength=self.experts)
-        p = logits.float().softmax(-1)
-        self.entropy += float(-(p * p.clamp_min(1e-30).log()).sum())
 
     def summary(self) -> dict:
-        total = int(self.selections.sum())
-        load = (self.selections.double() / total) if total else self.selections.double()
+        if self.tallies is None:
+            live = capped = 0
+            contribution = entropy = 0.0
+            selections = torch.zeros(self.experts, dtype=torch.long)
+        else:
+            counts, sums, selections = (t.cpu() for t in self.tallies)
+            (live, capped), (contribution, entropy) = counts.tolist(), sums.tolist()
+        total = int(selections.sum())
+        load = (selections.double() / total) if total else selections.double()
         norm = math.log(self.experts)
         return {
             'calls': self.calls, 'rows': self.rows,
-            'selections': self.selections.tolist(),
-            'utilization': float((self.selections > 0).double().mean()),
+            'selections': selections.tolist(),
+            'utilization': float((selections > 0).double().mean()),
             'load_entropy': float(-(load * load.clamp_min(1e-30).log()).sum()) / norm if total else 0.0,
-            'routing_entropy': self.entropy / self.rows / norm if self.rows else 0.0,
-            'contribution_rms_ratio': self.contribution / self.live if self.live else 0.0,   # over live targets
-            'capped_fraction': self.capped / self.live if self.live else 0.0,
-            'zero_target_fraction': (self.rows - self.live) / self.rows if self.rows else 0.0,
+            'routing_entropy': entropy / self.rows / norm if self.rows else 0.0,
+            'contribution_rms_ratio': contribution / live if live else 0.0,   # over live targets
+            'capped_fraction': capped / live if live else 0.0,
+            'zero_target_fraction': (self.rows - live) / self.rows if self.rows else 0.0,
         }
 
 

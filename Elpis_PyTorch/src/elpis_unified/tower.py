@@ -165,6 +165,16 @@ class UnifiedTower(OODAModel):
         values = harp.encode_evidence(pages).reshape(4, 4, DIM)
         return keys, values, F.normalize(keys.mean(1), dim=-1)
 
+    def hierarchy_batch(self, pages: torch.Tensor):
+        """``hierarchy`` for ``[B,16,32]`` page sets in one encoding pass: keys ``[B,4,4,32]``,
+        values ``[B,4,4,128]``, group keys ``[B,4,32]``."""
+        need(pages.ndim == 3 and pages.shape[1:] == (HARP_PAGES, 32), 'bounded candidate geometry')
+        batch, flat, harp = len(pages), pages.reshape(-1, 32), self.harp
+        mask = (torch.arange(32, device=pages.device)[None, :] < 24).expand_as(flat)
+        keys = F.normalize(harp.encode_page(flat, mask), dim=-1).reshape(batch, 4, 4, 32)
+        values = harp.encode_evidence(flat).reshape(batch, 4, 4, DIM)
+        return keys, values, F.normalize(keys.mean(2), dim=-1)
+
     def retrieve(self, h: torch.Tensor, hierarchy):
         """HARP hierarchical readout for ``h [N,128]`` -> (code, group scores, leaf scores)."""
         keys, values, groups = hierarchy
@@ -179,10 +189,14 @@ class UnifiedTower(OODAModel):
         batch, length, dim = h.shape
         if pages.ndim == 2:
             code, gs, ls = self.retrieve(h.reshape(-1, dim), self.hierarchy(pages))
-        else:
+        else:                                   # one page set per row, encoded together
             need(pages.shape[0] == batch, 'one page set per batch row')
-            parts = [self.retrieve(h[b], self.hierarchy(pages[b])) for b in range(batch)]
-            code, gs, ls = (torch.cat([p[i] for p in parts], 0) for i in range(3))
+            keys, values, groups = self.hierarchy_batch(pages)
+            q = self.harp.project_query(h.reshape(-1, dim)).reshape(batch, length, -1)
+            gs = torch.einsum('btd,bgd->btg', q, groups)
+            ls = torch.einsum('btd,bgld->btgl', q, keys)
+            weights = gs.softmax(-1)[..., None] * ls.softmax(-1)
+            code = torch.einsum('btgl,bgld->btd', weights, values)
         return (code.reshape(batch, length, dim), gs.reshape(batch, length, 4),
                 ls.reshape(batch, length, 4, 4))
 

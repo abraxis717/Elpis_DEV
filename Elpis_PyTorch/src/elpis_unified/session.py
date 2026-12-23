@@ -100,9 +100,12 @@ class _CoreView:
 
 
 class TowerSession(OODASession):
-    def __init__(self, tower, batch: int = 1, profile: str = 'one', *, specialized: bool = False, temporal=None):
+    def __init__(self, tower, batch: int = 1, profile: str = 'one', *, specialized: bool = False, temporal=None,
+                 batched_admission: bool = False):
         """``specialized`` serves direct hypotheses and commits from the traced inference
-        plan when one is installed; the default is the canonical eager arithmetic."""
+        plan when one is installed; the default is the canonical eager arithmetic.
+        ``batched_admission`` encodes the initial prefix in chunks instead of one byte at a
+        time: the same accounting, state equal to float32 rounding, several times faster."""
         need(not tower.training and all(not p.requires_grad for p in tower.parameters()), 'frozen eval tower')
         super().__init__(tower, batch, profile)
         self.core = _CoreView(tower, specialized)
@@ -115,6 +118,7 @@ class TowerSession(OODASession):
         self.recurrent_preparations = 0
         self.absent_cues = 0
         self.temporal = temporal
+        self.batched_admission = batched_admission
         self.conditionings = 0
         self._consumed_publication = 0
         self.rejections = 0
@@ -173,7 +177,10 @@ class TowerSession(OODASession):
     def admit_initial(self, pages, prefix):
         """Initial external context admission: the only full-context page encoding."""
         with self._temporal_boundary():
-            generation = super().admit_initial(pages, prefix)
+            if self.batched_admission:
+                generation = self._admit_initial_batched(pages, prefix)
+            else:
+                generation = super().admit_initial(pages, prefix)
         self._weight_generation = self.model.authority.generation
         self._remember(prefix.long())
         if self.model.evidence is not None:
@@ -181,6 +188,21 @@ class TowerSession(OODASession):
                 self.resident_evidence = ResidentEvidence(
                     self.model.evidence, self.model.core.backbone.embed.weight, self.model.resident.pages)
         self.full_context_admissions += 1
+        return generation
+
+    @torch.no_grad()
+    def _admit_initial_batched(self, pages, prefix):
+        """``OODASession.admit_initial`` with the prefix admitted across one boundary."""
+        need(not self.closed and getattr(self, '_resident_generation', None) is None and self.position == 0,
+             'initial admission only')
+        generation = self.model.publish_resident(pages)
+        self._resident_generation = generation
+        count = prefix.numel()
+        if count:
+            Session.admit(self, 0, prefix.long().reshape(1, count))     # encodes in 64-byte chunks
+            self._last_id = count - 1                                   # one packet per byte, as canonical
+            self.admissions += count - 1
+        self.orientation_revision += count
         return generation
 
     @torch.no_grad()
