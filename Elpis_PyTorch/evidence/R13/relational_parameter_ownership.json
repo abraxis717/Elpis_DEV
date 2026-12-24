@@ -158,6 +158,174 @@
    "total": 903157,
    "frozen": 652972,
    "optimizer_owns": "tower.relational only"
+  },
+  "stim_feedback": {
+   "by_faculty": {
+    "orient": {
+     "interfaces": 8320,
+     "relationship_embeddings": 256,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 325,
+     "output_heads": 16640,
+     "total": 37893,
+     "active_per_relationship": 20672
+    },
+    "observe": {
+     "interfaces": 16640,
+     "relationship_embeddings": 192,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 65,
+     "output_heads": 20800,
+     "total": 50049,
+     "active_per_relationship": 28992
+    },
+    "decide": {
+     "interfaces": 24960,
+     "relationship_embeddings": 192,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 65,
+     "output_heads": 12480,
+     "total": 50049,
+     "active_per_relationship": 37312
+    },
+    "act": {
+     "interfaces": 29120,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 0,
+     "output_heads": 8320,
+     "total": 49856,
+     "active_per_relationship": 41472
+    },
+    "geometry": {
+     "interfaces": 8320,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 24896,
+     "active_per_relationship": 20672
+    },
+    "temporal": {
+     "interfaces": 130,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 16706,
+     "active_per_relationship": 12482
+    },
+    "state": {
+     "interfaces": 4160,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 20736,
+     "active_per_relationship": 16512
+    },
+    "extension": {
+     "embeddings": 64,
+     "output_heads": 8385,
+     "interfaces": 0,
+     "total": 8449
+    }
+   },
+   "trainable": 258634,
+   "total": 911606,
+   "frozen": 652972,
+   "optimizer_owns": "tower.relational only"
+  },
+  "stim_both": {
+   "by_faculty": {
+    "orient": {
+     "interfaces": 8320,
+     "relationship_embeddings": 256,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 325,
+     "output_heads": 16640,
+     "total": 37893,
+     "active_per_relationship": 20672
+    },
+    "observe": {
+     "interfaces": 16640,
+     "relationship_embeddings": 192,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 65,
+     "output_heads": 20800,
+     "total": 50049,
+     "active_per_relationship": 28992
+    },
+    "decide": {
+     "interfaces": 24960,
+     "relationship_embeddings": 192,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 65,
+     "output_heads": 12480,
+     "total": 50049,
+     "active_per_relationship": 37312
+    },
+    "act": {
+     "interfaces": 29120,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 0,
+     "output_heads": 8320,
+     "total": 49856,
+     "active_per_relationship": 41472
+    },
+    "geometry": {
+     "interfaces": 8320,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 24896,
+     "active_per_relationship": 20672
+    },
+    "temporal": {
+     "interfaces": 130,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 16706,
+     "active_per_relationship": 12482
+    },
+    "state": {
+     "interfaces": 4160,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 20736,
+     "active_per_relationship": 16512
+    },
+    "extension": {
+     "embeddings": 64,
+     "output_heads": 8385,
+     "interfaces": 0,
+     "total": 8449
+    }
+   },
+   "trainable": 258634,
+   "total": 911606,
+   "frozen": 652972,
+   "optimizer_owns": "tower.relational only"
   }
  }
 }
