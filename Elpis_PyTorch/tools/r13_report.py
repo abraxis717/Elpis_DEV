@@ -786,7 +786,8 @@ def ownership(runs: Runs) -> dict:
     """Trainable parameters by faculty for the selected configurations, from the run records."""
     out = {'schema': 'elpis-r13-parameter-ownership/1', 'shared_by_every_drone': True, 'per_drone_parameters': 0,
            'configurations': {}}
-    for label in ('dense_small', runs_label_for_cost(runs), 'stim_both', 'retrieval_operand', 'compose_learned'):
+    for label in ('dense_small', runs_label_for_cost(runs), 'stim_feedback', 'stim_both', 'credit_retention',
+                  'retrieval_operand', 'compose_learned'):
         r = runs.seeds(label)
         if not r:
             continue
