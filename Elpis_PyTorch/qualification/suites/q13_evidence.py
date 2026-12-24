@@ -50,6 +50,14 @@ def main() -> int:
             before = git('merge-base', '--is-ancestor', gates_commit, commit).returncode == 0
             suite.check(before, f'{name}: the gates were committed before the code commit of the study',
                         gates=gates_commit[:10], study=commit[:10])
+    for path in sorted((r13 / 'runs').glob('*.json')):          # diagnostics, profile, swarm, post hoc runs
+        data = json.loads(path.read_text())
+        if path.stem in studies or 'git' not in data:
+            continue
+        suite.check(not data['git']['dirty'], f'{path.stem}: measured from a clean tree', commit=data['git']['commit'])
+        if data.get('schema') == 'elpis-r13-novel-keys/1':
+            suite.check(all(r['frozen_unchanged'] for r in data['runs']),
+                        f'{path.stem}: frozen parameters and buffers unchanged in every run')
     weights = [str(p.relative_to(ROOT)) for p in (ROOT / 'evidence').rglob('*') if p.suffix in ('.pt', '.pth', '.bin')]
     suite.check(not weights, 'no weights among the evidence', found=weights[:4])
     return suite.finish()
