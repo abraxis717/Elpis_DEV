@@ -54,6 +54,36 @@ feedback byte-free did not learn the write that applying it with the next byte l
 established. The mechanical qualification of byte-free execution is separate (`q13_evolution`) and says nothing
 about learning.
 
+### Temporal credit for publication, retention and recall (R13D)
+
+Recall is read at every position, so recall timing is not learned by any arm; the arms differ in who decides
+what is written and when.
+
+| arm | register | register-then-lookup | delayed | local | H=64 | H=128 |
+|---|---|---|---|---|---|---|
+| saved compact weights, no further training | 0.18 | 0.09 | 0.08 | 0.982 | 0.02 | 0.05 |
+| oracle publication timing | 0.97 | 0.97 | 0.89 | 0.78 | 0.97 | 1.00 |
+| fixed publication rule | 0.30 | 0.08 | 0.06 | 0.75 | 0.07 | 0.07 |
+| random publication | 0.17 | 0.09 | 0.07 | 0.79 | 0.03 | 0.06 |
+| learned publication, counterfactual credit | 0.16 | 0.08 | 0.07 | 0.79 | 0.13 | 0.10 |
+| learned operand retention (selected) | 0.93 | 0.39 | 0.24 | 0.988 | 0.95 | 0.92 |
+
+- With oracle timing the published content supports recall, so the missing part is the timing: neither the
+  R12 weighted publication credit (the saved weights) nor counterfactual credit learned it.
+- Learned retention of byte operands does learn when to keep. It passes register recall, H=64 and H=128
+  retention, the gain over fixed and random publication, causality (neutralizing the register drops recall by
+  0.44 on average) and local regression. Register-then-lookup (0.56, 0.09, 0.52) and delayed recall
+  (0.31, 0.10, 0.31) fail; seed 7 is at chance on both.
+- Removing `state.copy` changes nothing measurable. Removing `state.operand` drops register-then-lookup and
+  delayed to chance and also drops local prediction to 0.11 to 0.23: this arm routes local prediction through
+  the retained operand, and neutralizing the register does the same.
+- Neutralizing the ERSA recurrence at evaluation leaves register recall at 1.00 and raises
+  register-then-lookup and delayed recall on two seeds (to 0.69 and about 0.53). Interference from the
+  recurrent state is a possible reading; it was not tested further and nothing was selected on it.
+- Executed MACs per position are 10 to 20% above the compact configuration (587k to 647k against 526k
+  to 543k).
+- No future information and fixed-size state are checked by `q13_extension` in the final qualification.
+
 ### A training and serving gap in `observe.stimulate`
 
 `observe.stimulate` weights its stimulus by the route probability while decisions are soft (training) and by

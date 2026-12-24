@@ -44,6 +44,20 @@ so nothing is promoted on it:
 Controls (seed 40001 only): fixed and random stimulation at every position destroy retrieval (0.04, 0.05)
 and damage local prediction (0.76, 0.19).
 
+### Learned byte-free state evolution (R13F, learned part)
+
+`orient.evolve` applies the stimulus as its own ERSA transition, with no byte, instead of adding it to the next
+byte. The gate arm (`stim_internal`) recalls the register on one seed of three (pooled 0.04, 0.04, 0.61). On
+that seed the register family is answered at 0.91, register-then-lookup at 0.48, and removing `orient.evolve`
+drops the register score by 0.48. The learned gate fails.
+
+That arm also carries the `observe.stimulate` gap below, so a follow-up without it was added after the gate
+arms ran (`stim_internal_feedback`, not a gate arm). It fails on all three seeds (register 0.07, 0.04, 0.09),
+while the same orientation feedback added to the next byte reaches 1.00 on the register family. Applying the
+feedback byte-free did not learn the write that applying it with the next byte learned. The cause is not
+established. The mechanical qualification of byte-free execution is separate (`q13_evolution`) and says nothing
+about learning.
+
 ### A training and serving gap in `observe.stimulate`
 
 `observe.stimulate` weights its stimulus by the route probability while decisions are soft (training) and by
@@ -79,14 +93,14 @@ no-recurrence).
 | C ERSA stimulation | register_not_the_carrier | PASS |
 | C ERSA stimulation | local_regression | PASS |
 | C ERSA stimulation | protected_columns | PASS |
-| D temporal credit | recall_register | NOT_EXECUTED |
-| D temporal credit | recall_register_lookup | NOT_EXECUTED |
-| D temporal credit | recall_delayed | NOT_EXECUTED |
-| D temporal credit | better_than_fixed_and_random | NOT_EXECUTED |
-| D temporal credit | held_out_retention_64 | NOT_EXECUTED |
-| D temporal credit | held_out_retention_128 | NOT_EXECUTED |
-| D temporal credit | causal_retention | NOT_EXECUTED |
-| D temporal credit | local_regression | NOT_EXECUTED |
+| D temporal credit | recall_register | PASS |
+| D temporal credit | recall_register_lookup | FAIL |
+| D temporal credit | recall_delayed | FAIL |
+| D temporal credit | better_than_fixed_and_random | PASS |
+| D temporal credit | held_out_retention_64 | PASS |
+| D temporal credit | held_out_retention_128 | PASS |
+| D temporal credit | causal_retention | PASS |
+| D temporal credit | local_regression | PASS |
 | D temporal credit | no_future_information | NOT_EXECUTED |
 | D temporal credit | bounded_state | NOT_EXECUTED |
 | E generalizable retrieval | unseen_one_hop_every_seed | NOT_EXECUTED |
@@ -186,10 +200,16 @@ Probability-weighted accuracy minus serving accuracy (0 means training and servi
 | stim_internal | 0.229 (0.04, 0.04, 0.61) | 0.987 (0.99, 0.99, 0.98) | 0.148 (0.01, -0.05, 0.48) | 0.181 (0.02, 0.00, 0.53) | 0.354 (0.06, 0.03, 0.97) |
 | stim_internal_feedback (post hoc, not a gate) | 0.064 (0.07, 0.04, 0.09) | 1.000 (1.00, 1.00, 1.00) | -0.001 (0.03, -0.01, -0.03) | 0.018 (0.04, 0.01, 0.00) | 0.052 (0.06, 0.03, 0.06) |
 
-## D: temporal credit (selected mechanism: None)
+## D: temporal credit (selected mechanism: credit_retention)
 
 | arm | register | register_lookup | delayed | local | retention 64 |
 |---|---|---|---|---|---|
+| credit_baseline | 0.177 (0.18, 0.15, 0.20) | 0.087 (0.09, 0.14, 0.03) | 0.075 (0.08, 0.05, 0.09) | 0.982 (0.99, 0.97, 0.98) | 0.021 (0.00, 0.03, 0.03) |
+| credit_oracle_writes | 0.967 (1.00, 0.99, 0.91) | 0.969 (1.00, 1.00, 0.91) | 0.885 (0.84, 0.91, 0.91) | 0.783 (0.84, 0.76, 0.74) | 0.969 (1.00, 1.00, 0.91) |
+| credit_fixed_writes | 0.295 (0.17, 0.40, 0.31) | 0.080 (0.10, 0.12, 0.02) | 0.062 (0.08, 0.06, 0.05) | 0.747 (0.79, 0.72, 0.73) | 0.073 (0.00, 0.16, 0.06) |
+| credit_random_writes | 0.165 (0.13, 0.18, 0.19) | 0.090 (0.11, 0.09, 0.06) | 0.073 (0.09, 0.06, 0.07) | 0.793 (0.86, 0.74, 0.77) | 0.031 (0.00, 0.00, 0.09) |
+| credit_counterfactual | 0.160 (0.23, 0.10, 0.15) | 0.076 (0.15, 0.08, 0.01) | 0.073 (0.09, 0.09, 0.04) | 0.794 (0.86, 0.76, 0.76) | 0.125 (0.19, 0.03, 0.16) |
+| credit_retention | 0.934 (0.86, 1.00, 0.94) | 0.387 (0.56, 0.09, 0.52) | 0.237 (0.30, 0.10, 0.30) | 0.988 (0.99, 0.98, 0.99) | 0.948 (0.88, 1.00, 0.97) |
 
 ## E: identity retrieval
 

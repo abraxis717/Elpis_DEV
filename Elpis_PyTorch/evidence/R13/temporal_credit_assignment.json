@@ -1,38 +1,3041 @@
 {
  "schema": "elpis-r13-temporal-credit/1",
- "selected_mechanism": null,
- "selection_scores": {},
+ "selected_mechanism": "credit_retention",
+ "selection_scores": {
+  "credit_counterfactual": 0.103,
+  "credit_retention": 0.5194
+ },
  "arms": {
   "credit_baseline": {
-   "status": "NOT_EXECUTED"
+   "seeds": 3,
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.0781,
+      "7": 0.0547,
+      "123": 0.0938
+     },
+     "mean": 0.0755
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.1104,
+      "7": 0.0986,
+      "123": 0.126
+     },
+     "mean": 0.1117
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.9907,
+      "7": 0.9742,
+      "123": 0.9816
+     },
+     "mean": 0.9822
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.9348,
+      "7": 0.8695,
+      "123": 0.9023
+     },
+     "mean": 0.9022
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.7857,
+      "7": 0.6763,
+      "123": 0.9035
+     },
+     "mean": 0.7885
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.1823,
+      "7": 0.1458,
+      "123": 0.2031
+     },
+     "mean": 0.1771
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.099,
+      "7": 0.099,
+      "123": 0.099
+     },
+     "mean": 0.099
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 0.0938,
+      "7": 0.1406,
+      "123": 0.026
+     },
+     "mean": 0.0868
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 0.9961,
+      "123": 0.998
+     },
+     "mean": 0.998
+    }
+   },
+   "macro": {
+    "per_seed": {
+     "40001": 0.522,
+     "7": 0.4945,
+     "123": 0.5293
+    },
+    "mean": 0.5153
+   },
+   "macro_with_mixed": {
+    "per_seed": {
+     "40001": 0.522,
+     "7": 0.4945,
+     "123": 0.5293
+    },
+    "mean": 0.5153
+   },
+   "soft_minus_hard": {
+    "local": {
+     "per_seed": {
+      "40001": 0.0005,
+      "7": 0.0007,
+      "123": 0.0036
+     },
+     "mean": 0.0016
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": -0.0015,
+      "7": -0.0035,
+      "123": -0.0022
+     },
+     "mean": -0.0024
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.0,
+      "7": 0.0,
+      "123": -0.0006
+     },
+     "mean": -0.0002
+    },
+    "delayed": {
+     "per_seed": {
+      "40001": -0.0002,
+      "7": -0.0077,
+      "123": -0.0079
+     },
+     "mean": -0.0053
+    }
+   },
+   "final_route_probability": {
+    "per_seed": {
+     "40001": null,
+     "7": null,
+     "123": null
+    },
+    "mean": null
+   },
+   "interventions": {
+    "ersa_recurrence": {
+     "local": {
+      "per_seed": {
+       "40001": 1.0,
+       "7": 0.9907,
+       "123": 1.0
+      },
+      "mean": 0.9969
+     },
+     "lookup1": {
+      "per_seed": {
+       "40001": 1.0,
+       "7": 0.9891,
+       "123": 0.9521
+      },
+      "mean": 0.9804
+     },
+     "register": {
+      "per_seed": {
+       "40001": 0.0,
+       "7": 0.1146,
+       "123": 0.0312
+      },
+      "mean": 0.0486
+     },
+     "register_lookup": {
+      "per_seed": {
+       "40001": 0.125,
+       "7": 0.0625,
+       "123": 0.0417
+      },
+      "mean": 0.0764
+     },
+     "delayed": {
+      "per_seed": {
+       "40001": 0.125,
+       "7": 0.125,
+       "123": 0.0625
+      },
+      "mean": 0.1042
+     }
+    },
+    "register": {
+     "local": {
+      "per_seed": {
+       "40001": 0.143,
+       "7": 0.1559,
+       "123": 0.1142
+      },
+      "mean": 0.1377
+     },
+     "lookup1": {
+      "per_seed": {
+       "40001": 0.9474,
+       "7": 0.8689,
+       "123": 0.9096
+      },
+      "mean": 0.9086
+     },
+     "register": {
+      "per_seed": {
+       "40001": 0.1667,
+       "7": 0.1354,
+       "123": 0.1875
+      },
+      "mean": 0.1632
+     },
+     "register_lookup": {
+      "per_seed": {
+       "40001": 0.1042,
+       "7": 0.0729,
+       "123": 0.0521
+      },
+      "mean": 0.0764
+     },
+     "delayed": {
+      "per_seed": {
+       "40001": 0.1094,
+       "7": 0.0781,
+       "123": 0.1094
+      },
+      "mean": 0.099
+     }
+    }
+   },
+   "retention": {
+    "1": {
+     "per_seed": {
+      "40001": 0.96875,
+      "7": 0.90625,
+      "123": 0.875
+     },
+     "mean": 0.9167
+    },
+    "4": {
+     "per_seed": {
+      "40001": 0.46875,
+      "7": 0.34375,
+      "123": 0.5
+     },
+     "mean": 0.4375
+    },
+    "16": {
+     "per_seed": {
+      "40001": 0.09375,
+      "7": 0.0625,
+      "123": 0.125
+     },
+     "mean": 0.0938
+    },
+    "64": {
+     "per_seed": {
+      "40001": 0.0,
+      "7": 0.03125,
+      "123": 0.03125
+     },
+     "mean": 0.0208
+    },
+    "128": {
+     "per_seed": {
+      "40001": 0.0625,
+      "7": 0.03125,
+      "123": 0.0625
+     },
+     "mean": 0.0521
+    }
+   },
+   "timing_variants": {},
+   "state_probe": {},
+   "by_family": {
+    "40001": {
+     "local": {
+      "local": {
+       "accuracy": 0.997,
+       "hops": 0.002
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.9833,
+       "hops": 0.005
+      },
+      "lookup1": {
+       "accuracy": 0.9227,
+       "hops": 0.961
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.9875,
+       "hops": 0.007
+      },
+      "lookup1": {
+       "accuracy": 0.9556,
+       "hops": 0.993
+      },
+      "lookup2": {
+       "accuracy": 0.7857,
+       "hops": 1.786
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 0.1823,
+       "hops": 0.464
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 0.0938,
+       "hops": 0.995
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.0781,
+       "hops": 0.469
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 1.0,
+       "hops": 0.003
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.1104,
+       "hops": 0.003
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.099,
+       "hops": 1.359
+      }
+     }
+    },
+    "7": {
+     "local": {
+      "local": {
+       "accuracy": 0.9869,
+       "hops": 0.004
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.9586,
+       "hops": 0.022
+      },
+      "lookup1": {
+       "accuracy": 0.8605,
+       "hops": 0.953
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.9668,
+       "hops": 0.022
+      },
+      "lookup1": {
+       "accuracy": 0.888,
+       "hops": 1.032
+      },
+      "lookup2": {
+       "accuracy": 0.6763,
+       "hops": 1.691
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 0.1458,
+       "hops": 0.318
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 0.1406,
+       "hops": 0.927
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.0547,
+       "hops": 0.688
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 0.9961,
+       "hops": 0.004
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.0986,
+       "hops": 0.005
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.099,
+       "hops": 1.333
+      }
+     }
+    },
+    "123": {
+     "local": {
+      "local": {
+       "accuracy": 0.9889,
+       "hops": 0.031
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.9781,
+       "hops": 0.024
+      },
+      "lookup1": {
+       "accuracy": 0.8996,
+       "hops": 1.05
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.9722,
+       "hops": 0.038
+      },
+      "lookup1": {
+       "accuracy": 0.9077,
+       "hops": 1.054
+      },
+      "lookup2": {
+       "accuracy": 0.9035,
+       "hops": 1.895
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 0.2031,
+       "hops": 0.594
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 0.026,
+       "hops": 0.333
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.0938,
+       "hops": 0.602
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 0.998,
+       "hops": 0.022
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.126,
+       "hops": 0.018
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.099,
+       "hops": 0.328
+      }
+     }
+    }
+   },
+   "executed_macs_per_position": {
+    "per_seed": {
+     "40001": 542590,
+     "7": 526156,
+     "123": 527175
+    },
+    "mean": 531973.6667
+   },
+   "frozen_unchanged": true,
+   "recall_mean": {
+    "per_seed": {
+     "40001": 0.1181,
+     "7": 0.1137,
+     "123": 0.1076
+    },
+    "mean": 0.1131
+   }
   },
   "credit_oracle_writes": {
-   "status": "NOT_EXECUTED"
+   "seeds": 3,
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.8438,
+      "7": 0.9062,
+      "123": 0.9062
+     },
+     "mean": 0.8854
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.1211,
+      "7": 0.1436,
+      "123": 0.1963
+     },
+     "mean": 0.1537
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.8447,
+      "7": 0.7608,
+      "123": 0.7433
+     },
+     "mean": 0.7829
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.9565,
+      "7": 0.9478,
+      "123": 0.9409
+     },
+     "mean": 0.9484
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.9365,
+      "7": 0.8705,
+      "123": 0.7895
+     },
+     "mean": 0.8655
+    },
+    "register": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 0.9948,
+      "123": 0.9062
+     },
+     "mean": 0.967
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.9948,
+      "7": 0.7812,
+      "123": 0.875
+     },
+     "mean": 0.8837
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 1.0,
+      "123": 0.9062
+     },
+     "mean": 0.9687
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 0.9951,
+      "7": 0.9902,
+      "123": 0.9912
+     },
+     "mean": 0.9922
+    }
+   },
+   "macro": {
+    "per_seed": {
+     "40001": 0.8372,
+     "7": 0.8267,
+     "123": 0.7975
+    },
+    "mean": 0.8205
+   },
+   "macro_with_mixed": {
+    "per_seed": {
+     "40001": 0.8372,
+     "7": 0.8267,
+     "123": 0.7975
+    },
+    "mean": 0.8205
+   },
+   "soft_minus_hard": {
+    "local": {
+     "per_seed": {
+      "40001": 0.0004,
+      "7": 0.0004,
+      "123": -0.0001
+     },
+     "mean": 0.0002
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": -0.0017,
+      "7": -0.0008,
+      "123": 0.0005
+     },
+     "mean": -0.0007
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.0,
+      "7": -0.0012,
+      "123": 0.0
+     },
+     "mean": -0.0004
+    },
+    "delayed": {
+     "per_seed": {
+      "40001": 0.0937,
+      "7": 0.0313,
+      "123": 0.0306
+     },
+     "mean": 0.0519
+    }
+   },
+   "final_route_probability": {
+    "per_seed": {
+     "40001": 0.003,
+     "7": 0.003,
+     "123": 0.0
+    },
+    "mean": 0.002
+   },
+   "interventions": {
+    "ersa_recurrence": {
+     "local": {
+      "per_seed": {
+       "40001": 0.0995,
+       "7": 0.0971,
+       "123": 0.1096
+      },
+      "mean": 0.1021
+     },
+     "lookup1": {
+      "per_seed": {
+       "40001": 1.0,
+       "7": 1.0,
+       "123": 0.9096
+      },
+      "mean": 0.9699
+     },
+     "register": {
+      "per_seed": {
+       "40001": 1.0,
+       "7": 1.0,
+       "123": 0.875
+      },
+      "mean": 0.9583
+     },
+     "register_lookup": {
+      "per_seed": {
+       "40001": 1.0,
+       "7": 1.0,
+       "123": 0.9375
+      },
+      "mean": 0.9792
+     },
+     "delayed": {
+      "per_seed": {
+       "40001": 1.0,
+       "7": 1.0,
+       "123": 1.0
+      },
+      "mean": 1.0
+     }
+    },
+    "register": {
+     "local": {
+      "per_seed": {
+       "40001": 0.8353,
+       "7": 0.7591,
+       "123": 0.7409
+      },
+      "mean": 0.7784
+     },
+     "lookup1": {
+      "per_seed": {
+       "40001": 0.9591,
+       "7": 0.9617,
+       "123": 0.9521
+      },
+      "mean": 0.9576
+     },
+     "register": {
+      "per_seed": {
+       "40001": 0.0521,
+       "7": 0.0,
+       "123": 0.0104
+      },
+      "mean": 0.0208
+     },
+     "register_lookup": {
+      "per_seed": {
+       "40001": 0.0833,
+       "7": 0.0521,
+       "123": 0.0
+      },
+      "mean": 0.0451
+     },
+     "delayed": {
+      "per_seed": {
+       "40001": 0.0,
+       "7": 0.0781,
+       "123": 0.0469
+      },
+      "mean": 0.0417
+     }
+    }
+   },
+   "retention": {
+    "1": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 1.0,
+      "123": 0.96875
+     },
+     "mean": 0.9896
+    },
+    "4": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 1.0,
+      "123": 0.96875
+     },
+     "mean": 0.9896
+    },
+    "16": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 1.0,
+      "123": 1.0
+     },
+     "mean": 1.0
+    },
+    "64": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 1.0,
+      "123": 0.90625
+     },
+     "mean": 0.9688
+    },
+    "128": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 1.0,
+      "123": 1.0
+     },
+     "mean": 1.0
+    }
+   },
+   "timing_variants": {},
+   "state_probe": {},
+   "by_family": {
+    "40001": {
+     "local": {
+      "local": {
+       "accuracy": 0.8569,
+       "hops": 0.002
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.8411,
+       "hops": 0.01
+      },
+      "lookup1": {
+       "accuracy": 0.9571,
+       "hops": 0.983
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.8268,
+       "hops": 0.013
+      },
+      "lookup1": {
+       "accuracy": 0.9556,
+       "hops": 0.97
+      },
+      "lookup2": {
+       "accuracy": 0.9365,
+       "hops": 1.952
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 1.0,
+       "hops": 0.0
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 1.0,
+       "hops": 0.0
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.8438,
+       "hops": 0.0
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 0.9951,
+       "hops": 0.003
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.1211,
+       "hops": 0.006
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.9948,
+       "hops": 0.005
+      }
+     }
+    },
+    "7": {
+     "local": {
+      "local": {
+       "accuracy": 0.7641,
+       "hops": 0.0
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.7644,
+       "hops": 0.013
+      },
+      "lookup1": {
+       "accuracy": 0.9457,
+       "hops": 0.969
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.7509,
+       "hops": 0.017
+      },
+      "lookup1": {
+       "accuracy": 0.952,
+       "hops": 1.016
+      },
+      "lookup2": {
+       "accuracy": 0.8705,
+       "hops": 1.863
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 0.9948,
+       "hops": 0.005
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 1.0,
+       "hops": 0.969
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.9062,
+       "hops": 0.359
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 0.9902,
+       "hops": 0.002
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.1436,
+       "hops": 0.005
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.7812,
+       "hops": 1.344
+      }
+     }
+    },
+    "123": {
+     "local": {
+      "local": {
+       "accuracy": 0.7581,
+       "hops": 0.002
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.7281,
+       "hops": 0.002
+      },
+      "lookup1": {
+       "accuracy": 0.9382,
+       "hops": 0.958
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.7322,
+       "hops": 0.005
+      },
+      "lookup1": {
+       "accuracy": 0.9462,
+       "hops": 1.0
+      },
+      "lookup2": {
+       "accuracy": 0.7895,
+       "hops": 1.737
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 0.9062,
+       "hops": 0.0
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 0.9062,
+       "hops": 0.005
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.9062,
+       "hops": 0.016
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 0.9912,
+       "hops": 0.0
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.1963,
+       "hops": 0.0
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.875,
+       "hops": 0.0
+      }
+     }
+    }
+   },
+   "executed_macs_per_position": {
+    "per_seed": {
+     "40001": 499863,
+     "7": 516991,
+     "123": 488938
+    },
+    "mean": 501930.6667
+   },
+   "frozen_unchanged": true,
+   "recall_mean": {
+    "per_seed": {
+     "40001": 0.9479,
+     "7": 0.967,
+     "123": 0.9062
+    },
+    "mean": 0.9404
+   }
   },
   "credit_fixed_writes": {
-   "status": "NOT_EXECUTED"
+   "seeds": 3,
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.0781,
+      "7": 0.0625,
+      "123": 0.0469
+     },
+     "mean": 0.0625
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.1943,
+      "7": 0.1748,
+      "123": 0.2344
+     },
+     "mean": 0.2012
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.7879,
+      "7": 0.7249,
+      "123": 0.7286
+     },
+     "mean": 0.7471
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.9266,
+      "7": 0.906,
+      "123": 0.4756
+     },
+     "mean": 0.7694
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.8492,
+      "7": 0.777,
+      "123": 0.0789
+     },
+     "mean": 0.5684
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.1719,
+      "7": 0.401,
+      "123": 0.3125
+     },
+     "mean": 0.2951
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.0781,
+      "7": 0.1198,
+      "123": 0.1354
+     },
+     "mean": 0.1111
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 0.1042,
+      "7": 0.1198,
+      "123": 0.0156
+     },
+     "mean": 0.0799
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 0.9971,
+      "7": 0.9873,
+      "123": 0.9951
+     },
+     "mean": 0.9932
+    }
+   },
+   "macro": {
+    "per_seed": {
+     "40001": 0.5137,
+     "7": 0.5192,
+     "123": 0.3609
+    },
+    "mean": 0.4646
+   },
+   "macro_with_mixed": {
+    "per_seed": {
+     "40001": 0.5137,
+     "7": 0.5192,
+     "123": 0.3609
+    },
+    "mean": 0.4646
+   },
+   "soft_minus_hard": {
+    "local": {
+     "per_seed": {
+      "40001": -0.0001,
+      "7": 0.0008,
+      "123": 0.0006
+     },
+     "mean": 0.0004
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": -0.0003,
+      "7": -0.0025,
+      "123": 0.0076
+     },
+     "mean": 0.0016
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.0001,
+      "7": 0.0,
+      "123": 0.0
+     },
+     "mean": 0.0
+    },
+    "delayed": {
+     "per_seed": {
+      "40001": 0.0086,
+      "7": 0.0078,
+      "123": 0.0
+     },
+     "mean": 0.0055
+    }
+   },
+   "final_route_probability": {
+    "per_seed": {
+     "40001": 0.008,
+     "7": 0.004,
+     "123": 0.016
+    },
+    "mean": 0.0093
+   },
+   "interventions": {
+    "ersa_recurrence": {
+     "local": {
+      "per_seed": {
+       "40001": 0.1014,
+       "7": 0.0999,
+       "123": 0.0975
+      },
+      "mean": 0.0996
+     },
+     "lookup1": {
+      "per_seed": {
+       "40001": 1.0,
+       "7": 1.0,
+       "123": 0.5053
+      },
+      "mean": 0.8351
+     },
+     "register": {
+      "per_seed": {
+       "40001": 0.0,
+       "7": 0.1354,
+       "123": 0.5625
+      },
+      "mean": 0.2326
+     },
+     "register_lookup": {
+      "per_seed": {
+       "40001": 0.125,
+       "7": 0.125,
+       "123": 0.0625
+      },
+      "mean": 0.1042
+     },
+     "delayed": {
+      "per_seed": {
+       "40001": 0.125,
+       "7": 0.125,
+       "123": 0.0625
+      },
+      "mean": 0.1042
+     }
+    },
+    "register": {
+     "local": {
+      "per_seed": {
+       "40001": 0.3629,
+       "7": 0.4575,
+       "123": 0.4076
+      },
+      "mean": 0.4093
+     },
+     "lookup1": {
+      "per_seed": {
+       "40001": 0.924,
+       "7": 0.9126,
+       "123": 0.4947
+      },
+      "mean": 0.7771
+     },
+     "register": {
+      "per_seed": {
+       "40001": 0.0625,
+       "7": 0.0833,
+       "123": 0.0729
+      },
+      "mean": 0.0729
+     },
+     "register_lookup": {
+      "per_seed": {
+       "40001": 0.1458,
+       "7": 0.1042,
+       "123": 0.0208
+      },
+      "mean": 0.0903
+     },
+     "delayed": {
+      "per_seed": {
+       "40001": 0.1094,
+       "7": 0.0781,
+       "123": 0.0625
+      },
+      "mean": 0.0833
+     }
+    }
+   },
+   "retention": {
+    "1": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 0.875,
+      "123": 0.875
+     },
+     "mean": 0.9167
+    },
+    "4": {
+     "per_seed": {
+      "40001": 0.46875,
+      "7": 0.59375,
+      "123": 0.59375
+     },
+     "mean": 0.5521
+    },
+    "16": {
+     "per_seed": {
+      "40001": 0.03125,
+      "7": 0.34375,
+      "123": 0.09375
+     },
+     "mean": 0.1562
+    },
+    "64": {
+     "per_seed": {
+      "40001": 0.0,
+      "7": 0.15625,
+      "123": 0.0625
+     },
+     "mean": 0.0729
+    },
+    "128": {
+     "per_seed": {
+      "40001": 0.125,
+      "7": 0.09375,
+      "123": 0.0
+     },
+     "mean": 0.0729
+    }
+   },
+   "timing_variants": {},
+   "state_probe": {},
+   "by_family": {
+    "40001": {
+     "local": {
+      "local": {
+       "accuracy": 0.751,
+       "hops": 0.003
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.811,
+       "hops": 0.01
+      },
+      "lookup1": {
+       "accuracy": 0.9142,
+       "hops": 0.953
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.8286,
+       "hops": 0.014
+      },
+      "lookup1": {
+       "accuracy": 0.9481,
+       "hops": 0.985
+      },
+      "lookup2": {
+       "accuracy": 0.8492,
+       "hops": 1.849
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 0.1719,
+       "hops": 0.01
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 0.1042,
+       "hops": 0.667
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.0781,
+       "hops": 0.359
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 0.9971,
+       "hops": 0.0
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.1943,
+       "hops": 0.007
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.0781,
+       "hops": 1.005
+      }
+     }
+    },
+    "7": {
+     "local": {
+      "local": {
+       "accuracy": 0.7107,
+       "hops": 0.012
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.7338,
+       "hops": 0.031
+      },
+      "lookup1": {
+       "accuracy": 0.8953,
+       "hops": 0.938
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.7417,
+       "hops": 0.035
+      },
+      "lookup1": {
+       "accuracy": 0.928,
+       "hops": 0.968
+      },
+      "lookup2": {
+       "accuracy": 0.777,
+       "hops": 1.835
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 0.401,
+       "hops": 0.0
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 0.1198,
+       "hops": 0.974
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.0625,
+       "hops": 0.664
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 0.9873,
+       "hops": 0.02
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.1748,
+       "hops": 0.011
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.1198,
+       "hops": 1.375
+      }
+     }
+    },
+    "123": {
+     "local": {
+      "local": {
+       "accuracy": 0.7107,
+       "hops": 0.027
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.7153,
+       "hops": 0.044
+      },
+      "lookup1": {
+       "accuracy": 0.4286,
+       "hops": 0.873
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.7722,
+       "hops": 0.049
+      },
+      "lookup1": {
+       "accuracy": 0.5692,
+       "hops": 0.823
+      },
+      "lookup2": {
+       "accuracy": 0.0789,
+       "hops": 0.886
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 0.3125,
+       "hops": 0.0
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 0.0156,
+       "hops": 0.552
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.0469,
+       "hops": 0.211
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 0.9951,
+       "hops": 0.018
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.2344,
+       "hops": 0.02
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.1354,
+       "hops": 0.542
+      }
+     }
+    }
+   },
+   "executed_macs_per_position": {
+    "per_seed": {
+     "40001": 527406,
+     "7": 516852,
+     "123": 503659
+    },
+    "mean": 515972.3333
+   },
+   "frozen_unchanged": true,
+   "recall_mean": {
+    "per_seed": {
+     "40001": 0.1181,
+     "7": 0.1944,
+     "123": 0.125
+    },
+    "mean": 0.1458
+   }
   },
   "credit_random_writes": {
-   "status": "NOT_EXECUTED"
+   "seeds": 3,
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.0859,
+      "7": 0.0625,
+      "123": 0.0703
+     },
+     "mean": 0.0729
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.1201,
+      "7": 0.1406,
+      "123": 0.1689
+     },
+     "mean": 0.1432
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.8623,
+      "7": 0.7421,
+      "123": 0.774
+     },
+     "mean": 0.7928
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.9266,
+      "7": 0.9112,
+      "123": 0.9254
+     },
+     "mean": 0.9211
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.8333,
+      "7": 0.8561,
+      "123": 0.9035
+     },
+     "mean": 0.8643
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.1302,
+      "7": 0.1771,
+      "123": 0.1875
+     },
+     "mean": 0.1649
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.1094,
+      "7": 0.125,
+      "123": 0.151
+     },
+     "mean": 0.1285
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 0.1146,
+      "7": 0.0938,
+      "123": 0.0625
+     },
+     "mean": 0.0903
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 0.998,
+      "7": 0.9932,
+      "123": 0.9912
+     },
+     "mean": 0.9941
+    }
+   },
+   "macro": {
+    "per_seed": {
+     "40001": 0.5089,
+     "7": 0.4971,
+     "123": 0.5104
+    },
+    "mean": 0.5055
+   },
+   "macro_with_mixed": {
+    "per_seed": {
+     "40001": 0.5089,
+     "7": 0.4971,
+     "123": 0.5104
+    },
+    "mean": 0.5055
+   },
+   "soft_minus_hard": {
+    "local": {
+     "per_seed": {
+      "40001": -0.0006,
+      "7": -0.0009,
+      "123": 0.0009
+     },
+     "mean": -0.0002
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.0024,
+      "7": 0.0,
+      "123": -0.0029
+     },
+     "mean": -0.0002
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.0,
+      "7": 0.0,
+      "123": 0.0
+     },
+     "mean": 0.0
+    },
+    "delayed": {
+     "per_seed": {
+      "40001": 0.0,
+      "7": 0.0,
+      "123": 0.0
+     },
+     "mean": 0.0
+    }
+   },
+   "final_route_probability": {
+    "per_seed": {
+     "40001": 0.0,
+     "7": 0.0,
+     "123": 0.008
+    },
+    "mean": 0.0027
+   },
+   "interventions": {
+    "ersa_recurrence": {
+     "local": {
+      "per_seed": {
+       "40001": 0.0941,
+       "7": 0.1027,
+       "123": 0.1105
+      },
+      "mean": 0.1024
+     },
+     "lookup1": {
+      "per_seed": {
+       "40001": 0.9942,
+       "7": 0.9672,
+       "123": 1.0
+      },
+      "mean": 0.9871
+     },
+     "register": {
+      "per_seed": {
+       "40001": 0.0,
+       "7": 0.0625,
+       "123": 0.0625
+      },
+      "mean": 0.0417
+     },
+     "register_lookup": {
+      "per_seed": {
+       "40001": 0.125,
+       "7": 0.0625,
+       "123": 0.0
+      },
+      "mean": 0.0625
+     },
+     "delayed": {
+      "per_seed": {
+       "40001": 0.125,
+       "7": 0.125,
+       "123": 0.0625
+      },
+      "mean": 0.1042
+     }
+    },
+    "register": {
+     "local": {
+      "per_seed": {
+       "40001": 0.8534,
+       "7": 0.7544,
+       "123": 0.7679
+      },
+      "mean": 0.7919
+     },
+     "lookup1": {
+      "per_seed": {
+       "40001": 0.9064,
+       "7": 0.9399,
+       "123": 0.9362
+      },
+      "mean": 0.9275
+     },
+     "register": {
+      "per_seed": {
+       "40001": 0.0625,
+       "7": 0.1771,
+       "123": 0.1562
+      },
+      "mean": 0.1319
+     },
+     "register_lookup": {
+      "per_seed": {
+       "40001": 0.0938,
+       "7": 0.1042,
+       "123": 0.0521
+      },
+      "mean": 0.0834
+     },
+     "delayed": {
+      "per_seed": {
+       "40001": 0.125,
+       "7": 0.125,
+       "123": 0.0469
+      },
+      "mean": 0.099
+     }
+    }
+   },
+   "retention": {
+    "1": {
+     "per_seed": {
+      "40001": 0.90625,
+      "7": 0.96875,
+      "123": 1.0
+     },
+     "mean": 0.9583
+    },
+    "4": {
+     "per_seed": {
+      "40001": 0.46875,
+      "7": 0.375,
+      "123": 0.40625
+     },
+     "mean": 0.4167
+    },
+    "16": {
+     "per_seed": {
+      "40001": 0.0625,
+      "7": 0.0625,
+      "123": 0.09375
+     },
+     "mean": 0.0729
+    },
+    "64": {
+     "per_seed": {
+      "40001": 0.0,
+      "7": 0.0,
+      "123": 0.09375
+     },
+     "mean": 0.0312
+    },
+    "128": {
+     "per_seed": {
+      "40001": 0.09375,
+      "7": 0.03125,
+      "123": 0.0625
+     },
+     "mean": 0.0625
+    }
+   },
+   "timing_variants": {},
+   "state_probe": {},
+   "by_family": {
+    "40001": {
+     "local": {
+      "local": {
+       "accuracy": 0.8599,
+       "hops": 0.006
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.8645,
+       "hops": 0.008
+      },
+      "lookup1": {
+       "accuracy": 0.9227,
+       "hops": 0.979
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.8643,
+       "hops": 0.016
+      },
+      "lookup1": {
+       "accuracy": 0.9333,
+       "hops": 1.03
+      },
+      "lookup2": {
+       "accuracy": 0.8333,
+       "hops": 1.921
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 0.1302,
+       "hops": 0.0
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 0.1146,
+       "hops": 0.911
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.0859,
+       "hops": 0.008
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 0.998,
+       "hops": 0.005
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.1201,
+       "hops": 0.008
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.1094,
+       "hops": 1.406
+      }
+     }
+    },
+    "7": {
+     "local": {
+      "local": {
+       "accuracy": 0.7641,
+       "hops": 0.005
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.7374,
+       "hops": 0.025
+      },
+      "lookup1": {
+       "accuracy": 0.8953,
+       "hops": 0.934
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.7066,
+       "hops": 0.039
+      },
+      "lookup1": {
+       "accuracy": 0.944,
+       "hops": 0.984
+      },
+      "lookup2": {
+       "accuracy": 0.8561,
+       "hops": 1.856
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 0.1771,
+       "hops": 0.969
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 0.0938,
+       "hops": 0.688
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.0625,
+       "hops": 0.023
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 0.9932,
+       "hops": 0.006
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.1406,
+       "hops": 0.005
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.125,
+       "hops": 0.943
+      }
+     }
+    },
+    "123": {
+     "local": {
+      "local": {
+       "accuracy": 0.7883,
+       "hops": 0.008
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.7628,
+       "hops": 0.009
+      },
+      "lookup1": {
+       "accuracy": 0.9305,
+       "hops": 1.035
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.76,
+       "hops": 0.014
+      },
+      "lookup1": {
+       "accuracy": 0.9154,
+       "hops": 1.046
+      },
+      "lookup2": {
+       "accuracy": 0.9035,
+       "hops": 1.877
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 0.1875,
+       "hops": 0.156
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 0.0625,
+       "hops": 0.484
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.0703,
+       "hops": 0.797
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 0.9912,
+       "hops": 0.005
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.1689,
+       "hops": 0.006
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.151,
+       "hops": 0.708
+      }
+     }
+    }
+   },
+   "executed_macs_per_position": {
+    "per_seed": {
+     "40001": 528240,
+     "7": 522453,
+     "123": 519490
+    },
+    "mean": 523394.3333
+   },
+   "frozen_unchanged": true,
+   "recall_mean": {
+    "per_seed": {
+     "40001": 0.1102,
+     "7": 0.1111,
+     "123": 0.1068
+    },
+    "mean": 0.1094
+   }
   },
   "credit_counterfactual": {
-   "status": "NOT_EXECUTED"
+   "seeds": 3,
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.0938,
+      "7": 0.0859,
+      "123": 0.0391
+     },
+     "mean": 0.0729
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.1074,
+      "7": 0.1406,
+      "123": 0.1924
+     },
+     "mean": 0.1468
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.8577,
+      "7": 0.7603,
+      "123": 0.7641
+     },
+     "mean": 0.794
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.9565,
+      "7": 0.9034,
+      "123": 0.9614
+     },
+     "mean": 0.9404
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.881,
+      "7": 0.8561,
+      "123": 0.807
+     },
+     "mean": 0.848
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.2292,
+      "7": 0.099,
+      "123": 0.151
+     },
+     "mean": 0.1597
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.1042,
+      "7": 0.1146,
+      "123": 0.1146
+     },
+     "mean": 0.1111
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 0.1458,
+      "7": 0.0781,
+      "123": 0.0052
+     },
+     "mean": 0.0764
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 0.9932,
+      "7": 0.9941,
+      "123": 0.9941
+     },
+     "mean": 0.9938
+    }
+   },
+   "macro": {
+    "per_seed": {
+     "40001": 0.5331,
+     "7": 0.4897,
+     "123": 0.4893
+    },
+    "mean": 0.504
+   },
+   "macro_with_mixed": {
+    "per_seed": {
+     "40001": 0.5331,
+     "7": 0.4897,
+     "123": 0.4893
+    },
+    "mean": 0.504
+   },
+   "soft_minus_hard": {
+    "local": {
+     "per_seed": {
+      "40001": -0.0002,
+      "7": -0.0004,
+      "123": 0.0002
+     },
+     "mean": -0.0001
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": -0.0045,
+      "7": -0.0022,
+      "123": -0.0016
+     },
+     "mean": -0.0028
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.0,
+      "7": -0.0011,
+      "123": 0.0
+     },
+     "mean": -0.0004
+    },
+    "delayed": {
+     "per_seed": {
+      "40001": 0.0,
+      "7": -0.0078,
+      "123": 0.0
+     },
+     "mean": -0.0026
+    }
+   },
+   "final_route_probability": {
+    "per_seed": {
+     "40001": 0.004,
+     "7": 0.0,
+     "123": 0.0
+    },
+    "mean": 0.0013
+   },
+   "interventions": {
+    "ersa_recurrence": {
+     "local": {
+      "per_seed": {
+       "40001": 0.0959,
+       "7": 0.0999,
+       "123": 0.1077
+      },
+      "mean": 0.1012
+     },
+     "lookup1": {
+      "per_seed": {
+       "40001": 1.0,
+       "7": 0.9126,
+       "123": 1.0
+      },
+      "mean": 0.9709
+     },
+     "register": {
+      "per_seed": {
+       "40001": 0.1875,
+       "7": 0.0625,
+       "123": 0.0
+      },
+      "mean": 0.0833
+     },
+     "register_lookup": {
+      "per_seed": {
+       "40001": 0.1875,
+       "7": 0.125,
+       "123": 0.0
+      },
+      "mean": 0.1042
+     },
+     "delayed": {
+      "per_seed": {
+       "40001": 0.125,
+       "7": 0.0,
+       "123": 0.0625
+      },
+      "mean": 0.0625
+     }
+    },
+    "register": {
+     "local": {
+      "per_seed": {
+       "40001": 0.857,
+       "7": 0.7787,
+       "123": 0.7697
+      },
+      "mean": 0.8018
+     },
+     "lookup1": {
+      "per_seed": {
+       "40001": 0.9474,
+       "7": 0.9399,
+       "123": 0.9787
+      },
+      "mean": 0.9553
+     },
+     "register": {
+      "per_seed": {
+       "40001": 0.0521,
+       "7": 0.1042,
+       "123": 0.125
+      },
+      "mean": 0.0938
+     },
+     "register_lookup": {
+      "per_seed": {
+       "40001": 0.1667,
+       "7": 0.1042,
+       "123": 0.0104
+      },
+      "mean": 0.0938
+     },
+     "delayed": {
+      "per_seed": {
+       "40001": 0.0625,
+       "7": 0.1562,
+       "123": 0.0469
+      },
+      "mean": 0.0885
+     }
+    }
+   },
+   "retention": {
+    "1": {
+     "per_seed": {
+      "40001": 0.71875,
+      "7": 0.875,
+      "123": 0.6875
+     },
+     "mean": 0.7604
+    },
+    "4": {
+     "per_seed": {
+      "40001": 0.46875,
+      "7": 0.34375,
+      "123": 0.4375
+     },
+     "mean": 0.4167
+    },
+    "16": {
+     "per_seed": {
+      "40001": 0.34375,
+      "7": 0.125,
+      "123": 0.0625
+     },
+     "mean": 0.1771
+    },
+    "64": {
+     "per_seed": {
+      "40001": 0.1875,
+      "7": 0.03125,
+      "123": 0.15625
+     },
+     "mean": 0.125
+    },
+    "128": {
+     "per_seed": {
+      "40001": 0.28125,
+      "7": 0.03125,
+      "123": 0.0
+     },
+     "mean": 0.1042
+    }
+   },
+   "timing_variants": {},
+   "state_probe": {},
+   "by_family": {
+    "40001": {
+     "local": {
+      "local": {
+       "accuracy": 0.8669,
+       "hops": 0.0
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.8478,
+       "hops": 0.003
+      },
+      "lookup1": {
+       "accuracy": 0.9528,
+       "hops": 0.987
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.8518,
+       "hops": 0.013
+      },
+      "lookup1": {
+       "accuracy": 0.963,
+       "hops": 1.03
+      },
+      "lookup2": {
+       "accuracy": 0.881,
+       "hops": 1.968
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 0.2292,
+       "hops": 0.0
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 0.1458,
+       "hops": 0.974
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.0938,
+       "hops": 0.719
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 0.9932,
+       "hops": 0.004
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.1074,
+       "hops": 0.006
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.1042,
+       "hops": 1.469
+      }
+     }
+    },
+    "7": {
+     "local": {
+      "local": {
+       "accuracy": 0.7742,
+       "hops": 0.001
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.7608,
+       "hops": 0.011
+      },
+      "lookup1": {
+       "accuracy": 0.8992,
+       "hops": 1.047
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.7343,
+       "hops": 0.024
+      },
+      "lookup1": {
+       "accuracy": 0.912,
+       "hops": 1.088
+      },
+      "lookup2": {
+       "accuracy": 0.8561,
+       "hops": 1.813
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 0.099,
+       "hops": 0.005
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 0.0781,
+       "hops": 0.953
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.0859,
+       "hops": 0.539
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 0.9941,
+       "hops": 0.004
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.1406,
+       "hops": 0.001
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.1146,
+       "hops": 1.188
+      }
+     }
+    },
+    "123": {
+     "local": {
+      "local": {
+       "accuracy": 0.753,
+       "hops": 0.001
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.7646,
+       "hops": 0.004
+      },
+      "lookup1": {
+       "accuracy": 0.9498,
+       "hops": 0.965
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.7826,
+       "hops": 0.016
+      },
+      "lookup1": {
+       "accuracy": 0.9846,
+       "hops": 0.985
+      },
+      "lookup2": {
+       "accuracy": 0.807,
+       "hops": 1.816
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 0.151,
+       "hops": 0.01
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 0.0052,
+       "hops": 0.0
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.0391,
+       "hops": 0.039
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 0.9941,
+       "hops": 0.001
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.1924,
+       "hops": 0.002
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.1146,
+       "hops": 0.0
+      }
+     }
+    }
+   },
+   "executed_macs_per_position": {
+    "per_seed": {
+     "40001": 523610,
+     "7": 523564,
+     "123": 491391
+    },
+    "mean": 512855.0
+   },
+   "frozen_unchanged": true,
+   "recall_mean": {
+    "per_seed": {
+     "40001": 0.1563,
+     "7": 0.0877,
+     "123": 0.0651
+    },
+    "mean": 0.103
+   }
   },
   "credit_retention": {
-   "status": "NOT_EXECUTED"
+   "seeds": 3,
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.3047,
+      "7": 0.1016,
+      "123": 0.3047
+     },
+     "mean": 0.237
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.1113,
+      "7": 0.0996,
+      "123": 0.1221
+     },
+     "mean": 0.111
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.9912,
+      "7": 0.9789,
+      "123": 0.9943
+     },
+     "mean": 0.9881
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.9103,
+      "7": 0.9452,
+      "123": 0.9229
+     },
+     "mean": 0.9261
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.8333,
+      "7": 0.8993,
+      "123": 0.8684
+     },
+     "mean": 0.867
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.8646,
+      "7": 1.0,
+      "123": 0.9375
+     },
+     "mean": 0.934
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.1042,
+      "7": 0.1198,
+      "123": 0.0469
+     },
+     "mean": 0.0903
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 0.5573,
+      "7": 0.0885,
+      "123": 0.5156
+     },
+     "mean": 0.3871
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 0.915,
+      "7": 0.915,
+      "123": 0.9434
+     },
+     "mean": 0.9245
+    }
+   },
+   "macro": {
+    "per_seed": {
+     "40001": 0.686,
+     "7": 0.6285,
+     "123": 0.7011
+    },
+    "mean": 0.6719
+   },
+   "macro_with_mixed": {
+    "per_seed": {
+     "40001": 0.686,
+     "7": 0.6285,
+     "123": 0.7011
+    },
+    "mean": 0.6719
+   },
+   "soft_minus_hard": {
+    "local": {
+     "per_seed": {
+      "40001": 0.0004,
+      "7": 0.0017,
+      "123": 0.0
+     },
+     "mean": 0.0007
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.0005,
+      "7": -0.0033,
+      "123": 0.0002
+     },
+     "mean": -0.0009
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.0312,
+      "7": 0.0,
+      "123": 0.0313
+     },
+     "mean": 0.0208
+    },
+    "delayed": {
+     "per_seed": {
+      "40001": 0.0469,
+      "7": 0.0,
+      "123": 0.0341
+     },
+     "mean": 0.027
+    }
+   },
+   "final_route_probability": {
+    "per_seed": {
+     "40001": 0.004,
+     "7": 0.0,
+     "123": 0.0
+    },
+    "mean": 0.0013
+   },
+   "interventions": {
+    "ersa_recurrence": {
+     "local": {
+      "per_seed": {
+       "40001": 1.0,
+       "7": 1.0,
+       "123": 1.0
+      },
+      "mean": 1.0
+     },
+     "lookup1": {
+      "per_seed": {
+       "40001": 0.9942,
+       "7": 0.9727,
+       "123": 1.0
+      },
+      "mean": 0.989
+     },
+     "register": {
+      "per_seed": {
+       "40001": 1.0,
+       "7": 1.0,
+       "123": 1.0
+      },
+      "mean": 1.0
+     },
+     "register_lookup": {
+      "per_seed": {
+       "40001": 0.6875,
+       "7": 0.125,
+       "123": 0.6875
+      },
+      "mean": 0.5
+     },
+     "delayed": {
+      "per_seed": {
+       "40001": 0.5625,
+       "7": 0.125,
+       "123": 0.5
+      },
+      "mean": 0.3958
+     }
+    },
+    "register": {
+     "local": {
+      "per_seed": {
+       "40001": 0.1213,
+       "7": 0.1055,
+       "123": 0.1207
+      },
+      "mean": 0.1158
+     },
+     "lookup1": {
+      "per_seed": {
+       "40001": 0.9357,
+       "7": 0.9617,
+       "123": 0.9202
+      },
+      "mean": 0.9392
+     },
+     "register": {
+      "per_seed": {
+       "40001": 0.125,
+       "7": 0.0104,
+       "123": 0.0729
+      },
+      "mean": 0.0694
+     },
+     "register_lookup": {
+      "per_seed": {
+       "40001": 0.0729,
+       "7": 0.1042,
+       "123": 0.0
+      },
+      "mean": 0.059
+     },
+     "delayed": {
+      "per_seed": {
+       "40001": 0.1406,
+       "7": 0.1094,
+       "123": 0.0625
+      },
+      "mean": 0.1042
+     }
+    },
+    "relation:state.copy": {
+     "local": {
+      "per_seed": {
+       "40001": 0.9692,
+       "7": 0.9823,
+       "123": 0.9889
+      },
+      "mean": 0.9801
+     },
+     "lookup1": {
+      "per_seed": {
+       "40001": 0.9357,
+       "7": 0.9617,
+       "123": 0.9202
+      },
+      "mean": 0.9392
+     },
+     "register": {
+      "per_seed": {
+       "40001": 0.9062,
+       "7": 0.875,
+       "123": 1.0
+      },
+      "mean": 0.9271
+     },
+     "register_lookup": {
+      "per_seed": {
+       "40001": 0.5729,
+       "7": 0.1354,
+       "123": 0.6771
+      },
+      "mean": 0.4618
+     },
+     "delayed": {
+      "per_seed": {
+       "40001": 0.3281,
+       "7": 0.1406,
+       "123": 0.3281
+      },
+      "mean": 0.2656
+     }
+    },
+    "relation:state.operand": {
+     "local": {
+      "per_seed": {
+       "40001": 0.2253,
+       "7": 0.1643,
+       "123": 0.1105
+      },
+      "mean": 0.1667
+     },
+     "lookup1": {
+      "per_seed": {
+       "40001": 0.9298,
+       "7": 0.9672,
+       "123": 0.9255
+      },
+      "mean": 0.9408
+     },
+     "register": {
+      "per_seed": {
+       "40001": 0.9271,
+       "7": 1.0,
+       "123": 1.0
+      },
+      "mean": 0.9757
+     },
+     "register_lookup": {
+      "per_seed": {
+       "40001": 0.1354,
+       "7": 0.1458,
+       "123": 0.0
+      },
+      "mean": 0.0937
+     },
+     "delayed": {
+      "per_seed": {
+       "40001": 0.1406,
+       "7": 0.1406,
+       "123": 0.0
+      },
+      "mean": 0.0937
+     }
+    }
+   },
+   "retention": {
+    "1": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 1.0,
+      "123": 1.0
+     },
+     "mean": 1.0
+    },
+    "4": {
+     "per_seed": {
+      "40001": 0.96875,
+      "7": 1.0,
+      "123": 1.0
+     },
+     "mean": 0.9896
+    },
+    "16": {
+     "per_seed": {
+      "40001": 0.9375,
+      "7": 1.0,
+      "123": 0.96875
+     },
+     "mean": 0.9688
+    },
+    "64": {
+     "per_seed": {
+      "40001": 0.875,
+      "7": 1.0,
+      "123": 0.96875
+     },
+     "mean": 0.9479
+    },
+    "128": {
+     "per_seed": {
+      "40001": 0.8125,
+      "7": 1.0,
+      "123": 0.9375
+     },
+     "mean": 0.9167
+    }
+   },
+   "timing_variants": {},
+   "state_probe": {},
+   "by_family": {
+    "40001": {
+     "local": {
+      "local": {
+       "accuracy": 0.994,
+       "hops": 0.001
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.9883,
+       "hops": 0.008
+      },
+      "lookup1": {
+       "accuracy": 0.9185,
+       "hops": 1.034
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.9893,
+       "hops": 0.013
+      },
+      "lookup1": {
+       "accuracy": 0.8963,
+       "hops": 1.037
+      },
+      "lookup2": {
+       "accuracy": 0.8333,
+       "hops": 1.897
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 0.8646,
+       "hops": 0.0
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 0.5573,
+       "hops": 0.052
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.3047,
+       "hops": 0.25
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 0.915,
+       "hops": 0.003
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.1113,
+       "hops": 0.008
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.1042,
+       "hops": 0.115
+      }
+     }
+    },
+    "7": {
+     "local": {
+      "local": {
+       "accuracy": 0.9869,
+       "hops": 0.012
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.9748,
+       "hops": 0.02
+      },
+      "lookup1": {
+       "accuracy": 0.9341,
+       "hops": 0.981
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.9686,
+       "hops": 0.048
+      },
+      "lookup1": {
+       "accuracy": 0.968,
+       "hops": 1.0
+      },
+      "lookup2": {
+       "accuracy": 0.8993,
+       "hops": 1.971
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 1.0,
+       "hops": 0.005
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 0.0885,
+       "hops": 0.104
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.1016,
+       "hops": 0.859
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 0.915,
+       "hops": 0.007
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.0996,
+       "hops": 0.008
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.1198,
+       "hops": 0.188
+      }
+     }
+    },
+    "123": {
+     "local": {
+      "local": {
+       "accuracy": 0.999,
+       "hops": 0.0
+      }
+     },
+     "lookup": {
+      "local": {
+       "accuracy": 0.9891,
+       "hops": 0.005
+      },
+      "lookup1": {
+       "accuracy": 0.9189,
+       "hops": 0.954
+      }
+     },
+     "chain": {
+      "local": {
+       "accuracy": 0.9913,
+       "hops": 0.003
+      },
+      "lookup1": {
+       "accuracy": 0.9308,
+       "hops": 0.962
+      },
+      "lookup2": {
+       "accuracy": 0.8684,
+       "hops": 1.798
+      }
+     },
+     "register": {
+      "register": {
+       "accuracy": 0.9375,
+       "hops": 0.0
+      }
+     },
+     "register_lookup": {
+      "register_lookup": {
+       "accuracy": 0.5156,
+       "hops": 0.021
+      }
+     },
+     "delayed": {
+      "delayed": {
+       "accuracy": 0.3047,
+       "hops": 0.016
+      }
+     },
+     "temporal": {
+      "temporal": {
+       "accuracy": 0.9434,
+       "hops": 0.002
+      }
+     },
+     "geometric": {
+      "geometric": {
+       "accuracy": 0.1221,
+       "hops": 0.0
+      }
+     },
+     "register_chain": {
+      "register_chain": {
+       "accuracy": 0.0469,
+       "hops": 0.01
+      }
+     }
+    }
+   },
+   "executed_macs_per_position": {
+    "per_seed": {
+     "40001": 598301,
+     "7": 647266,
+     "123": 587233
+    },
+    "mean": 610933.3333
+   },
+   "frozen_unchanged": true,
+   "recall_mean": {
+    "per_seed": {
+     "40001": 0.5755,
+     "7": 0.3967,
+     "123": 0.5859
+    },
+    "mean": 0.5194
+   }
   }
  },
- "gains_over_controls": {},
- "causal_drops": {},
+ "gains_over_controls": {
+  "credit_fixed_writes": 0.3736,
+  "credit_random_writes": 0.41
+ },
+ "causal_drops": {
+  "register": 0.4418,
+  "relation:state.copy": -0.0321
+ },
  "gates": {
-  "recall_register": "NOT_EXECUTED",
-  "recall_register_lookup": "NOT_EXECUTED",
-  "recall_delayed": "NOT_EXECUTED",
-  "better_than_fixed_and_random": "NOT_EXECUTED",
-  "held_out_retention_64": "NOT_EXECUTED",
-  "held_out_retention_128": "NOT_EXECUTED",
-  "causal_retention": "NOT_EXECUTED",
-  "local_regression": "NOT_EXECUTED",
+  "recall_register": "PASS",
+  "recall_register_lookup": "FAIL",
+  "recall_delayed": "FAIL",
+  "better_than_fixed_and_random": "PASS",
+  "held_out_retention_64": "PASS",
+  "held_out_retention_128": "PASS",
+  "causal_retention": "PASS",
+  "local_regression": "PASS",
   "no_future_information": "NOT_EXECUTED",
   "bounded_state": "NOT_EXECUTED"
  },
@@ -50,5 +3053,5 @@
   "harp": "resident evidence, unchanged",
   "apra": "per position hypothesis only"
  },
- "status": "HOLD"
+ "status": "PARTIAL"
 }
