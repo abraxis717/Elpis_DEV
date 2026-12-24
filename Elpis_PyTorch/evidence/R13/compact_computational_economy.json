@@ -1,0 +1,1529 @@
+{
+ "schema": "elpis-r13-compact-economy/1",
+ "calibration_seed_1": [
+  {
+   "cost": 0.0,
+   "macro": 0.4613,
+   "one_hop": 0.9266,
+   "two_hop": 0.069,
+   "local_hops": 2.0,
+   "hops_per_position": 1.9988,
+   "executed_macs": 1299459
+  },
+  {
+   "cost": 0.005,
+   "macro": 0.4574,
+   "one_hop": 0.9392,
+   "two_hop": 0.0603,
+   "local_hops": 2.0,
+   "hops_per_position": 1.8722,
+   "executed_macs": 1245436
+  },
+  {
+   "cost": 0.01,
+   "macro": 0.44,
+   "one_hop": 0.9013,
+   "two_hop": 0.0517,
+   "local_hops": 1.548828125,
+   "hops_per_position": 1.3892,
+   "executed_macs": 1039392
+  },
+  {
+   "cost": 0.02,
+   "macro": 0.4539,
+   "one_hop": 0.9089,
+   "two_hop": 0.0517,
+   "local_hops": 0.017578125,
+   "hops_per_position": 0.4543,
+   "executed_macs": 640543
+  },
+  {
+   "cost": 0.03,
+   "macro": 0.4653,
+   "one_hop": 0.9241,
+   "two_hop": 0.0431,
+   "local_hops": 0.0,
+   "hops_per_position": 0.3813,
+   "executed_macs": 609389
+  },
+  {
+   "cost": 0.05,
+   "macro": 0.5739,
+   "one_hop": 0.9291,
+   "two_hop": 0.9741,
+   "local_hops": 0.001953125,
+   "hops_per_position": 0.1585,
+   "executed_macs": 514352
+  },
+  {
+   "cost": 0.1,
+   "macro": 0.5411,
+   "one_hop": 0.9519,
+   "two_hop": 0.7672,
+   "local_hops": 0.01171875,
+   "hops_per_position": 0.108,
+   "executed_macs": 492780
+  }
+ ],
+ "selected_cost": 0.05,
+ "selected_label": "compact_cost_0.05",
+ "arms": {
+  "compact cost 0": {
+   "label": "dense_small",
+   "seeds": 3,
+   "macro": {
+    "per_seed": {
+     "40001": 0.432,
+     "7": 0.4267,
+     "123": 0.4237
+    },
+    "mean": 0.4275
+   },
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.1719,
+      "7": 0.0703,
+      "123": 0.125
+     },
+     "mean": 0.1224
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.1084,
+      "7": 0.1035,
+      "123": 0.1299
+     },
+     "mean": 0.1139
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.9679,
+      "7": 0.9789,
+      "123": 0.9433
+     },
+     "mean": 0.9634
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.8967,
+      "7": 0.9243,
+      "123": 0.9357
+     },
+     "mean": 0.9189
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.0714,
+      "7": 0.0647,
+      "123": 0.0702
+     },
+     "mean": 0.0688
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.151,
+      "7": 0.1146,
+      "123": 0.151
+     },
+     "mean": 0.1389
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.0573,
+      "7": 0.0833,
+      "123": 0.1458
+     },
+     "mean": 0.0955
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 0.0885,
+      "7": 0.1615,
+      "123": 0.0365
+     },
+     "mean": 0.0955
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 0.9961,
+      "123": 0.998
+     },
+     "mean": 0.998
+    }
+   },
+   "ce_macro": {
+    "per_seed": {
+     "40001": 4.5032,
+     "7": 4.4903,
+     "123": 4.5379
+    },
+    "mean": 4.5105
+   },
+   "local_hops": {
+    "per_seed": {
+     "40001": 2.0,
+     "7": 2.0,
+     "123": 2.0
+    },
+    "mean": 2.0
+   },
+   "hops_per_position": {
+    "per_seed": {
+     "40001": 1.9998,
+     "7": 1.9995,
+     "123": 1.9985
+    },
+    "mean": 1.9993
+   },
+   "necessary_operation_recall": {
+    "per_seed": {
+     "40001": 1.0,
+     "7": 1.0,
+     "123": 1.0
+    },
+    "mean": 1.0
+   },
+   "unnecessary_operation_rate": {
+    "per_seed": {
+     "40001": 0.9827,
+     "7": 0.9812,
+     "123": 0.9835
+    },
+    "mean": 0.9825
+   },
+   "destination_accuracy": {
+    "per_seed": {
+     "40001": 0.0173,
+     "7": 0.0188,
+     "123": 0.0165
+    },
+    "mean": 0.0175
+   },
+   "executed_macs_per_position": {
+    "per_seed": {
+     "40001": 1299875,
+     "7": 1299737,
+     "123": 1299320
+    },
+    "mean": 1299644.0
+   },
+   "trainable_parameters": 250185,
+   "frozen_unchanged": true
+  },
+  "compact cost 0.03": {
+   "label": "compact_cost_0.03",
+   "seeds": 3,
+   "macro": {
+    "per_seed": {
+     "40001": 0.5206,
+     "7": 0.5339,
+     "123": 0.503
+    },
+    "mean": 0.5192
+   },
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.1016,
+      "7": 0.0859,
+      "123": 0.0703
+     },
+     "mean": 0.0859
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.1104,
+      "7": 0.1045,
+      "123": 0.1387
+     },
+     "mean": 0.1179
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.9935,
+      "7": 0.9794,
+      "123": 0.9045
+     },
+     "mean": 0.9591
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.8804,
+      "7": 0.8512,
+      "123": 0.8997
+     },
+     "mean": 0.8771
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.8651,
+      "7": 0.9137,
+      "123": 0.7544
+     },
+     "mean": 0.8444
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.1406,
+      "7": 0.1771,
+      "123": 0.2448
+     },
+     "mean": 0.1875
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.1094,
+      "7": 0.2188,
+      "123": 0.1198
+     },
+     "mean": 0.1493
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 0.0729,
+      "7": 0.1615,
+      "123": 0.0208
+     },
+     "mean": 0.0851
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 0.998,
+      "123": 0.9912
+     },
+     "mean": 0.9964
+    }
+   },
+   "ce_macro": {
+    "per_seed": {
+     "40001": 4.3617,
+     "7": 4.333,
+     "123": 4.4256
+    },
+    "mean": 4.3734
+   },
+   "local_hops": {
+    "per_seed": {
+     "40001": 0.001953125,
+     "7": 0.0009765625,
+     "123": 0.0029296875
+    },
+    "mean": 0.002
+   },
+   "hops_per_position": {
+    "per_seed": {
+     "40001": 0.2904,
+     "7": 0.302,
+     "123": 0.1546
+    },
+    "mean": 0.249
+   },
+   "necessary_operation_recall": {
+    "per_seed": {
+     "40001": 0.9972,
+     "7": 0.997,
+     "123": 0.9965
+    },
+    "mean": 0.9969
+   },
+   "unnecessary_operation_rate": {
+    "per_seed": {
+     "40001": 0.1725,
+     "7": 0.1552,
+     "123": 0.0674
+    },
+    "mean": 0.1317
+   },
+   "destination_accuracy": {
+    "per_seed": {
+     "40001": 0.8247,
+     "7": 0.8418,
+     "123": 0.9291
+    },
+    "mean": 0.8652
+   },
+   "executed_macs_per_position": {
+    "per_seed": {
+     "40001": 570596,
+     "7": 575550,
+     "123": 512686
+    },
+    "mean": 552944.0
+   },
+   "trainable_parameters": 250185,
+   "frozen_unchanged": true
+  },
+  "dense cost 0": {
+   "label": "dense",
+   "seeds": 3,
+   "macro": {
+    "per_seed": {
+     "40001": 0.4297,
+     "7": 0.4222,
+     "123": 0.4309
+    },
+    "mean": 0.4276
+   },
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.0938,
+      "7": 0.0625,
+      "123": 0.1172
+     },
+     "mean": 0.0912
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.1094,
+      "7": 0.0986,
+      "123": 0.124
+     },
+     "mean": 0.1107
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.9735,
+      "7": 0.9833,
+      "123": 0.9901
+     },
+     "mean": 0.9823
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.9185,
+      "7": 0.9243,
+      "123": 0.9203
+     },
+     "mean": 0.921
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.0714,
+      "7": 0.0719,
+      "123": 0.0526
+     },
+     "mean": 0.0653
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.1875,
+      "7": 0.1406,
+      "123": 0.1979
+     },
+     "mean": 0.1753
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.0833,
+      "7": 0.0781,
+      "123": 0.125
+     },
+     "mean": 0.0955
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 0.0833,
+      "7": 0.099,
+      "123": 0.0469
+     },
+     "mean": 0.0764
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 0.9971,
+      "123": 0.998
+     },
+     "mean": 0.9984
+    }
+   },
+   "ce_macro": {
+    "per_seed": {
+     "40001": 4.4605,
+     "7": 4.4608,
+     "123": 4.5129
+    },
+    "mean": 4.4781
+   },
+   "local_hops": {
+    "per_seed": {
+     "40001": 2.0,
+     "7": 2.0,
+     "123": 2.0
+    },
+    "mean": 2.0
+   },
+   "hops_per_position": {
+    "per_seed": {
+     "40001": 1.9991,
+     "7": 1.9987,
+     "123": 1.9983
+    },
+    "mean": 1.9987
+   },
+   "necessary_operation_recall": {
+    "per_seed": {
+     "40001": 1.0,
+     "7": 1.0,
+     "123": 1.0
+    },
+    "mean": 1.0
+   },
+   "unnecessary_operation_rate": {
+    "per_seed": {
+     "40001": 0.9826,
+     "7": 0.9814,
+     "123": 0.9842
+    },
+    "mean": 0.9827
+   },
+   "destination_accuracy": {
+    "per_seed": {
+     "40001": 0.0174,
+     "7": 0.0186,
+     "123": 0.0158
+    },
+    "mean": 0.0173
+   },
+   "executed_macs_per_position": {
+    "per_seed": {
+     "40001": 1520728,
+     "7": 1520516,
+     "123": 1520305
+    },
+    "mean": 1520516.3333
+   },
+   "trainable_parameters": 336201,
+   "frozen_unchanged": true
+  },
+  "dense cost 0.03": {
+   "label": "cost_0.03",
+   "seeds": 3,
+   "macro": {
+    "per_seed": {
+     "40001": 0.5097,
+     "7": 0.5119,
+     "123": 0.5289
+    },
+    "mean": 0.5168
+   },
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.1719,
+      "7": 0.0625,
+      "123": 0.0703
+     },
+     "mean": 0.1016
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.1094,
+      "7": 0.0986,
+      "123": 0.126
+     },
+     "mean": 0.1113
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.9209,
+      "7": 0.9799,
+      "123": 0.9745
+     },
+     "mean": 0.9584
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.875,
+      "7": 0.9138,
+      "123": 0.9357
+     },
+     "mean": 0.9082
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.7222,
+      "7": 0.7914,
+      "123": 0.8684
+     },
+     "mean": 0.794
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.1875,
+      "7": 0.1406,
+      "123": 0.2396
+     },
+     "mean": 0.1892
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.0885,
+      "7": 0.1354,
+      "123": 0.099
+     },
+     "mean": 0.1076
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 0.0938,
+      "7": 0.1094,
+      "123": 0.0208
+     },
+     "mean": 0.0747
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 0.9971,
+      "7": 0.999,
+      "123": 0.9961
+     },
+     "mean": 0.9974
+    }
+   },
+   "ce_macro": {
+    "per_seed": {
+     "40001": 4.3659,
+     "7": 4.3316,
+     "123": 4.355
+    },
+    "mean": 4.3508
+   },
+   "local_hops": {
+    "per_seed": {
+     "40001": 0.0087890625,
+     "7": 0.0107421875,
+     "123": 0.0302734375
+    },
+    "mean": 0.0166
+   },
+   "hops_per_position": {
+    "per_seed": {
+     "40001": 0.2141,
+     "7": 0.2807,
+     "123": 0.1873
+    },
+    "mean": 0.2274
+   },
+   "necessary_operation_recall": {
+    "per_seed": {
+     "40001": 0.9939,
+     "7": 0.9953,
+     "123": 0.9974
+    },
+    "mean": 0.9955
+   },
+   "unnecessary_operation_rate": {
+    "per_seed": {
+     "40001": 0.1075,
+     "7": 0.1556,
+     "123": 0.0908
+    },
+    "mean": 0.118
+   },
+   "destination_accuracy": {
+    "per_seed": {
+     "40001": 0.8864,
+     "7": 0.8397,
+     "123": 0.9066
+    },
+    "mean": 0.8776
+   },
+   "executed_macs_per_position": {
+    "per_seed": {
+     "40001": 649511,
+     "7": 682027,
+     "123": 636430
+    },
+    "mean": 655989.3333
+   },
+   "trainable_parameters": 336201,
+   "frozen_unchanged": true
+  },
+  "fixed direct": {
+   "label": "compact_fixed_direct",
+   "seeds": 3,
+   "macro": {
+    "per_seed": {
+     "40001": 0.3149,
+     "7": 0.3019,
+     "123": 0.3075
+    },
+    "mean": 0.3081
+   },
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.1016,
+      "7": 0.0625,
+      "123": 0.0312
+     },
+     "mean": 0.0651
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.127,
+      "7": 0.1152,
+      "123": 0.1221
+     },
+     "mean": 0.1214
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.9084,
+      "7": 0.89,
+      "123": 0.9943
+     },
+     "mean": 0.9309
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.0788,
+      "7": 0.0548,
+      "123": 0.0668
+     },
+     "mean": 0.0668
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.0794,
+      "7": 0.0719,
+      "123": 0.0526
+     },
+     "mean": 0.068
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.1562,
+      "7": 0.0938,
+      "123": 0.1823
+     },
+     "mean": 0.1441
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.0469,
+      "7": 0.0885,
+      "123": 0.0729
+     },
+     "mean": 0.0694
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 0.0677,
+      "7": 0.1302,
+      "123": 0.0104
+     },
+     "mean": 0.0694
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 0.9971,
+      "123": 1.0
+     },
+     "mean": 0.999
+    }
+   },
+   "ce_macro": {
+    "per_seed": {
+     "40001": 4.6854,
+     "7": 4.6717,
+     "123": 4.7058
+    },
+    "mean": 4.6876
+   },
+   "local_hops": {
+    "per_seed": {
+     "40001": 0.0,
+     "7": 0.0,
+     "123": 0.0
+    },
+    "mean": 0.0
+   },
+   "hops_per_position": {
+    "per_seed": {
+     "40001": 0.0,
+     "7": 0.0,
+     "123": 0.0
+    },
+    "mean": 0.0
+   },
+   "necessary_operation_recall": {
+    "per_seed": {
+     "40001": 0.936,
+     "7": 0.9329,
+     "123": 0.935
+    },
+    "mean": 0.9346
+   },
+   "unnecessary_operation_rate": {
+    "per_seed": {
+     "40001": 0.0,
+     "7": 0.0,
+     "123": 0.0
+    },
+    "mean": 0.0
+   },
+   "destination_accuracy": {
+    "per_seed": {
+     "40001": 0.936,
+     "7": 0.9329,
+     "123": 0.935
+    },
+    "mean": 0.9346
+   },
+   "executed_macs_per_position": {
+    "per_seed": {
+     "40001": 446720,
+     "7": 446720,
+     "123": 446720
+    },
+    "mean": 446720.0
+   },
+   "trainable_parameters": 250185,
+   "frozen_unchanged": true
+  },
+  "fixed one hop": {
+   "label": "compact_fixed_one",
+   "seeds": 3,
+   "macro": {
+    "per_seed": {
+     "40001": 0.4263,
+     "7": 0.4224,
+     "123": 0.4142
+    },
+    "mean": 0.421
+   },
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.1172,
+      "7": 0.0703,
+      "123": 0.0625
+     },
+     "mean": 0.0833
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.1094,
+      "7": 0.1006,
+      "123": 0.126
+     },
+     "mean": 0.112
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.9544,
+      "7": 0.9885,
+      "123": 0.9513
+     },
+     "mean": 0.9647
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.9212,
+      "7": 0.9034,
+      "123": 0.9203
+     },
+     "mean": 0.915
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.0635,
+      "7": 0.0576,
+      "123": 0.0439
+     },
+     "mean": 0.055
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.1458,
+      "7": 0.151,
+      "123": 0.2083
+     },
+     "mean": 0.1684
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.099,
+      "7": 0.1146,
+      "123": 0.0885
+     },
+     "mean": 0.1007
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 0.099,
+      "7": 0.1094,
+      "123": 0.0156
+     },
+     "mean": 0.0747
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 0.998,
+      "123": 0.9854
+     },
+     "mean": 0.9945
+    }
+   },
+   "ce_macro": {
+    "per_seed": {
+     "40001": 4.5109,
+     "7": 4.4833,
+     "123": 4.5491
+    },
+    "mean": 4.5144
+   },
+   "local_hops": {
+    "per_seed": {
+     "40001": 1.0,
+     "7": 1.0,
+     "123": 1.0
+    },
+    "mean": 1.0
+   },
+   "hops_per_position": {
+    "per_seed": {
+     "40001": 1.0,
+     "7": 1.0,
+     "123": 1.0
+    },
+    "mean": 1.0
+   },
+   "necessary_operation_recall": {
+    "per_seed": {
+     "40001": 0.9829,
+     "7": 0.9814,
+     "123": 0.9842
+    },
+    "mean": 0.9828
+   },
+   "unnecessary_operation_rate": {
+    "per_seed": {
+     "40001": 0.936,
+     "7": 0.9329,
+     "123": 0.935
+    },
+    "mean": 0.9346
+   },
+   "destination_accuracy": {
+    "per_seed": {
+     "40001": 0.0469,
+     "7": 0.0485,
+     "123": 0.0492
+    },
+    "mean": 0.0482
+   },
+   "executed_macs_per_position": {
+    "per_seed": {
+     "40001": 873344,
+     "7": 873344,
+     "123": 873344
+    },
+    "mean": 873344.0
+   },
+   "trainable_parameters": 250185,
+   "frozen_unchanged": true
+  },
+  "fixed two hops": {
+   "label": "compact_fixed_two",
+   "seeds": 3,
+   "macro": {
+    "per_seed": {
+     "40001": 0.4343,
+     "7": 0.411,
+     "123": 0.4265
+    },
+    "mean": 0.4239
+   },
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.1797,
+      "7": 0.0703,
+      "123": 0.0781
+     },
+     "mean": 0.1094
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.0781,
+      "7": 0.1113,
+      "123": 0.126
+     },
+     "mean": 0.1051
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.9088,
+      "7": 0.8799,
+      "123": 0.9858
+     },
+     "mean": 0.9248
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.913,
+      "7": 0.893,
+      "123": 0.9383
+     },
+     "mean": 0.9148
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.119,
+      "7": 0.0791,
+      "123": 0.0526
+     },
+     "mean": 0.0836
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.1771,
+      "7": 0.1458,
+      "123": 0.1979
+     },
+     "mean": 0.1736
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.099,
+      "7": 0.0833,
+      "123": 0.1042
+     },
+     "mean": 0.0955
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 0.099,
+      "7": 0.1146,
+      "123": 0.0365
+     },
+     "mean": 0.0834
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 0.9941,
+      "123": 0.9971
+     },
+     "mean": 0.9971
+    }
+   },
+   "ce_macro": {
+    "per_seed": {
+     "40001": 4.483,
+     "7": 4.506,
+     "123": 4.5283
+    },
+    "mean": 4.5058
+   },
+   "local_hops": {
+    "per_seed": {
+     "40001": 2.0,
+     "7": 2.0,
+     "123": 2.0
+    },
+    "mean": 2.0
+   },
+   "hops_per_position": {
+    "per_seed": {
+     "40001": 2.0,
+     "7": 2.0,
+     "123": 2.0
+    },
+    "mean": 2.0
+   },
+   "necessary_operation_recall": {
+    "per_seed": {
+     "40001": 1.0,
+     "7": 1.0,
+     "123": 1.0
+    },
+    "mean": 1.0
+   },
+   "unnecessary_operation_rate": {
+    "per_seed": {
+     "40001": 0.9829,
+     "7": 0.9814,
+     "123": 0.9842
+    },
+    "mean": 0.9828
+   },
+   "destination_accuracy": {
+    "per_seed": {
+     "40001": 0.0171,
+     "7": 0.0186,
+     "123": 0.0158
+    },
+    "mean": 0.0172
+   },
+   "executed_macs_per_position": {
+    "per_seed": {
+     "40001": 1299968,
+     "7": 1299968,
+     "123": 1299968
+    },
+    "mean": 1299968.0
+   },
+   "trainable_parameters": 250185,
+   "frozen_unchanged": true
+  },
+  "random routing": {
+   "label": "compact_random_routes",
+   "seeds": 3,
+   "macro": {
+    "per_seed": {
+     "40001": 0.3097,
+     "7": 0.292,
+     "123": 0.2982
+    },
+    "mean": 0.3
+   },
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.0781,
+      "7": 0.0625,
+      "123": 0.0469
+     },
+     "mean": 0.0625
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.1279,
+      "7": 0.1367,
+      "123": 0.1641
+     },
+     "mean": 0.1429
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.8786,
+      "7": 0.7928,
+      "123": 0.7934
+     },
+     "mean": 0.8216
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.087,
+      "7": 0.0548,
+      "123": 0.1183
+     },
+     "mean": 0.0867
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.0952,
+      "7": 0.0863,
+      "123": 0.0614
+     },
+     "mean": 0.081
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.1406,
+      "7": 0.0938,
+      "123": 0.1927
+     },
+     "mean": 0.1424
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.0625,
+      "7": 0.0938,
+      "123": 0.0885
+     },
+     "mean": 0.0816
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 0.0729,
+      "7": 0.1198,
+      "123": 0.0156
+     },
+     "mean": 0.0694
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 0.9971,
+      "7": 0.9893,
+      "123": 0.9932
+     },
+     "mean": 0.9932
+    }
+   },
+   "ce_macro": {
+    "per_seed": {
+     "40001": 4.6791,
+     "7": 4.6903,
+     "123": 4.723
+    },
+    "mean": 4.6975
+   },
+   "local_hops": {
+    "per_seed": {
+     "40001": 0.3857421875,
+     "7": 0.3720703125,
+     "123": 0.3857421875
+    },
+    "mean": 0.3812
+   },
+   "hops_per_position": {
+    "per_seed": {
+     "40001": 0.3857,
+     "7": 0.3721,
+     "123": 0.3857
+    },
+    "mean": 0.3812
+   },
+   "necessary_operation_recall": {
+    "per_seed": {
+     "40001": 0.9495,
+     "7": 0.9465,
+     "123": 0.9512
+    },
+    "mean": 0.9491
+   },
+   "unnecessary_operation_rate": {
+    "per_seed": {
+     "40001": 0.2479,
+     "7": 0.2357,
+     "123": 0.2456
+    },
+    "mean": 0.2431
+   },
+   "destination_accuracy": {
+    "per_seed": {
+     "40001": 0.7016,
+     "7": 0.7108,
+     "123": 0.7056
+    },
+    "mean": 0.706
+   },
+   "executed_macs_per_position": {
+    "per_seed": {
+     "40001": 611287,
+     "7": 605454,
+     "123": 611287
+    },
+    "mean": 609342.6667
+   },
+   "trainable_parameters": 250185,
+   "frozen_unchanged": true
+  },
+  "oracle routing (diagnostic)": {
+   "label": "compact_oracle_routes",
+   "seeds": 3,
+   "macro": {
+    "per_seed": {
+     "40001": 0.8098,
+     "7": 0.8332,
+     "123": 0.8475
+    },
+    "mean": 0.8302
+   },
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.8125,
+      "7": 0.875,
+      "123": 0.9062
+     },
+     "mean": 0.8646
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.1182,
+      "7": 0.1475,
+      "123": 0.1787
+     },
+     "mean": 0.1481
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.8535,
+      "7": 0.7641,
+      "123": 0.7499
+     },
+     "mean": 0.7892
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.9592,
+      "7": 0.953,
+      "123": 0.9794
+     },
+     "mean": 0.9639
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.7381,
+      "7": 0.9712,
+      "123": 0.9737
+     },
+     "mean": 0.8943
+    },
+    "register": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 1.0,
+      "123": 1.0
+     },
+     "mean": 1.0
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.8125,
+      "7": 0.9479,
+      "123": 1.0
+     },
+     "mean": 0.9201
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 0.9688,
+      "123": 1.0
+     },
+     "mean": 0.9896
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 0.9971,
+      "7": 0.9863,
+      "123": 0.9922
+     },
+     "mean": 0.9919
+    }
+   },
+   "ce_macro": {
+    "per_seed": {
+     "40001": 3.8567,
+     "7": 3.7778,
+     "123": 3.7745
+    },
+    "mean": 3.803
+   },
+   "local_hops": {
+    "per_seed": {
+     "40001": 0.0,
+     "7": 0.0,
+     "123": 0.0
+    },
+    "mean": 0.0
+   },
+   "hops_per_position": {
+    "per_seed": {
+     "40001": 0.0812,
+     "7": 0.0856,
+     "123": 0.0808
+    },
+    "mean": 0.0825
+   },
+   "necessary_operation_recall": {
+    "per_seed": {
+     "40001": 1.0,
+     "7": 1.0,
+     "123": 1.0
+    },
+    "mean": 1.0
+   },
+   "unnecessary_operation_rate": {
+    "per_seed": {
+     "40001": 0.0,
+     "7": 0.0,
+     "123": 0.0
+    },
+    "mean": 0.0
+   },
+   "destination_accuracy": {
+    "per_seed": {
+     "40001": 1.0,
+     "7": 1.0,
+     "123": 1.0
+    },
+    "mean": 1.0
+   },
+   "executed_macs_per_position": {
+    "per_seed": {
+     "40001": 481346,
+     "7": 483244,
+     "123": 481207
+    },
+    "mean": 481932.3333
+   },
+   "trainable_parameters": 250185,
+   "frozen_unchanged": true
+  },
+  "compact selected cost": {
+   "label": "compact_cost_0.05",
+   "seeds": 3,
+   "macro": {
+    "per_seed": {
+     "40001": 0.522,
+     "7": 0.4945,
+     "123": 0.5293
+    },
+    "mean": 0.5153
+   },
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.0781,
+      "7": 0.0547,
+      "123": 0.0938
+     },
+     "mean": 0.0755
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.1104,
+      "7": 0.0986,
+      "123": 0.126
+     },
+     "mean": 0.1117
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.9907,
+      "7": 0.9742,
+      "123": 0.9816
+     },
+     "mean": 0.9822
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.9348,
+      "7": 0.8695,
+      "123": 0.9023
+     },
+     "mean": 0.9022
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.7857,
+      "7": 0.6763,
+      "123": 0.9035
+     },
+     "mean": 0.7885
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.1823,
+      "7": 0.1458,
+      "123": 0.2031
+     },
+     "mean": 0.1771
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.099,
+      "7": 0.099,
+      "123": 0.099
+     },
+     "mean": 0.099
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 0.0938,
+      "7": 0.1406,
+      "123": 0.026
+     },
+     "mean": 0.0868
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 0.9961,
+      "123": 0.998
+     },
+     "mean": 0.998
+    }
+   },
+   "ce_macro": {
+    "per_seed": {
+     "40001": 4.3588,
+     "7": 4.3948,
+     "123": 4.3614
+    },
+    "mean": 4.3717
+   },
+   "local_hops": {
+    "per_seed": {
+     "40001": 0.002,
+     "7": 0.0039,
+     "123": 0.0303
+    },
+    "mean": 0.0121
+   },
+   "hops_per_position": {
+    "per_seed": {
+     "40001": 0.2247,
+     "7": 0.1862,
+     "123": 0.1886
+    },
+    "mean": 0.1998
+   },
+   "necessary_operation_recall": {
+    "per_seed": {
+     "40001": 0.995,
+     "7": 0.9929,
+     "123": 0.9975
+    },
+    "mean": 0.9951
+   },
+   "unnecessary_operation_rate": {
+    "per_seed": {
+     "40001": 0.1321,
+     "7": 0.0881,
+     "123": 0.0988
+    },
+    "mean": 0.1063
+   },
+   "destination_accuracy": {
+    "per_seed": {
+     "40001": 0.863,
+     "7": 0.9048,
+     "123": 0.8987
+    },
+    "mean": 0.8888
+   },
+   "executed_macs_per_position": {
+    "per_seed": {
+     "40001": 542590,
+     "7": 526156,
+     "123": 527175
+    },
+    "mean": 531973.6667
+   },
+   "trainable_parameters": 250185,
+   "frozen_unchanged": true
+  }
+ },
+ "mac_reduction": 0.5907,
+ "gates": {
+  "one_hop_preserved": "PASS",
+  "two_hop_every_seed": "FAIL",
+  "local_hops": "PASS",
+  "executed_mac_reduction": "PASS",
+  "no_utilization_regression": "PASS"
+ },
+ "cost_components": {
+  "retrieval_hop_cost": 0.05,
+  "publication_cost": 0.0,
+  "refinement_cost": "included in the hop cost (one refinement per retrieval)",
+  "stimulation_cost": 0.0,
+  "complete_executed_computation": "executed_macs_per_position"
+ },
+ "serving_latency": null,
+ "status": "PARTIAL"
+}

@@ -1,0 +1,408 @@
+{
+ "schema": "elpis-r13-reference-reproduction/1",
+ "r12_code_commit": "fe770884442f8413d845a5699c556172ac77f73f",
+ "host_note": "the R13 host is not the R12 host (a container restart moved to a slower Xeon), so float32 rounding may differ; historical R12 numbers are not replaced",
+ "training": {
+  "dense_small": {
+   "what": "compact dense training (R12 C_small)",
+   "seeds": {
+    "40001": {
+     "accuracy": {
+      "local": 0.9679,
+      "lookup1": 0.8967,
+      "lookup2": 0.0714,
+      "register": 0.151,
+      "register_lookup": 0.0885,
+      "delayed": 0.1719,
+      "temporal": 1.0,
+      "geometric": 0.1084,
+      "register_chain": 0.0573
+     },
+     "delta_from_r12": {
+      "local": 0.0,
+      "lookup1": 0.0,
+      "lookup2": 0.0,
+      "register": 0.0,
+      "register_lookup": 0.0,
+      "delayed": 0.0,
+      "temporal": 0.0,
+      "geometric": 0.0,
+      "register_chain": 0.0
+     },
+     "largest_absolute_delta": 0.0,
+     "frozen_unchanged": true,
+     "frozen_digest_equals_r12": true
+    },
+    "7": {
+     "accuracy": {
+      "local": 0.9789,
+      "lookup1": 0.9243,
+      "lookup2": 0.0647,
+      "register": 0.1146,
+      "register_lookup": 0.1615,
+      "delayed": 0.0703,
+      "temporal": 0.9961,
+      "geometric": 0.1035,
+      "register_chain": 0.0833
+     },
+     "delta_from_r12": {
+      "local": 0.0,
+      "lookup1": 0.0,
+      "lookup2": 0.0,
+      "register": 0.0,
+      "register_lookup": 0.0,
+      "delayed": 0.0,
+      "temporal": 0.0,
+      "geometric": 0.0,
+      "register_chain": 0.0
+     },
+     "largest_absolute_delta": 0.0,
+     "frozen_unchanged": true,
+     "frozen_digest_equals_r12": true
+    },
+    "123": {
+     "accuracy": {
+      "local": 0.9433,
+      "lookup1": 0.9357,
+      "lookup2": 0.0702,
+      "register": 0.151,
+      "register_lookup": 0.0365,
+      "delayed": 0.125,
+      "temporal": 0.998,
+      "geometric": 0.1299,
+      "register_chain": 0.1458
+     },
+     "delta_from_r12": {
+      "local": 0.0,
+      "lookup1": 0.0,
+      "lookup2": 0.0,
+      "register": 0.0,
+      "register_lookup": 0.0,
+      "delayed": 0.0,
+      "temporal": 0.0,
+      "geometric": 0.0,
+      "register_chain": 0.0
+     },
+     "largest_absolute_delta": 0.0,
+     "frozen_unchanged": true,
+     "frozen_digest_equals_r12": true
+    }
+   }
+  },
+  "dense": {
+   "what": "larger dense (R12 C)",
+   "seeds": {
+    "40001": {
+     "accuracy": {
+      "local": 0.9735,
+      "lookup1": 0.9185,
+      "lookup2": 0.0714,
+      "register": 0.1875,
+      "register_lookup": 0.0833,
+      "delayed": 0.0938,
+      "temporal": 1.0,
+      "geometric": 0.1094,
+      "register_chain": 0.0833
+     },
+     "delta_from_r12": {
+      "local": 0.0,
+      "lookup1": 0.0,
+      "lookup2": 0.0,
+      "register": 0.0,
+      "register_lookup": 0.0,
+      "delayed": 0.0,
+      "temporal": 0.0,
+      "geometric": 0.0,
+      "register_chain": 0.0
+     },
+     "largest_absolute_delta": 0.0,
+     "frozen_unchanged": true,
+     "frozen_digest_equals_r12": true
+    },
+    "7": {
+     "accuracy": {
+      "local": 0.9833,
+      "lookup1": 0.9243,
+      "lookup2": 0.0719,
+      "register": 0.1406,
+      "register_lookup": 0.099,
+      "delayed": 0.0625,
+      "temporal": 0.9971,
+      "geometric": 0.0986,
+      "register_chain": 0.0781
+     },
+     "delta_from_r12": {
+      "local": 0.0,
+      "lookup1": 0.0,
+      "lookup2": 0.0,
+      "register": 0.0,
+      "register_lookup": 0.0,
+      "delayed": 0.0,
+      "temporal": 0.0,
+      "geometric": 0.0,
+      "register_chain": 0.0
+     },
+     "largest_absolute_delta": 0.0,
+     "frozen_unchanged": true,
+     "frozen_digest_equals_r12": true
+    },
+    "123": {
+     "accuracy": {
+      "local": 0.9901,
+      "lookup1": 0.9203,
+      "lookup2": 0.0526,
+      "register": 0.1979,
+      "register_lookup": 0.0469,
+      "delayed": 0.1172,
+      "temporal": 0.998,
+      "geometric": 0.124,
+      "register_chain": 0.125
+     },
+     "delta_from_r12": {
+      "local": 0.0,
+      "lookup1": 0.0,
+      "lookup2": 0.0,
+      "register": 0.0,
+      "register_lookup": 0.0,
+      "delayed": 0.0,
+      "temporal": 0.0,
+      "geometric": 0.0,
+      "register_chain": 0.0
+     },
+     "largest_absolute_delta": 0.0,
+     "frozen_unchanged": true,
+     "frozen_digest_equals_r12": true
+    }
+   }
+  },
+  "cost_0.03": {
+   "what": "computational economy (hop cost 0.03)",
+   "seeds": {
+    "40001": {
+     "accuracy": {
+      "local": 0.9209,
+      "lookup1": 0.875,
+      "lookup2": 0.7222,
+      "register": 0.1875,
+      "register_lookup": 0.0938,
+      "delayed": 0.1719,
+      "temporal": 0.9971,
+      "geometric": 0.1094,
+      "register_chain": 0.0885
+     },
+     "delta_from_r12": {
+      "local": 0.0,
+      "lookup1": 0.0,
+      "lookup2": 0.0,
+      "register": 0.0,
+      "register_lookup": 0.0,
+      "delayed": 0.0,
+      "temporal": 0.0,
+      "geometric": 0.0,
+      "register_chain": 0.0
+     },
+     "largest_absolute_delta": 0.0,
+     "frozen_unchanged": true,
+     "frozen_digest_equals_r12": true
+    },
+    "7": {
+     "accuracy": {
+      "local": 0.9799,
+      "lookup1": 0.9138,
+      "lookup2": 0.7914,
+      "register": 0.1406,
+      "register_lookup": 0.1094,
+      "delayed": 0.0625,
+      "temporal": 0.999,
+      "geometric": 0.0986,
+      "register_chain": 0.1354
+     },
+     "delta_from_r12": {
+      "local": 0.0,
+      "lookup1": 0.0,
+      "lookup2": 0.0,
+      "register": 0.0,
+      "register_lookup": 0.0,
+      "delayed": 0.0,
+      "temporal": 0.0,
+      "geometric": 0.0,
+      "register_chain": 0.0
+     },
+     "largest_absolute_delta": 0.0,
+     "frozen_unchanged": true,
+     "frozen_digest_equals_r12": true
+    },
+    "123": {
+     "accuracy": {
+      "local": 0.9745,
+      "lookup1": 0.9357,
+      "lookup2": 0.8684,
+      "register": 0.2396,
+      "register_lookup": 0.0208,
+      "delayed": 0.0703,
+      "temporal": 0.9961,
+      "geometric": 0.126,
+      "register_chain": 0.099
+     },
+     "delta_from_r12": {
+      "local": 0.0,
+      "lookup1": 0.0,
+      "lookup2": 0.0,
+      "register": 0.0,
+      "register_lookup": 0.0,
+      "delayed": 0.0,
+      "temporal": 0.0,
+      "geometric": 0.0,
+      "register_chain": 0.0
+     },
+     "largest_absolute_delta": 0.0,
+     "frozen_unchanged": true,
+     "frozen_digest_equals_r12": true
+    }
+   }
+  },
+  "stimulation": {
+   "what": "ERSA stimulation",
+   "seeds": {
+    "40001": {
+     "accuracy": {
+      "local": 0.9995,
+      "lookup1": 0.8967,
+      "lookup2": 0.0397,
+      "register": 0.9948,
+      "register_lookup": 0.1094,
+      "delayed": 0.1094,
+      "temporal": 0.0879,
+      "geometric": 0.0947,
+      "register_chain": 0.1719
+     },
+     "delta_from_r12": {
+      "local": 0.0,
+      "lookup1": 0.0,
+      "lookup2": 0.0,
+      "register": 0.0,
+      "register_lookup": 0.0,
+      "delayed": 0.0,
+      "temporal": 0.0,
+      "geometric": 0.0,
+      "register_chain": 0.0
+     },
+     "largest_absolute_delta": 0.0,
+     "frozen_unchanged": true,
+     "frozen_digest_equals_r12": true
+    },
+    "7": {
+     "accuracy": {
+      "local": 0.9947,
+      "lookup1": 0.9452,
+      "lookup2": 0.0504,
+      "register": 1.0,
+      "register_lookup": 0.0729,
+      "delayed": 0.2266,
+      "temporal": 0.0967,
+      "geometric": 0.0879,
+      "register_chain": 0.1406
+     },
+     "delta_from_r12": {
+      "local": 0.0,
+      "lookup1": 0.0,
+      "lookup2": 0.0,
+      "register": 0.0,
+      "register_lookup": 0.0,
+      "delayed": 0.0,
+      "temporal": 0.0,
+      "geometric": 0.0,
+      "register_chain": 0.0
+     },
+     "largest_absolute_delta": 0.0,
+     "frozen_unchanged": true,
+     "frozen_digest_equals_r12": true
+    },
+    "123": {
+     "accuracy": {
+      "local": 0.9891,
+      "lookup1": 0.964,
+      "lookup2": 0.0614,
+      "register": 1.0,
+      "register_lookup": 0.151,
+      "delayed": 0.9922,
+      "temporal": 0.0986,
+      "geometric": 0.1084,
+      "register_chain": 0.0885
+     },
+     "delta_from_r12": {
+      "local": 0.0,
+      "lookup1": 0.0,
+      "lookup2": 0.0,
+      "register": 0.0,
+      "register_lookup": 0.0,
+      "delayed": 0.0,
+      "temporal": 0.0,
+      "geometric": 0.0,
+      "register_chain": 0.0
+     },
+     "largest_absolute_delta": 0.0,
+     "frozen_unchanged": true,
+     "frozen_digest_equals_r12": true
+    }
+   }
+  }
+ },
+ "discrepancies": [],
+ "mechanical": {
+  "q12_training": {
+   "what": "frozen parameter integrity and resume",
+   "result": "PASS",
+   "checks": "17/17",
+   "commit": "9511e298901f1cc3ab4dfbcbdcb1106add643fc9",
+   "utc": "2026-12-24T10:36:40+00:00"
+  },
+  "q12_routers": {
+   "what": "hard routing execution",
+   "result": "PASS",
+   "checks": "32/32",
+   "commit": "9511e298901f1cc3ab4dfbcbdcb1106add643fc9",
+   "utc": "2026-12-24T10:36:08+00:00"
+  },
+  "q12_swarm": {
+   "what": "relational swarm parity",
+   "result": "PASS",
+   "checks": "14/14",
+   "commit": "9511e298901f1cc3ab4dfbcbdcb1106add643fc9",
+   "utc": "2026-12-24T10:36:20+00:00"
+  },
+  "q11_context": {
+   "what": "persistent context storage",
+   "result": "PASS",
+   "checks": "28/28",
+   "commit": "9511e298901f1cc3ab4dfbcbdcb1106add643fc9",
+   "utc": "2026-12-24T10:33:27+00:00"
+  },
+  "q11_conservation": {
+   "what": "HARP sealing and output conservation",
+   "result": "PASS",
+   "checks": "6/6",
+   "commit": "9511e298901f1cc3ab4dfbcbdcb1106add643fc9",
+   "utc": "2026-12-24T10:28:29+00:00"
+  },
+  "q3_execution": {
+   "what": "exactly-once commitment",
+   "result": "PASS_WITH_BLOCKED_GATES",
+   "checks": "50/50",
+   "commit": "9511e298901f1cc3ab4dfbcbdcb1106add643fc9",
+   "utc": "2026-12-24T08:40:07+00:00"
+  }
+ },
+ "full_qualification": {
+  "git": {
+   "commit": "9511e298901f1cc3ab4dfbcbdcb1106add643fc9",
+   "dirty": false
+  },
+  "checks_passed": 698,
+  "checks_total": 701,
+  "blocked_gates": 28,
+  "failed": [
+   "q6_experts"
+  ]
+ }
+}
