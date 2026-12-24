@@ -83,12 +83,32 @@ frozen decode block's share shrinks), after which learning all but stopped.
 
 ## Training
 
+The evidence runs were produced by these commands, in this order (`--out` defaults to `evidence/R12/runs`;
+`--cache` holds the pretrained-condition weights and the dense relational weights used by the benchmarks,
+which stay local):
+
 ```bash
-python -B tools/relational_experiments.py --study principal,hybrid_sites --workers 4
+python -B tools/relational_experiments.py --study principal --workers 4
 ```
 
 ```bash
-python -B tools/relational_experiments.py --study hybrid,credit,economy,without,stimulation --workers 4
+python -B tools/relational_experiments.py --study hybrid_sites,credit,economy,stimulation,without --workers 4 \
+  --only sparse_,method_,fixed_,random_routes,oracle_,no_curriculum,cost_,stimulation,without_harp/random,without_apra/random,without_ersa_recurrence/random,without_geometry_temporal/random,without_ersa_recurrence/pretrained,without_register/pretrained
+```
+
+```bash
+python -B tools/relational_experiments.py --study hybrid --hybrid-sites decide --workers 4
+```
+
+Post hoc, not part of any gate (the pretrained-condition cap probe and the stimulation replication with its
+matched control):
+
+```bash
+python -B tools/relational_experiments.py --study posthoc_cap --only cap4/pretrained/seed40001 --workers 1
+```
+
+```bash
+python -B tools/relational_experiments.py --study stimulation,stimulation_control --workers 5
 ```
 
 ```bash
