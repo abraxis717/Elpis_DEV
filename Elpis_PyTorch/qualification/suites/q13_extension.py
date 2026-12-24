@@ -436,13 +436,42 @@ def bounded_read(suite, torch):
     runtime.close()
 
 
+def bounded_state(suite, torch):
+    from elpis_unified.relational import fixtures13
+    from elpis_unified.relational.session import RelationalSession
+    t = tower(torch, ALL, noise=0.3, head_seed=5)
+    with torch.no_grad():                                        # open every publication and retention gate
+        for name, p in t.relational.named_parameters():
+            if name.endswith(('publish_gate.bias', 'retain_gate.bias')):
+                p.fill_(3.0)
+    t = sealed(t)
+    ep = fixtures13.recall_lookup(8, rows=1, length=161)
+    s = RelationalSession(t)
+    s.admit_initial(ep.pages[0], ep.x[0, :1].to(torch.uint8))
+    shapes, width = set(), t.relational.config.register_width
+    for i in range(160):
+        ticket, _, _ = s.prepare_relational()
+        s.commit(ticket, ep.x[0, i + 1:i + 2].reshape(1, 1))
+        r = s.register
+        shapes.add((tuple(r.value.shape), r.value.numel() * r.value.element_size(),
+                    None if r.operand is None else r.operand.numel() * r.operand.element_size()))
+    published, retained = s.register.publications, s.register.retentions
+    s.retire()
+    sizes = {(value, operand) for _, value, operand in shapes}
+    suite.check(published > 16 and retained > 16
+                and all(shape == (1, width) for shape, _, _ in shapes)
+                and all(value == 4 * width and operand in (None, 16) for value, operand in sizes),
+                'the register and the retained operand keep a fixed size through 160 positions of publications and '
+                'retentions', publications=published, retentions=retained, sizes=sorted(sizes, key=str))
+
+
 def main() -> int:
     import torch
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     suite = Suite('q13_extension', 'R13', seed=40001)
     for part in (parity, lookups, causality, training, serving, specialization, permutation_and_horizon,
-                 controls, bounded_read):
+                 controls, bounded_read, bounded_state):
         part(suite, torch)
     return suite.finish()
 

@@ -514,6 +514,8 @@ def temporal_credit(runs: Runs, declared: dict) -> dict:
     suite = receipt('R13', 'q13_extension')
     causal = None if suite is None else all(c['ok'] for c in suite['checks'] if 'no future information' in c['check'])
     verdicts['no_future_information'] = 'NOT_EXECUTED' if causal is None else ('PASS' if causal else 'FAIL')
+    bounded = [] if suite is None else [c['ok'] for c in suite['checks'] if 'keep a fixed size' in c['check']]
+    verdicts['bounded_state'] = 'NOT_EXECUTED' if not bounded else ('PASS' if all(bounded) else 'FAIL')
     return {'schema': 'elpis-r13-temporal-credit/1', 'selected_mechanism': selected, 'selection_scores': candidates,
             'arms': arms, 'gains_over_controls': gains, 'causal_drops': drops, 'gates': verdicts,
             'decomposition': {
