@@ -89,6 +89,15 @@ float32 anchors per page) has no exact smaller form without re-encoding it,
 which would recur on every hop and change last bits; a 2x total reduction is
 therefore not reachable in the exact runtime (`evidence/R12/compact_evidence.json`).
 
+## Bounded exact read (R13)
+
+The conserved carrier read admits at most 64 pages under one cue and fails
+closed above it: an intentional admission bound of the predecessor, not a
+limit of the keys. `read_bounded` (contiguous and segmented carriers) performs
+the same checks and ranks every same-cue candidate exactly, first maximum in
+candidate order, up to a configured limit, and fails closed above that. Nothing
+is truncated and nothing is re-admitted (`q13_extension`).
+
 ## Bounds
 
 A drone's private tensor bytes are its recurrent state and its appended pages

@@ -145,6 +145,20 @@ for many, which keeps batched execution equal to single-drone execution bit for
 bit (`q12_swarm`). Scaling: `evidence/R12/relational_swarm_execution.json`.
 Design: `RELATIONAL.md`.
 
+## Relational state evolution (R13)
+
+`runtime.evolve(drone, reflect=...)` runs a drone's pending internal transition
+(`relational-latent`, batched across drones like the other relational kernels)
+and, with `reflect`, one relational pass from the evolved orientation: nothing is
+committed. The transition runs before the drone's next byte if it was not asked
+for, with the same state bit for bit. The relational kernels run as TorchScript
+traces inside the exact mode unless `graph='eager'`. A drone additionally owns a
+pending transition payload (128 floats), an operand register (16 bytes) and the
+position bookkeeping that limits evolution to one transition and one reflection
+per position; the operand query cache is one LRU-bounded table per tower.
+Qualification: `q13_extension`, `q13_evolution`. Scaling:
+`evidence/R13/relational_swarm_qualification.json`.
+
 ## Context memory
 
 Contexts are persistent segmented structures (`CONTEXT_STORAGE.md`): identical
