@@ -1,0 +1,8 @@
+{
+ "schema": "elpis-r13-native-specialization/1",
+ "specialization": "TorchScript traces of the relational kernels, taken inside the per-item exact mode (same operators, no Python dispatch); inference only; training uses the eager forward",
+ "native_cpp_operators": "none added: the profile shows Python dispatch and many small operators rather than one dominant kernel",
+ "native_autograd": "not applicable",
+ "checks": [],
+ "verdict": null
+}

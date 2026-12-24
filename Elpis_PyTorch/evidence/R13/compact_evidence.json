@@ -1,0 +1,141 @@
+{
+ "schema": "elpis-r13-compact-evidence/1",
+ "bounded_read": null,
+ "r12_compact_evidence": {
+  "schema": "elpis-compact-evidence/1",
+  "context": "1024 resident pages, two drones over one admission",
+  "inventory_per_appended_byte": {
+   "raw_page_bytes": 1.0,
+   "page_keys": 4.0,
+   "cues": 0.25,
+   "trigram_postings_wide": 8.0,
+   "address_bank": 32.0,
+   "total_wide": 45.25,
+   "irreducible": "raw bytes; the address bank (four 64-wide float32 anchors per 32-byte page) is computed by the learned page encoder and its last bits depend on the encoding batch, so any recomputed or narrowed copy differs from the reference",
+   "reconstructible_but_costly": "page keys and bank rows would have to be re-encoded at every read or recurrence (recurring compute over the whole context)"
+  },
+  "divergent_append": [
+   {
+    "appended_bytes": 64,
+    "wide": {
+     "private_increment": 2896,
+     "per_appended_byte": 45.25,
+     "by_kind_private": {
+      "pages_and_keys": 672,
+      "cue_directory": 0,
+      "address_bank": 4096,
+      "lexical_index": 1024,
+      "recurrent_state": 36864,
+      "recent_bytes": 128
+     },
+     "shared_lexical_bytes": 262128
+    },
+    "compact": {
+     "private_increment": 2640,
+     "per_appended_byte": 41.25,
+     "by_kind_private": {
+      "pages_and_keys": 672,
+      "cue_directory": 0,
+      "address_bank": 4096,
+      "lexical_index": 512,
+      "recurrent_state": 36864,
+      "recent_bytes": 128
+     },
+     "shared_lexical_bytes": 196596
+    }
+   },
+   {
+    "appended_bytes": 1024,
+    "wide": {
+     "private_increment": 46336,
+     "per_appended_byte": 45.25,
+     "by_kind_private": {
+      "pages_and_keys": 10752,
+      "cue_directory": 0,
+      "address_bank": 65536,
+      "lexical_index": 16384,
+      "recurrent_state": 36864,
+      "recent_bytes": 128
+     },
+     "shared_lexical_bytes": 262128
+    },
+    "compact": {
+     "private_increment": 42240,
+     "per_appended_byte": 41.25,
+     "by_kind_private": {
+      "pages_and_keys": 10752,
+      "cue_directory": 0,
+      "address_bank": 65536,
+      "lexical_index": 8192,
+      "recurrent_state": 36864,
+      "recent_bytes": 128
+     },
+     "shared_lexical_bytes": 196596
+    }
+   },
+   {
+    "appended_bytes": 4096,
+    "wide": {
+     "private_increment": 185340,
+     "per_appended_byte": 45.25,
+     "by_kind_private": {
+      "pages_and_keys": 43008,
+      "cue_directory": 0,
+      "address_bank": 262144,
+      "lexical_index": 65528,
+      "recurrent_state": 36864,
+      "recent_bytes": 128
+     },
+     "shared_lexical_bytes": 262128
+    },
+    "compact": {
+     "private_increment": 168958,
+     "per_appended_byte": 41.25,
+     "by_kind_private": {
+      "pages_and_keys": 43008,
+      "cue_directory": 0,
+      "address_bank": 262144,
+      "lexical_index": 32764,
+      "recurrent_state": 36864,
+      "recent_bytes": 128
+     },
+     "shared_lexical_bytes": 196596
+    }
+   },
+   {
+    "appended_bytes": 16384,
+    "wide": {
+     "private_increment": 741376,
+     "per_appended_byte": 45.25,
+     "by_kind_private": {
+      "pages_and_keys": 172032,
+      "cue_directory": 0,
+      "address_bank": 1048576,
+      "lexical_index": 262144,
+      "recurrent_state": 36864,
+      "recent_bytes": 128
+     },
+     "shared_lexical_bytes": 262128
+    },
+    "compact": {
+     "private_increment": 708608,
+     "per_appended_byte": 43.25,
+     "by_kind_private": {
+      "pages_and_keys": 172032,
+      "cue_directory": 0,
+      "address_bank": 1048576,
+      "lexical_index": 196608,
+      "recurrent_state": 36864,
+      "recent_bytes": 128
+     },
+     "shared_lexical_bytes": 196596
+    }
+   }
+  ],
+  "target_2x_reachable_exactly": false,
+  "why": "the bank alone is 32 of 45.25 bytes per byte, so even removing everything else leaves 1.41x",
+  "r11_reference_per_byte": 45.25,
+  "compact_per_byte_best": 41.25
+ },
+ "note": "R13 adds no derived evidence structure; the bounded read ranks the existing keys"
+}

@@ -1,0 +1,11 @@
+{
+ "schema": "elpis-r13-device-readiness/1",
+ "cuda_available": null,
+ "status": "BLOCKED",
+ "reason": "no CUDA device in this environment; no CUDA performance or parity is claimed",
+ "device_compatible_code": [
+  "relational kernels and calibration use device-free torch operators",
+  "operand encoder and window spans build CPU tensors (would need device placement)",
+  "traced graphs are keyed by weight generation and are rebuilt per device"
+ ]
+}

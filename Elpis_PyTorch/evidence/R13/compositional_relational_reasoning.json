@@ -1,0 +1,35 @@
+{
+ "schema": "elpis-r13-compositional-reasoning/1",
+ "arms": {
+  "compose_learned": {
+   "status": "NOT_EXECUTED"
+  },
+  "compose_predefined_plans": {
+   "status": "NOT_EXECUTED"
+  },
+  "compose_fixed_sequence": {
+   "status": "NOT_EXECUTED"
+  },
+  "compose_random_selection": {
+   "status": "NOT_EXECUTED"
+  },
+  "compose_no_faculty_access": {
+   "status": "NOT_EXECUTED"
+  }
+ },
+ "gates": {
+  "held_out_composition_mean": "NOT_EXECUTED",
+  "trained_recall_lookup": "NOT_EXECUTED",
+  "trained_update": "NOT_EXECUTED",
+  "trained_operand2": "NOT_EXECUTED",
+  "better_than_compose_predefined_plans": "NOT_EXECUTED",
+  "better_than_compose_random_selection": "NOT_EXECUTED",
+  "causal_harp": "NOT_EXECUTED",
+  "causal_apra": "NOT_EXECUTED",
+  "unseen_recall_lookup": "NOT_EXECUTED",
+  "unseen_update": "NOT_EXECUTED"
+ },
+ "oracle": "compose_learned route_controls oracle (oracle routes, writes and gold pages)",
+ "holdouts": "recall_chain and register_chain never trained; unseen identities pool; longer horizons by position",
+ "status": "HOLD"
+}

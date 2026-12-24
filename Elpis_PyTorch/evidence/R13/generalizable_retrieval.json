@@ -1,0 +1,31 @@
+{
+ "schema": "elpis-r13-generalizable-retrieval/1",
+ "arms": {
+  "retrieval_learned_query": {
+   "status": "NOT_EXECUTED"
+  },
+  "retrieval_operand": {
+   "status": "NOT_EXECUTED"
+  },
+  "retrieval_gold_pages": {
+   "status": "NOT_EXECUTED"
+  }
+ },
+ "familiarity_gap": null,
+ "harp_drop": null,
+ "beyond_cap_change": null,
+ "gates": {
+  "unseen_one_hop_every_seed": "NOT_EXECUTED",
+  "unseen_two_hop_mean": "NOT_EXECUTED",
+  "familiarity_gap": "NOT_EXECUTED",
+  "distractor_robustness": "NOT_EXECUTED",
+  "causal_harp": "NOT_EXECUTED",
+  "beyond_candidate_cap": "NOT_EXECUTED"
+ },
+ "failure_mechanism": "R12: page keys are a frozen encoding of page bytes while the learned query is a linear map of h, so each identity is an arbitrary association (memorized, not related); unseen identities have no learned association",
+ "candidate_cap": {
+  "origin": "CANDIDATE_CAP = 64 in the conserved carrier read: an intentional fail-closed admission bound of the predecessor, not a coverage limit of the keys",
+  "successor": "read_bounded ranks every same-cue candidate exactly up to a configured limit and fails closed above it (tested at 216 candidates)"
+ },
+ "status": "HOLD"
+}

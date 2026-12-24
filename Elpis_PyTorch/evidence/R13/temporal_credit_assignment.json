@@ -1,0 +1,54 @@
+{
+ "schema": "elpis-r13-temporal-credit/1",
+ "selected_mechanism": null,
+ "selection_scores": {},
+ "arms": {
+  "credit_baseline": {
+   "status": "NOT_EXECUTED"
+  },
+  "credit_oracle_writes": {
+   "status": "NOT_EXECUTED"
+  },
+  "credit_fixed_writes": {
+   "status": "NOT_EXECUTED"
+  },
+  "credit_random_writes": {
+   "status": "NOT_EXECUTED"
+  },
+  "credit_counterfactual": {
+   "status": "NOT_EXECUTED"
+  },
+  "credit_retention": {
+   "status": "NOT_EXECUTED"
+  }
+ },
+ "gains_over_controls": {},
+ "causal_drops": {},
+ "gates": {
+  "recall_register": "NOT_EXECUTED",
+  "recall_register_lookup": "NOT_EXECUTED",
+  "recall_delayed": "NOT_EXECUTED",
+  "better_than_fixed_and_random": "NOT_EXECUTED",
+  "held_out_retention_64": "NOT_EXECUTED",
+  "held_out_retention_128": "NOT_EXECUTED",
+  "causal_retention": "NOT_EXECUTED",
+  "local_regression": "NOT_EXECUTED",
+  "no_future_information": "NOT_EXECUTED",
+  "bounded_state": "NOT_EXECUTED"
+ },
+ "decomposition": {
+  "what": "arms with oracle write timing learn the published content; retention arms keep byte operands",
+  "when": "oracle timing against learned timing",
+  "where": "register (vector) against operand register",
+  "recall_when": "recall is read every position (state.recall), no recall gate",
+  "influence": "register intervention and state.copy ablation"
+ },
+ "memory_ownership": {
+  "register_vector": "compact relational publication register",
+  "operands": "retained byte identities (and values) in the register",
+  "ersa": "recurrent state, written by stimulation (R13C)",
+  "harp": "resident evidence, unchanged",
+  "apra": "per position hypothesis only"
+ },
+ "status": "HOLD"
+}
