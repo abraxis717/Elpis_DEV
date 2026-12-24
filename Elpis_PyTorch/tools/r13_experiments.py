@@ -460,9 +460,25 @@ def compatibility_studies(cost: float) -> dict:
     return {'compatibility': out}
 
 
+def followup_studies(cost: float) -> dict:
+    """Post hoc, not a gate arm. Added after R13C runs showed that ``observe.stimulate`` reads through the soft
+    route weight once a hop cost holds the route probability down (soft accuracy 1.00, serving accuracy about
+    0.2 on local prediction), which confounds ``stim_internal``. This measures learned byte-free evolution with
+    the orientation feedback alone."""
+    train = {'steps': STEPS, 'cost': cost, 'families': list(MIX_STIM)}
+    wanted = {'families': EVAL_STIM, 'retention': list(RETENTION),
+              'interventions': ['ersa_recurrence', 'ersa', 'register', 'apra+register', 'harp',
+                                'relation:orient.stimulate', 'relation:orient.evolve'],
+              'timing': ['always', 'oracle'], 'state_probe': True}
+    internal = _rc({'relationships': ['orient.stimulate', 'orient.evolve']})
+    return {'stimulation_followup': [relational('stim_internal_feedback', s, relational_config=internal,
+                                                train=dict(train), evaluation=wanted, save=True) for s in SEEDS]}
+
+
 def studies(cost: float = 0.03, compose_stimulation: bool = True) -> dict:
-    out: dict = {**stimulation_studies(cost), **credit_studies(cost), **retrieval_studies(cost),
-                 **composition_studies(cost, compose_stimulation), **compatibility_studies(cost)}
+    out: dict = {**stimulation_studies(cost), **followup_studies(cost), **credit_studies(cost),
+                 **retrieval_studies(cost), **composition_studies(cost, compose_stimulation),
+                 **compatibility_studies(cost)}
     # R13B: the compact cost study, the configurations of wave 1 (run with the R12 code at fe77088; these
     # configurations use the R12 forward pass, so this tool reproduces them bit for bit).
     compact = lambda label, seed, train, save=False: relational(  # noqa: E731
