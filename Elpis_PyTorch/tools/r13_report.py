@@ -207,7 +207,9 @@ def repository_conservation() -> dict:
             'outside_elpis_pytorch_since_baseline': [p for p in outside if p],
             'approved_maintenance': list(CI_FILES),
             'unapproved_outside_changes': [p for p in outside if p and p not in CI_FILES],
-            'main': git('rev-parse', 'origin/main'), 'pytorch_dev': git('rev-parse', 'origin/pytorch-dev'),
+            'remote_heads': {ref: sha for sha, ref in (line.split('\t') for line in git(
+                'ls-remote', 'origin', 'refs/heads/main', 'refs/heads/pytorch-dev',
+                'refs/heads/pytorch/claude-dev').split('\n') if line)},
             'q0': None if r is None else {'result': r['result'], 'checks': f"{r['checks_passed']}/{r['checks_total']}",
                                           'commit': r['git']['commit']},
             'exception_mechanism': 'qualification/suites/q0_conservation.py pins the SHA-256 of each approved file; '
