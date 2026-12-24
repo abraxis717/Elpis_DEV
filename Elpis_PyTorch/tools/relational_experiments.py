@@ -390,12 +390,19 @@ def studies(hybrid_sites=('decide',), steps=STEPS) -> dict:
                                           evaluation={'ablate_always': ablate}))
     out['without'] = without
     from elpis_unified.relational.contracts import RELATIONSHIPS
+    families = ['local', 'lookup', 'delayed', 'register']
     out['stimulation'] = [relational('stimulation', 'random', seed,
                                      relational_config={'relationships': list(RELATIONSHIPS)},
-                                     train={'steps': steps, 'families': ['local', 'lookup', 'delayed', 'register']},
+                                     train={'steps': steps, 'families': families},
                                      evaluation={'interventions': ['relation:observe.stimulate', 'register',
-                                                                   'ersa', 'harp']})
-                          for seed in SEEDS[:1]]
+                                                                   'ersa', 'ersa_recurrence', 'harp']})
+                          for seed in SEEDS]
+    # post hoc, after stimulation at seed 40001: the same task mix without the stimulation relationship
+    out['stimulation_control'] = [relational('stimulation_control', 'random', seed,
+                                             train={'steps': steps, 'families': families},
+                                             evaluation={'interventions': ['register', 'ersa', 'ersa_recurrence',
+                                                                           'harp']})
+                                  for seed in SEEDS]
     # post hoc, after the principal results: does the integration cap explain the pretrained condition?
     # not part of any gate
     out['posthoc_cap'] = [relational('cap4', 'pretrained', seed, relational_config={'integrate_cap': 4.0},

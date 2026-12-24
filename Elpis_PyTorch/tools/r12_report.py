@@ -354,6 +354,20 @@ def results_md(table, gates, summaries, selected, methods, credit_gates, causal_
             rows.append((f"cap 1, seed {r['seed']}", *(fmt(r['dense_cap1_same_seed'].get(k)) for k in kinds)))
             rows.append((f"cap 4, seed {r['seed']}", *(fmt(r['held_out'].get(k)) for k in kinds)))
         out.append(markdown_table(('run', *kinds), rows))
+    stimulation = causal_report.get('stimulation')
+    if stimulation:
+        out.append('## Stimulation (exploratory, with a post hoc matched control; not a gate)\n')
+        out.append(f"Tasks trained: {', '.join(stimulation['tasks_trained'])}. The last four columns are register "
+                   'accuracy under each intervention.\n')
+        rows = []
+        for r in stimulation['runs']:
+            after = {n: (r['interventions'] or {}).get(n, {}).get('register', {}).get('accuracy')
+                     for n in ('relation:observe.stimulate', 'register', 'ersa_recurrence', 'ersa')}
+            rows.append((r['run'], *(fmt(r['held_out'].get(k, {}).get('accuracy'))
+                                     for k in ('local', 'lookup1', 'register', 'delayed')),
+                         *(fmt(v) for v in after.values())))
+        out.append(markdown_table(('run', 'local', 'lookup1', 'register', 'delayed', 'no stimulate', 'no register',
+                                   'no recurrence', 'no ERSA'), rows))
     out.append('## Computational economy\n')
     rows = [(r['hop_cost'], fmt(r['macro_accuracy']), fmt(r['hops_per_position'], 2),
              fmt(r['unnecessary_hop_rate']), fmt(r['missing_hop_rate']), fmt(r['hops_by_family'].get('local'), 2),
@@ -522,10 +536,14 @@ def main(argv=None) -> int:
                       'dense_cap1_same_seed': {k: v['accuracy'] for k, v in table.runs.get(
                           ('dense', 'pretrained', r['config']['seed']), {}).get('held_out_pooled', {}).items()}}
                      for r in posthoc]}
-    stimulation = table.seeds('stimulation', 'random')
+    stimulation = [r for label in ('stimulation', 'stimulation_control') for r in table.seeds(label, 'random')]
     if stimulation:
-        causal_report['stimulation'] = [{'seed': r['config']['seed'], 'held_out': r['held_out_pooled'],
-                                         'interventions': r.get('interventions')} for r in stimulation]
+        causal_report['stimulation'] = {
+            'note': 'exploratory: observe.stimulate is off in every gated arm; stimulation_control is a post hoc '
+                    'control with the same task mix; neither is part of any gate',
+            'tasks_trained': stimulation[0]['config']['train'].get('families'),
+            'runs': [{'run': r['config']['name'], 'held_out': r['held_out_pooled'], 'rates': r.get('rates'),
+                      'interventions': r.get('interventions')} for r in stimulation]}
     write('causal_faculty_utilization.json', causal_report)
 
     # R12J device readiness from the suite
