@@ -218,3 +218,69 @@ now discards the register and any pending stimulation (R12 kept them).
 the relational kernels as TorchScript traces taken inside the per-item exact mode:
 the same operators without the mode's Python dispatch, bit-identical to eager and
 to each drone alone. Traces are rebuilt when the weight generation advances.
+
+## A known training/serving gap: `observe.stimulate` under a hop cost
+
+The stimulus of `observe.stimulate` is weighted by the route: by its probability in
+training, by the hard decision in serving. A continuous state update cannot be
+enumerated over plans as a retrieval can, so when a hop cost holds the route
+probability near zero the model can still use the stimulus by enlarging it, and
+serving then drops it. At the R13 cost of 0.05 this happens: probability-weighted
+accuracy stays high while serving accuracy collapses (`evidence/R13/RESULTS.md`, R13C).
+R12 trained the arm at cost 0, where the route saturates and the two agree.
+`orient.stimulate` has its own gate, with no cost on it in the R13 arms, and showed
+no such gap. Until the weighting is changed, do not combine `observe.stimulate`
+with a hop cost.
+
+## Reproducing R13
+
+References with the R12 code (run in a worktree of commit `fe77088`; give `--out` a new
+directory so the committed R12 evidence is not overwritten):
+
+```bash
+python -B tools/relational_experiments.py --study principal --only dense_small/random,dense/random --out /tmp/r13-reference --workers 4
+```
+
+```bash
+python -B tools/relational_experiments.py --study economy --only cost_0.03/random --out /tmp/r13-reference --workers 4
+```
+
+```bash
+python -B tools/relational_experiments.py --study stimulation --out /tmp/r13-reference --workers 4
+```
+
+R13 studies, in this order (`--cache` keeps trained weights locally; `credit_baseline`
+and the benchmarks load weights that earlier studies saved there):
+
+```bash
+python -B tools/r13_experiments.py --study economy_calibration,economy --cache CACHE --workers 4
+```
+
+```bash
+python -B tools/r13_experiments.py --cost 0.05 --study economy_selected,stimulation,credit,credit_baseline,retrieval,compatibility --cache CACHE --workers 4
+```
+
+```bash
+python -B tools/r13_experiments.py --cost 0.05 --study composition,stimulation_followup --cache CACHE --workers 4
+```
+
+```bash
+python -B tools/r13_diagnostics.py --cache CACHE
+```
+
+```bash
+python -B tools/r13_profile.py --weights CACHE/compact_cost_0.05-40001.pt --operand-weights CACHE/retrieval_operand-40001.pt
+```
+
+```bash
+python -B tools/r13_swarm.py --weights CACHE/compact_cost_0.05-40001.pt
+```
+
+```bash
+python -B tools/r13_report.py
+```
+
+The calibration (seed 1) selects the hop cost by the predeclared rule; `--cost 0.05` is
+the value it selected on the R13 host. `composition` takes `--no-compose-stimulation`
+when R13C does not qualify `orient.stimulate`. `stimulation_followup` is post hoc and
+belongs to no gate.
