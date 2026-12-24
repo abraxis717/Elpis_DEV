@@ -6,7 +6,7 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "NONE (R12 delivered PARTIAL; R6 on HOLD)",
+ "active_phase": "R13 (relational state evolution and temporal credit assignment): studies running",
  "completed_phases": [
   "R0",
   "R1",
@@ -37,7 +37,7 @@
   "R11": "PARTIAL",
   "R12": "PARTIAL"
  },
- "latest_implementation_commit": "471982ff95e6d1cf8fbef434cd100647384963b1",
+ "latest_implementation_commit": "33bfb61a168a753a31a8151061f6539bd2d0dfab",
  "components": {
   "HARP": "SESSION_PASS_SWARM_SEAL_CORRECTED_16_KEY_RETRIEVAL_AT_CHANCE",
   "ERSA": "GRADIENT_PASS",
@@ -53,7 +53,8 @@
   "TRAINING": "FROZEN_FACULTY_TRAINER_PASS",
   "PERFORMANCE": "CPU_SWARM_MEASURED_TARGETS_PARTLY_UNMET_NO_HARDWARE_QUALIFICATION",
   "SWARM_RUNTIME": "CPU_QUALIFIED_EXACT_CONSERVATION_SEGMENTED_CONTEXT",
-  "RELATIONAL": "RETRIEVAL_1HOP_AND_TEMPORAL_LEARNED_FROZEN_FACULTIES;REGISTER_WRITES_AND_ZERO_COST_2HOP_UNMET"
+  "RELATIONAL": "RETRIEVAL_1HOP_AND_TEMPORAL_LEARNED_FROZEN_FACULTIES;REGISTER_WRITES_AND_ZERO_COST_2HOP_UNMET",
+  "R13_EXTENSION": "IMPLEMENTED_AND_MECHANICALLY_QUALIFIED_IN_q13;LEARNED_UTILIZATION_STUDIES_RUNNING"
  },
  "predecessor_baseline": {
   "note": "UCB suites run unmodified on the untouched baseline with torch 2.8.0+cu128 / Python 3.11 (CPU)",
@@ -107,7 +108,8 @@
    "R12: relational retrieval fails closed when more than 64 resident pages share one cue (cue configured)",
    "R12: geometry carries no signal with random frozen faculties (zero temporal code)",
    "R12: pretrained-condition outcomes depend on the frozen weights (temporal/geometric learned on one seed of three)",
-   "R12: synthetic fixtures only; no claim about a pretrained Tower"
+   "R12: synthetic fixtures only; no claim about a pretrained Tower",
+   "R12 serving kept the relational register and pending stimulation across reset_active (fixed in R13)"
   ],
   "performance": [
    "CPU only; no GPU measurement, no hardware qualification",
@@ -120,13 +122,12 @@
   ]
  },
  "last_full_qualification": {
-  "commit": "a67e9d24931f3d18349d0924b30d3c58ba85a43f",
+  "commit": "9511e298901f1cc3ab4dfbcbdcb1106add643fc9",
   "dirty": false,
-  "checks_passed": 697,
+  "checks_passed": 698,
   "checks_total": 701,
   "blocked_gates": 28,
   "failed_suites": [
-   "q0_conservation",
    "q6_experts"
   ]
  },
