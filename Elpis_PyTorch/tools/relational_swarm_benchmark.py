@@ -193,6 +193,8 @@ def main(argv=None) -> int:
                               text=True, env=env, timeout=3600)
         cell = json.loads(proc.stdout.strip().splitlines()[-1]) if not proc.returncode else \
             {'config': cfg, 'error': (proc.stdout + proc.stderr)[-3000:]}
+        if args.weights is not None:                        # published evidence names the file, not its path
+            cell['config']['weights'] = Path(args.weights).name
         report['cells'].append(cell)
         out.write_text(json.dumps(report, indent=1) + '\n')
         print(n, json.dumps({'error': cell.get('error', '')[-300:], 'idle_rss_per_drone':

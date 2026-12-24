@@ -33,7 +33,7 @@
      1024
     ],
     "threads": 4,
-    "weights": "/tmp/claude-0/s/358095483480/scratchpad/r12/cache/dense-random-40001.pt"
+    "weights": "dense-random-40001.pt"
    },
    "memory_runtime": {
     "rss": 530313216,
@@ -139,7 +139,7 @@
      1024
     ],
     "threads": 4,
-    "weights": "/tmp/claude-0/s/358095483480/scratchpad/r12/cache/dense-random-40001.pt"
+    "weights": "dense-random-40001.pt"
    },
    "memory_runtime": {
     "rss": 530579456,
@@ -291,7 +291,7 @@
      1024
     ],
     "threads": 4,
-    "weights": "/tmp/claude-0/s/358095483480/scratchpad/r12/cache/dense-random-40001.pt"
+    "weights": "dense-random-40001.pt"
    },
    "memory_runtime": {
     "rss": 530497536,
@@ -489,7 +489,7 @@
      1024
     ],
     "threads": 4,
-    "weights": "/tmp/claude-0/s/358095483480/scratchpad/r12/cache/dense-random-40001.pt"
+    "weights": "dense-random-40001.pt"
    },
    "memory_runtime": {
     "rss": 531185664,
@@ -730,7 +730,7 @@
      1024
     ],
     "threads": 4,
-    "weights": "/tmp/claude-0/s/358095483480/scratchpad/r12/cache/dense-random-40001.pt"
+    "weights": "dense-random-40001.pt"
    },
    "memory_runtime": {
     "rss": 531324928,
@@ -1017,7 +1017,7 @@
      1024
     ],
     "threads": 4,
-    "weights": "/tmp/claude-0/s/358095483480/scratchpad/r12/cache/dense-random-40001.pt"
+    "weights": "dense-random-40001.pt"
    },
    "memory_runtime": {
     "rss": 533327872,
@@ -1350,7 +1350,7 @@
      1024
     ],
     "threads": 4,
-    "weights": "/tmp/claude-0/s/358095483480/scratchpad/r12/cache/dense-random-40001.pt"
+    "weights": "dense-random-40001.pt"
    },
    "memory_runtime": {
     "rss": 538120192,
@@ -1716,5 +1716,82 @@
    },
    "drones_after_retirement": 0
   }
- ]
+ ],
+ "qualification": {
+  "result": "PASS",
+  "checks_passed": 14,
+  "checks_total": 14,
+  "metrics": {
+   "dense/batches": {
+    "relational-orient": {
+     "dispatches": 48,
+     "largest": 8
+    },
+    "relational-hop": {
+     "dispatches": 52,
+     "largest": 6
+    },
+    "relational-act": {
+     "dispatches": 47,
+     "largest": 6
+    },
+    "advance": {
+     "dispatches": 47,
+     "largest": 6
+    },
+    "ingest": {
+     "dispatches": 3,
+     "largest": 1
+    }
+   },
+   "sparse/batches": {
+    "relational-orient": {
+     "dispatches": 43,
+     "largest": 8
+    },
+    "relational-hop": {
+     "dispatches": 48,
+     "largest": 5
+    },
+    "relational-act": {
+     "dispatches": 45,
+     "largest": 6
+    },
+    "advance": {
+     "dispatches": 45,
+     "largest": 6
+    },
+    "ingest": {
+     "dispatches": 3,
+     "largest": 1
+    }
+   },
+   "dense+observe.stimulate/batches": {
+    "relational-orient": {
+     "dispatches": 29,
+     "largest": 8
+    },
+    "relational-hop": {
+     "dispatches": 47,
+     "largest": 8
+    },
+    "relational-act": {
+     "dispatches": 40,
+     "largest": 7
+    },
+    "advance": {
+     "dispatches": 19,
+     "largest": 4
+    },
+    "ingest": {
+     "dispatches": 3,
+     "largest": 1
+    }
+   },
+   "shared_parameter_bytes": 3956692,
+   "private_core_state_bytes": 18688,
+   "register_bytes": 256,
+   "pending_proposal_tensor_bytes": 1800
+  }
+ }
 }

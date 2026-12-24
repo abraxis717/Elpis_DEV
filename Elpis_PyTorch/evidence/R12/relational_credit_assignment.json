@@ -1,0 +1,1928 @@
+{
+ "schema": "elpis-relational-credit/1",
+ "condition": "random",
+ "selected_method_reference": "expected",
+ "methods_and_controls": {
+  "expected": {
+   "seeds": 3,
+   "macro_accuracy": 0.4276,
+   "macro_soft_accuracy": 0.4282,
+   "macro_ce": 4.4781,
+   "accuracy": {
+    "local": {
+     "mean": 0.9823,
+     "seeds": [
+      0.9735,
+      0.9833,
+      0.9901
+     ]
+    },
+    "lookup1": {
+     "mean": 0.921,
+     "seeds": [
+      0.9185,
+      0.9243,
+      0.9203
+     ]
+    },
+    "lookup2": {
+     "mean": 0.0653,
+     "seeds": [
+      0.0714,
+      0.0719,
+      0.0526
+     ]
+    },
+    "register": {
+     "mean": 0.1753,
+     "seeds": [
+      0.1875,
+      0.1406,
+      0.1979
+     ]
+    },
+    "register_lookup": {
+     "mean": 0.0764,
+     "seeds": [
+      0.0833,
+      0.099,
+      0.0469
+     ]
+    },
+    "delayed": {
+     "mean": 0.0912,
+     "seeds": [
+      0.0938,
+      0.0625,
+      0.1172
+     ]
+    },
+    "temporal": {
+     "mean": 0.9984,
+     "seeds": [
+      1.0,
+      0.9971,
+      0.998
+     ]
+    },
+    "geometric": {
+     "mean": 0.1107,
+     "seeds": [
+      0.1094,
+      0.0986,
+      0.124
+     ]
+    },
+    "register_chain": {
+     "mean": 0.0955,
+     "seeds": [
+      0.0833,
+      0.0781,
+      0.125
+     ]
+    }
+   },
+   "kinds_meeting_threshold": [
+    "local",
+    "lookup1",
+    "temporal"
+   ],
+   "hops_per_position": 1.9987,
+   "destination_accuracy": 0.0173,
+   "trainable_parameters": 336201,
+   "total_parameters": 989173,
+   "active_per_route": {
+    "plan0": 211332,
+    "plan1": 327622,
+    "plan2": 327622
+   },
+   "macs_per_position": {
+    "plan0": 545024,
+    "plan1": 1033088,
+    "plan2": 1521152,
+    "frozen": {
+     "retrieval": 4608,
+     "refinement": 294912,
+     "neutral": 131072,
+     "decode": 131072
+    },
+    "relational_always": 282880
+   },
+   "train_seconds": 560.4333,
+   "frozen_unchanged": true,
+   "soft_to_hard_gap": 0.0006,
+   "max_kind_soft_to_hard_gap": 0.0059,
+   "plan_counts": [
+    [
+     2,
+     4,
+     9210
+    ],
+    [
+     0,
+     12,
+     9204
+    ],
+    [
+     0,
+     16,
+     9200
+    ]
+   ],
+   "plan_entropy": 0.0087,
+   "unnecessary_hop_rate": 0.9827,
+   "missing_hop_rate": 0.0,
+   "router_gradient_relative_variance": 15.129,
+   "routing_collapsed": [
+    true,
+    true,
+    true
+   ],
+   "horizon_accuracy": {
+    "register": [
+     {
+      "1-2": 0.8,
+      "3-8": 0.4827586206896552,
+      "9-16": 0.10526315789473684,
+      "17-31": 0.04395604395604396
+     },
+     {
+      "1-2": 1.0,
+      "3-8": 0.21212121212121213,
+      "9-16": 0.018518518518518517,
+      "17-31": 0.054945054945054944
+     },
+     {
+      "1-2": 0.6,
+      "3-8": 0.575,
+      "9-16": 0.10204081632653061,
+      "17-31": 0.043010752688172046
+     }
+    ],
+    "register_lookup": [
+     {
+      "1-2": 0.2,
+      "3-8": 0.1282051282051282,
+      "9-16": 0.058823529411764705,
+      "17-31": 0.07216494845360824
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.13333333333333333,
+      "9-16": 0.0625,
+      "17-31": 0.10909090909090909
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.07317073170731707,
+      "9-16": 0.05454545454545454,
+      "17-31": 0.03333333333333333
+     }
+    ],
+    "delayed": [
+     {
+      "1-2": 0.14285714285714285,
+      "3-8": 0.0,
+      "9-16": 0.08108108108108109,
+      "17-31": 0.12307692307692308
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.0,
+      "9-16": 0.08108108108108109,
+      "17-31": 0.078125
+     },
+     {
+      "1-2": 0.125,
+      "3-8": 0.13636363636363635,
+      "9-16": 0.14285714285714285,
+      "17-31": 0.09523809523809523
+     }
+    ]
+   }
+  },
+  "gumbel": {
+   "seeds": 3,
+   "macro_accuracy": 0.3069,
+   "macro_soft_accuracy": 0.3069,
+   "macro_ce": 4.689,
+   "accuracy": {
+    "local": {
+     "mean": 0.8591,
+     "seeds": [
+      0.8674,
+      0.8172,
+      0.8927
+     ]
+    },
+    "lookup1": {
+     "mean": 0.0607,
+     "seeds": [
+      0.0707,
+      0.0574,
+      0.054
+     ]
+    },
+    "lookup2": {
+     "mean": 0.064,
+     "seeds": [
+      0.0397,
+      0.0647,
+      0.0877
+     ]
+    },
+    "register": {
+     "mean": 0.2136,
+     "seeds": [
+      0.2292,
+      0.1667,
+      0.2448
+     ]
+    },
+    "register_lookup": {
+     "mean": 0.0694,
+     "seeds": [
+      0.0625,
+      0.1302,
+      0.0156
+     ]
+    },
+    "delayed": {
+     "mean": 0.0703,
+     "seeds": [
+      0.1016,
+      0.0625,
+      0.0469
+     ]
+    },
+    "temporal": {
+     "mean": 0.9948,
+     "seeds": [
+      0.9971,
+      0.9902,
+      0.9971
+     ]
+    },
+    "geometric": {
+     "mean": 0.1234,
+     "seeds": [
+      0.1338,
+      0.126,
+      0.1104
+     ]
+    },
+    "register_chain": {
+     "mean": 0.0694,
+     "seeds": [
+      0.0625,
+      0.0677,
+      0.0781
+     ]
+    }
+   },
+   "kinds_meeting_threshold": [
+    "local",
+    "temporal"
+   ],
+   "hops_per_position": 1.3473,
+   "destination_accuracy": 0.2889,
+   "trainable_parameters": 336201,
+   "total_parameters": 989173,
+   "active_per_route": {
+    "plan0": 211332,
+    "plan1": 327622,
+    "plan2": 327622
+   },
+   "macs_per_position": {
+    "plan0": 545024,
+    "plan1": 1033088,
+    "plan2": 1521152,
+    "frozen": {
+     "retrieval": 4608,
+     "refinement": 294912,
+     "neutral": 131072,
+     "decode": 131072
+    },
+    "relational_always": 282880
+   },
+   "train_seconds": 579.9667,
+   "frozen_unchanged": true,
+   "soft_to_hard_gap": 0.0,
+   "max_kind_soft_to_hard_gap": 0.0006,
+   "plan_counts": [
+    [
+     7388,
+     1827,
+     1
+    ],
+    [
+     0,
+     0,
+     9216
+    ],
+    [
+     722,
+     0,
+     8494
+    ]
+   ],
+   "plan_entropy": 0.2347,
+   "unnecessary_hop_rate": 0.6915,
+   "missing_hop_rate": 0.0196,
+   "router_gradient_relative_variance": 9.3559,
+   "routing_collapsed": [
+    false,
+    true,
+    false
+   ],
+   "horizon_accuracy": {
+    "register": [
+     {
+      "1-2": 0.8666666666666667,
+      "3-8": 0.5517241379310345,
+      "9-16": 0.17543859649122806,
+      "17-31": 0.054945054945054944
+     },
+     {
+      "1-2": 0.8571428571428571,
+      "3-8": 0.3939393939393939,
+      "9-16": 0.037037037037037035,
+      "17-31": 0.054945054945054944
+     },
+     {
+      "1-2": 0.7,
+      "3-8": 0.575,
+      "9-16": 0.1836734693877551,
+      "17-31": 0.08602150537634409
+     }
+    ],
+    "register_lookup": [
+     {
+      "1-2": 0.0,
+      "3-8": 0.05128205128205128,
+      "9-16": 0.0392156862745098,
+      "17-31": 0.08247422680412371
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.06666666666666667,
+      "9-16": 0.14583333333333334,
+      "17-31": 0.14545454545454545
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.024390243902439025,
+      "9-16": 0.03636363636363636,
+      "17-31": 0.0
+     }
+    ],
+    "delayed": [
+     {
+      "1-2": 0.14285714285714285,
+      "3-8": 0.0,
+      "9-16": 0.08108108108108109,
+      "17-31": 0.13846153846153847
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.0,
+      "9-16": 0.08108108108108109,
+      "17-31": 0.078125
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.045454545454545456,
+      "9-16": 0.08571428571428572,
+      "17-31": 0.031746031746031744
+     }
+    ]
+   }
+  },
+  "reinforce": {
+   "seeds": 3,
+   "macro_accuracy": 0.3051,
+   "macro_soft_accuracy": 0.3051,
+   "macro_ce": 4.6953,
+   "accuracy": {
+    "local": {
+     "mean": 0.8717,
+     "seeds": [
+      0.8935,
+      0.81,
+      0.9116
+     ]
+    },
+    "lookup1": {
+     "mean": 0.0685,
+     "seeds": [
+      0.0788,
+      0.0496,
+      0.0771
+     ]
+    },
+    "lookup2": {
+     "mean": 0.0627,
+     "seeds": [
+      0.0635,
+      0.0719,
+      0.0526
+     ]
+    },
+    "register": {
+     "mean": 0.1701,
+     "seeds": [
+      0.1771,
+      0.1302,
+      0.2031
+     ]
+    },
+    "register_lookup": {
+     "mean": 0.0729,
+     "seeds": [
+      0.0677,
+      0.125,
+      0.026
+     ]
+    },
+    "delayed": {
+     "mean": 0.0651,
+     "seeds": [
+      0.0938,
+      0.0625,
+      0.0391
+     ]
+    },
+    "temporal": {
+     "mean": 0.9951,
+     "seeds": [
+      0.9971,
+      0.9893,
+      0.999
+     ]
+    },
+    "geometric": {
+     "mean": 0.1344,
+     "seeds": [
+      0.1309,
+      0.1406,
+      0.1318
+     ]
+    },
+    "register_chain": {
+     "mean": 0.0764,
+     "seeds": [
+      0.0521,
+      0.0677,
+      0.1094
+     ]
+    }
+   },
+   "kinds_meeting_threshold": [
+    "local",
+    "temporal"
+   ],
+   "hops_per_position": 1.1427,
+   "destination_accuracy": 0.3244,
+   "trainable_parameters": 336201,
+   "total_parameters": 989173,
+   "active_per_route": {
+    "plan0": 211332,
+    "plan1": 327622,
+    "plan2": 327622
+   },
+   "macs_per_position": {
+    "plan0": 545024,
+    "plan1": 1033088,
+    "plan2": 1521152,
+    "frozen": {
+     "retrieval": 4608,
+     "refinement": 294912,
+     "neutral": 131072,
+     "decode": 131072
+    },
+    "relational_always": 282880
+   },
+   "train_seconds": 588.3667,
+   "frozen_unchanged": true,
+   "soft_to_hard_gap": 0.0,
+   "max_kind_soft_to_hard_gap": 0.0,
+   "plan_counts": [
+    [
+     3687,
+     5528,
+     1
+    ],
+    [
+     0,
+     0,
+     9216
+    ],
+    [
+     5357,
+     87,
+     3772
+    ]
+   ],
+   "plan_entropy": 0.4245,
+   "unnecessary_hop_rate": 0.6511,
+   "missing_hop_rate": 0.0246,
+   "router_gradient_relative_variance": 15.0399,
+   "routing_collapsed": [
+    false,
+    true,
+    false
+   ],
+   "horizon_accuracy": {
+    "register": [
+     {
+      "1-2": 0.8,
+      "3-8": 0.4482758620689655,
+      "9-16": 0.08771929824561403,
+      "17-31": 0.04395604395604396
+     },
+     {
+      "1-2": 0.7142857142857143,
+      "3-8": 0.2727272727272727,
+      "9-16": 0.037037037037037035,
+      "17-31": 0.04395604395604396
+     },
+     {
+      "1-2": 0.6,
+      "3-8": 0.475,
+      "9-16": 0.14285714285714285,
+      "17-31": 0.07526881720430108
+     }
+    ],
+    "register_lookup": [
+     {
+      "1-2": 0.0,
+      "3-8": 0.05128205128205128,
+      "9-16": 0.058823529411764705,
+      "17-31": 0.08247422680412371
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.1,
+      "9-16": 0.14583333333333334,
+      "17-31": 0.12727272727272726
+     },
+     {
+      "1-2": 0.16666666666666666,
+      "3-8": 0.024390243902439025,
+      "9-16": 0.03636363636363636,
+      "17-31": 0.011111111111111112
+     }
+    ],
+    "delayed": [
+     {
+      "1-2": 0.14285714285714285,
+      "3-8": 0.0,
+      "9-16": 0.08108108108108109,
+      "17-31": 0.12307692307692308
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.0,
+      "9-16": 0.08108108108108109,
+      "17-31": 0.078125
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.045454545454545456,
+      "9-16": 0.05714285714285714,
+      "17-31": 0.031746031746031744
+     }
+    ]
+   }
+  },
+  "value": {
+   "seeds": 3,
+   "macro_accuracy": 0.3987,
+   "macro_soft_accuracy": 0.3987,
+   "macro_ce": 4.5665,
+   "accuracy": {
+    "local": {
+     "mean": 0.8228,
+     "seeds": [
+      0.7409,
+      0.9029,
+      0.8246
+     ]
+    },
+    "lookup1": {
+     "mean": 0.9186,
+     "seeds": [
+      0.8804,
+      0.9191,
+      0.9563
+     ]
+    },
+    "lookup2": {
+     "mean": 0.0701,
+     "seeds": [
+      0.0714,
+      0.0863,
+      0.0526
+     ]
+    },
+    "register": {
+     "mean": 0.1371,
+     "seeds": [
+      0.1354,
+      0.0729,
+      0.2031
+     ]
+    },
+    "register_lookup": {
+     "mean": 0.0607,
+     "seeds": [
+      0.0781,
+      0.0729,
+      0.0312
+     ]
+    },
+    "delayed": {
+     "mean": 0.0755,
+     "seeds": [
+      0.0938,
+      0.0703,
+      0.0625
+     ]
+    },
+    "temporal": {
+     "mean": 0.999,
+     "seeds": [
+      0.999,
+      0.999,
+      0.999
+     ]
+    },
+    "geometric": {
+     "mean": 0.1061,
+     "seeds": [
+      0.0703,
+      0.1162,
+      0.1318
+     ]
+    },
+    "register_chain": {
+     "mean": 0.0903,
+     "seeds": [
+      0.0729,
+      0.0938,
+      0.1042
+     ]
+    }
+   },
+   "kinds_meeting_threshold": [
+    "local",
+    "lookup1",
+    "temporal"
+   ],
+   "hops_per_position": 1.4191,
+   "destination_accuracy": 0.269,
+   "trainable_parameters": 336201,
+   "total_parameters": 989173,
+   "active_per_route": {
+    "plan0": 211332,
+    "plan1": 327622,
+    "plan2": 327622
+   },
+   "macs_per_position": {
+    "plan0": 545024,
+    "plan1": 1033088,
+    "plan2": 1521152,
+    "frozen": {
+     "retrieval": 4608,
+     "refinement": 294912,
+     "neutral": 131072,
+     "decode": 131072
+    },
+    "relational_always": 282880
+   },
+   "train_seconds": 669.4333,
+   "frozen_unchanged": true,
+   "soft_to_hard_gap": 0.0,
+   "max_kind_soft_to_hard_gap": 0.0,
+   "plan_counts": [
+    [
+     4974,
+     827,
+     3415
+    ],
+    [
+     267,
+     900,
+     8049
+    ],
+    [
+     1629,
+     592,
+     6995
+    ]
+   ],
+   "plan_entropy": 0.6241,
+   "unnecessary_hop_rate": 0.729,
+   "missing_hop_rate": 0.002,
+   "router_gradient_relative_variance": 14.5084,
+   "routing_collapsed": [
+    false,
+    false,
+    false
+   ],
+   "horizon_accuracy": {
+    "register": [
+     {
+      "1-2": 0.5333333333333333,
+      "3-8": 0.27586206896551724,
+      "9-16": 0.08771929824561403,
+      "17-31": 0.054945054945054944
+     },
+     {
+      "1-2": 0.5,
+      "3-8": 0.12121212121212122,
+      "9-16": 0.0,
+      "17-31": 0.03296703296703297
+     },
+     {
+      "1-2": 0.7,
+      "3-8": 0.475,
+      "9-16": 0.1836734693877551,
+      "17-31": 0.043010752688172046
+     }
+    ],
+    "register_lookup": [
+     {
+      "1-2": 0.0,
+      "3-8": 0.07692307692307693,
+      "9-16": 0.058823529411764705,
+      "17-31": 0.09278350515463918
+     },
+     {
+      "1-2": 0.25,
+      "3-8": 0.06666666666666667,
+      "9-16": 0.10416666666666667,
+      "17-31": 0.05454545454545454
+     },
+     {
+      "1-2": 0.16666666666666666,
+      "3-8": 0.04878048780487805,
+      "9-16": 0.03636363636363636,
+      "17-31": 0.011111111111111112
+     }
+    ],
+    "delayed": [
+     {
+      "1-2": 0.0,
+      "3-8": 0.05263157894736842,
+      "9-16": 0.08108108108108109,
+      "17-31": 0.12307692307692308
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.041666666666666664,
+      "9-16": 0.08108108108108109,
+      "17-31": 0.078125
+     },
+     {
+      "1-2": 0.125,
+      "3-8": 0.0,
+      "9-16": 0.05714285714285714,
+      "17-31": 0.07936507936507936
+     }
+    ]
+   }
+  },
+  "fixed_act": {
+   "seeds": 1,
+   "macro_accuracy": 0.3216,
+   "macro_soft_accuracy": 0.3216,
+   "macro_ce": 4.6585,
+   "accuracy": {
+    "local": {
+     "mean": 0.9777,
+     "seeds": [
+      0.9777
+     ]
+    },
+    "lookup1": {
+     "mean": 0.0842,
+     "seeds": [
+      0.0842
+     ]
+    },
+    "lookup2": {
+     "mean": 0.0794,
+     "seeds": [
+      0.0794
+     ]
+    },
+    "register": {
+     "mean": 0.1562,
+     "seeds": [
+      0.1562
+     ]
+    },
+    "register_lookup": {
+     "mean": 0.0625,
+     "seeds": [
+      0.0625
+     ]
+    },
+    "delayed": {
+     "mean": 0.1016,
+     "seeds": [
+      0.1016
+     ]
+    },
+    "temporal": {
+     "mean": 1.0,
+     "seeds": [
+      1.0
+     ]
+    },
+    "geometric": {
+     "mean": 0.1113,
+     "seeds": [
+      0.1113
+     ]
+    },
+    "register_chain": {
+     "mean": 0.0521,
+     "seeds": [
+      0.0521
+     ]
+    }
+   },
+   "kinds_meeting_threshold": [
+    "local",
+    "temporal"
+   ],
+   "hops_per_position": 0.0,
+   "destination_accuracy": 0.936,
+   "trainable_parameters": 336201,
+   "total_parameters": 989173,
+   "active_per_route": {
+    "plan0": 211332,
+    "plan1": 327622,
+    "plan2": 327622
+   },
+   "macs_per_position": {
+    "plan0": 545024,
+    "plan1": 1033088,
+    "plan2": 1521152,
+    "frozen": {
+     "retrieval": 4608,
+     "refinement": 294912,
+     "neutral": 131072,
+     "decode": 131072
+    },
+    "relational_always": 282880
+   },
+   "train_seconds": 610.7,
+   "frozen_unchanged": true,
+   "soft_to_hard_gap": 0.0,
+   "max_kind_soft_to_hard_gap": 0.0,
+   "plan_counts": [
+    [
+     9216,
+     0,
+     0
+    ]
+   ],
+   "plan_entropy": 0.0,
+   "unnecessary_hop_rate": 0.0,
+   "missing_hop_rate": 0.064,
+   "router_gradient_relative_variance": null,
+   "routing_collapsed": [
+    true
+   ],
+   "horizon_accuracy": {
+    "register": [
+     {
+      "1-2": 0.6666666666666666,
+      "3-8": 0.3793103448275862,
+      "9-16": 0.07017543859649122,
+      "17-31": 0.054945054945054944
+     }
+    ],
+    "register_lookup": [
+     {
+      "1-2": 0.0,
+      "3-8": 0.02564102564102564,
+      "9-16": 0.0784313725490196,
+      "17-31": 0.07216494845360824
+     }
+    ],
+    "delayed": [
+     {
+      "1-2": 0.14285714285714285,
+      "3-8": 0.0,
+      "9-16": 0.08108108108108109,
+      "17-31": 0.13846153846153847
+     }
+    ]
+   }
+  },
+  "fixed_one_hop": {
+   "seeds": 3,
+   "macro_accuracy": 0.4295,
+   "macro_soft_accuracy": 0.4295,
+   "macro_ce": 4.4831,
+   "accuracy": {
+    "local": {
+     "mean": 0.9851,
+     "seeds": [
+      0.987,
+      0.9833,
+      0.9849
+     ]
+    },
+    "lookup1": {
+     "mean": 0.8955,
+     "seeds": [
+      0.8995,
+      0.8668,
+      0.9203
+     ]
+    },
+    "lookup2": {
+     "mean": 0.0759,
+     "seeds": [
+      0.0873,
+      0.0791,
+      0.0614
+     ]
+    },
+    "register": {
+     "mean": 0.2014,
+     "seeds": [
+      0.1562,
+      0.1719,
+      0.276
+     ]
+    },
+    "register_lookup": {
+     "mean": 0.0868,
+     "seeds": [
+      0.0781,
+      0.1615,
+      0.0208
+     ]
+    },
+    "delayed": {
+     "mean": 0.0833,
+     "seeds": [
+      0.1172,
+      0.0547,
+      0.0781
+     ]
+    },
+    "temporal": {
+     "mean": 0.9974,
+     "seeds": [
+      0.999,
+      0.9961,
+      0.9971
+     ]
+    },
+    "geometric": {
+     "mean": 0.111,
+     "seeds": [
+      0.1084,
+      0.1016,
+      0.123
+     ]
+    },
+    "register_chain": {
+     "mean": 0.1007,
+     "seeds": [
+      0.1146,
+      0.0885,
+      0.099
+     ]
+    }
+   },
+   "kinds_meeting_threshold": [
+    "local",
+    "lookup1",
+    "temporal"
+   ],
+   "hops_per_position": 1.0,
+   "destination_accuracy": 0.0482,
+   "trainable_parameters": 336201,
+   "total_parameters": 989173,
+   "active_per_route": {
+    "plan0": 211332,
+    "plan1": 327622,
+    "plan2": 327622
+   },
+   "macs_per_position": {
+    "plan0": 545024,
+    "plan1": 1033088,
+    "plan2": 1521152,
+    "frozen": {
+     "retrieval": 4608,
+     "refinement": 294912,
+     "neutral": 131072,
+     "decode": 131072
+    },
+    "relational_always": 282880
+   },
+   "train_seconds": 627.3667,
+   "frozen_unchanged": true,
+   "soft_to_hard_gap": 0.0,
+   "max_kind_soft_to_hard_gap": 0.0,
+   "plan_counts": [
+    [
+     0,
+     9216,
+     0
+    ],
+    [
+     0,
+     9216,
+     0
+    ],
+    [
+     0,
+     9216,
+     0
+    ]
+   ],
+   "plan_entropy": 0.0,
+   "unnecessary_hop_rate": 0.9346,
+   "missing_hop_rate": 0.0172,
+   "router_gradient_relative_variance": null,
+   "routing_collapsed": [
+    true,
+    true,
+    true
+   ],
+   "horizon_accuracy": {
+    "register": [
+     {
+      "1-2": 0.9333333333333333,
+      "3-8": 0.3793103448275862,
+      "9-16": 0.07017543859649122,
+      "17-31": 0.01098901098901099
+     },
+     {
+      "1-2": 0.8571428571428571,
+      "3-8": 0.42424242424242425,
+      "9-16": 0.05555555555555555,
+      "17-31": 0.04395604395604396
+     },
+     {
+      "1-2": 1.0,
+      "3-8": 0.65,
+      "9-16": 0.14285714285714285,
+      "17-31": 0.10752688172043011
+     }
+    ],
+    "register_lookup": [
+     {
+      "1-2": 0.2,
+      "3-8": 0.07692307692307693,
+      "9-16": 0.058823529411764705,
+      "17-31": 0.08247422680412371
+     },
+     {
+      "1-2": 0.5,
+      "3-8": 0.2,
+      "9-16": 0.20833333333333334,
+      "17-31": 0.11818181818181818
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.04878048780487805,
+      "9-16": 0.01818181818181818,
+      "17-31": 0.011111111111111112
+     }
+    ],
+    "delayed": [
+     {
+      "1-2": 0.14285714285714285,
+      "3-8": 0.0,
+      "9-16": 0.13513513513513514,
+      "17-31": 0.13846153846153847
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.0,
+      "9-16": 0.08108108108108109,
+      "17-31": 0.0625
+     },
+     {
+      "1-2": 0.375,
+      "3-8": 0.045454545454545456,
+      "9-16": 0.11428571428571428,
+      "17-31": 0.031746031746031744
+     }
+    ]
+   }
+  },
+  "fixed_two_hops": {
+   "seeds": 3,
+   "macro_accuracy": 0.4328,
+   "macro_soft_accuracy": 0.4328,
+   "macro_ce": 4.4835,
+   "accuracy": {
+    "local": {
+     "mean": 0.9748,
+     "seeds": [
+      0.9619,
+      0.9799,
+      0.9825
+     ]
+    },
+    "lookup1": {
+     "mean": 0.9262,
+     "seeds": [
+      0.9293,
+      0.8956,
+      0.9537
+     ]
+    },
+    "lookup2": {
+     "mean": 0.0669,
+     "seeds": [
+      0.0714,
+      0.0504,
+      0.0789
+     ]
+    },
+    "register": {
+     "mean": 0.1823,
+     "seeds": [
+      0.1719,
+      0.1354,
+      0.2396
+     ]
+    },
+    "register_lookup": {
+     "mean": 0.0903,
+     "seeds": [
+      0.0677,
+      0.1146,
+      0.0885
+     ]
+    },
+    "delayed": {
+     "mean": 0.1094,
+     "seeds": [
+      0.1328,
+      0.0625,
+      0.1328
+     ]
+    },
+    "temporal": {
+     "mean": 0.998,
+     "seeds": [
+      0.999,
+      0.9971,
+      0.998
+     ]
+    },
+    "geometric": {
+     "mean": 0.1143,
+     "seeds": [
+      0.1133,
+      0.1045,
+      0.125
+     ]
+    },
+    "register_chain": {
+     "mean": 0.1163,
+     "seeds": [
+      0.099,
+      0.099,
+      0.151
+     ]
+    }
+   },
+   "kinds_meeting_threshold": [
+    "local",
+    "lookup1",
+    "temporal"
+   ],
+   "hops_per_position": 2.0,
+   "destination_accuracy": 0.0172,
+   "trainable_parameters": 336201,
+   "total_parameters": 989173,
+   "active_per_route": {
+    "plan0": 211332,
+    "plan1": 327622,
+    "plan2": 327622
+   },
+   "macs_per_position": {
+    "plan0": 545024,
+    "plan1": 1033088,
+    "plan2": 1521152,
+    "frozen": {
+     "retrieval": 4608,
+     "refinement": 294912,
+     "neutral": 131072,
+     "decode": 131072
+    },
+    "relational_always": 282880
+   },
+   "train_seconds": 650.7333,
+   "frozen_unchanged": true,
+   "soft_to_hard_gap": 0.0,
+   "max_kind_soft_to_hard_gap": 0.0,
+   "plan_counts": [
+    [
+     0,
+     0,
+     9216
+    ],
+    [
+     0,
+     0,
+     9216
+    ],
+    [
+     0,
+     0,
+     9216
+    ]
+   ],
+   "plan_entropy": 0.0,
+   "unnecessary_hop_rate": 0.9828,
+   "missing_hop_rate": 0.0,
+   "router_gradient_relative_variance": null,
+   "routing_collapsed": [
+    true,
+    true,
+    true
+   ],
+   "horizon_accuracy": {
+    "register": [
+     {
+      "1-2": 0.8666666666666667,
+      "3-8": 0.41379310344827586,
+      "9-16": 0.08771929824561403,
+      "17-31": 0.03296703296703297
+     },
+     {
+      "1-2": 0.8571428571428571,
+      "3-8": 0.21212121212121213,
+      "9-16": 0.018518518518518517,
+      "17-31": 0.06593406593406594
+     },
+     {
+      "1-2": 1.0,
+      "3-8": 0.65,
+      "9-16": 0.10204081632653061,
+      "17-31": 0.053763440860215055
+     }
+    ],
+    "register_lookup": [
+     {
+      "1-2": 0.2,
+      "3-8": 0.07692307692307693,
+      "9-16": 0.0784313725490196,
+      "17-31": 0.05154639175257732
+     },
+     {
+      "1-2": 0.25,
+      "3-8": 0.1,
+      "9-16": 0.10416666666666667,
+      "17-31": 0.11818181818181818
+     },
+     {
+      "1-2": 0.16666666666666666,
+      "3-8": 0.17073170731707318,
+      "9-16": 0.09090909090909091,
+      "17-31": 0.044444444444444446
+     }
+    ],
+    "delayed": [
+     {
+      "1-2": 0.14285714285714285,
+      "3-8": 0.0,
+      "9-16": 0.10810810810810811,
+      "17-31": 0.18461538461538463
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.0,
+      "9-16": 0.08108108108108109,
+      "17-31": 0.078125
+     },
+     {
+      "1-2": 0.125,
+      "3-8": 0.045454545454545456,
+      "9-16": 0.14285714285714285,
+      "17-31": 0.15873015873015872
+     }
+    ]
+   }
+  },
+  "random_routes": {
+   "seeds": 3,
+   "macro_accuracy": 0.3082,
+   "macro_soft_accuracy": 0.3082,
+   "macro_ce": 4.677,
+   "accuracy": {
+    "local": {
+     "mean": 0.8645,
+     "seeds": [
+      0.9037,
+      0.8383,
+      0.8515
+     ]
+    },
+    "lookup1": {
+     "mean": 0.0783,
+     "seeds": [
+      0.1005,
+      0.0574,
+      0.0771
+     ]
+    },
+    "lookup2": {
+     "mean": 0.073,
+     "seeds": [
+      0.0873,
+      0.0791,
+      0.0526
+     ]
+    },
+    "register": {
+     "mean": 0.1736,
+     "seeds": [
+      0.1771,
+      0.125,
+      0.2188
+     ]
+    },
+    "register_lookup": {
+     "mean": 0.0712,
+     "seeds": [
+      0.0729,
+      0.1198,
+      0.0208
+     ]
+    },
+    "delayed": {
+     "mean": 0.0729,
+     "seeds": [
+      0.1094,
+      0.0625,
+      0.0469
+     ]
+    },
+    "temporal": {
+     "mean": 0.9974,
+     "seeds": [
+      0.999,
+      0.998,
+      0.9951
+     ]
+    },
+    "geometric": {
+     "mean": 0.1347,
+     "seeds": [
+      0.123,
+      0.1289,
+      0.1523
+     ]
+    },
+    "register_chain": {
+     "mean": 0.0747,
+     "seeds": [
+      0.0469,
+      0.0938,
+      0.0833
+     ]
+    }
+   },
+   "kinds_meeting_threshold": [
+    "local",
+    "temporal"
+   ],
+   "hops_per_position": 0.3812,
+   "destination_accuracy": 0.706,
+   "trainable_parameters": 336201,
+   "total_parameters": 989173,
+   "active_per_route": {
+    "plan0": 211332,
+    "plan1": 327622,
+    "plan2": 327622
+   },
+   "macs_per_position": {
+    "plan0": 545024,
+    "plan1": 1033088,
+    "plan2": 1521152,
+    "frozen": {
+     "retrieval": 4608,
+     "refinement": 294912,
+     "neutral": 131072,
+     "decode": 131072
+    },
+    "relational_always": 282880
+   },
+   "train_seconds": 573.2667,
+   "frozen_unchanged": true,
+   "soft_to_hard_gap": 0.0,
+   "max_kind_soft_to_hard_gap": 0.0,
+   "plan_counts": [
+    [
+     6831,
+     1215,
+     1170
+    ],
+    [
+     6957,
+     1089,
+     1170
+    ],
+    [
+     6858,
+     1161,
+     1197
+    ]
+   ],
+   "plan_entropy": 0.6747,
+   "unnecessary_hop_rate": 0.2431,
+   "missing_hop_rate": 0.0509,
+   "router_gradient_relative_variance": null,
+   "routing_collapsed": [
+    false,
+    false,
+    false
+   ],
+   "horizon_accuracy": {
+    "register": [
+     {
+      "1-2": 0.8,
+      "3-8": 0.4827586206896552,
+      "9-16": 0.08771929824561403,
+      "17-31": 0.03296703296703297
+     },
+     {
+      "1-2": 0.7142857142857143,
+      "3-8": 0.24242424242424243,
+      "9-16": 0.018518518518518517,
+      "17-31": 0.054945054945054944
+     },
+     {
+      "1-2": 0.8,
+      "3-8": 0.475,
+      "9-16": 0.16326530612244897,
+      "17-31": 0.07526881720430108
+     }
+    ],
+    "register_lookup": [
+     {
+      "1-2": 0.0,
+      "3-8": 0.05128205128205128,
+      "9-16": 0.058823529411764705,
+      "17-31": 0.09278350515463918
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.13333333333333333,
+      "9-16": 0.10416666666666667,
+      "17-31": 0.12727272727272726
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.024390243902439025,
+      "9-16": 0.03636363636363636,
+      "17-31": 0.011111111111111112
+     }
+    ],
+    "delayed": [
+     {
+      "1-2": 0.14285714285714285,
+      "3-8": 0.05263157894736842,
+      "9-16": 0.10810810810810811,
+      "17-31": 0.12307692307692308
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.0,
+      "9-16": 0.08108108108108109,
+      "17-31": 0.078125
+     },
+     {
+      "1-2": 0.0,
+      "3-8": 0.045454545454545456,
+      "9-16": 0.11428571428571428,
+      "17-31": 0.015873015873015872
+     }
+    ]
+   }
+  },
+  "oracle_routes": {
+   "seeds": 1,
+   "macro_accuracy": 0.8294,
+   "macro_soft_accuracy": 0.8294,
+   "macro_ce": 3.8052,
+   "accuracy": {
+    "local": {
+     "mean": 0.8656,
+     "seeds": [
+      0.8656
+     ]
+    },
+    "lookup1": {
+     "mean": 0.9484,
+     "seeds": [
+      0.9484
+     ]
+    },
+    "lookup2": {
+     "mean": 0.7857,
+     "seeds": [
+      0.7857
+     ]
+    },
+    "register": {
+     "mean": 1.0,
+     "seeds": [
+      1.0
+     ]
+    },
+    "register_lookup": {
+     "mean": 1.0,
+     "seeds": [
+      1.0
+     ]
+    },
+    "delayed": {
+     "mean": 0.9062,
+     "seeds": [
+      0.9062
+     ]
+    },
+    "temporal": {
+     "mean": 0.998,
+     "seeds": [
+      0.998
+     ]
+    },
+    "geometric": {
+     "mean": 0.1309,
+     "seeds": [
+      0.1309
+     ]
+    },
+    "register_chain": {
+     "mean": 0.9688,
+     "seeds": [
+      0.9688
+     ]
+    }
+   },
+   "kinds_meeting_threshold": [
+    "local",
+    "lookup1",
+    "lookup2",
+    "register",
+    "register_lookup",
+    "delayed",
+    "temporal",
+    "register_chain"
+   ],
+   "hops_per_position": 0.0812,
+   "destination_accuracy": 1.0,
+   "trainable_parameters": 336201,
+   "total_parameters": 989173,
+   "active_per_route": {
+    "plan0": 211332,
+    "plan1": 327622,
+    "plan2": 327622
+   },
+   "macs_per_position": {
+    "plan0": 545024,
+    "plan1": 1033088,
+    "plan2": 1521152,
+    "frozen": {
+     "retrieval": 4608,
+     "refinement": 294912,
+     "neutral": 131072,
+     "decode": 131072
+    },
+    "relational_always": 282880
+   },
+   "train_seconds": 638.9,
+   "frozen_unchanged": true,
+   "soft_to_hard_gap": 0.0,
+   "max_kind_soft_to_hard_gap": 0.0,
+   "plan_counts": [
+    [
+     8626,
+     432,
+     158
+    ]
+   ],
+   "plan_entropy": 0.2504,
+   "unnecessary_hop_rate": 0.0,
+   "missing_hop_rate": 0.0,
+   "router_gradient_relative_variance": null,
+   "routing_collapsed": [
+    false
+   ],
+   "horizon_accuracy": {
+    "register": [
+     {
+      "1-2": 1.0,
+      "3-8": 1.0,
+      "9-16": 1.0,
+      "17-31": 1.0
+     }
+    ],
+    "register_lookup": [
+     {
+      "1-2": 1.0,
+      "3-8": 1.0,
+      "9-16": 1.0,
+      "17-31": 1.0
+     }
+    ],
+    "delayed": [
+     {
+      "1-2": 0.8571428571428571,
+      "3-8": 0.9473684210526315,
+      "9-16": 0.918918918918919,
+      "17-31": 0.8923076923076924
+     }
+    ]
+   }
+  },
+  "oracle_pages": {
+   "seeds": 1,
+   "macro_accuracy": 0.5486,
+   "macro_soft_accuracy": 0.5486,
+   "macro_ce": 4.2256,
+   "accuracy": {
+    "local": {
+     "mean": 0.8809,
+     "seeds": [
+      0.8809
+     ]
+    },
+    "lookup1": {
+     "mean": 1.0,
+     "seeds": [
+      1.0
+     ]
+    },
+    "lookup2": {
+     "mean": 1.0,
+     "seeds": [
+      1.0
+     ]
+    },
+    "register": {
+     "mean": 0.2135,
+     "seeds": [
+      0.2135
+     ]
+    },
+    "register_lookup": {
+     "mean": 0.0885,
+     "seeds": [
+      0.0885
+     ]
+    },
+    "delayed": {
+     "mean": 0.0938,
+     "seeds": [
+      0.0938
+     ]
+    },
+    "temporal": {
+     "mean": 1.0,
+     "seeds": [
+      1.0
+     ]
+    },
+    "geometric": {
+     "mean": 0.1123,
+     "seeds": [
+      0.1123
+     ]
+    },
+    "register_chain": {
+     "mean": 0.0781,
+     "seeds": [
+      0.0781
+     ]
+    }
+   },
+   "kinds_meeting_threshold": [
+    "local",
+    "lookup1",
+    "lookup2",
+    "temporal"
+   ],
+   "hops_per_position": 1.9418,
+   "destination_accuracy": 0.064,
+   "trainable_parameters": 336201,
+   "total_parameters": 989173,
+   "active_per_route": {
+    "plan0": 211332,
+    "plan1": 327622,
+    "plan2": 327622
+   },
+   "macs_per_position": {
+    "plan0": 545024,
+    "plan1": 1033088,
+    "plan2": 1521152,
+    "frozen": {
+     "retrieval": 4608,
+     "refinement": 294912,
+     "neutral": 131072,
+     "decode": 131072
+    },
+    "relational_always": 282880
+   },
+   "train_seconds": 634.1,
+   "frozen_unchanged": true,
+   "soft_to_hard_gap": 0.0,
+   "max_kind_soft_to_hard_gap": 0.0,
+   "plan_counts": [
+    [
+     0,
+     536,
+     8680
+    ]
+   ],
+   "plan_entropy": 0.202,
+   "unnecessary_hop_rate": 0.936,
+   "missing_hop_rate": 0.0,
+   "router_gradient_relative_variance": 11.0582,
+   "routing_collapsed": [
+    false
+   ],
+   "horizon_accuracy": {
+    "register": [
+     {
+      "1-2": 0.9333333333333333,
+      "3-8": 0.6206896551724138,
+      "9-16": 0.10526315789473684,
+      "17-31": 0.03296703296703297
+     }
+    ],
+    "register_lookup": [
+     {
+      "1-2": 0.2,
+      "3-8": 0.1282051282051282,
+      "9-16": 0.0784313725490196,
+      "17-31": 0.07216494845360824
+     }
+    ],
+    "delayed": [
+     {
+      "1-2": 0.14285714285714285,
+      "3-8": 0.0,
+      "9-16": 0.13513513513513514,
+      "17-31": 0.09230769230769231
+     }
+    ]
+   }
+  },
+  "no_curriculum": {
+   "seeds": 1,
+   "macro_accuracy": 0.3242,
+   "macro_soft_accuracy": 0.3242,
+   "macro_ce": 4.6171,
+   "accuracy": {
+    "local": {
+     "mean": 0.9191,
+     "seeds": [
+      0.9191
+     ]
+    },
+    "lookup1": {
+     "mean": 0.0951,
+     "seeds": [
+      0.0951
+     ]
+    },
+    "lookup2": {
+     "mean": 0.0873,
+     "seeds": [
+      0.0873
+     ]
+    },
+    "register": {
+     "mean": 0.1823,
+     "seeds": [
+      0.1823
+     ]
+    },
+    "register_lookup": {
+     "mean": 0.099,
+     "seeds": [
+      0.099
+     ]
+    },
+    "delayed": {
+     "mean": 0.0938,
+     "seeds": [
+      0.0938
+     ]
+    },
+    "temporal": {
+     "mean": 1.0,
+     "seeds": [
+      1.0
+     ]
+    },
+    "geometric": {
+     "mean": 0.1172,
+     "seeds": [
+      0.1172
+     ]
+    },
+    "register_chain": {
+     "mean": 0.0781,
+     "seeds": [
+      0.0781
+     ]
+    }
+   },
+   "kinds_meeting_threshold": [
+    "local",
+    "temporal"
+   ],
+   "hops_per_position": 1.9991,
+   "destination_accuracy": 0.0176,
+   "trainable_parameters": 336201,
+   "total_parameters": 989173,
+   "active_per_route": {
+    "plan0": 211332,
+    "plan1": 327622,
+    "plan2": 327622
+   },
+   "macs_per_position": {
+    "plan0": 545024,
+    "plan1": 1033088,
+    "plan2": 1521152,
+    "frozen": {
+     "retrieval": 4608,
+     "refinement": 294912,
+     "neutral": 131072,
+     "decode": 131072
+    },
+    "relational_always": 282880
+   },
+   "train_seconds": 607.6,
+   "frozen_unchanged": true,
+   "soft_to_hard_gap": 0.0,
+   "max_kind_soft_to_hard_gap": 0.0,
+   "plan_counts": [
+    [
+     4,
+     0,
+     9212
+    ]
+   ],
+   "plan_entropy": 0.0035,
+   "unnecessary_hop_rate": 0.9824,
+   "missing_hop_rate": 0.0,
+   "router_gradient_relative_variance": 15.4396,
+   "routing_collapsed": [
+    true
+   ],
+   "horizon_accuracy": {
+    "register": [
+     {
+      "1-2": 0.8666666666666667,
+      "3-8": 0.4482758620689655,
+      "9-16": 0.07017543859649122,
+      "17-31": 0.054945054945054944
+     }
+    ],
+    "register_lookup": [
+     {
+      "1-2": 0.2,
+      "3-8": 0.1282051282051282,
+      "9-16": 0.0784313725490196,
+      "17-31": 0.09278350515463918
+     }
+    ],
+    "delayed": [
+     {
+      "1-2": 0.14285714285714285,
+      "3-8": 0.0,
+      "9-16": 0.08108108108108109,
+      "17-31": 0.12307692307692308
+     }
+    ]
+   }
+  }
+ },
+ "gates": {
+  "destination_accuracy": "FAIL",
+  "learned_vs_fixed_and_random": "FAIL",
+  "soft_to_hard_gap": "PASS"
+ },
+ "note": "oracle_routes and oracle_pages are diagnostic upper bounds, not learned results"
+}
