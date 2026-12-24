@@ -136,14 +136,17 @@ class Traffic:
 
 def level(torch, runtime, traffic: Traffic, active: int, rounds: int) -> dict:
     completion, internal_latency, per_drone = [], [], collections.defaultdict(list)
-    queued = []
-    runtime.batches.clear()
+    queued, outside, batches = [], [], []
     started = time.perf_counter()
     for _ in range(rounds):
+        runtime.batches.clear()                    # a ring of recent dispatches: collected round by round
         at = time.perf_counter()
         actions, internal = traffic.round(active)
         queued.append(runtime.pending)
         runtime.run(actions + internal)
+        dispatched = list(runtime.batches)
+        batches.extend(dispatched)
+        outside.append((time.perf_counter() - at - sum(x[2] for x in dispatched)) / len(actions))
         for i, r in enumerate(actions):
             r.result()
             completion.append(r.finished - at)
@@ -154,10 +157,11 @@ def level(torch, runtime, traffic: Traffic, active: int, rounds: int) -> dict:
     wall = time.perf_counter() - started
     means = [sum(v) / len(v) for v in per_drone.values()]
     kernels = collections.defaultdict(list)
-    for kind, size, execute, wait, _ in runtime.batches:
+    for kind, size, execute, wait, _ in batches:
         kernels[kind].append((size, execute, wait))
     return {'active': active, 'rounds': rounds, 'completion': stats(completion),
             'internal_event': stats(internal_latency),
+            'scheduler_us_per_action': stats(outside),     # round wall time outside kernel execution
             'aggregate_actions_per_second': round(active * rounds / wall, 1),
             'per_drone_actions_per_second': round(rounds / wall, 2),
             'fairness_jain': round(sum(means) ** 2 / (len(means) * sum(m * m for m in means)), 4),

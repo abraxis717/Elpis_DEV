@@ -743,6 +743,8 @@ def execution_files(runs: Runs) -> tuple:
     ext = receipt('R13', 'q13_extension') or {}
     traced = [c for c in ext.get('checks', []) if 'traced' in c['check']]
     prof = {'schema': 'elpis-r13-execution-profile/1', 'kernels_two_hop': profile.get('kernels_two_hop'),
+            'components_two_hop': profile.get('components_two_hop'),
+            'components_stimulated': profile.get('components_stimulated'),
             'internal_events': profile.get('internal_events'), 'operand_lookups': profile.get('operand_lookups'),
             'profile_two_hop': profile.get('profile_two_hop'), 'environment': profile.get('environment'),
             'git': profile.get('git')}

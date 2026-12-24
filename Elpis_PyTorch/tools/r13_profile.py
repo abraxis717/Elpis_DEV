@@ -146,6 +146,86 @@ def kernel_breakdown(torch, weights, count: int, specialized: bool) -> dict:
     return out
 
 
+def component_breakdown(torch, weights, count: int, stimulation: bool = False) -> dict:
+    """Per-component time of forced two-hop actions with the eager kernels (a traced graph cannot be split): per
+    action, each relationship's block and heads, the input projections, APRA refinement, integration, Decode, the
+    resident read, the register, validation and the recurrent step at commit. The timers add overhead: compare the
+    components with each other, not their sum with an unprofiled latency. With ``stimulation`` the configuration
+    adds ``orient.stimulate`` with its gate forced open (timing does not depend on weight values)."""
+    from elpis_unified.relational import RelationalConfig, evolution, faculties as ops, session as rs
+    from elpis_unified.relational.extension import ExtensionConfig
+    torch.set_num_threads(1)
+    ep = stream(torch, 256)
+    config = RelationalConfig(dense_hidden=64, extension=ExtensionConfig(relationships=('orient.stimulate',))) \
+        if stimulation else None
+    tower = build(torch, relational=config, weights=None if stimulation else weights, force_hops=2,
+                  stimulate=stimulation)
+    s = rs.RelationalSession(tower, specialized=False)
+    s.admit_initial(ep.pages[0], ep.x[0, :1].to(torch.uint8))
+    spent: dict = {}
+    restore: list = []
+
+    def patch(obj, name: str, label):
+        """Time ``obj.name``; ``label`` is a string or a function of the call's arguments."""
+        inner, own = getattr(obj, name), name in vars(obj)
+
+        def wrapped(*args, **kwargs):
+            start = time.perf_counter()
+            out = inner(*args, **kwargs)
+            key = label(args) if callable(label) else label
+            spent[key] = spent.get(key, 0.0) + time.perf_counter() - start
+            return out
+        setattr(obj, name, wrapped)
+        restore.append((obj, name, inner if own else None))
+
+    sub = tower.relational
+    for name, faculty in sub.faculties.items():
+        if name == 'act':                    # timed whole, inside the integration
+            continue
+        patch(faculty, 'represent', lambda args: 'relation:' + args[0])
+        patch(faculty, 'project', f'projection:{name}')
+        for head_name, head in faculty.heads.items():
+            relation = max((r for r in faculty.relations if head_name.startswith(r.replace('.', '_'))), key=len)
+            patch(head, 'forward', 'relation:' + relation)
+    if sub.extension is not None:
+        patch(sub.extension, 'emit', lambda args: 'relation:' + args[1])
+    patch(sub, 'integrate', 'integration')
+    patch(tower, 'act', 'decode')
+    patch(ops, 'refine', 'apra_refinement')
+    patch(evolution, 'step_serial', 'stimulated_recurrent_step')
+    patch(rs, 'validate', 'revision_validation')
+    for method in ('publish', 'read', 'read_operand', 'retain'):
+        patch(rs.Register, method, 'register')
+    carrier = s.model.resident
+    patch(carrier, 'read' if tower.relational.config.extension is None else 'read_bounded', 'harp_read')
+    patch(s.core.backbone, 'encode', 'recurrent_step')
+    groups = {'router': ('relation:orient.route', 'relation:decide.continue'),
+              'query_construction': ('relation:orient.query', 'relation:decide.query'),
+              'publication': ('relation:orient.publish', 'relation:observe.publish', 'register'),
+              'stimulation': ('relation:orient.stimulate',)}
+    per_action: list = []
+    try:
+        for t in range(count + WARM):
+            spent.clear()
+            start = time.perf_counter()
+            ticket, _, report = s.prepare_relational()
+            s.commit(ticket, ep.x[0, (t + 1) % ep.x.shape[1]].reshape(1, 1))
+            elapsed = time.perf_counter() - start
+            if t >= WARM:
+                row = dict(spent, action=elapsed)
+                row.update({g: sum(spent.get(k, 0.0) for k in keys) for g, keys in groups.items()})
+                per_action.append(row)
+    finally:
+        for obj, name, original in reversed(restore):
+            if original is None:
+                delattr(obj, name)
+            else:
+                setattr(obj, name, original)
+        s.retire()
+    keys = sorted({k for row in per_action for k in row})
+    return {k: stats([row.get(k, 0.0) for row in per_action]) for k in keys}
+
+
 def internal_events(torch, count: int) -> dict:
     """Internal transitions (``orient.evolve``): the latency of one evolve() event after a proposal."""
     from elpis_unified.relational import RelationalConfig
@@ -277,6 +357,8 @@ def main(argv=None) -> int:
     report['latency'] = [relational_latency(torch, t, args.weights, args.count) for t in (1, 4)]
     report['kernels_two_hop'] = {label: kernel_breakdown(torch, args.weights, args.count // 2, spec)
                                  for label, spec in (('eager', False), ('specialized', True))}
+    report['components_two_hop'] = component_breakdown(torch, args.weights, args.count // 2)
+    report['components_stimulated'] = component_breakdown(torch, args.weights, args.count // 2, stimulation=True)
     report['internal_events'] = internal_events(torch, args.count // 2)
     report['operand_lookups'] = operand_latency(torch, args.operand_weights, args.count // 2)
     report['profile_two_hop'] = {label: profile_split(torch, args.weights, spec)
