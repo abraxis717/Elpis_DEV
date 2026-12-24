@@ -352,6 +352,10 @@ def soft_gap(run, kind):
     return round(entry['soft_accuracy'] - entry['accuracy'], 4)
 
 
+def soft_gaps(r: dict, kinds) -> dict:
+    return {k: seeds_of(r, lambda x, k=k: soft_gap(x, k)) for k in kinds}
+
+
 def final_route_probability(run):
     curve = run.get('training', {}).get('curve') or []
     return curve[-1].get('p_hop1') if curve else None
@@ -360,8 +364,7 @@ def final_route_probability(run):
 def arm_record(r: dict) -> dict:
     out = {'seeds': len(r), 'accuracy': kinds_table(r), 'macro': seeds_of(r, macro),
            'macro_with_mixed': seeds_of(r, lambda x: macro(x, kinds=TRAINED_KINDS))}
-    out['soft_minus_hard'] = {k: seeds_of(r, lambda x, k=k: soft_gap(x, k))
-                              for k in ('local', 'lookup1', 'register', 'delayed')}
+    out['soft_minus_hard'] = soft_gaps(r, ('local', 'lookup1', 'register', 'delayed'))
     out['final_route_probability'] = seeds_of(r, final_route_probability)
     names = sorted({n for x in r.values() for n in x.get('interventions', {})})
     out['interventions'] = {n: {k: seeds_of(r, lambda x, n=n, k=k: intervention_acc(x, n, k))
@@ -551,7 +554,7 @@ def retrieval(runs: Runs, declared: dict) -> dict:
             arms[name] = {'status': 'NOT_EXECUTED'}
             continue
         variants = sorted({v for x in r.values() for v in x.get('variants', {})})
-        arms[name] = {'familiar': kinds_table(r),
+        arms[name] = {'familiar': kinds_table(r), 'soft_minus_hard': soft_gaps(r, ('local', 'operand1', 'operand2')),
                       'variants': {v: {k: seeds_of(r, lambda x, v=v, k=k: variant_acc(x, v, k))
                                        for k in ('operand1', 'operand2')} for v in variants},
                       'interventions': {n: {k: seeds_of(r, lambda x, n=n, k=k: intervention_acc(x, n, k))
@@ -613,6 +616,7 @@ def composition(runs: Runs, declared: dict) -> dict:
             arms[name] = {'status': 'NOT_EXECUTED'}
             continue
         arms[name] = {'accuracy': kinds_table(r), 'composition_mean': seeds_of(r, lambda x: macro(x, kinds=COMPOSE_KINDS)),
+                      'soft_minus_hard': soft_gaps(r, COMPOSE_KINDS + ('local', 'register')),
                       'unseen': {k: seeds_of(r, lambda x, k=k: variant_acc(x, 'unseen', k))
                                  for k in ('recall_lookup', 'recall_chain', 'update', 'operand1')},
                       'interventions': {n: {k: seeds_of(r, lambda x, n=n, k=k: intervention_acc(x, n, k))
@@ -907,6 +911,13 @@ def results_markdown(out: dict, evolution: dict) -> str:
     kinds = ('recall_lookup', 'recall_chain', 'update', 'operand2', 'local')
     rows = [[name, *kind_cells(arm, kinds)] for name, arm in g.get('arms', {}).items() if 'accuracy' in arm]
     parts += ['## G: compositions (recall_chain never trained)', table(['arm', *kinds], rows)]
+    rows = [[title, name, *[seed_cells(arm['soft_minus_hard'].get(k)) for k in keys]]
+            for title, section, keys in (('E', e, ('local', 'operand1', 'operand2')),
+                                         ('G', g, ('local', 'recall_lookup', 'update')))
+            for name, arm in section.get('arms', {}).items() if arm.get('soft_minus_hard')]
+    if rows:
+        parts += ['Probability-weighted minus serving accuracy in E (local, operand1, operand2) and G (local, '
+                  'recall_lookup, update):', table(['phase', 'arm', 'local', 'first kind', 'second kind'], rows)]
 
     h = out.get('frozen_faculty_compatibility.json', {})
     rows = []
