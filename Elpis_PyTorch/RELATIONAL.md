@@ -219,6 +219,36 @@ the relational kernels as TorchScript traces taken inside the per-item exact mod
 the same operators without the mode's Python dispatch, bit-identical to eager and
 to each drone alone. Traces are rebuilt when the weight generation advances.
 
+## R13 state and parameter ownership
+
+With an extension, each drone holds, in addition to the R12 state above:
+
+| State | Size | Written by | Dropped when |
+|---|---|---|---|
+| operand register (one identity) and its revision tags | 16 bytes | `orient.retain`, `observe.retain` | context revision, address epoch or weight generation changes; `reset_active()` |
+| pending stimulus (evidence payload, feedback value, gate) | two 128-float payloads and a gate | `orient.stimulate`, `observe.stimulate` | applied to the next byte; `reset_active()` |
+| pending internal transition (latent input) and its tags | 128 floats | `orient.evolve` | applied once; stale tags; `reset_active()` |
+| position bookkeeping and the last evolved orientation | 128 floats and integers | internal evolution | `reset_active()` |
+
+Shared, on the tower: the frozen parameters, `tower.relational`, and a bounded
+cache (4096 entries) of lifted operand queries derived from frozen weights, keyed
+by operand bytes and rebuilt when the weight generation advances.
+
+Parameters per configuration (compact substrate; counted in
+`evidence/R13/relational_parameter_ownership.json`):
+
+| Configuration | Trainable | Frozen | Total |
+|---|---|---|---|
+| R12 compact (`dense_hidden=64`), the R13B substrate | 250,185 | 652,972 | 903,157 |
+| with `orient.stimulate` | 258,634 | 652,972 | 911,606 |
+| operand lookups (`orient.lookup`, `decide.lookup`) | 284,698 | 652,972 | 937,670 |
+| temporal-credit operand retention (R13D) | 296,786 | 652,972 | 949,758 |
+
+The frozen set is the same in every configuration. The only write to a frozen
+parameter anywhere in R13 is the R13H geometry fixture, which sets a synthetic
+temporal code before training on a labelled synthetic tower; it is not a
+deployable configuration.
+
 ## A known training/serving gap: `observe.stimulate` under a hop cost
 
 The stimulus of `observe.stimulate` is weighted by the route: by its probability in
@@ -266,6 +296,10 @@ python -B tools/r13_experiments.py --cost 0.05 --study composition,stimulation_f
 
 ```bash
 python -B tools/r13_diagnostics.py --cache CACHE
+```
+
+```bash
+python -B tools/r13_novel_keys.py --cache CACHE
 ```
 
 ```bash

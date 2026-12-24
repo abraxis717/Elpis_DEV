@@ -101,6 +101,29 @@ Next boundary, in order:
 6. **GPU.** `q12_device.py` compares CPU and CUDA when a device exists; nothing has run on one. Historical
    pretrained checkpoints are unpublished (blocked).
 
+## Relational state evolution (R13)
+
+Start with the R13 sections of `RELATIONAL.md`, then `evidence/R13/FINDINGS.md` and `RESULTS.md`;
+`evidence/R13/ARCHITECTURAL_DISPOSITION.json` names what was selected. Requalify with `qualification/run_all.py`
+(`q13_*`); reproduce with `tools/r13_experiments.py` and judge with `tools/r13_report.py` against
+`evidence/R13/predeclared_gates.json`. A new question needs a new, predeclared assay.
+
+Next boundary, in order:
+
+1. **Choosing what to look up.** The operand lookups query the exact identity on only 8 to 61% of queries and
+   otherwise a partial span; that is the loss beyond 64 same-cue pages. One seed never queries the retrieved
+   value for the second hop.
+2. **Composed recalls.** Operand retention answers register recall but not register-then-lookup or delayed
+   recall. Removing the ERSA recurrence at evaluation raised both on two seeds, which suggests interference;
+   it has not been tested.
+3. **`observe.stimulate` serving weight.** Make serving use the weight training uses (or drop the
+   relationship), then rerun the combined stimulation arm; it cannot be combined with a hop cost as it is.
+4. **Byte-free evolution.** `orient.evolve` did not learn the write that next-byte feedback learns. Cause
+   unknown.
+5. **Pretrained faculties.** Low-rank orientation, a confident direct output, and on two seeds a frozen readout
+   that cannot express the temporal targets. Input calibration helps (+0.14 macro) but is not qualified.
+6. **GPU.** Still nothing has run on one; CUDA claims stay blocked.
+
 ## Boundaries to keep
 
 - New behavior goes in `src/elpis_unified/`; conserved trees stay byte-identical.
