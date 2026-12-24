@@ -6,7 +6,7 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "NONE (R11 delivered; R6 on HOLD)",
+ "active_phase": "NONE (R12 delivered PARTIAL; R6 on HOLD)",
  "completed_phases": [
   "R0",
   "R1",
@@ -19,7 +19,8 @@
   "R8",
   "R9",
   "R10",
-  "R11"
+  "R11",
+  "R12"
  ],
  "phase_status": {
   "R0": "PASS",
@@ -33,9 +34,10 @@
   "R8": "PASS",
   "R9": "PASS",
   "R10": "PARTIAL",
-  "R11": "PARTIAL"
+  "R11": "PARTIAL",
+  "R12": "PARTIAL"
  },
- "latest_implementation_commit": "65fd9766d030ab42d55341c8b39687e1c7ec64c8",
+ "latest_implementation_commit": "471982ff95e6d1cf8fbef434cd100647384963b1",
  "components": {
   "HARP": "SESSION_PASS_SWARM_SEAL_CORRECTED_16_KEY_RETRIEVAL_AT_CHANCE",
   "ERSA": "GRADIENT_PASS",
@@ -48,9 +50,10 @@
   "CHRONOS": "BLOCKED_FORECAST_SLOT_PASS",
   "EXPERT_BANK": "SHARED_SUBSTRATE_PASS",
   "MOE": "HOLD_CONTRIBUTION_GATE_UNMET",
-  "TRAINING": "HARNESS_PASS",
+  "TRAINING": "FROZEN_FACULTY_TRAINER_PASS",
   "PERFORMANCE": "CPU_SWARM_MEASURED_TARGETS_PARTLY_UNMET_NO_HARDWARE_QUALIFICATION",
-  "SWARM_RUNTIME": "CPU_QUALIFIED_EXACT_CONSERVATION_SEGMENTED_CONTEXT"
+  "SWARM_RUNTIME": "CPU_QUALIFIED_EXACT_CONSERVATION_SEGMENTED_CONTEXT",
+  "RELATIONAL": "RETRIEVAL_1HOP_AND_TEMPORAL_LEARNED_FROZEN_FACULTIES;REGISTER_WRITES_AND_ZERO_COST_2HOP_UNMET"
  },
  "predecessor_baseline": {
   "note": "UCB suites run unmodified on the untouched baseline with torch 2.8.0+cu128 / Python 3.11 (CPU)",
@@ -83,7 +86,8 @@
   "W5C4D4 historical counts (scifact corpus, prefix8 weights unpublished)",
   "live Chronos serving",
   "UCB suites DEPENDENCY_CLOSURE, W5C4D4_R1, W5C4D4_R2, BACKBONE, ARMS, CHRONOS (unpublished assets or sealed paths)",
-  "q10_device and q11_device CUDA gates, device_entry CUDA entries (no CUDA device)"
+  "q10_device and q11_device CUDA gates, device_entry CUDA entries (no CUDA device)",
+  "q12_device CUDA gates (no CUDA device)"
  ],
  "limitations": {
   "numerical": [
@@ -97,7 +101,13 @@
    "HARP product of cosine softmaxes puts at most about 0.5 weight on one page; 16-key retrieval stays at chance.",
    "The evidence read collapses onto its null slot when a distractor page is present.",
    "segmented bank products and cached encodings are bit-exact only where calibrated per thread count; the encoding cache is off at 4 threads on this host",
-   "pages whose first 24 bytes agree have equal keys: the selected page depends on admission history (inherited from the predecessor)"
+   "pages whose first 24 bytes agree have equal keys: the selected page depends on admission history (inherited from the predecessor)",
+   "R12 cpu only: no GPU execution of the relational substrate",
+   "R12: register writes and recall through the learned register are not learned in any gated arm (oracle routes reach 1.00)",
+   "R12: relational retrieval fails closed when more than 64 resident pages share one cue (cue configured)",
+   "R12: geometry carries no signal with random frozen faculties (zero temporal code)",
+   "R12: pretrained-condition outcomes depend on the frozen weights (temporal/geometric learned on one seed of three)",
+   "R12: synthetic fixtures only; no claim about a pretrained Tower"
   ],
   "performance": [
    "CPU only; no GPU measurement, no hardware qualification",
@@ -105,16 +115,18 @@
    "full-Tower direct byte about 1.2 ms (1 ms stretch unmet); core byte about 0.7-0.8 ms p50 depending on host state",
    "homogeneous open-loop p99 at half sustainable capacity: 4.4 ms median (6.4 ms with settle), not reliably under 5 ms",
    "expert overhead 44% lower than R10 (50% target unmet); synchronous accounting 94% lower",
-   "shared virtual machine with two speed states: run-to-run latency varies up to about 2x"
+   "shared virtual machine with two speed states: run-to-run latency varies up to about 2x",
+   "R12 relational action, 1 thread, p50: act-only 3.5 ms, one hop 5.6 ms, two hops 7.6 ms; core direct byte 1.4 ms"
   ]
  },
  "last_full_qualification": {
-  "commit": "381ab100cfff0d1f751f5d66938a1a8120ab8d37",
+  "commit": "a67e9d24931f3d18349d0924b30d3c58ba85a43f",
   "dirty": false,
-  "checks_passed": 562,
-  "checks_total": 565,
-  "blocked_gates": 21,
+  "checks_passed": 697,
+  "checks_total": 701,
+  "blocked_gates": 28,
   "failed_suites": [
+   "q0_conservation",
    "q6_experts"
   ]
  },

@@ -1,9 +1,12 @@
 # Continuation
 
 Start: branch `pytorch/claude-dev`, `environment/setup_env.sh`,
-`python -B qualification/run_all.py`, then `DEV_STATE.json`. The one failing
-suite is expected: `q6_experts` (expert contribution gate, below). Do not relax
-it; a different question needs a new, predeclared assay.
+`python -B qualification/run_all.py`, then `DEV_STATE.json`. Two suites fail as
+expected: `q6_experts` (expert contribution gate, below; do not relax it, a
+different question needs a new, predeclared assay) and `q0_conservation`, whose
+"no change outside `Elpis_PyTorch/`" check catches the approved CI boundary fix
+(`ELPIS_SYSTEM.json`, `tests/boundary/test_system_authority.py`). Recording
+those two files as an allowed exception is the user's decision.
 
 ## Open objectives
 
