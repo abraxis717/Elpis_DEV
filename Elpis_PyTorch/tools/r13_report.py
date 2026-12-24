@@ -771,6 +771,18 @@ def swarm() -> dict:
     data = load_json(RUNS / 'swarm.json')
     if data is None:
         return {'status': 'HOLD', 'reason': 'swarm benchmark not executed'}
+    for cell in data.get('cells', []):
+        levels = [(r['active'], r['aggregate_actions_per_second'], r['completion']['p99_us'])
+                  for r in cell.get('levels', [])]
+        if not levels:
+            continue
+        best = max(rate for _, rate, _ in levels)
+        cell['pareto_active'] = [a for a, rate, p99 in levels          # no level is both faster and lower-p99
+                                 if not any(r2 >= rate and p2 <= p99 and (r2, p2) != (rate, p99)
+                                            for _, r2, p2 in levels)]
+        cell['saturation'] = {'max_actions_per_second': best,
+                              'smallest_active_within_5_percent': min(a for a, rate, _ in levels
+                                                                      if rate >= 0.95 * best)}
     return data
 
 
