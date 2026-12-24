@@ -422,7 +422,8 @@ def composition_studies(cost: float, stimulation: bool) -> dict:
               'operand_lookup': {'unseen': True}, 'recall_chain': {'unseen': True}}
     wanted = {'families': EVAL_COMPOSE, 'variants': {'unseen': unseen}, 'interventions': [
         'harp', 'apra', 'ersa_recurrence', 'register', 'temporal', 'geometry', 'relation:orient.lookup',
-        'relation:decide.lookup', 'relation:observe.retain', 'relation:state.copy'],
+        'relation:decide.lookup', 'relation:orient.retain', 'relation:observe.retain', 'relation:state.operand',
+        'relation:state.copy'] + (['relation:orient.stimulate'] if stimulation else []),
         'route_controls': {'oracle': {'mode': 'oracle', 'oracle_pages': True}}}
     fixed = {**learned, 'fixed_sources': ['span0.1', 'value']}
     arms = {'compose_learned': (_rc(learned, extra), {}, wanted),
