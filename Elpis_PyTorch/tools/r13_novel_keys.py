@@ -68,17 +68,18 @@ def main(argv=None) -> int:
                 'novel': {'operand_lookup': {'unseen': 'novel'}},
                 'novel_length1': {'operand_lookup': {'unseen': 'novel', 'lengths': [1]}}}
     for cfg in exp.studies(args.cost)['retrieval']:
-        if cfg['name'] not in ARMS:
+        arm = cfg['name'].split('/')[0]
+        if arm not in ARMS:
             continue
         cfg = copy.deepcopy(cfg)
         cfg['load'] = cfg.pop('save')
-        lookups = LOOKUPS if cfg['name'] == 'retrieval_operand' else ()
+        lookups = LOOKUPS if arm == 'retrieval_operand' else ()
         cfg['eval'] = {'families': ['operand_lookup', 'local'], 'variants': variants,
                        'variant_interventions': {name: ['harp', 'apra', *lookups]
                                                  for name in ('novel', 'novel_length1')}}
         result = exp.run(cfg, cache)
         pick = lambda kinds: {k: kinds[k]['accuracy'] for k in ('operand1', 'operand2') if k in kinds}  # noqa: E731
-        entry = {'arm': cfg['name'], 'seed': cfg['seed'],
+        entry = {'arm': arm, 'seed': cfg['seed'],
                  'weights_sha256': hashlib.sha256((cache / cfg['load']).read_bytes()).hexdigest(),
                  'familiar': pick(result['held_out_pooled']),
                  'variants': {v: pick(x['kinds']) for v, x in result['variants'].items()},
@@ -102,6 +103,8 @@ def main(argv=None) -> int:
               'collisions_length_1_2': {'identities': len(identities),
                                         'colliding_share': float((counts[inverse] > 1).float().mean())},
               'runs': out}
+    if len(out) != 7:                     # 3 learned-query, 3 operand, 1 gold-page weights
+        raise SystemExit(f'expected 7 saved retrieval weights, evaluated {len(out)}')
     path = Path(args.out)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(report, indent=1) + '\n')
