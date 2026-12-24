@@ -325,16 +325,21 @@ def context_read(torch, pages_list=(16, 64, 256, 1024)) -> list:
         s.admit_initial(ep.pages[0], ep.x[0, :1].to(torch.uint8))
         carrier, cue = s.model.resident, s._cue()
         u = torch.randn(1, 128, generator=torch.Generator().manual_seed(1))
+        read = dict(generation=carrier.generation, requested=True, cursor=24, authority=tower.authority,
+                    limit=1 << 20)
         samples = []
         for _ in range(200):
             start = time.perf_counter()
-            carrier.read_bounded(tower.harp, cue, u, generation=carrier.generation, requested=True, cursor=24,
-                                 authority=tower.authority, limit=1 << 20)
+            carrier.read_bounded(tower.harp, cue, u, **read)
             samples.append(time.perf_counter() - start)
+        with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU], profile_memory=True) as prof:
+            carrier.read_bounded(tower.harp, cue, u, **read)
+        temporary = sum(max(0, e.self_cpu_memory_usage) for e in prof.key_averages())
         candidates = len(carrier.cue_candidates(int(carrier.cue(cue))))
         resident = sum(t.numel() * t.element_size() for t in (carrier.pages, carrier.keys, carrier.cues,
                                                                carrier.order))
-        out.append({'candidates': candidates, 'read': stats(samples), 'resident_bytes': resident,
+        out.append({'candidates': candidates, 'read': stats(samples), 'allocated_bytes_per_read': temporary,
+                    'resident_bytes': resident,
                     'raw_bytes': carrier.pages.numel(), 'derived_bytes_per_raw_byte': round(
                         (resident - carrier.pages.numel()) / carrier.pages.numel(), 2)})
         s.retire()
