@@ -2,7 +2,7 @@
  "suite": "q5_geometry_temporal",
  "phase": "R5",
  "result": "PASS_WITH_BLOCKED_GATES",
- "utc": "2026-12-24T04:35:14+00:00",
+ "utc": "2026-12-24T08:40:58+00:00",
  "seed": 40001,
  "checks_total": 71,
  "checks_passed": 71,
@@ -31,9 +31,9 @@
    "bound": 4.0
   },
   "nonblocking": {
-   "stalled_32_bytes_s": 0.0914,
-   "control_32_bytes_s": 0.085,
-   "submit_8_samples_s": 6e-05
+   "stalled_32_bytes_s": 0.1595,
+   "control_32_bytes_s": 0.1631,
+   "submit_8_samples_s": 0.000133
   },
   "interventions": {
    "40001": {
@@ -181,7 +181,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "38fa7e89db0a796d3c238067bf09a2e8693c34ba",
+  "commit": "9511e298901f1cc3ab4dfbcbdcb1106add643fc9",
   "dirty": false
  },
  "checks": [
@@ -411,7 +411,7 @@
    "ok": true,
    "check": "submitting samples never waits for the stalled lane",
    "detail": {
-    "seconds": 5.967399920336902e-05
+    "seconds": 0.00013308799998412724
    }
   },
   {

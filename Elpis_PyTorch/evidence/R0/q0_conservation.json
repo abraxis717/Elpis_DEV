@@ -1,15 +1,13 @@
 {
  "suite": "q0_conservation",
  "phase": "R0",
- "result": "FAIL",
- "utc": "2026-12-24T04:34:21+00:00",
+ "result": "PASS",
+ "utc": "2026-12-24T08:39:14+00:00",
  "seed": null,
  "checks_total": 4,
- "checks_passed": 3,
- "checks_failed": 1,
- "failed": [
-  "no change outside Elpis_PyTorch/"
- ],
+ "checks_passed": 4,
+ "checks_failed": 0,
+ "failed": [],
  "blocked": [],
  "metrics": {
   "manifest_files": 508,
@@ -17,10 +15,14 @@
    "Elpis_PyTorch/pyproject.toml": "R1: unified installable distribution (ooda_dev had no packaging metadata)"
   },
   "git_status_counts": {
-   "A": 201,
+   "A": 222,
    "M": 3,
    "D": 0,
    "R": 0
+  },
+  "approved_outside_changes": {
+   "ELPIS_SYSTEM.json": "user-approved CI fix (6357967): registers Elpis_PyTorch as a repository surface and names its directory-name exemptions",
+   "tests/boundary/test_system_authority.py": "user-approved CI fix (6357967): the boundary test honors those exemptions and fails on stale ones"
   }
  },
  "notes": [],
@@ -35,7 +37,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "38fa7e89db0a796d3c238067bf09a2e8693c34ba",
+  "commit": "9511e298901f1cc3ab4dfbcbdcb1106add643fc9",
   "dirty": false
  },
  "checks": [
@@ -54,13 +56,10 @@
    }
   },
   {
-   "ok": false,
-   "check": "no change outside Elpis_PyTorch/",
+   "ok": true,
+   "check": "no change outside Elpis_PyTorch/ beyond the approved files",
    "detail": {
-    "outside": [
-     "ELPIS_SYSTEM.json",
-     "tests/boundary/test_system_authority.py"
-    ]
+    "outside": []
    }
   },
   {
