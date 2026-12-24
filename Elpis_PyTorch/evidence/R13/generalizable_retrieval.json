@@ -1314,8 +1314,8 @@
   ],
   "source": "runs/novel_keys.json",
   "git": {
-   "commit": "5c17c545b314dbf71f41f9ae7df1ff93e4959785",
-   "dirty": true
+   "commit": "d68bbbd2172625835084c2b2087914ed0f6131c4",
+   "dirty": false
   }
  },
  "failure_mechanism": "R12's learned query is a linear map of h onto frozen page keys. It still works on new strings of letters seen in training (0.68 one hop) and fails on bytes never seen (0.12; chance 0.06), which is R12's unseen-key failure. The operand lookup builds the query from the operand bytes with the frozen page encoder: on never-seen bytes it reaches 0.93 one hop and 0.48 two hops.",
