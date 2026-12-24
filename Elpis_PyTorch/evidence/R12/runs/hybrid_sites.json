@@ -1,0 +1,4747 @@
+{
+ "schema": "elpis-relational-study/1",
+ "study": "hybrid_sites",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "628f32816aa620408b0daba05f1f9321973cb3cb",
+  "dirty": false
+ },
+ "steps": 6000,
+ "seeds": [
+  40001,
+  7,
+  123
+ ],
+ "runs": [
+  {
+   "config": {
+    "name": "sparse_act/random/seed40001",
+    "label": "sparse_act",
+    "arm": "relational",
+    "condition": "random",
+    "seed": 40001,
+    "relational": {
+     "substrate": "hybrid",
+     "sparse": [
+      "act"
+     ]
+    },
+    "train": {
+     "steps": 6000
+    },
+    "eval": {
+     "interventions": [
+      "harp",
+      "apra",
+      "ersa",
+      "ersa_recurrence",
+      "geometry",
+      "temporal",
+      "register"
+     ]
+    }
+   },
+   "parameters": {
+    "total": 989433,
+    "relational": 336461,
+    "by_faculty": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 50181,
+      "active_per_relationship": 32960
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 62337,
+      "active_per_relationship": 41280
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 62337,
+      "active_per_relationship": 49600
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "experts": 24576,
+      "expert_router": 260,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 62404,
+      "active_per_relationship": 41732
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 37184,
+      "active_per_relationship": 32960
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 28994,
+      "active_per_relationship": 24770
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 33024,
+      "active_per_relationship": 28800
+     }
+    },
+    "trainable": 336461,
+    "active_per_route": {
+     "plan0": 199300,
+     "plan1": 315590,
+     "plan2": 315590
+    },
+    "macs": {
+     "plan0": 532992,
+     "plan1": 1021056,
+     "plan2": 1509120,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 270848
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 600,
+      "p_hop1": 0.984,
+      "task_loss": {
+       "lookup": 4.887,
+       "local": 4.828,
+       "chain": 4.885,
+       "register": 5.143,
+       "register_lookup": 5.148,
+       "delayed": 5.145,
+       "temporal": 4.386,
+       "geometric": 4.744
+      }
+     },
+     {
+      "step": 1200,
+      "p_hop1": 0.991,
+      "task_loss": {
+       "lookup": 4.428,
+       "local": 4.223,
+       "chain": 4.424,
+       "register": 5.1,
+       "register_lookup": 5.099,
+       "delayed": 5.138,
+       "temporal": 3.591,
+       "geometric": 4.969
+      }
+     },
+     {
+      "step": 1800,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 4.236,
+       "local": 3.944,
+       "chain": 4.27,
+       "register": 5.056,
+       "register_lookup": 5.097,
+       "delayed": 5.094,
+       "temporal": 3.491,
+       "geometric": 5.018
+      }
+     },
+     {
+      "step": 2400,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 4.103,
+       "local": 3.763,
+       "chain": 4.156,
+       "register": 5.03,
+       "register_lookup": 5.071,
+       "delayed": 5.101,
+       "temporal": 3.432,
+       "geometric": 5.023
+      }
+     },
+     {
+      "step": 3000,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.982,
+       "local": 3.67,
+       "chain": 4.079,
+       "register": 4.987,
+       "register_lookup": 5.092,
+       "delayed": 5.112,
+       "temporal": 3.402,
+       "geometric": 5.049
+      }
+     },
+     {
+      "step": 3600,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.879,
+       "local": 3.61,
+       "chain": 4.003,
+       "register": 4.938,
+       "register_lookup": 5.084,
+       "delayed": 5.096,
+       "temporal": 3.378,
+       "geometric": 5.049
+      }
+     },
+     {
+      "step": 4200,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.814,
+       "local": 3.579,
+       "chain": 3.958,
+       "register": 4.914,
+       "register_lookup": 5.056,
+       "delayed": 5.091,
+       "temporal": 3.36,
+       "geometric": 5.046
+      }
+     },
+     {
+      "step": 4800,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.743,
+       "local": 3.539,
+       "chain": 3.904,
+       "register": 4.88,
+       "register_lookup": 5.075,
+       "delayed": 5.087,
+       "temporal": 3.347,
+       "geometric": 5.057
+      }
+     },
+     {
+      "step": 5400,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.705,
+       "local": 3.499,
+       "chain": 3.877,
+       "register": 4.888,
+       "register_lookup": 5.086,
+       "delayed": 5.101,
+       "temporal": 3.343,
+       "geometric": 5.075
+      }
+     },
+     {
+      "step": 6000,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.7,
+       "local": 3.526,
+       "chain": 3.874,
+       "register": 4.855,
+       "register_lookup": 5.053,
+       "delayed": 5.085,
+       "temporal": 3.34,
+       "geometric": 5.067
+      }
+     }
+    ],
+    "seconds": 619.9,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.0,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "lookup",
+      "local",
+      "chain",
+      "lookup",
+      "register",
+      "chain",
+      "lookup",
+      "register_lookup",
+      "register",
+      "delayed",
+      "temporal",
+      "geometric"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [
+      [
+       0.0,
+       1
+      ],
+      [
+       0.15,
+       2
+      ],
+      [
+       0.3,
+       4
+      ],
+      [
+       0.45,
+       8
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 40001
+    }
+   },
+   "frozen": {
+    "before": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "after": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 336461
+   },
+   "gradient_attribution": {
+    "lookup": {
+     "faculty": {
+      "orient": 0.0957135417307257,
+      "observe": 0.059199030666482265,
+      "decide": 0.11279718849420374,
+      "act": 0.20199752433175974,
+      "geometry": 0.0011769882813804338,
+      "temporal": 0.005490798007764688,
+      "state": 0.0110430047924714
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.006101772132790122,
+      "orient_guide": 0.013625325553894615,
+      "orient_publish": 0.004069375695986321,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.03612892323568762,
+      "observe_publish": 0.0009704050664878387,
+      "observe_publish_gate": 0.00029091254692804446,
+      "observe_stimulate": null,
+      "decide_correct": 0.043985036258324124,
+      "decide_continue": 0.001518280034474598,
+      "decide_query": 0.014380780750249685,
+      "act_integrate": 0.08266858806757725,
+      "geometry_condition": 0.001176936683950002,
+      "temporal_condition": 0.005295144073065832,
+      "state_recall": 0.007726116899170363
+     },
+     "experts": {
+      "act": [
+       0.03079838864505291,
+       0.027995916083455086,
+       0.041901081800460815,
+       0.08170069754123688
+      ]
+     },
+     "frozen_parameters_with_gradient": []
+    },
+    "chain": {
+     "faculty": {
+      "orient": 0.05854991301634234,
+      "observe": 0.06819945949375317,
+      "decide": 0.10948830344201689,
+      "act": 0.17601959623954805,
+      "geometry": 0.00043622768865471157,
+      "temporal": 0.006500893710487773,
+      "state": 0.017046414054056123
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.0027484442790173995,
+      "orient_guide": 0.013992581877335078,
+      "orient_publish": 0.007509725002764829,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.0400217074736801,
+      "observe_publish": 0.0005681764126948375,
+      "observe_publish_gate": 1.9109053937490132e-09,
+      "observe_stimulate": null,
+      "decide_correct": 0.044163018455217716,
+      "decide_continue": 0.0009885147490661975,
+      "decide_query": 0.011763084241753359,
+      "act_integrate": 0.0782829952815147,
+      "geometry_condition": 0.00043619594356273305,
+      "temporal_condition": 0.006271842779933088,
+      "state_recall": 0.010716989330446566
+     },
+     "experts": {
+      "act": [
+       0.01649683341383934,
+       0.03471527621150017,
+       0.036422379314899445,
+       0.06893833726644516
+      ]
+     },
+     "frozen_parameters_with_gradient": []
+    },
+    "register_lookup": {
+     "faculty": {
+      "orient": 0.9794737342396004,
+      "observe": 0.22761818261715167,
+      "decide": 0.3342302074264405,
+      "act": 0.32078078781043917,
+      "geometry": 0.0009074300677846345,
+      "temporal": 0.003113501122879174,
+      "state": 0.005746127022578323
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.20298330847305368,
+      "orient_guide": 0.00586246620944095,
+      "orient_publish": 0.003791302203187975,
+      "orient_publish_gate": 4.174194443032793e-20,
+      "observe_evidence": 0.10599218401120215,
+      "observe_publish": 0.006601270439021029,
+      "observe_publish_gate": 0.0005187149714267608,
+      "observe_stimulate": null,
+      "decide_correct": 0.05349473917424757,
+      "decide_continue": 0.0012638874752820754,
+      "decide_query": 0.07959617366782842,
+      "act_integrate": 0.2129252651344344,
+      "geometry_condition": 0.0009072607883139225,
+      "temporal_condition": 0.0030601564011561097,
+      "state_recall": 0.003789500189748951
+     },
+     "experts": {
+      "act": [
+       0.002417617943137884,
+       6.52751768939197e-05,
+       0.11285711079835892,
+       0.061882153153419495
+      ]
+     },
+     "frozen_parameters_with_gradient": []
+    },
+    "temporal": {
+     "faculty": {
+      "orient": 0.04572541104965814,
+      "observe": 0.02470249192781997,
+      "decide": 0.028056667647135398,
+      "act": 0.11015464034772873,
+      "geometry": 0.0002393289145730122,
+      "temporal": 0.0032111149604498253,
+      "state": 0.003236983262296291
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.006786582757300236,
+      "orient_guide": 0.004704934158568865,
+      "orient_publish": 0.0009952285734077134,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.01477515695369283,
+      "observe_publish": 7.27999389838341e-05,
+      "observe_publish_gate": 5.442614099618152e-21,
+      "observe_stimulate": null,
+      "decide_correct": 0.01040442883524069,
+      "decide_continue": 0.0006298830398175137,
+      "decide_query": 0.005558397331075351,
+      "act_integrate": 0.06646790362938614,
+      "geometry_condition": 0.0002392980043712946,
+      "temporal_condition": 0.002522516955394257,
+      "state_recall": 0.002603046703332623
+     },
+     "experts": {
+      "act": [
+       0.043594758957624435,
+       0.05405300110578537,
+       0.0001810127723729238,
+       0.0007477835169993341
+      ]
+     },
+     "frozen_parameters_with_gradient": []
+    }
+   },
+   "router_gradient": {
+    "episodes": 16,
+    "mean_gradient_norm": 0.0,
+    "variance": 0.0,
+    "relative_variance": 0.0
+   },
+   "held_out": {
+    "local": {
+     "local": {
+      "accuracy": 0.9728,
+      "hops": 2.0
+     }
+    },
+    "lookup": {
+     "local": {
+      "accuracy": 0.9381,
+      "hops": 2.0
+     },
+     "lookup1": {
+      "accuracy": 0.8712,
+      "hops": 2.0
+     }
+    },
+    "chain": {
+     "local": {
+      "accuracy": 0.9482,
+      "hops": 2.0
+     },
+     "lookup1": {
+      "accuracy": 0.8815,
+      "hops": 2.0
+     },
+     "lookup2": {
+      "accuracy": 0.0714,
+      "hops": 2.0
+     }
+    },
+    "register": {
+     "register": {
+      "accuracy": 0.1354,
+      "hops": 2.0
+     }
+    },
+    "register_lookup": {
+     "register_lookup": {
+      "accuracy": 0.1094,
+      "hops": 2.0
+     }
+    },
+    "delayed": {
+     "delayed": {
+      "accuracy": 0.0938,
+      "hops": 2.0
+     }
+    },
+    "temporal": {
+     "temporal": {
+      "accuracy": 1.0,
+      "hops": 2.0
+     }
+    },
+    "geometric": {
+     "geometric": {
+      "accuracy": 0.1094,
+      "hops": 2.0
+     }
+    },
+    "register_chain": {
+     "register_chain": {
+      "accuracy": 0.1042,
+      "hops": 2.0
+     }
+    }
+   },
+   "held_out_pooled": {
+    "local": {
+     "accuracy": 0.9567,
+     "soft_accuracy": 0.9563,
+     "ce": 3.5004,
+     "hops": 2.0,
+     "n": 2150
+    },
+    "lookup1": {
+     "accuracy": 0.875,
+     "soft_accuracy": 0.8723,
+     "ce": 3.8567,
+     "hops": 2.0,
+     "n": 368
+    },
+    "lookup2": {
+     "accuracy": 0.0714,
+     "soft_accuracy": 0.0794,
+     "ce": 5.1,
+     "hops": 2.0,
+     "n": 126
+    },
+    "register": {
+     "accuracy": 0.1354,
+     "soft_accuracy": 0.1354,
+     "ce": 5.0421,
+     "hops": 2.0,
+     "n": 192
+    },
+    "register_lookup": {
+     "accuracy": 0.1094,
+     "soft_accuracy": 0.1042,
+     "ce": 5.0715,
+     "hops": 2.0,
+     "n": 192
+    },
+    "delayed": {
+     "accuracy": 0.0938,
+     "soft_accuracy": 0.1016,
+     "ce": 4.9781,
+     "hops": 2.0,
+     "n": 128
+    },
+    "temporal": {
+     "accuracy": 1.0,
+     "soft_accuracy": 1.0,
+     "ce": 3.3253,
+     "hops": 2.0,
+     "n": 1024
+    },
+    "geometric": {
+     "accuracy": 0.1094,
+     "soft_accuracy": 0.1094,
+     "ce": 5.0746,
+     "hops": 2.0,
+     "n": 1024
+    },
+    "register_chain": {
+     "accuracy": 0.1042,
+     "soft_accuracy": 0.1042,
+     "ce": 5.028,
+     "hops": 2.0,
+     "n": 192
+    }
+   },
+   "rates": {
+    "hops_per_position": 1.9915,
+    "publications_per_position": 0.9558,
+    "unnecessary_hop_rate": 0.9829,
+    "missing_hop_rate": 0.0,
+    "destination_accuracy": 0.0171,
+    "plan_counts": [
+     0,
+     78,
+     9138
+    ],
+    "plan_entropy": 0.0444
+   },
+   "horizons": {
+    "register": {
+     "1-2": 0.7333333333333333,
+     "3-8": 0.4482758620689655,
+     "9-16": 0.017543859649122806,
+     "17-31": 0.01098901098901099
+    },
+    "register_lookup": {
+     "1-2": 0.2,
+     "3-8": 0.1794871794871795,
+     "9-16": 0.0784313725490196,
+     "17-31": 0.09278350515463918
+    },
+    "delayed": {
+     "1-2": 0.0,
+     "3-8": 0.0,
+     "9-16": 0.13513513513513514,
+     "17-31": 0.1076923076923077
+    },
+    "register_chain": {
+     "1-2": 0.1111111111111111,
+     "3-8": 0.13513513513513514,
+     "9-16": 0.12244897959183673,
+     "17-31": 0.08247422680412371
+    }
+   },
+   "interventions": {
+    "harp": {
+     "local": {
+      "accuracy": 0.9566,
+      "soft_accuracy": 0.9566,
+      "ce": 3.5001,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.0409,
+      "soft_accuracy": 0.0409,
+      "ce": 5.2055,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.1475,
+      "soft_accuracy": 0.1475,
+      "ce": 5.0898,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.1146,
+      "soft_accuracy": 0.1146,
+      "ce": 5.0821,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1354,
+      "soft_accuracy": 0.1354,
+      "ce": 5.0687,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1094,
+      "soft_accuracy": 0.1094,
+      "ce": 4.9533,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.3239,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1152,
+      "soft_accuracy": 0.1152,
+      "ce": 5.0676,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0104,
+      "soft_accuracy": 0.0104,
+      "ce": 5.0955,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "apra": {
+     "local": {
+      "accuracy": 0.933,
+      "soft_accuracy": 0.933,
+      "ce": 3.6267,
+      "hops": 1.999,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.0585,
+      "soft_accuracy": 0.0526,
+      "ce": 5.2478,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.082,
+      "soft_accuracy": 0.082,
+      "ce": 5.2482,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.1042,
+      "soft_accuracy": 0.1042,
+      "ce": 5.1262,
+      "hops": 1.958,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1354,
+      "soft_accuracy": 0.1458,
+      "ce": 5.0945,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.0938,
+      "soft_accuracy": 0.0938,
+      "ce": 4.9666,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 0.998,
+      "soft_accuracy": 0.998,
+      "ce": 3.4711,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1133,
+      "soft_accuracy": 0.1133,
+      "ce": 5.2432,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0208,
+      "soft_accuracy": 0.0208,
+      "ce": 5.1102,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "ersa": {
+     "local": {
+      "accuracy": 0.095,
+      "soft_accuracy": 0.095,
+      "ce": 5.3196,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.0117,
+      "soft_accuracy": 0.0117,
+      "ce": 5.5393,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.0492,
+      "soft_accuracy": 0.0328,
+      "ce": 5.4433,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.0,
+      "soft_accuracy": 0.0001,
+      "ce": 5.4008,
+      "hops": 1.969,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1875,
+      "soft_accuracy": 0.1875,
+      "ce": 5.1251,
+      "hops": 1.979,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1406,
+      "soft_accuracy": 0.1562,
+      "ce": 5.1597,
+      "hops": 1.969,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 0.0801,
+      "soft_accuracy": 0.0801,
+      "ce": 5.4184,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1152,
+      "soft_accuracy": 0.1152,
+      "ce": 5.2718,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.1354,
+      "soft_accuracy": 0.1247,
+      "ce": 5.0488,
+      "hops": 1.99,
+      "n": 96
+     }
+    },
+    "ersa_recurrence": {
+     "local": {
+      "accuracy": 0.4253,
+      "soft_accuracy": 0.4235,
+      "ce": 4.5194,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.9298,
+      "soft_accuracy": 0.9298,
+      "ce": 3.7399,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.082,
+      "soft_accuracy": 0.082,
+      "ce": 5.0824,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.0,
+      "soft_accuracy": 0.0,
+      "ce": 5.5991,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.125,
+      "soft_accuracy": 0.125,
+      "ce": 5.058,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.0625,
+      "soft_accuracy": 0.0625,
+      "ce": 5.037,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.2943,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1484,
+      "soft_accuracy": 0.1484,
+      "ce": 4.8989,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0,
+      "soft_accuracy": 0.0,
+      "ce": 4.9725,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "geometry": {
+     "local": {
+      "accuracy": 0.9566,
+      "soft_accuracy": 0.9548,
+      "ce": 3.5105,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.8772,
+      "soft_accuracy": 0.8772,
+      "ce": 3.8767,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.0984,
+      "soft_accuracy": 0.1148,
+      "ce": 5.0832,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.1146,
+      "soft_accuracy": 0.1146,
+      "ce": 5.0866,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1458,
+      "soft_accuracy": 0.1354,
+      "ce": 5.0423,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.0938,
+      "soft_accuracy": 0.0938,
+      "ce": 4.9354,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.3264,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1113,
+      "soft_accuracy": 0.1113,
+      "ce": 5.0683,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0521,
+      "soft_accuracy": 0.0521,
+      "ce": 5.049,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "temporal": {
+     "local": {
+      "accuracy": 0.9566,
+      "soft_accuracy": 0.9548,
+      "ce": 3.5105,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.8772,
+      "soft_accuracy": 0.8772,
+      "ce": 3.8767,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.0984,
+      "soft_accuracy": 0.1148,
+      "ce": 5.0832,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.1146,
+      "soft_accuracy": 0.1146,
+      "ce": 5.0866,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1458,
+      "soft_accuracy": 0.1354,
+      "ce": 5.0423,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.0938,
+      "soft_accuracy": 0.0938,
+      "ce": 4.9354,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 0.0898,
+      "soft_accuracy": 0.0898,
+      "ce": 5.1022,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1113,
+      "soft_accuracy": 0.1113,
+      "ce": 5.0683,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0521,
+      "soft_accuracy": 0.0521,
+      "ce": 5.049,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "register": {
+     "local": {
+      "accuracy": 0.21,
+      "soft_accuracy": 0.209,
+      "ce": 4.8369,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.8538,
+      "soft_accuracy": 0.8479,
+      "ce": 3.8886,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.1148,
+      "soft_accuracy": 0.1311,
+      "ce": 5.0727,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.125,
+      "soft_accuracy": 0.125,
+      "ce": 5.0754,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1458,
+      "soft_accuracy": 0.1458,
+      "ce": 5.0428,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1094,
+      "soft_accuracy": 0.1094,
+      "ce": 4.9462,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 0.9998,
+      "ce": 3.3344,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.4141,
+      "soft_accuracy": 0.418,
+      "ce": 4.4432,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0521,
+      "soft_accuracy": 0.0521,
+      "ce": 5.0551,
+      "hops": 2.0,
+      "n": 96
+     }
+    }
+   },
+   "route_controls": {},
+   "variants": {},
+   "expert_utilization": {
+    "lookup": {
+     "act": [
+      773,
+      756,
+      1906,
+      2709
+     ]
+    },
+    "chain": {
+     "act": [
+      745,
+      639,
+      2026,
+      2734
+     ]
+    },
+    "register": {
+     "act": [
+      290,
+      165,
+      2945,
+      2744
+     ]
+    },
+    "temporal": {
+     "act": [
+      1766,
+      1794,
+      231,
+      2353
+     ]
+    }
+   },
+   "seconds": 629.8
+  },
+  {
+   "config": {
+    "name": "sparse_decide/random/seed40001",
+    "label": "sparse_decide",
+    "arm": "relational",
+    "condition": "random",
+    "seed": 40001,
+    "relational": {
+     "substrate": "hybrid",
+     "sparse": [
+      "decide"
+     ]
+    },
+    "train": {
+     "steps": 6000
+    },
+    "eval": {
+     "interventions": [
+      "harp",
+      "apra",
+      "ersa",
+      "ersa_recurrence",
+      "geometry",
+      "temporal",
+      "register"
+     ]
+    }
+   },
+   "parameters": {
+    "total": 989441,
+    "relational": 336469,
+    "by_faculty": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 50181,
+      "active_per_relationship": 32960
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 62337,
+      "active_per_relationship": 41280
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "experts": 24576,
+      "expert_router": 268,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 62605,
+      "active_per_relationship": 37572
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 62144,
+      "active_per_relationship": 53760
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 37184,
+      "active_per_relationship": 32960
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 28994,
+      "active_per_relationship": 24770
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 33024,
+      "active_per_relationship": 28800
+     }
+    },
+    "trainable": 336469,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 340678,
+     "plan2": 340678
+    },
+    "macs": {
+     "plan0": 545024,
+     "plan1": 996992,
+     "plan2": 1448960,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 600,
+      "p_hop1": 0.995,
+      "task_loss": {
+       "lookup": 4.838,
+       "local": 4.755,
+       "chain": 4.831,
+       "register": 5.135,
+       "register_lookup": 5.147,
+       "delayed": 5.148,
+       "temporal": 4.329,
+       "geometric": 4.776
+      }
+     },
+     {
+      "step": 1200,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 4.253,
+       "local": 3.978,
+       "chain": 4.242,
+       "register": 5.099,
+       "register_lookup": 5.101,
+       "delayed": 5.134,
+       "temporal": 3.656,
+       "geometric": 5.047
+      }
+     },
+     {
+      "step": 1800,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 4.066,
+       "local": 3.718,
+       "chain": 4.095,
+       "register": 5.053,
+       "register_lookup": 5.106,
+       "delayed": 5.101,
+       "temporal": 3.548,
+       "geometric": 5.071
+      }
+     },
+     {
+      "step": 2400,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.937,
+       "local": 3.577,
+       "chain": 4.012,
+       "register": 5.034,
+       "register_lookup": 5.075,
+       "delayed": 5.109,
+       "temporal": 3.486,
+       "geometric": 5.06
+      }
+     },
+     {
+      "step": 3000,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.799,
+       "local": 3.506,
+       "chain": 3.926,
+       "register": 4.999,
+       "register_lookup": 5.095,
+       "delayed": 5.121,
+       "temporal": 3.452,
+       "geometric": 5.079
+      }
+     },
+     {
+      "step": 3600,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.695,
+       "local": 3.457,
+       "chain": 3.862,
+       "register": 4.96,
+       "register_lookup": 5.089,
+       "delayed": 5.115,
+       "temporal": 3.423,
+       "geometric": 5.077
+      }
+     },
+     {
+      "step": 4200,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.637,
+       "local": 3.428,
+       "chain": 3.813,
+       "register": 4.929,
+       "register_lookup": 5.059,
+       "delayed": 5.084,
+       "temporal": 3.399,
+       "geometric": 5.075
+      }
+     },
+     {
+      "step": 4800,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.6,
+       "local": 3.419,
+       "chain": 3.788,
+       "register": 4.892,
+       "register_lookup": 5.07,
+       "delayed": 5.086,
+       "temporal": 3.382,
+       "geometric": 5.074
+      }
+     },
+     {
+      "step": 5400,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.557,
+       "local": 3.408,
+       "chain": 3.774,
+       "register": 4.897,
+       "register_lookup": 5.095,
+       "delayed": 5.097,
+       "temporal": 3.374,
+       "geometric": 5.084
+      }
+     },
+     {
+      "step": 6000,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.547,
+       "local": 3.408,
+       "chain": 3.75,
+       "register": 4.864,
+       "register_lookup": 5.063,
+       "delayed": 5.076,
+       "temporal": 3.36,
+       "geometric": 5.078
+      }
+     }
+    ],
+    "seconds": 644.6,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.0,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "lookup",
+      "local",
+      "chain",
+      "lookup",
+      "register",
+      "chain",
+      "lookup",
+      "register_lookup",
+      "register",
+      "delayed",
+      "temporal",
+      "geometric"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [
+      [
+       0.0,
+       1
+      ],
+      [
+       0.15,
+       2
+      ],
+      [
+       0.3,
+       4
+      ],
+      [
+       0.45,
+       8
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 40001
+    }
+   },
+   "frozen": {
+    "before": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "after": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 336469
+   },
+   "gradient_attribution": {
+    "lookup": {
+     "faculty": {
+      "orient": 0.007803759213538584,
+      "observe": 0.08387493258170456,
+      "decide": 0.0460522623559971,
+      "act": 0.1432080281283741,
+      "geometry": 0.0007340023298360072,
+      "temporal": 0.00719494247899827,
+      "state": 0.01821282910149936
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.0002838848619897191,
+      "orient_guide": 0.004008584121754874,
+      "orient_publish": 0.00020039803125403787,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.0201978995036856,
+      "observe_publish": 0.005902292540227452,
+      "observe_publish_gate": 0.003296868264141759,
+      "observe_stimulate": null,
+      "decide_correct": 0.024527701811040224,
+      "decide_continue": 9.12646256101188e-05,
+      "decide_query": 0.0056928146227453414,
+      "act_integrate": 0.06825460249994851,
+      "geometry_condition": 0.0007112090512331172,
+      "temporal_condition": 0.006657887031373868,
+      "state_recall": 0.010742254491269174
+     },
+     "experts": {
+      "decide": [
+       0.01110903825610876,
+       0.008643992245197296,
+       0.005343206226825714,
+       0.012100610882043839
+      ]
+     },
+     "frozen_parameters_with_gradient": []
+    },
+    "chain": {
+     "faculty": {
+      "orient": 0.01157390783223986,
+      "observe": 0.10284911684385431,
+      "decide": 0.12302830006740587,
+      "act": 0.13685659692964094,
+      "geometry": 0.00037206536746986404,
+      "temporal": 0.006191259857826827,
+      "state": 0.021817721427269347
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.0011455747426594787,
+      "orient_guide": 0.0055683287924188024,
+      "orient_publish": 0.0005110323371355892,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.03863537001169215,
+      "observe_publish": 0.009163932198198445,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.04588313928069875,
+      "decide_continue": 5.756683493977884e-05,
+      "decide_query": 0.04063010583044051,
+      "act_integrate": 0.07274797909982438,
+      "geometry_condition": 0.000353645424924065,
+      "temporal_condition": 0.0056244380510277504,
+      "state_recall": 0.010325875753732536
+     },
+     "experts": {
+      "decide": [
+       0.03514426574110985,
+       0.019233036786317825,
+       0.010455619543790817,
+       0.007976453751325607
+      ]
+     },
+     "frozen_parameters_with_gradient": []
+    },
+    "register_lookup": {
+     "faculty": {
+      "orient": 0.022950869292981978,
+      "observe": 0.11705992696613375,
+      "decide": 0.19690176032595733,
+      "act": 0.24458471317696232,
+      "geometry": 0.0007125096681737072,
+      "temporal": 0.0037202595062187566,
+      "state": 0.006252607737173616
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.0006619938153095402,
+      "orient_guide": 0.010589885937396317,
+      "orient_publish": 0.0017980399911536546,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.06562648174570838,
+      "observe_publish": 0.006422378666471752,
+      "observe_publish_gate": 9.080943847449119e-05,
+      "observe_stimulate": null,
+      "decide_correct": 0.06504477887518798,
+      "decide_continue": 0.000946714791556089,
+      "decide_query": 0.05843110575284606,
+      "act_integrate": 0.19140964201782007,
+      "geometry_condition": 0.0007117106080459177,
+      "temporal_condition": 0.003395313153685228,
+      "state_recall": 0.00367233265273925
+     },
+     "experts": {
+      "decide": [
+       0.004373447969555855,
+       0.015033610165119171,
+       0.09689704328775406,
+       0.0013165248092263937
+      ]
+     },
+     "frozen_parameters_with_gradient": []
+    },
+    "temporal": {
+     "faculty": {
+      "orient": 0.005005243089366917,
+      "observe": 0.013081287496731035,
+      "decide": 0.015790099842348575,
+      "act": 0.1666123167187703,
+      "geometry": 0.00023708729082059507,
+      "temporal": 0.005963040016895907,
+      "state": 0.005856708341233578
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.0001723495328648302,
+      "orient_guide": 0.004075176087186183,
+      "orient_publish": 7.432465098831195e-05,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.01003611753183581,
+      "observe_publish": 0.000849507285876832,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.010896654234685473,
+      "decide_continue": 0.0001822935882585554,
+      "decide_query": 0.0014469268204547327,
+      "act_integrate": 0.10821391593786803,
+      "geometry_condition": 0.0002369949355901721,
+      "temporal_condition": 0.004443926463276251,
+      "state_recall": 0.004661904410446985
+     },
+     "experts": {
+      "decide": [
+       0.005132065154612064,
+       0.0021587202791124582,
+       0.0036080607678741217,
+       0.006288660224527121
+      ]
+     },
+     "frozen_parameters_with_gradient": []
+    }
+   },
+   "router_gradient": {
+    "episodes": 16,
+    "mean_gradient_norm": 0.0,
+    "variance": 0.0,
+    "relative_variance": 0.0
+   },
+   "held_out": {
+    "local": {
+     "local": {
+      "accuracy": 0.998,
+      "hops": 2.0
+     }
+    },
+    "lookup": {
+     "local": {
+      "accuracy": 0.9883,
+      "hops": 2.0
+     },
+     "lookup1": {
+      "accuracy": 0.9356,
+      "hops": 2.0
+     }
+    },
+    "chain": {
+     "local": {
+      "accuracy": 0.9911,
+      "hops": 2.0
+     },
+     "lookup1": {
+      "accuracy": 0.9407,
+      "hops": 2.0
+     },
+     "lookup2": {
+      "accuracy": 0.1111,
+      "hops": 2.0
+     }
+    },
+    "register": {
+     "register": {
+      "accuracy": 0.1615,
+      "hops": 2.0
+     }
+    },
+    "register_lookup": {
+     "register_lookup": {
+      "accuracy": 0.0938,
+      "hops": 2.0
+     }
+    },
+    "delayed": {
+     "delayed": {
+      "accuracy": 0.1484,
+      "hops": 2.0
+     }
+    },
+    "temporal": {
+     "temporal": {
+      "accuracy": 1.0,
+      "hops": 2.0
+     }
+    },
+    "geometric": {
+     "geometric": {
+      "accuracy": 0.1074,
+      "hops": 2.0
+     }
+    },
+    "register_chain": {
+     "register_chain": {
+      "accuracy": 0.0885,
+      "hops": 2.0
+     }
+    }
+   },
+   "held_out_pooled": {
+    "local": {
+     "accuracy": 0.9935,
+     "soft_accuracy": 0.9935,
+     "ce": 3.3968,
+     "hops": 2.0,
+     "n": 2150
+    },
+    "lookup1": {
+     "accuracy": 0.9375,
+     "soft_accuracy": 0.9375,
+     "ce": 3.6848,
+     "hops": 2.0,
+     "n": 368
+    },
+    "lookup2": {
+     "accuracy": 0.1111,
+     "soft_accuracy": 0.1032,
+     "ce": 5.0554,
+     "hops": 2.0,
+     "n": 126
+    },
+    "register": {
+     "accuracy": 0.1615,
+     "soft_accuracy": 0.1667,
+     "ce": 4.9329,
+     "hops": 2.0,
+     "n": 192
+    },
+    "register_lookup": {
+     "accuracy": 0.0938,
+     "soft_accuracy": 0.099,
+     "ce": 5.0842,
+     "hops": 2.0,
+     "n": 192
+    },
+    "delayed": {
+     "accuracy": 0.1484,
+     "soft_accuracy": 0.1484,
+     "ce": 4.9492,
+     "hops": 2.0,
+     "n": 128
+    },
+    "temporal": {
+     "accuracy": 1.0,
+     "soft_accuracy": 1.0,
+     "ce": 3.3357,
+     "hops": 2.0,
+     "n": 1024
+    },
+    "geometric": {
+     "accuracy": 0.1074,
+     "soft_accuracy": 0.1074,
+     "ce": 5.0697,
+     "hops": 2.0,
+     "n": 1024
+    },
+    "register_chain": {
+     "accuracy": 0.0885,
+     "soft_accuracy": 0.0885,
+     "ce": 5.0255,
+     "hops": 2.0,
+     "n": 192
+    }
+   },
+   "rates": {
+    "hops_per_position": 2.0,
+    "publications_per_position": 1.8516,
+    "unnecessary_hop_rate": 0.9829,
+    "missing_hop_rate": 0.0,
+    "destination_accuracy": 0.0171,
+    "plan_counts": [
+     0,
+     0,
+     9216
+    ],
+    "plan_entropy": -0.0
+   },
+   "horizons": {
+    "register": {
+     "1-2": 0.8666666666666667,
+     "3-8": 0.41379310344827586,
+     "9-16": 0.05263157894736842,
+     "17-31": 0.03296703296703297
+    },
+    "register_lookup": {
+     "1-2": 0.2,
+     "3-8": 0.1794871794871795,
+     "9-16": 0.058823529411764705,
+     "17-31": 0.07216494845360824
+    },
+    "delayed": {
+     "1-2": 0.14285714285714285,
+     "3-8": 0.0,
+     "9-16": 0.16216216216216217,
+     "17-31": 0.18461538461538463
+    },
+    "register_chain": {
+     "1-2": 0.0,
+     "3-8": 0.08108108108108109,
+     "9-16": 0.10204081632653061,
+     "17-31": 0.09278350515463918
+    }
+   },
+   "interventions": {
+    "harp": {
+     "local": {
+      "accuracy": 0.9928,
+      "soft_accuracy": 0.9928,
+      "ce": 3.3946,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.0409,
+      "soft_accuracy": 0.0409,
+      "ce": 5.2593,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.082,
+      "soft_accuracy": 0.082,
+      "ce": 5.2744,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.1458,
+      "soft_accuracy": 0.1458,
+      "ce": 4.9363,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1042,
+      "soft_accuracy": 0.1042,
+      "ce": 5.1064,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1094,
+      "soft_accuracy": 0.1094,
+      "ce": 4.9368,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.3357,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1074,
+      "soft_accuracy": 0.1074,
+      "ce": 5.062,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0,
+      "soft_accuracy": 0.0,
+      "ce": 5.0889,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "apra": {
+     "local": {
+      "accuracy": 0.9792,
+      "soft_accuracy": 0.9783,
+      "ce": 3.5373,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.0351,
+      "soft_accuracy": 0.0351,
+      "ce": 5.4009,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.0492,
+      "soft_accuracy": 0.0492,
+      "ce": 5.3813,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.125,
+      "soft_accuracy": 0.125,
+      "ce": 5.004,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1146,
+      "soft_accuracy": 0.1146,
+      "ce": 5.1329,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1406,
+      "soft_accuracy": 0.1406,
+      "ce": 4.9573,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 0.998,
+      "soft_accuracy": 0.998,
+      "ce": 3.5086,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1035,
+      "soft_accuracy": 0.1035,
+      "ce": 5.238,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0208,
+      "soft_accuracy": 0.0208,
+      "ce": 5.1194,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "ersa": {
+     "local": {
+      "accuracy": 0.0941,
+      "soft_accuracy": 0.0941,
+      "ce": 5.3457,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.0234,
+      "soft_accuracy": 0.0234,
+      "ce": 5.5123,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.0492,
+      "soft_accuracy": 0.0492,
+      "ce": 5.479,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.0521,
+      "soft_accuracy": 0.0521,
+      "ce": 5.4048,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1667,
+      "soft_accuracy": 0.1666,
+      "ce": 5.1714,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1562,
+      "soft_accuracy": 0.1719,
+      "ce": 5.1406,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 0.0801,
+      "soft_accuracy": 0.0801,
+      "ce": 5.4314,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1133,
+      "soft_accuracy": 0.1113,
+      "ce": 5.2943,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.125,
+      "soft_accuracy": 0.1354,
+      "ce": 5.148,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "ersa_recurrence": {
+     "local": {
+      "accuracy": 0.9584,
+      "soft_accuracy": 0.9593,
+      "ce": 3.5382,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.6093,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.082,
+      "soft_accuracy": 0.082,
+      "ce": 5.0617,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.0,
+      "soft_accuracy": 0.0,
+      "ce": 5.4191,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.125,
+      "soft_accuracy": 0.125,
+      "ce": 5.0602,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.0625,
+      "soft_accuracy": 0.0625,
+      "ce": 4.94,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.3134,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1074,
+      "soft_accuracy": 0.1074,
+      "ce": 5.0505,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0,
+      "soft_accuracy": 0.0,
+      "ce": 5.0238,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "geometry": {
+     "local": {
+      "accuracy": 0.9919,
+      "soft_accuracy": 0.9919,
+      "ce": 3.3986,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.9298,
+      "soft_accuracy": 0.9298,
+      "ce": 3.7072,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.082,
+      "soft_accuracy": 0.082,
+      "ce": 5.1034,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.1354,
+      "soft_accuracy": 0.1458,
+      "ce": 4.9523,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.0938,
+      "soft_accuracy": 0.1042,
+      "ce": 5.0942,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1562,
+      "soft_accuracy": 0.1562,
+      "ce": 4.9056,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.3376,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1074,
+      "soft_accuracy": 0.1074,
+      "ce": 5.064,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0208,
+      "soft_accuracy": 0.0208,
+      "ce": 5.0612,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "temporal": {
+     "local": {
+      "accuracy": 0.9919,
+      "soft_accuracy": 0.9919,
+      "ce": 3.3986,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.9298,
+      "soft_accuracy": 0.9298,
+      "ce": 3.7072,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.082,
+      "soft_accuracy": 0.082,
+      "ce": 5.1034,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.1354,
+      "soft_accuracy": 0.1458,
+      "ce": 4.9523,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.0938,
+      "soft_accuracy": 0.1042,
+      "ce": 5.0942,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1562,
+      "soft_accuracy": 0.1562,
+      "ce": 4.9056,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 0.0957,
+      "soft_accuracy": 0.0957,
+      "ce": 5.0965,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1074,
+      "soft_accuracy": 0.1074,
+      "ce": 5.064,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0208,
+      "soft_accuracy": 0.0208,
+      "ce": 5.0612,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "register": {
+     "local": {
+      "accuracy": 0.1367,
+      "soft_accuracy": 0.1348,
+      "ce": 5.1884,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.9357,
+      "soft_accuracy": 0.9357,
+      "ce": 3.6953,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.0656,
+      "soft_accuracy": 0.0656,
+      "ce": 5.1067,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.1458,
+      "soft_accuracy": 0.1458,
+      "ce": 4.952,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1042,
+      "soft_accuracy": 0.1146,
+      "ce": 5.0954,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1562,
+      "soft_accuracy": 0.1562,
+      "ce": 4.9119,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.3579,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.5566,
+      "soft_accuracy": 0.5586,
+      "ce": 4.0253,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0208,
+      "soft_accuracy": 0.0208,
+      "ce": 5.0588,
+      "hops": 2.0,
+      "n": 96
+     }
+    }
+   },
+   "route_controls": {},
+   "variants": {},
+   "expert_utilization": {
+    "lookup": {
+     "decide": [
+      2249,
+      2069,
+      1889,
+      1985
+     ]
+    },
+    "chain": {
+     "decide": [
+      2043,
+      2129,
+      2226,
+      1794
+     ]
+    },
+    "register": {
+     "decide": [
+      1597,
+      2891,
+      1446,
+      2258
+     ]
+    },
+    "temporal": {
+     "decide": [
+      2496,
+      1824,
+      1653,
+      2219
+     ]
+    }
+   },
+   "seconds": 656.6
+  },
+  {
+   "config": {
+    "name": "sparse_observe/random/seed40001",
+    "label": "sparse_observe",
+    "arm": "relational",
+    "condition": "random",
+    "seed": 40001,
+    "relational": {
+     "substrate": "hybrid",
+     "sparse": [
+      "observe"
+     ]
+    },
+    "train": {
+     "steps": 6000
+    },
+    "eval": {
+     "interventions": [
+      "harp",
+      "apra",
+      "ersa",
+      "ersa_recurrence",
+      "geometry",
+      "temporal",
+      "register"
+     ]
+    }
+   },
+   "parameters": {
+    "total": 989441,
+    "relational": 336469,
+    "by_faculty": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 50181,
+      "active_per_relationship": 32960
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "experts": 24576,
+      "expert_router": 268,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 62605,
+      "active_per_relationship": 29252
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 62337,
+      "active_per_relationship": 49600
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 62144,
+      "active_per_relationship": 53760
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 37184,
+      "active_per_relationship": 32960
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 28994,
+      "active_per_relationship": 24770
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 33024,
+      "active_per_relationship": 28800
+     }
+    },
+    "trainable": 336469,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 328134,
+     "plan2": 328134
+    },
+    "macs": {
+     "plan0": 545024,
+     "plan1": 1009024,
+     "plan2": 1473024,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 600,
+      "p_hop1": 0.993,
+      "task_loss": {
+       "lookup": 4.854,
+       "local": 4.784,
+       "chain": 4.852,
+       "register": 5.138,
+       "register_lookup": 5.144,
+       "delayed": 5.14,
+       "temporal": 4.349,
+       "geometric": 4.747
+      }
+     },
+     {
+      "step": 1200,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 4.362,
+       "local": 4.122,
+       "chain": 4.354,
+       "register": 5.092,
+       "register_lookup": 5.087,
+       "delayed": 5.128,
+       "temporal": 3.666,
+       "geometric": 4.993
+      }
+     },
+     {
+      "step": 1800,
+      "p_hop1": 0.996,
+      "task_loss": {
+       "lookup": 4.149,
+       "local": 3.793,
+       "chain": 4.178,
+       "register": 5.04,
+       "register_lookup": 5.095,
+       "delayed": 5.094,
+       "temporal": 3.545,
+       "geometric": 5.056
+      }
+     },
+     {
+      "step": 2400,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 4.026,
+       "local": 3.63,
+       "chain": 4.078,
+       "register": 5.02,
+       "register_lookup": 5.081,
+       "delayed": 5.101,
+       "temporal": 3.473,
+       "geometric": 5.054
+      }
+     },
+     {
+      "step": 3000,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.899,
+       "local": 3.539,
+       "chain": 3.985,
+       "register": 4.971,
+       "register_lookup": 5.101,
+       "delayed": 5.11,
+       "temporal": 3.428,
+       "geometric": 5.074
+      }
+     },
+     {
+      "step": 3600,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.836,
+       "local": 3.501,
+       "chain": 3.941,
+       "register": 4.94,
+       "register_lookup": 5.083,
+       "delayed": 5.105,
+       "temporal": 3.4,
+       "geometric": 5.072
+      }
+     },
+     {
+      "step": 4200,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.753,
+       "local": 3.467,
+       "chain": 3.883,
+       "register": 4.922,
+       "register_lookup": 5.06,
+       "delayed": 5.08,
+       "temporal": 3.389,
+       "geometric": 5.07
+      }
+     },
+     {
+      "step": 4800,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.657,
+       "local": 3.431,
+       "chain": 3.83,
+       "register": 4.892,
+       "register_lookup": 5.08,
+       "delayed": 5.084,
+       "temporal": 3.369,
+       "geometric": 5.076
+      }
+     },
+     {
+      "step": 5400,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.618,
+       "local": 3.425,
+       "chain": 3.806,
+       "register": 4.893,
+       "register_lookup": 5.096,
+       "delayed": 5.106,
+       "temporal": 3.364,
+       "geometric": 5.083
+      }
+     },
+     {
+      "step": 6000,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.598,
+       "local": 3.423,
+       "chain": 3.791,
+       "register": 4.855,
+       "register_lookup": 5.046,
+       "delayed": 5.084,
+       "temporal": 3.35,
+       "geometric": 5.078
+      }
+     }
+    ],
+    "seconds": 630.4,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.0,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "lookup",
+      "local",
+      "chain",
+      "lookup",
+      "register",
+      "chain",
+      "lookup",
+      "register_lookup",
+      "register",
+      "delayed",
+      "temporal",
+      "geometric"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [
+      [
+       0.0,
+       1
+      ],
+      [
+       0.15,
+       2
+      ],
+      [
+       0.3,
+       4
+      ],
+      [
+       0.45,
+       8
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 40001
+    }
+   },
+   "frozen": {
+    "before": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "after": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 336469
+   },
+   "gradient_attribution": {
+    "lookup": {
+     "faculty": {
+      "orient": 0.037234167599254436,
+      "observe": 0.11562094154808672,
+      "decide": 0.045967361804536935,
+      "act": 0.18942279475761084,
+      "geometry": 0.0029690511733093954,
+      "temporal": 0.026286151670828435,
+      "state": 0.020957672054258244
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.0018996715571564953,
+      "orient_guide": 0.012724658712313814,
+      "orient_publish": 0.0029649990734548918,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.02331678325395511,
+      "observe_publish": 0.018114482799443853,
+      "observe_publish_gate": 0.0009954182461229563,
+      "observe_stimulate": null,
+      "decide_correct": 0.02434924903209065,
+      "decide_continue": 0.0003793742212283866,
+      "decide_query": 0.005252579837393845,
+      "act_integrate": 0.07059103181732686,
+      "geometry_condition": 0.0029683812608719174,
+      "temporal_condition": 0.023823680200027526,
+      "state_recall": 0.011700643175439097
+     },
+     "experts": {
+      "observe": [
+       0.00759542640298605,
+       0.006154142320156097,
+       0.030465994030237198,
+       0.06634946167469025
+      ]
+     },
+     "frozen_parameters_with_gradient": []
+    },
+    "chain": {
+     "faculty": {
+      "orient": 0.029033419079604602,
+      "observe": 0.07788817085353682,
+      "decide": 0.0578897194798223,
+      "act": 0.16883129329870927,
+      "geometry": 0.0022838091644401294,
+      "temporal": 0.022925652580239028,
+      "state": 0.015136265354423799
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.002852376105912785,
+      "orient_guide": 0.01094154492256397,
+      "orient_publish": 0.00045807073742820746,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.02978309633369835,
+      "observe_publish": 0.006784070274131748,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.0343915281005055,
+      "decide_continue": 3.588572821875555e-05,
+      "decide_query": 0.007924042723011494,
+      "act_integrate": 0.07302868704978832,
+      "geometry_condition": 0.002283399420141549,
+      "temporal_condition": 0.020749963512336614,
+      "state_recall": 0.009500781847648921
+     },
+     "experts": {
+      "observe": [
+       0.003997091203927994,
+       0.02263585291802883,
+       0.02526882290840149,
+       0.016678595915436745
+      ]
+     },
+     "frozen_parameters_with_gradient": []
+    },
+    "register_lookup": {
+     "faculty": {
+      "orient": 0.04960859588232568,
+      "observe": 0.1053432805113334,
+      "decide": 0.11430197833991447,
+      "act": 0.26166824161676144,
+      "geometry": 0.0006145492998279326,
+      "temporal": 0.00363482020289072,
+      "state": 0.006417029049636977
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.008089502670065396,
+      "orient_guide": 0.007148914119234596,
+      "orient_publish": 0.001203580746039605,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.04993060362584866,
+      "observe_publish": 0.006158934744560301,
+      "observe_publish_gate": 9.603771497705233e-12,
+      "observe_stimulate": null,
+      "decide_correct": 0.0628112267034355,
+      "decide_continue": 0.009715951485633671,
+      "decide_query": 0.017006077616492202,
+      "act_integrate": 0.19565208531523412,
+      "geometry_condition": 0.000614091202839032,
+      "temporal_condition": 0.003451011221644736,
+      "state_recall": 0.002581665140681763
+     },
+     "experts": {
+      "observe": [
+       0.003813049988821149,
+       0.02322501689195633,
+       0.03257584199309349,
+       0.02554154023528099
+      ]
+     },
+     "frozen_parameters_with_gradient": []
+    },
+    "temporal": {
+     "faculty": {
+      "orient": 0.011274041011200747,
+      "observe": 0.017963622284821606,
+      "decide": 0.012103031585499632,
+      "act": 0.1791106470786852,
+      "geometry": 0.0017786735681604702,
+      "temporal": 0.027188842949347466,
+      "state": 0.004542656322524742
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.00022937298507350184,
+      "orient_guide": 0.007090797536880523,
+      "orient_publish": 0.00018172569884999094,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.012604220280298966,
+      "observe_publish": 0.0020758284901359635,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.008003596895645986,
+      "decide_continue": 2.3211175062855835e-05,
+      "decide_query": 0.001005863560148559,
+      "act_integrate": 0.08863708399642276,
+      "geometry_condition": 0.0017778731879346803,
+      "temporal_condition": 0.020818420279529314,
+      "state_recall": 0.003339496231261497
+     },
+     "experts": {
+      "observe": [
+       0.0025403706822544336,
+       0.001435566577129066,
+       0.005052963737398386,
+       0.004932822659611702
+      ]
+     },
+     "frozen_parameters_with_gradient": []
+    }
+   },
+   "router_gradient": {
+    "episodes": 16,
+    "mean_gradient_norm": 9.347811413817908e-10,
+    "variance": 1.310723597999681e-17,
+    "relative_variance": 14.999999136833118
+   },
+   "held_out": {
+    "local": {
+     "local": {
+      "accuracy": 0.994,
+      "hops": 2.0
+     }
+    },
+    "lookup": {
+     "local": {
+      "accuracy": 0.9799,
+      "hops": 2.0
+     },
+     "lookup1": {
+      "accuracy": 0.9013,
+      "hops": 2.0
+     }
+    },
+    "chain": {
+     "local": {
+      "accuracy": 0.9804,
+      "hops": 2.0
+     },
+     "lookup1": {
+      "accuracy": 0.9111,
+      "hops": 2.0
+     },
+     "lookup2": {
+      "accuracy": 0.0397,
+      "hops": 2.0
+     }
+    },
+    "register": {
+     "register": {
+      "accuracy": 0.1615,
+      "hops": 2.0
+     }
+    },
+    "register_lookup": {
+     "register_lookup": {
+      "accuracy": 0.1042,
+      "hops": 2.0
+     }
+    },
+    "delayed": {
+     "delayed": {
+      "accuracy": 0.1406,
+      "hops": 2.0
+     }
+    },
+    "temporal": {
+     "temporal": {
+      "accuracy": 0.999,
+      "hops": 2.0
+     }
+    },
+    "geometric": {
+     "geometric": {
+      "accuracy": 0.1074,
+      "hops": 2.0
+     }
+    },
+    "register_chain": {
+     "register_chain": {
+      "accuracy": 0.1042,
+      "hops": 2.0
+     }
+    }
+   },
+   "held_out_pooled": {
+    "local": {
+     "accuracy": 0.9865,
+     "soft_accuracy": 0.9874,
+     "ce": 3.4209,
+     "hops": 2.0,
+     "n": 2150
+    },
+    "lookup1": {
+     "accuracy": 0.9049,
+     "soft_accuracy": 0.9022,
+     "ce": 3.7935,
+     "hops": 2.0,
+     "n": 368
+    },
+    "lookup2": {
+     "accuracy": 0.0397,
+     "soft_accuracy": 0.0397,
+     "ce": 5.1214,
+     "hops": 2.0,
+     "n": 126
+    },
+    "register": {
+     "accuracy": 0.1615,
+     "soft_accuracy": 0.1615,
+     "ce": 4.9505,
+     "hops": 2.0,
+     "n": 192
+    },
+    "register_lookup": {
+     "accuracy": 0.1042,
+     "soft_accuracy": 0.1042,
+     "ce": 5.0973,
+     "hops": 2.0,
+     "n": 192
+    },
+    "delayed": {
+     "accuracy": 0.1406,
+     "soft_accuracy": 0.1406,
+     "ce": 4.967,
+     "hops": 2.0,
+     "n": 128
+    },
+    "temporal": {
+     "accuracy": 0.999,
+     "soft_accuracy": 0.999,
+     "ce": 3.3411,
+     "hops": 2.0,
+     "n": 1024
+    },
+    "geometric": {
+     "accuracy": 0.1074,
+     "soft_accuracy": 0.1074,
+     "ce": 5.0654,
+     "hops": 2.0,
+     "n": 1024
+    },
+    "register_chain": {
+     "accuracy": 0.1042,
+     "soft_accuracy": 0.1094,
+     "ce": 5.0275,
+     "hops": 2.0,
+     "n": 192
+    }
+   },
+   "rates": {
+    "hops_per_position": 1.999,
+    "publications_per_position": 1.6467,
+    "unnecessary_hop_rate": 0.9829,
+    "missing_hop_rate": 0.0,
+    "destination_accuracy": 0.0171,
+    "plan_counts": [
+     0,
+     9,
+     9207
+    ],
+    "plan_entropy": 0.007
+   },
+   "horizons": {
+    "register": {
+     "1-2": 0.8666666666666667,
+     "3-8": 0.3793103448275862,
+     "9-16": 0.08771929824561403,
+     "17-31": 0.02197802197802198
+    },
+    "register_lookup": {
+     "1-2": 0.2,
+     "3-8": 0.15384615384615385,
+     "9-16": 0.0784313725490196,
+     "17-31": 0.09278350515463918
+    },
+    "delayed": {
+     "1-2": 0.0,
+     "3-8": 0.0,
+     "9-16": 0.1891891891891892,
+     "17-31": 0.16923076923076924
+    },
+    "register_chain": {
+     "1-2": 0.0,
+     "3-8": 0.13513513513513514,
+     "9-16": 0.14285714285714285,
+     "17-31": 0.08247422680412371
+    }
+   },
+   "interventions": {
+    "harp": {
+     "local": {
+      "accuracy": 0.9973,
+      "soft_accuracy": 0.9973,
+      "ce": 3.4007,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.0702,
+      "soft_accuracy": 0.0702,
+      "ce": 5.2092,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.082,
+      "soft_accuracy": 0.082,
+      "ce": 5.1148,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.1562,
+      "soft_accuracy": 0.1562,
+      "ce": 4.9498,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.125,
+      "soft_accuracy": 0.125,
+      "ce": 5.0999,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1406,
+      "soft_accuracy": 0.1406,
+      "ce": 4.9327,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.3342,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1113,
+      "soft_accuracy": 0.1113,
+      "ce": 5.0588,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0,
+      "soft_accuracy": 0.0,
+      "ce": 5.1042,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "apra": {
+     "local": {
+      "accuracy": 0.9873,
+      "soft_accuracy": 0.9891,
+      "ce": 3.5256,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.0468,
+      "soft_accuracy": 0.0468,
+      "ce": 5.3239,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.0328,
+      "soft_accuracy": 0.0328,
+      "ce": 5.2916,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.1667,
+      "soft_accuracy": 0.1771,
+      "ce": 5.005,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1042,
+      "soft_accuracy": 0.1146,
+      "ce": 5.1199,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.125,
+      "soft_accuracy": 0.125,
+      "ce": 4.9811,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.4819,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1113,
+      "soft_accuracy": 0.1113,
+      "ce": 5.2115,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0208,
+      "soft_accuracy": 0.0208,
+      "ce": 5.1375,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "ersa": {
+     "local": {
+      "accuracy": 0.0869,
+      "soft_accuracy": 0.0887,
+      "ce": 5.3512,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.0175,
+      "soft_accuracy": 0.0234,
+      "ce": 5.5046,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.0492,
+      "soft_accuracy": 0.0492,
+      "ce": 5.4555,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.0208,
+      "soft_accuracy": 0.0329,
+      "ce": 5.4631,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1562,
+      "soft_accuracy": 0.198,
+      "ce": 5.1763,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1406,
+      "soft_accuracy": 0.1574,
+      "ce": 5.189,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 0.0801,
+      "soft_accuracy": 0.0801,
+      "ce": 5.4386,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1113,
+      "soft_accuracy": 0.1113,
+      "ce": 5.3064,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.1042,
+      "soft_accuracy": 0.1041,
+      "ce": 5.1574,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "ersa_recurrence": {
+     "local": {
+      "accuracy": 0.9149,
+      "soft_accuracy": 0.9158,
+      "ce": 3.6259,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.6243,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.082,
+      "soft_accuracy": 0.082,
+      "ce": 5.0814,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.0,
+      "soft_accuracy": 0.0,
+      "ce": 5.4126,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.125,
+      "soft_accuracy": 0.125,
+      "ce": 5.058,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1094,
+      "soft_accuracy": 0.125,
+      "ce": 4.9168,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.3101,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1094,
+      "soft_accuracy": 0.1094,
+      "ce": 5.0138,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0,
+      "soft_accuracy": 0.0,
+      "ce": 5.0325,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "geometry": {
+     "local": {
+      "accuracy": 0.99,
+      "soft_accuracy": 0.99,
+      "ce": 3.4136,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.9123,
+      "soft_accuracy": 0.9181,
+      "ce": 3.784,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.0656,
+      "soft_accuracy": 0.0656,
+      "ce": 5.0454,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.1354,
+      "soft_accuracy": 0.1354,
+      "ce": 4.9696,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.125,
+      "soft_accuracy": 0.125,
+      "ce": 5.0934,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1406,
+      "soft_accuracy": 0.1406,
+      "ce": 4.938,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.3394,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1113,
+      "soft_accuracy": 0.1113,
+      "ce": 5.0602,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0625,
+      "soft_accuracy": 0.0625,
+      "ce": 5.047,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "temporal": {
+     "local": {
+      "accuracy": 0.99,
+      "soft_accuracy": 0.99,
+      "ce": 3.4136,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.9123,
+      "soft_accuracy": 0.9181,
+      "ce": 3.784,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.0656,
+      "soft_accuracy": 0.0656,
+      "ce": 5.0454,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.1354,
+      "soft_accuracy": 0.1354,
+      "ce": 4.9696,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.125,
+      "soft_accuracy": 0.125,
+      "ce": 5.0934,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1406,
+      "soft_accuracy": 0.1406,
+      "ce": 4.938,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 0.0918,
+      "soft_accuracy": 0.0918,
+      "ce": 5.0859,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1113,
+      "soft_accuracy": 0.1113,
+      "ce": 5.0602,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0625,
+      "soft_accuracy": 0.0625,
+      "ce": 5.047,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "register": {
+     "local": {
+      "accuracy": 0.1557,
+      "soft_accuracy": 0.1548,
+      "ce": 5.2069,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.924,
+      "soft_accuracy": 0.924,
+      "ce": 3.7669,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.0656,
+      "soft_accuracy": 0.082,
+      "ce": 5.0502,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.125,
+      "soft_accuracy": 0.125,
+      "ce": 4.9958,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1042,
+      "soft_accuracy": 0.1042,
+      "ce": 5.0855,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.125,
+      "soft_accuracy": 0.1562,
+      "ce": 4.9369,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.3776,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.4902,
+      "soft_accuracy": 0.4961,
+      "ce": 4.0246,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0521,
+      "soft_accuracy": 0.0625,
+      "ce": 5.0342,
+      "hops": 2.0,
+      "n": 96
+     }
+    }
+   },
+   "route_controls": {},
+   "variants": {},
+   "expert_utilization": {
+    "lookup": {
+     "observe": [
+      1183,
+      1919,
+      2829,
+      2261
+     ]
+    },
+    "chain": {
+     "observe": [
+      1248,
+      1757,
+      2841,
+      2346
+     ]
+    },
+    "register": {
+     "observe": [
+      795,
+      2918,
+      3152,
+      1327
+     ]
+    },
+    "temporal": {
+     "observe": [
+      1236,
+      1616,
+      2693,
+      2647
+     ]
+    }
+   },
+   "seconds": 641.1
+  },
+  {
+   "config": {
+    "name": "sparse_orient/random/seed40001",
+    "label": "sparse_orient",
+    "arm": "relational",
+    "condition": "random",
+    "seed": 40001,
+    "relational": {
+     "substrate": "hybrid",
+     "sparse": [
+      "orient"
+     ]
+    },
+    "train": {
+     "steps": 6000
+    },
+    "eval": {
+     "interventions": [
+      "harp",
+      "apra",
+      "ersa",
+      "ersa_recurrence",
+      "geometry",
+      "temporal",
+      "register"
+     ]
+    }
+   },
+   "parameters": {
+    "total": 989445,
+    "relational": 336473,
+    "by_faculty": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "experts": 24576,
+      "expert_router": 272,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 50453,
+      "active_per_relationship": 20932
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 62337,
+      "active_per_relationship": 41280
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 62337,
+      "active_per_relationship": 49600
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 62144,
+      "active_per_relationship": 53760
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 37184,
+      "active_per_relationship": 32960
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 28994,
+      "active_per_relationship": 24770
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 33024,
+      "active_per_relationship": 28800
+     }
+    },
+    "trainable": 336473,
+    "active_per_route": {
+     "plan0": 236932,
+     "plan1": 353222,
+     "plan2": 353222
+    },
+    "macs": {
+     "plan0": 496896,
+     "plan1": 984960,
+     "plan2": 1473024,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 234752
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 600,
+      "p_hop1": 0.991,
+      "task_loss": {
+       "lookup": 4.846,
+       "local": 4.761,
+       "chain": 4.844,
+       "register": 5.136,
+       "register_lookup": 5.144,
+       "delayed": 5.145,
+       "temporal": 4.468,
+       "geometric": 4.767
+      }
+     },
+     {
+      "step": 1200,
+      "p_hop1": 0.998,
+      "task_loss": {
+       "lookup": 4.287,
+       "local": 4.014,
+       "chain": 4.279,
+       "register": 5.09,
+       "register_lookup": 5.095,
+       "delayed": 5.131,
+       "temporal": 3.682,
+       "geometric": 5.03
+      }
+     },
+     {
+      "step": 1800,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 4.064,
+       "local": 3.705,
+       "chain": 4.104,
+       "register": 5.043,
+       "register_lookup": 5.086,
+       "delayed": 5.1,
+       "temporal": 3.535,
+       "geometric": 5.083
+      }
+     },
+     {
+      "step": 2400,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.965,
+       "local": 3.58,
+       "chain": 4.029,
+       "register": 5.018,
+       "register_lookup": 5.072,
+       "delayed": 5.102,
+       "temporal": 3.464,
+       "geometric": 5.07
+      }
+     },
+     {
+      "step": 3000,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.845,
+       "local": 3.518,
+       "chain": 3.955,
+       "register": 4.965,
+       "register_lookup": 5.087,
+       "delayed": 5.117,
+       "temporal": 3.428,
+       "geometric": 5.083
+      }
+     },
+     {
+      "step": 3600,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.743,
+       "local": 3.469,
+       "chain": 3.888,
+       "register": 4.918,
+       "register_lookup": 5.082,
+       "delayed": 5.114,
+       "temporal": 3.403,
+       "geometric": 5.083
+      }
+     },
+     {
+      "step": 4200,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.672,
+       "local": 3.442,
+       "chain": 3.835,
+       "register": 4.914,
+       "register_lookup": 5.05,
+       "delayed": 5.086,
+       "temporal": 3.39,
+       "geometric": 5.076
+      }
+     },
+     {
+      "step": 4800,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.623,
+       "local": 3.439,
+       "chain": 3.808,
+       "register": 4.876,
+       "register_lookup": 5.079,
+       "delayed": 5.08,
+       "temporal": 3.375,
+       "geometric": 5.072
+      }
+     },
+     {
+      "step": 5400,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.574,
+       "local": 3.412,
+       "chain": 3.777,
+       "register": 4.886,
+       "register_lookup": 5.088,
+       "delayed": 5.101,
+       "temporal": 3.362,
+       "geometric": 5.084
+      }
+     },
+     {
+      "step": 6000,
+      "p_hop1": 1.0,
+      "task_loss": {
+       "lookup": 3.557,
+       "local": 3.401,
+       "chain": 3.761,
+       "register": 4.854,
+       "register_lookup": 5.067,
+       "delayed": 5.084,
+       "temporal": 3.348,
+       "geometric": 5.082
+      }
+     }
+    ],
+    "seconds": 658.7,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.0,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "lookup",
+      "local",
+      "chain",
+      "lookup",
+      "register",
+      "chain",
+      "lookup",
+      "register_lookup",
+      "register",
+      "delayed",
+      "temporal",
+      "geometric"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [
+      [
+       0.0,
+       1
+      ],
+      [
+       0.15,
+       2
+      ],
+      [
+       0.3,
+       4
+      ],
+      [
+       0.45,
+       8
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 40001
+    }
+   },
+   "frozen": {
+    "before": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "after": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 336473
+   },
+   "gradient_attribution": {
+    "lookup": {
+     "faculty": {
+      "orient": 0.13706263454209788,
+      "observe": 0.03534036181332587,
+      "decide": 0.04888536208529314,
+      "act": 0.1640579470541613,
+      "geometry": 0.0016064893251434558,
+      "temporal": 0.01852487708367746,
+      "state": 0.018835792394019623
+     },
+     "relationship_head": {
+      "orient_route": 7.415785386290559e-07,
+      "orient_route_value": null,
+      "orient_query": 0.003573535618714379,
+      "orient_guide": 0.022488859250726717,
+      "orient_publish": 0.011628293077855522,
+      "orient_publish_gate": 6.3941814111674924e-06,
+      "observe_evidence": 0.020264976649056247,
+      "observe_publish": 0.0008504998611296946,
+      "observe_publish_gate": 2.0048882220394914e-08,
+      "observe_stimulate": null,
+      "decide_correct": 0.0227259266209436,
+      "decide_continue": 0.00013933771248784315,
+      "decide_query": 0.015358222101907973,
+      "act_integrate": 0.07466381630067136,
+      "geometry_condition": 0.001606471811376549,
+      "temporal_condition": 0.016963270056507444,
+      "state_recall": 0.012680543832664745
+     },
+     "experts": {
+      "orient": [
+       0.027176404371857643,
+       0.020012786611914635,
+       0.018377812579274178,
+       0.007464198395609856
+      ]
+     },
+     "frozen_parameters_with_gradient": []
+    },
+    "chain": {
+     "faculty": {
+      "orient": 0.05480141955299308,
+      "observe": 0.0526237303229199,
+      "decide": 0.051144418593802705,
+      "act": 0.15625631374763824,
+      "geometry": 0.0010834910918636224,
+      "temporal": 0.01566840074430821,
+      "state": 0.013386197229294244
+     },
+     "relationship_head": {
+      "orient_route": 7.749854544943848e-07,
+      "orient_route_value": null,
+      "orient_query": 0.0055136932377693815,
+      "orient_guide": 0.0198762620779332,
+      "orient_publish": 0.00310223091545693,
+      "orient_publish_gate": 1.80486063238712e-07,
+      "observe_evidence": 0.023291108182695423,
+      "observe_publish": 0.000888183044427866,
+      "observe_publish_gate": 0.006637221949170656,
+      "observe_stimulate": null,
+      "decide_correct": 0.02961250623657664,
+      "decide_continue": 6.762248606140846e-05,
+      "decide_query": 0.009163548302013309,
+      "act_integrate": 0.0787906726318727,
+      "geometry_condition": 0.0010834652900253566,
+      "temporal_condition": 0.014345868276523939,
+      "state_recall": 0.00965336308955131
+     },
+     "experts": {
+      "orient": [
+       0.008100178092718124,
+       0.018043838441371918,
+       0.014256388880312443,
+       0.02400737814605236
+      ]
+     },
+     "frozen_parameters_with_gradient": []
+    },
+    "register_lookup": {
+     "faculty": {
+      "orient": 0.05414908842357829,
+      "observe": 0.0791484995703143,
+      "decide": 0.08511316414334205,
+      "act": 0.22372120372265064,
+      "geometry": 0.0004660579090536072,
+      "temporal": 0.0016592511626213056,
+      "state": 0.0040064585124248864
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.005934713440676819,
+      "orient_guide": 0.011031002726201177,
+      "orient_publish": 0.002624271511306668,
+      "orient_publish_gate": 1.8922976933078347e-10,
+      "observe_evidence": 0.04202187211714293,
+      "observe_publish": 0.0038758620059890464,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.044500793054139474,
+      "decide_continue": 0.00016501254710133784,
+      "decide_query": 0.01607579573747204,
+      "act_integrate": 0.182396281077851,
+      "geometry_condition": 0.00046598018848359116,
+      "temporal_condition": 0.0015852685650786604,
+      "state_recall": 0.002614136505091743
+     },
+     "experts": {
+      "orient": [
+       0.002432872075587511,
+       0.003978900611400604,
+       0.03401632234454155,
+       0.0031913118436932564
+      ]
+     },
+     "frozen_parameters_with_gradient": []
+    },
+    "temporal": {
+     "faculty": {
+      "orient": 0.015917930074874968,
+      "observe": 0.024592317523438875,
+      "decide": 0.017015420964366604,
+      "act": 0.13557880198937922,
+      "geometry": 0.0003653775378650313,
+      "temporal": 0.01160703012747042,
+      "state": 0.007224267006262011
+     },
+     "relationship_head": {
+      "orient_route": 4.5461189605213293e-07,
+      "orient_route_value": null,
+      "orient_query": 0.0009197089359197122,
+      "orient_guide": 0.009308342600001608,
+      "orient_publish": 0.0011385141065609937,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.01079453390361801,
+      "observe_publish": 8.72296386333813e-05,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.008358139030115968,
+      "decide_continue": 0.00015039897066575512,
+      "decide_query": 0.0014492390141027972,
+      "act_integrate": 0.08804104138115511,
+      "geometry_condition": 0.0003653488739443647,
+      "temporal_condition": 0.010048570672109909,
+      "state_recall": 0.0052396328969299575
+     },
+     "experts": {
+      "orient": [
+       0.003082531038671732,
+       0.006582301110029221,
+       0.0034297341480851173,
+       0.004374722950160503
+      ]
+     },
+     "frozen_parameters_with_gradient": []
+    }
+   },
+   "router_gradient": {
+    "episodes": 16,
+    "mean_gradient_norm": 7.261389782797778e-06,
+    "variance": 6.94807822387844e-10,
+    "relative_variance": 13.177262566294537
+   },
+   "held_out": {
+    "local": {
+     "local": {
+      "accuracy": 0.9869,
+      "hops": 2.0
+     }
+    },
+    "lookup": {
+     "local": {
+      "accuracy": 0.9716,
+      "hops": 2.0
+     },
+     "lookup1": {
+      "accuracy": 0.9013,
+      "hops": 2.0
+     }
+    },
+    "chain": {
+     "local": {
+      "accuracy": 0.975,
+      "hops": 2.0
+     },
+     "lookup1": {
+      "accuracy": 0.9185,
+      "hops": 2.0
+     },
+     "lookup2": {
+      "accuracy": 0.0873,
+      "hops": 2.0
+     }
+    },
+    "register": {
+     "register": {
+      "accuracy": 0.1458,
+      "hops": 2.0
+     }
+    },
+    "register_lookup": {
+     "register_lookup": {
+      "accuracy": 0.099,
+      "hops": 2.0
+     }
+    },
+    "delayed": {
+     "delayed": {
+      "accuracy": 0.1406,
+      "hops": 2.0
+     }
+    },
+    "temporal": {
+     "temporal": {
+      "accuracy": 1.0,
+      "hops": 2.0
+     }
+    },
+    "geometric": {
+     "geometric": {
+      "accuracy": 0.1045,
+      "hops": 2.0
+     }
+    },
+    "register_chain": {
+     "register_chain": {
+      "accuracy": 0.0938,
+      "hops": 2.0
+     }
+    }
+   },
+   "held_out_pooled": {
+    "local": {
+     "accuracy": 0.9795,
+     "soft_accuracy": 0.9809,
+     "ce": 3.4309,
+     "hops": 2.0,
+     "n": 2150
+    },
+    "lookup1": {
+     "accuracy": 0.9076,
+     "soft_accuracy": 0.9049,
+     "ce": 3.7264,
+     "hops": 2.0,
+     "n": 368
+    },
+    "lookup2": {
+     "accuracy": 0.0873,
+     "soft_accuracy": 0.0873,
+     "ce": 5.0906,
+     "hops": 2.0,
+     "n": 126
+    },
+    "register": {
+     "accuracy": 0.1458,
+     "soft_accuracy": 0.1354,
+     "ce": 5.0053,
+     "hops": 2.0,
+     "n": 192
+    },
+    "register_lookup": {
+     "accuracy": 0.099,
+     "soft_accuracy": 0.1094,
+     "ce": 5.1213,
+     "hops": 2.0,
+     "n": 192
+    },
+    "delayed": {
+     "accuracy": 0.1406,
+     "soft_accuracy": 0.125,
+     "ce": 4.9714,
+     "hops": 2.0,
+     "n": 128
+    },
+    "temporal": {
+     "accuracy": 1.0,
+     "soft_accuracy": 1.0,
+     "ce": 3.3262,
+     "hops": 2.0,
+     "n": 1024
+    },
+    "geometric": {
+     "accuracy": 0.1045,
+     "soft_accuracy": 0.1055,
+     "ce": 5.0676,
+     "hops": 2.0,
+     "n": 1024
+    },
+    "register_chain": {
+     "accuracy": 0.0938,
+     "soft_accuracy": 0.099,
+     "ce": 5.0269,
+     "hops": 2.0,
+     "n": 192
+    }
+   },
+   "rates": {
+    "hops_per_position": 1.9963,
+    "publications_per_position": 0.9065,
+    "unnecessary_hop_rate": 0.9812,
+    "missing_hop_rate": 0.0,
+    "destination_accuracy": 0.0188,
+    "plan_counts": [
+     15,
+     4,
+     9197
+    ],
+    "plan_entropy": 0.0144
+   },
+   "horizons": {
+    "register": {
+     "1-2": 0.6666666666666666,
+     "3-8": 0.41379310344827586,
+     "9-16": 0.07017543859649122,
+     "17-31": 0.02197802197802198
+    },
+    "register_lookup": {
+     "1-2": 0.0,
+     "3-8": 0.10256410256410256,
+     "9-16": 0.058823529411764705,
+     "17-31": 0.12371134020618557
+    },
+    "delayed": {
+     "1-2": 0.0,
+     "3-8": 0.05263157894736842,
+     "9-16": 0.24324324324324326,
+     "17-31": 0.12307692307692308
+    },
+    "register_chain": {
+     "1-2": 0.1111111111111111,
+     "3-8": 0.08108108108108109,
+     "9-16": 0.061224489795918366,
+     "17-31": 0.1134020618556701
+    }
+   },
+   "interventions": {
+    "harp": {
+     "local": {
+      "accuracy": 0.9783,
+      "soft_accuracy": 0.9783,
+      "ce": 3.4264,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.0526,
+      "soft_accuracy": 0.0526,
+      "ce": 5.267,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.0492,
+      "soft_accuracy": 0.0492,
+      "ce": 5.2461,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.1667,
+      "soft_accuracy": 0.1667,
+      "ce": 4.9493,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1354,
+      "soft_accuracy": 0.1354,
+      "ce": 5.1097,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.0938,
+      "soft_accuracy": 0.0938,
+      "ce": 4.9424,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.3231,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1113,
+      "soft_accuracy": 0.1113,
+      "ce": 5.0568,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0417,
+      "soft_accuracy": 0.0417,
+      "ce": 5.0922,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "apra": {
+     "local": {
+      "accuracy": 0.9756,
+      "soft_accuracy": 0.9756,
+      "ce": 3.5382,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.0702,
+      "soft_accuracy": 0.0702,
+      "ce": 5.3212,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.082,
+      "soft_accuracy": 0.082,
+      "ce": 5.249,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.1979,
+      "soft_accuracy": 0.1979,
+      "ce": 4.9531,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1146,
+      "soft_accuracy": 0.1042,
+      "ce": 5.1411,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.0938,
+      "soft_accuracy": 0.0938,
+      "ce": 4.9813,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 0.998,
+      "soft_accuracy": 0.998,
+      "ce": 3.4713,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1074,
+      "soft_accuracy": 0.1074,
+      "ce": 5.2136,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0417,
+      "soft_accuracy": 0.0417,
+      "ce": 5.1219,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "ersa": {
+     "local": {
+      "accuracy": 0.0878,
+      "soft_accuracy": 0.0896,
+      "ce": 5.3416,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.0234,
+      "soft_accuracy": 0.0234,
+      "ce": 5.5067,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.0492,
+      "soft_accuracy": 0.0492,
+      "ce": 5.4525,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.0312,
+      "soft_accuracy": 0.0313,
+      "ce": 5.417,
+      "hops": 1.958,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1458,
+      "soft_accuracy": 0.1354,
+      "ce": 5.1891,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1562,
+      "soft_accuracy": 0.1562,
+      "ce": 5.1764,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 0.0801,
+      "soft_accuracy": 0.0801,
+      "ce": 5.4258,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1113,
+      "soft_accuracy": 0.1113,
+      "ce": 5.2807,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.1146,
+      "soft_accuracy": 0.1146,
+      "ce": 5.1338,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "ersa_recurrence": {
+     "local": {
+      "accuracy": 0.8842,
+      "soft_accuracy": 0.8842,
+      "ce": 3.7003,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.9708,
+      "soft_accuracy": 0.9708,
+      "ce": 3.6163,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.0328,
+      "soft_accuracy": 0.0328,
+      "ce": 5.1158,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.0,
+      "soft_accuracy": 0.0,
+      "ce": 5.4728,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.0625,
+      "soft_accuracy": 0.0625,
+      "ce": 5.0553,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.125,
+      "soft_accuracy": 0.125,
+      "ce": 4.9271,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.2932,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1309,
+      "soft_accuracy": 0.1328,
+      "ce": 4.9833,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.125,
+      "soft_accuracy": 0.125,
+      "ce": 4.9698,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "geometry": {
+     "local": {
+      "accuracy": 0.9756,
+      "soft_accuracy": 0.9774,
+      "ce": 3.435,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.9181,
+      "soft_accuracy": 0.9123,
+      "ce": 3.7251,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.1148,
+      "soft_accuracy": 0.1148,
+      "ce": 5.0841,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.1354,
+      "soft_accuracy": 0.125,
+      "ce": 5.035,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1042,
+      "soft_accuracy": 0.1146,
+      "ce": 5.1334,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1875,
+      "soft_accuracy": 0.1562,
+      "ce": 4.8972,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.3282,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1094,
+      "soft_accuracy": 0.1113,
+      "ce": 5.0572,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0521,
+      "soft_accuracy": 0.0625,
+      "ce": 5.0654,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "temporal": {
+     "local": {
+      "accuracy": 0.9756,
+      "soft_accuracy": 0.9774,
+      "ce": 3.435,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.9181,
+      "soft_accuracy": 0.9123,
+      "ce": 3.7251,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.1148,
+      "soft_accuracy": 0.1148,
+      "ce": 5.0841,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.1354,
+      "soft_accuracy": 0.125,
+      "ce": 5.035,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.1042,
+      "soft_accuracy": 0.1146,
+      "ce": 5.1334,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1875,
+      "soft_accuracy": 0.1562,
+      "ce": 4.8972,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 0.0918,
+      "soft_accuracy": 0.0918,
+      "ce": 5.0825,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.1094,
+      "soft_accuracy": 0.1113,
+      "ce": 5.0572,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0521,
+      "soft_accuracy": 0.0625,
+      "ce": 5.0654,
+      "hops": 2.0,
+      "n": 96
+     }
+    },
+    "register": {
+     "local": {
+      "accuracy": 0.1421,
+      "soft_accuracy": 0.1421,
+      "ce": 5.2248,
+      "hops": 2.0,
+      "n": 1105
+     },
+     "lookup1": {
+      "accuracy": 0.924,
+      "soft_accuracy": 0.9181,
+      "ce": 3.7293,
+      "hops": 2.0,
+      "n": 171
+     },
+     "lookup2": {
+      "accuracy": 0.1148,
+      "soft_accuracy": 0.1148,
+      "ce": 5.0872,
+      "hops": 2.0,
+      "n": 61
+     },
+     "register": {
+      "accuracy": 0.1354,
+      "soft_accuracy": 0.1354,
+      "ce": 5.0394,
+      "hops": 2.0,
+      "n": 96
+     },
+     "register_lookup": {
+      "accuracy": 0.0833,
+      "soft_accuracy": 0.0937,
+      "ce": 5.1393,
+      "hops": 2.0,
+      "n": 96
+     },
+     "delayed": {
+      "accuracy": 0.1562,
+      "soft_accuracy": 0.1406,
+      "ce": 4.8938,
+      "hops": 2.0,
+      "n": 64
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "ce": 3.3604,
+      "hops": 2.0,
+      "n": 512
+     },
+     "geometric": {
+      "accuracy": 0.498,
+      "soft_accuracy": 0.498,
+      "ce": 4.0303,
+      "hops": 2.0,
+      "n": 512
+     },
+     "register_chain": {
+      "accuracy": 0.0625,
+      "soft_accuracy": 0.0729,
+      "ce": 5.0675,
+      "hops": 2.0,
+      "n": 96
+     }
+    }
+   },
+   "route_controls": {},
+   "variants": {},
+   "expert_utilization": {
+    "lookup": {
+     "orient": [
+      1716,
+      2050,
+      2094,
+      2332
+     ]
+    },
+    "chain": {
+     "orient": [
+      1714,
+      2132,
+      2110,
+      2236
+     ]
+    },
+    "register": {
+     "orient": [
+      2270,
+      2580,
+      1572,
+      1770
+     ]
+    },
+    "temporal": {
+     "orient": [
+      1580,
+      2288,
+      2066,
+      2258
+     ]
+    }
+   },
+   "seconds": 670.2
+  }
+ ],
+ "seconds": 672.8
+}

@@ -1,0 +1,6967 @@
+{
+ "schema": "elpis-relational-study/1",
+ "study": "economy",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "628f32816aa620408b0daba05f1f9321973cb3cb",
+  "dirty": false
+ },
+ "steps": 6000,
+ "seeds": [
+  40001,
+  7,
+  123
+ ],
+ "runs": [
+  {
+   "config": {
+    "name": "cost_0.03/random/seed123",
+    "label": "cost_0.03",
+    "arm": "relational",
+    "condition": "random",
+    "seed": 123,
+    "relational": {},
+    "train": {
+     "steps": 6000,
+     "cost": 0.03
+    },
+    "eval": {}
+   },
+   "parameters": {
+    "total": 989173,
+    "relational": 336201,
+    "by_faculty": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 50181,
+      "active_per_relationship": 32960
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 62337,
+      "active_per_relationship": 41280
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 62337,
+      "active_per_relationship": 49600
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 62144,
+      "active_per_relationship": 53760
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 37184,
+      "active_per_relationship": 32960
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 28994,
+      "active_per_relationship": 24770
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 33024,
+      "active_per_relationship": 28800
+     }
+    },
+    "trainable": 336201,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 327622,
+     "plan2": 327622
+    },
+    "macs": {
+     "plan0": 545024,
+     "plan1": 1033088,
+     "plan2": 1521152,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 600,
+      "p_hop1": 0.036,
+      "task_loss": {
+       "lookup": 4.85,
+       "local": 4.809,
+       "chain": 4.854,
+       "register": 5.17,
+       "register_lookup": 5.201,
+       "delayed": 5.18,
+       "temporal": 4.401,
+       "geometric": 4.78
+      }
+     },
+     {
+      "step": 1200,
+      "p_hop1": 0.004,
+      "task_loss": {
+       "lookup": 4.319,
+       "local": 4.177,
+       "chain": 4.307,
+       "register": 5.113,
+       "register_lookup": 5.167,
+       "delayed": 5.154,
+       "temporal": 3.758,
+       "geometric": 4.993
+      }
+     },
+     {
+      "step": 1800,
+      "p_hop1": 0.012,
+      "task_loss": {
+       "lookup": 4.166,
+       "local": 3.983,
+       "chain": 4.167,
+       "register": 5.041,
+       "register_lookup": 5.152,
+       "delayed": 5.156,
+       "temporal": 3.649,
+       "geometric": 5.03
+      }
+     },
+     {
+      "step": 2400,
+      "p_hop1": 0.014,
+      "task_loss": {
+       "lookup": 3.999,
+       "local": 3.812,
+       "chain": 4.048,
+       "register": 5.0,
+       "register_lookup": 5.161,
+       "delayed": 5.141,
+       "temporal": 3.601,
+       "geometric": 5.065
+      }
+     },
+     {
+      "step": 3000,
+      "p_hop1": 0.006,
+      "task_loss": {
+       "lookup": 3.832,
+       "local": 3.679,
+       "chain": 3.927,
+       "register": 4.964,
+       "register_lookup": 5.147,
+       "delayed": 5.139,
+       "temporal": 3.567,
+       "geometric": 5.082
+      }
+     },
+     {
+      "step": 3600,
+      "p_hop1": 0.012,
+      "task_loss": {
+       "lookup": 3.739,
+       "local": 3.587,
+       "chain": 3.797,
+       "register": 4.961,
+       "register_lookup": 5.133,
+       "delayed": 5.158,
+       "temporal": 3.533,
+       "geometric": 5.098
+      }
+     },
+     {
+      "step": 4200,
+      "p_hop1": 0.016,
+      "task_loss": {
+       "lookup": 3.675,
+       "local": 3.541,
+       "chain": 3.706,
+       "register": 4.929,
+       "register_lookup": 5.129,
+       "delayed": 5.11,
+       "temporal": 3.508,
+       "geometric": 5.104
+      }
+     },
+     {
+      "step": 4800,
+      "p_hop1": 0.02,
+      "task_loss": {
+       "lookup": 3.664,
+       "local": 3.528,
+       "chain": 3.687,
+       "register": 4.911,
+       "register_lookup": 5.134,
+       "delayed": 5.131,
+       "temporal": 3.49,
+       "geometric": 5.105
+      }
+     },
+     {
+      "step": 5400,
+      "p_hop1": 0.023,
+      "task_loss": {
+       "lookup": 3.623,
+       "local": 3.516,
+       "chain": 3.648,
+       "register": 4.888,
+       "register_lookup": 5.142,
+       "delayed": 5.134,
+       "temporal": 3.479,
+       "geometric": 5.101
+      }
+     },
+     {
+      "step": 6000,
+      "p_hop1": 0.023,
+      "task_loss": {
+       "lookup": 3.619,
+       "local": 3.511,
+       "chain": 3.644,
+       "register": 4.874,
+       "register_lookup": 5.111,
+       "delayed": 5.142,
+       "temporal": 3.468,
+       "geometric": 5.095
+      }
+     }
+    ],
+    "seconds": 770.3,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.03,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "lookup",
+      "local",
+      "chain",
+      "lookup",
+      "register",
+      "chain",
+      "lookup",
+      "register_lookup",
+      "register",
+      "delayed",
+      "temporal",
+      "geometric"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [
+      [
+       0.0,
+       1
+      ],
+      [
+       0.15,
+       2
+      ],
+      [
+       0.3,
+       4
+      ],
+      [
+       0.45,
+       8
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 123
+    }
+   },
+   "frozen": {
+    "before": "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+    "after": "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 336201
+   },
+   "gradient_attribution": {
+    "lookup": {
+     "faculty": {
+      "orient": 0.06717011831908225,
+      "observe": 0.01893336748438187,
+      "decide": 0.029131577375201903,
+      "act": 0.1470689254184734,
+      "geometry": 0.0012296014365255788,
+      "temporal": 0.02504579786728557,
+      "state": 0.01916460093899479
+     },
+     "relationship_head": {
+      "orient_route": 0.000575560078066628,
+      "orient_route_value": null,
+      "orient_query": 0.004429182048009784,
+      "orient_guide": 0.018981421422498146,
+      "orient_publish": 0.004870732308793654,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.010812483529326252,
+      "observe_publish": 0.002129159833544207,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.014140123182958852,
+      "decide_continue": 9.563305158288592e-05,
+      "decide_query": 0.001052928989318872,
+      "act_integrate": 0.07135756463383422,
+      "geometry_condition": 0.0012294902722941935,
+      "temporal_condition": 0.023598402048392936,
+      "state_recall": 0.014942626492748757
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "chain": {
+     "faculty": {
+      "orient": 0.2972323457445786,
+      "observe": 0.024628676011761157,
+      "decide": 0.030380449467079178,
+      "act": 0.16993169649420944,
+      "geometry": 0.0014751715609008951,
+      "temporal": 0.01820260439444823,
+      "state": 0.02451911356249959
+     },
+     "relationship_head": {
+      "orient_route": 0.010871537606770733,
+      "orient_route_value": null,
+      "orient_query": 0.00849180907747512,
+      "orient_guide": 0.018546261586753078,
+      "orient_publish": 0.038616340523720226,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.011885769795411949,
+      "observe_publish": 0.00167937555849677,
+      "observe_publish_gate": 2.0379783955919056e-16,
+      "observe_stimulate": null,
+      "decide_correct": 0.015074524555485753,
+      "decide_continue": 0.009765833820570332,
+      "decide_query": 0.0016598683189534716,
+      "act_integrate": 0.07889381403160461,
+      "geometry_condition": 0.0014750764846082121,
+      "temporal_condition": 0.017145310717673466,
+      "state_recall": 0.015362434669586313
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "register_lookup": {
+     "faculty": {
+      "orient": 0.12369228610865388,
+      "observe": 0.05413101297939289,
+      "decide": 0.0479563534227669,
+      "act": 0.30589993311551755,
+      "geometry": 0.0007758484816365277,
+      "temporal": 0.006630814640264556,
+      "state": 0.007257709632861731
+     },
+     "relationship_head": {
+      "orient_route": 0.02277140698587769,
+      "orient_route_value": null,
+      "orient_query": 0.0007540647730433643,
+      "orient_guide": 0.02173348330205024,
+      "orient_publish": 0.002565483247171865,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.022871192573542316,
+      "observe_publish": 0.001276984138177542,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.024530155738581555,
+      "decide_continue": 0.0007281323891008117,
+      "decide_query": 0.0019264746970070084,
+      "act_integrate": 0.24045651841733104,
+      "geometry_condition": 0.0007758170625462371,
+      "temporal_condition": 0.006318351292755206,
+      "state_recall": 0.005577405685611276
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "temporal": {
+     "faculty": {
+      "orient": 0.05334539794419716,
+      "observe": 0.005775520296565317,
+      "decide": 0.007956390255058602,
+      "act": 0.2121245495348225,
+      "geometry": 0.0004680362316935457,
+      "temporal": 0.011251885687401368,
+      "state": 0.005444441018020436
+     },
+     "relationship_head": {
+      "orient_route": 0.006145422559712997,
+      "orient_route_value": null,
+      "orient_query": 0.004214483842819172,
+      "orient_guide": 0.015490249674063927,
+      "orient_publish": 0.0010034275560071165,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.0027609246771158657,
+      "observe_publish": 0.000445002024393551,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.002361440997605576,
+      "decide_continue": 1.0384327834248572e-06,
+      "decide_query": 0.00018215360349587887,
+      "act_integrate": 0.10842106996548309,
+      "geometry_condition": 0.00046800695348267365,
+      "temporal_condition": 0.009776275863419873,
+      "state_recall": 0.003948142483450902
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    }
+   },
+   "router_gradient": {
+    "episodes": 16,
+    "mean_gradient_norm": 0.007166959811002016,
+    "variance": 0.0008867360302247107,
+    "relative_variance": 17.263323819124267
+   },
+   "held_out": {
+    "local": {
+     "local": {
+      "accuracy": 0.9839,
+      "hops": 0.028
+     }
+    },
+    "lookup": {
+     "local": {
+      "accuracy": 0.9708,
+      "hops": 0.024
+     },
+     "lookup1": {
+      "accuracy": 0.9382,
+      "hops": 0.973
+     }
+    },
+    "chain": {
+     "local": {
+      "accuracy": 0.9617,
+      "hops": 0.056
+     },
+     "lookup1": {
+      "accuracy": 0.9308,
+      "hops": 1.008
+     },
+     "lookup2": {
+      "accuracy": 0.8684,
+      "hops": 1.912
+     }
+    },
+    "register": {
+     "register": {
+      "accuracy": 0.2396,
+      "hops": 0.135
+     }
+    },
+    "register_lookup": {
+     "register_lookup": {
+      "accuracy": 0.0208,
+      "hops": 0.271
+     }
+    },
+    "delayed": {
+     "delayed": {
+      "accuracy": 0.0703,
+      "hops": 0.07
+     }
+    },
+    "temporal": {
+     "temporal": {
+      "accuracy": 0.9961,
+      "hops": 0.028
+     }
+    },
+    "geometric": {
+     "geometric": {
+      "accuracy": 0.126,
+      "hops": 0.016
+     }
+    },
+    "register_chain": {
+     "register_chain": {
+      "accuracy": 0.099,
+      "hops": 0.26
+     }
+    }
+   },
+   "held_out_pooled": {
+    "local": {
+     "accuracy": 0.9745,
+     "soft_accuracy": 0.9767,
+     "ce": 3.543,
+     "hops": 0.035,
+     "n": 2115
+    },
+    "lookup1": {
+     "accuracy": 0.9357,
+     "soft_accuracy": 0.9327,
+     "ce": 3.6764,
+     "hops": 0.985,
+     "n": 389
+    },
+    "lookup2": {
+     "accuracy": 0.8684,
+     "soft_accuracy": 0.8419,
+     "ce": 3.8053,
+     "hops": 1.912,
+     "n": 114
+    },
+    "register": {
+     "accuracy": 0.2396,
+     "soft_accuracy": 0.2396,
+     "ce": 4.9021,
+     "hops": 0.135,
+     "n": 192
+    },
+    "register_lookup": {
+     "accuracy": 0.0208,
+     "soft_accuracy": 0.0156,
+     "ce": 5.2317,
+     "hops": 0.271,
+     "n": 192
+    },
+    "delayed": {
+     "accuracy": 0.0703,
+     "soft_accuracy": 0.0703,
+     "ce": 5.1777,
+     "hops": 0.07,
+     "n": 128
+    },
+    "temporal": {
+     "accuracy": 0.9961,
+     "soft_accuracy": 0.9971,
+     "ce": 3.4587,
+     "hops": 0.028,
+     "n": 1024
+    },
+    "geometric": {
+     "accuracy": 0.126,
+     "soft_accuracy": 0.126,
+     "ce": 5.0451,
+     "hops": 0.016,
+     "n": 1024
+    },
+    "register_chain": {
+     "accuracy": 0.099,
+     "soft_accuracy": 0.1063,
+     "ce": 5.1233,
+     "hops": 0.26,
+     "n": 192
+    }
+   },
+   "rates": {
+    "hops_per_position": 0.1873,
+    "publications_per_position": 0.8932,
+    "unnecessary_hop_rate": 0.0908,
+    "missing_hop_rate": 0.0026,
+    "destination_accuracy": 0.9066,
+    "plan_counts": [
+     7807,
+     1092,
+     317
+    ],
+    "plan_entropy": 0.4635
+   },
+   "family_rates": {
+    "local": {
+     "hops_per_position": 0.0302734375,
+     "unnecessary_hop_rate": 0.0283203125,
+     "missing_hop_rate": 0.0
+    },
+    "lookup": {
+     "hops_per_position": 0.2744140625,
+     "unnecessary_hop_rate": 0.025390625,
+     "missing_hop_rate": 0.0068359375
+    },
+    "chain": {
+     "hops_per_position": 0.3896484375,
+     "unnecessary_hop_rate": 0.037109375,
+     "missing_hop_rate": 0.0087890625
+    },
+    "register": {
+     "hops_per_position": 0.185546875,
+     "unnecessary_hop_rate": 0.1669921875,
+     "missing_hop_rate": 0.0
+    },
+    "register_lookup": {
+     "hops_per_position": 0.2412109375,
+     "unnecessary_hop_rate": 0.1865234375,
+     "missing_hop_rate": 0.0
+    },
+    "delayed": {
+     "hops_per_position": 0.1875,
+     "unnecessary_hop_rate": 0.1640625,
+     "missing_hop_rate": 0.0078125
+    },
+    "temporal": {
+     "hops_per_position": 0.0283203125,
+     "unnecessary_hop_rate": 0.025390625,
+     "missing_hop_rate": 0.0
+    },
+    "geometric": {
+     "hops_per_position": 0.015625,
+     "unnecessary_hop_rate": 0.013671875,
+     "missing_hop_rate": 0.0
+    },
+    "register_chain": {
+     "hops_per_position": 0.3330078125,
+     "unnecessary_hop_rate": 0.169921875,
+     "missing_hop_rate": 0.0
+    }
+   },
+   "horizons": {
+    "register": {
+     "1-2": 0.9,
+     "3-8": 0.6,
+     "9-16": 0.20408163265306123,
+     "17-31": 0.03225806451612903
+    },
+    "register_lookup": {
+     "1-2": 0.0,
+     "3-8": 0.0,
+     "9-16": 0.01818181818181818,
+     "17-31": 0.03333333333333333
+    },
+    "delayed": {
+     "1-2": 0.0,
+     "3-8": 0.045454545454545456,
+     "9-16": 0.08571428571428572,
+     "17-31": 0.07936507936507936
+    },
+    "register_chain": {
+     "1-2": 0.0,
+     "3-8": 0.08108108108108109,
+     "9-16": 0.09523809523809523,
+     "17-31": 0.1111111111111111
+    }
+   },
+   "interventions": {},
+   "route_controls": {},
+   "variants": {},
+   "seconds": 775.8
+  },
+  {
+   "config": {
+    "name": "cost_0.03/random/seed40001",
+    "label": "cost_0.03",
+    "arm": "relational",
+    "condition": "random",
+    "seed": 40001,
+    "relational": {},
+    "train": {
+     "steps": 6000,
+     "cost": 0.03
+    },
+    "eval": {}
+   },
+   "parameters": {
+    "total": 989173,
+    "relational": 336201,
+    "by_faculty": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 50181,
+      "active_per_relationship": 32960
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 62337,
+      "active_per_relationship": 41280
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 62337,
+      "active_per_relationship": 49600
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 62144,
+      "active_per_relationship": 53760
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 37184,
+      "active_per_relationship": 32960
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 28994,
+      "active_per_relationship": 24770
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 33024,
+      "active_per_relationship": 28800
+     }
+    },
+    "trainable": 336201,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 327622,
+     "plan2": 327622
+    },
+    "macs": {
+     "plan0": 545024,
+     "plan1": 1033088,
+     "plan2": 1521152,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 600,
+      "p_hop1": 0.012,
+      "task_loss": {
+       "lookup": 4.867,
+       "local": 4.816,
+       "chain": 4.865,
+       "register": 5.148,
+       "register_lookup": 5.156,
+       "delayed": 5.159,
+       "temporal": 4.382,
+       "geometric": 4.814
+      }
+     },
+     {
+      "step": 1200,
+      "p_hop1": 0.02,
+      "task_loss": {
+       "lookup": 4.327,
+       "local": 4.152,
+       "chain": 4.32,
+       "register": 5.109,
+       "register_lookup": 5.112,
+       "delayed": 5.141,
+       "temporal": 3.719,
+       "geometric": 5.03
+      }
+     },
+     {
+      "step": 1800,
+      "p_hop1": 0.002,
+      "task_loss": {
+       "lookup": 4.15,
+       "local": 3.876,
+       "chain": 4.143,
+       "register": 5.051,
+       "register_lookup": 5.11,
+       "delayed": 5.104,
+       "temporal": 3.623,
+       "geometric": 5.091
+      }
+     },
+     {
+      "step": 2400,
+      "p_hop1": 0.008,
+      "task_loss": {
+       "lookup": 3.992,
+       "local": 3.706,
+       "chain": 4.028,
+       "register": 5.016,
+       "register_lookup": 5.078,
+       "delayed": 5.11,
+       "temporal": 3.553,
+       "geometric": 5.098
+      }
+     },
+     {
+      "step": 3000,
+      "p_hop1": 0.004,
+      "task_loss": {
+       "lookup": 3.854,
+       "local": 3.627,
+       "chain": 3.92,
+       "register": 4.969,
+       "register_lookup": 5.102,
+       "delayed": 5.126,
+       "temporal": 3.514,
+       "geometric": 5.114
+      }
+     },
+     {
+      "step": 3600,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 3.768,
+       "local": 3.587,
+       "chain": 3.839,
+       "register": 4.923,
+       "register_lookup": 5.091,
+       "delayed": 5.124,
+       "temporal": 3.484,
+       "geometric": 5.118
+      }
+     },
+     {
+      "step": 4200,
+      "p_hop1": 0.005,
+      "task_loss": {
+       "lookup": 3.697,
+       "local": 3.544,
+       "chain": 3.742,
+       "register": 4.912,
+       "register_lookup": 5.086,
+       "delayed": 5.109,
+       "temporal": 3.468,
+       "geometric": 5.115
+      }
+     },
+     {
+      "step": 4800,
+      "p_hop1": 0.008,
+      "task_loss": {
+       "lookup": 3.663,
+       "local": 3.526,
+       "chain": 3.709,
+       "register": 4.864,
+       "register_lookup": 5.1,
+       "delayed": 5.108,
+       "temporal": 3.454,
+       "geometric": 5.121
+      }
+     },
+     {
+      "step": 5400,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 3.648,
+       "local": 3.542,
+       "chain": 3.702,
+       "register": 4.875,
+       "register_lookup": 5.112,
+       "delayed": 5.128,
+       "temporal": 3.446,
+       "geometric": 5.121
+      }
+     },
+     {
+      "step": 6000,
+      "p_hop1": 0.008,
+      "task_loss": {
+       "lookup": 3.619,
+       "local": 3.497,
+       "chain": 3.674,
+       "register": 4.842,
+       "register_lookup": 5.087,
+       "delayed": 5.106,
+       "temporal": 3.432,
+       "geometric": 5.124
+      }
+     }
+    ],
+    "seconds": 729.8,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.03,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "lookup",
+      "local",
+      "chain",
+      "lookup",
+      "register",
+      "chain",
+      "lookup",
+      "register_lookup",
+      "register",
+      "delayed",
+      "temporal",
+      "geometric"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [
+      [
+       0.0,
+       1
+      ],
+      [
+       0.15,
+       2
+      ],
+      [
+       0.3,
+       4
+      ],
+      [
+       0.45,
+       8
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 40001
+    }
+   },
+   "frozen": {
+    "before": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "after": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 336201
+   },
+   "gradient_attribution": {
+    "lookup": {
+     "faculty": {
+      "orient": 0.11429057280403472,
+      "observe": 0.008958807442369529,
+      "decide": 0.011680886913812014,
+      "act": 0.21431118677574987,
+      "geometry": 0.0007231355896229713,
+      "temporal": 0.02749463899825468,
+      "state": 0.028441166037464948
+     },
+     "relationship_head": {
+      "orient_route": 1.5371579686009951e-13,
+      "orient_route_value": null,
+      "orient_query": 0.010160910718084335,
+      "orient_guide": 0.0357876242254002,
+      "orient_publish": 0.020456582048068966,
+      "orient_publish_gate": 9.3410190059989e-06,
+      "observe_evidence": 0.005791364134817066,
+      "observe_publish": 0.0007186471863324698,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.008793323507534942,
+      "decide_continue": 0.0002691501958386857,
+      "decide_query": 0.0005632277437349836,
+      "act_integrate": 0.0910203803780136,
+      "geometry_condition": 0.0007231090664508101,
+      "temporal_condition": 0.025842238813904274,
+      "state_recall": 0.016541447983680742
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "chain": {
+     "faculty": {
+      "orient": 0.8546442519996639,
+      "observe": 0.011256628149876982,
+      "decide": 0.01587639062384523,
+      "act": 0.20731535964417375,
+      "geometry": 0.0005312711364756122,
+      "temporal": 0.020519760031041313,
+      "state": 0.020958328025563362
+     },
+     "relationship_head": {
+      "orient_route": 0.0010818833022177073,
+      "orient_route_value": null,
+      "orient_query": 0.01983103936389698,
+      "orient_guide": 0.03003884165944656,
+      "orient_publish": 0.007440549285849499,
+      "orient_publish_gate": 0.5219696963464396,
+      "observe_evidence": 0.006632244653539434,
+      "observe_publish": 0.0004915050230653403,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.01087451102591242,
+      "decide_continue": 0.0018110383039457666,
+      "decide_query": 0.002674646939782032,
+      "act_integrate": 0.08150755241716402,
+      "geometry_condition": 0.0005312401270495857,
+      "temporal_condition": 0.019416243824288283,
+      "state_recall": 0.012156192828484937
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "register_lookup": {
+     "faculty": {
+      "orient": 0.0671464433368573,
+      "observe": 0.018041058435339714,
+      "decide": 0.017835913295322785,
+      "act": 0.23765688102338256,
+      "geometry": 0.00041313855358190104,
+      "temporal": 0.004655938216148351,
+      "state": 0.005050284494984073
+     },
+     "relationship_head": {
+      "orient_route": 0.015244287688421239,
+      "orient_route_value": null,
+      "orient_query": 0.001695070489055223,
+      "orient_guide": 0.010460009474188865,
+      "orient_publish": 0.0024815023235703728,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.012144599712609026,
+      "observe_publish": 0.0010169898307381795,
+      "observe_publish_gate": 5.232453424107938e-19,
+      "observe_stimulate": null,
+      "decide_correct": 0.01187136727423484,
+      "decide_continue": 3.190941015682583e-06,
+      "decide_query": 0.0004207761629942538,
+      "act_integrate": 0.18423799174828945,
+      "geometry_condition": 0.00041313081210153467,
+      "temporal_condition": 0.004375303450693628,
+      "state_recall": 0.003064290356175303
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "temporal": {
+     "faculty": {
+      "orient": 0.04249907661587589,
+      "observe": 0.004445112688011245,
+      "decide": 0.0033570859684119206,
+      "act": 0.1356986138973513,
+      "geometry": 0.0003082852261268495,
+      "temporal": 0.00895265142109266,
+      "state": 0.005883800300770746
+     },
+     "relationship_head": {
+      "orient_route": 0.006649025632928937,
+      "orient_route_value": null,
+      "orient_query": 0.0015992532107584616,
+      "orient_guide": 0.011979299583893393,
+      "orient_publish": 0.0006268790373639892,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.0019107408569542224,
+      "observe_publish": 1.5291255611797938e-15,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.0008362376883604877,
+      "decide_continue": 0.00203647393729012,
+      "decide_query": 0.0002675825261052017,
+      "act_integrate": 0.08519753035121651,
+      "geometry_condition": 0.00030828239959273564,
+      "temporal_condition": 0.005899180380712521,
+      "state_recall": 0.004091402880812433
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    }
+   },
+   "router_gradient": {
+    "episodes": 16,
+    "mean_gradient_norm": 0.019574042409658432,
+    "variance": 0.0057409992441535,
+    "relative_variance": 14.983954300387074
+   },
+   "held_out": {
+    "local": {
+     "local": {
+      "accuracy": 0.9194,
+      "hops": 0.009
+     }
+    },
+    "lookup": {
+     "local": {
+      "accuracy": 0.9281,
+      "hops": 0.005
+     },
+     "lookup1": {
+      "accuracy": 0.8884,
+      "hops": 0.974
+     }
+    },
+    "chain": {
+     "local": {
+      "accuracy": 0.9161,
+      "hops": 0.007
+     },
+     "lookup1": {
+      "accuracy": 0.8519,
+      "hops": 0.978
+     },
+     "lookup2": {
+      "accuracy": 0.7222,
+      "hops": 1.714
+     }
+    },
+    "register": {
+     "register": {
+      "accuracy": 0.1875,
+      "hops": 1.792
+     }
+    },
+    "register_lookup": {
+     "register_lookup": {
+      "accuracy": 0.0938,
+      "hops": 0.083
+     }
+    },
+    "delayed": {
+     "delayed": {
+      "accuracy": 0.1719,
+      "hops": 1.07
+     }
+    },
+    "temporal": {
+     "temporal": {
+      "accuracy": 0.9971,
+      "hops": 0.007
+     }
+    },
+    "geometric": {
+     "geometric": {
+      "accuracy": 0.1094,
+      "hops": 0.009
+     }
+    },
+    "register_chain": {
+     "register_chain": {
+      "accuracy": 0.0885,
+      "hops": 0.182
+     }
+    }
+   },
+   "held_out_pooled": {
+    "local": {
+     "accuracy": 0.9209,
+     "soft_accuracy": 0.9208,
+     "ce": 3.5979,
+     "hops": 0.007,
+     "n": 2150
+    },
+    "lookup1": {
+     "accuracy": 0.875,
+     "soft_accuracy": 0.8726,
+     "ce": 3.7695,
+     "hops": 0.976,
+     "n": 368
+    },
+    "lookup2": {
+     "accuracy": 0.7222,
+     "soft_accuracy": 0.7152,
+     "ce": 3.989,
+     "hops": 1.714,
+     "n": 126
+    },
+    "register": {
+     "accuracy": 0.1875,
+     "soft_accuracy": 0.1875,
+     "ce": 4.9385,
+     "hops": 1.792,
+     "n": 192
+    },
+    "register_lookup": {
+     "accuracy": 0.0938,
+     "soft_accuracy": 0.0937,
+     "ce": 5.1395,
+     "hops": 0.083,
+     "n": 192
+    },
+    "delayed": {
+     "accuracy": 0.1719,
+     "soft_accuracy": 0.1719,
+     "ce": 4.9791,
+     "hops": 1.07,
+     "n": 128
+    },
+    "temporal": {
+     "accuracy": 0.9971,
+     "soft_accuracy": 0.998,
+     "ce": 3.4078,
+     "hops": 0.007,
+     "n": 1024
+    },
+    "geometric": {
+     "accuracy": 0.1094,
+     "soft_accuracy": 0.1094,
+     "ce": 5.1061,
+     "hops": 0.009,
+     "n": 1024
+    },
+    "register_chain": {
+     "accuracy": 0.0885,
+     "soft_accuracy": 0.0822,
+     "ce": 5.0802,
+     "hops": 0.182,
+     "n": 192
+    }
+   },
+   "rates": {
+    "hops_per_position": 0.2141,
+    "publications_per_position": 0.9347,
+    "unnecessary_hop_rate": 0.1075,
+    "missing_hop_rate": 0.0061,
+    "destination_accuracy": 0.8864,
+    "plan_counts": [
+     7701,
+     1057,
+     458
+    ],
+    "plan_entropy": 0.4985
+   },
+   "family_rates": {
+    "local": {
+     "hops_per_position": 0.0087890625,
+     "unnecessary_hop_rate": 0.0078125,
+     "missing_hop_rate": 0.0
+    },
+    "lookup": {
+     "hops_per_position": 0.2314453125,
+     "unnecessary_hop_rate": 0.017578125,
+     "missing_hop_rate": 0.0146484375
+    },
+    "chain": {
+     "hops_per_position": 0.353515625,
+     "unnecessary_hop_rate": 0.017578125,
+     "missing_hop_rate": 0.033203125
+    },
+    "register": {
+     "hops_per_position": 0.484375,
+     "unnecessary_hop_rate": 0.3125,
+     "missing_hop_rate": 0.0
+    },
+    "register_lookup": {
+     "hops_per_position": 0.2177734375,
+     "unnecessary_hop_rate": 0.1806640625,
+     "missing_hop_rate": 0.0
+    },
+    "delayed": {
+     "hops_per_position": 0.2919921875,
+     "unnecessary_hop_rate": 0.2431640625,
+     "missing_hop_rate": 0.0048828125
+    },
+    "temporal": {
+     "hops_per_position": 0.0068359375,
+     "unnecessary_hop_rate": 0.005859375,
+     "missing_hop_rate": 0.0
+    },
+    "geometric": {
+     "hops_per_position": 0.0087890625,
+     "unnecessary_hop_rate": 0.0078125,
+     "missing_hop_rate": 0.0
+    },
+    "register_chain": {
+     "hops_per_position": 0.3232421875,
+     "unnecessary_hop_rate": 0.1748046875,
+     "missing_hop_rate": 0.001953125
+    }
+   },
+   "horizons": {
+    "register": {
+     "1-2": 0.8666666666666667,
+     "3-8": 0.5517241379310345,
+     "9-16": 0.08771929824561403,
+     "17-31": 0.02197802197802198
+    },
+    "register_lookup": {
+     "1-2": 0.2,
+     "3-8": 0.10256410256410256,
+     "9-16": 0.058823529411764705,
+     "17-31": 0.10309278350515463
+    },
+    "delayed": {
+     "1-2": 0.14285714285714285,
+     "3-8": 0.21052631578947367,
+     "9-16": 0.2972972972972973,
+     "17-31": 0.09230769230769231
+    },
+    "register_chain": {
+     "1-2": 0.1111111111111111,
+     "3-8": 0.13513513513513514,
+     "9-16": 0.04081632653061224,
+     "17-31": 0.09278350515463918
+    }
+   },
+   "interventions": {},
+   "route_controls": {},
+   "variants": {},
+   "seconds": 735.1
+  },
+  {
+   "config": {
+    "name": "cost_0.03/random/seed7",
+    "label": "cost_0.03",
+    "arm": "relational",
+    "condition": "random",
+    "seed": 7,
+    "relational": {},
+    "train": {
+     "steps": 6000,
+     "cost": 0.03
+    },
+    "eval": {}
+   },
+   "parameters": {
+    "total": 989173,
+    "relational": 336201,
+    "by_faculty": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 50181,
+      "active_per_relationship": 32960
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 62337,
+      "active_per_relationship": 41280
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 62337,
+      "active_per_relationship": 49600
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 62144,
+      "active_per_relationship": 53760
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 37184,
+      "active_per_relationship": 32960
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 28994,
+      "active_per_relationship": 24770
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 33024,
+      "active_per_relationship": 28800
+     }
+    },
+    "trainable": 336201,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 327622,
+     "plan2": 327622
+    },
+    "macs": {
+     "plan0": 545024,
+     "plan1": 1033088,
+     "plan2": 1521152,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 600,
+      "p_hop1": 0.009,
+      "task_loss": {
+       "lookup": 4.851,
+       "local": 4.802,
+       "chain": 4.848,
+       "register": 5.124,
+       "register_lookup": 5.12,
+       "delayed": 5.177,
+       "temporal": 4.37,
+       "geometric": 4.753
+      }
+     },
+     {
+      "step": 1200,
+      "p_hop1": 0.008,
+      "task_loss": {
+       "lookup": 4.328,
+       "local": 4.194,
+       "chain": 4.329,
+       "register": 5.084,
+       "register_lookup": 5.084,
+       "delayed": 5.126,
+       "temporal": 3.737,
+       "geometric": 4.917
+      }
+     },
+     {
+      "step": 1800,
+      "p_hop1": 0.008,
+      "task_loss": {
+       "lookup": 4.034,
+       "local": 3.741,
+       "chain": 4.029,
+       "register": 5.033,
+       "register_lookup": 5.059,
+       "delayed": 5.087,
+       "temporal": 3.636,
+       "geometric": 5.05
+      }
+     },
+     {
+      "step": 2400,
+      "p_hop1": 0.105,
+      "task_loss": {
+       "lookup": 3.924,
+       "local": 3.613,
+       "chain": 3.983,
+       "register": 5.003,
+       "register_lookup": 5.047,
+       "delayed": 5.107,
+       "temporal": 3.56,
+       "geometric": 5.058
+      }
+     },
+     {
+      "step": 3000,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 3.833,
+       "local": 3.608,
+       "chain": 3.909,
+       "register": 4.972,
+       "register_lookup": 5.054,
+       "delayed": 5.114,
+       "temporal": 3.513,
+       "geometric": 5.054
+      }
+     },
+     {
+      "step": 3600,
+      "p_hop1": 0.004,
+      "task_loss": {
+       "lookup": 3.716,
+       "local": 3.53,
+       "chain": 3.827,
+       "register": 4.964,
+       "register_lookup": 5.075,
+       "delayed": 5.09,
+       "temporal": 3.495,
+       "geometric": 5.064
+      }
+     },
+     {
+      "step": 4200,
+      "p_hop1": 0.018,
+      "task_loss": {
+       "lookup": 3.655,
+       "local": 3.496,
+       "chain": 3.761,
+       "register": 4.946,
+       "register_lookup": 5.041,
+       "delayed": 5.083,
+       "temporal": 3.473,
+       "geometric": 5.057
+      }
+     },
+     {
+      "step": 4800,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 3.675,
+       "local": 3.583,
+       "chain": 3.764,
+       "register": 4.935,
+       "register_lookup": 5.07,
+       "delayed": 5.095,
+       "temporal": 3.463,
+       "geometric": 5.05
+      }
+     },
+     {
+      "step": 5400,
+      "p_hop1": 0.001,
+      "task_loss": {
+       "lookup": 3.6,
+       "local": 3.469,
+       "chain": 3.691,
+       "register": 4.93,
+       "register_lookup": 5.076,
+       "delayed": 5.1,
+       "temporal": 3.447,
+       "geometric": 5.052
+      }
+     },
+     {
+      "step": 6000,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 3.587,
+       "local": 3.461,
+       "chain": 3.639,
+       "register": 4.939,
+       "register_lookup": 5.044,
+       "delayed": 5.085,
+       "temporal": 3.437,
+       "geometric": 5.062
+      }
+     }
+    ],
+    "seconds": 710.0,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.03,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "lookup",
+      "local",
+      "chain",
+      "lookup",
+      "register",
+      "chain",
+      "lookup",
+      "register_lookup",
+      "register",
+      "delayed",
+      "temporal",
+      "geometric"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [
+      [
+       0.0,
+       1
+      ],
+      [
+       0.15,
+       2
+      ],
+      [
+       0.3,
+       4
+      ],
+      [
+       0.45,
+       8
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 7
+    }
+   },
+   "frozen": {
+    "before": "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+    "after": "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 336201
+   },
+   "gradient_attribution": {
+    "lookup": {
+     "faculty": {
+      "orient": 0.41289138619664945,
+      "observe": 0.018000828541743372,
+      "decide": 0.014910290176213365,
+      "act": 0.15324741109594456,
+      "geometry": 0.0019540685842910515,
+      "temporal": 0.009378927891013944,
+      "state": 0.017688469787122626
+     },
+     "relationship_head": {
+      "orient_route": 0.12325565488157096,
+      "orient_route_value": null,
+      "orient_query": 0.005413286593750947,
+      "orient_guide": 0.016398747786075363,
+      "orient_publish": 0.005817340132734959,
+      "orient_publish_gate": 3.10389282270596e-07,
+      "observe_evidence": 0.006425644192066048,
+      "observe_publish": 0.007193605855605035,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.009778911441409213,
+      "decide_continue": 0.0029363742834494265,
+      "decide_query": 0.0008733289669943384,
+      "act_integrate": 0.07411676437818145,
+      "geometry_condition": 0.001953273321892199,
+      "temporal_condition": 0.008581658607331183,
+      "state_recall": 0.011237143134130847
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "chain": {
+     "faculty": {
+      "orient": 0.08392808545454884,
+      "observe": 0.01875554803559713,
+      "decide": 0.02315087035350495,
+      "act": 0.14073634366537688,
+      "geometry": 0.001852463475281855,
+      "temporal": 0.014933316299630232,
+      "state": 0.018750899056605683
+     },
+     "relationship_head": {
+      "orient_route": 0.00046446744806380745,
+      "orient_route_value": null,
+      "orient_query": 0.007425241485689186,
+      "orient_guide": 0.01615256576870655,
+      "orient_publish": 0.007445577213482277,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.010079180846343827,
+      "observe_publish": 0.0004681396857510394,
+      "observe_publish_gate": 1.0521436863273043e-15,
+      "observe_stimulate": null,
+      "decide_correct": 0.01799476735692134,
+      "decide_continue": 4.6115626787287614e-05,
+      "decide_query": 0.0005025985898560627,
+      "act_integrate": 0.07617617375624407,
+      "geometry_condition": 0.0018514210787390795,
+      "temporal_condition": 0.013625091868785707,
+      "state_recall": 0.01079660184123189
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "register_lookup": {
+     "faculty": {
+      "orient": 0.0423439922857081,
+      "observe": 0.051421328484718934,
+      "decide": 0.06747174900156552,
+      "act": 0.295011498204186,
+      "geometry": 0.0011419436258843071,
+      "temporal": 0.008227744115291624,
+      "state": 0.007436824006793184
+     },
+     "relationship_head": {
+      "orient_route": 0.006625865920250594,
+      "orient_route_value": null,
+      "orient_query": 0.004247221924257814,
+      "orient_guide": 0.014133786058502788,
+      "orient_publish": 0.006007954088001231,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.030905227889344997,
+      "observe_publish": 0.0006867584521064451,
+      "observe_publish_gate": 4.772004130368233e-17,
+      "observe_stimulate": null,
+      "decide_correct": 0.0511982573383189,
+      "decide_continue": 0.001832744728601843,
+      "decide_query": 0.00025238641648794326,
+      "act_integrate": 0.25023679782108177,
+      "geometry_condition": 0.0011417347169392408,
+      "temporal_condition": 0.007211986578042874,
+      "state_recall": 0.0042466396650000186
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "temporal": {
+     "faculty": {
+      "orient": 0.037680907740584205,
+      "observe": 0.005619848135939214,
+      "decide": 0.003072639141713499,
+      "act": 0.15266629156153455,
+      "geometry": 0.0019017520810869569,
+      "temporal": 0.025036641794319147,
+      "state": 0.0059747242268830365
+     },
+     "relationship_head": {
+      "orient_route": 6.797013560083009e-11,
+      "orient_route_value": null,
+      "orient_query": 0.006829054611107054,
+      "orient_guide": 0.011476955574189535,
+      "orient_publish": 0.0014031350891631242,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.0019223785400015465,
+      "observe_publish": 0.0,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.0010881176419493168,
+      "decide_continue": 6.376259491156647e-20,
+      "decide_query": 0.0002864358352560542,
+      "act_integrate": 0.09088613439187232,
+      "geometry_condition": 0.0019007296755349638,
+      "temporal_condition": 0.016033710601793462,
+      "state_recall": 0.004236989578737603
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    }
+   },
+   "router_gradient": {
+    "episodes": 16,
+    "mean_gradient_norm": 0.007796551566570997,
+    "variance": 0.0012178291799500585,
+    "relative_variance": 20.034627148605715
+   },
+   "held_out": {
+    "local": {
+     "local": {
+      "accuracy": 0.9869,
+      "hops": 0.011
+     }
+    },
+    "lookup": {
+     "local": {
+      "accuracy": 0.982,
+      "hops": 0.011
+     },
+     "lookup1": {
+      "accuracy": 0.9147,
+      "hops": 0.992
+     }
+    },
+    "chain": {
+     "local": {
+      "accuracy": 0.9649,
+      "hops": 0.026
+     },
+     "lookup1": {
+      "accuracy": 0.912,
+      "hops": 1.016
+     },
+     "lookup2": {
+      "accuracy": 0.7914,
+      "hops": 1.827
+     }
+    },
+    "register": {
+     "register": {
+      "accuracy": 0.1406,
+      "hops": 1.891
+     }
+    },
+    "register_lookup": {
+     "register_lookup": {
+      "accuracy": 0.1094,
+      "hops": 1.01
+     }
+    },
+    "delayed": {
+     "delayed": {
+      "accuracy": 0.0625,
+      "hops": 0.125
+     }
+    },
+    "temporal": {
+     "temporal": {
+      "accuracy": 0.999,
+      "hops": 0.003
+     }
+    },
+    "geometric": {
+     "geometric": {
+      "accuracy": 0.0986,
+      "hops": 0.007
+     }
+    },
+    "register_chain": {
+     "register_chain": {
+      "accuracy": 0.1354,
+      "hops": 1.453
+     }
+    }
+   },
+   "held_out_pooled": {
+    "local": {
+     "accuracy": 0.9799,
+     "soft_accuracy": 0.9798,
+     "ce": 3.4699,
+     "hops": 0.015,
+     "n": 2090
+    },
+    "lookup1": {
+     "accuracy": 0.9138,
+     "soft_accuracy": 0.9116,
+     "ce": 3.7512,
+     "hops": 1.0,
+     "n": 383
+    },
+    "lookup2": {
+     "accuracy": 0.7914,
+     "soft_accuracy": 0.7842,
+     "ce": 3.948,
+     "hops": 1.827,
+     "n": 139
+    },
+    "register": {
+     "accuracy": 0.1406,
+     "soft_accuracy": 0.1354,
+     "ce": 4.9023,
+     "hops": 1.891,
+     "n": 192
+    },
+    "register_lookup": {
+     "accuracy": 0.1094,
+     "soft_accuracy": 0.1146,
+     "ce": 4.9896,
+     "hops": 1.01,
+     "n": 192
+    },
+    "delayed": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0625,
+     "ce": 5.115,
+     "hops": 0.125,
+     "n": 128
+    },
+    "temporal": {
+     "accuracy": 0.999,
+     "soft_accuracy": 0.999,
+     "ce": 3.4186,
+     "hops": 0.003,
+     "n": 1024
+    },
+    "geometric": {
+     "accuracy": 0.0986,
+     "soft_accuracy": 0.0986,
+     "ce": 5.0581,
+     "hops": 0.007,
+     "n": 1024
+    },
+    "register_chain": {
+     "accuracy": 0.1354,
+     "soft_accuracy": 0.1354,
+     "ce": 5.0139,
+     "hops": 1.453,
+     "n": 192
+    }
+   },
+   "rates": {
+    "hops_per_position": 0.2807,
+    "publications_per_position": 0.962,
+    "unnecessary_hop_rate": 0.1556,
+    "missing_hop_rate": 0.0047,
+    "destination_accuracy": 0.8397,
+    "plan_counts": [
+     7213,
+     1419,
+     584
+    ],
+    "plan_entropy": 0.5959
+   },
+   "family_rates": {
+    "local": {
+     "hops_per_position": 0.0107421875,
+     "unnecessary_hop_rate": 0.0107421875,
+     "missing_hop_rate": 0.0
+    },
+    "lookup": {
+     "hops_per_position": 0.259765625,
+     "unnecessary_hop_rate": 0.0205078125,
+     "missing_hop_rate": 0.0126953125
+    },
+    "chain": {
+     "hops_per_position": 0.3955078125,
+     "unnecessary_hop_rate": 0.02734375,
+     "missing_hop_rate": 0.025390625
+    },
+    "register": {
+     "hops_per_position": 0.5283203125,
+     "unnecessary_hop_rate": 0.3427734375,
+     "missing_hop_rate": 0.0
+    },
+    "register_lookup": {
+     "hops_per_position": 0.4091796875,
+     "unnecessary_hop_rate": 0.37109375,
+     "missing_hop_rate": 0.0
+    },
+    "delayed": {
+     "hops_per_position": 0.2724609375,
+     "unnecessary_hop_rate": 0.23046875,
+     "missing_hop_rate": 0.001953125
+    },
+    "temporal": {
+     "hops_per_position": 0.0029296875,
+     "unnecessary_hop_rate": 0.0029296875,
+     "missing_hop_rate": 0.0
+    },
+    "geometric": {
+     "hops_per_position": 0.0068359375,
+     "unnecessary_hop_rate": 0.005859375,
+     "missing_hop_rate": 0.0
+    },
+    "register_chain": {
+     "hops_per_position": 0.640625,
+     "unnecessary_hop_rate": 0.388671875,
+     "missing_hop_rate": 0.001953125
+    }
+   },
+   "horizons": {
+    "register": {
+     "1-2": 0.9285714285714286,
+     "3-8": 0.3333333333333333,
+     "9-16": 0.0,
+     "17-31": 0.03296703296703297
+    },
+    "register_lookup": {
+     "1-2": 0.25,
+     "3-8": 0.1,
+     "9-16": 0.08333333333333333,
+     "17-31": 0.11818181818181818
+    },
+    "delayed": {
+     "1-2": 0.0,
+     "3-8": 0.0,
+     "9-16": 0.08108108108108109,
+     "17-31": 0.078125
+    },
+    "register_chain": {
+     "1-2": 0.0,
+     "3-8": 0.25,
+     "9-16": 0.12962962962962962,
+     "17-31": 0.10204081632653061
+    }
+   },
+   "interventions": {},
+   "route_controls": {},
+   "variants": {},
+   "seconds": 715.3
+  },
+  {
+   "config": {
+    "name": "cost_0.1/random/seed123",
+    "label": "cost_0.1",
+    "arm": "relational",
+    "condition": "random",
+    "seed": 123,
+    "relational": {},
+    "train": {
+     "steps": 6000,
+     "cost": 0.1
+    },
+    "eval": {}
+   },
+   "parameters": {
+    "total": 989173,
+    "relational": 336201,
+    "by_faculty": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 50181,
+      "active_per_relationship": 32960
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 62337,
+      "active_per_relationship": 41280
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 62337,
+      "active_per_relationship": 49600
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 62144,
+      "active_per_relationship": 53760
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 37184,
+      "active_per_relationship": 32960
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 28994,
+      "active_per_relationship": 24770
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 33024,
+      "active_per_relationship": 28800
+     }
+    },
+    "trainable": 336201,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 327622,
+     "plan2": 327622
+    },
+    "macs": {
+     "plan0": 545024,
+     "plan1": 1033088,
+     "plan2": 1521152,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 600,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.905,
+       "local": 4.805,
+       "chain": 4.911,
+       "register": 5.176,
+       "register_lookup": 5.2,
+       "delayed": 5.182,
+       "temporal": 4.583,
+       "geometric": 4.786
+      }
+     },
+     {
+      "step": 1200,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.356,
+       "local": 4.179,
+       "chain": 4.344,
+       "register": 5.116,
+       "register_lookup": 5.167,
+       "delayed": 5.152,
+       "temporal": 3.811,
+       "geometric": 4.957
+      }
+     },
+     {
+      "step": 1800,
+      "p_hop1": 0.004,
+      "task_loss": {
+       "lookup": 4.094,
+       "local": 3.865,
+       "chain": 4.077,
+       "register": 5.053,
+       "register_lookup": 5.156,
+       "delayed": 5.161,
+       "temporal": 3.692,
+       "geometric": 5.04
+      }
+     },
+     {
+      "step": 2400,
+      "p_hop1": 0.023,
+      "task_loss": {
+       "lookup": 3.974,
+       "local": 3.686,
+       "chain": 3.997,
+       "register": 5.004,
+       "register_lookup": 5.168,
+       "delayed": 5.14,
+       "temporal": 3.618,
+       "geometric": 5.079
+      }
+     },
+     {
+      "step": 3000,
+      "p_hop1": 0.026,
+      "task_loss": {
+       "lookup": 3.852,
+       "local": 3.591,
+       "chain": 3.919,
+       "register": 4.974,
+       "register_lookup": 5.153,
+       "delayed": 5.137,
+       "temporal": 3.565,
+       "geometric": 5.093
+      }
+     },
+     {
+      "step": 3600,
+      "p_hop1": 0.004,
+      "task_loss": {
+       "lookup": 3.775,
+       "local": 3.556,
+       "chain": 3.842,
+       "register": 4.961,
+       "register_lookup": 5.14,
+       "delayed": 5.159,
+       "temporal": 3.527,
+       "geometric": 5.098
+      }
+     },
+     {
+      "step": 4200,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 3.713,
+       "local": 3.525,
+       "chain": 3.779,
+       "register": 4.936,
+       "register_lookup": 5.146,
+       "delayed": 5.106,
+       "temporal": 3.507,
+       "geometric": 5.093
+      }
+     },
+     {
+      "step": 4800,
+      "p_hop1": 0.008,
+      "task_loss": {
+       "lookup": 3.661,
+       "local": 3.514,
+       "chain": 3.698,
+       "register": 4.91,
+       "register_lookup": 5.134,
+       "delayed": 5.136,
+       "temporal": 3.49,
+       "geometric": 5.097
+      }
+     },
+     {
+      "step": 5400,
+      "p_hop1": 0.004,
+      "task_loss": {
+       "lookup": 3.627,
+       "local": 3.515,
+       "chain": 3.638,
+       "register": 4.886,
+       "register_lookup": 5.134,
+       "delayed": 5.135,
+       "temporal": 3.476,
+       "geometric": 5.092
+      }
+     },
+     {
+      "step": 6000,
+      "p_hop1": 0.001,
+      "task_loss": {
+       "lookup": 3.618,
+       "local": 3.506,
+       "chain": 3.63,
+       "register": 4.878,
+       "register_lookup": 5.106,
+       "delayed": 5.142,
+       "temporal": 3.464,
+       "geometric": 5.085
+      }
+     }
+    ],
+    "seconds": 661.0,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.1,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "lookup",
+      "local",
+      "chain",
+      "lookup",
+      "register",
+      "chain",
+      "lookup",
+      "register_lookup",
+      "register",
+      "delayed",
+      "temporal",
+      "geometric"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [
+      [
+       0.0,
+       1
+      ],
+      [
+       0.15,
+       2
+      ],
+      [
+       0.3,
+       4
+      ],
+      [
+       0.45,
+       8
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 123
+    }
+   },
+   "frozen": {
+    "before": "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+    "after": "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 336201
+   },
+   "gradient_attribution": {
+    "lookup": {
+     "faculty": {
+      "orient": 0.5583000995414148,
+      "observe": 0.02635656382818911,
+      "decide": 0.022274600737950293,
+      "act": 0.13273756033019557,
+      "geometry": 0.0009261339332927288,
+      "temporal": 0.018856081327627807,
+      "state": 0.02332752461433769
+     },
+     "relationship_head": {
+      "orient_route": 0.0002439373192153773,
+      "orient_route_value": null,
+      "orient_query": 0.07343958917186313,
+      "orient_guide": 0.01556952352439531,
+      "orient_publish": 0.022733649886594435,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.009686642864850884,
+      "observe_publish": 0.0006846254798124093,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.013911238335875363,
+      "decide_continue": 1.5631477618737325e-09,
+      "decide_query": 0.0008012358802151266,
+      "act_integrate": 0.07613208011937558,
+      "geometry_condition": 0.0009261175564582705,
+      "temporal_condition": 0.01703595124086551,
+      "state_recall": 0.011021688916057218
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "chain": {
+     "faculty": {
+      "orient": 0.11618343699273646,
+      "observe": 0.00902045306552197,
+      "decide": 0.019822910485358624,
+      "act": 0.1213650405726576,
+      "geometry": 0.00043357428146967135,
+      "temporal": 0.012976818120292515,
+      "state": 0.016029089716267337
+     },
+     "relationship_head": {
+      "orient_route": 0.01590701382822783,
+      "orient_route_value": null,
+      "orient_query": 0.0011746264870829664,
+      "orient_guide": 0.01676428160866591,
+      "orient_publish": 0.013605050511293865,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.0056870790669918455,
+      "observe_publish": 0.00011409069282937262,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.015371202352077567,
+      "decide_continue": 1.8341459158982348e-07,
+      "decide_query": 0.0013999986173548781,
+      "act_integrate": 0.07666107908427307,
+      "geometry_condition": 0.00043355100369208354,
+      "temporal_condition": 0.011613364251333962,
+      "state_recall": 0.009159979537375396
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "register_lookup": {
+     "faculty": {
+      "orient": 0.09276448734286386,
+      "observe": 0.01037333355740031,
+      "decide": 0.017077284222385934,
+      "act": 0.3119102588290693,
+      "geometry": 0.0014833614436255212,
+      "temporal": 0.007673545645358247,
+      "state": 0.008809963495111435
+     },
+     "relationship_head": {
+      "orient_route": 0.0021073516119505618,
+      "orient_route_value": null,
+      "orient_query": 0.008042192957469505,
+      "orient_guide": 0.01827980292792077,
+      "orient_publish": 0.005390445182622206,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.005752464014134041,
+      "observe_publish": 1.941755642892457e-06,
+      "observe_publish_gate": 2.1827539436923206e-22,
+      "observe_stimulate": null,
+      "decide_correct": 0.013646385521484457,
+      "decide_continue": 2.3049794231403203e-13,
+      "decide_query": 0.0009920662094726744,
+      "act_integrate": 0.24532646949751818,
+      "geometry_condition": 0.001483327234986014,
+      "temporal_condition": 0.007059701061601982,
+      "state_recall": 0.005583175199122897
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "temporal": {
+     "faculty": {
+      "orient": 0.024738793962436886,
+      "observe": 0.001769945265266693,
+      "decide": 0.0012061272858018594,
+      "act": 0.14475863667887348,
+      "geometry": 0.00031163861381194174,
+      "temporal": 0.007503738463384512,
+      "state": 0.0053149059751244135
+     },
+     "relationship_head": {
+      "orient_route": 4.845751849325865e-05,
+      "orient_route_value": null,
+      "orient_query": 0.0006817361580576242,
+      "orient_guide": 0.012243671792179197,
+      "orient_publish": 0.0012357695531248546,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.0007311087226669603,
+      "observe_publish": 0.0,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.0004159232770099559,
+      "decide_continue": 0.0,
+      "decide_query": 0.0002756218152050298,
+      "act_integrate": 0.09779667351855467,
+      "geometry_condition": 0.0003115745531975561,
+      "temporal_condition": 0.006003019706364365,
+      "state_recall": 0.003890718463380206
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    }
+   },
+   "router_gradient": {
+    "episodes": 16,
+    "mean_gradient_norm": 0.03253075107932091,
+    "variance": 0.011934387497603893,
+    "relative_variance": 11.277477098002496
+   },
+   "held_out": {
+    "local": {
+     "local": {
+      "accuracy": 0.995,
+      "hops": 0.002
+     }
+    },
+    "lookup": {
+     "local": {
+      "accuracy": 0.9854,
+      "hops": 0.004
+     },
+     "lookup1": {
+      "accuracy": 0.9073,
+      "hops": 0.946
+     }
+    },
+    "chain": {
+     "local": {
+      "accuracy": 0.9826,
+      "hops": 0.009
+     },
+     "lookup1": {
+      "accuracy": 0.9231,
+      "hops": 0.992
+     },
+     "lookup2": {
+      "accuracy": 0.8246,
+      "hops": 1.781
+     }
+    },
+    "register": {
+     "register": {
+      "accuracy": 0.2344,
+      "hops": 0.0
+     }
+    },
+    "register_lookup": {
+     "register_lookup": {
+      "accuracy": 0.026,
+      "hops": 0.016
+     }
+    },
+    "delayed": {
+     "delayed": {
+      "accuracy": 0.0469,
+      "hops": 0.133
+     }
+    },
+    "temporal": {
+     "temporal": {
+      "accuracy": 1.0,
+      "hops": 0.006
+     }
+    },
+    "geometric": {
+     "geometric": {
+      "accuracy": 0.124,
+      "hops": 0.005
+     }
+    },
+    "register_chain": {
+     "register_chain": {
+      "accuracy": 0.099,
+      "hops": 0.036
+     }
+    }
+   },
+   "held_out_pooled": {
+    "local": {
+     "accuracy": 0.9891,
+     "soft_accuracy": 0.9896,
+     "ce": 3.5134,
+     "hops": 0.004,
+     "n": 2115
+    },
+    "lookup1": {
+     "accuracy": 0.9126,
+     "soft_accuracy": 0.9182,
+     "ce": 3.7204,
+     "hops": 0.961,
+     "n": 389
+    },
+    "lookup2": {
+     "accuracy": 0.8246,
+     "soft_accuracy": 0.8509,
+     "ce": 3.8756,
+     "hops": 1.781,
+     "n": 114
+    },
+    "register": {
+     "accuracy": 0.2344,
+     "soft_accuracy": 0.2344,
+     "ce": 4.9306,
+     "hops": 0.0,
+     "n": 192
+    },
+    "register_lookup": {
+     "accuracy": 0.026,
+     "soft_accuracy": 0.026,
+     "ce": 5.2228,
+     "hops": 0.016,
+     "n": 192
+    },
+    "delayed": {
+     "accuracy": 0.0469,
+     "soft_accuracy": 0.0469,
+     "ce": 5.2099,
+     "hops": 0.133,
+     "n": 128
+    },
+    "temporal": {
+     "accuracy": 1.0,
+     "soft_accuracy": 1.0,
+     "ce": 3.4482,
+     "hops": 0.006,
+     "n": 1024
+    },
+    "geometric": {
+     "accuracy": 0.124,
+     "soft_accuracy": 0.124,
+     "ce": 5.0372,
+     "hops": 0.005,
+     "n": 1024
+    },
+    "register_chain": {
+     "accuracy": 0.099,
+     "soft_accuracy": 0.1001,
+     "ce": 5.1327,
+     "hops": 0.036,
+     "n": 192
+    }
+   },
+   "rates": {
+    "hops_per_position": 0.1076,
+    "publications_per_position": 0.9499,
+    "unnecessary_hop_rate": 0.0289,
+    "missing_hop_rate": 0.0047,
+    "destination_accuracy": 0.9665,
+    "plan_counts": [
+     8393,
+     654,
+     169
+    ],
+    "plan_entropy": 0.3152
+   },
+   "family_rates": {
+    "local": {
+     "hops_per_position": 0.0078125,
+     "unnecessary_hop_rate": 0.0078125,
+     "missing_hop_rate": 0.0
+    },
+    "lookup": {
+     "hops_per_position": 0.2509765625,
+     "unnecessary_hop_rate": 0.01171875,
+     "missing_hop_rate": 0.013671875
+    },
+    "chain": {
+     "hops_per_position": 0.34375,
+     "unnecessary_hop_rate": 0.0166015625,
+     "missing_hop_rate": 0.01953125
+    },
+    "register": {
+     "hops_per_position": 0.048828125,
+     "unnecessary_hop_rate": 0.048828125,
+     "missing_hop_rate": 0.0
+    },
+    "register_lookup": {
+     "hops_per_position": 0.0859375,
+     "unnecessary_hop_rate": 0.0546875,
+     "missing_hop_rate": 0.0
+    },
+    "delayed": {
+     "hops_per_position": 0.087890625,
+     "unnecessary_hop_rate": 0.0654296875,
+     "missing_hop_rate": 0.0087890625
+    },
+    "temporal": {
+     "hops_per_position": 0.005859375,
+     "unnecessary_hop_rate": 0.005859375,
+     "missing_hop_rate": 0.0
+    },
+    "geometric": {
+     "hops_per_position": 0.0048828125,
+     "unnecessary_hop_rate": 0.0048828125,
+     "missing_hop_rate": 0.0
+    },
+    "register_chain": {
+     "hops_per_position": 0.1328125,
+     "unnecessary_hop_rate": 0.0439453125,
+     "missing_hop_rate": 0.0
+    }
+   },
+   "horizons": {
+    "register": {
+     "1-2": 0.8,
+     "3-8": 0.575,
+     "9-16": 0.1836734693877551,
+     "17-31": 0.053763440860215055
+    },
+    "register_lookup": {
+     "1-2": 0.0,
+     "3-8": 0.07317073170731707,
+     "9-16": 0.03636363636363636,
+     "17-31": 0.0
+    },
+    "delayed": {
+     "1-2": 0.125,
+     "3-8": 0.0,
+     "9-16": 0.08571428571428572,
+     "17-31": 0.031746031746031744
+    },
+    "register_chain": {
+     "1-2": 0.5,
+     "3-8": 0.05405405405405406,
+     "9-16": 0.1111111111111111,
+     "17-31": 0.1
+    }
+   },
+   "interventions": {},
+   "route_controls": {},
+   "variants": {},
+   "seconds": 666.1
+  },
+  {
+   "config": {
+    "name": "cost_0.1/random/seed40001",
+    "label": "cost_0.1",
+    "arm": "relational",
+    "condition": "random",
+    "seed": 40001,
+    "relational": {},
+    "train": {
+     "steps": 6000,
+     "cost": 0.1
+    },
+    "eval": {}
+   },
+   "parameters": {
+    "total": 989173,
+    "relational": 336201,
+    "by_faculty": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 50181,
+      "active_per_relationship": 32960
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 62337,
+      "active_per_relationship": 41280
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 62337,
+      "active_per_relationship": 49600
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 62144,
+      "active_per_relationship": 53760
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 37184,
+      "active_per_relationship": 32960
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 28994,
+      "active_per_relationship": 24770
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 33024,
+      "active_per_relationship": 28800
+     }
+    },
+    "trainable": 336201,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 327622,
+     "plan2": 327622
+    },
+    "macs": {
+     "plan0": 545024,
+     "plan1": 1033088,
+     "plan2": 1521152,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 600,
+      "p_hop1": 0.004,
+      "task_loss": {
+       "lookup": 4.894,
+       "local": 4.783,
+       "chain": 4.894,
+       "register": 5.157,
+       "register_lookup": 5.157,
+       "delayed": 5.159,
+       "temporal": 4.327,
+       "geometric": 4.847
+      }
+     },
+     {
+      "step": 1200,
+      "p_hop1": 0.004,
+      "task_loss": {
+       "lookup": 4.286,
+       "local": 4.059,
+       "chain": 4.28,
+       "register": 5.116,
+       "register_lookup": 5.118,
+       "delayed": 5.156,
+       "temporal": 3.715,
+       "geometric": 5.052
+      }
+     },
+     {
+      "step": 1800,
+      "p_hop1": 0.187,
+      "task_loss": {
+       "lookup": 4.102,
+       "local": 3.799,
+       "chain": 4.116,
+       "register": 5.056,
+       "register_lookup": 5.122,
+       "delayed": 5.12,
+       "temporal": 3.626,
+       "geometric": 5.092
+      }
+     },
+     {
+      "step": 2400,
+      "p_hop1": 0.02,
+      "task_loss": {
+       "lookup": 4.035,
+       "local": 3.681,
+       "chain": 4.078,
+       "register": 5.022,
+       "register_lookup": 5.098,
+       "delayed": 5.118,
+       "temporal": 3.573,
+       "geometric": 5.085
+      }
+     },
+     {
+      "step": 3000,
+      "p_hop1": 0.012,
+      "task_loss": {
+       "lookup": 3.886,
+       "local": 3.619,
+       "chain": 3.977,
+       "register": 4.977,
+       "register_lookup": 5.112,
+       "delayed": 5.14,
+       "temporal": 3.536,
+       "geometric": 5.107
+      }
+     },
+     {
+      "step": 3600,
+      "p_hop1": 0.008,
+      "task_loss": {
+       "lookup": 3.783,
+       "local": 3.56,
+       "chain": 3.914,
+       "register": 4.943,
+       "register_lookup": 5.108,
+       "delayed": 5.13,
+       "temporal": 3.507,
+       "geometric": 5.112
+      }
+     },
+     {
+      "step": 4200,
+      "p_hop1": 0.008,
+      "task_loss": {
+       "lookup": 3.749,
+       "local": 3.525,
+       "chain": 3.882,
+       "register": 4.932,
+       "register_lookup": 5.079,
+       "delayed": 5.111,
+       "temporal": 3.486,
+       "geometric": 5.108
+      }
+     },
+     {
+      "step": 4800,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 3.68,
+       "local": 3.507,
+       "chain": 3.828,
+       "register": 4.891,
+       "register_lookup": 5.09,
+       "delayed": 5.111,
+       "temporal": 3.464,
+       "geometric": 5.113
+      }
+     },
+     {
+      "step": 5400,
+      "p_hop1": 0.004,
+      "task_loss": {
+       "lookup": 3.648,
+       "local": 3.491,
+       "chain": 3.805,
+       "register": 4.905,
+       "register_lookup": 5.104,
+       "delayed": 5.132,
+       "temporal": 3.455,
+       "geometric": 5.12
+      }
+     },
+     {
+      "step": 6000,
+      "p_hop1": 0.043,
+      "task_loss": {
+       "lookup": 3.637,
+       "local": 3.485,
+       "chain": 3.796,
+       "register": 4.872,
+       "register_lookup": 5.08,
+       "delayed": 5.116,
+       "temporal": 3.442,
+       "geometric": 5.118
+      }
+     }
+    ],
+    "seconds": 718.4,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.1,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "lookup",
+      "local",
+      "chain",
+      "lookup",
+      "register",
+      "chain",
+      "lookup",
+      "register_lookup",
+      "register",
+      "delayed",
+      "temporal",
+      "geometric"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [
+      [
+       0.0,
+       1
+      ],
+      [
+       0.15,
+       2
+      ],
+      [
+       0.3,
+       4
+      ],
+      [
+       0.45,
+       8
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 40001
+    }
+   },
+   "frozen": {
+    "before": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "after": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 336201
+   },
+   "gradient_attribution": {
+    "lookup": {
+     "faculty": {
+      "orient": 0.14548866611738007,
+      "observe": 0.1176637338078564,
+      "decide": 0.09007226838918504,
+      "act": 0.1670429781994145,
+      "geometry": 0.0004678700832972773,
+      "temporal": 0.01989037560549688,
+      "state": 0.021214959764295056
+     },
+     "relationship_head": {
+      "orient_route": 3.839145282332792e-05,
+      "orient_route_value": null,
+      "orient_query": 0.025200994032918707,
+      "orient_guide": 0.01199664507270306,
+      "orient_publish": 0.011036386933582587,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.05748205722851055,
+      "observe_publish": 0.0007232178999295869,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.010382118193206478,
+      "decide_continue": 0.008843144561139516,
+      "decide_query": 0.02216984650392287,
+      "act_integrate": 0.07851143205898502,
+      "geometry_condition": 0.00046786594839937,
+      "temporal_condition": 0.018077534775978902,
+      "state_recall": 0.010838720086313185
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "chain": {
+     "faculty": {
+      "orient": 0.10372101247457312,
+      "observe": 0.04974497796443494,
+      "decide": 0.05039502111146338,
+      "act": 0.13834986255420084,
+      "geometry": 0.00045354989368189485,
+      "temporal": 0.0023790845892912808,
+      "state": 0.013993802005350605
+     },
+     "relationship_head": {
+      "orient_route": 2.0353236541247736e-05,
+      "orient_route_value": null,
+      "orient_query": 0.01600602331442107,
+      "orient_guide": 0.013592747672446788,
+      "orient_publish": 0.005021700661631808,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.01715397029140706,
+      "observe_publish": 0.001527320966027265,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.015809176369777894,
+      "decide_continue": 0.039289217199999435,
+      "decide_query": 0.0008351713577989823,
+      "act_integrate": 0.07881457641507254,
+      "geometry_condition": 0.0004535471329397966,
+      "temporal_condition": 0.002375024515975803,
+      "state_recall": 0.007147489269357231
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "register_lookup": {
+     "faculty": {
+      "orient": 0.2966817951918495,
+      "observe": 0.028492101390010006,
+      "decide": 0.0312541086525183,
+      "act": 0.25952662591506853,
+      "geometry": 0.0009698085844485412,
+      "temporal": 0.005462839296240511,
+      "state": 0.006774573023053032
+     },
+     "relationship_head": {
+      "orient_route": 0.03532345854793826,
+      "orient_route_value": null,
+      "orient_query": 0.04454672546885773,
+      "orient_guide": 0.015206341813345405,
+      "orient_publish": 0.004064728664260688,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.011545089144580164,
+      "observe_publish": 0.0035148302391969353,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.02376139330804888,
+      "decide_continue": 4.564484511662935e-15,
+      "decide_query": 0.0025902314999140205,
+      "act_integrate": 0.2139055653228069,
+      "geometry_condition": 0.0009698047785514343,
+      "temporal_condition": 0.005110358997389518,
+      "state_recall": 0.004193840355542038
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "temporal": {
+     "faculty": {
+      "orient": 0.045299178072382915,
+      "observe": 0.012268868218287063,
+      "decide": 0.0064627247144161005,
+      "act": 0.1413120966964252,
+      "geometry": 0.00040918378754840597,
+      "temporal": 0.004035023181416324,
+      "state": 0.007239914011908658
+     },
+     "relationship_head": {
+      "orient_route": 0.006458185845258881,
+      "orient_route_value": null,
+      "orient_query": 0.004831541649667474,
+      "orient_guide": 0.011855069134540232,
+      "orient_publish": 0.0012829606970078046,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.004758344295689579,
+      "observe_publish": 0.00017092741451263588,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.0029363191783217074,
+      "decide_continue": 1.482545315960379e-15,
+      "decide_query": 0.0005063318993107249,
+      "act_integrate": 0.09985090570624747,
+      "geometry_condition": 0.000409175934189186,
+      "temporal_condition": 0.003432020592751097,
+      "state_recall": 0.004759440854130021
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    }
+   },
+   "router_gradient": {
+    "episodes": 16,
+    "mean_gradient_norm": 0.026681354269385338,
+    "variance": 0.007121920585632324,
+    "relative_variance": 10.00417748480408
+   },
+   "held_out": {
+    "local": {
+     "local": {
+      "accuracy": 0.9849,
+      "hops": 0.064
+     }
+    },
+    "lookup": {
+     "local": {
+      "accuracy": 0.9732,
+      "hops": 0.07
+     },
+     "lookup1": {
+      "accuracy": 0.8498,
+      "hops": 0.91
+     }
+    },
+    "chain": {
+     "local": {
+      "accuracy": 0.9696,
+      "hops": 0.077
+     },
+     "lookup1": {
+      "accuracy": 0.8593,
+      "hops": 0.941
+     },
+     "lookup2": {
+      "accuracy": 0.1349,
+      "hops": 1.048
+     }
+    },
+    "register": {
+     "register": {
+      "accuracy": 0.1615,
+      "hops": 0.01
+     }
+    },
+    "register_lookup": {
+     "register_lookup": {
+      "accuracy": 0.099,
+      "hops": 0.37
+     }
+    },
+    "delayed": {
+     "delayed": {
+      "accuracy": 0.1094,
+      "hops": 0.609
+     }
+    },
+    "temporal": {
+     "temporal": {
+      "accuracy": 0.998,
+      "hops": 0.083
+     }
+    },
+    "geometric": {
+     "geometric": {
+      "accuracy": 0.1074,
+      "hops": 0.055
+     }
+    },
+    "register_chain": {
+     "register_chain": {
+      "accuracy": 0.0781,
+      "hops": 0.401
+     }
+    }
+   },
+   "held_out_pooled": {
+    "local": {
+     "accuracy": 0.9777,
+     "soft_accuracy": 0.9768,
+     "ce": 3.487,
+     "hops": 0.069,
+     "n": 2150
+    },
+    "lookup1": {
+     "accuracy": 0.8533,
+     "soft_accuracy": 0.8552,
+     "ce": 3.8311,
+     "hops": 0.921,
+     "n": 368
+    },
+    "lookup2": {
+     "accuracy": 0.1349,
+     "soft_accuracy": 0.135,
+     "ce": 5.0534,
+     "hops": 1.048,
+     "n": 126
+    },
+    "register": {
+     "accuracy": 0.1615,
+     "soft_accuracy": 0.1615,
+     "ce": 5.0069,
+     "hops": 0.01,
+     "n": 192
+    },
+    "register_lookup": {
+     "accuracy": 0.099,
+     "soft_accuracy": 0.099,
+     "ce": 5.1205,
+     "hops": 0.37,
+     "n": 192
+    },
+    "delayed": {
+     "accuracy": 0.1094,
+     "soft_accuracy": 0.1016,
+     "ce": 5.0422,
+     "hops": 0.609,
+     "n": 128
+    },
+    "temporal": {
+     "accuracy": 0.998,
+     "soft_accuracy": 0.998,
+     "ce": 3.4214,
+     "hops": 0.083,
+     "n": 1024
+    },
+    "geometric": {
+     "accuracy": 0.1074,
+     "soft_accuracy": 0.1074,
+     "ce": 5.1172,
+     "hops": 0.055,
+     "n": 1024
+    },
+    "register_chain": {
+     "accuracy": 0.0781,
+     "soft_accuracy": 0.0781,
+     "ce": 5.0654,
+     "hops": 0.401,
+     "n": 192
+    }
+   },
+   "rates": {
+    "hops_per_position": 0.1509,
+    "publications_per_position": 0.9835,
+    "unnecessary_hop_rate": 0.0843,
+    "missing_hop_rate": 0.02,
+    "destination_accuracy": 0.8957,
+    "plan_counts": [
+     7917,
+     1207,
+     92
+    ],
+    "plan_entropy": 0.403
+   },
+   "family_rates": {
+    "local": {
+     "hops_per_position": 0.064453125,
+     "unnecessary_hop_rate": 0.0498046875,
+     "missing_hop_rate": 0.0
+    },
+    "lookup": {
+     "hops_per_position": 0.263671875,
+     "unnecessary_hop_rate": 0.048828125,
+     "missing_hop_rate": 0.0205078125
+    },
+    "chain": {
+     "hops_per_position": 0.3134765625,
+     "unnecessary_hop_rate": 0.0517578125,
+     "missing_hop_rate": 0.1142578125
+    },
+    "register": {
+     "hops_per_position": 0.0703125,
+     "unnecessary_hop_rate": 0.0693359375,
+     "missing_hop_rate": 0.0
+    },
+    "register_lookup": {
+     "hops_per_position": 0.173828125,
+     "unnecessary_hop_rate": 0.146484375,
+     "missing_hop_rate": 0.00390625
+    },
+    "delayed": {
+     "hops_per_position": 0.1494140625,
+     "unnecessary_hop_rate": 0.12890625,
+     "missing_hop_rate": 0.0107421875
+    },
+    "temporal": {
+     "hops_per_position": 0.0830078125,
+     "unnecessary_hop_rate": 0.0625,
+     "missing_hop_rate": 0.0
+    },
+    "geometric": {
+     "hops_per_position": 0.0546875,
+     "unnecessary_hop_rate": 0.0478515625,
+     "missing_hop_rate": 0.0
+    },
+    "register_chain": {
+     "hops_per_position": 0.185546875,
+     "unnecessary_hop_rate": 0.1533203125,
+     "missing_hop_rate": 0.0302734375
+    }
+   },
+   "horizons": {
+    "register": {
+     "1-2": 0.7333333333333333,
+     "3-8": 0.3793103448275862,
+     "9-16": 0.08771929824561403,
+     "17-31": 0.04395604395604396
+    },
+    "register_lookup": {
+     "1-2": 0.0,
+     "3-8": 0.1282051282051282,
+     "9-16": 0.058823529411764705,
+     "17-31": 0.1134020618556701
+    },
+    "delayed": {
+     "1-2": 0.0,
+     "3-8": 0.05263157894736842,
+     "9-16": 0.10810810810810811,
+     "17-31": 0.13846153846153847
+    },
+    "register_chain": {
+     "1-2": 0.1111111111111111,
+     "3-8": 0.10810810810810811,
+     "9-16": 0.04081632653061224,
+     "17-31": 0.08247422680412371
+    }
+   },
+   "interventions": {},
+   "route_controls": {},
+   "variants": {},
+   "seconds": 721.4
+  },
+  {
+   "config": {
+    "name": "cost_0.1/random/seed7",
+    "label": "cost_0.1",
+    "arm": "relational",
+    "condition": "random",
+    "seed": 7,
+    "relational": {},
+    "train": {
+     "steps": 6000,
+     "cost": 0.1
+    },
+    "eval": {}
+   },
+   "parameters": {
+    "total": 989173,
+    "relational": 336201,
+    "by_faculty": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 50181,
+      "active_per_relationship": 32960
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 62337,
+      "active_per_relationship": 41280
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 62337,
+      "active_per_relationship": 49600
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 62144,
+      "active_per_relationship": 53760
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 37184,
+      "active_per_relationship": 32960
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 28994,
+      "active_per_relationship": 24770
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 33024,
+      "active_per_relationship": 28800
+     }
+    },
+    "trainable": 336201,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 327622,
+     "plan2": 327622
+    },
+    "macs": {
+     "plan0": 545024,
+     "plan1": 1033088,
+     "plan2": 1521152,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 600,
+      "p_hop1": 0.007,
+      "task_loss": {
+       "lookup": 4.928,
+       "local": 4.826,
+       "chain": 4.92,
+       "register": 5.135,
+       "register_lookup": 5.133,
+       "delayed": 5.183,
+       "temporal": 4.358,
+       "geometric": 4.741
+      }
+     },
+     {
+      "step": 1200,
+      "p_hop1": 0.012,
+      "task_loss": {
+       "lookup": 4.461,
+       "local": 4.385,
+       "chain": 4.447,
+       "register": 5.091,
+       "register_lookup": 5.089,
+       "delayed": 5.138,
+       "temporal": 3.714,
+       "geometric": 4.754
+      }
+     },
+     {
+      "step": 1800,
+      "p_hop1": 0.002,
+      "task_loss": {
+       "lookup": 4.329,
+       "local": 4.187,
+       "chain": 4.283,
+       "register": 5.036,
+       "register_lookup": 5.064,
+       "delayed": 5.098,
+       "temporal": 3.625,
+       "geometric": 4.822
+      }
+     },
+     {
+      "step": 2400,
+      "p_hop1": 0.004,
+      "task_loss": {
+       "lookup": 4.251,
+       "local": 4.101,
+       "chain": 4.285,
+       "register": 4.993,
+       "register_lookup": 5.057,
+       "delayed": 5.118,
+       "temporal": 3.581,
+       "geometric": 4.852
+      }
+     },
+     {
+      "step": 3000,
+      "p_hop1": 0.016,
+      "task_loss": {
+       "lookup": 4.122,
+       "local": 4.074,
+       "chain": 4.194,
+       "register": 4.961,
+       "register_lookup": 5.067,
+       "delayed": 5.117,
+       "temporal": 3.549,
+       "geometric": 4.797
+      }
+     },
+     {
+      "step": 3600,
+      "p_hop1": 0.004,
+      "task_loss": {
+       "lookup": 4.025,
+       "local": 4.024,
+       "chain": 4.152,
+       "register": 4.944,
+       "register_lookup": 5.065,
+       "delayed": 5.1,
+       "temporal": 3.539,
+       "geometric": 4.837
+      }
+     },
+     {
+      "step": 4200,
+      "p_hop1": 0.015,
+      "task_loss": {
+       "lookup": 3.973,
+       "local": 4.011,
+       "chain": 4.094,
+       "register": 4.914,
+       "register_lookup": 5.052,
+       "delayed": 5.083,
+       "temporal": 3.521,
+       "geometric": 4.79
+      }
+     },
+     {
+      "step": 4800,
+      "p_hop1": 0.008,
+      "task_loss": {
+       "lookup": 3.925,
+       "local": 3.988,
+       "chain": 3.995,
+       "register": 4.89,
+       "register_lookup": 5.063,
+       "delayed": 5.094,
+       "temporal": 3.507,
+       "geometric": 4.795
+      }
+     },
+     {
+      "step": 5400,
+      "p_hop1": 0.008,
+      "task_loss": {
+       "lookup": 3.876,
+       "local": 3.977,
+       "chain": 3.952,
+       "register": 4.869,
+       "register_lookup": 5.081,
+       "delayed": 5.109,
+       "temporal": 3.496,
+       "geometric": 4.791
+      }
+     },
+     {
+      "step": 6000,
+      "p_hop1": 0.004,
+      "task_loss": {
+       "lookup": 3.856,
+       "local": 3.949,
+       "chain": 3.911,
+       "register": 4.869,
+       "register_lookup": 5.047,
+       "delayed": 5.088,
+       "temporal": 3.481,
+       "geometric": 4.784
+      }
+     }
+    ],
+    "seconds": 621.2,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.1,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "lookup",
+      "local",
+      "chain",
+      "lookup",
+      "register",
+      "chain",
+      "lookup",
+      "register_lookup",
+      "register",
+      "delayed",
+      "temporal",
+      "geometric"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [
+      [
+       0.0,
+       1
+      ],
+      [
+       0.15,
+       2
+      ],
+      [
+       0.3,
+       4
+      ],
+      [
+       0.45,
+       8
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 7
+    }
+   },
+   "frozen": {
+    "before": "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+    "after": "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 336201
+   },
+   "gradient_attribution": {
+    "lookup": {
+     "faculty": {
+      "orient": 1.5267739963993192,
+      "observe": 0.05733660523861487,
+      "decide": 0.013821919165474919,
+      "act": 0.28331414876877437,
+      "geometry": 0.0008768011423963307,
+      "temporal": 0.01233024250890029,
+      "state": 0.004991656590094452
+     },
+     "relationship_head": {
+      "orient_route": 0.25806816845412417,
+      "orient_route_value": null,
+      "orient_query": 0.0005078541278661079,
+      "orient_guide": 0.01436670780092835,
+      "orient_publish": 0.0015357382282984431,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.005765118205175801,
+      "observe_publish": 0.00019487265981176812,
+      "observe_publish_gate": 0.04061716138671252,
+      "observe_stimulate": null,
+      "decide_correct": 0.010341740297140776,
+      "decide_continue": 0.00012410042202436064,
+      "decide_query": 0.0010660151673308558,
+      "act_integrate": 0.07820186836334095,
+      "geometry_condition": 0.0008767322057231718,
+      "temporal_condition": 0.009987279295603552,
+      "state_recall": 0.003914567555932009
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "chain": {
+     "faculty": {
+      "orient": 0.04969433245623995,
+      "observe": 0.009836518190989378,
+      "decide": 0.01438965476676476,
+      "act": 0.3276869901619689,
+      "geometry": 0.0011793336661491372,
+      "temporal": 0.02775363362521102,
+      "state": 0.004229218230467748
+     },
+     "relationship_head": {
+      "orient_route": 1.3779039018733284e-16,
+      "orient_route_value": null,
+      "orient_query": 0.0028737975955946972,
+      "orient_guide": 0.01768210202442581,
+      "orient_publish": 0.0009857057817732851,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.00528294183310798,
+      "observe_publish": 0.00014264867787152236,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.011610477584249324,
+      "decide_continue": 1.5558136060888127e-09,
+      "decide_query": 0.00038329982731286907,
+      "act_integrate": 0.08503346861163924,
+      "geometry_condition": 0.0011791277531520525,
+      "temporal_condition": 0.022383513159784,
+      "state_recall": 0.003829880680991006
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "register_lookup": {
+     "faculty": {
+      "orient": 0.12460131785824013,
+      "observe": 0.032698312273164956,
+      "decide": 0.0576642357365876,
+      "act": 0.33853318662245285,
+      "geometry": 0.0014077012842810695,
+      "temporal": 0.007084159209843962,
+      "state": 0.0032389987726600808
+     },
+     "relationship_head": {
+      "orient_route": 3.898954587553039e-13,
+      "orient_route_value": null,
+      "orient_query": 0.008384786028771768,
+      "orient_guide": 0.01759674183308867,
+      "orient_publish": 0.0004058542950599039,
+      "orient_publish_gate": 6.9546574520346834e-15,
+      "observe_evidence": 0.022651628204620678,
+      "observe_publish": 7.712193589248182e-05,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.04595154997055785,
+      "decide_continue": 2.1964149617055118e-15,
+      "decide_query": 0.001048084211808579,
+      "act_integrate": 0.2693082216825063,
+      "geometry_condition": 0.0014071275790140999,
+      "temporal_condition": 0.00585169273082988,
+      "state_recall": 0.003140684399563892
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "temporal": {
+     "faculty": {
+      "orient": 0.03572083552526607,
+      "observe": 0.0018988321057982897,
+      "decide": 0.0012818528728841992,
+      "act": 0.2785647606286843,
+      "geometry": 0.003488415300313594,
+      "temporal": 0.044533501013975234,
+      "state": 0.0086813225261449
+     },
+     "relationship_head": {
+      "orient_route": 1.0781772095958615e-07,
+      "orient_route_value": null,
+      "orient_query": 0.00045821518814806006,
+      "orient_guide": 0.026152134789800045,
+      "orient_publish": 4.239458387191362e-05,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.0006787062979937506,
+      "observe_publish": 0.0,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.0005312390796724424,
+      "decide_continue": 0.0,
+      "decide_query": 0.00019470685009530418,
+      "act_integrate": 0.12423273865179266,
+      "geometry_condition": 0.003486921116646373,
+      "temporal_condition": 0.030465003949112016,
+      "state_recall": 0.006049193678232327
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    }
+   },
+   "router_gradient": {
+    "episodes": 16,
+    "mean_gradient_norm": 0.016235122457146645,
+    "variance": 0.0031504440121352673,
+    "relative_variance": 11.952551634611414
+   },
+   "held_out": {
+    "local": {
+     "local": {
+      "accuracy": 0.7631,
+      "hops": 0.001
+     }
+    },
+    "lookup": {
+     "local": {
+      "accuracy": 0.7932,
+      "hops": 0.014
+     },
+     "lookup1": {
+      "accuracy": 0.8837,
+      "hops": 0.919
+     }
+    },
+    "chain": {
+     "local": {
+      "accuracy": 0.7915,
+      "hops": 0.026
+     },
+     "lookup1": {
+      "accuracy": 0.888,
+      "hops": 0.944
+     },
+     "lookup2": {
+      "accuracy": 0.7266,
+      "hops": 1.647
+     }
+    },
+    "register": {
+     "register": {
+      "accuracy": 0.2083,
+      "hops": 0.094
+     }
+    },
+    "register_lookup": {
+     "register_lookup": {
+      "accuracy": 0.1094,
+      "hops": 0.734
+     }
+    },
+    "delayed": {
+     "delayed": {
+      "accuracy": 0.0625,
+      "hops": 0.336
+     }
+    },
+    "temporal": {
+     "temporal": {
+      "accuracy": 0.9873,
+      "hops": 0.003
+     }
+    },
+    "geometric": {
+     "geometric": {
+      "accuracy": 0.1924,
+      "hops": 0.003
+     }
+    },
+    "register_chain": {
+     "register_chain": {
+      "accuracy": 0.1302,
+      "hops": 1.052
+     }
+    }
+   },
+   "held_out_pooled": {
+    "local": {
+     "accuracy": 0.7785,
+     "soft_accuracy": 0.778,
+     "ce": 3.9014,
+     "hops": 0.011,
+     "n": 2090
+    },
+    "lookup1": {
+     "accuracy": 0.8851,
+     "soft_accuracy": 0.8824,
+     "ce": 3.7498,
+     "hops": 0.927,
+     "n": 383
+    },
+    "lookup2": {
+     "accuracy": 0.7266,
+     "soft_accuracy": 0.7267,
+     "ce": 4.051,
+     "hops": 1.647,
+     "n": 139
+    },
+    "register": {
+     "accuracy": 0.2083,
+     "soft_accuracy": 0.2031,
+     "ce": 4.8615,
+     "hops": 0.094,
+     "n": 192
+    },
+    "register_lookup": {
+     "accuracy": 0.1094,
+     "soft_accuracy": 0.1042,
+     "ce": 5.0042,
+     "hops": 0.734,
+     "n": 192
+    },
+    "delayed": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0625,
+     "ce": 5.115,
+     "hops": 0.336,
+     "n": 128
+    },
+    "temporal": {
+     "accuracy": 0.9873,
+     "soft_accuracy": 0.9873,
+     "ce": 3.4796,
+     "hops": 0.003,
+     "n": 1024
+    },
+    "geometric": {
+     "accuracy": 0.1924,
+     "soft_accuracy": 0.1924,
+     "ce": 4.7431,
+     "hops": 0.003,
+     "n": 1024
+    },
+    "register_chain": {
+     "accuracy": 0.1302,
+     "soft_accuracy": 0.1229,
+     "ce": 5.0053,
+     "hops": 1.052,
+     "n": 192
+    }
+   },
+   "rates": {
+    "hops_per_position": 0.1467,
+    "publications_per_position": 0.1298,
+    "unnecessary_hop_rate": 0.0615,
+    "missing_hop_rate": 0.0093,
+    "destination_accuracy": 0.9291,
+    "plan_counts": [
+     8078,
+     924,
+     214
+    ],
+    "plan_entropy": 0.3946
+   },
+   "family_rates": {
+    "local": {
+     "hops_per_position": 0.0009765625,
+     "unnecessary_hop_rate": 0.0009765625,
+     "missing_hop_rate": 0.0
+    },
+    "lookup": {
+     "hops_per_position": 0.2431640625,
+     "unnecessary_hop_rate": 0.01171875,
+     "missing_hop_rate": 0.0205078125
+    },
+    "chain": {
+     "hops_per_position": 0.369140625,
+     "unnecessary_hop_rate": 0.0224609375,
+     "missing_hop_rate": 0.048828125
+    },
+    "register": {
+     "hops_per_position": 0.060546875,
+     "unnecessary_hop_rate": 0.060546875,
+     "missing_hop_rate": 0.0
+    },
+    "register_lookup": {
+     "hops_per_position": 0.212890625,
+     "unnecessary_hop_rate": 0.181640625,
+     "missing_hop_rate": 0.0
+    },
+    "delayed": {
+     "hops_per_position": 0.1025390625,
+     "unnecessary_hop_rate": 0.078125,
+     "missing_hop_rate": 0.0068359375
+    },
+    "temporal": {
+     "hops_per_position": 0.0029296875,
+     "unnecessary_hop_rate": 0.0029296875,
+     "missing_hop_rate": 0.0
+    },
+    "geometric": {
+     "hops_per_position": 0.0029296875,
+     "unnecessary_hop_rate": 0.0029296875,
+     "missing_hop_rate": 0.0
+    },
+    "register_chain": {
+     "hops_per_position": 0.3251953125,
+     "unnecessary_hop_rate": 0.1923828125,
+     "missing_hop_rate": 0.0078125
+    }
+   },
+   "horizons": {
+    "register": {
+     "1-2": 1.0,
+     "3-8": 0.3939393939393939,
+     "9-16": 0.1111111111111111,
+     "17-31": 0.07692307692307693
+    },
+    "register_lookup": {
+     "1-2": 0.25,
+     "3-8": 0.06666666666666667,
+     "9-16": 0.041666666666666664,
+     "17-31": 0.14545454545454545
+    },
+    "delayed": {
+     "1-2": 0.0,
+     "3-8": 0.041666666666666664,
+     "9-16": 0.08108108108108109,
+     "17-31": 0.0625
+    },
+    "register_chain": {
+     "1-2": 0.0,
+     "3-8": 0.1388888888888889,
+     "9-16": 0.2037037037037037,
+     "17-31": 0.09183673469387756
+    }
+   },
+   "interventions": {},
+   "route_controls": {},
+   "variants": {},
+   "seconds": 625.6
+  },
+  {
+   "config": {
+    "name": "cost_0.3/random/seed123",
+    "label": "cost_0.3",
+    "arm": "relational",
+    "condition": "random",
+    "seed": 123,
+    "relational": {},
+    "train": {
+     "steps": 6000,
+     "cost": 0.3
+    },
+    "eval": {}
+   },
+   "parameters": {
+    "total": 989173,
+    "relational": 336201,
+    "by_faculty": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 50181,
+      "active_per_relationship": 32960
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 62337,
+      "active_per_relationship": 41280
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 62337,
+      "active_per_relationship": 49600
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 62144,
+      "active_per_relationship": 53760
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 37184,
+      "active_per_relationship": 32960
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 28994,
+      "active_per_relationship": 24770
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 33024,
+      "active_per_relationship": 28800
+     }
+    },
+    "trainable": 336201,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 327622,
+     "plan2": 327622
+    },
+    "macs": {
+     "plan0": 545024,
+     "plan1": 1033088,
+     "plan2": 1521152,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 600,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.95,
+       "local": 4.822,
+       "chain": 4.957,
+       "register": 5.177,
+       "register_lookup": 5.2,
+       "delayed": 5.183,
+       "temporal": 4.46,
+       "geometric": 4.773
+      }
+     },
+     {
+      "step": 1200,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.577,
+       "local": 4.277,
+       "chain": 4.564,
+       "register": 5.119,
+       "register_lookup": 5.158,
+       "delayed": 5.14,
+       "temporal": 3.771,
+       "geometric": 4.885
+      }
+     },
+     {
+      "step": 1800,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.409,
+       "local": 4.042,
+       "chain": 4.399,
+       "register": 5.064,
+       "register_lookup": 5.15,
+       "delayed": 5.148,
+       "temporal": 3.688,
+       "geometric": 4.953
+      }
+     },
+     {
+      "step": 2400,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.3,
+       "local": 3.851,
+       "chain": 4.283,
+       "register": 5.023,
+       "register_lookup": 5.156,
+       "delayed": 5.133,
+       "temporal": 3.637,
+       "geometric": 5.033
+      }
+     },
+     {
+      "step": 3000,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.219,
+       "local": 3.756,
+       "chain": 4.222,
+       "register": 4.991,
+       "register_lookup": 5.147,
+       "delayed": 5.127,
+       "temporal": 3.599,
+       "geometric": 5.042
+      }
+     },
+     {
+      "step": 3600,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.113,
+       "local": 3.604,
+       "chain": 4.121,
+       "register": 4.992,
+       "register_lookup": 5.128,
+       "delayed": 5.151,
+       "temporal": 3.562,
+       "geometric": 5.086
+      }
+     },
+     {
+      "step": 4200,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.056,
+       "local": 3.528,
+       "chain": 4.064,
+       "register": 4.971,
+       "register_lookup": 5.136,
+       "delayed": 5.099,
+       "temporal": 3.528,
+       "geometric": 5.096
+      }
+     },
+     {
+      "step": 4800,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.031,
+       "local": 3.492,
+       "chain": 4.039,
+       "register": 4.942,
+       "register_lookup": 5.125,
+       "delayed": 5.127,
+       "temporal": 3.506,
+       "geometric": 5.106
+      }
+     },
+     {
+      "step": 5400,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.012,
+       "local": 3.482,
+       "chain": 4.017,
+       "register": 4.928,
+       "register_lookup": 5.133,
+       "delayed": 5.125,
+       "temporal": 3.491,
+       "geometric": 5.101
+      }
+     },
+     {
+      "step": 6000,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 3.996,
+       "local": 3.481,
+       "chain": 4.01,
+       "register": 4.925,
+       "register_lookup": 5.099,
+       "delayed": 5.129,
+       "temporal": 3.479,
+       "geometric": 5.092
+      }
+     }
+    ],
+    "seconds": 663.4,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.3,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "lookup",
+      "local",
+      "chain",
+      "lookup",
+      "register",
+      "chain",
+      "lookup",
+      "register_lookup",
+      "register",
+      "delayed",
+      "temporal",
+      "geometric"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [
+      [
+       0.0,
+       1
+      ],
+      [
+       0.15,
+       2
+      ],
+      [
+       0.3,
+       4
+      ],
+      [
+       0.45,
+       8
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 123
+    }
+   },
+   "frozen": {
+    "before": "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+    "after": "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 336201
+   },
+   "gradient_attribution": {
+    "lookup": {
+     "faculty": {
+      "orient": 0.04554700020080851,
+      "observe": 0.003013483176608945,
+      "decide": 0.0056170450237620325,
+      "act": 0.1233705397491281,
+      "geometry": 0.0008089925195389878,
+      "temporal": 0.001799003942783428,
+      "state": 0.008395488818321285
+     },
+     "relationship_head": {
+      "orient_route": 1.0449679545573615e-05,
+      "orient_route_value": null,
+      "orient_query": 0.0007413296720466629,
+      "orient_guide": 0.012551495557665403,
+      "orient_publish": 0.0026370487596039235,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.001831657953327614,
+      "observe_publish": 0.0,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.004642741952525535,
+      "decide_continue": 6.046206878290866e-12,
+      "decide_query": 0.0006793980638948208,
+      "act_integrate": 0.08022046459587794,
+      "geometry_condition": 0.0008089020702960149,
+      "temporal_condition": 0.0017591856783119384,
+      "state_recall": 0.005431735308791882
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "chain": {
+     "faculty": {
+      "orient": 0.11056916441153945,
+      "observe": 0.014564013083968503,
+      "decide": 0.010790664939940324,
+      "act": 0.1391777514025924,
+      "geometry": 0.0009468356024344264,
+      "temporal": 0.007428235853337932,
+      "state": 0.016672641581219606
+     },
+     "relationship_head": {
+      "orient_route": 2.150887166483331e-12,
+      "orient_route_value": null,
+      "orient_query": 0.0008380966298325845,
+      "orient_guide": 0.015831386789928743,
+      "orient_publish": 0.010754258212413674,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.005896472307806688,
+      "observe_publish": 0.0,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.007796462242917899,
+      "decide_continue": 3.9617164198571596e-07,
+      "decide_query": 0.000879804728459998,
+      "act_integrate": 0.08405269816917843,
+      "geometry_condition": 0.0009467947897232395,
+      "temporal_condition": 0.007055667041935212,
+      "state_recall": 0.007304813861536607
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "register_lookup": {
+     "faculty": {
+      "orient": 0.034689981393849045,
+      "observe": 0.001354034320050535,
+      "decide": 0.0028200915221994797,
+      "act": 0.28045212214563237,
+      "geometry": 0.00189943299355118,
+      "temporal": 0.00529530511578472,
+      "state": 0.009733352822565258
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.0003617680852642265,
+      "orient_guide": 0.013751894675941451,
+      "orient_publish": 0.006043455221891048,
+      "orient_publish_gate": 0.00011550435230495284,
+      "observe_evidence": 0.0007572601566052369,
+      "observe_publish": 0.0,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.0013961803326822744,
+      "decide_continue": 5.5144441569116854e-14,
+      "decide_query": 0.0012595505980107732,
+      "act_integrate": 0.2376489690928279,
+      "geometry_condition": 0.0018993843112427762,
+      "temporal_condition": 0.0051122334905180635,
+      "state_recall": 0.007124324220381761
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "temporal": {
+     "faculty": {
+      "orient": 0.03876929830927273,
+      "observe": 0.0004756616698202971,
+      "decide": 0.0004865472113256509,
+      "act": 0.21488296931891715,
+      "geometry": 0.0010731953777831306,
+      "temporal": 0.006962288524608173,
+      "state": 0.005958848690691406
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.00019583908974569612,
+      "orient_guide": 0.014775025047746753,
+      "orient_publish": 0.001474171406068311,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.00021263245645271268,
+      "observe_publish": 0.0,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.0003303173117579968,
+      "decide_continue": 0.0,
+      "decide_query": 0.00017830568856794178,
+      "act_integrate": 0.12256328066646527,
+      "geometry_condition": 0.0010731505925430963,
+      "temporal_condition": 0.005967469595734713,
+      "state_recall": 0.0039837979743843135
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    }
+   },
+   "router_gradient": {
+    "episodes": 16,
+    "mean_gradient_norm": 0.009602492675185204,
+    "variance": 0.0007356957066804171,
+    "relative_variance": 7.978665399929203
+   },
+   "held_out": {
+    "local": {
+     "local": {
+      "accuracy": 0.996,
+      "hops": 0.0
+     }
+    },
+    "lookup": {
+     "local": {
+      "accuracy": 0.9854,
+      "hops": 0.0
+     },
+     "lookup1": {
+      "accuracy": 0.1506,
+      "hops": 0.093
+     }
+    },
+    "chain": {
+     "local": {
+      "accuracy": 0.9843,
+      "hops": 0.0
+     },
+     "lookup1": {
+      "accuracy": 0.1385,
+      "hops": 0.069
+     },
+     "lookup2": {
+      "accuracy": 0.0526,
+      "hops": 0.123
+     }
+    },
+    "register": {
+     "register": {
+      "accuracy": 0.2188,
+      "hops": 0.0
+     }
+    },
+    "register_lookup": {
+     "register_lookup": {
+      "accuracy": 0.026,
+      "hops": 0.0
+     }
+    },
+    "delayed": {
+     "delayed": {
+      "accuracy": 0.0625,
+      "hops": 0.0
+     }
+    },
+    "temporal": {
+     "temporal": {
+      "accuracy": 0.9971,
+      "hops": 0.0
+     }
+    },
+    "geometric": {
+     "geometric": {
+      "accuracy": 0.125,
+      "hops": 0.0
+     }
+    },
+    "register_chain": {
+     "register_chain": {
+      "accuracy": 0.0833,
+      "hops": 0.0
+     }
+    }
+   },
+   "held_out_pooled": {
+    "local": {
+     "accuracy": 0.9901,
+     "soft_accuracy": 0.9901,
+     "ce": 3.4909,
+     "hops": 0.0,
+     "n": 2115
+    },
+    "lookup1": {
+     "accuracy": 0.1465,
+     "soft_accuracy": 0.1457,
+     "ce": 5.0303,
+     "hops": 0.085,
+     "n": 389
+    },
+    "lookup2": {
+     "accuracy": 0.0526,
+     "soft_accuracy": 0.0439,
+     "ce": 5.1491,
+     "hops": 0.123,
+     "n": 114
+    },
+    "register": {
+     "accuracy": 0.2188,
+     "soft_accuracy": 0.2188,
+     "ce": 4.9434,
+     "hops": 0.0,
+     "n": 192
+    },
+    "register_lookup": {
+     "accuracy": 0.026,
+     "soft_accuracy": 0.026,
+     "ce": 5.2029,
+     "hops": 0.0,
+     "n": 192
+    },
+    "delayed": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0625,
+     "ce": 5.1644,
+     "hops": 0.0,
+     "n": 128
+    },
+    "temporal": {
+     "accuracy": 0.9971,
+     "soft_accuracy": 0.9971,
+     "ce": 3.4584,
+     "hops": 0.0,
+     "n": 1024
+    },
+    "geometric": {
+     "accuracy": 0.125,
+     "soft_accuracy": 0.125,
+     "ce": 5.0463,
+     "hops": 0.0,
+     "n": 1024
+    },
+    "register_chain": {
+     "accuracy": 0.0833,
+     "soft_accuracy": 0.0833,
+     "ce": 5.1264,
+     "hops": 0.0,
+     "n": 192
+    }
+   },
+   "rates": {
+    "hops_per_position": 0.0059,
+    "publications_per_position": 0.9157,
+    "unnecessary_hop_rate": 0.0003,
+    "missing_hop_rate": 0.0611,
+    "destination_accuracy": 0.9386,
+    "plan_counts": [
+     9162,
+     54,
+     0
+    ],
+    "plan_entropy": 0.0327
+   },
+   "family_rates": {
+    "local": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.0
+    },
+    "lookup": {
+     "hops_per_position": 0.0234375,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.2294921875
+    },
+    "chain": {
+     "hops_per_position": 0.0224609375,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.2294921875
+    },
+    "register": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.0
+    },
+    "register_lookup": {
+     "hops_per_position": 0.00390625,
+     "unnecessary_hop_rate": 0.0009765625,
+     "missing_hop_rate": 0.0283203125
+    },
+    "delayed": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.03125
+    },
+    "temporal": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.0
+    },
+    "geometric": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.0
+    },
+    "register_chain": {
+     "hops_per_position": 0.0029296875,
+     "unnecessary_hop_rate": 0.001953125,
+     "missing_hop_rate": 0.03125
+    }
+   },
+   "horizons": {
+    "register": {
+     "1-2": 0.7,
+     "3-8": 0.475,
+     "9-16": 0.1836734693877551,
+     "17-31": 0.07526881720430108
+    },
+    "register_lookup": {
+     "1-2": 0.0,
+     "3-8": 0.024390243902439025,
+     "9-16": 0.03636363636363636,
+     "17-31": 0.022222222222222223
+    },
+    "delayed": {
+     "1-2": 0.125,
+     "3-8": 0.045454545454545456,
+     "9-16": 0.11428571428571428,
+     "17-31": 0.031746031746031744
+    },
+    "register_chain": {
+     "1-2": 0.0,
+     "3-8": 0.05405405405405406,
+     "9-16": 0.07936507936507936,
+     "17-31": 0.1
+    }
+   },
+   "interventions": {},
+   "route_controls": {},
+   "variants": {},
+   "seconds": 668.6
+  },
+  {
+   "config": {
+    "name": "cost_0.3/random/seed40001",
+    "label": "cost_0.3",
+    "arm": "relational",
+    "condition": "random",
+    "seed": 40001,
+    "relational": {},
+    "train": {
+     "steps": 6000,
+     "cost": 0.3
+    },
+    "eval": {}
+   },
+   "parameters": {
+    "total": 989173,
+    "relational": 336201,
+    "by_faculty": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 50181,
+      "active_per_relationship": 32960
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 62337,
+      "active_per_relationship": 41280
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 62337,
+      "active_per_relationship": 49600
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 62144,
+      "active_per_relationship": 53760
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 37184,
+      "active_per_relationship": 32960
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 28994,
+      "active_per_relationship": 24770
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 33024,
+      "active_per_relationship": 28800
+     }
+    },
+    "trainable": 336201,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 327622,
+     "plan2": 327622
+    },
+    "macs": {
+     "plan0": 545024,
+     "plan1": 1033088,
+     "plan2": 1521152,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 600,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.944,
+       "local": 4.828,
+       "chain": 4.944,
+       "register": 5.163,
+       "register_lookup": 5.165,
+       "delayed": 5.167,
+       "temporal": 4.36,
+       "geometric": 4.831
+      }
+     },
+     {
+      "step": 1200,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.463,
+       "local": 4.146,
+       "chain": 4.456,
+       "register": 5.123,
+       "register_lookup": 5.109,
+       "delayed": 5.145,
+       "temporal": 3.698,
+       "geometric": 5.025
+      }
+     },
+     {
+      "step": 1800,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.311,
+       "local": 3.912,
+       "chain": 4.316,
+       "register": 5.084,
+       "register_lookup": 5.112,
+       "delayed": 5.111,
+       "temporal": 3.594,
+       "geometric": 5.066
+      }
+     },
+     {
+      "step": 2400,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.242,
+       "local": 3.801,
+       "chain": 4.247,
+       "register": 5.059,
+       "register_lookup": 5.088,
+       "delayed": 5.125,
+       "temporal": 3.559,
+       "geometric": 5.038
+      }
+     },
+     {
+      "step": 3000,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.164,
+       "local": 3.698,
+       "chain": 4.173,
+       "register": 5.017,
+       "register_lookup": 5.1,
+       "delayed": 5.131,
+       "temporal": 3.527,
+       "geometric": 5.081
+      }
+     },
+     {
+      "step": 3600,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.07,
+       "local": 3.565,
+       "chain": 4.078,
+       "register": 4.982,
+       "register_lookup": 5.096,
+       "delayed": 5.128,
+       "temporal": 3.487,
+       "geometric": 5.113
+      }
+     },
+     {
+      "step": 4200,
+      "p_hop1": 0.001,
+      "task_loss": {
+       "lookup": 4.034,
+       "local": 3.512,
+       "chain": 4.032,
+       "register": 4.974,
+       "register_lookup": 5.078,
+       "delayed": 5.104,
+       "temporal": 3.468,
+       "geometric": 5.113
+      }
+     },
+     {
+      "step": 4800,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.001,
+       "local": 3.466,
+       "chain": 3.999,
+       "register": 4.938,
+       "register_lookup": 5.086,
+       "delayed": 5.103,
+       "temporal": 3.444,
+       "geometric": 5.124
+      }
+     },
+     {
+      "step": 5400,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 3.984,
+       "local": 3.435,
+       "chain": 3.985,
+       "register": 4.951,
+       "register_lookup": 5.103,
+       "delayed": 5.121,
+       "temporal": 3.423,
+       "geometric": 5.134
+      }
+     },
+     {
+      "step": 6000,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 3.977,
+       "local": 3.422,
+       "chain": 3.975,
+       "register": 4.919,
+       "register_lookup": 5.076,
+       "delayed": 5.107,
+       "temporal": 3.407,
+       "geometric": 5.136
+      }
+     }
+    ],
+    "seconds": 645.8,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.3,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "lookup",
+      "local",
+      "chain",
+      "lookup",
+      "register",
+      "chain",
+      "lookup",
+      "register_lookup",
+      "register",
+      "delayed",
+      "temporal",
+      "geometric"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [
+      [
+       0.0,
+       1
+      ],
+      [
+       0.15,
+       2
+      ],
+      [
+       0.3,
+       4
+      ],
+      [
+       0.45,
+       8
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 40001
+    }
+   },
+   "frozen": {
+    "before": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "after": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 336201
+   },
+   "gradient_attribution": {
+    "lookup": {
+     "faculty": {
+      "orient": 0.03571423833128986,
+      "observe": 0.001747759012649814,
+      "decide": 0.0030713723356689004,
+      "act": 0.31021173227423254,
+      "geometry": 0.0014194645270147158,
+      "temporal": 0.054096286959598304,
+      "state": 0.02476425440827892
+     },
+     "relationship_head": {
+      "orient_route": 6.227443781406472e-11,
+      "orient_route_value": null,
+      "orient_query": 0.00028458282812096446,
+      "orient_guide": 0.012136994992171836,
+      "orient_publish": 0.0040420473835481386,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.001199893731797674,
+      "observe_publish": 7.729256097996686e-05,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.0020786839640916845,
+      "decide_continue": 4.825602047677101e-19,
+      "decide_query": 0.00029024557755820716,
+      "act_integrate": 0.09684589567668343,
+      "geometry_condition": 0.0014185877011414956,
+      "temporal_condition": 0.0485885592484137,
+      "state_recall": 0.02078395429677763
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "chain": {
+     "faculty": {
+      "orient": 0.056512539561372484,
+      "observe": 0.004832009295571992,
+      "decide": 0.004939376757241831,
+      "act": 0.31809078558320836,
+      "geometry": 0.001749974044297875,
+      "temporal": 0.056738912452517616,
+      "state": 0.031374556650468566
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.0007907993187233006,
+      "orient_guide": 0.013590294730334697,
+      "orient_publish": 0.004359051097156516,
+      "orient_publish_gate": 0.008336012087484655,
+      "observe_evidence": 0.0018445090051298566,
+      "observe_publish": 0.0,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.0037669182493368348,
+      "decide_continue": 2.426183152862197e-16,
+      "decide_query": 0.0001007132927163327,
+      "act_integrate": 0.09201050217620167,
+      "geometry_condition": 0.0017488295713508231,
+      "temporal_condition": 0.0509815065532743,
+      "state_recall": 0.024782265217874393
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "register_lookup": {
+     "faculty": {
+      "orient": 0.027939484022056784,
+      "observe": 0.0027813356031018686,
+      "decide": 0.003215028035111996,
+      "act": 0.2855414015139812,
+      "geometry": 0.0004895701886506306,
+      "temporal": 0.011112264996647647,
+      "state": 0.01077852931945334
+     },
+     "relationship_head": {
+      "orient_route": 1.9524487483806973e-12,
+      "orient_route_value": null,
+      "orient_query": 0.002787749741804042,
+      "orient_guide": 0.007703660239696212,
+      "orient_publish": 0.003926487479974744,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.0011857783702261123,
+      "observe_publish": 0.0,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.0005827969421122614,
+      "decide_continue": 0.0,
+      "decide_query": 0.00117625387740274,
+      "act_integrate": 0.2116473752344901,
+      "geometry_condition": 0.0004895324348693792,
+      "temporal_condition": 0.010018018752139646,
+      "state_recall": 0.008823072214535035
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "temporal": {
+     "faculty": {
+      "orient": 0.02089187672311603,
+      "observe": 0.00023851389544319646,
+      "decide": 0.00023691238608396424,
+      "act": 0.181264226233664,
+      "geometry": 0.0003750754851670768,
+      "temporal": 0.021285772891353288,
+      "state": 0.007319916966819381
+     },
+     "relationship_head": {
+      "orient_route": 1.9914318393811577e-20,
+      "orient_route_value": null,
+      "orient_query": 2.8733789639071684e-05,
+      "orient_guide": 0.009550952395785477,
+      "orient_publish": 0.002149245466924847,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.00015470764544588415,
+      "observe_publish": 0.0,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.0001990996439241436,
+      "decide_continue": 0.0,
+      "decide_query": 2.04259356790351e-05,
+      "act_integrate": 0.11509325975197296,
+      "geometry_condition": 0.00037475062597288917,
+      "temporal_condition": 0.013792087332786345,
+      "state_recall": 0.005098160367453394
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    }
+   },
+   "router_gradient": {
+    "episodes": 16,
+    "mean_gradient_norm": 0.0004232467617839575,
+    "variance": 4.362283107184339e-06,
+    "relative_variance": 24.351547172179927
+   },
+   "held_out": {
+    "local": {
+     "local": {
+      "accuracy": 0.999,
+      "hops": 0.0
+     }
+    },
+    "lookup": {
+     "local": {
+      "accuracy": 0.9967,
+      "hops": 0.0
+     },
+     "lookup1": {
+      "accuracy": 0.0987,
+      "hops": 0.021
+     }
+    },
+    "chain": {
+     "local": {
+      "accuracy": 0.9911,
+      "hops": 0.0
+     },
+     "lookup1": {
+      "accuracy": 0.0889,
+      "hops": 0.03
+     },
+     "lookup2": {
+      "accuracy": 0.0635,
+      "hops": 0.071
+     }
+    },
+    "register": {
+     "register": {
+      "accuracy": 0.151,
+      "hops": 0.0
+     }
+    },
+    "register_lookup": {
+     "register_lookup": {
+      "accuracy": 0.0573,
+      "hops": 0.0
+     }
+    },
+    "delayed": {
+     "delayed": {
+      "accuracy": 0.0859,
+      "hops": 0.0
+     }
+    },
+    "temporal": {
+     "temporal": {
+      "accuracy": 1.0,
+      "hops": 0.0
+     }
+    },
+    "geometric": {
+     "geometric": {
+      "accuracy": 0.1094,
+      "hops": 0.0
+     }
+    },
+    "register_chain": {
+     "register_chain": {
+      "accuracy": 0.0469,
+      "hops": 0.0
+     }
+    }
+   },
+   "held_out_pooled": {
+    "local": {
+     "accuracy": 0.9963,
+     "soft_accuracy": 0.9967,
+     "ce": 3.4358,
+     "hops": 0.0,
+     "n": 2150
+    },
+    "lookup1": {
+     "accuracy": 0.0951,
+     "soft_accuracy": 0.0951,
+     "ce": 5.063,
+     "hops": 0.024,
+     "n": 368
+    },
+    "lookup2": {
+     "accuracy": 0.0635,
+     "soft_accuracy": 0.0635,
+     "ce": 5.0408,
+     "hops": 0.071,
+     "n": 126
+    },
+    "register": {
+     "accuracy": 0.151,
+     "soft_accuracy": 0.151,
+     "ce": 4.9908,
+     "hops": 0.0,
+     "n": 192
+    },
+    "register_lookup": {
+     "accuracy": 0.0573,
+     "soft_accuracy": 0.0573,
+     "ce": 5.1197,
+     "hops": 0.0,
+     "n": 192
+    },
+    "delayed": {
+     "accuracy": 0.0859,
+     "soft_accuracy": 0.0859,
+     "ce": 5.0102,
+     "hops": 0.0,
+     "n": 128
+    },
+    "temporal": {
+     "accuracy": 1.0,
+     "soft_accuracy": 1.0,
+     "ce": 3.3824,
+     "hops": 0.0,
+     "n": 1024
+    },
+    "geometric": {
+     "accuracy": 0.1094,
+     "soft_accuracy": 0.1094,
+     "ce": 5.0985,
+     "hops": 0.0,
+     "n": 1024
+    },
+    "register_chain": {
+     "accuracy": 0.0469,
+     "soft_accuracy": 0.0469,
+     "ce": 5.0553,
+     "hops": 0.0,
+     "n": 192
+    }
+   },
+   "rates": {
+    "hops_per_position": 0.0021,
+    "publications_per_position": 0.8499,
+    "unnecessary_hop_rate": 0.0002,
+    "missing_hop_rate": 0.0629,
+    "destination_accuracy": 0.9368,
+    "plan_counts": [
+     9200,
+     13,
+     3
+    ],
+    "plan_entropy": 0.0124
+   },
+   "family_rates": {
+    "local": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.0
+    },
+    "lookup": {
+     "hops_per_position": 0.0048828125,
+     "unnecessary_hop_rate": 0.0009765625,
+     "missing_hop_rate": 0.2236328125
+    },
+    "chain": {
+     "hops_per_position": 0.013671875,
+     "unnecessary_hop_rate": 0.0009765625,
+     "missing_hop_rate": 0.2490234375
+    },
+    "register": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.0
+    },
+    "register_lookup": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.03125
+    },
+    "delayed": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.03125
+    },
+    "temporal": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.0
+    },
+    "geometric": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.0
+    },
+    "register_chain": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.03125
+    }
+   },
+   "horizons": {
+    "register": {
+     "1-2": 0.8,
+     "3-8": 0.3448275862068966,
+     "9-16": 0.05263157894736842,
+     "17-31": 0.04395604395604396
+    },
+    "register_lookup": {
+     "1-2": 0.0,
+     "3-8": 0.02564102564102564,
+     "9-16": 0.0784313725490196,
+     "17-31": 0.061855670103092786
+    },
+    "delayed": {
+     "1-2": 0.14285714285714285,
+     "3-8": 0.0,
+     "9-16": 0.08108108108108109,
+     "17-31": 0.1076923076923077
+    },
+    "register_chain": {
+     "1-2": 0.0,
+     "3-8": 0.05405405405405406,
+     "9-16": 0.061224489795918366,
+     "17-31": 0.041237113402061855
+    }
+   },
+   "interventions": {},
+   "route_controls": {},
+   "variants": {},
+   "seconds": 648.8
+  },
+  {
+   "config": {
+    "name": "cost_0.3/random/seed7",
+    "label": "cost_0.3",
+    "arm": "relational",
+    "condition": "random",
+    "seed": 7,
+    "relational": {},
+    "train": {
+     "steps": 6000,
+     "cost": 0.3
+    },
+    "eval": {}
+   },
+   "parameters": {
+    "total": 989173,
+    "relational": 336201,
+    "by_faculty": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 50181,
+      "active_per_relationship": 32960
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 62337,
+      "active_per_relationship": 41280
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 62337,
+      "active_per_relationship": 49600
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 62144,
+      "active_per_relationship": 53760
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 37184,
+      "active_per_relationship": 32960
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 28994,
+      "active_per_relationship": 24770
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 33024,
+      "active_per_relationship": 28800
+     }
+    },
+    "trainable": 336201,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 327622,
+     "plan2": 327622
+    },
+    "macs": {
+     "plan0": 545024,
+     "plan1": 1033088,
+     "plan2": 1521152,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 600,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.929,
+       "local": 4.789,
+       "chain": 4.921,
+       "register": 5.14,
+       "register_lookup": 5.145,
+       "delayed": 5.192,
+       "temporal": 4.312,
+       "geometric": 4.784
+      }
+     },
+     {
+      "step": 1200,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.387,
+       "local": 4.049,
+       "chain": 4.393,
+       "register": 5.094,
+       "register_lookup": 5.083,
+       "delayed": 5.125,
+       "temporal": 3.712,
+       "geometric": 4.977
+      }
+     },
+     {
+      "step": 1800,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.18,
+       "local": 3.746,
+       "chain": 4.185,
+       "register": 5.058,
+       "register_lookup": 5.06,
+       "delayed": 5.089,
+       "temporal": 3.596,
+       "geometric": 5.038
+      }
+     },
+     {
+      "step": 2400,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.099,
+       "local": 3.616,
+       "chain": 4.096,
+       "register": 5.034,
+       "register_lookup": 5.057,
+       "delayed": 5.107,
+       "temporal": 3.535,
+       "geometric": 5.055
+      }
+     },
+     {
+      "step": 3000,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.023,
+       "local": 3.496,
+       "chain": 4.0,
+       "register": 5.014,
+       "register_lookup": 5.064,
+       "delayed": 5.113,
+       "temporal": 3.484,
+       "geometric": 5.072
+      }
+     },
+     {
+      "step": 3600,
+      "p_hop1": 0.003,
+      "task_loss": {
+       "lookup": 3.987,
+       "local": 3.469,
+       "chain": 3.98,
+       "register": 5.007,
+       "register_lookup": 5.075,
+       "delayed": 5.09,
+       "temporal": 3.452,
+       "geometric": 5.064
+      }
+     },
+     {
+      "step": 4200,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 3.971,
+       "local": 3.454,
+       "chain": 3.98,
+       "register": 4.993,
+       "register_lookup": 5.052,
+       "delayed": 5.077,
+       "temporal": 3.431,
+       "geometric": 5.054
+      }
+     },
+     {
+      "step": 4800,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 3.957,
+       "local": 3.442,
+       "chain": 3.969,
+       "register": 4.984,
+       "register_lookup": 5.067,
+       "delayed": 5.086,
+       "temporal": 3.416,
+       "geometric": 5.069
+      }
+     },
+     {
+      "step": 5400,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 3.962,
+       "local": 3.426,
+       "chain": 3.961,
+       "register": 4.975,
+       "register_lookup": 5.076,
+       "delayed": 5.099,
+       "temporal": 3.404,
+       "geometric": 5.047
+      }
+     },
+     {
+      "step": 6000,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 3.948,
+       "local": 3.419,
+       "chain": 3.952,
+       "register": 4.983,
+       "register_lookup": 5.045,
+       "delayed": 5.078,
+       "temporal": 3.394,
+       "geometric": 5.058
+      }
+     }
+    ],
+    "seconds": 675.9,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.3,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "lookup",
+      "local",
+      "chain",
+      "lookup",
+      "register",
+      "chain",
+      "lookup",
+      "register_lookup",
+      "register",
+      "delayed",
+      "temporal",
+      "geometric"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [
+      [
+       0.0,
+       1
+      ],
+      [
+       0.15,
+       2
+      ],
+      [
+       0.3,
+       4
+      ],
+      [
+       0.45,
+       8
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 7
+    }
+   },
+   "frozen": {
+    "before": "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+    "after": "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 336201
+   },
+   "gradient_attribution": {
+    "lookup": {
+     "faculty": {
+      "orient": 0.09912695834159968,
+      "observe": 0.0012436564084089782,
+      "decide": 0.0008026072658775624,
+      "act": 0.1366775079638626,
+      "geometry": 0.0009143806069853873,
+      "temporal": 0.012925278209162278,
+      "state": 0.018134178803497453
+     },
+     "relationship_head": {
+      "orient_route": 3.5056642846395902e-15,
+      "orient_route_value": null,
+      "orient_query": 0.0007125705945494811,
+      "orient_guide": 0.010334631725536565,
+      "orient_publish": 0.00924920071347051,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.0004865554835909495,
+      "observe_publish": 2.492779067145656e-19,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.00039485261235407707,
+      "decide_continue": 6.680375033842731e-19,
+      "decide_query": 0.00014523263038289575,
+      "act_integrate": 0.07652434835913911,
+      "geometry_condition": 0.00091380300292286,
+      "temporal_condition": 0.009131648135456048,
+      "state_recall": 0.011508736730010561
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "chain": {
+     "faculty": {
+      "orient": 0.09052312849295542,
+      "observe": 0.0010319252811369244,
+      "decide": 0.0008289478172652325,
+      "act": 0.1504712678678879,
+      "geometry": 0.0013198003652155755,
+      "temporal": 0.015584698655334609,
+      "state": 0.016405897471944715
+     },
+     "relationship_head": {
+      "orient_route": 7.171006941025878e-12,
+      "orient_route_value": null,
+      "orient_query": 0.00048282611820880153,
+      "orient_guide": 0.01670060689470662,
+      "orient_publish": 0.005926447044633812,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.0004718352424598721,
+      "observe_publish": 4.203687809137794e-15,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.00048094788889399597,
+      "decide_continue": 2.255979515441925e-15,
+      "decide_query": 0.00019511052436711466,
+      "act_integrate": 0.07719564581455486,
+      "geometry_condition": 0.0013191920226757357,
+      "temporal_condition": 0.01100515049306942,
+      "state_recall": 0.012092726943556394
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "register_lookup": {
+     "faculty": {
+      "orient": 0.08019602342856058,
+      "observe": 0.000949186988496751,
+      "decide": 0.0012624703130841406,
+      "act": 0.33123511900533203,
+      "geometry": 0.001237227862386926,
+      "temporal": 0.006066604981516198,
+      "state": 0.014351578489777875
+     },
+     "relationship_head": {
+      "orient_route": 1.607808188300252e-17,
+      "orient_route_value": null,
+      "orient_query": 0.00045776209768949436,
+      "orient_guide": 0.018456063334823965,
+      "orient_publish": 0.009331874170486866,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.0006289295440327509,
+      "observe_publish": 2.367529061553262e-22,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.0008840878784776147,
+      "decide_continue": 0.0,
+      "decide_query": 0.0003376841929575117,
+      "act_integrate": 0.28234455616552356,
+      "geometry_condition": 0.0012369810712925698,
+      "temporal_condition": 0.004751436470589839,
+      "state_recall": 0.005414275619911268
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "temporal": {
+     "faculty": {
+      "orient": 0.01713220808048462,
+      "observe": 0.0003223794077332466,
+      "decide": 0.0002562495689764052,
+      "act": 0.16118497424054745,
+      "geometry": 0.00048677147643283605,
+      "temporal": 0.014049140662654615,
+      "state": 0.005516718715852588
+     },
+     "relationship_head": {
+      "orient_route": 2.854396250964378e-13,
+      "orient_route_value": null,
+      "orient_query": 0.00021787679654603116,
+      "orient_guide": 0.011581692808355202,
+      "orient_publish": 0.0010955615825901676,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.00018640927706330062,
+      "observe_publish": 6.300840671635893e-20,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.00019291547562110583,
+      "decide_continue": 3.743392130574644e-23,
+      "decide_query": 2.5983231681382058e-05,
+      "act_integrate": 0.10141971943101259,
+      "geometry_condition": 0.000486591265509986,
+      "temporal_condition": 0.01067484304546088,
+      "state_recall": 0.004475123005094579
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    }
+   },
+   "router_gradient": {
+    "episodes": 16,
+    "mean_gradient_norm": 7.156499464144872e-07,
+    "variance": 7.677233848646381e-12,
+    "relative_variance": 14.990063867517419
+   },
+   "held_out": {
+    "local": {
+     "local": {
+      "accuracy": 0.9929,
+      "hops": 0.001
+     }
+    },
+    "lookup": {
+     "local": {
+      "accuracy": 0.991,
+      "hops": 0.0
+     },
+     "lookup1": {
+      "accuracy": 0.0504,
+      "hops": 0.0
+     }
+    },
+    "chain": {
+     "local": {
+      "accuracy": 0.9797,
+      "hops": 0.0
+     },
+     "lookup1": {
+      "accuracy": 0.08,
+      "hops": 0.0
+     },
+     "lookup2": {
+      "accuracy": 0.0647,
+      "hops": 0.0
+     }
+    },
+    "register": {
+     "register": {
+      "accuracy": 0.1146,
+      "hops": 0.0
+     }
+    },
+    "register_lookup": {
+     "register_lookup": {
+      "accuracy": 0.1302,
+      "hops": 0.0
+     }
+    },
+    "delayed": {
+     "delayed": {
+      "accuracy": 0.0625,
+      "hops": 0.0
+     }
+    },
+    "temporal": {
+     "temporal": {
+      "accuracy": 0.9971,
+      "hops": 0.0
+     }
+    },
+    "geometric": {
+     "geometric": {
+      "accuracy": 0.0977,
+      "hops": 0.0
+     }
+    },
+    "register_chain": {
+     "register_chain": {
+      "accuracy": 0.0885,
+      "hops": 0.0
+     }
+    }
+   },
+   "held_out_pooled": {
+    "local": {
+     "accuracy": 0.989,
+     "soft_accuracy": 0.9885,
+     "ce": 3.4311,
+     "hops": 0.0,
+     "n": 2090
+    },
+    "lookup1": {
+     "accuracy": 0.0601,
+     "soft_accuracy": 0.0601,
+     "ce": 5.0975,
+     "hops": 0.0,
+     "n": 383
+    },
+    "lookup2": {
+     "accuracy": 0.0647,
+     "soft_accuracy": 0.0647,
+     "ce": 5.0954,
+     "hops": 0.0,
+     "n": 139
+    },
+    "register": {
+     "accuracy": 0.1146,
+     "soft_accuracy": 0.1146,
+     "ce": 4.9698,
+     "hops": 0.0,
+     "n": 192
+    },
+    "register_lookup": {
+     "accuracy": 0.1302,
+     "soft_accuracy": 0.1302,
+     "ce": 5.0052,
+     "hops": 0.0,
+     "n": 192
+    },
+    "delayed": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0625,
+     "ce": 5.1038,
+     "hops": 0.0,
+     "n": 128
+    },
+    "temporal": {
+     "accuracy": 0.9971,
+     "soft_accuracy": 0.9971,
+     "ce": 3.3862,
+     "hops": 0.0,
+     "n": 1024
+    },
+    "geometric": {
+     "accuracy": 0.0977,
+     "soft_accuracy": 0.0977,
+     "ce": 5.0489,
+     "hops": 0.0,
+     "n": 1024
+    },
+    "register_chain": {
+     "accuracy": 0.0885,
+     "soft_accuracy": 0.0885,
+     "ce": 5.0379,
+     "hops": 0.0,
+     "n": 192
+    }
+   },
+   "rates": {
+    "hops_per_position": 0.0001,
+    "publications_per_position": 0.9528,
+    "unnecessary_hop_rate": 0.0001,
+    "missing_hop_rate": 0.0671,
+    "destination_accuracy": 0.9328,
+    "plan_counts": [
+     9215,
+     1,
+     0
+    ],
+    "plan_entropy": 0.001
+   },
+   "family_rates": {
+    "local": {
+     "hops_per_position": 0.0009765625,
+     "unnecessary_hop_rate": 0.0009765625,
+     "missing_hop_rate": 0.0
+    },
+    "lookup": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.251953125
+    },
+    "chain": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.2578125
+    },
+    "register": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.0
+    },
+    "register_lookup": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.03125
+    },
+    "delayed": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.03125
+    },
+    "temporal": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.0
+    },
+    "geometric": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.0
+    },
+    "register_chain": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.03125
+    }
+   },
+   "horizons": {
+    "register": {
+     "1-2": 0.7857142857142857,
+     "3-8": 0.21212121212121213,
+     "9-16": 0.0,
+     "17-31": 0.04395604395604396
+    },
+    "register_lookup": {
+     "1-2": 0.0,
+     "3-8": 0.16666666666666666,
+     "9-16": 0.14583333333333334,
+     "17-31": 0.11818181818181818
+    },
+    "delayed": {
+     "1-2": 0.0,
+     "3-8": 0.0,
+     "9-16": 0.08108108108108109,
+     "17-31": 0.078125
+    },
+    "register_chain": {
+     "1-2": 0.0,
+     "3-8": 0.1388888888888889,
+     "9-16": 0.05555555555555555,
+     "17-31": 0.09183673469387756
+    }
+   },
+   "interventions": {},
+   "route_controls": {},
+   "variants": {},
+   "seconds": 679.3
+  },
+  {
+   "config": {
+    "name": "cost_1.0/random/seed40001",
+    "label": "cost_1.0",
+    "arm": "relational",
+    "condition": "random",
+    "seed": 40001,
+    "relational": {},
+    "train": {
+     "steps": 6000,
+     "cost": 1.0
+    },
+    "eval": {}
+   },
+   "parameters": {
+    "total": 989173,
+    "relational": 336201,
+    "by_faculty": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 50181,
+      "active_per_relationship": 32960
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 62337,
+      "active_per_relationship": 41280
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 62337,
+      "active_per_relationship": 49600
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 62144,
+      "active_per_relationship": 53760
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 37184,
+      "active_per_relationship": 32960
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 28994,
+      "active_per_relationship": 24770
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 24576,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 33024,
+      "active_per_relationship": 28800
+     }
+    },
+    "trainable": 336201,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 327622,
+     "plan2": 327622
+    },
+    "macs": {
+     "plan0": 545024,
+     "plan1": 1033088,
+     "plan2": 1521152,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 600,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.988,
+       "local": 4.875,
+       "chain": 4.985,
+       "register": 5.174,
+       "register_lookup": 5.18,
+       "delayed": 5.178,
+       "temporal": 4.448,
+       "geometric": 4.845
+      }
+     },
+     {
+      "step": 1200,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.51,
+       "local": 4.212,
+       "chain": 4.504,
+       "register": 5.113,
+       "register_lookup": 5.111,
+       "delayed": 5.15,
+       "temporal": 3.713,
+       "geometric": 4.995
+      }
+     },
+     {
+      "step": 1800,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.313,
+       "local": 3.913,
+       "chain": 4.316,
+       "register": 5.051,
+       "register_lookup": 5.118,
+       "delayed": 5.117,
+       "temporal": 3.625,
+       "geometric": 5.059
+      }
+     },
+     {
+      "step": 2400,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.202,
+       "local": 3.738,
+       "chain": 4.207,
+       "register": 5.025,
+       "register_lookup": 5.09,
+       "delayed": 5.129,
+       "temporal": 3.566,
+       "geometric": 5.071
+      }
+     },
+     {
+      "step": 3000,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.117,
+       "local": 3.636,
+       "chain": 4.129,
+       "register": 4.983,
+       "register_lookup": 5.103,
+       "delayed": 5.136,
+       "temporal": 3.528,
+       "geometric": 5.097
+      }
+     },
+     {
+      "step": 3600,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.085,
+       "local": 3.589,
+       "chain": 4.094,
+       "register": 4.944,
+       "register_lookup": 5.097,
+       "delayed": 5.133,
+       "temporal": 3.49,
+       "geometric": 5.101
+      }
+     },
+     {
+      "step": 4200,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.037,
+       "local": 3.508,
+       "chain": 4.035,
+       "register": 4.929,
+       "register_lookup": 5.073,
+       "delayed": 5.106,
+       "temporal": 3.455,
+       "geometric": 5.115
+      }
+     },
+     {
+      "step": 4800,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.02,
+       "local": 3.482,
+       "chain": 4.014,
+       "register": 4.898,
+       "register_lookup": 5.084,
+       "delayed": 5.105,
+       "temporal": 3.432,
+       "geometric": 5.124
+      }
+     },
+     {
+      "step": 5400,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 4.007,
+       "local": 3.467,
+       "chain": 4.008,
+       "register": 4.913,
+       "register_lookup": 5.104,
+       "delayed": 5.123,
+       "temporal": 3.44,
+       "geometric": 5.131
+      }
+     },
+     {
+      "step": 6000,
+      "p_hop1": 0.0,
+      "task_loss": {
+       "lookup": 3.988,
+       "local": 3.445,
+       "chain": 3.988,
+       "register": 4.87,
+       "register_lookup": 5.076,
+       "delayed": 5.108,
+       "temporal": 3.412,
+       "geometric": 5.136
+      }
+     }
+    ],
+    "seconds": 577.5,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 1.0,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "lookup",
+      "local",
+      "chain",
+      "lookup",
+      "register",
+      "chain",
+      "lookup",
+      "register_lookup",
+      "register",
+      "delayed",
+      "temporal",
+      "geometric"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [
+      [
+       0.0,
+       1
+      ],
+      [
+       0.15,
+       2
+      ],
+      [
+       0.3,
+       4
+      ],
+      [
+       0.45,
+       8
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 40001
+    }
+   },
+   "frozen": {
+    "before": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "after": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 336201
+   },
+   "gradient_attribution": {
+    "lookup": {
+     "faculty": {
+      "orient": 0.03654779122319555,
+      "observe": 0.003223105380837,
+      "decide": 0.00322283964458847,
+      "act": 0.20888347407155008,
+      "geometry": 0.0013605827188294887,
+      "temporal": 0.030877403109390845,
+      "state": 0.02824424933375538
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.0013703418634700472,
+      "orient_guide": 0.007424284415972231,
+      "orient_publish": 0.010437573828411617,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.0014812442256644147,
+      "observe_publish": 0.0,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.0015761421002074062,
+      "decide_continue": 0.0,
+      "decide_query": 0.0011915984143915368,
+      "act_integrate": 0.08286007487770534,
+      "geometry_condition": 0.001360482126146993,
+      "temporal_condition": 0.029109386007151676,
+      "state_recall": 0.015413964238100123
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "chain": {
+     "faculty": {
+      "orient": 0.1852621010111287,
+      "observe": 0.02815074773504935,
+      "decide": 0.013078209728628977,
+      "act": 0.1840715260963403,
+      "geometry": 0.0010876028588341516,
+      "temporal": 0.021226187293080935,
+      "state": 0.019947451089995176
+     },
+     "relationship_head": {
+      "orient_route": 0.07960385435494582,
+      "orient_route_value": null,
+      "orient_query": 0.0007366898324161434,
+      "orient_guide": 0.007256708470568232,
+      "orient_publish": 0.005884227827342597,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.011629135043124808,
+      "observe_publish": 0.0,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.007961504033563417,
+      "decide_continue": 6.872669658827922e-08,
+      "decide_query": 0.0005533696120379066,
+      "act_integrate": 0.07553217730131515,
+      "geometry_condition": 0.0010874745156553773,
+      "temporal_condition": 0.020003393501760874,
+      "state_recall": 0.013251398329862886
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "register_lookup": {
+     "faculty": {
+      "orient": 0.09789487259261395,
+      "observe": 0.00876010067513854,
+      "decide": 0.004472065966059996,
+      "act": 0.2392271673710944,
+      "geometry": 0.0012239956615687027,
+      "temporal": 0.0031542519150041435,
+      "state": 0.0035877352799208997
+     },
+     "relationship_head": {
+      "orient_route": 0.0,
+      "orient_route_value": null,
+      "orient_query": 0.02827093419768815,
+      "orient_guide": 0.007140941958929459,
+      "orient_publish": 0.0006320564996303942,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.0025367311466266422,
+      "observe_publish": 0.0,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.0008937362954450613,
+      "decide_continue": 0.0,
+      "decide_query": 0.0017278983687514736,
+      "act_integrate": 0.19685351724778405,
+      "geometry_condition": 0.0012237680127034911,
+      "temporal_condition": 0.003066280102304884,
+      "state_recall": 0.0023118757160052136
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    },
+    "temporal": {
+     "faculty": {
+      "orient": 0.03253890928784818,
+      "observe": 0.0029702793169853977,
+      "decide": 0.0021982328893755012,
+      "act": 0.2208558724344361,
+      "geometry": 0.0004816635123366856,
+      "temporal": 0.014931692490984028,
+      "state": 0.009940989596837884
+     },
+     "relationship_head": {
+      "orient_route": 9.903177101856836e-13,
+      "orient_route_value": null,
+      "orient_query": 0.0012254276711988188,
+      "orient_guide": 0.007199999349426448,
+      "orient_publish": 0.0029163520391890293,
+      "orient_publish_gate": 0.0,
+      "observe_evidence": 0.0014216189346743496,
+      "observe_publish": 1.5881867761018131e-22,
+      "observe_publish_gate": 0.0,
+      "observe_stimulate": null,
+      "decide_correct": 0.0010660561354262628,
+      "decide_continue": 0.0,
+      "decide_query": 0.0006072076818458698,
+      "act_integrate": 0.11359205954558435,
+      "geometry_condition": 0.00048160846017807556,
+      "temporal_condition": 0.011124258871367991,
+      "state_recall": 0.006813829963496126
+     },
+     "experts": {},
+     "frozen_parameters_with_gradient": []
+    }
+   },
+   "router_gradient": {
+    "episodes": 16,
+    "mean_gradient_norm": 8.354779129149392e-05,
+    "variance": 1.3677890819963068e-07,
+    "relative_variance": 19.595176805679323
+   },
+   "held_out": {
+    "local": {
+     "local": {
+      "accuracy": 0.997,
+      "hops": 0.0
+     }
+    },
+    "lookup": {
+     "local": {
+      "accuracy": 0.995,
+      "hops": 0.0
+     },
+     "lookup1": {
+      "accuracy": 0.0944,
+      "hops": 0.013
+     }
+    },
+    "chain": {
+     "local": {
+      "accuracy": 0.9911,
+      "hops": 0.0
+     },
+     "lookup1": {
+      "accuracy": 0.0741,
+      "hops": 0.03
+     },
+     "lookup2": {
+      "accuracy": 0.0952,
+      "hops": 0.056
+     }
+    },
+    "register": {
+     "register": {
+      "accuracy": 0.1771,
+      "hops": 0.0
+     }
+    },
+    "register_lookup": {
+     "register_lookup": {
+      "accuracy": 0.0677,
+      "hops": 0.0
+     }
+    },
+    "delayed": {
+     "delayed": {
+      "accuracy": 0.0859,
+      "hops": 0.0
+     }
+    },
+    "temporal": {
+     "temporal": {
+      "accuracy": 0.999,
+      "hops": 0.0
+     }
+    },
+    "geometric": {
+     "geometric": {
+      "accuracy": 0.1123,
+      "hops": 0.0
+     }
+    },
+    "register_chain": {
+     "register_chain": {
+      "accuracy": 0.0625,
+      "hops": 0.0
+     }
+    }
+   },
+   "held_out_pooled": {
+    "local": {
+     "accuracy": 0.9949,
+     "soft_accuracy": 0.9949,
+     "ce": 3.4352,
+     "hops": 0.0,
+     "n": 2150
+    },
+    "lookup1": {
+     "accuracy": 0.087,
+     "soft_accuracy": 0.087,
+     "ce": 5.0677,
+     "hops": 0.019,
+     "n": 368
+    },
+    "lookup2": {
+     "accuracy": 0.0952,
+     "soft_accuracy": 0.0952,
+     "ce": 5.0457,
+     "hops": 0.056,
+     "n": 126
+    },
+    "register": {
+     "accuracy": 0.1771,
+     "soft_accuracy": 0.1771,
+     "ce": 4.9931,
+     "hops": 0.0,
+     "n": 192
+    },
+    "register_lookup": {
+     "accuracy": 0.0677,
+     "soft_accuracy": 0.0677,
+     "ce": 5.1055,
+     "hops": 0.0,
+     "n": 192
+    },
+    "delayed": {
+     "accuracy": 0.0859,
+     "soft_accuracy": 0.0859,
+     "ce": 5.0196,
+     "hops": 0.0,
+     "n": 128
+    },
+    "temporal": {
+     "accuracy": 0.999,
+     "soft_accuracy": 0.999,
+     "ce": 3.3915,
+     "hops": 0.0,
+     "n": 1024
+    },
+    "geometric": {
+     "accuracy": 0.1123,
+     "soft_accuracy": 0.1123,
+     "ce": 5.1108,
+     "hops": 0.0,
+     "n": 1024
+    },
+    "register_chain": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0625,
+     "ce": 5.0574,
+     "hops": 0.0,
+     "n": 192
+    }
+   },
+   "rates": {
+    "hops_per_position": 0.0024,
+    "publications_per_position": 0.9983,
+    "unnecessary_hop_rate": 0.0009,
+    "missing_hop_rate": 0.0633,
+    "destination_accuracy": 0.9359,
+    "plan_counts": [
+     9194,
+     22,
+     0
+    ],
+    "plan_entropy": 0.0153
+   },
+   "family_rates": {
+    "local": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.0
+    },
+    "lookup": {
+     "hops_per_position": 0.0029296875,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.224609375
+    },
+    "chain": {
+     "hops_per_position": 0.0107421875,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.2509765625
+    },
+    "register": {
+     "hops_per_position": 0.001953125,
+     "unnecessary_hop_rate": 0.001953125,
+     "missing_hop_rate": 0.0
+    },
+    "register_lookup": {
+     "hops_per_position": 0.0029296875,
+     "unnecessary_hop_rate": 0.0029296875,
+     "missing_hop_rate": 0.03125
+    },
+    "delayed": {
+     "hops_per_position": 0.001953125,
+     "unnecessary_hop_rate": 0.001953125,
+     "missing_hop_rate": 0.03125
+    },
+    "temporal": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.0
+    },
+    "geometric": {
+     "hops_per_position": 0.0,
+     "unnecessary_hop_rate": 0.0,
+     "missing_hop_rate": 0.0
+    },
+    "register_chain": {
+     "hops_per_position": 0.0009765625,
+     "unnecessary_hop_rate": 0.0009765625,
+     "missing_hop_rate": 0.03125
+    }
+   },
+   "horizons": {
+    "register": {
+     "1-2": 0.8,
+     "3-8": 0.41379310344827586,
+     "9-16": 0.10526315789473684,
+     "17-31": 0.04395604395604396
+    },
+    "register_lookup": {
+     "1-2": 0.0,
+     "3-8": 0.10256410256410256,
+     "9-16": 0.058823529411764705,
+     "17-31": 0.061855670103092786
+    },
+    "delayed": {
+     "1-2": 0.14285714285714285,
+     "3-8": 0.0,
+     "9-16": 0.08108108108108109,
+     "17-31": 0.1076923076923077
+    },
+    "register_chain": {
+     "1-2": 0.1111111111111111,
+     "3-8": 0.08108108108108109,
+     "9-16": 0.04081632653061224,
+     "17-31": 0.061855670103092786
+    }
+   },
+   "interventions": {},
+   "route_controls": {},
+   "variants": {},
+   "seconds": 580.5
+  }
+ ],
+ "seconds": 5836.5
+}
