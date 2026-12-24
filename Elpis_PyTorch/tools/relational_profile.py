@@ -48,10 +48,12 @@ def build(torch, weights, force_hops):
     if weights:
         tower.relational.load_state_dict(torch.load(weights, map_location='cpu', weights_only=True))
     if force_hops is not None:
-        with torch.no_grad():
+        with torch.no_grad():                  # trained route weights are zeroed so the bias alone decides
             f = tower.relational.faculties
-            f['orient'].heads['orient_route'].bias.fill_(20.0 if force_hops >= 1 else -20.0)
-            f['decide'].heads['decide_continue'].bias.fill_(20.0 if force_hops >= 2 else -20.0)
+            for head, forced in ((f['orient'].heads['orient_route'], force_hops >= 1),
+                                 (f['decide'].heads['decide_continue'], force_hops >= 2)):
+                head.weight.zero_()
+                head.bias.fill_(20.0 if forced else -20.0)
     tower.authority.capture()
     return tower
 
@@ -277,7 +279,8 @@ def main(argv=None) -> int:
     from harness import environment, git_head, sha256_file
     base = {'environment': environment(), 'git': git_head(), 'device': 'cpu', 'dtype': 'float32',
             'weights': None if not args.weights else sha256_file(args.weights),
-            'note': 'shared virtual machine; plans are forced through router biases so each path is measured'}
+            'note': 'shared virtual machine; plans are forced through the route heads (weights zeroed, bias '
+                    'set) so each path is measured'}
     performance = {'schema': 'elpis-relational-performance/1', **base,
                    'measurements': [measure(torch, t, args.weights, args.count) for t in (1, 4)],
                    'substrate_latency_1_thread': substrate_latency(torch, args.count),
