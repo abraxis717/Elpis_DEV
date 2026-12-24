@@ -112,7 +112,9 @@ def arm_summary(table, label, condition, thresholds):
         'trainable_parameters': params.get('trainable'), 'total_parameters': params.get('total'),
         'active_per_route': params.get('active_per_route'), 'macs_per_position': params.get('macs'),
         'train_seconds': mean([r.get('training', {}).get('seconds') for r in runs]),
-        'frozen_unchanged': None if 'frozen' not in runs[0] else all(r['frozen']['unchanged'] for r in runs)}
+        # the joint arm freezes no parameter (its digest covers only the operator buffers), so it has no verdict
+        'frozen_unchanged': None if 'frozen' not in runs[0] or runs[0]['config'].get('train', {}).get('joint')
+        else all(r['frozen']['unchanged'] for r in runs)}
 
 
 def gate(value, threshold, at_least=True):
