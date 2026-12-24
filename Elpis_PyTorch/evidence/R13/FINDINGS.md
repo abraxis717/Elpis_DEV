@@ -40,6 +40,20 @@ so nothing is promoted on it:
 Controls (seed 40001 only): fixed and random stimulation at every position destroy retrieval (0.04, 0.05)
 and damage local prediction (0.76, 0.19).
 
+### Learned byte-free state evolution (R13F, learned part)
+
+`orient.evolve` applies the stimulus as its own ERSA transition, with no byte, instead of adding it to the next
+byte. The gate arm (`stim_internal`) recalls the register on one seed of three (pooled 0.04, 0.04, 0.61). On
+that seed the register family is answered at 0.91, register-then-lookup at 0.48, and removing `orient.evolve`
+drops the register score by 0.48. The learned gate fails.
+
+That arm also carries the `observe.stimulate` gap below, so a follow-up without it was added after the gate
+arms ran (`stim_internal_feedback`, not a gate arm). It fails on all three seeds (register 0.07, 0.04, 0.09),
+while the same orientation feedback added to the next byte reaches 1.00 on the register family. Applying the
+feedback byte-free did not learn the write that applying it with the next byte learned. The cause is not
+established. The mechanical qualification of byte-free execution is separate (`q13_evolution`) and says nothing
+about learning.
+
 ### A training and serving gap in `observe.stimulate`
 
 `observe.stimulate` weights its stimulus by the route probability while decisions are soft (training) and by
