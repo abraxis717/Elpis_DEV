@@ -1,23 +1,1336 @@
 {
  "schema": "elpis-r13-frozen-compatibility/1",
- "diagnostics": null,
+ "diagnostics": [
+  {
+   "condition": "random",
+   "seed": 40001,
+   "representation": {
+    "h_rms_mean": 0.5194680094718933,
+    "h_rms_std": 0.03603772819042206,
+    "h_constant_offset": 0.16535542905330658,
+    "h_effective_rank": 27.13189697265625,
+    "ersa_gates": {
+     "retain": {
+      "mean": 0.8462873101234436,
+      "closed": 0.0,
+      "open": 0.23681640625
+     },
+     "write": {
+      "mean": 0.4989055395126343,
+      "closed": 0.0029296875,
+      "open": 0.00146484375
+     },
+     "erase": {
+      "mean": 0.4989055395126343,
+      "closed": 0.0029296875,
+      "open": 0.00146484375
+     }
+    },
+    "output_gate_mean": 0.8673023581504822
+   },
+   "probes": {
+    "current_byte": 1.0,
+    "local_target": 0.3548387096774194,
+    "register_letter_at_1": 1.0,
+    "register_letter_at_4": 0.84375,
+    "register_letter_at_16": 0.078125,
+    "register_letter_at_64": 0.078125,
+    "temporal_target": 0.482421875,
+    "geometric_target": 0.482421875
+   },
+   "oracle_interface_cap1": {
+    "local": {
+     "direct_accuracy": 0.002016128972172737,
+     "direct_top_probability": 0.007173700723797083,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.0,
+     "gradient_norm_at_latent": 0.4308134615421295
+    },
+    "lookup": {
+     "direct_accuracy": 0.007281553465873003,
+     "direct_top_probability": 0.007223417051136494,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.0,
+     "gradient_norm_at_latent": 0.43506160378456116
+    },
+    "temporal": {
+     "direct_accuracy": 0.009765625,
+     "direct_top_probability": 0.007198722567409277,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.0,
+     "gradient_norm_at_latent": 0.4308544099330902
+    }
+   },
+   "oracle_interface_cap4": {
+    "local": {
+     "direct_accuracy": 0.002016128972172737,
+     "direct_top_probability": 0.007173700723797083,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.808962345123291,
+     "gradient_norm_at_latent": 0.4308134615421295
+    },
+    "lookup": {
+     "direct_accuracy": 0.007281553465873003,
+     "direct_top_probability": 0.007223417051136494,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.8100354671478271,
+     "gradient_norm_at_latent": 0.43506160378456116
+    },
+    "temporal": {
+     "direct_accuracy": 0.009765625,
+     "direct_top_probability": 0.007198722567409277,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.7899501323699951,
+     "gradient_norm_at_latent": 0.4308544099330902
+    }
+   },
+   "alignment": {
+    "key_mean_off_diagonal_cosine": 0.040831539779901505,
+    "key_max_cosine": 0.46258172392845154,
+    "least_squares_query_top1": 0.9332023575638507,
+    "median_rank": 1,
+    "queries": 509
+   },
+   "conditioning": {
+    "temporal_code_norm": 0.0,
+    "geometry_readout_rms": 0.0,
+    "geometry_distinguishability": 0.0,
+    "orientation_change_rms": 0.0,
+    "direct_logit_change": 0.0,
+    "protected_columns_unchanged_by_recurrence": true
+   },
+   "initialization": {
+    "embedding": {
+     "rms": 0.019869444891810417,
+     "mean": 5.843063263455406e-05
+    },
+    "ersa_gates": {
+     "rms": 1.0606601238250732,
+     "mean": -0.75
+    },
+    "readout_norm": {
+     "rms": 1.0,
+     "mean": 1.0
+    }
+   },
+   "seconds": 10.3
+  },
+  {
+   "condition": "pretrained",
+   "seed": 40001,
+   "representation": {
+    "h_rms_mean": 6.539712429046631,
+    "h_rms_std": 4.988914489746094,
+    "h_constant_offset": 0.4638158977031708,
+    "h_effective_rank": 5.696028709411621,
+    "ersa_gates": {
+     "retain": {
+      "mean": 0.778897762298584,
+      "closed": 0.03564453125,
+      "open": 0.66064453125
+     },
+     "write": {
+      "mean": 0.27474063634872437,
+      "closed": 0.384765625,
+      "open": 0.00537109375
+     },
+     "erase": {
+      "mean": 0.27474063634872437,
+      "closed": 0.384765625,
+      "open": 0.00537109375
+     }
+    },
+    "output_gate_mean": 0.5426362752914429
+   },
+   "probes": {
+    "current_byte": 1.0,
+    "local_target": 0.4002016129032258,
+    "register_letter_at_1": 1.0,
+    "register_letter_at_4": 1.0,
+    "register_letter_at_16": 1.0,
+    "register_letter_at_64": 1.0,
+    "temporal_target": 0.9423828125,
+    "geometric_target": 0.9423828125
+   },
+   "oracle_interface_cap1": {
+    "local": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.9587936401367188,
+     "capped_oracle_accuracy": 0.9395161271095276,
+     "correction_over_latent_rms": 0.8099554777145386,
+     "gradient_norm_at_latent": 0.5553206205368042
+    },
+    "lookup": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.7932312488555908,
+     "capped_oracle_accuracy": 0.9757281541824341,
+     "correction_over_latent_rms": 0.8588552474975586,
+     "gradient_norm_at_latent": 1.4159644842147827
+    },
+    "temporal": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.8122423887252808,
+     "capped_oracle_accuracy": 0.072265625,
+     "correction_over_latent_rms": 0.5697312951087952,
+     "gradient_norm_at_latent": 0.21888916194438934
+    }
+   },
+   "oracle_interface_cap4": {
+    "local": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.9587936401367188,
+     "capped_oracle_accuracy": 0.9395161271095276,
+     "correction_over_latent_rms": 0.8105104565620422,
+     "gradient_norm_at_latent": 0.5553206205368042
+    },
+    "lookup": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.7932312488555908,
+     "capped_oracle_accuracy": 0.9781553149223328,
+     "correction_over_latent_rms": 0.9799419641494751,
+     "gradient_norm_at_latent": 1.4159644842147827
+    },
+    "temporal": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.8122423887252808,
+     "capped_oracle_accuracy": 0.072265625,
+     "correction_over_latent_rms": 0.5697312951087952,
+     "gradient_norm_at_latent": 0.21888916194438934
+    }
+   },
+   "alignment": {
+    "key_mean_off_diagonal_cosine": -0.023114601150155067,
+    "key_max_cosine": 0.23910245299339294,
+    "least_squares_query_top1": 0.9410609037328095,
+    "median_rank": 1,
+    "queries": 509
+   },
+   "conditioning": {
+    "temporal_code_norm": 4.176391124725342,
+    "geometry_readout_rms": 0.18457214534282684,
+    "geometry_distinguishability": 0.3691442906856537,
+    "orientation_change_rms": 3.1456263065338135,
+    "direct_logit_change": 15.922858238220215,
+    "protected_columns_unchanged_by_recurrence": true
+   },
+   "initialization": {
+    "embedding": {
+     "rms": 0.10198569297790527,
+     "mean": 0.007531976327300072
+    },
+    "ersa_gates": {
+     "rms": 0.9305182099342346,
+     "mean": -0.6124705076217651
+    },
+    "readout_norm": {
+     "rms": 1.2760924100875854,
+     "mean": 1.2718677520751953
+    }
+   },
+   "seconds": 9.3
+  },
+  {
+   "condition": "random",
+   "seed": 7,
+   "representation": {
+    "h_rms_mean": 0.5077800750732422,
+    "h_rms_std": 0.03701518476009369,
+    "h_constant_offset": 0.12678910791873932,
+    "h_effective_rank": 28.762157440185547,
+    "ersa_gates": {
+     "retain": {
+      "mean": 0.8520514965057373,
+      "closed": 0.0,
+      "open": 0.20068359375
+     },
+     "write": {
+      "mean": 0.4828457534313202,
+      "closed": 0.00048828125,
+      "open": 0.00048828125
+     },
+     "erase": {
+      "mean": 0.4828457534313202,
+      "closed": 0.00048828125,
+      "open": 0.00048828125
+     }
+    },
+    "output_gate_mean": 0.8660225868225098
+   },
+   "probes": {
+    "current_byte": 0.9951171875,
+    "local_target": 0.29536290322580644,
+    "register_letter_at_1": 1.0,
+    "register_letter_at_4": 0.65625,
+    "register_letter_at_16": 0.0625,
+    "register_letter_at_64": 0.078125,
+    "temporal_target": 0.4716796875,
+    "geometric_target": 0.4716796875
+   },
+   "oracle_interface_cap1": {
+    "local": {
+     "direct_accuracy": 0.004032257944345474,
+     "direct_top_probability": 0.00748373894020915,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.0,
+     "gradient_norm_at_latent": 0.45234107971191406
+    },
+    "lookup": {
+     "direct_accuracy": 0.002463054144755006,
+     "direct_top_probability": 0.007362969219684601,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.0,
+     "gradient_norm_at_latent": 0.45621591806411743
+    },
+    "temporal": {
+     "direct_accuracy": 0.00390625,
+     "direct_top_probability": 0.007472817786037922,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.0,
+     "gradient_norm_at_latent": 0.4533211588859558
+    }
+   },
+   "oracle_interface_cap4": {
+    "local": {
+     "direct_accuracy": 0.004032257944345474,
+     "direct_top_probability": 0.00748373894020915,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.8021795749664307,
+     "gradient_norm_at_latent": 0.45234107971191406
+    },
+    "lookup": {
+     "direct_accuracy": 0.002463054144755006,
+     "direct_top_probability": 0.007362969219684601,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.8128582239151,
+     "gradient_norm_at_latent": 0.45621591806411743
+    },
+    "temporal": {
+     "direct_accuracy": 0.00390625,
+     "direct_top_probability": 0.007472817786037922,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.8109259605407715,
+     "gradient_norm_at_latent": 0.4533211588859558
+    }
+   },
+   "alignment": {
+    "key_mean_off_diagonal_cosine": 0.056003350764513016,
+    "key_max_cosine": 0.6056522130966187,
+    "least_squares_query_top1": 0.9539347408829175,
+    "median_rank": 1,
+    "queries": 521
+   },
+   "conditioning": {
+    "temporal_code_norm": 0.0,
+    "geometry_readout_rms": 0.0,
+    "geometry_distinguishability": 0.0,
+    "orientation_change_rms": 0.0,
+    "direct_logit_change": 0.0,
+    "protected_columns_unchanged_by_recurrence": true
+   },
+   "initialization": {
+    "embedding": {
+     "rms": 0.02005833573639393,
+     "mean": -1.4125631423667073e-05
+    },
+    "ersa_gates": {
+     "rms": 1.0606601238250732,
+     "mean": -0.75
+    },
+    "readout_norm": {
+     "rms": 1.0,
+     "mean": 1.0
+    }
+   },
+   "seconds": 9.6
+  },
+  {
+   "condition": "pretrained",
+   "seed": 7,
+   "representation": {
+    "h_rms_mean": 3.4611964225769043,
+    "h_rms_std": 3.7584683895111084,
+    "h_constant_offset": 0.46819350123405457,
+    "h_effective_rank": 4.993437767028809,
+    "ersa_gates": {
+     "retain": {
+      "mean": 0.7854722738265991,
+      "closed": 0.0771484375,
+      "open": 0.7158203125
+     },
+     "write": {
+      "mean": 0.3449600040912628,
+      "closed": 0.29052734375,
+      "open": 0.0078125
+     },
+     "erase": {
+      "mean": 0.3449600040912628,
+      "closed": 0.29052734375,
+      "open": 0.0078125
+     }
+    },
+    "output_gate_mean": 0.3373089134693146
+   },
+   "probes": {
+    "current_byte": 1.0,
+    "local_target": 0.3387096774193548,
+    "register_letter_at_1": 1.0,
+    "register_letter_at_4": 1.0,
+    "register_letter_at_16": 1.0,
+    "register_letter_at_64": 1.0,
+    "temporal_target": 0.9677734375,
+    "geometric_target": 0.9677734375
+   },
+   "oracle_interface_cap1": {
+    "local": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.7737695574760437,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 0.9904444217681885,
+     "gradient_norm_at_latent": 1.5368059873580933
+    },
+    "lookup": {
+     "direct_accuracy": 0.004926108289510012,
+     "direct_top_probability": 0.6013122200965881,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 0.948517918586731,
+     "gradient_norm_at_latent": 1.7851078510284424
+    },
+    "temporal": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.7846301198005676,
+     "capped_oracle_accuracy": 0.990234375,
+     "correction_over_latent_rms": 0.9763461351394653,
+     "gradient_norm_at_latent": 1.6820268630981445
+    }
+   },
+   "oracle_interface_cap4": {
+    "local": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.7737695574760437,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.0873883962631226,
+     "gradient_norm_at_latent": 1.5368059873580933
+    },
+    "lookup": {
+     "direct_accuracy": 0.004926108289510012,
+     "direct_top_probability": 0.6013122200965881,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.1932322978973389,
+     "gradient_norm_at_latent": 1.7851078510284424
+    },
+    "temporal": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.7846301198005676,
+     "capped_oracle_accuracy": 0.990234375,
+     "correction_over_latent_rms": 1.0744868516921997,
+     "gradient_norm_at_latent": 1.6820268630981445
+    }
+   },
+   "alignment": {
+    "key_mean_off_diagonal_cosine": -0.0009401022107340395,
+    "key_max_cosine": 0.21070991456508636,
+    "least_squares_query_top1": 0.9788867562380038,
+    "median_rank": 1,
+    "queries": 521
+   },
+   "conditioning": {
+    "temporal_code_norm": 3.3264071941375732,
+    "geometry_readout_rms": 0.14700782299041748,
+    "geometry_distinguishability": 0.29401564598083496,
+    "orientation_change_rms": 2.84367036819458,
+    "direct_logit_change": 15.512090682983398,
+    "protected_columns_unchanged_by_recurrence": true
+   },
+   "initialization": {
+    "embedding": {
+     "rms": 0.09454134106636047,
+     "mean": -0.006170652341097593
+    },
+    "ersa_gates": {
+     "rms": 0.952360212802887,
+     "mean": -0.6228024959564209
+    },
+    "readout_norm": {
+     "rms": 1.3028157949447632,
+     "mean": 1.2994110584259033
+    }
+   },
+   "seconds": 9.7
+  },
+  {
+   "condition": "random",
+   "seed": 123,
+   "representation": {
+    "h_rms_mean": 0.5052922368049622,
+    "h_rms_std": 0.037640154361724854,
+    "h_constant_offset": 0.15001080930233002,
+    "h_effective_rank": 30.173742294311523,
+    "ersa_gates": {
+     "retain": {
+      "mean": 0.8601602911949158,
+      "closed": 0.0,
+      "open": 0.2509765625
+     },
+     "write": {
+      "mean": 0.5014678239822388,
+      "closed": 0.0,
+      "open": 0.0
+     },
+     "erase": {
+      "mean": 0.5014678239822388,
+      "closed": 0.0,
+      "open": 0.0
+     }
+    },
+    "output_gate_mean": 0.8585782647132874
+   },
+   "probes": {
+    "current_byte": 0.99609375,
+    "local_target": 0.28326612903225806,
+    "register_letter_at_1": 1.0,
+    "register_letter_at_4": 0.671875,
+    "register_letter_at_16": 0.046875,
+    "register_letter_at_64": 0.046875,
+    "temporal_target": 0.47265625,
+    "geometric_target": 0.47265625
+   },
+   "oracle_interface_cap1": {
+    "local": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.007147536147385836,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.0,
+     "gradient_norm_at_latent": 0.4508364200592041
+    },
+    "lookup": {
+     "direct_accuracy": 0.002481389557942748,
+     "direct_top_probability": 0.00717117777094245,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.0,
+     "gradient_norm_at_latent": 0.44976216554641724
+    },
+    "temporal": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.0071591222658753395,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.0,
+     "gradient_norm_at_latent": 0.45054593682289124
+    }
+   },
+   "oracle_interface_cap4": {
+    "local": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.007147536147385836,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.809038758277893,
+     "gradient_norm_at_latent": 0.4508364200592041
+    },
+    "lookup": {
+     "direct_accuracy": 0.002481389557942748,
+     "direct_top_probability": 0.00717117777094245,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.8203634023666382,
+     "gradient_norm_at_latent": 0.44976216554641724
+    },
+    "temporal": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.0071591222658753395,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.7999271154403687,
+     "gradient_norm_at_latent": 0.45054593682289124
+    }
+   },
+   "alignment": {
+    "key_mean_off_diagonal_cosine": 0.034032776951789856,
+    "key_max_cosine": 0.4430573582649231,
+    "least_squares_query_top1": 0.949119373776908,
+    "median_rank": 1,
+    "queries": 511
+   },
+   "conditioning": {
+    "temporal_code_norm": 0.0,
+    "geometry_readout_rms": 0.0,
+    "geometry_distinguishability": 0.0,
+    "orientation_change_rms": 0.0,
+    "direct_logit_change": 0.0,
+    "protected_columns_unchanged_by_recurrence": true
+   },
+   "initialization": {
+    "embedding": {
+     "rms": 0.019916854798793793,
+     "mean": -8.560207788832486e-06
+    },
+    "ersa_gates": {
+     "rms": 1.0606601238250732,
+     "mean": -0.75
+    },
+    "readout_norm": {
+     "rms": 1.0,
+     "mean": 1.0
+    }
+   },
+   "seconds": 10.1
+  },
+  {
+   "condition": "pretrained",
+   "seed": 123,
+   "representation": {
+    "h_rms_mean": 4.060380458831787,
+    "h_rms_std": 4.229351997375488,
+    "h_constant_offset": 0.5434820652008057,
+    "h_effective_rank": 4.86235237121582,
+    "ersa_gates": {
+     "retain": {
+      "mean": 0.9708770513534546,
+      "closed": 0.0,
+      "open": 0.86865234375
+     },
+     "write": {
+      "mean": 0.22184328734874725,
+      "closed": 0.42724609375,
+      "open": 0.02294921875
+     },
+     "erase": {
+      "mean": 0.22184328734874725,
+      "closed": 0.42724609375,
+      "open": 0.02294921875
+     }
+    },
+    "output_gate_mean": 0.5673672556877136
+   },
+   "probes": {
+    "current_byte": 1.0,
+    "local_target": 0.2086693548387097,
+    "register_letter_at_1": 1.0,
+    "register_letter_at_4": 1.0,
+    "register_letter_at_16": 1.0,
+    "register_letter_at_64": 1.0,
+    "temporal_target": 0.8837890625,
+    "geometric_target": 0.8837890625
+   },
+   "oracle_interface_cap1": {
+    "local": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.4591161906719208,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 0.9999907612800598,
+     "gradient_norm_at_latent": 1.6681363582611084
+    },
+    "lookup": {
+     "direct_accuracy": 0.009925558231770992,
+     "direct_top_probability": 0.35533514618873596,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 0.9109586477279663,
+     "gradient_norm_at_latent": 1.285927653312683
+    },
+    "temporal": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.6928425431251526,
+     "capped_oracle_accuracy": 0.0,
+     "correction_over_latent_rms": 0.6774405837059021,
+     "gradient_norm_at_latent": 0.22648808360099792
+    }
+   },
+   "oracle_interface_cap4": {
+    "local": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.4591161906719208,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.3007434606552124,
+     "gradient_norm_at_latent": 1.6681363582611084
+    },
+    "lookup": {
+     "direct_accuracy": 0.009925558231770992,
+     "direct_top_probability": 0.35533514618873596,
+     "capped_oracle_accuracy": 1.0,
+     "correction_over_latent_rms": 1.1373860836029053,
+     "gradient_norm_at_latent": 1.285927653312683
+    },
+    "temporal": {
+     "direct_accuracy": 0.0,
+     "direct_top_probability": 0.6928425431251526,
+     "capped_oracle_accuracy": 0.0,
+     "correction_over_latent_rms": 0.6774405837059021,
+     "gradient_norm_at_latent": 0.22648808360099792
+    }
+   },
+   "alignment": {
+    "key_mean_off_diagonal_cosine": -0.01022032368928194,
+    "key_max_cosine": 0.2531030774116516,
+    "least_squares_query_top1": 0.9784735812133072,
+    "median_rank": 1,
+    "queries": 511
+   },
+   "conditioning": {
+    "temporal_code_norm": 4.344021797180176,
+    "geometry_readout_rms": 0.19198046624660492,
+    "geometry_distinguishability": 0.38396093249320984,
+    "orientation_change_rms": 5.530821323394775,
+    "direct_logit_change": 15.58092212677002,
+    "protected_columns_unchanged_by_recurrence": true
+   },
+   "initialization": {
+    "embedding": {
+     "rms": 0.1078861802816391,
+     "mean": -0.012944981455802917
+    },
+    "ersa_gates": {
+     "rms": 0.9578061699867249,
+     "mean": -0.6093142032623291
+    },
+    "readout_norm": {
+     "rms": 1.2276486158370972,
+     "mean": 1.2224836349487305
+    }
+   },
+   "seconds": 9.8
+  }
+ ],
  "geometry_fixture": {
   "geometry_zero_code": {
-   "status": "NOT_EXECUTED"
+   "accuracy": {
+    "temporal": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 0.999,
+      "123": 1.0
+     },
+     "mean": 0.9997
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.5088,
+      "7": 0.5244,
+      "123": 0.5029
+     },
+     "mean": 0.512
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.1058,
+      "7": 0.1008,
+      "123": 0.0766
+     },
+     "mean": 0.0944
+    }
+   },
+   "interventions": {
+    "geometry": {
+     "temporal": {
+      "per_seed": {
+       "40001": 1.0,
+       "7": 1.0,
+       "123": 1.0
+      },
+      "mean": 1.0
+     },
+     "geometric": {
+      "per_seed": {
+       "40001": 0.5039,
+       "7": 0.5371,
+       "123": 0.5234
+      },
+      "mean": 0.5215
+     }
+    },
+    "temporal": {
+     "temporal": {
+      "per_seed": {
+       "40001": 0.5176,
+       "7": 0.4883,
+       "123": 0.5059
+      },
+      "mean": 0.5039
+     },
+     "geometric": {
+      "per_seed": {
+       "40001": 0.5039,
+       "7": 0.5371,
+       "123": 0.5234
+      },
+      "mean": 0.5215
+     }
+    }
+   },
+   "synthetic_tower": false,
+   "frozen_unchanged": true
   },
   "geometry_synthetic_code": {
-   "status": "NOT_EXECUTED"
+   "accuracy": {
+    "temporal": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 0.999,
+      "123": 1.0
+     },
+     "mean": 0.9997
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 1.0,
+      "123": 0.999
+     },
+     "mean": 0.9997
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.0948,
+      "7": 0.1018,
+      "123": 0.1028
+     },
+     "mean": 0.0998
+    }
+   },
+   "interventions": {
+    "geometry": {
+     "temporal": {
+      "per_seed": {
+       "40001": 0.5,
+       "7": 0.5039,
+       "123": 0.5
+      },
+      "mean": 0.5013
+     },
+     "geometric": {
+      "per_seed": {
+       "40001": 0.5,
+       "7": 0.5059,
+       "123": 0.5
+      },
+      "mean": 0.502
+     }
+    },
+    "temporal": {
+     "temporal": {
+      "per_seed": {
+       "40001": 1.0,
+       "7": 1.0,
+       "123": 1.0
+      },
+      "mean": 1.0
+     },
+     "geometric": {
+      "per_seed": {
+       "40001": 1.0,
+       "7": 1.0,
+       "123": 1.0
+      },
+      "mean": 1.0
+     }
+    }
+   },
+   "synthetic_tower": true,
+   "frozen_unchanged": true
   }
  },
  "arms": {
   "compat_plain": {
-   "status": "NOT_EXECUTED"
+   "macro": {
+    "per_seed": {
+     "40001": 0.2241,
+     "7": 0.4418,
+     "123": 0.2235
+    },
+    "mean": 0.2965
+   },
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.0391,
+      "7": 0.0469,
+      "123": 0.1016
+     },
+     "mean": 0.0625
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.1885,
+      "7": 0.8779,
+      "123": 0.167
+     },
+     "mean": 0.4111
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.0344,
+      "7": 0.3536,
+      "123": 0.0667
+     },
+     "mean": 0.1516
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.2065,
+      "7": 0.1854,
+      "123": 0.1697
+     },
+     "mean": 0.1872
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.1111,
+      "7": 0.1079,
+      "123": 0.0263
+     },
+     "mean": 0.0818
+    },
+    "register": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 1.0,
+      "123": 1.0
+     },
+     "mean": 1.0
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.0833,
+      "7": 0.125,
+      "123": 0.0417
+     },
+     "mean": 0.0833
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 0.0417,
+      "7": 0.0573,
+      "123": 0.0729
+     },
+     "mean": 0.0573
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 0.1719,
+      "7": 0.9053,
+      "123": 0.1836
+     },
+     "mean": 0.4203
+    }
+   },
+   "cap_activation": {
+    "40001": {
+     "local": {
+      "capped_fraction": 1.0,
+      "median_ratio": 9.435269355773926
+     },
+     "lookup": {
+      "capped_fraction": 1.0,
+      "median_ratio": 15.43975830078125
+     },
+     "chain": {
+      "capped_fraction": 1.0,
+      "median_ratio": 16.566974639892578
+     },
+     "register": {
+      "capped_fraction": 0.875,
+      "median_ratio": 3.017909049987793
+     },
+     "register_lookup": {
+      "capped_fraction": 1.0,
+      "median_ratio": 6.9223833084106445
+     },
+     "delayed": {
+      "capped_fraction": 1.0,
+      "median_ratio": 12.783987045288086
+     },
+     "temporal": {
+      "capped_fraction": 1.0,
+      "median_ratio": 4.380129814147949
+     },
+     "geometric": {
+      "capped_fraction": 1.0,
+      "median_ratio": 4.380002975463867
+     },
+     "register_chain": {
+      "capped_fraction": 1.0,
+      "median_ratio": 6.865249156951904
+     }
+    },
+    "7": {
+     "local": {
+      "capped_fraction": 1.0,
+      "median_ratio": 9.041126251220703
+     },
+     "lookup": {
+      "capped_fraction": 1.0,
+      "median_ratio": 10.848305702209473
+     },
+     "chain": {
+      "capped_fraction": 1.0,
+      "median_ratio": 10.812255859375
+     },
+     "register": {
+      "capped_fraction": 0.625,
+      "median_ratio": 2.138946294784546
+     },
+     "register_lookup": {
+      "capped_fraction": 1.0,
+      "median_ratio": 4.57517147064209
+     },
+     "delayed": {
+      "capped_fraction": 1.0,
+      "median_ratio": 3.964231014251709
+     },
+     "temporal": {
+      "capped_fraction": 1.0,
+      "median_ratio": 13.31088924407959
+     },
+     "geometric": {
+      "capped_fraction": 1.0,
+      "median_ratio": 12.946186065673828
+     },
+     "register_chain": {
+      "capped_fraction": 1.0,
+      "median_ratio": 4.5245466232299805
+     }
+    },
+    "123": {
+     "local": {
+      "capped_fraction": 1.0,
+      "median_ratio": 23.641460418701172
+     },
+     "lookup": {
+      "capped_fraction": 1.0,
+      "median_ratio": 24.379308700561523
+     },
+     "chain": {
+      "capped_fraction": 1.0,
+      "median_ratio": 24.425405502319336
+     },
+     "register": {
+      "capped_fraction": 0.5625,
+      "median_ratio": 1.4729790687561035
+     },
+     "register_lookup": {
+      "capped_fraction": 1.0,
+      "median_ratio": 8.1963529586792
+     },
+     "delayed": {
+      "capped_fraction": 1.0,
+      "median_ratio": 24.72001075744629
+     },
+     "temporal": {
+      "capped_fraction": 1.0,
+      "median_ratio": 4.312998294830322
+     },
+     "geometric": {
+      "capped_fraction": 1.0,
+      "median_ratio": 4.333813190460205
+     },
+     "register_chain": {
+      "capped_fraction": 1.0,
+      "median_ratio": 7.571644306182861
+     }
+    }
+   },
+   "frozen_unchanged": true
   },
   "compat_calibrated": {
-   "status": "NOT_EXECUTED"
+   "macro": {
+    "per_seed": {
+     "40001": 0.3519,
+     "7": 0.622,
+     "123": 0.3353
+    },
+    "mean": 0.4364
+   },
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.0703,
+      "7": 0.1641,
+      "123": 0.2109
+     },
+     "mean": 0.1484
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.376,
+      "7": 0.958,
+      "123": 0.1279
+     },
+     "mean": 0.4873
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.2447,
+      "7": 0.8278,
+      "123": 0.0993
+     },
+     "mean": 0.3906
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.644,
+      "7": 0.9086,
+      "123": 0.9177
+     },
+     "mean": 0.8234
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.0794,
+      "7": 0.0432,
+      "123": 0.0702
+     },
+     "mean": 0.0643
+    },
+    "register": {
+     "per_seed": {
+      "40001": 1.0,
+      "7": 1.0,
+      "123": 1.0
+     },
+     "mean": 1.0
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.0677,
+      "7": 0.0885,
+      "123": 0.0417
+     },
+     "mean": 0.066
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 0.0417,
+      "7": 0.125,
+      "123": 0.1302
+     },
+     "mean": 0.099
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 0.3594,
+      "7": 0.9492,
+      "123": 0.126
+     },
+     "mean": 0.4782
+    }
+   },
+   "cap_activation": {
+    "40001": {
+     "local": {
+      "capped_fraction": 1.0,
+      "median_ratio": 13.41981029510498
+     },
+     "lookup": {
+      "capped_fraction": 1.0,
+      "median_ratio": 15.02601146697998
+     },
+     "chain": {
+      "capped_fraction": 1.0,
+      "median_ratio": 16.53524398803711
+     },
+     "register": {
+      "capped_fraction": 0.3125,
+      "median_ratio": 0.8035905957221985
+     },
+     "register_lookup": {
+      "capped_fraction": 1.0,
+      "median_ratio": 9.760085105895996
+     },
+     "delayed": {
+      "capped_fraction": 1.0,
+      "median_ratio": 9.0757417678833
+     },
+     "temporal": {
+      "capped_fraction": 1.0,
+      "median_ratio": 3.6142280101776123
+     },
+     "geometric": {
+      "capped_fraction": 1.0,
+      "median_ratio": 3.7389352321624756
+     },
+     "register_chain": {
+      "capped_fraction": 1.0,
+      "median_ratio": 9.573502540588379
+     }
+    },
+    "7": {
+     "local": {
+      "capped_fraction": 1.0,
+      "median_ratio": 19.529449462890625
+     },
+     "lookup": {
+      "capped_fraction": 1.0,
+      "median_ratio": 17.695781707763672
+     },
+     "chain": {
+      "capped_fraction": 1.0,
+      "median_ratio": 16.308746337890625
+     },
+     "register": {
+      "capped_fraction": 0.3854166666666667,
+      "median_ratio": 0.6509928703308105
+     },
+     "register_lookup": {
+      "capped_fraction": 1.0,
+      "median_ratio": 6.25881290435791
+     },
+     "delayed": {
+      "capped_fraction": 1.0,
+      "median_ratio": 4.566465377807617
+     },
+     "temporal": {
+      "capped_fraction": 1.0,
+      "median_ratio": 14.149242401123047
+     },
+     "geometric": {
+      "capped_fraction": 1.0,
+      "median_ratio": 14.095023155212402
+     },
+     "register_chain": {
+      "capped_fraction": 1.0,
+      "median_ratio": 6.233944416046143
+     }
+    },
+    "123": {
+     "local": {
+      "capped_fraction": 1.0,
+      "median_ratio": 64.74275207519531
+     },
+     "lookup": {
+      "capped_fraction": 1.0,
+      "median_ratio": 34.846527099609375
+     },
+     "chain": {
+      "capped_fraction": 1.0,
+      "median_ratio": 35.24051284790039
+     },
+     "register": {
+      "capped_fraction": 0.46875,
+      "median_ratio": 0.9557546973228455
+     },
+     "register_lookup": {
+      "capped_fraction": 1.0,
+      "median_ratio": 8.008284568786621
+     },
+     "delayed": {
+      "capped_fraction": 1.0,
+      "median_ratio": 33.084903717041016
+     },
+     "temporal": {
+      "capped_fraction": 1.0,
+      "median_ratio": 7.304535388946533
+     },
+     "geometric": {
+      "capped_fraction": 1.0,
+      "median_ratio": 7.286369800567627
+     },
+     "register_chain": {
+      "capped_fraction": 1.0,
+      "median_ratio": 7.7080078125
+     }
+    }
+   },
+   "frozen_unchanged": true
   },
   "compat_calibrated_random": {
-   "status": "NOT_EXECUTED"
+   "macro": {
+    "per_seed": {
+     "40001": 0.5484
+    },
+    "mean": 0.5484
+   },
+   "accuracy": {
+    "delayed": {
+     "per_seed": {
+      "40001": 0.1094
+     },
+     "mean": 0.1094
+    },
+    "geometric": {
+     "per_seed": {
+      "40001": 0.1143
+     },
+     "mean": 0.1143
+    },
+    "local": {
+     "per_seed": {
+      "40001": 0.9242
+     },
+     "mean": 0.9242
+    },
+    "lookup1": {
+     "per_seed": {
+      "40001": 0.9592
+     },
+     "mean": 0.9592
+    },
+    "lookup2": {
+     "per_seed": {
+      "40001": 0.9206
+     },
+     "mean": 0.9206
+    },
+    "register": {
+     "per_seed": {
+      "40001": 0.2552
+     },
+     "mean": 0.2552
+    },
+    "register_chain": {
+     "per_seed": {
+      "40001": 0.1458
+     },
+     "mean": 0.1458
+    },
+    "register_lookup": {
+     "per_seed": {
+      "40001": 0.1042
+     },
+     "mean": 0.1042
+    },
+    "temporal": {
+     "per_seed": {
+      "40001": 1.0
+     },
+     "mean": 1.0
+    }
+   },
+   "cap_activation": {
+    "40001": {
+     "local": {
+      "capped_fraction": 1.0,
+      "median_ratio": 17.27407455444336
+     },
+     "lookup": {
+      "capped_fraction": 1.0,
+      "median_ratio": 15.961416244506836
+     },
+     "chain": {
+      "capped_fraction": 1.0,
+      "median_ratio": 15.70268726348877
+     },
+     "register": {
+      "capped_fraction": 1.0,
+      "median_ratio": 12.767498016357422
+     },
+     "register_lookup": {
+      "capped_fraction": 1.0,
+      "median_ratio": 17.737409591674805
+     },
+     "delayed": {
+      "capped_fraction": 1.0,
+      "median_ratio": 24.7302303314209
+     },
+     "temporal": {
+      "capped_fraction": 1.0,
+      "median_ratio": 17.547468185424805
+     },
+     "geometric": {
+      "capped_fraction": 1.0,
+      "median_ratio": 17.435701370239258
+     },
+     "register_chain": {
+      "capped_fraction": 1.0,
+      "median_ratio": 17.0853328704834
+     }
+    }
+   },
+   "frozen_unchanged": true
   }
  },
  "random_frozen_macro": {
@@ -28,8 +1341,9 @@
   },
   "mean": 0.5153
  },
- "calibration_gain": null,
- "calibration_random_change": null,
- "correction_supported": null,
- "status": "HOLD"
+ "calibration_gain": 0.1399,
+ "calibration_random_change": 0.0264,
+ "correction_supported": false,
+ "criterion": "predeclared: pretrained gain >= 0.05 and the random calibrated macro within 0.02 (both directions) of the plain random macro of the same seed",
+ "status": "PASS"
 }

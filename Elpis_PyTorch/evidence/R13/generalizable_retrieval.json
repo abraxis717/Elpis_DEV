@@ -2,30 +2,1326 @@
  "schema": "elpis-r13-generalizable-retrieval/1",
  "arms": {
   "retrieval_learned_query": {
-   "status": "NOT_EXECUTED"
+   "familiar": {
+    "local": {
+     "per_seed": {
+      "40001": 0.9405,
+      "7": 0.9022,
+      "123": 0.9849
+     },
+     "mean": 0.9425
+    },
+    "operand1": {
+     "per_seed": {
+      "40001": 0.7857,
+      "7": 0.686,
+      "123": 0.6458
+     },
+     "mean": 0.7058
+    },
+    "operand2": {
+     "per_seed": {
+      "40001": 0.1452,
+      "7": 0.0556,
+      "123": 0.1111
+     },
+     "mean": 0.104
+    }
+   },
+   "soft_minus_hard": {
+    "local": {
+     "per_seed": {
+      "40001": 0.0,
+      "7": 0.0,
+      "123": 0.0
+     },
+     "mean": 0.0
+    },
+    "operand1": {
+     "per_seed": {
+      "40001": -0.0306,
+      "7": -0.0002,
+      "123": -0.1111
+     },
+     "mean": -0.0473
+    },
+    "operand2": {
+     "per_seed": {
+      "40001": 0.0982,
+      "7": 0.0694,
+      "123": 0.0476
+     },
+     "mean": 0.0717
+    }
+   },
+   "variants": {
+    "unseen": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.7111,
+       "7": 0.7872,
+       "123": 0.5455
+      },
+      "mean": 0.6813
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0429,
+       "7": 0.0909,
+       "123": 0.05
+      },
+      "mean": 0.0613
+     }
+    },
+    "unseen_256_pages": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.2596,
+       "7": 0.1279,
+       "123": 0.1064
+      },
+      "mean": 0.1646
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0741,
+       "7": 0.0411,
+       "123": 0.1212
+      },
+      "mean": 0.0788
+     }
+    },
+    "unseen_80_pages": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.2941,
+       "7": 0.3605,
+       "123": 0.3725
+      },
+      "mean": 0.3424
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0526,
+       "7": 0.0541,
+       "123": 0.0172
+      },
+      "mean": 0.0413
+     }
+    },
+    "unseen_distractors": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.3469,
+       "7": 0.3524,
+       "123": 0.2967
+      },
+      "mean": 0.332
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0161,
+       "7": 0.0909,
+       "123": 0.1014
+      },
+      "mean": 0.0695
+     }
+    },
+    "unseen_length4": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.7794,
+       "7": 0.8539,
+       "123": 0.6711
+      },
+      "mean": 0.7681
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.1194,
+       "7": 0.0909,
+       "123": 0.0175
+      },
+      "mean": 0.0759
+     }
+    },
+    "unseen_two_hop_only": {
+     "operand1": {
+      "per_seed": {
+       "40001": null,
+       "7": null,
+       "123": null
+      },
+      "mean": null
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.05,
+       "7": 0.1062,
+       "123": 0.044
+      },
+      "mean": 0.0667
+     }
+    }
+   },
+   "interventions": {
+    "apra": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.0444,
+       "7": 0.0,
+       "123": 0.0426
+      },
+      "mean": 0.029
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0286,
+       "7": 0.0625,
+       "123": 0.0625
+      },
+      "mean": 0.0512
+     }
+    },
+    "harp": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.0444,
+       "7": 0.087,
+       "123": 0.1064
+      },
+      "mean": 0.0793
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0,
+       "7": 0.125,
+       "123": 0.125
+      },
+      "mean": 0.0833
+     }
+    }
+   },
+   "unseen_interventions": {
+    "apra": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.0667,
+       "7": 0.0638,
+       "123": 0.0606
+      },
+      "mean": 0.0637
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0429,
+       "7": 0.0606,
+       "123": 0.0333
+      },
+      "mean": 0.0456
+     }
+    },
+    "harp": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.1111,
+       "7": 0.0319,
+       "123": 0.0505
+      },
+      "mean": 0.0645
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0714,
+       "7": 0.0606,
+       "123": 0.0333
+      },
+      "mean": 0.0551
+     }
+    }
+   },
+   "query_rank": {
+    "40001": {
+     "operand_lookup": {
+      "query": "the learned first query (orient.query)",
+      "queries": 160,
+      "top1": 0.65625,
+      "median_rank": 1,
+      "mean_rank": 1.74375,
+      "mean_candidates": 16.0,
+      "median_margin": 0.006613254547119141
+     }
+    },
+    "7": {
+     "operand_lookup": {
+      "query": "the learned first query (orient.query)",
+      "queries": 158,
+      "top1": 0.4620253164556962,
+      "median_rank": 2,
+      "mean_rank": 2.5632911392405062,
+      "mean_candidates": 16.0,
+      "median_margin": -0.0028770864009857178
+     }
+    },
+    "123": {
+     "operand_lookup": {
+      "query": "the learned first query (orient.query)",
+      "queries": 159,
+      "top1": 0.5974842767295597,
+      "median_rank": 1,
+      "mean_rank": 2.2264150943396226,
+      "mean_candidates": 16.0,
+      "median_margin": 0.0071799904108047485
+     }
+    }
+   },
+   "key_collisions": {
+    "40001": {
+     "familiar": {
+      "identities": 13647,
+      "colliding_share": 0.9781637191772461
+     },
+     "unseen": {
+      "identities": 4631,
+      "colliding_share": 0.7084862589836121
+     }
+    },
+    "7": {
+     "familiar": {
+      "identities": 13647,
+      "colliding_share": 0.9780904054641724
+     },
+     "unseen": {
+      "identities": 4631,
+      "colliding_share": 0.7082703709602356
+     }
+    },
+    "123": {
+     "familiar": {
+      "identities": 13647,
+      "colliding_share": 0.9780171513557434
+     },
+     "unseen": {
+      "identities": 4631,
+      "colliding_share": 0.7091341018676758
+     }
+    }
+   },
+   "frozen_unchanged": true
   },
   "retrieval_operand": {
-   "status": "NOT_EXECUTED"
+   "familiar": {
+    "local": {
+     "per_seed": {
+      "40001": 0.9577,
+      "7": 0.9385,
+      "123": 0.9133
+     },
+     "mean": 0.9365
+    },
+    "operand1": {
+     "per_seed": {
+      "40001": 0.9796,
+      "7": 0.9419,
+      "123": 0.9062
+     },
+     "mean": 0.9426
+    },
+    "operand2": {
+     "per_seed": {
+      "40001": 0.0484,
+      "7": 0.9167,
+      "123": 0.9524
+     },
+     "mean": 0.6392
+    }
+   },
+   "soft_minus_hard": {
+    "local": {
+     "per_seed": {
+      "40001": 0.0,
+      "7": 0.0,
+      "123": 0.001
+     },
+     "mean": 0.0003
+    },
+    "operand1": {
+     "per_seed": {
+      "40001": 0.0001,
+      "7": 0.0,
+      "123": 0.0
+     },
+     "mean": 0.0
+    },
+    "operand2": {
+     "per_seed": {
+      "40001": 0.0,
+      "7": 0.0,
+      "123": 0.0
+     },
+     "mean": 0.0
+    }
+   },
+   "variants": {
+    "unseen": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.9556,
+       "7": 0.883,
+       "123": 0.8788
+      },
+      "mean": 0.9058
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0857,
+       "7": 0.9091,
+       "123": 0.9333
+      },
+      "mean": 0.6427
+     }
+    },
+    "unseen_256_pages": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.9423,
+       "7": 0.6628,
+       "123": 0.7128
+      },
+      "mean": 0.7726
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.1111,
+       "7": 0.589,
+       "123": 0.8485
+      },
+      "mean": 0.5162
+     }
+    },
+    "unseen_80_pages": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.9314,
+       "7": 0.8256,
+       "123": 0.8039
+      },
+      "mean": 0.8536
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0526,
+       "7": 0.7703,
+       "123": 0.8276
+      },
+      "mean": 0.5502
+     }
+    },
+    "unseen_distractors": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.9286,
+       "7": 0.8571,
+       "123": 0.7473
+      },
+      "mean": 0.8443
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0806,
+       "7": 0.8364,
+       "123": 0.9565
+      },
+      "mean": 0.6245
+     }
+    },
+    "unseen_length4": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.9706,
+       "7": 0.8427,
+       "123": 0.9605
+      },
+      "mean": 0.9246
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.1045,
+       "7": 0.6364,
+       "123": 0.9825
+      },
+      "mean": 0.5745
+     }
+    },
+    "unseen_two_hop_only": {
+     "operand1": {
+      "per_seed": {
+       "40001": null,
+       "7": null,
+       "123": null
+      },
+      "mean": null
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0563,
+       "7": 0.9062,
+       "123": 0.9623
+      },
+      "mean": 0.6416
+     }
+    }
+   },
+   "interventions": {
+    "apra": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.1111,
+       "7": 0.0217,
+       "123": 0.1277
+      },
+      "mean": 0.0868
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0571,
+       "7": 0.0312,
+       "123": 0.0938
+      },
+      "mean": 0.0607
+     }
+    },
+    "harp": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.0444,
+       "7": 0.1522,
+       "123": 0.1064
+      },
+      "mean": 0.101
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0,
+       "7": 0.1875,
+       "123": 0.0312
+      },
+      "mean": 0.0729
+     }
+    },
+    "relation:decide.lookup": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.9111,
+       "7": 0.087,
+       "123": 0.1489
+      },
+      "mean": 0.3823
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0286,
+       "7": 0.1562,
+       "123": 0.1875
+      },
+      "mean": 0.1241
+     }
+    },
+    "relation:orient.lookup": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.2667,
+       "7": 0.7609,
+       "123": 0.5745
+      },
+      "mean": 0.534
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.1143,
+       "7": 0.0938,
+       "123": 0.0938
+      },
+      "mean": 0.1006
+     }
+    }
+   },
+   "unseen_interventions": {
+    "apra": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.0556,
+       "7": 0.0426,
+       "123": 0.0808
+      },
+      "mean": 0.0597
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0429,
+       "7": 0.0152,
+       "123": 0.0333
+      },
+      "mean": 0.0305
+     }
+    },
+    "harp": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.0556,
+       "7": 0.0319,
+       "123": 0.0505
+      },
+      "mean": 0.046
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.1,
+       "7": 0.0758,
+       "123": 0.0333
+      },
+      "mean": 0.0697
+     }
+    },
+    "relation:decide.lookup": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.8778,
+       "7": 0.1702,
+       "123": 0.1212
+      },
+      "mean": 0.3897
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0857,
+       "7": 0.1212,
+       "123": 0.15
+      },
+      "mean": 0.119
+     }
+    },
+    "relation:orient.lookup": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.1222,
+       "7": 0.6915,
+       "123": 0.6869
+      },
+      "mean": 0.5002
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.2,
+       "7": 0.1364,
+       "123": 0.1167
+      },
+      "mean": 0.151
+     }
+    }
+   },
+   "query_rank": {
+    "40001": {
+     "operand_lookup": {
+      "query": "the learned first query (orient.query)",
+      "queries": 160,
+      "top1": 0.075,
+      "median_rank": 8,
+      "mean_rank": 8.425,
+      "mean_candidates": 16.0,
+      "median_margin": -0.018986590206623077
+     }
+    },
+    "7": {
+     "operand_lookup": {
+      "query": "the learned first query (orient.query)",
+      "queries": 158,
+      "top1": 0.0379746835443038,
+      "median_rank": 9,
+      "mean_rank": 8.683544303797468,
+      "mean_candidates": 16.0,
+      "median_margin": -0.030120156705379486
+     }
+    },
+    "123": {
+     "operand_lookup": {
+      "query": "the learned first query (orient.query)",
+      "queries": 159,
+      "top1": 0.07547169811320754,
+      "median_rank": 8,
+      "mean_rank": 8.264150943396226,
+      "mean_candidates": 16.0,
+      "median_margin": -0.015420760959386826
+     }
+    }
+   },
+   "key_collisions": {
+    "40001": {
+     "familiar": {
+      "identities": 13647,
+      "colliding_share": 0.9781637191772461
+     },
+     "unseen": {
+      "identities": 4631,
+      "colliding_share": 0.7084862589836121
+     }
+    },
+    "7": {
+     "familiar": {
+      "identities": 13647,
+      "colliding_share": 0.9780904054641724
+     },
+     "unseen": {
+      "identities": 4631,
+      "colliding_share": 0.7082703709602356
+     }
+    },
+    "123": {
+     "familiar": {
+      "identities": 13647,
+      "colliding_share": 0.9780171513557434
+     },
+     "unseen": {
+      "identities": 4631,
+      "colliding_share": 0.7091341018676758
+     }
+    }
+   },
+   "frozen_unchanged": true
   },
   "retrieval_gold_pages": {
-   "status": "NOT_EXECUTED"
+   "familiar": {
+    "local": {
+     "per_seed": {
+      "40001": 0.9466
+     },
+     "mean": 0.9466
+    },
+    "operand1": {
+     "per_seed": {
+      "40001": 1.0
+     },
+     "mean": 1.0
+    },
+    "operand2": {
+     "per_seed": {
+      "40001": 0.8065
+     },
+     "mean": 0.8065
+    }
+   },
+   "soft_minus_hard": {
+    "local": {
+     "per_seed": {
+      "40001": 0.0
+     },
+     "mean": 0.0
+    },
+    "operand1": {
+     "per_seed": {
+      "40001": 0.0
+     },
+     "mean": 0.0
+    },
+    "operand2": {
+     "per_seed": {
+      "40001": 0.0
+     },
+     "mean": 0.0
+    }
+   },
+   "variants": {
+    "unseen": {
+     "operand1": {
+      "per_seed": {
+       "40001": 1.0
+      },
+      "mean": 1.0
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.9571
+      },
+      "mean": 0.9571
+     }
+    },
+    "unseen_256_pages": {
+     "operand1": {
+      "per_seed": {
+       "40001": 1.0
+      },
+      "mean": 1.0
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.9444
+      },
+      "mean": 0.9444
+     }
+    },
+    "unseen_80_pages": {
+     "operand1": {
+      "per_seed": {
+       "40001": 1.0
+      },
+      "mean": 1.0
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.8421
+      },
+      "mean": 0.8421
+     }
+    },
+    "unseen_distractors": {
+     "operand1": {
+      "per_seed": {
+       "40001": 1.0
+      },
+      "mean": 1.0
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.9032
+      },
+      "mean": 0.9032
+     }
+    },
+    "unseen_length4": {
+     "operand1": {
+      "per_seed": {
+       "40001": 1.0
+      },
+      "mean": 1.0
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.8507
+      },
+      "mean": 0.8507
+     }
+    },
+    "unseen_two_hop_only": {
+     "operand1": {
+      "per_seed": {
+       "40001": null
+      },
+      "mean": null
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.9563
+      },
+      "mean": 0.9563
+     }
+    }
+   },
+   "interventions": {
+    "apra": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.0
+      },
+      "mean": 0.0
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0857
+      },
+      "mean": 0.0857
+     }
+    },
+    "harp": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.1111
+      },
+      "mean": 0.1111
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0
+      },
+      "mean": 0.0
+     }
+    }
+   },
+   "unseen_interventions": {
+    "apra": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.0444
+      },
+      "mean": 0.0444
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0714
+      },
+      "mean": 0.0714
+     }
+    },
+    "harp": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.1
+      },
+      "mean": 0.1
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0714
+      },
+      "mean": 0.0714
+     }
+    }
+   },
+   "query_rank": {
+    "40001": {
+     "operand_lookup": {
+      "query": "the learned first query (orient.query)",
+      "queries": 160,
+      "top1": 0.05,
+      "median_rank": 8,
+      "mean_rank": 8.125,
+      "mean_candidates": 16.0,
+      "median_margin": -0.026598332449793816
+     }
+    }
+   },
+   "key_collisions": {
+    "40001": {
+     "familiar": {
+      "identities": 13647,
+      "colliding_share": 0.9781637191772461
+     },
+     "unseen": {
+      "identities": 4631,
+      "colliding_share": 0.7084862589836121
+     }
+    }
+   },
+   "frozen_unchanged": true
   }
  },
- "familiarity_gap": null,
- "harp_drop": null,
- "beyond_cap_change": null,
+ "familiarity_gap": -0.0368,
+ "harp_drop": 0.8598,
+ "beyond_cap_change": -0.1332,
  "gates": {
-  "unseen_one_hop_every_seed": "NOT_EXECUTED",
-  "unseen_two_hop_mean": "NOT_EXECUTED",
-  "familiarity_gap": "NOT_EXECUTED",
-  "distractor_robustness": "NOT_EXECUTED",
-  "causal_harp": "NOT_EXECUTED",
-  "beyond_candidate_cap": "NOT_EXECUTED"
+  "unseen_one_hop_every_seed": "PASS",
+  "unseen_two_hop_mean": "PASS",
+  "familiarity_gap": "PASS",
+  "distractor_robustness": "PASS",
+  "causal_harp": "PASS",
+  "beyond_candidate_cap": "FAIL"
  },
- "failure_mechanism": "R12: page keys are a frozen encoding of page bytes while the learned query is a linear map of h, so each identity is an arbitrary association (memorized, not related); unseen identities have no learned association",
+ "novel_bytes_post_hoc": {
+  "symbols": "#$%&()*+,-./;<>@[]^_`{|}~",
+  "collisions_length_1_2": {
+   "identities": 650,
+   "colliding_share": 0.9230769276618958
+  },
+  "study_unseen_reproduced_exactly": true,
+  "arms": {
+   "retrieval_learned_query": {
+    "novel": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.1284,
+       "7": 0.13,
+       "123": 0.0879
+      },
+      "mean": 0.1154
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.1961,
+       "7": 0.15,
+       "123": 0.2059
+      },
+      "mean": 0.184
+     }
+    },
+    "novel_length1": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.1059,
+       "7": 0.1158,
+       "123": 0.1386
+      },
+      "mean": 0.1201
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.1333,
+       "7": 0.1231,
+       "123": 0.1186
+      },
+      "mean": 0.125
+     }
+    },
+    "interventions_novel": {
+     "apra": {
+      "operand1": {
+       "per_seed": {
+        "40001": 0.0642,
+        "7": 0.07,
+        "123": 0.0659
+       },
+       "mean": 0.0667
+      },
+      "operand2": {
+       "per_seed": {
+        "40001": 0.1176,
+        "7": 0.0833,
+        "123": 0.0441
+       },
+       "mean": 0.0817
+      }
+     },
+     "harp": {
+      "operand1": {
+       "per_seed": {
+        "40001": 0.0734,
+        "7": 0.05,
+        "123": 0.011
+       },
+       "mean": 0.0448
+      },
+      "operand2": {
+       "per_seed": {
+        "40001": 0.0392,
+        "7": 0.1667,
+        "123": 0.0147
+       },
+       "mean": 0.0735
+      }
+     }
+    }
+   },
+   "retrieval_operand": {
+    "novel": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.9541,
+       "7": 0.91,
+       "123": 0.9121
+      },
+      "mean": 0.9254
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0588,
+       "7": 0.6667,
+       "123": 0.7059
+      },
+      "mean": 0.4771
+     }
+    },
+    "novel_length1": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.9059,
+       "7": 0.9053,
+       "123": 0.6634
+      },
+      "mean": 0.8249
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.0267,
+       "7": 0.4769,
+       "123": 0.5593
+      },
+      "mean": 0.3543
+     }
+    },
+    "interventions_novel": {
+     "apra": {
+      "operand1": {
+       "per_seed": {
+        "40001": 0.055,
+        "7": 0.02,
+        "123": 0.044
+       },
+       "mean": 0.0397
+      },
+      "operand2": {
+       "per_seed": {
+        "40001": 0.0392,
+        "7": 0.0,
+        "123": 0.0
+       },
+       "mean": 0.0131
+      }
+     },
+     "harp": {
+      "operand1": {
+       "per_seed": {
+        "40001": 0.0917,
+        "7": 0.08,
+        "123": 0.0659
+       },
+       "mean": 0.0792
+      },
+      "operand2": {
+       "per_seed": {
+        "40001": 0.0392,
+        "7": 0.1667,
+        "123": 0.0735
+       },
+       "mean": 0.0931
+      }
+     },
+     "relation:decide.lookup": {
+      "operand1": {
+       "per_seed": {
+        "40001": 0.8716,
+        "7": 0.3,
+        "123": 0.1868
+       },
+       "mean": 0.4528
+      },
+      "operand2": {
+       "per_seed": {
+        "40001": 0.0588,
+        "7": 0.1333,
+        "123": 0.1324
+       },
+       "mean": 0.1082
+      }
+     },
+     "relation:orient.lookup": {
+      "operand1": {
+       "per_seed": {
+        "40001": 0.2294,
+        "7": 0.76,
+        "123": 0.6703
+       },
+       "mean": 0.5532
+      },
+      "operand2": {
+       "per_seed": {
+        "40001": 0.1569,
+        "7": 0.2,
+        "123": 0.1618
+       },
+       "mean": 0.1729
+      }
+     }
+    }
+   },
+   "retrieval_gold_pages": {
+    "novel": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.9358
+      },
+      "mean": 0.9358
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.4706
+      },
+      "mean": 0.4706
+     }
+    },
+    "novel_length1": {
+     "operand1": {
+      "per_seed": {
+       "40001": 0.9765
+      },
+      "mean": 0.9765
+     },
+     "operand2": {
+      "per_seed": {
+       "40001": 0.68
+      },
+      "mean": 0.68
+     }
+    },
+    "interventions_novel": {
+     "apra": {
+      "operand1": {
+       "per_seed": {
+        "40001": 0.0275
+       },
+       "mean": 0.0275
+      },
+      "operand2": {
+       "per_seed": {
+        "40001": 0.0196
+       },
+       "mean": 0.0196
+      }
+     },
+     "harp": {
+      "operand1": {
+       "per_seed": {
+        "40001": 0.0642
+       },
+       "mean": 0.0642
+      },
+      "operand2": {
+       "per_seed": {
+        "40001": 0.0588
+       },
+       "mean": 0.0588
+      }
+     }
+    }
+   }
+  },
+  "selection": [
+   {
+    "arm": "retrieval_operand",
+    "seed": 40001,
+    "variants": {
+     "unseen": {
+      "queries": 160,
+      "exact_identity_span": 0.4813,
+      "learned_query_source": 0.0,
+      "gold_page_first_lookup": 0.9625,
+      "gold_page_given_exact_span": 1.0,
+      "two_hop_queries": 70,
+      "value_field_source": 0.0,
+      "gold_page_second_lookup": 0.0
+     },
+     "unseen_80_pages": {
+      "queries": 159,
+      "exact_identity_span": 0.5409,
+      "learned_query_source": 0.0,
+      "gold_page_first_lookup": 0.9308,
+      "gold_page_given_exact_span": 1.0,
+      "two_hop_queries": 57,
+      "value_field_source": 0.0,
+      "gold_page_second_lookup": 0.0
+     },
+     "unseen_256_pages": {
+      "queries": 158,
+      "exact_identity_span": 0.6139,
+      "learned_query_source": 0.0,
+      "gold_page_first_lookup": 0.943,
+      "gold_page_given_exact_span": 1.0,
+      "two_hop_queries": 54,
+      "value_field_source": 0.0,
+      "gold_page_second_lookup": 0.0
+     },
+     "novel": {
+      "queries": 160,
+      "exact_identity_span": 0.5062,
+      "learned_query_source": 0.0,
+      "gold_page_first_lookup": 0.9688,
+      "gold_page_given_exact_span": 1.0,
+      "two_hop_queries": 51,
+      "value_field_source": 0.0,
+      "gold_page_second_lookup": 0.0
+     }
+    }
+   },
+   {
+    "arm": "retrieval_operand",
+    "seed": 7,
+    "variants": {
+     "unseen": {
+      "queries": 160,
+      "exact_identity_span": 0.0875,
+      "learned_query_source": 0.0,
+      "gold_page_first_lookup": 0.8938,
+      "gold_page_given_exact_span": 1.0,
+      "two_hop_queries": 66,
+      "value_field_source": 0.9091,
+      "gold_page_second_lookup": 0.9091
+     },
+     "unseen_80_pages": {
+      "queries": 160,
+      "exact_identity_span": 0.0875,
+      "learned_query_source": 0.0,
+      "gold_page_first_lookup": 0.7125,
+      "gold_page_given_exact_span": 1.0,
+      "two_hop_queries": 74,
+      "value_field_source": 0.7162,
+      "gold_page_second_lookup": 0.7162
+     },
+     "unseen_256_pages": {
+      "queries": 159,
+      "exact_identity_span": 0.0818,
+      "learned_query_source": 0.0,
+      "gold_page_first_lookup": 0.5283,
+      "gold_page_given_exact_span": 1.0,
+      "two_hop_queries": 73,
+      "value_field_source": 0.5616,
+      "gold_page_second_lookup": 0.5616
+     },
+     "novel": {
+      "queries": 160,
+      "exact_identity_span": 0.1437,
+      "learned_query_source": 0.0,
+      "gold_page_first_lookup": 0.8812,
+      "gold_page_given_exact_span": 1.0,
+      "two_hop_queries": 60,
+      "value_field_source": 0.6667,
+      "gold_page_second_lookup": 0.6667
+     }
+    }
+   },
+   {
+    "arm": "retrieval_operand",
+    "seed": 123,
+    "variants": {
+     "unseen": {
+      "queries": 159,
+      "exact_identity_span": 0.3396,
+      "learned_query_source": 0.0,
+      "gold_page_first_lookup": 0.9371,
+      "gold_page_given_exact_span": 1.0,
+      "two_hop_queries": 60,
+      "value_field_source": 0.95,
+      "gold_page_second_lookup": 0.9333
+     },
+     "unseen_80_pages": {
+      "queries": 160,
+      "exact_identity_span": 0.3812,
+      "learned_query_source": 0.0,
+      "gold_page_first_lookup": 0.8438,
+      "gold_page_given_exact_span": 1.0,
+      "two_hop_queries": 58,
+      "value_field_source": 0.8621,
+      "gold_page_second_lookup": 0.8103
+     },
+     "unseen_256_pages": {
+      "queries": 160,
+      "exact_identity_span": 0.3375,
+      "learned_query_source": 0.0,
+      "gold_page_first_lookup": 0.775,
+      "gold_page_given_exact_span": 1.0,
+      "two_hop_queries": 66,
+      "value_field_source": 0.8485,
+      "gold_page_second_lookup": 0.8182
+     },
+     "novel": {
+      "queries": 159,
+      "exact_identity_span": 0.3145,
+      "learned_query_source": 0.0,
+      "gold_page_first_lookup": 0.9811,
+      "gold_page_given_exact_span": 1.0,
+      "two_hop_queries": 68,
+      "value_field_source": 0.6471,
+      "gold_page_second_lookup": 0.6471
+     }
+    }
+   }
+  ],
+  "source": "runs/novel_keys.json",
+  "git": {
+   "commit": "5c17c545b314dbf71f41f9ae7df1ff93e4959785",
+   "dirty": true
+  }
+ },
+ "failure_mechanism": "R12's learned query is a linear map of h onto frozen page keys. It still works on new strings of letters seen in training (0.68 one hop) and fails on bytes never seen (0.12; chance 0.06), which is R12's unseen-key failure. The operand lookup builds the query from the operand bytes with the frozen page encoder: on never-seen bytes it reaches 0.93 one hop and 0.48 two hops.",
  "candidate_cap": {
   "origin": "CANDIDATE_CAP = 64 in the conserved carrier read: an intentional fail-closed admission bound of the predecessor, not a coverage limit of the keys",
   "successor": "read_bounded ranks every same-cue candidate exactly up to a configured limit and fails closed above it (tested at 216 candidates)"
  },
- "status": "HOLD"
+ "status": "PARTIAL"
 }

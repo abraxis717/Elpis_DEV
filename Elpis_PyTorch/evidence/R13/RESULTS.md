@@ -58,6 +58,36 @@ feedback byte-free did not learn the write that applying it with the next byte l
 established. The mechanical qualification of byte-free execution is separate (`q13_evolution`) and says nothing
 about learning.
 
+### Temporal credit for publication, retention and recall (R13D)
+
+Recall is read at every position, so recall timing is not learned by any arm; the arms differ in who decides
+what is written and when.
+
+| arm | register | register-then-lookup | delayed | local | H=64 | H=128 |
+|---|---|---|---|---|---|---|
+| saved compact weights, no further training | 0.18 | 0.09 | 0.08 | 0.982 | 0.02 | 0.05 |
+| oracle publication timing | 0.97 | 0.97 | 0.89 | 0.78 | 0.97 | 1.00 |
+| fixed publication rule | 0.30 | 0.08 | 0.06 | 0.75 | 0.07 | 0.07 |
+| random publication | 0.17 | 0.09 | 0.07 | 0.79 | 0.03 | 0.06 |
+| learned publication, counterfactual credit | 0.16 | 0.08 | 0.07 | 0.79 | 0.13 | 0.10 |
+| learned operand retention (selected) | 0.93 | 0.39 | 0.24 | 0.988 | 0.95 | 0.92 |
+
+- With oracle timing the published content supports recall, so the missing part is the timing: neither the
+  R12 weighted publication credit (the saved weights) nor counterfactual credit learned it.
+- Learned retention of byte operands does learn when to keep. It passes register recall, H=64 and H=128
+  retention, the gain over fixed and random publication, causality (neutralizing the register drops recall by
+  0.44 on average) and local regression. Register-then-lookup (0.56, 0.09, 0.52) and delayed recall
+  (0.31, 0.10, 0.31) fail; seed 7 is at chance on both.
+- Removing `state.copy` changes nothing measurable. Removing `state.operand` drops register-then-lookup and
+  delayed to chance and also drops local prediction to 0.11 to 0.23: this arm routes local prediction through
+  the retained operand, and neutralizing the register does the same.
+- Neutralizing the ERSA recurrence at evaluation leaves register recall at 1.00 and raises
+  register-then-lookup and delayed recall on two seeds (to 0.69 and about 0.53). Interference from the
+  recurrent state is a possible reading; it was not tested further and nothing was selected on it.
+- Executed MACs per position are 10 to 20% above the compact configuration (587k to 647k against 526k
+  to 543k).
+- No future information and fixed-size state are checked by `q13_extension` in the final qualification.
+
 ### A training and serving gap in `observe.stimulate`
 
 `observe.stimulate` weights its stimulus by the route probability while decisions are soft (training) and by
@@ -103,12 +133,12 @@ no-recurrence).
 | D temporal credit | local_regression | PASS |
 | D temporal credit | no_future_information | NOT_EXECUTED |
 | D temporal credit | bounded_state | NOT_EXECUTED |
-| E generalizable retrieval | unseen_one_hop_every_seed | NOT_EXECUTED |
-| E generalizable retrieval | unseen_two_hop_mean | NOT_EXECUTED |
-| E generalizable retrieval | familiarity_gap | NOT_EXECUTED |
-| E generalizable retrieval | distractor_robustness | NOT_EXECUTED |
-| E generalizable retrieval | causal_harp | NOT_EXECUTED |
-| E generalizable retrieval | beyond_candidate_cap | NOT_EXECUTED |
+| E generalizable retrieval | unseen_one_hop_every_seed | PASS |
+| E generalizable retrieval | unseen_two_hop_mean | PASS |
+| E generalizable retrieval | familiarity_gap | PASS |
+| E generalizable retrieval | distractor_robustness | PASS |
+| E generalizable retrieval | causal_harp | PASS |
+| E generalizable retrieval | beyond_candidate_cap | FAIL |
 | G compositional reasoning | held_out_composition_mean | NOT_EXECUTED |
 | G compositional reasoning | trained_recall_lookup | NOT_EXECUTED |
 | G compositional reasoning | trained_update | NOT_EXECUTED |
@@ -215,22 +245,73 @@ Probability-weighted accuracy minus serving accuracy (0 means training and servi
 
 | arm | familiar 1-hop | familiar 2-hop | unseen | +distractors | 256 pages | length 4 | unseen 2-hop |
 |---|---|---|---|---|---|---|---|
+| retrieval_learned_query | 0.706 (0.79, 0.69, 0.65) | 0.104 (0.15, 0.06, 0.11) | 0.681 (0.71, 0.79, 0.55) | 0.332 (0.35, 0.35, 0.30) | 0.165 (0.26, 0.13, 0.11) | 0.768 (0.78, 0.85, 0.67) | 0.061 (0.04, 0.09, 0.05) |
+| retrieval_operand | 0.943 (0.98, 0.94, 0.91) | 0.639 (0.05, 0.92, 0.95) | 0.906 (0.96, 0.88, 0.88) | 0.844 (0.93, 0.86, 0.75) | 0.773 (0.94, 0.66, 0.71) | 0.925 (0.97, 0.84, 0.96) | 0.643 (0.09, 0.91, 0.93) |
+| retrieval_gold_pages | 1.000 (1.00) | 0.806 (0.81) | 1.000 (1.00) | 1.000 (1.00) | 1.000 (1.00) | 1.000 (1.00) | 0.957 (0.96) |
+
+R12's learned query is a linear map of h onto frozen page keys. It still works on new strings of letters seen in training (0.68 one hop) and fails on bytes never seen (0.12; chance 0.06), which is R12's unseen-key failure. The operand lookup builds the query from the operand bytes with the frozen page encoder: on never-seen bytes it reaches 0.93 one hop and 0.48 two hops.
+
+Post hoc, not a gate: identities of punctuation bytes that occur in no training input (chance 0.06); study unseen numbers reproduced exactly: True.
+
+| arm | never-seen 1-hop | never-seen 2-hop | single never-seen byte | 1-hop, HARP ablated |
+|---|---|---|---|---|
+| retrieval_learned_query | 0.115 (0.13, 0.13, 0.09) | 0.184 (0.20, 0.15, 0.21) | 0.120 (0.11, 0.12, 0.14) | 0.045 (0.07, 0.05, 0.01) |
+| retrieval_operand | 0.925 (0.95, 0.91, 0.91) | 0.477 (0.06, 0.67, 0.71) | 0.825 (0.91, 0.91, 0.66) | 0.079 (0.09, 0.08, 0.07) |
+| retrieval_gold_pages | 0.936 (0.94) | 0.471 (0.47) | 0.977 (0.98) | 0.064 (0.06) |
+
+Post hoc: which operand the learned lookups query (retrieval_operand):
+
+| seed | variant | exact identity queried | gold page given that | gold page, hop 1 | value field queried, hop 2 | gold page, hop 2 |
+|---|---|---|---|---|---|---|
+| 40001 | unseen | 0.48 | 1.00 | 0.96 | 0.00 | 0.00 |
+| 40001 | unseen_80_pages | 0.54 | 1.00 | 0.93 | 0.00 | 0.00 |
+| 40001 | unseen_256_pages | 0.61 | 1.00 | 0.94 | 0.00 | 0.00 |
+| 40001 | novel | 0.51 | 1.00 | 0.97 | 0.00 | 0.00 |
+| 7 | unseen | 0.09 | 1.00 | 0.89 | 0.91 | 0.91 |
+| 7 | unseen_80_pages | 0.09 | 1.00 | 0.71 | 0.72 | 0.72 |
+| 7 | unseen_256_pages | 0.08 | 1.00 | 0.53 | 0.56 | 0.56 |
+| 7 | novel | 0.14 | 1.00 | 0.88 | 0.67 | 0.67 |
+| 123 | unseen | 0.34 | 1.00 | 0.94 | 0.95 | 0.93 |
+| 123 | unseen_80_pages | 0.38 | 1.00 | 0.84 | 0.86 | 0.81 |
+| 123 | unseen_256_pages | 0.34 | 1.00 | 0.78 | 0.85 | 0.82 |
+| 123 | novel | 0.31 | 1.00 | 0.98 | 0.65 | 0.65 |
 
 ## G: compositions (recall_chain never trained)
 
 | arm | recall_lookup | recall_chain | update | operand2 | local |
 |---|---|---|---|---|---|
 
+Probability-weighted minus serving accuracy in E (local, operand1, operand2) and G (local, recall_lookup, update):
+
+| phase | arm | local | first kind | second kind |
+|---|---|---|---|---|
+| E | retrieval_learned_query | 0.000 (0.00, 0.00, 0.00) | -0.047 (-0.03, -0.00, -0.11) | 0.072 (0.10, 0.07, 0.05) |
+| E | retrieval_operand | 0.000 (0.00, 0.00, 0.00) | 0.000 (0.00, 0.00, 0.00) | 0.000 (0.00, 0.00, 0.00) |
+| E | retrieval_gold_pages | 0.000 (0.00) | 0.000 (0.00) | 0.000 (0.00) |
+
 ## H: frozen faculty compatibility
 
 | condition | seed | h rank | h offset | probe byte | probe letter@64 | oracle interface | direct top p |
 |---|---|---|---|---|---|---|---|
+| random | 40001 | 27.1 | 0.17 | 1.00 | 0.08 | 1.00 | 0.01 |
+| pretrained | 40001 | 5.7 | 0.46 | 1.00 | 1.00 | 0.98 | 0.79 |
+| random | 7 | 28.8 | 0.13 | 1.00 | 0.08 | 1.00 | 0.01 |
+| pretrained | 7 | 5.0 | 0.47 | 1.00 | 1.00 | 1.00 | 0.60 |
+| random | 123 | 30.2 | 0.15 | 1.00 | 0.05 | 1.00 | 0.01 |
+| pretrained | 123 | 4.9 | 0.54 | 1.00 | 1.00 | 1.00 | 0.36 |
 
 | arm | macro | local | one-hop | temporal | geometric |
 |---|---|---|---|---|---|
+| compat_plain | 0.296 (0.22, 0.44, 0.22) | 0.152 (0.03, 0.35, 0.07) | 0.187 (0.21, 0.19, 0.17) | 0.420 (0.17, 0.91, 0.18) | 0.411 (0.19, 0.88, 0.17) |
+| compat_calibrated | 0.436 (0.35, 0.62, 0.34) | 0.391 (0.24, 0.83, 0.10) | 0.823 (0.64, 0.91, 0.92) | 0.478 (0.36, 0.95, 0.13) | 0.487 (0.38, 0.96, 0.13) |
+| compat_calibrated_random | 0.548 (0.55) | 0.924 (0.92) | 0.959 (0.96) | 1.000 (1.00) | 0.114 (0.11) |
+
+Input calibration: pretrained macro +0.140 (criterion at least +0.05); random calibrated minus random plain 0.026 (criterion within 0.02): correction supported = False.
 
 | geometry fixture (random frozen, trained on temporal + geometric) | temporal | geometric | local |
 |---|---|---|---|
+| geometry_zero_code | 1.000 (1.00, 1.00, 1.00) | 0.512 (0.51, 0.52, 0.50) | 0.094 (0.11, 0.10, 0.08) |
+| geometry_synthetic_code (synthetic tower) | 1.000 (1.00, 1.00, 1.00) | 1.000 (1.00, 1.00, 1.00) | 0.100 (0.09, 0.10, 0.10) |
 
 ## I: latency at one thread (microseconds)
 

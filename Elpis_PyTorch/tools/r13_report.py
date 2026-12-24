@@ -589,16 +589,55 @@ def retrieval(runs: Runs, declared: dict) -> dict:
         beyond = min(mean([variant_acc(r, v, 'operand1') - variant_acc(r, 'unseen', 'operand1') for r in op.values()])
                      for v in ('unseen_80_pages', 'unseen_256_pages'))
     verdicts['beyond_candidate_cap'] = gate(beyond, -0.05)
+    novel = novel_keys(arms)
     return {'schema': 'elpis-r13-generalizable-retrieval/1', 'arms': arms, 'familiarity_gap': gap,
             'harp_drop': drop, 'beyond_cap_change': beyond, 'gates': verdicts,
-            'failure_mechanism': 'R12: page keys are a frozen encoding of page bytes while the learned query is a '
-                                 'linear map of h, so each identity is an arbitrary association (memorized, not '
-                                 'related); unseen identities have no learned association',
+            'novel_bytes_post_hoc': novel, 'failure_mechanism': retrieval_mechanism(arms, novel),
             'candidate_cap': {'origin': 'CANDIDATE_CAP = 64 in the conserved carrier read: an intentional fail-'
                                         'closed admission bound of the predecessor, not a coverage limit of the '
                                         'keys', 'successor': 'read_bounded ranks every same-cue candidate exactly '
                               'up to a configured limit and fails closed above it (tested at 216 candidates)'},
             'status': status(list(verdicts.values()))}
+
+
+def novel_keys(arms: dict) -> dict | None:
+    """tools/r13_novel_keys.py: identities of byte values never seen in training (post hoc, not a gate)."""
+    path = RUNS / 'novel_keys.json'
+    if not path.is_file():
+        return None
+    data = load_json(path)
+    by_arm: dict = {}
+    for r in data['runs']:
+        by_arm.setdefault(r['arm'], {})[r['seed']] = r
+    out, reproduced = {}, []
+    for name, seeds in by_arm.items():
+        out[name] = {v: {k: seeds_of(seeds, lambda r, v=v, k=k: r['variants'][v].get(k))
+                         for k in ('operand1', 'operand2')} for v in ('novel', 'novel_length1')}
+        out[name]['interventions_novel'] = {
+            n: {k: seeds_of(seeds, lambda r, n=n, k=k: r['interventions']['novel'][n].get(k))
+                for k in ('operand1', 'operand2')}
+            for n in sorted({n for r in seeds.values() for n in r['interventions']['novel']})}
+        study = arms.get(name, {}).get('variants', {}).get('unseen', {})
+        reproduced += [r['variants']['unseen'][k] == study.get(k, {}).get('per_seed', {}).get(str(s))
+                       for s, r in seeds.items() for k in ('operand1', 'operand2')]
+    return {'symbols': data['symbols'], 'collisions_length_1_2': data['collisions_length_1_2'],
+            'study_unseen_reproduced_exactly': bool(reproduced) and all(reproduced), 'arms': out,
+            'selection': data.get('selection', []),
+            'source': 'runs/novel_keys.json', 'git': data['git']}
+
+
+def retrieval_mechanism(arms: dict, novel: dict | None) -> str:
+    """R12's unseen-key failure, stated from the measurements."""
+    learned = arms.get('retrieval_learned_query', {}).get('variants', {}).get('unseen', {})
+    if novel is None or not learned:
+        return 'not measured'
+    fresh = novel['arms']['retrieval_learned_query']['novel']['operand1']['mean']
+    lookup = novel['arms']['retrieval_operand']['novel']
+    return (f"R12's learned query is a linear map of h onto frozen page keys. It still works on new strings of "
+            f"letters seen in training ({learned['operand1']['mean']:.2f} one hop) and fails on bytes never seen "
+            f"({fresh:.2f}; chance 0.06), which is R12's unseen-key failure. The operand lookup builds the query "
+            f"from the operand bytes with the frozen page encoder: on never-seen bytes it reaches "
+            f"{lookup['operand1']['mean']:.2f} one hop and {lookup['operand2']['mean']:.2f} two hops.")
 
 
 # ------------------------------------------------------------------ R13G
@@ -673,7 +712,7 @@ def compatibility(runs: Runs, declared: dict) -> dict:
     shared = [s for s in random_calibrated if s in random_plain]
     if shared:
         harm = round(mean([macro(random_calibrated[s]) - macro(random_plain[s]) for s in shared]), 4)
-    supported = None if gain is None or harm is None else gain >= 0.05 and harm >= -0.02
+    supported = None if gain is None or harm is None else gain >= 0.05 and abs(harm) <= 0.02
     random_macro = seeds_of(random_plain, macro) if random_plain else None
     geometry = {}
     for label in ('geometry_zero_code', 'geometry_synthetic_code'):
@@ -689,6 +728,8 @@ def compatibility(runs: Runs, declared: dict) -> dict:
             'arms': arms, 'random_frozen_macro': random_macro, 'calibration_gain': gain,
             'calibration_random_change': harm,
             'correction_supported': supported,
+            'criterion': 'predeclared: pretrained gain >= 0.05 and the random calibrated macro within 0.02 '
+                         '(both directions) of the plain random macro of the same seed',
             'status': 'HOLD' if diag is None or gain is None else 'PASS'}
 
 
@@ -921,6 +962,26 @@ def results_markdown(out: dict, evolution: dict) -> str:
     parts += ['## E: identity retrieval', table(
         ['arm', 'familiar 1-hop', 'familiar 2-hop', 'unseen', '+distractors', '256 pages', 'length 4',
          'unseen 2-hop'], rows)]
+    novel = e.get('novel_bytes_post_hoc')
+    if novel:
+        rows = [[name, seed_cells(v['novel']['operand1']), seed_cells(v['novel']['operand2']),
+                 seed_cells(v['novel_length1']['operand1']),
+                 seed_cells(v['interventions_novel'].get('harp', {}).get('operand1'))]
+                for name, v in novel['arms'].items()]
+        parts += [e.get('failure_mechanism', ''),
+                  f"Post hoc, not a gate: identities of punctuation bytes that occur in no training input "
+                  f"(chance 0.06); study unseen numbers reproduced exactly: "
+                  f"{novel['study_unseen_reproduced_exactly']}.",
+                  table(['arm', 'never-seen 1-hop', 'never-seen 2-hop', 'single never-seen byte',
+                         '1-hop, HARP ablated'], rows)]
+        rows = [[x['seed'], variant, fmt(v['exact_identity_span'], 2), fmt(v['gold_page_given_exact_span'], 2),
+                 fmt(v['gold_page_first_lookup'], 2), fmt(v['value_field_source'], 2),
+                 fmt(v['gold_page_second_lookup'], 2)]
+                for x in novel['selection'] for variant, v in x['variants'].items()]
+        if rows:
+            parts += ['Post hoc: which operand the learned lookups query (retrieval_operand):',
+                      table(['seed', 'variant', 'exact identity queried', 'gold page given that', 'gold page, hop 1',
+                             'value field queried, hop 2', 'gold page, hop 2'], rows)]
 
     g = out.get('compositional_relational_reasoning.json', {})
     kinds = ('recall_lookup', 'recall_chain', 'update', 'operand2', 'local')
@@ -948,6 +1009,10 @@ def results_markdown(out: dict, evolution: dict) -> str:
     rows = [[name, seed_cells(arm.get('macro')), *kind_cells(arm, ('local', 'lookup1', 'temporal', 'geometric'))]
             for name, arm in h.get('arms', {}).items() if 'macro' in arm]
     parts.append(table(['arm', 'macro', 'local', 'one-hop', 'temporal', 'geometric'], rows))
+    if h.get('calibration_gain') is not None:
+        parts.append(f"Input calibration: pretrained macro {h['calibration_gain']:+.3f} (criterion at least +0.05); "
+                     f"random calibrated minus random plain {fmt(h.get('calibration_random_change'))} (criterion "
+                     f"within 0.02): correction supported = {h.get('correction_supported')}.")
     rows = [[name + (' (synthetic tower)' if arm.get('synthetic_tower') else ''),
              *[seed_cells(arm['accuracy'].get(k)) for k in ('temporal', 'geometric', 'local')]]
             for name, arm in h.get('geometry_fixture', {}).items() if 'accuracy' in arm]

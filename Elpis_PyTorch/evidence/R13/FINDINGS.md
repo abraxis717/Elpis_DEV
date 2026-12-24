@@ -84,6 +84,46 @@ what is written and when.
   to 543k).
 - No future information and fixed-size state are checked by `q13_extension` in the final qualification.
 
+### Generalizable retrieval (R13E)
+
+Identities are strings of one to three capital letters. "Unseen" means strings absent from training; their
+letters occur in training. The operand lookups (`orient.lookup`, `decide.lookup`) build the query from the
+identity bytes with the frozen page encoder.
+
+- Five of six gates pass. Unseen one-hop is 0.96, 0.88, 0.88 and within 0.04 of familiar identities; with 32
+  extra pages and prefix distractors it is 0.84; removing HARP takes it to 0.05. Unseen two-hop is 0.64 on
+  average, but seed 40001 never learned to query the retrieved value and scores 0.09.
+- Beyond the predecessor's 64-candidate bound the gate fails: 0.85 at 80 extra pages and 0.77 at 256, against
+  0.91. The successor read ranks every same-cue page, and an exact identity query always ranks its own page
+  first. The loss is in the learned choice of what to query: the exact identity is queried on 8 to 61% of
+  queries, otherwise a partial span that wins among few pages and not among many. This is post hoc.
+- R12's unseen-key failure is reproduced on bytes never seen in training (post hoc): the learned query reaches
+  0.68 on new strings of known letters but 0.12 on never-seen bytes (chance 0.06). The operand lookup reaches
+  0.93 one hop on never-seen bytes (0.82 on single bytes) and 0.48 two hops.
+- The frozen page encoder is order-blind within eight-byte groups, so anagrams share a key (98% of familiar
+  identities have one). Libraries never hold two anagrams; content retrieval cannot separate them.
+
+### Frozen faculty compatibility (R13H, diagnostic)
+
+Synthetically pretrained frozen faculties reach macro 0.22, 0.44, 0.22 against 0.52, 0.49, 0.53 for random
+ones.
+
+- The information is not lost: a linear probe reads the register letter from the pretrained orientation at 64
+  bytes (1.00, against 0.05 to 0.08 for random). The pretrained orientation has effective rank about 5 (28 for
+  random), a constant offset three times larger, and a confident direct output (top probability 0.36 to 0.96
+  against 0.007) that integration has to override.
+- Temporal targets: on seeds 40001 and 123 a correction fitted per position reaches only 0.00 to 0.07 through
+  the frozen readout, even at four times the cap, and the gradient reaching the latent is about seven times
+  weaker than on seed 7. No correction was found that expresses those targets at this integration point. Local
+  and lookup targets are expressible (0.94 to 1.00), so their failure lies in what the trained interfaces
+  learn.
+- Fixed input calibration (whitening of `h` and `z`) raises the pretrained macro by 0.14, to 0.44. It does not
+  count as supported: the predeclared check also required the calibrated random arm to stay within 0.02 of the
+  plain one, and it moved by +0.026, in the favourable direction.
+- Geometry: random towers have a zero temporal code, and the geometric task stays at chance (0.51). With a
+  synthetic nonzero code it is learned (1.00) and removing geometry returns it to chance. The R12 geometry gap
+  on random towers is signal availability. The synthetic code is not a pretrained asset.
+
 ### A training and serving gap in `observe.stimulate`
 
 `observe.stimulate` weights its stimulus by the route probability while decisions are soft (training) and by

@@ -1,0 +1,536 @@
+{
+ "schema": "elpis-r13-novel-keys/1",
+ "post_hoc": true,
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "5c17c545b314dbf71f41f9ae7df1ff93e4959785",
+  "dirty": true
+ },
+ "symbols": "#$%&()*+,-./;<>@[]^_`{|}~",
+ "training_input_bytes": 47,
+ "collisions_length_1_2": {
+  "identities": 650,
+  "colliding_share": 0.9230769276618958
+ },
+ "runs": [
+  {
+   "arm": "retrieval_learned_query",
+   "seed": 40001,
+   "weights_sha256": "9a5a8fca2c4b246403b90223222f60a21a3651320a4edc968a16968a54515900",
+   "familiar": {
+    "operand1": 0.7857,
+    "operand2": 0.1452
+   },
+   "variants": {
+    "unseen": {
+     "operand1": 0.7111,
+     "operand2": 0.0429
+    },
+    "novel": {
+     "operand1": 0.1284,
+     "operand2": 0.1961
+    },
+    "novel_length1": {
+     "operand1": 0.1059,
+     "operand2": 0.1333
+    }
+   },
+   "interventions": {
+    "novel": {
+     "harp": {
+      "operand1": 0.0734,
+      "operand2": 0.0392
+     },
+     "apra": {
+      "operand1": 0.0642,
+      "operand2": 0.1176
+     }
+    },
+    "novel_length1": {
+     "harp": {
+      "operand1": 0.1059,
+      "operand2": 0.0933
+     },
+     "apra": {
+      "operand1": 0.1176,
+      "operand2": 0.08
+     }
+    }
+   },
+   "frozen_unchanged": true
+  },
+  {
+   "arm": "retrieval_learned_query",
+   "seed": 7,
+   "weights_sha256": "794d8a7e6e8b3ae048081e74b0b7a16530b23a59366a98c3d179f37b76409e89",
+   "familiar": {
+    "operand1": 0.686,
+    "operand2": 0.0556
+   },
+   "variants": {
+    "unseen": {
+     "operand1": 0.7872,
+     "operand2": 0.0909
+    },
+    "novel": {
+     "operand1": 0.13,
+     "operand2": 0.15
+    },
+    "novel_length1": {
+     "operand1": 0.1158,
+     "operand2": 0.1231
+    }
+   },
+   "interventions": {
+    "novel": {
+     "harp": {
+      "operand1": 0.05,
+      "operand2": 0.1667
+     },
+     "apra": {
+      "operand1": 0.07,
+      "operand2": 0.0833
+     }
+    },
+    "novel_length1": {
+     "harp": {
+      "operand1": 0.0316,
+      "operand2": 0.0308
+     },
+     "apra": {
+      "operand1": 0.0737,
+      "operand2": 0.0769
+     }
+    }
+   },
+   "frozen_unchanged": true
+  },
+  {
+   "arm": "retrieval_learned_query",
+   "seed": 123,
+   "weights_sha256": "eaba2a3116470edff4a19e68fc41d7579c1720a5200b3438dda8393252a15429",
+   "familiar": {
+    "operand1": 0.6458,
+    "operand2": 0.1111
+   },
+   "variants": {
+    "unseen": {
+     "operand1": 0.5455,
+     "operand2": 0.05
+    },
+    "novel": {
+     "operand1": 0.0879,
+     "operand2": 0.2059
+    },
+    "novel_length1": {
+     "operand1": 0.1386,
+     "operand2": 0.1186
+    }
+   },
+   "interventions": {
+    "novel": {
+     "harp": {
+      "operand1": 0.011,
+      "operand2": 0.0147
+     },
+     "apra": {
+      "operand1": 0.0659,
+      "operand2": 0.0441
+     }
+    },
+    "novel_length1": {
+     "harp": {
+      "operand1": 0.0594,
+      "operand2": 0.0508
+     },
+     "apra": {
+      "operand1": 0.0396,
+      "operand2": 0.0169
+     }
+    }
+   },
+   "frozen_unchanged": true
+  },
+  {
+   "arm": "retrieval_operand",
+   "seed": 40001,
+   "weights_sha256": "9a75f6bf334a665bc5d92aa44dcaddea2b2309fb36f748b6ce59737d70136a23",
+   "familiar": {
+    "operand1": 0.9796,
+    "operand2": 0.0484
+   },
+   "variants": {
+    "unseen": {
+     "operand1": 0.9556,
+     "operand2": 0.0857
+    },
+    "novel": {
+     "operand1": 0.9541,
+     "operand2": 0.0588
+    },
+    "novel_length1": {
+     "operand1": 0.9059,
+     "operand2": 0.0267
+    }
+   },
+   "interventions": {
+    "novel": {
+     "harp": {
+      "operand1": 0.0917,
+      "operand2": 0.0392
+     },
+     "apra": {
+      "operand1": 0.055,
+      "operand2": 0.0392
+     },
+     "relation:orient.lookup": {
+      "operand1": 0.2294,
+      "operand2": 0.1569
+     },
+     "relation:decide.lookup": {
+      "operand1": 0.8716,
+      "operand2": 0.0588
+     }
+    },
+    "novel_length1": {
+     "harp": {
+      "operand1": 0.0824,
+      "operand2": 0.0267
+     },
+     "apra": {
+      "operand1": 0.0824,
+      "operand2": 0.0933
+     },
+     "relation:orient.lookup": {
+      "operand1": 0.2,
+      "operand2": 0.0533
+     },
+     "relation:decide.lookup": {
+      "operand1": 0.8471,
+      "operand2": 0.0267
+     }
+    }
+   },
+   "frozen_unchanged": true
+  },
+  {
+   "arm": "retrieval_operand",
+   "seed": 7,
+   "weights_sha256": "12fd6cce5e4b99a0a1bb843a56bb0d447c36998020218b88ff7904506b93b84d",
+   "familiar": {
+    "operand1": 0.9419,
+    "operand2": 0.9167
+   },
+   "variants": {
+    "unseen": {
+     "operand1": 0.883,
+     "operand2": 0.9091
+    },
+    "novel": {
+     "operand1": 0.91,
+     "operand2": 0.6667
+    },
+    "novel_length1": {
+     "operand1": 0.9053,
+     "operand2": 0.4769
+    }
+   },
+   "interventions": {
+    "novel": {
+     "harp": {
+      "operand1": 0.08,
+      "operand2": 0.1667
+     },
+     "apra": {
+      "operand1": 0.02,
+      "operand2": 0.0
+     },
+     "relation:orient.lookup": {
+      "operand1": 0.76,
+      "operand2": 0.2
+     },
+     "relation:decide.lookup": {
+      "operand1": 0.3,
+      "operand2": 0.1333
+     }
+    },
+    "novel_length1": {
+     "harp": {
+      "operand1": 0.0421,
+      "operand2": 0.0308
+     },
+     "apra": {
+      "operand1": 0.0632,
+      "operand2": 0.0308
+     },
+     "relation:orient.lookup": {
+      "operand1": 0.8421,
+      "operand2": 0.0923
+     },
+     "relation:decide.lookup": {
+      "operand1": 0.1368,
+      "operand2": 0.1385
+     }
+    }
+   },
+   "frozen_unchanged": true
+  },
+  {
+   "arm": "retrieval_operand",
+   "seed": 123,
+   "weights_sha256": "8f810aa48f4b03cc49635d68b524c93f266345534b69c76beb369c8f20742dcf",
+   "familiar": {
+    "operand1": 0.9062,
+    "operand2": 0.9524
+   },
+   "variants": {
+    "unseen": {
+     "operand1": 0.8788,
+     "operand2": 0.9333
+    },
+    "novel": {
+     "operand1": 0.9121,
+     "operand2": 0.7059
+    },
+    "novel_length1": {
+     "operand1": 0.6634,
+     "operand2": 0.5593
+    }
+   },
+   "interventions": {
+    "novel": {
+     "harp": {
+      "operand1": 0.0659,
+      "operand2": 0.0735
+     },
+     "apra": {
+      "operand1": 0.044,
+      "operand2": 0.0
+     },
+     "relation:orient.lookup": {
+      "operand1": 0.6703,
+      "operand2": 0.1618
+     },
+     "relation:decide.lookup": {
+      "operand1": 0.1868,
+      "operand2": 0.1324
+     }
+    },
+    "novel_length1": {
+     "harp": {
+      "operand1": 0.0693,
+      "operand2": 0.0339
+     },
+     "apra": {
+      "operand1": 0.0495,
+      "operand2": 0.0339
+     },
+     "relation:orient.lookup": {
+      "operand1": 0.7624,
+      "operand2": 0.1864
+     },
+     "relation:decide.lookup": {
+      "operand1": 0.0693,
+      "operand2": 0.0508
+     }
+    }
+   },
+   "frozen_unchanged": true
+  },
+  {
+   "arm": "retrieval_gold_pages",
+   "seed": 40001,
+   "weights_sha256": "4683ebfbeac657ad8c28d706002ec49f2a42124255338806cbf7f6468df0a988",
+   "familiar": {
+    "operand1": 1.0,
+    "operand2": 0.8065
+   },
+   "variants": {
+    "unseen": {
+     "operand1": 1.0,
+     "operand2": 0.9571
+    },
+    "novel": {
+     "operand1": 0.9358,
+     "operand2": 0.4706
+    },
+    "novel_length1": {
+     "operand1": 0.9765,
+     "operand2": 0.68
+    }
+   },
+   "interventions": {
+    "novel": {
+     "harp": {
+      "operand1": 0.0642,
+      "operand2": 0.0588
+     },
+     "apra": {
+      "operand1": 0.0275,
+      "operand2": 0.0196
+     }
+    },
+    "novel_length1": {
+     "harp": {
+      "operand1": 0.0235,
+      "operand2": 0.0133
+     },
+     "apra": {
+      "operand1": 0.0118,
+      "operand2": 0.0667
+     }
+    }
+   },
+   "frozen_unchanged": true
+  }
+ ],
+ "selection": [
+  {
+   "arm": "retrieval_operand",
+   "seed": 40001,
+   "variants": {
+    "unseen": {
+     "queries": 160,
+     "exact_identity_span": 0.4813,
+     "learned_query_source": 0.0,
+     "gold_page_first_lookup": 0.9625,
+     "gold_page_given_exact_span": 1.0,
+     "two_hop_queries": 70,
+     "value_field_source": 0.0,
+     "gold_page_second_lookup": 0.0
+    },
+    "unseen_80_pages": {
+     "queries": 159,
+     "exact_identity_span": 0.5409,
+     "learned_query_source": 0.0,
+     "gold_page_first_lookup": 0.9308,
+     "gold_page_given_exact_span": 1.0,
+     "two_hop_queries": 57,
+     "value_field_source": 0.0,
+     "gold_page_second_lookup": 0.0
+    },
+    "unseen_256_pages": {
+     "queries": 158,
+     "exact_identity_span": 0.6139,
+     "learned_query_source": 0.0,
+     "gold_page_first_lookup": 0.943,
+     "gold_page_given_exact_span": 1.0,
+     "two_hop_queries": 54,
+     "value_field_source": 0.0,
+     "gold_page_second_lookup": 0.0
+    },
+    "novel": {
+     "queries": 160,
+     "exact_identity_span": 0.5062,
+     "learned_query_source": 0.0,
+     "gold_page_first_lookup": 0.9688,
+     "gold_page_given_exact_span": 1.0,
+     "two_hop_queries": 51,
+     "value_field_source": 0.0,
+     "gold_page_second_lookup": 0.0
+    }
+   }
+  },
+  {
+   "arm": "retrieval_operand",
+   "seed": 7,
+   "variants": {
+    "unseen": {
+     "queries": 160,
+     "exact_identity_span": 0.0875,
+     "learned_query_source": 0.0,
+     "gold_page_first_lookup": 0.8938,
+     "gold_page_given_exact_span": 1.0,
+     "two_hop_queries": 66,
+     "value_field_source": 0.9091,
+     "gold_page_second_lookup": 0.9091
+    },
+    "unseen_80_pages": {
+     "queries": 160,
+     "exact_identity_span": 0.0875,
+     "learned_query_source": 0.0,
+     "gold_page_first_lookup": 0.7125,
+     "gold_page_given_exact_span": 1.0,
+     "two_hop_queries": 74,
+     "value_field_source": 0.7162,
+     "gold_page_second_lookup": 0.7162
+    },
+    "unseen_256_pages": {
+     "queries": 159,
+     "exact_identity_span": 0.0818,
+     "learned_query_source": 0.0,
+     "gold_page_first_lookup": 0.5283,
+     "gold_page_given_exact_span": 1.0,
+     "two_hop_queries": 73,
+     "value_field_source": 0.5616,
+     "gold_page_second_lookup": 0.5616
+    },
+    "novel": {
+     "queries": 160,
+     "exact_identity_span": 0.1437,
+     "learned_query_source": 0.0,
+     "gold_page_first_lookup": 0.8812,
+     "gold_page_given_exact_span": 1.0,
+     "two_hop_queries": 60,
+     "value_field_source": 0.6667,
+     "gold_page_second_lookup": 0.6667
+    }
+   }
+  },
+  {
+   "arm": "retrieval_operand",
+   "seed": 123,
+   "variants": {
+    "unseen": {
+     "queries": 159,
+     "exact_identity_span": 0.3396,
+     "learned_query_source": 0.0,
+     "gold_page_first_lookup": 0.9371,
+     "gold_page_given_exact_span": 1.0,
+     "two_hop_queries": 60,
+     "value_field_source": 0.95,
+     "gold_page_second_lookup": 0.9333
+    },
+    "unseen_80_pages": {
+     "queries": 160,
+     "exact_identity_span": 0.3812,
+     "learned_query_source": 0.0,
+     "gold_page_first_lookup": 0.8438,
+     "gold_page_given_exact_span": 1.0,
+     "two_hop_queries": 58,
+     "value_field_source": 0.8621,
+     "gold_page_second_lookup": 0.8103
+    },
+    "unseen_256_pages": {
+     "queries": 160,
+     "exact_identity_span": 0.3375,
+     "learned_query_source": 0.0,
+     "gold_page_first_lookup": 0.775,
+     "gold_page_given_exact_span": 1.0,
+     "two_hop_queries": 66,
+     "value_field_source": 0.8485,
+     "gold_page_second_lookup": 0.8182
+    },
+    "novel": {
+     "queries": 159,
+     "exact_identity_span": 0.3145,
+     "learned_query_source": 0.0,
+     "gold_page_first_lookup": 0.9811,
+     "gold_page_given_exact_span": 1.0,
+     "two_hop_queries": 68,
+     "value_field_source": 0.6471,
+     "gold_page_second_lookup": 0.6471
+    }
+   }
+  }
+ ]
+}
