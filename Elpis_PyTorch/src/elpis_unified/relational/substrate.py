@@ -62,8 +62,8 @@ class Interface(nn.Sequential):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         mean = getattr(self, 'calibration_mean', None)
-        if mean is not None:
-            x = (x - mean) @ self.calibration_matrix
+        if mean is not None:                 # linear, so exact batching computes it item by item
+            x = F.linear(x - mean, self.calibration_matrix)          # the matrix is symmetric
         return super().forward(x)
 
 

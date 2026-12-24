@@ -158,3 +158,63 @@ then freezes it (`relational/pretrain.py`). Those weights stay local.
 bit for bit (`q12_swarm`), because every matrix product is computed as a batched
 product per item, for one drone as for many. The R11 runtime and policies are
 unchanged.
+
+# R13: relational state evolution
+
+Everything R13 adds is behind `RelationalConfig.extension` (an `ExtensionConfig`,
+`relational/extension.py`). Without it the substrate is R12's: same serialization,
+parameters, arithmetic and training weights bit for bit (`q13_extension`).
+Measured status: `evidence/R13/RESULTS.md`.
+
+## Extension relationships
+
+Declared like the R12 ones in `extension.SPECS`; the event topology with its OODA
+classification is `evidence/R13/RELATIONAL_EVENT_TOPOLOGY.json`.
+
+| Relationship | What it does |
+|---|---|
+| `orient.stimulate` | gated feedback of the orientation into the next recurrent input (capped as R12's `observe.stimulate`) |
+| `orient.evolve` | applies the pending stimulation as a byte-free latent-input transition of the frozen recurrence, at most once per position |
+| `orient.lookup`, `decide.lookup` | choose which operand to look up: the R12 learned query, a window span, the register operand, or (second hop) the retrieved value field |
+| `orient.retain`, `observe.retain` | keep a window operand or a retrieved value in the operand register |
+| `state.operand`, `state.copy` | interpret the retained operand, or copy a single-byte one into the decision latent |
+
+An operand lookup is exact: the query page (namespace and operand) is encoded by
+the frozen HARP page encoder, and the query is that key lifted through the
+pseudo-inverse of the frozen query projection, so the unchanged read finds the
+page with the same key bytes, for identities never seen in training. Operand
+pages use a zero-padded key and value schema (`fixtures13`). Identities that are
+anagrams within one 8-byte group share a key under the untrained encoder.
+Evidence stimulation (`observe.stimulate`) is defined for the learned query only
+and is rejected together with operand lookups.
+
+## Internal state evolution
+
+A transition is the frozen ERSA block applied to a latent payload: the protected
+columns are untouched, the position does not advance, and no byte is ingested.
+`RelationalSession.evolve()` (and the swarm's `evolve`) runs it between
+commitments; if nobody calls it, it runs just before the next byte, giving the
+same state bit for bit. A transition whose context revision, address epoch or
+weight generation changed is dropped. `evolve(reflect=True)` additionally runs one
+relational pass from the evolved orientation (retrieval, refinement, publication)
+without a ticket or commit; reflection rounds are not trained. `reset_active()`
+now discards the register and any pending stimulation (R12 kept them).
+
+## Credit, calibration, bounded read
+
+- `TrainSpec.credit='counterfactual'`: the register is recomputed with the
+  publication at sampled positions forced on and off; the difference in later
+  losses supervises the gate and the published value. Future targets are used in
+  training only.
+- `TrainSpec.calibration=('h', 'z')`: a fixed whitening of the orientation inputs
+  of the interfaces, computed from the frozen faculties over unlabeled bytes of
+  the training input distribution. Not learned, not a faculty change.
+- `carrier.read_bounded`: ranks every same-cue candidate exactly up to a
+  configured limit (64 in the incumbent `read`), and fails closed above it.
+
+## Specialized execution
+
+`RelationalSession(specialized=True)`, and the swarm unless `graph='eager'`, run
+the relational kernels as TorchScript traces taken inside the per-item exact mode:
+the same operators without the mode's Python dispatch, bit-identical to eager and
+to each drone alone. Traces are rebuilt when the weight generation advances.

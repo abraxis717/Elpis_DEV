@@ -112,6 +112,12 @@ def lookups(suite, torch):
         suite.check(total > 0 and hit == total,
                     f'the gold operand selects the gold page for every {"unseen" if unseen else "familiar"} identity',
                     hit=hit, total=total, minimum_margin=round(margin, 5))
+    bounded = opn.OperandEncoder(t, b'CTXT:ns0', limit=8)
+    operands = torch.randint(65, 91, (40, 3), dtype=torch.uint8, generator=torch.Generator().manual_seed(3))
+    one_by_one = torch.cat([bounded.queries(o[None]) for o in operands])
+    suite.check(len(bounded.cache) <= 8 and torch.equal(one_by_one, torch.cat([encoder.queries(o[None])
+                                                                              for o in operands])),
+                'the operand query cache is bounded and eviction changes no query', entries=len(bounded.cache))
 
 
 def causality(suite, torch):
@@ -171,7 +177,7 @@ def training(suite, torch):
                     f'{name}: finite training with every frozen parameter and buffer unchanged')
         trainer.close()
     suite.metric('frozen_conservation', conservation)
-    for name in ('retention', 'internal'):
+    for name in ('retention', 'internal', 'counterfactual'):
         build, spec = arms[name]
         full = tower(torch, **build)
         a = FrozenTrainer(full, TrainSpec(steps=32, **spec))
@@ -252,6 +258,126 @@ def serving(suite, torch):
     suite.metric('serving_vs_training_largest_difference', worst)
 
 
+def specialization(suite, torch):
+    """Traced kernels, eager kernels and each row alone agree bit for bit, for every batch size."""
+    from elpis_unified.relational import calibration, fixtures13
+    from elpis_unified.relational.kernels import RelationalKernels
+    from elpis_unified.relational.session import RelationalSession
+    cases = {
+        'r12 with stimulation': tower(torch, None, extra=('observe.stimulate',), noise=0.3),
+        'lookups': tower(torch, ALL, noise=0.3),
+        'stimulation and internal transitions': tower(torch, STIMULATING + ('orient.evolve',),
+                                                      extra=('observe.stimulate',), noise=0.3, head_seed=9),
+    }
+    calibrated = tower(torch, ALL, noise=0.3, head_seed=5)
+    calibration.calibrate(calibrated)
+    cases['calibrated'] = calibrated
+
+    def inputs(t, n, g):
+        cfg = t.relational.config
+        ext = cfg.extension
+        r = lambda *shape: torch.randn(*shape, generator=g)        # noqa: E731
+        hs = [r(1, 128) for _ in range(n)]
+        orient = hs if ext is None else [(h, r(1, 128 * ext.window),
+                                          torch.rand(1, len(ext.spans()), generator=g) > 0.3) for h in hs]
+        hop = [(r(1, 128), r(1, 128).tanh(), r(1, 128)) for _ in range(n)]
+        holds = ext is not None and {'state.operand', 'state.copy'} & set(ext.relationships)
+        act = []
+        for _ in range(n):
+            item = [r(1, 128), r(1, 64), r(1, 64), r(1, 128), r(1, 2), r(1, 64)]
+            act.append(tuple(item + ([r(1, 128), torch.rand(1, 1, generator=g).round(), r(1, 128)] if holds else [])))
+        out = {'orient': orient, 'hop': hop, 'act': act}
+        if ext is not None and ext.enabled('orient.evolve'):
+            out['latent'] = [(r(1, 4, 32, 32) * 0.1, r(1, 3, 128), r(1, 128) * 0.05) for _ in range(n)]
+        return out
+
+    def equal(a, b):
+        if isinstance(a, dict):
+            return a.keys() == b.keys() and all(equal(a[k], b[k]) for k in a)
+        if isinstance(a, tuple):
+            return len(a) == len(b) and all(equal(x, y) for x, y in zip(a, b))
+        return a == b if a is None or isinstance(a, bool) else torch.equal(a, b)
+
+    for name, t in cases.items():
+        sealed(t)
+        eager, traced = RelationalKernels(t), RelationalKernels(t, graph='traced')
+        differing = []
+        for n in (1, 2, 3, 17, 1):
+            for kind, items in inputs(t, n, torch.Generator().manual_seed(100 + n)).items():
+                a, b = getattr(eager, kind)(items), getattr(traced, kind)(items)
+                alone = [getattr(eager, kind)([x])[0] for x in items]
+                if not all(equal(x, y) and equal(x, z) for x, y, z in zip(a, b, alone)):
+                    differing.append((kind, n))
+        suite.check(not differing, f'{name}: traced kernels equal eager ones, and a batch equals each row alone',
+                    differing=differing[:6])
+    t = sealed(tower(torch, ALL, noise=0.3, head_seed=11))
+    ep = fixtures13.recall_lookup(8, rows=2, length=24)
+    runs = []
+    for specialized in (False, True):
+        s = RelationalSession(t, specialized=specialized)
+        s.admit_initial(ep.pages[0], ep.x[0, :1].to(torch.uint8))
+        out = []
+        for i in range(20):
+            ticket, logits, _ = s.prepare_relational()
+            out.append(logits.clone())
+            s.commit(ticket, ep.x[0, i + 1:i + 2].reshape(1, 1))
+        runs.append((torch.cat(out), s._s.cells[0].clone(), s.register.value.clone()))
+        s.retire()
+    suite.check(all(torch.equal(a, b) for a, b in zip(*runs)),
+                'a specialized session (traced kernels) equals the eager session bit for bit')
+
+
+def permutation_and_horizon(suite, torch):
+    """Results do not depend on the order or composition of the drones, and specialized, eager and swarm
+    execution agree over a long trajectory with internal transitions."""
+    from elpis_unified.relational import fixtures13
+    from elpis_unified.relational.session import RelationalSession
+    from elpis_unified.relational.swarm import RelationalSwarmRuntime
+    t = sealed(tower(torch, STIMULATING + ('orient.evolve',), extra=('observe.stimulate',), noise=0.3, head_seed=13))
+    ep = fixtures13.mixed(21, rows=8, length=48)
+
+    def swarm_run(order, steps):
+        runtime = RelationalSwarmRuntime(t)
+        ids = runtime.create_many([dict(pages=ep.pages[r], prefix=ep.x[r, :1].to(torch.uint8)) for r in order])
+        out = {r: [] for r in order}
+        for i in range(steps):
+            requests = [runtime.act(d, 'relational', byte=int(ep.x[r, i + 1])) for r, d in zip(order, ids)]
+            runtime.run(requests)
+            for r, q in zip(order, requests):
+                out[r].append(q.result()[1])
+        states = {r: runtime.drones[d].session._s.cells[0].clone() for r, d in zip(order, ids)}
+        runtime.close()
+        return out, states
+
+    base_out, base_states = swarm_run(list(range(8)), 16)
+    for label, order in (('a permutation', [5, 2, 7, 0, 3, 6, 1, 4]), ('a subset', [6, 1, 3])):
+        out, states = swarm_run(order, 16)
+        same = all(torch.equal(torch.cat(out[r]), torch.cat(base_out[r])) and torch.equal(states[r], base_states[r])
+                   for r in order)
+        suite.check(same, f'{label} of the drones leaves every trajectory bit-identical')
+    steps = 512
+    xs = torch.randint(48, 123, (1, steps + 1), generator=torch.Generator().manual_seed(5))
+    runs = []
+    for specialized in (False, True):
+        s = RelationalSession(t, specialized=specialized)
+        s.admit_initial(ep.pages[0], xs[0, :1].to(torch.uint8))
+        out = []
+        for i in range(steps):
+            ticket, logits, _ = s.prepare_relational()
+            out.append(logits.clone())
+            if i % 3 == 0:
+                s.evolve()
+            s.commit(ticket, xs[0, i + 1:i + 2].reshape(1, 1))
+        runs.append((torch.cat(out), s._s.cells[0].clone(), s.register.value.clone(),
+                     s.relational_counters.get('internal_transitions', 0)))
+        s.retire()
+    suite.check(all(torch.equal(a, b) if torch.is_tensor(a) else a == b for a, b in zip(*runs))
+                and bool(torch.isfinite(runs[0][1]).all()),
+                f'{steps} positions with internal transitions: specialized equals eager bit for bit, state finite',
+                transitions=runs[0][3])
+    suite.metric('long_horizon_positions', steps)
+
+
 def controls(suite, torch):
     from elpis_unified.relational import fixtures13
     from elpis_unified.relational.session import RelationalSession
@@ -315,7 +441,8 @@ def main() -> int:
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     suite = Suite('q13_extension', 'R13', seed=40001)
-    for part in (parity, lookups, causality, training, serving, controls, bounded_read):
+    for part in (parity, lookups, causality, training, serving, specialization, permutation_and_horizon,
+                 controls, bounded_read):
         part(suite, torch)
     return suite.finish()
 

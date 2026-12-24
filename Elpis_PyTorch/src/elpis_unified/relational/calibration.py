@@ -26,6 +26,7 @@ def statistics(values: torch.Tensor, floor: float) -> tuple:
     eigenvalues = eigenvalues.clamp(min=0)
     scale = (eigenvalues + floor * eigenvalues.mean()).rsqrt()
     matrix = (vectors * scale) @ vectors.T
+    matrix = (matrix + matrix.T) / 2                              # exactly symmetric
     return mean.to(values.dtype), matrix.to(values.dtype)
 
 

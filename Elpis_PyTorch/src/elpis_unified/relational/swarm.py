@@ -72,7 +72,8 @@ class RelationalSwarmRuntime(SwarmRuntime):
     def __init__(self, tower, config: RuntimeConfig | None = None):
         need(tower.relational is not None, 'the tower has no relational substrate')
         super().__init__(tower, config)
-        self.relational_kernels = RelationalKernels(tower, exact=self.config.exact)
+        self.relational_kernels = RelationalKernels(tower, exact=self.config.exact,
+                                                    graph='eager' if self.config.graph == 'eager' else 'traced')
 
     # ------------------------------------------------------------- requests
     def deliberate(self, drone_id: int, *, deadline_us=None):

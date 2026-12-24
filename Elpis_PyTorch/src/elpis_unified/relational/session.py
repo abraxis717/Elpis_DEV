@@ -41,11 +41,12 @@ class _RelationalBackbone(_BackboneView):
         self.geometry_readout = None
         self.pending_stimulus = None
         self.pending_latent = None               # payload of an internal transition not yet run
+        self.kernels = None                      # the session's, for a transition applied at a commit
 
     def encode(self, x, state):
         if self.pending_latent is not None:      # the internal transition precedes whatever comes next
             payload, self.pending_latent = self.pending_latent, None
-            self.kernels.apply_latent(state, payload)
+            (self.kernels or RelationalKernels(self.tower, exact=True)).apply_latent(state, payload)
         if self.pending_signal is not None:
             signal, self.pending_signal = self.pending_signal, None
             self.tower.condition(state, torch.full((state.batch,), signal))
@@ -116,7 +117,6 @@ class RelationalPass:
     def _relational_init(self, publish_temporal: bool) -> None:
         self.publish_temporal = publish_temporal
         self.register = Register(self.model.relational.config.register_width, self.model.device)
-        self.encoder = None                      # extension: operand queries (shared by a runtime)
         self.signal = None                       # the last consumed publication
         self.latent_position = None              # the position whose internal transition is pending or done
         self.latent_tags = None                  # the revisions the pending transition was built from
@@ -222,9 +222,7 @@ class RelationalPass:
 
     # ------------------------------------------------------------- the extended pass
     def _operand_encoder(self):
-        if self.encoder is None:
-            self.encoder = opn.OperandEncoder(self.model, self.model.relational.config.namespace.encode())
-        return self.encoder
+        return opn.shared_encoder(self.model, self.model.relational.config.namespace.encode())
 
     def _window(self, ext):
         """``(window embeddings [1, 128 * window], window operands [S, 16], valid [1, S])``."""
@@ -478,7 +476,8 @@ class RelationalSession(RelationalPass, TowerSession):
         need(tower.relational is not None, 'the tower has no relational substrate')
         TowerSession.__init__(self, tower, 1, profile, temporal=temporal, specialized=specialized)
         self.core = RelationalCore(tower, specialized)
-        self.kernels = RelationalKernels(tower, exact=True)        # the arithmetic batched drones share
+        # the arithmetic batched drones share; ``specialized`` also traces it (bit-identical)
+        self.kernels = RelationalKernels(tower, exact=True, graph='traced' if specialized else 'eager')
         self.core.backbone.kernels = self.kernels
         self._relational_init(publish_temporal)
 

@@ -6,25 +6,29 @@ projection, so the unchanged read ranks candidates by their similarity to it. No
 """
 from __future__ import annotations
 
+import collections
+
 import torch
 
 from . import faculties as ops
 from .extension import KEY_FIELD, VALUE_FIELD
 
 KEY_WIDTH = KEY_FIELD[1] - KEY_FIELD[0]
+CACHE_LIMIT = 4096          # operand queries cached per tower
 VALUE_WIDTH = VALUE_FIELD[1] - VALUE_FIELD[0]
 
 
 class OperandEncoder:
     """Queries of operands for one tower, cached by operand bytes (the encoder is frozen)."""
 
-    def __init__(self, tower, namespace: bytes):
+    def __init__(self, tower, namespace: bytes, limit: int = CACHE_LIMIT):
         self.tower = tower
         self.namespace = torch.tensor(list(namespace), dtype=torch.uint8)
         weight = tower.harp.query_proj.weight.detach().double()
         self.lift = torch.linalg.pinv(weight).float()                   # 128 x 32
         self.generation = tower.authority.generation
-        self.cache: dict = {}
+        self.limit = limit
+        self.cache: collections.OrderedDict = collections.OrderedDict()   # least recently used first
 
     def pages(self, operands: torch.Tensor) -> torch.Tensor:
         """Query pages of ``operands`` ``[N, KEY_WIDTH]`` uint8 (zero padded)."""
@@ -40,14 +44,29 @@ class OperandEncoder:
             operands = torch.cat((operands, torch.zeros(len(operands), KEY_WIDTH - operands.shape[1],
                                                         dtype=torch.uint8)), 1)
         unique, inverse = torch.unique(operands, dim=0, return_inverse=True)
-        missing = [i for i, row in enumerate(unique) if row.numpy().tobytes() not in self.cache]
+        names = [row.numpy().tobytes() for row in unique]
+        found = {name: self.cache[name] for name in names if name in self.cache}
+        missing = [i for i, name in enumerate(names) if name not in found]
         if missing:
             keys = ops.page_keys(self.tower, self.pages(unique[missing]))
             lifted = keys @ self.lift.T
             for i, u in zip(missing, lifted):
-                self.cache[unique[i].numpy().tobytes()] = u
-        table = torch.stack([self.cache[row.numpy().tobytes()] for row in unique])
-        return table[inverse]
+                found[names[i]] = u.clone()
+        for name in names:
+            self.cache[name] = found[name]
+            self.cache.move_to_end(name)
+        while len(self.cache) > self.limit:
+            self.cache.popitem(last=False)
+        return torch.stack([found[name] for name in names])[inverse]
+
+
+def shared_encoder(tower, namespace: bytes) -> 'OperandEncoder':
+    """One encoder (and bounded cache) per tower and weight generation, shared by its drones."""
+    encoder = tower.__dict__.get('_operand_encoder')
+    if encoder is None or encoder.generation != tower.authority.generation \
+            or bytes(encoder.namespace.tolist()) != namespace:
+        encoder = tower.__dict__['_operand_encoder'] = OperandEncoder(tower, namespace)
+    return encoder
 
 
 def window_spans(x: torch.Tensor, spans: list) -> tuple:
