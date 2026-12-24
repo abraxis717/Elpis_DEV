@@ -98,6 +98,10 @@ class TowerConfig:
         if out["relational"] is not None:
             out["relational"]["sparse"] = list(out["relational"]["sparse"])
             out["relational"]["relationships"] = list(out["relational"]["relationships"])
+            extension = out["relational"].pop("extension")
+            if extension is not None:                    # R12 configurations serialize unchanged
+                extension["relationships"] = list(extension["relationships"])
+                out["relational"]["extension"] = extension
         return out
 
     @classmethod

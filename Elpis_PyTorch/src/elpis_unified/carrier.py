@@ -22,7 +22,7 @@ import hashlib
 
 import torch
 
-from ooda_dev.carrier import CarrierError, ResidentCarrier
+from ooda_dev.carrier import KEY_BYTES, PAGE, CarrierError, ResidentCarrier
 
 
 def harp_digest(harp) -> str:
@@ -51,6 +51,47 @@ class CorrectedCarrier(ResidentCarrier):
         self.seals += 1
         self.context_revision += 1
         return len(self.order)
+
+    # ------------------------------------------------------------- bounded successor read
+    def check_read(self, harp, prefix, pooled, generation, requested, cursor, authority) -> None:
+        """The incumbent read's authority and geometry checks."""
+        if requested is not True:
+            raise CarrierError('unrequested Observe')
+        if self.pages is None:
+            raise CarrierError('no resident context')
+        if generation != self.generation:
+            raise CarrierError('stale generation')
+        if authority is not None and authority.generation != self._authority_generation:
+            raise CarrierError('carrier stale: weight generation advanced; re-admit')
+        self._spot_check(harp)
+        if harp.training:
+            raise CarrierError('eval only')
+        if prefix.shape != (KEY_BYTES,) or prefix.dtype != torch.uint8 or pooled.shape != (1, 128) \
+                or not KEY_BYTES <= cursor < PAGE:
+            raise ValueError('request geometry')
+
+    def cue_candidates(self, cue: int) -> torch.Tensor:
+        """Page ids of ``cue``: the sorted directory's range, then pending matches in page order."""
+        value = torch.tensor(cue, dtype=torch.int64)
+        base = self.order[int(torch.searchsorted(self.cues, value)):int(torch.searchsorted(self.cues, value,
+                                                                                          right=True))]
+        matches = [self._pending_pages[i] for i, c in enumerate(self._pending_cues) if c == cue]
+        return torch.cat((base, torch.tensor(matches, dtype=torch.long))) if matches else base
+
+    @torch.no_grad()
+    def read_bounded(self, harp, prefix, pooled, *, generation, requested, cursor=24, authority=None,
+                     limit: int):
+        """``read`` with a configured candidate bound instead of 64: the same checks, the same exact ranking of
+        every candidate (first maximum in candidate order), failing closed above ``limit``."""
+        self.check_read(harp, prefix, pooled, generation, requested, cursor, authority)
+        cand = self.cue_candidates(int(self.cue(prefix)))
+        if not 0 < len(cand) <= limit:
+            raise LookupError('candidate bound')
+        q = harp.project_query(pooled)
+        sel = int(cand[(self.keys[cand] @ q[0]).argmax()])
+        code = self.codes[self.pages[sel, cursor].long()][None]
+        self.reads += 1
+        return sel, code.clone()
 
     # ------------------------------------------------------------- persistence
     COUNTERS = ('publications', 'reads', 'context_revision', 'address_epoch', 'appends', 'seals', 'evictions')

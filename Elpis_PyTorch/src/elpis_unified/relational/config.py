@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .contracts import RELATIONSHIPS
+from .extension import ExtensionConfig
 
 SUBSTRATES = ('dense', 'sparse', 'hybrid')
 EXPERT_FACULTIES = ('orient', 'observe', 'decide', 'act')       # geometry and temporal stay dense
@@ -35,8 +36,11 @@ class RelationalConfig:
     cursor: int = 24                     # value byte read from the selected page
     namespace: str = NAMESPACE           # 8-byte cue of the resident context
     relationships: tuple = tuple(n for n in RELATIONSHIPS if n != 'observe.stimulate')
+    extension: ExtensionConfig | None = None          # R13 relationships; None is exactly R12
 
     def __post_init__(self):
+        if isinstance(self.extension, dict):
+            object.__setattr__(self, 'extension', ExtensionConfig(**self.extension))
         object.__setattr__(self, 'sparse', tuple(self.sparse))
         object.__setattr__(self, 'relationships', tuple(self.relationships))
         if self.substrate not in SUBSTRATES:
@@ -49,6 +53,11 @@ class RelationalConfig:
                 or not 1 <= self.top_k <= self.experts or self.register_width < 1 or not 1 <= self.max_hops <= 4 \
                 or not self.temperature > 0 or not 24 <= self.cursor < 32 or len(self.namespace.encode()) != 8:
             raise ValueError('invalid relational geometry')
+        if self.extension is not None and self.extension.relationships and self.expert_faculties():
+            raise ValueError('extension relationships are computed by dense faculty blocks')
+        if self.extension is not None and 'observe.stimulate' in self.relationships \
+                and {'orient.lookup', 'decide.lookup'} & set(self.extension.relationships):
+            raise ValueError('evidence stimulation is defined for the learned query, not operand lookups')
 
     def expert_faculties(self) -> tuple:
         if self.substrate == 'sparse':

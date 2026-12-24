@@ -25,7 +25,9 @@ import torch
 from elpis_ooda.runtime import need
 
 from ..session import TowerSession, _BackboneView, _CoreView, _accounted
+from . import evolution
 from . import faculties as ops
+from . import operands as opn
 from .contracts import Proposal, Revisions, validate
 from .kernels import RelationalKernels
 
@@ -38,14 +40,20 @@ class _RelationalBackbone(_BackboneView):
         super().__init__(tower, specialized)
         self.geometry_readout = None
         self.pending_stimulus = None
+        self.pending_latent = None               # payload of an internal transition not yet run
 
     def encode(self, x, state):
+        if self.pending_latent is not None:      # the internal transition precedes whatever comes next
+            payload, self.pending_latent = self.pending_latent, None
+            self.kernels.apply_latent(state, payload)
         if self.pending_signal is not None:
             signal, self.pending_signal = self.pending_signal, None
             self.tower.condition(state, torch.full((state.batch,), signal))
             self.geometry_readout = self.tower.geometry.addressed(state.cells[0]).flatten(1).clone()
         if self.pending_stimulus is not None and x.shape == (state.batch, 1):
             stimulus, self.pending_stimulus = self.pending_stimulus, None
+            if isinstance(stimulus, tuple):          # extension: (evidence stimulus, feedback value, gate)
+                return evolution.step_serial(self.tower, x, state, *stimulus)[:, None, :]
             return ops.orient_step(self.tower, x, state, stimulus)[:, None, :]
         return super().encode(x, state)
 
@@ -57,15 +65,29 @@ class RelationalCore(_CoreView):
 
 
 class Register:
-    """One drone's published results: a value and the revisions it was built from."""
+    """One drone's published results: a value, a retained operand and the revisions they were built from."""
 
-    __slots__ = ('value', 'tags', 'publications', 'invalidations')
+    __slots__ = ('value', 'tags', 'publications', 'invalidations', 'operand', 'operand_tags', 'retentions')
 
     def __init__(self, width: int, device=None):
         self.value = torch.zeros(1, width, device=device)
         self.tags = None
         self.publications = 0
         self.invalidations = 0
+        self.operand = None                      # uint8 [16] identity, or None
+        self.operand_tags = None
+        self.retentions = 0
+
+    def read_operand(self, tags: tuple):
+        if self.operand is not None and self.operand_tags != tags:
+            self.operand, self.operand_tags = None, None
+            self.invalidations += 1
+        return self.operand
+
+    def retain(self, operand: torch.Tensor, tags: tuple) -> None:
+        self.operand = operand.detach().clone()
+        self.operand_tags = tags
+        self.retentions += 1
 
     def read(self, tags: tuple) -> torch.Tensor:
         if self.tags is not None and self.tags != tags:
@@ -83,6 +105,8 @@ class Register:
         out = Register(self.value.shape[-1], self.value.device)
         out.value, out.tags = self.value.clone(), self.tags
         out.publications, out.invalidations = self.publications, self.invalidations
+        out.operand = None if self.operand is None else self.operand.clone()
+        out.operand_tags, out.retentions = self.operand_tags, self.retentions
         return out
 
 
@@ -92,7 +116,12 @@ class RelationalPass:
     def _relational_init(self, publish_temporal: bool) -> None:
         self.publish_temporal = publish_temporal
         self.register = Register(self.model.relational.config.register_width, self.model.device)
+        self.encoder = None                      # extension: operand queries (shared by a runtime)
         self.signal = None                       # the last consumed publication
+        self.latent_position = None              # the position whose internal transition is pending or done
+        self.latent_tags = None                  # the revisions the pending transition was built from
+        self.evolved = None                      # (position, orientation) of the last internal transition
+        self.reflected_position = None
         self.relational_actions = 0
         self.relational_counters = collections.Counter()
 
@@ -127,8 +156,13 @@ class RelationalPass:
             return None
         carrier = self.model.resident
         try:
-            selected, code = carrier.read(self.model.harp, self._cue(), u, generation=carrier.generation,
-                                          requested=True, cursor=config.cursor, authority=self.model.authority)
+            options = dict(generation=carrier.generation, requested=True, cursor=config.cursor,
+                           authority=self.model.authority)
+            if config.extension is None:
+                selected, code = carrier.read(self.model.harp, self._cue(), u, **options)
+            else:
+                selected, code = carrier.read_bounded(self.model.harp, self._cue(), u,
+                                                      limit=config.extension.candidate_limit, **options)
         except LookupError:
             self.relational_counters['absent_cues'] += 1
             return None
@@ -136,9 +170,12 @@ class RelationalPass:
         return selected, code
 
     # ------------------------------------------------------------- the pass
-    def relational_pass(self):
+    def relational_pass(self, orientation=None):
         """A generator: yields ``('orient', h)`` and ``('hop', (h, code, base))``, returns the plan with the
         inputs of the integration. Publications of this position are made after its recall."""
+        if self.model.relational.config.extension is not None:
+            return (yield from self._extended_pass(orientation))
+        need(orientation is None, 'internal reflection is an extension relationship')
         cfg = self.model.relational.config
         enabled = cfg.enabled
         h = self._h
@@ -183,6 +220,172 @@ class RelationalPass:
             self.register.publish(plan['evidence_value'], tags)
         return plan
 
+    # ------------------------------------------------------------- the extended pass
+    def _operand_encoder(self):
+        if self.encoder is None:
+            self.encoder = opn.OperandEncoder(self.model, self.model.relational.config.namespace.encode())
+        return self.encoder
+
+    def _window(self, ext):
+        """``(window embeddings [1, 128 * window], window operands [S, 16], valid [1, S])``."""
+        embed = self.model.core.backbone.embed.weight
+        recent = list(self.recent)
+        frames = [embed[recent[-1 - k]] if k < len(recent) else embed.new_zeros(128) for k in range(ext.window)]
+        window = torch.cat(frames)[None]
+        spans = torch.zeros(len(ext.spans()), opn.KEY_WIDTH, dtype=torch.uint8)
+        valid = torch.zeros(1, len(ext.spans()), dtype=torch.bool)
+        for i, (offset, length) in enumerate(ext.spans()):
+            end = len(recent) - offset
+            if end - length >= 0:
+                valid[0, i] = True
+                spans[i, :length] = torch.tensor(recent[end - length:end], dtype=torch.uint8)
+        return window, spans, valid
+
+    def _lookup(self, operand: torch.Tensor, hop: int, relation: str):
+        """One operand lookup through the frozen read."""
+        u = self._operand_encoder().queries(operand[None])
+        return self._retrieve(relation, u.to(self.model.dtype), hop)
+
+    def _extended_pass(self, orientation=None):
+        config = self.model.relational.config
+        ext = config.extension
+        enabled = config.enabled
+        h = self._h if orientation is None else orientation
+        self._consume_publication_signal()
+        window, spans, valid = self._window(ext)
+        oriented = yield 'orient', (h, window, valid)
+        tags = self._register_tags()
+        operand = self.register.read_operand(tags)          # what was retained before this position
+        plan = {'hops': 0, 'pages': [], 'z': oriented['z0'], 'correct': h.new_zeros(1, config.width),
+                'evidence_value': None, 'gate_e': False, 'stimulus': None, 'observed': None}
+        sources = ext.sources()
+        source = sources[int(oriented['lookup'][0].argmax())] if ext.enabled('orient.lookup') else 'learned'
+        if ext.random_selection:
+            raise RuntimeError('random selection is an evaluation control, not a serving policy')
+        if ext.fixed_sources and ext.enabled('orient.lookup'):
+            fixed = ext.fixed_sources[0]
+            source = fixed if bool(torch.isfinite(oriented['lookup'][0, sources.index(fixed)])) else 'learned'
+        read = None
+        if enabled('orient.route') and bool(oriented['route'][0, 0] > 0):
+            read = self._source_read(source, 0, 'orient.query', oriented.get('u'), spans, operand, None)
+        if read is not None:
+            selected, code = read
+            first = yield 'hop', (h, code, h)
+            self.relational_counters['refinements'] += 1
+            plan.update(hops=1, z=first['z'], evidence_value=first['value'])
+            if selected is not None:
+                plan['pages'].append(selected)
+                if source != 'register':
+                    plan['observed'] = selected
+            plan['stimulus'] = first['stimulus']
+            if enabled('decide.correct'):
+                plan['correct'] = first['correct']
+            plan['gate_e'] = enabled('observe.publish') and bool(first['gate'][0, 0] > 0)
+            if ext.enabled('observe.retain') and source != 'register' and selected is not None \
+                    and bool(first['retain_value'][0, 0] > 0):
+                value, ok = self._value_operand(selected)
+                if ok:
+                    plan['retain_value'] = value
+            if config.max_hops >= 2 and enabled('decide.continue') and bool(first['continue'][0, 0] > 0):
+                source2 = ext.sources2()[int(self._lookup2_choice(ext, first, selected, valid))] \
+                    if ext.enabled('decide.lookup') else 'learned'
+                if ext.fixed_sources and ext.enabled('decide.lookup'):
+                    source2 = ext.fixed_sources[1]
+                value = self._value_operand(selected)[0] if source2 == 'value' else None
+                second_read = self._source_read(source2, 1, 'decide.query', first['u'], spans, operand, value)
+                if second_read is not None:
+                    selected2, code2 = second_read
+                    second = yield 'hop', (h, code2, first['z'])
+                    self.relational_counters['refinements'] += 1
+                    plan.update(hops=2, z=second['z'], evidence_value=second['value'])
+                    if selected2 is not None:
+                        plan['pages'].append(selected2)
+                    if enabled('decide.correct'):
+                        plan['correct'] = second['correct']
+        recalled = self.register.read(tags)
+        geometry = self.core.backbone.geometry_readout
+        geometry = h.new_zeros(1, 128) if geometry is None else geometry
+        signal = self.signal if self.publish_temporal else None
+        publication = torch.tensor([[0.0 if signal is None else signal, 0.0 if signal is None else 1.0]],
+                                   dtype=h.dtype, device=h.device)
+        inputs = [plan['z'], oriented['guide'], plan['correct'], geometry, publication, recalled.clone()]
+        if ext.enabled('state.operand') or ext.enabled('state.copy'):
+            held = torch.zeros(opn.KEY_WIDTH, dtype=torch.uint8) if operand is None else operand
+            gate = h.new_zeros(1, 1)
+            direction = h.new_zeros(1, 128)
+            if ext.enabled('state.copy'):
+                direction = opn.operand_embedding(self.model, held[None]).to(h.dtype)
+                direction = direction / (direction.pow(2).mean(-1, keepdim=True) + 1e-12).sqrt()
+                direction = direction * (direction.pow(2).sum(-1, keepdim=True) > 0)
+                gate = (oriented['copy_gate'] > 0).to(h.dtype)
+            inputs += [opn.operand_codes(self.model, held[None]).to(h.dtype), gate, direction]
+        plan['inputs'] = tuple(inputs)
+        if enabled('orient.publish') and bool(oriented['gate'][0, 0] > 0):
+            self.register.publish(oriented['value'], tags)
+        if plan['gate_e']:
+            self.register.publish(plan['evidence_value'], tags)
+        if ext.enabled('orient.retain') and bool(valid.any()) and bool(oriented['retain_gate'][0, 0] > 0):
+            self.register.retain(spans[int(oriented['retain_span'][0].argmax())], tags)
+        if plan.get('retain_value') is not None:
+            self.register.retain(plan['retain_value'], tags)
+        plan['pending'] = self._stimulus_of(ext, plan, oriented)
+        return plan
+
+    def _source_read(self, source, hop, relation, u, spans, operand, value):
+        """``(page, code)`` of the chosen source, ``(None, zeros)`` for an empty register operand, or None."""
+        if source == 'learned':
+            return self._retrieve(relation, u, hop)
+        if source == 'register':
+            if operand is None:
+                return None, torch.zeros(1, 128, dtype=self.model.dtype)
+            return self._lookup(operand, hop, relation)
+        if source == 'value':
+            return None if value is None or int(value[0]) == 0 else self._lookup(value, hop, relation)
+        index = self.model.relational.config.extension.spans().index(tuple(map(int, source[4:].split('.'))))
+        return self._lookup(spans[index], hop, relation)
+
+    def _value_operand(self, selected: int):
+        """``(operand, present)`` of the selected resident page's value field."""
+        page = self.model.resident.pages[selected:selected + 1]
+        value, ok = opn.value_operand(page[None], torch.zeros(1, 1, dtype=torch.long))
+        return value[0, 0], bool(ok)
+
+    def _lookup2_choice(self, ext, first, selected, valid):
+        has_value = selected is not None and self._value_operand(selected)[1]
+        mask = torch.cat((torch.tensor([True, has_value, True]), valid[0]))
+        return first['lookup2'][0].masked_fill(~mask, float('-inf')).argmax()
+
+    def _stimulus_of(self, ext, plan, oriented):
+        """``(evidence stimulus, feedback value, gate)`` this position proposes, or None."""
+        value = gate = None
+        if ext.stimulus_control == 'fixed':
+            value = self._h @ evolution.fixed_projection(self.model.config.seed, self.model.dtype)
+            gate = torch.ones(1, dtype=self._h.dtype)
+        elif ext.enabled('orient.stimulate') and bool(oriented['stimulus_gate'][0, 0] > 0):
+            value = oriented['stimulus_value']
+            gate = torch.ones(1, dtype=self._h.dtype)
+        obs = plan['stimulus']
+        if value is None and obs is None:
+            return None
+        return obs, value, gate
+
+    def _pend(self, pending) -> None:
+        """Hand a proposed stimulation to the recurrence: with ``orient.evolve`` as an internal transition
+        (at most one per position), otherwise added to the next byte."""
+        if pending is None:
+            return
+        ext = self.model.relational.config.extension
+        if pending[1] is not None:
+            self.relational_counters['stimulations'] += 1
+        if ext.enabled('orient.evolve'):
+            if self.latent_position == self.position:
+                return
+            self.latent_position = self.position
+            self.latent_tags = self._register_tags()
+            self.core.backbone.pending_latent = evolution.latent_payload(self.model, *pending)
+        else:
+            self.core.backbone.pending_stimulus = pending
+
     def finish_relational(self, plan: dict, finite: bool):
         """The bookkeeping of one relational hypothesis: issue its single-use ticket."""
         if not finite:
@@ -192,9 +395,73 @@ class RelationalPass:
         self.relational_actions += 1
         self.decision_revision += 1
         ticket = self._issue(plan['hops'] > 0)
-        if plan['stimulus'] is not None:
+        if self.model.relational.config.extension is not None:
+            self._pend(plan['pending'])
+        elif plan['stimulus'] is not None:
             self.core.backbone.pending_stimulus = plan['stimulus']
         return ticket
+
+    # ------------------------------------------------------------- internal evolution
+    def _reject_stale_transition(self) -> None:
+        """A transition built from an older context, address epoch or weight generation is dropped."""
+        backbone = self.core.backbone
+        if backbone.pending_latent is not None and self.latent_tags != self._register_tags():
+            backbone.pending_latent = None
+            self.relational_counters['stale_transitions'] += 1
+
+    def commit(self, ticket, b):
+        self._reject_stale_transition()
+        return super().commit(ticket, b)
+
+    def observe_external(self, data, **kwargs):
+        self._reject_stale_transition()
+        return super().observe_external(data, **kwargs)
+
+    def internal_transition(self):
+        """A generator running the pending internal transition, if any, as a ``latent`` request."""
+        self._reject_stale_transition()
+        backbone = self.core.backbone
+        if backbone.pending_latent is None:
+            return 0
+        cells, tail, orientation = yield 'latent', (self._s.cells[0], self._s.tails[0], backbone.pending_latent)
+        state = self._clone()
+        state.cells, state.tails = [cells], [tail]
+        need(bool(torch.isfinite(cells).all()) and torch.equal(cells[..., :3], self._s.cells[0][..., :3]),
+             'internal transition state')
+        self._s = state
+        backbone.pending_latent = None
+        self.evolved = (self.position, orientation)
+        self.relational_counters['internal_transitions'] += 1
+        return 1
+
+    def internal_evolution(self, reflect: bool = False):
+        """Bounded internal computation without a byte request. The pending transition runs (at most one per
+        position). With ``reflect``, one relational pass then starts from the evolved orientation: a query,
+        retrieval, refinement and publications (at most once per position). No ticket, commit or admission.
+
+        The trained policy makes the transition; reflection rounds are not trained and are off by default."""
+        self._live()
+        need(self._h is not None, 'nothing to evolve from')
+        self._consume_publication_signal()                  # a temporal publication is taken if present
+        report = {'latent_transitions': (yield from self.internal_transition()), 'reflections': 0, 'hops': 0,
+                  'pages': [], 'published': 0}
+        if reflect and self.evolved is not None and self.evolved[0] == self.position \
+                and self.reflected_position != self.position:
+            self.reflected_position = self.position
+            before = self.register.publications + self.register.retentions
+            plan = yield from self.relational_pass(self.evolved[1])
+            self.relational_counters['reflections'] += 1
+            report.update(reflections=1, hops=plan['hops'], pages=plan['pages'],
+                          published=self.register.publications + self.register.retentions - before)
+        return report
+
+    @_accounted
+    def reset_active(self):
+        """A new request: the recurrent state and the relational state built from it are discarded."""
+        super().reset_active()
+        self.register = Register(self.model.relational.config.register_width, self.model.device)
+        self.latent_position = self.evolved = self.reflected_position = None
+        self.core.backbone.pending_stimulus = self.core.backbone.pending_latent = None
 
     def relational_report(self) -> dict:
         report = {f'relational_{k}': v for k, v in sorted(self.relational_counters.items())}
@@ -212,6 +479,7 @@ class RelationalSession(RelationalPass, TowerSession):
         TowerSession.__init__(self, tower, 1, profile, temporal=temporal, specialized=specialized)
         self.core = RelationalCore(tower, specialized)
         self.kernels = RelationalKernels(tower, exact=True)        # the arithmetic batched drones share
+        self.core.backbone.kernels = self.kernels
         self._relational_init(publish_temporal)
 
     def _drive(self, generator):
@@ -236,6 +504,11 @@ class RelationalSession(RelationalPass, TowerSession):
         return ticket, logits, {'hops': plan['hops'], 'pages': plan['pages']}
 
     @_accounted
+    def evolve(self, *, reflect: bool = False) -> dict:
+        """``internal_evolution`` for this session."""
+        return self._drive(self.internal_evolution(reflect))
+
+    @_accounted
     def deliberate(self) -> dict:
         """Internal evolution without a byte request: retrieve, refine and publish on the current
         orientation. No ticket is issued, nothing is committed, the recurrent state is unchanged."""
@@ -253,7 +526,9 @@ class RelationalSession(RelationalPass, TowerSession):
         need(self._pending is None, 'external input is admitted at action boundaries only')
         for byte in bytes(data):
             self.observe_external(bytes((byte,)), resident=False)
-            self._drive(self.relational_pass())
+            plan = self._drive(self.relational_pass())
+            if self.model.relational.config.extension is not None:
+                self._pend(plan['pending'])          # independent observation stimulates as acting does
 
     def step(self, policy: str = 'direct', *, byte=None, **kwargs):
         if policy != 'relational':
