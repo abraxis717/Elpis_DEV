@@ -500,6 +500,10 @@ def variant_acc(run, variant, kind):
     return run.get('variants', {}).get(variant, {}).get('kinds', {}).get(kind, {}).get('accuracy')
 
 
+def variant_intervention_acc(run, variant, name, kind):
+    return run.get('variant_interventions', {}).get(variant, {}).get(name, {}).get(kind, {}).get('accuracy')
+
+
 def retrieval(runs: Runs, declared: dict) -> dict:
     spec = declared['E_generalizable_retrieval']['gates']
     arms = {}
@@ -515,7 +519,13 @@ def retrieval(runs: Runs, declared: dict) -> dict:
                       'interventions': {n: {k: seeds_of(r, lambda x, n=n, k=k: intervention_acc(x, n, k))
                                             for k in ('operand1', 'operand2')}
                                         for n in sorted({n for x in r.values() for n in x.get('interventions', {})})},
+                      'unseen_interventions': {
+                          n: {k: seeds_of(r, lambda x, n=n, k=k: variant_intervention_acc(x, 'unseen', n, k))
+                              for k in ('operand1', 'operand2')}
+                          for n in sorted({n for x in r.values()
+                                           for n in x.get('variant_interventions', {}).get('unseen', {})})},
                       'query_rank': {str(s): x.get('rank') for s, x in r.items()},
+                      'key_collisions': {str(s): x.get('key_collisions') for s, x in r.items()},
                       'frozen_unchanged': all(x.get('frozen', {}).get('unchanged') for x in r.values())}
     op = runs.seeds('retrieval_operand')
     complete = len(op) == len(SEEDS)
@@ -528,9 +538,10 @@ def retrieval(runs: Runs, declared: dict) -> dict:
     verdicts['distractor_robustness'] = gate(
         mean([variant_acc(r, 'unseen_distractors', 'operand1') for r in op.values()]) if complete else None,
         spec['distractor_robustness']['min_mean'])
-    # the harp intervention is evaluated on the familiar held-out set (the unseen variant shares the lookup path)
-    drop = mean([acc(r, 'operand1') - intervention_acc(r, 'harp', 'operand1') for r in op.values()]) \
-        if complete else None
+    drop = None
+    if complete and all(variant_intervention_acc(r, 'unseen', 'harp', 'operand1') is not None for r in op.values()):
+        drop = mean([variant_acc(r, 'unseen', 'operand1')
+                     - variant_intervention_acc(r, 'unseen', 'harp', 'operand1') for r in op.values()])
     verdicts['causal_harp'] = gate(drop, spec['causal_harp']['min_drop'])
     beyond = None
     if complete:
@@ -594,7 +605,7 @@ def composition(runs: Runs, declared: dict) -> dict:
         verdicts[f'unseen_{kind}'] = gate(mean([variant_acc(r, 'unseen', kind) for r in learned.values()])
                                           if complete else None, spec['unseen_identities']['min_mean'])
     return {'schema': 'elpis-r13-compositional-reasoning/1', 'arms': arms, 'gates': verdicts,
-            'oracle': 'compose_learned route_controls oracle (oracle routes; operand sources stay learned)',
+            'oracle': 'compose_learned route_controls oracle (oracle routes, writes and gold pages)',
             'holdouts': 'recall_chain and register_chain never trained; unseen identities pool; longer horizons '
                         'by position', 'status': status(list(verdicts.values()))}
 
@@ -622,7 +633,17 @@ def compatibility(runs: Runs, declared: dict) -> dict:
         harm = round(mean([macro(random_calibrated[s]) - macro(random_plain[s]) for s in shared]), 4)
     supported = None if gain is None or harm is None else gain >= 0.05 and harm >= -0.02
     random_macro = seeds_of(random_plain, macro) if random_plain else None
+    geometry = {}
+    for label in ('geometry_zero_code', 'geometry_synthetic_code'):
+        r = runs.seeds(label)
+        geometry[label] = {'status': 'NOT_EXECUTED'} if not r else {
+            'accuracy': {k: seeds_of(r, lambda x, k=k: acc(x, k)) for k in ('temporal', 'geometric', 'local')},
+            'interventions': {n: {k: seeds_of(r, lambda x, n=n, k=k: intervention_acc(x, n, k))
+                                  for k in ('temporal', 'geometric')} for n in ('geometry', 'temporal')},
+            'synthetic_tower': label == 'geometry_synthetic_code',
+            'frozen_unchanged': all(x.get('frozen', {}).get('unchanged') for x in r.values())}
     return {'schema': 'elpis-r13-frozen-compatibility/1', 'diagnostics': None if diag is None else diag['runs'],
+            'geometry_fixture': geometry,
             'arms': arms, 'random_frozen_macro': random_macro, 'calibration_gain': gain,
             'calibration_random_change': harm,
             'correction_supported': supported,
@@ -842,6 +863,11 @@ def results_markdown(out: dict) -> str:
     rows = [[name, seed_cells(arm.get('macro')), *kind_cells(arm, ('local', 'lookup1', 'temporal', 'geometric'))]
             for name, arm in h.get('arms', {}).items() if 'macro' in arm]
     parts.append(table(['arm', 'macro', 'local', 'one-hop', 'temporal', 'geometric'], rows))
+    rows = [[name + (' (synthetic tower)' if arm.get('synthetic_tower') else ''),
+             *[seed_cells(arm['accuracy'].get(k)) for k in ('temporal', 'geometric', 'local')]]
+            for name, arm in h.get('geometry_fixture', {}).items() if 'accuracy' in arm]
+    parts.append(table(['geometry fixture (random frozen, trained on temporal + geometric)', 'temporal', 'geometric',
+                        'local'], rows))
 
     i = out.get('runtime_performance.json', {})
     rows = [[k, fmt(v.get('p50_us'), 1), fmt(v.get('p99_us'), 1), fmt(v.get('eager_p50_us'), 1),

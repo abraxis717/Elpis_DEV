@@ -74,6 +74,8 @@ def run(cfg: dict, cache: Path) -> dict:
     torch.use_deterministic_algorithms(True)
     started = time.perf_counter()
     tower = r12.build_tower(cfg, cache)
+    if cfg.get('geometry_code'):
+        synthetic_temporal_code(tower)
     seed, train = cfg['seed'], dict(cfg.get('train', {}))
     train.setdefault('steps', STEPS)
     if 'routes' in train:
@@ -128,10 +130,10 @@ def run(cfg: dict, cache: Path) -> dict:
     def measure(episodes, **kwargs):
         kwargs.setdefault('routes', routes)
         kwargs['ablate'] = tuple(kwargs.get('ablate', ())) + always
+        kwargs.setdefault('oracle_pages', spec.oracle_pages)
         generator = torch.Generator().manual_seed(seed)
-        return evaluate(tower, episodes, oracle_pages=spec.oracle_pages, generator=generator,
-                        gate_temperature=spec.gate_temperature, stimulate_timing=spec.stimulate_timing,
-                        encoder=encoder, **kwargs)
+        return evaluate(tower, episodes, generator=generator, gate_temperature=spec.gate_temperature,
+                        stimulate_timing=spec.stimulate_timing, encoder=encoder, **kwargs)
 
     families = wanted.get('families', list(r12.EVAL_FAMILIES))
     split = lambda names: tuple(names.split('+'))              # 'apra+register' removes both
@@ -158,7 +160,9 @@ def run(cfg: dict, cache: Path) -> dict:
         out['interventions'][name] = r12.pooled({f: measure(held[f][:2], ablate=split(name)) for f in families})
     out['route_controls'] = {}
     for name, control in wanted.get('route_controls', {}).items():
-        r = {f: measure(held[f][:2], routes=forward.Routes(**control)) for f in families}
+        control = dict(control)
+        pages = control.pop('oracle_pages', spec.oracle_pages)        # oracle selection may also give the pages
+        r = {f: measure(held[f][:2], routes=forward.Routes(**control), oracle_pages=pages) for f in families}
         out['route_controls'][name] = {'kinds': r12.pooled(r), 'rates': r12.rates(r)}
     out['timing_variants'] = {}
     for timing in wanted.get('timing', ()):
@@ -172,14 +176,50 @@ def run(cfg: dict, cache: Path) -> dict:
         out['rank'] = query_rank(tower, {f: held[f] for f in wanted['rank']})
     if wanted.get('cap_activation'):
         out['cap_activation'] = cap_activation(tower, held, spec)
-    out['variants'] = {}
+    out['variants'], out['variant_interventions'] = {}, {}
     for name, sets in wanted.get('variants', {}).items():
         episodes = heldout_sets(seed + 1, list(sets), sets)
         r = {f: measure(episodes[f]) for f in episodes}
         out['variants'][name] = {'kinds': r12.pooled(r), 'rates': r12.rates(r),
                                  'by_family': {f: r12.by_kind(x) for f, x in r.items()}}
+        for intervention in wanted.get('variant_interventions', {}).get(name, ()):
+            ablated = {f: measure(episodes[f], ablate=split(intervention)) for f in episodes}
+            out['variant_interventions'].setdefault(name, {})[intervention] = r12.pooled(ablated)
+    if wanted.get('key_collisions'):
+        out['key_collisions'] = key_collisions(tower)
     out['uses_evolution'] = uses_evolution(tower, spec)
     out['seconds'] = round(time.perf_counter() - started, 1)
+    return out
+
+
+def synthetic_temporal_code(tower) -> None:
+    """The R13H geometry fixture: random towers have a zero temporal code, so a temporal signal changes their
+    geometry only through the addressed column itself. A deterministic nonzero code (each head's row of norm equal
+    to the conditioning bound) is written into the frozen parameter before training. Synthetic, not a pretrained
+    asset; it is frozen like every faculty parameter."""
+    import torch
+    generator = torch.Generator().manual_seed(1713)
+    code = torch.randn(tower.geometry.code.shape, generator=generator, dtype=torch.float32)
+    with torch.no_grad():
+        tower.geometry.code.copy_(tower.geometry.bound * code / code.norm(dim=-1, keepdim=True))
+    tower.authority.capture()
+
+
+def key_collisions(tower) -> dict:
+    """Structural collisions of the frozen page encoder: the share of one pool's identities whose page key equals
+    another identity's (to 1e-4; the untrained encoder is order-blind inside an 8-byte group, so anagrams meet)."""
+    import torch
+
+    from elpis_unified.relational import faculties as ops, fixtures13
+    namespace = tower.relational.config.namespace.encode()
+    out = {}
+    for name, unseen in (('familiar', False), ('unseen', True)):
+        identities = [s for length in (1, 2, 3) for s in fixtures13.pool(length, unseen)]
+        with torch.no_grad():
+            keys = ops.page_keys(tower, torch.stack([fixtures13.page(namespace, s, b'a') for s in identities]))
+        _, inverse, counts = torch.unique((keys * 1e4).round(), dim=0, return_inverse=True, return_counts=True)
+        out[name] = {'identities': len(identities),
+                     'colliding_share': float((counts[inverse] > 1).float().mean())}
     return out
 
 
@@ -259,7 +299,7 @@ def query_rank(tower, sets: dict) -> dict:
     sub = tower.relational
     out = {}
     for family, episodes in sets.items():
-        ranks, candidates = [], []
+        ranks, candidates, margins = [], [], []
         for ep in episodes:
             with torch.no_grad():
                 trace = evolution.run(tower, ep, decisions='hard')
@@ -268,14 +308,20 @@ def query_rank(tower, sets: dict) -> dict:
                 keys, mask = ops.page_keys(tower, ep.pages), ops.cue_mask(ep.pages, sub.config.namespace.encode())
                 scores = torch.einsum('btk,bpk->btp', q, keys).masked_fill(~mask[:, None, :], float('-inf'))
             for r, t in (ep.mask & (ep.gold[..., 0] >= 0)).nonzero().tolist():
-                s = scores[r, t]
-                ranks.append(int((s > s[ep.gold[r, t, 0]]).sum()) + 1)
+                s, gold = scores[r, t], int(ep.gold[r, t, 0])
+                ranks.append(int((s > s[gold]).sum()) + 1)
                 candidates.append(int(mask[r].sum()))
+                others = s.clone()
+                others[gold] = float('-inf')
+                if candidates[-1] > 1:
+                    margins.append(float(s[gold] - others.max()))
         if ranks:
             ordered = sorted(ranks)
-            out[family] = {'queries': len(ranks), 'top1': sum(k == 1 for k in ranks) / len(ranks),
+            out[family] = {'query': 'the learned first query (orient.query)', 'queries': len(ranks),
+                           'top1': sum(k == 1 for k in ranks) / len(ranks),
                            'median_rank': ordered[len(ordered) // 2], 'mean_rank': sum(ranks) / len(ranks),
-                           'mean_candidates': sum(candidates) / len(candidates)}
+                           'mean_candidates': sum(candidates) / len(candidates),
+                           'median_margin': sorted(margins)[len(margins) // 2] if margins else None}
     return out
 
 
@@ -293,7 +339,7 @@ def stimulation_studies(cost: float) -> dict:
     """R13C (and the learned arm of R13F): every arm on the same mix, seeds, steps and hop cost."""
     train = {'steps': STEPS, 'cost': cost, 'families': list(MIX_STIM)}
     wanted = {'families': EVAL_STIM, 'retention': list(RETENTION),
-              'interventions': ['ersa_recurrence', 'register', 'apra+register', 'harp']}
+              'interventions': ['ersa_recurrence', 'ersa', 'register', 'apra+register', 'harp']}
     learned = {**wanted, 'interventions': wanted['interventions'] + ['relation:observe.stimulate',
                                                                      'relation:orient.stimulate'],
                'timing': ['always', 'oracle'], 'state_probe': True}
@@ -350,13 +396,15 @@ def retrieval_studies(cost: float) -> dict:
                 'unseen_length4': {'operand_lookup': {**unseen, 'lengths': [4]}},
                 'unseen_two_hop_only': {'operand_lookup': {**unseen, 'chain_share': 1.0}}}
     wanted = {'families': ['operand_lookup', 'local'], 'variants': variants, 'interventions': ['harp', 'apra'],
-              'rank': ['operand_lookup']}
+              'variant_interventions': {'unseen': ['harp', 'apra']}, 'rank': ['operand_lookup'],
+              'key_collisions': True}
     operand = {'relationships': ['orient.lookup', 'decide.lookup'], 'candidate_limit': 1024}
+    lookups = ['harp', 'apra', 'relation:orient.lookup', 'relation:decide.lookup']
     out = []
     for label, rc, extra, seeds, evaluation in (
             ('retrieval_learned_query', _rc(), {}, SEEDS, wanted),
             ('retrieval_operand', _rc(operand), {}, SEEDS,
-             {**wanted, 'interventions': ['harp', 'apra', 'relation:orient.lookup', 'relation:decide.lookup']}),
+             {**wanted, 'interventions': lookups, 'variant_interventions': {'unseen': lookups}}),
             ('retrieval_gold_pages', _rc(), {'oracle_pages': True}, SEEDS[:1], wanted)):
         out += [relational(label, s, relational_config=rc, train={**train, **extra}, evaluation=evaluation, save=True)
                 for s in seeds]
@@ -375,7 +423,7 @@ def composition_studies(cost: float, stimulation: bool) -> dict:
     wanted = {'families': EVAL_COMPOSE, 'variants': {'unseen': unseen}, 'interventions': [
         'harp', 'apra', 'ersa_recurrence', 'register', 'temporal', 'geometry', 'relation:orient.lookup',
         'relation:decide.lookup', 'relation:observe.retain', 'relation:state.copy'],
-        'route_controls': {'oracle': {'mode': 'oracle'}}}
+        'route_controls': {'oracle': {'mode': 'oracle', 'oracle_pages': True}}}
     fixed = {**learned, 'fixed_sources': ['span0.1', 'value']}
     arms = {'compose_learned': (_rc(learned, extra), {}, wanted),
             'compose_predefined_plans': (_rc(), {}, {**wanted, 'interventions': ['harp', 'apra', 'register']}),
@@ -402,6 +450,13 @@ def compatibility_studies(cost: float) -> dict:
                                            SEEDS[:1])):
         out += [relational(label, s, condition=condition, relational_config=_rc(), train={**train, **extra},
                            evaluation=wanted, save=True) for s in seeds]
+    # the geometry fixture against the same mix with the zero code; 'geometry_code' marks the synthetic tower
+    geometry = {**train, 'families': ['temporal', 'geometric'], 'curriculum': []}
+    measured = {'families': ['temporal', 'geometric', 'local'], 'interventions': ['geometry', 'temporal']}
+    for label, code in (('geometry_zero_code', False), ('geometry_synthetic_code', True)):
+        for s in SEEDS:
+            cfg = relational(label, s, relational_config=_rc(), train=dict(geometry), evaluation=measured)
+            out.append({**cfg, 'geometry_code': True} if code else cfg)
     return {'compatibility': out}
 
 
