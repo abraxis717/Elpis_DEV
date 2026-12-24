@@ -282,6 +282,8 @@ def run(cfg: dict, cache: Path) -> dict:
     out['held_out'] = {f: by_kind(r) for f, r in results.items()}
     out['held_out_pooled'] = pooled(results)
     out['rates'] = rates(results)
+    out['family_rates'] = {f: {k: r[k] for k in ('hops_per_position', 'unnecessary_hop_rate', 'missing_hop_rate')}
+                           for f, r in results.items()}
     out['horizons'] = {f: results[f]['kinds'][k]['horizon_accuracy'] for f, k in
                        (('register', 'register'), ('register_lookup', 'register_lookup'), ('delayed', 'delayed'),
                         ('register_chain', 'register_chain')) if f in results and k in results[f]['kinds']
@@ -394,6 +396,10 @@ def studies(hybrid_sites=('decide',), steps=STEPS) -> dict:
                                      evaluation={'interventions': ['relation:observe.stimulate', 'register',
                                                                    'ersa', 'harp']})
                           for seed in SEEDS[:1]]
+    # post hoc, after the principal results: does the integration cap explain the pretrained condition?
+    # not part of any gate
+    out['posthoc_cap'] = [relational('cap4', 'pretrained', seed, relational_config={'integrate_cap': 4.0},
+                                     train={'steps': steps}, evaluation=LIGHT_EVAL) for seed in SEEDS]
     return out
 
 

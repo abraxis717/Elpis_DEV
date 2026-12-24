@@ -243,7 +243,8 @@ def economy(table, gates, thresholds):
                      'publications_per_position': mean([r['rates']['publications_per_position'] for r in runs]),
                      'hops_by_family': hops, 'executed_macs_per_position': compute,
                      'macs_per_correct': None if not compute or not correct else round(compute / correct),
-                     'local_unnecessary_hop_rate': hops['local']})
+                     'local_unnecessary_hop_rate': mean([r.get('family_rates', {}).get('local', {})
+                                                         .get('unnecessary_hop_rate') for r in runs])})
     pareto = [r for r in rows if not any(
         o is not r and o['macro_accuracy'] is not None and r['macro_accuracy'] is not None
         and o['macro_accuracy'] >= r['macro_accuracy'] and o['hops_per_position'] <= r['hops_per_position']
@@ -343,12 +344,21 @@ def results_md(table, gates, summaries, selected, methods, credit_gates, causal_
         gen = [(v, k, fmt(e['accuracy']), e['gate']) for v, row in report['generalization'].items()
                for k, e in row.items()]
         out.append(markdown_table(('variant', 'kind', 'accuracy', 'gate'), gen))
+    posthoc = causal_report.get('posthoc_cap4_pretrained')
+    if posthoc:
+        out.append('## Post hoc: integration cap 4 with pretrained faculties (not a gate)\n')
+        rows = []
+        for r in posthoc['runs']:
+            rows.append((f"cap 1, seed {r['seed']}", *(fmt(r['dense_cap1_same_seed'].get(k)) for k in kinds)))
+            rows.append((f"cap 4, seed {r['seed']}", *(fmt(r['held_out'].get(k)) for k in kinds)))
+        out.append(markdown_table(('run', *kinds), rows))
     out.append('## Computational economy\n')
     rows = [(r['hop_cost'], fmt(r['macro_accuracy']), fmt(r['hops_per_position'], 2),
-             fmt(r['unnecessary_hop_rate']), fmt(r['missing_hop_rate']), fmt(r['local_unnecessary_hop_rate'], 2),
-             fmt(r['executed_macs_per_position'], 0), r['macs_per_correct']) for r in eco['rows']]
+             fmt(r['unnecessary_hop_rate']), fmt(r['missing_hop_rate']), fmt(r['hops_by_family'].get('local'), 2),
+             fmt(r['local_unnecessary_hop_rate'], 2), fmt(r['executed_macs_per_position'], 0), r['macs_per_correct'])
+            for r in eco['rows']]
     out.append(markdown_table(('hop cost', 'macro', 'hops/pos', 'unnecessary', 'missing', 'hops on local',
-                               'MACs/pos', 'MACs/correct'), rows))
+                               'local unnecessary', 'MACs/pos', 'MACs/correct'), rows))
     out.append(f"Pareto hop costs: {eco['pareto']}. Gates: {json.dumps(eco['gates'])}\n")
     perf = receipt('runtime_performance')
     if perf:
@@ -501,6 +511,15 @@ def main(argv=None) -> int:
                                            'no_faculty_accuracy': {k: table.accuracy('no_faculty', condition, k)
                                                                    for k in TRAINED_KINDS},
                                            'arm': macro(table, label, condition)}}
+    posthoc = table.seeds('cap4', 'pretrained')
+    if posthoc:
+        causal_report['posthoc_cap4_pretrained'] = {
+            'note': 'run after the principal results to probe the pretrained condition; not part of any gate',
+            'runs': [{'seed': r['config']['seed'], 'held_out': {k: v['accuracy'] for k, v in
+                                                                 r['held_out_pooled'].items()},
+                      'dense_cap1_same_seed': {k: v['accuracy'] for k, v in table.runs.get(
+                          ('dense', 'pretrained', r['config']['seed']), {}).get('held_out_pooled', {}).items()}}
+                     for r in posthoc]}
     stimulation = table.seeds('stimulation', 'random')
     if stimulation:
         causal_report['stimulation'] = [{'seed': r['config']['seed'], 'held_out': r['held_out_pooled'],
