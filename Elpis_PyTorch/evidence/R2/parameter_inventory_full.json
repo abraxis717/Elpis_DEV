@@ -27,7 +27,8 @@
    "temporal_code": true,
    "bound": 4.0
   },
-  "experts": null
+  "experts": null,
+  "relational": null
  },
  "total_parameters": 1257083,
  "trainable_parameters": 1257082,
@@ -140,6 +141,16 @@
    "role": "bounded residual routed experts at declared sites",
    "depends_on": [
     "site latent"
+   ]
+  },
+  "relational": {
+   "component": "relational substrate",
+   "role": "faculty-specific interfaces, expert banks and destination routers",
+   "depends_on": [
+    "orientation h",
+    "retrieval results",
+    "refinement corrections",
+    "published register"
    ]
   }
  },

@@ -1,13 +1,15 @@
 {
  "suite": "q0_conservation",
  "phase": "R0",
- "result": "PASS",
- "utc": "2026-12-23T19:15:14+00:00",
+ "result": "FAIL",
+ "utc": "2026-12-24T04:34:21+00:00",
  "seed": null,
  "checks_total": 4,
- "checks_passed": 4,
- "checks_failed": 0,
- "failed": [],
+ "checks_passed": 3,
+ "checks_failed": 1,
+ "failed": [
+  "no change outside Elpis_PyTorch/"
+ ],
  "blocked": [],
  "metrics": {
   "manifest_files": 508,
@@ -15,8 +17,8 @@
    "Elpis_PyTorch/pyproject.toml": "R1: unified installable distribution (ooda_dev had no packaging metadata)"
   },
   "git_status_counts": {
-   "A": 151,
-   "M": 1,
+   "A": 201,
+   "M": 3,
    "D": 0,
    "R": 0
   }
@@ -33,7 +35,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "381ab100cfff0d1f751f5d66938a1a8120ab8d37",
+  "commit": "38fa7e89db0a796d3c238067bf09a2e8693c34ba",
   "dirty": false
  },
  "checks": [
@@ -52,10 +54,13 @@
    }
   },
   {
-   "ok": true,
+   "ok": false,
    "check": "no change outside Elpis_PyTorch/",
    "detail": {
-    "outside": []
+    "outside": [
+     "ELPIS_SYSTEM.json",
+     "tests/boundary/test_system_authority.py"
+    ]
    }
   },
   {

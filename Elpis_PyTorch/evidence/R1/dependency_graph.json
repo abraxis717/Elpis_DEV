@@ -1,5 +1,5 @@
 {
- "modules": 116,
+ "modules": 129,
  "package_edges": {
   "elpis_unified": [
    "elpis_ooda",
@@ -115,6 +115,9 @@
    "elpis_unified.config",
    "elpis_unified.tower"
   ],
+  "elpis_unified.config": [
+   "elpis_unified.relational.config"
+  ],
   "elpis_unified.evidence": [
    "elpis_tower.components.addressing",
    "elpis_tower.components.apra",
@@ -136,6 +139,54 @@
    "elpis_tower.components.ple",
    "elpis_tower.interfaces.model_config",
    "elpis_unified.config"
+  ],
+  "elpis_unified.relational.accounting": [
+   "elpis_unified.relational.substrate"
+  ],
+  "elpis_unified.relational.config": [
+   "elpis_unified.relational.contracts"
+  ],
+  "elpis_unified.relational.faculties": [
+   "elpis_unified.config",
+   "ooda_dev.apra"
+  ],
+  "elpis_unified.relational.forward": [
+   "elpis_unified.relational.faculties"
+  ],
+  "elpis_unified.relational.kernels": [
+   "elpis_unified.relational.faculties",
+   "elpis_unified.swarm.exact"
+  ],
+  "elpis_unified.relational.pretrain": [
+   "elpis_unified.assays",
+   "elpis_unified.config",
+   "elpis_unified.relational.faculties",
+   "elpis_unified.relational.fixtures",
+   "elpis_unified.tower",
+   "elpis_unified.training"
+  ],
+  "elpis_unified.relational.session": [
+   "elpis_ooda.runtime",
+   "elpis_unified.relational.contracts",
+   "elpis_unified.relational.faculties",
+   "elpis_unified.relational.kernels",
+   "elpis_unified.session"
+  ],
+  "elpis_unified.relational.substrate": [
+   "elpis_unified.config",
+   "elpis_unified.relational.config"
+  ],
+  "elpis_unified.relational.swarm": [
+   "elpis_ooda.runtime",
+   "elpis_unified.relational.kernels",
+   "elpis_unified.relational.session",
+   "elpis_unified.swarm.drone",
+   "elpis_unified.swarm.runtime"
+  ],
+  "elpis_unified.relational.training": [
+   "elpis_unified.checkpoint",
+   "elpis_unified.relational.fixtures",
+   "elpis_unified.relational.forward"
   ],
   "elpis_unified.session": [
    "elpis_ooda.runtime",
@@ -407,6 +458,9 @@
   ],
   "elpis_unified.swarm.segmented": [
    "elpis_unified.swarm.segmented_evidence"
+  ],
+  "elpis_unified.tower": [
+   "elpis_unified.relational.substrate"
   ],
   "elpis_unified.training": [
    "elpis_unified.tower"
