@@ -52,6 +52,21 @@ def relation_of(head: str) -> str:
     return head.removesuffix('.gate').removesuffix('.value')
 
 
+class Interface(nn.Sequential):
+    """``RMSNorm`` then a projection. ``set_calibration`` adds a fixed affine conditioning before them
+    (buffers, computed from the frozen faculties; see ``calibration``); without it the arithmetic is R12's."""
+
+    def set_calibration(self, mean: torch.Tensor, matrix: torch.Tensor) -> None:
+        self.register_buffer('calibration_mean', mean.clone())
+        self.register_buffer('calibration_matrix', matrix.clone())
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        mean = getattr(self, 'calibration_mean', None)
+        if mean is not None:                 # linear, so exact batching computes it item by item
+            x = F.linear(x - mean, self.calibration_matrix)          # the matrix is symmetric
+        return super().forward(x)
+
+
 class DenseBlock(nn.Module):
     def __init__(self, width: int, hidden: int):
         super().__init__()
@@ -114,7 +129,7 @@ class FacultySubstrate(nn.Module):
         w = config.width
         self.faculty, self.sparse = faculty, sparse
         self.relations = tuple(dict.fromkeys(relation_of(h) for h in heads))
-        self.inputs = nn.ModuleDict({name: nn.Sequential(nn.RMSNorm(size, eps=1e-6), nn.Linear(size, w, bias=False))
+        self.inputs = nn.ModuleDict({name: Interface(nn.RMSNorm(size, eps=1e-6), nn.Linear(size, w, bias=False))
                                      for name, size in inputs.items()})
         self.relation = nn.Parameter(torch.zeros(len(self.relations), w))
         nn.init.normal_(self.relation, std=0.02)
@@ -158,6 +173,7 @@ class RelationalSubstrate(nn.Module):
         sparse = set(config.expert_faculties())
         self.faculties = nn.ModuleDict({name: FacultySubstrate(name, inputs, heads, config, name in sparse)
                                         for name, (inputs, heads) in faculty_layout(config).items()})
+        self.extension = None               # R13 relationships, attached by the tower when configured
 
     def emit_many(self, heads: tuple, **values) -> dict:
         """Run several heads of one faculty on tensors of any leading shape."""
@@ -201,4 +217,9 @@ class RelationalSubstrate(nn.Module):
             groups['active_per_relationship'] = (groups['interfaces'] + f.block.active_parameters()
                                                  + f.norm.weight.numel())
             out[name] = groups
+        if self.extension is not None:
+            out['extension'] = {'embeddings': sum(p.numel() for p in self.extension.embeddings.values()),
+                                'output_heads': sum(p.numel() for p in self.extension.heads.parameters()),
+                                'interfaces': sum(p.numel() for p in self.extension.inputs.parameters()),
+                                'total': self.extension.parameter_count()}
         return out

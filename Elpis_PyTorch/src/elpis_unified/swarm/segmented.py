@@ -501,6 +501,21 @@ class SegmentedCarrier(CorrectedCarrier):
         self.reads += 1
         return sel, code.clone()
 
+    @torch.no_grad()
+    def read_bounded(self, harp, prefix, pooled, *, generation, requested, cursor=24, authority=None, limit: int):
+        """The contiguous ``read_bounded`` over shared blocks."""
+        self.check_read(harp, prefix, pooled, generation, requested, cursor, authority)
+        cand = self.candidates(int(self.cue(prefix)))
+        if not 0 < len(cand) <= limit:
+            raise LookupError('candidate bound')
+        q = harp.project_query(pooled)
+        sel = int(cand[0] if len(cand) == 1 else cand[int((self.gather('keys', cand) @ q[0]).argmax())])
+        absolute = sel + self.origin
+        block = bisect.bisect_right(self.starts, absolute) - 1
+        code = self.codes[self.blocks[block].pages[absolute - self.starts[block], cursor].long()][None]
+        self.reads += 1
+        return sel, code.clone()
+
     # ------------------------------------------------------------- lifecycle
     @torch.no_grad()
     def retire(self):

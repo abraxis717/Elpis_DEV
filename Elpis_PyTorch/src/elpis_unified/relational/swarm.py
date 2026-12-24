@@ -35,9 +35,13 @@ class RelationalDroneSession(RelationalPass, DroneSession):
         child.register = self.register.copy()
         child.relational_counters = collections.Counter(self.relational_counters)
         child.core = RelationalCore(self.model.tower, False)
-        for name in ('geometry_readout', 'pending_stimulus'):
+        child.latent_position = self.latent_position
+        for name in ('geometry_readout', 'pending_stimulus', 'pending_latent'):
             value = getattr(self.core.backbone, name)
-            setattr(child.core.backbone, name, None if value is None else value.clone())
+            if isinstance(value, tuple):
+                value = tuple(None if v is None else v.clone() for v in value)
+            setattr(child.core.backbone, name, value if value is None or isinstance(value, tuple)
+                    else value.clone())
         return child
 
     # ------------------------------------------------------------- conditioning outside the session
@@ -68,12 +72,17 @@ class RelationalSwarmRuntime(SwarmRuntime):
     def __init__(self, tower, config: RuntimeConfig | None = None):
         need(tower.relational is not None, 'the tower has no relational substrate')
         super().__init__(tower, config)
-        self.relational_kernels = RelationalKernels(tower, exact=self.config.exact)
+        self.relational_kernels = RelationalKernels(tower, exact=self.config.exact,
+                                                    graph='eager' if self.config.graph == 'eager' else 'traced')
 
     # ------------------------------------------------------------- requests
     def deliberate(self, drone_id: int, *, deadline_us=None):
         """Internal evolution (retrieval, refinement, publication) without a byte; nothing is committed."""
         return self._submit(drone_id, 'deliberate', deadline_us=deadline_us)
+
+    def evolve(self, drone_id: int, *, reflect: bool = False, deadline_us=None):
+        """Internal evolution without a byte (``RelationalSession.evolve``); nothing is committed."""
+        return self._submit(drone_id, 'evolve', reflect, deadline_us=deadline_us)
 
     def observe_relational(self, drone_id: int, data: bytes, *, deadline_us=None):
         """Independent observation processing: admit bytes one at a time, publishing each position."""
@@ -91,6 +100,8 @@ class RelationalSwarmRuntime(SwarmRuntime):
 
     def _program(self, drone, request):
         s = drone.session
+        if request.kind == 'evolve':
+            return (yield from self._forward(s.internal_evolution(request.args[0])))
         if request.kind == 'deliberate':
             s._live()
             need(s._pending is None, 'deliberation at action boundaries only')
@@ -121,6 +132,8 @@ class RelationalSwarmRuntime(SwarmRuntime):
 
     def _commit(self, drone, ticket, byte):
         s = drone.session
+        if s.can_commit(ticket, byte):
+            yield from self._forward(s.internal_transition())     # precedes the committed byte's step
         if s.core.backbone.pending_stimulus is not None:          # the stimulated step runs in the session
             s.commit(ticket, torch.tensor([[byte]], dtype=torch.long))
             drone.committed += 1
@@ -133,6 +146,8 @@ class RelationalSwarmRuntime(SwarmRuntime):
 
     def _observe_external(self, drone, data, resident):
         s = drone.session
+        if isinstance(data, (bytes, bytearray)) and data:
+            yield from self._forward(s.internal_transition())
         if s.core.backbone.pending_stimulus is not None:
             return s.observe_external(data, resident=resident)
         publication = s.publication() if isinstance(data, (bytes, bytearray)) and data else None

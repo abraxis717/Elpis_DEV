@@ -30,7 +30,7 @@ import torch
 from torch.nn import functional as F
 
 from ..checkpoint import cpu_state, state_digest
-from . import fixtures, forward
+from . import calibration, credit, evolution, fixtures, fixtures13, forward
 
 SCHEMA = 'elpis-relational-trainer/1'
 METHODS = ('expected', 'gumbel', 'reinforce', 'value')
@@ -70,10 +70,18 @@ class TrainSpec:
     # retrieving at the question mark, a strategy that turns wrong as soon as there are two keys
     curriculum_families: tuple = ('lookup', 'chain')
     seed: int = 40001
+    stimulate_timing: str = 'learned'        # learned | oracle | always (extension stimulation)
+    stimulate_cost: float = 0.0              # price of one stimulated step
+    calibration: tuple = ()                  # interface inputs to condition (relational/calibration.py)
+    credit: str | None = None                # None | 'counterfactual' publication credit
+    credit_samples: int = 4
+    credit_gate_weight: float = 1.0
+    credit_content_weight: float = 0.5
 
     def __post_init__(self):
         object.__setattr__(self, 'families', tuple(self.families))
         object.__setattr__(self, 'ablate', tuple(self.ablate))
+        object.__setattr__(self, 'calibration', tuple(self.calibration))
         object.__setattr__(self, 'curriculum', tuple((float(a), int(b)) for a, b in self.curriculum))
         object.__setattr__(self, 'betas', tuple(float(b) for b in self.betas))
         object.__setattr__(self, 'curriculum_families', tuple(self.curriculum_families))
@@ -81,11 +89,14 @@ class TrainSpec:
         need(self.steps >= 1 and self.lr > 0 and self.cost >= 0 and self.entropy >= 0, 'training spec')
         need(0 <= self.explore_final <= self.explore < 1, 'exploration floor')
         need(0 < self.gate_temperature <= 1, 'gate temperature')
+        need(self.stimulate_timing in ('learned', 'oracle', 'always'), 'stimulation timing')
+        need(self.credit in (None, 'counterfactual'), 'publication credit')
 
     def to_dict(self) -> dict:
         out = dataclasses.asdict(self)
         out['routes']['probabilities'] = list(out['routes']['probabilities'])
         out['families'], out['ablate'] = list(self.families), list(self.ablate)
+        out['calibration'] = list(self.calibration)
         out['curriculum'] = [list(c) for c in self.curriculum]
         out['betas'] = list(self.betas)
         out['curriculum_families'] = list(self.curriculum_families)
@@ -115,6 +126,17 @@ def frozen_digest(tower, names) -> str:
         if name in BUFFERS:
             picked[name] = buffer.detach().cpu()
     return state_digest(picked)
+
+
+def uses_evolution(tower, spec: TrainSpec) -> bool:
+    """Whether a run needs the R13 forward pass; otherwise it is exactly the R12 one."""
+    return (tower.relational.config.extension is not None or spec.routes.writes == 'fixed'
+            or spec.credit is not None)
+
+
+def _plan_logits(tower, trace):
+    module = evolution if isinstance(trace, evolution.Trace) else forward
+    return module.plan_logits(tower, trace)
 
 
 def plan_cost(spec: TrainSpec, device) -> torch.Tensor:
@@ -168,7 +190,7 @@ class Objective:
             if spec.method == 'gumbel' and learned:
                 loss = self._gumbel(ep, trace, mask, positions, floor, generator, metrics)
             else:
-                ce = _ce(forward.plan_logits(tower, trace), ep.y)                     # [3, B, T]
+                ce = _ce(_plan_logits(tower, trace), ep.y)                            # [3, B, T]
                 probabilities = trace.plan_probabilities()
                 expected = (probabilities * ce).sum(0)
                 if spec.method == 'value' and learned:
@@ -185,6 +207,13 @@ class Objective:
                     compute = (probabilities * plan_cost(spec, ce.device)).sum(0).mean()
                     writes = spec.write_cost * (trace.write_o + trace.write_e).mean()
                     loss = task + compute + writes
+                    stimulate = getattr(trace, 'stimulate', None)
+                    if spec.stimulate_cost and stimulate is not None:
+                        loss = loss + spec.stimulate_cost * stimulate.mean()
+                    if spec.credit == 'counterfactual':
+                        terms = credit.publication_credit(tower, ep, trace, generator, samples=spec.credit_samples)
+                        loss = loss + spec.credit_gate_weight * terms['gate'] + spec.credit_content_weight * terms['content']
+                        metrics['credit_positive'] = float(terms['positive'])
                 metrics['task'] = float(task.detach())
         return loss + entropy, metrics
 
@@ -257,6 +286,10 @@ class FrozenTrainer:
         need(tower.relational is not None, 'the tower has no relational substrate')
         self.tower, self.spec = tower, spec
         tower.set_mode(False)
+        if spec.calibration:                  # from the frozen weights as they now are (also on resume)
+            streams = [fixtures13.FAMILIES[f](calibration.SEED + i, rows=16).x
+                       for i, f in enumerate(dict.fromkeys(spec.families))]     # inputs only, never targets
+            self.calibration_report = calibration.calibrate(tower, spec.calibration, streams=streams)
         self.groups = ownership(tower, spec.joint)
         trainable = set(self.groups['trainable'])
         for name, p in tower.named_parameters():
@@ -283,7 +316,7 @@ class FrozenTrainer:
             options = {}
         else:
             options = {'size': size}
-        return fixtures.training_episode(self.spec.seed, step, self.spec.families, **options)
+        return fixtures13.training_episode(self.spec.seed, step, self.spec.families, **options)
 
     def backward(self, ep, step: int) -> dict:
         """Accumulate the gradient of one episode (no optimizer step)."""
@@ -293,9 +326,13 @@ class FrozenTrainer:
         routes = spec.routes
         if spec.method == 'reinforce' and routes.mode == 'learned':
             routes = dataclasses.replace(routes, explore=self.objective.floor(step))
-        trace = forward.run(self.tower, ep, routes=routes, decisions=self.objective.decisions(),
-                            oracle_pages=spec.oracle_pages, ablate=frozenset(spec.ablate), generator=generator,
-                            gate_temperature=self.objective.temperature(step))
+        options = dict(routes=routes, decisions=self.objective.decisions(), oracle_pages=spec.oracle_pages,
+                       ablate=frozenset(spec.ablate), generator=generator,
+                       gate_temperature=self.objective.temperature(step))
+        if uses_evolution(self.tower, spec):
+            trace = evolution.run(self.tower, ep, stimulate_timing=spec.stimulate_timing, **options)
+        else:
+            trace = forward.run(self.tower, ep, **options)
         loss, metrics = self.objective(ep, trace, step, generator)
         need(torch.isfinite(loss), 'non-finite loss')
         loss.backward()
@@ -383,7 +420,8 @@ class FrozenTrainer:
 # ---------------------------------------------------------------- evaluation
 @torch.no_grad()
 def evaluate(tower, episodes, *, routes: forward.Routes | None = None, ablate=(), oracle_pages: bool = False,
-             decisions: str = 'hard', generator=None, gate_temperature: float = 1.0) -> dict:
+             decisions: str = 'hard', generator=None, gate_temperature: float = 1.0, stimulate_timing: str = 'learned',
+             encoder=None) -> dict:
     """Held-out measurement with hard execution of the selected plans.
 
     Per kind of scored position: accuracy, cross entropy, the probability-weighted
@@ -391,36 +429,44 @@ def evaluate(tower, episodes, *, routes: forward.Routes | None = None, ablate=()
     publications, unnecessary and missing hops against the oracle plan."""
     routes = routes or forward.Routes()
     totals: dict = {}
-    ops = {'positions': 0, 'hops': 0.0, 'writes': 0.0, 'unnecessary': 0, 'missing': 0, 'plan_correct': 0}
+    ops = {'positions': 0, 'hops': 0.0, 'writes': 0.0, 'unnecessary': 0, 'missing': 0, 'plan_correct': 0,
+           'stimulations': 0.0, 'retentions': 0.0}
     usage = {'plan_counts': [0, 0, 0]}
+    extended = tower.relational.config.extension is not None or routes.writes == 'fixed'
+
+    def execute(ep, mode):
+        options = dict(routes=routes, decisions=mode, oracle_pages=oracle_pages, ablate=frozenset(ablate),
+                       generator=generator, gate_temperature=gate_temperature)
+        if extended:
+            return evolution.run(tower, ep, stimulate_timing=stimulate_timing, encoder=encoder, **options)
+        return forward.run(tower, ep, **options)
+
     for ep in episodes:
-        trace = forward.run(tower, ep, routes=routes, decisions=decisions, oracle_pages=oracle_pages,
-                            ablate=frozenset(ablate), generator=generator, gate_temperature=gate_temperature)
-        logits = forward.plan_logits(tower, trace)                               # [3, B, T, 256]
+        trace = execute(ep, decisions)
+        logits = _plan_logits(tower, trace)                                      # [3, B, T, 256]
         plan = trace.plan()
         selected = torch.gather(logits, 0, plan[None, :, :, None].expand(1, *logits.shape[1:]))[0]
         ce = _ce(selected, ep.y)
         correct = selected.argmax(-1) == ep.y
         # soft: the probability-weighted accuracy of every plan's prediction
-        soft_trace = forward.run(tower, ep, routes=routes, decisions='soft', oracle_pages=oracle_pages,
-                                 ablate=frozenset(ablate), generator=generator,
-                                 gate_temperature=gate_temperature) if routes.mode == 'learned' else None
+        soft_trace = execute(ep, 'soft') if routes.mode == 'learned' else None
         if soft_trace is not None:
-            soft_logits = forward.plan_logits(tower, soft_trace)
+            soft_logits = _plan_logits(tower, soft_trace)
             soft_correct = (soft_trace.plan_probabilities() * (soft_logits.argmax(-1) == ep.y)).sum(0)
         else:
             soft_correct = correct.float()
         for kind in ep.kind[ep.mask].unique().tolist():
             at = ep.mask & (ep.kind == kind)
-            entry = totals.setdefault(fixtures.KINDS[kind], {'n': 0, 'correct': 0.0, 'soft': 0.0, 'ce': 0.0,
-                                                             'hops': 0.0, 'horizon': {}})
+            entry = totals.setdefault(fixtures13.KINDS[kind], {'n': 0, 'correct': 0.0, 'soft': 0.0, 'ce': 0.0,
+                                                               'hops': 0.0, 'horizon': {}})
             entry['n'] += int(at.sum())
             entry['correct'] += float(correct[at].sum())
             entry['soft'] += float(soft_correct[at].sum())
             entry['ce'] += float(ce[at].sum())
             entry['hops'] += float(plan[at].sum())
-            if kind in (fixtures.REGISTER, fixtures.REGISTER_LOOKUP, fixtures.DELAYED, fixtures.COMPOSED):
-                for lo, hi in ((1, 2), (3, 8), (9, 16), (17, 31), (32, 63)):
+            if kind in (fixtures.REGISTER, fixtures.REGISTER_LOOKUP, fixtures.DELAYED, fixtures.COMPOSED,
+                        fixtures13.RECALL_LOOKUP, fixtures13.RECALL_CHAIN, fixtures13.UPDATE):
+                for lo, hi in ((1, 2), (3, 8), (9, 16), (17, 31), (32, 63), (64, 127), (128, 255)):
                     near = at & (ep.horizon >= lo) & (ep.horizon <= hi)
                     if near.any():
                         bucket = entry['horizon'].setdefault(f'{lo}-{hi}', [0.0, 0])
@@ -429,6 +475,11 @@ def evaluate(tower, episodes, *, routes: forward.Routes | None = None, ablate=()
         ops['positions'] += plan.numel()
         ops['hops'] += float(plan.sum())
         ops['writes'] += float(trace.write_o.sum() + trace.write_e.sum())
+        if getattr(trace, 'stimulate', None) is not None:
+            ops['stimulations'] += float(trace.stimulate.sum())
+        for name in ('retain_o', 'retain_e'):
+            if getattr(trace, name, None) is not None:
+                ops['retentions'] += float(getattr(trace, name).sum())
         ops['unnecessary'] += int((plan > ep.hops).sum())
         ops['missing'] += int((plan < ep.hops).sum())
         ops['plan_correct'] += int((plan == ep.hops).sum())
@@ -446,6 +497,8 @@ def evaluate(tower, episodes, *, routes: forward.Routes | None = None, ablate=()
             'soft_accuracy': sum(e['soft'] for e in totals.values()) / max(n, 1),
             'hops_per_position': ops['hops'] / ops['positions'],
             'publications_per_position': ops['writes'] / ops['positions'],
+            'stimulations_per_position': ops['stimulations'] / ops['positions'],
+            'retentions_per_position': ops['retentions'] / ops['positions'],
             'unnecessary_hop_rate': ops['unnecessary'] / ops['positions'],
             'missing_hop_rate': ops['missing'] / ops['positions'],
             'destination_accuracy': ops['plan_correct'] / ops['positions'],

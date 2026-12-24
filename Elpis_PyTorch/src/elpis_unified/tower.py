@@ -94,6 +94,10 @@ class UnifiedTower(OODAModel):
             from .relational.substrate import RelationalSubstrate
             with seeded(config.seed, 'relational'):
                 self.relational = RelationalSubstrate(config.relational)
+            if config.relational.extension is not None:       # its own stream: R12 weights are unchanged
+                from .relational.extension import Extension
+                with seeded(config.seed, 'relational-r13'):
+                    self.relational.extension = Extension(config.relational)
         self.authority.capture()
 
     # ------------------------------------------------------------- placement
