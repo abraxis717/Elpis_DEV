@@ -3,6 +3,8 @@
 
 Files that this programme modifies on purpose are listed in ``ALLOWED_CHANGES``
 with the reason; anything else that differs from its manifest digest fails.
+Nothing outside ``Elpis_PyTorch/`` may differ from the baseline, except the
+files in ``APPROVED_OUTSIDE`` at exactly the approved content.
 """
 from __future__ import annotations
 
@@ -18,6 +20,17 @@ BASELINE = "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
 # destination path (manifest form) -> why it may differ from the baseline
 ALLOWED_CHANGES: dict[str, str] = {
     "Elpis_PyTorch/pyproject.toml": "R1: unified installable distribution (ooda_dev had no packaging metadata)",
+}
+# repository path outside Elpis_PyTorch/ -> (sha256 of the approved content, why it was approved). The digest keeps
+# the exception to what was approved: any further edit to one of these files fails the check again.
+APPROVED_OUTSIDE: dict[str, tuple[str, str]] = {
+    "ELPIS_SYSTEM.json": (
+        "1f3d44b94eac7587667c172f1a60d94c11942d652b4e7c4a198a0f7bd4c1a292",
+        "user-approved CI fix (6357967): registers Elpis_PyTorch as a repository surface and names its "
+        "directory-name exemptions"),
+    "tests/boundary/test_system_authority.py": (
+        "4fffb3f7c182caec595136c5526f1c19efa69b24d521519c1ea192b05ede9fd3",
+        "user-approved CI fix (6357967): the boundary test honors those exemptions and fails on stale ones"),
 }
 
 
@@ -41,8 +54,12 @@ def main() -> int:
                              capture_output=True, text=True, timeout=60, check=True).stdout.split("\n")
         rows = [r.split("\t") for r in out if r]
         outside = [r[-1] for r in rows if not r[-1].startswith("Elpis_PyTorch/")]
+        approved = [p for p in outside if p in APPROVED_OUTSIDE and (repo / p).is_file()
+                    and sha256_file(repo / p) == APPROVED_OUTSIDE[p][0]]
+        outside = [p for p in outside if p not in approved]
         suite.metric("git_status_counts", {k: sum(r[0][0] == k for r in rows) for k in "AMDR"})
-        suite.check(not outside, "no change outside Elpis_PyTorch/", outside=outside[:10])
+        suite.metric("approved_outside_changes", {p: APPROVED_OUTSIDE[p][1] for p in approved})
+        suite.check(not outside, "no change outside Elpis_PyTorch/ beyond the approved files", outside=outside[:10])
         removed = [r[-1] for r in rows if r[0][0] in "DR"]
         suite.check(not removed, "no baseline file deleted or renamed", removed=removed[:10])
     except (OSError, subprocess.SubprocessError) as exc:
