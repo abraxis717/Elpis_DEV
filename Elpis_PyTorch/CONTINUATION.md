@@ -75,24 +75,28 @@ schedulable as two operations; expert accounting is deferred.
 
 ## Relational substrate (R12)
 
-Start with `RELATIONAL.md`, then `evidence/R12/RESULTS.md` (what passed, what
-failed, with per-seed numbers). Requalify with `qualification/run_all.py`
-(`q12_*`); reproduce experiments with `tools/relational_experiments.py` and
-judge them against `evidence/R12/predeclared_gates.json` with
-`tools/r12_report.py`. Do not change the gates after seeing results; a new
-question needs a new, predeclared assay.
+Start with `RELATIONAL.md`, then `evidence/R12/RESULTS.md` (findings, gates, per-seed numbers). Requalify with
+`qualification/run_all.py` (`q12_*`); reproduce experiments with `tools/relational_experiments.py` and judge
+them against `evidence/R12/predeclared_gates.json` with `tools/r12_report.py`. Do not change the gates after
+seeing results; a new question needs a new, predeclared assay.
 
-1. **Long contexts.** The query is learned, the 8-byte cue is configured (the
-   fixture namespace). The carrier refuses more than 64 pages under one cue, so
-   relational retrieval fails closed (direct action) on long single-namespace
-   contexts. A learned or constructed cue is a new relationship with its own
-   contract.
-2. **Pretrained faculties.** Condition 2 pretrains a small tower on the
-   predecessor's assays; historical checkpoints are unpublished (blocked).
-3. **Stimulation** (`observe.stimulate`) is optional, off by default, screened
-   with one seed only.
-4. **GPU.** `q12_device.py` compares CPU and CUDA when a device exists; nothing
-   has run on one.
+Next boundary, in order:
+
+1. **Memory across positions.** Register writes and recall are not learned in the gated arms, although oracle
+   routes show the interfaces can carry the computation. The exploratory `observe.stimulate` relationship learns
+   register recall on three seeds by storing the value in the frozen recurrence. Make it a gated arm on the full
+   task mix, and give publication writes their own credit signal (for example a counterfactual write/no-write
+   comparison).
+2. **Train with a hop price.** At 0.03 two-hop retrieval is learned and unnecessary hops nearly vanish; declare
+   it as the training setting of the next arm comparison.
+3. **Pretrained faculties.** Outcomes follow the frozen weights (only the seed-7 Tower is usable for temporal
+   and geometric). Find what differs between the frozen Towers before training more substrates on them.
+4. **Unseen keys.** The learned query does not generalize to identities absent from training.
+5. **Long contexts.** The query is learned, the 8-byte cue is configured (the fixture namespace). The carrier
+   refuses more than 64 pages under one cue, so relational retrieval fails closed (direct action) on long
+   single-namespace contexts. A learned or constructed cue is a new relationship with its own contract.
+6. **GPU.** `q12_device.py` compares CPU and CUDA when a device exists; nothing has run on one. Historical
+   pretrained checkpoints are unpublished (blocked).
 
 ## Boundaries to keep
 
