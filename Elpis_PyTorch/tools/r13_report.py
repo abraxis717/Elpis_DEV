@@ -196,8 +196,8 @@ def reference_reproduction(runs: Runs) -> dict:
             'host_note': 'the R13 host is not the R12 host (a container restart moved to a slower Xeon), so '
                          'float32 rounding may differ; historical R12 numbers are not replaced',
             'training': compared, 'discrepancies': discrepancies, 'mechanical': mechanical,
-            'full_qualification': summary.get('totals') and {'totals': summary['totals'],
-                                                             'git': summary.get('git'), 'utc': summary.get('utc')}}
+            'full_qualification': None if not summary else {k: summary.get(k) for k in (
+                'git', 'checks_passed', 'checks_total', 'blocked_gates', 'failed')}}
 
 
 def repository_conservation() -> dict:
@@ -709,6 +709,32 @@ def swarm() -> dict:
     return data
 
 
+def qualification_matrix() -> dict:
+    summary = load_json(ROOT / 'evidence' / 'summary.json')
+    if summary is None:
+        return {'status': 'HOLD', 'reason': 'no full qualification summary'}
+    return {'schema': 'elpis-r13-qualification-matrix/1', 'git': summary.get('git'),
+            'checks_passed': summary.get('checks_passed'), 'checks_total': summary.get('checks_total'),
+            'blocked_gates': summary.get('blocked_gates'), 'failed_suites': summary.get('failed'),
+            'suites': summary.get('suites')}
+
+
+def ownership(runs: Runs) -> dict:
+    """Trainable parameters by faculty for the selected configurations, from the run records."""
+    out = {'schema': 'elpis-r13-parameter-ownership/1', 'shared_by_every_drone': True, 'per_drone_parameters': 0,
+           'configurations': {}}
+    for label in ('dense_small', runs_label_for_cost(runs), 'stim_both', 'retrieval_operand', 'compose_learned'):
+        r = runs.seeds(label)
+        if not r:
+            continue
+        record = next(iter(r.values()))
+        out['configurations'][label] = {
+            'by_faculty': record['parameters'].get('by_faculty'), 'trainable': record['parameters'].get('trainable'),
+            'total': record['parameters'].get('total'), 'frozen': record.get('frozen', {}).get('frozen_parameters'),
+            'optimizer_owns': 'tower.relational only'}
+    return out
+
+
 # ------------------------------------------------------------------ RESULTS.md
 def fmt(value, digits=3):
     if value is None:
@@ -864,6 +890,8 @@ def main(argv=None) -> int:
     out['runtime_performance.json'] = perf
     out['relational_swarm_qualification.json'] = swarm()
     out['errors.json'] = runs.errors()
+    out['qualification_matrix.json'] = qualification_matrix()
+    out['relational_parameter_ownership.json'] = ownership(runs)
     for name, value in out.items():
         write(name, value)
     (R13 / 'RESULTS.md').write_text(results_markdown(out))
