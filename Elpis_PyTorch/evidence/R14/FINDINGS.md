@@ -31,9 +31,14 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
 - **Evidence stimulation served near chance** because training weighted it by a route probability that collapsed to
   about 0.015 while the model enlarged the payload to the cap; serving then thresholds the route away. Serving with
   the training weighting restores local accuracy to 1.0.
-- **Straight-through route gradients are unstable here:** on the trained composition weights a sampled-off gate
-  passes through normalizations of zero vectors, and the estimate is orders of magnitude larger than the exact
-  expected-plan gradient. *Pending: the commitment training arms.*
+- **Training with sampled route decisions closes that gap.** On the composition mix, straight-through decisions
+  reach hard accuracy 0.72 on operand lookup, 0.79 on update and 0.23 on the held-out chain (expected-plan training:
+  0.53, 0.71, 0.06; mixed 0.57 against 0.60) with a mean soft-to-hard gap of at most 0.013 on the composition
+  families; annealed route probabilities reach 0.77, 0.77 and 0.04 with a mean gap of at most 0.045. Expected-plan
+  training leaves 0.24 on update.
+- **The straight-through gradient estimate itself is often poor:** against the exact expected-plan gradient at the
+  trained weights its relative bias reaches 2e6 and its mean can point the other way (a sampled-off gate passes
+  through normalizations of zero vectors), mostly for weights not trained with it.
 - **Training the stimulation with hard selection and a plain straight-through gradient diverges** on every seed: the
   unclipped gradient norm passes float32 range after 64, 88 and 70 steps (no element is non-finite). The gate
   multiplies the raw payload before the cap, so a closed gate's backward pass treats a payload that has grown to
@@ -101,11 +106,12 @@ pending.*
 
 - **Complete-span supervision qualifies** (unseen identities 0.95-0.98, complete spans 0.99-1.00); the opt-in
   exact key check resolves anagrams that the order-blind page encoding cannot (top-1 1.0, accuracy 0.93-0.98)
-  without changing other variants. Identities built from never-trained bytes stay at 0.64-0.71, and at 1,024
-  candidates two seeds lose more than 0.05 against 32 (0.89-0.95 against 0.94-0.98).
-- **Supervision does not transfer to autonomy:** annealed away, complete spans fall to 0.48-0.66 and unseen
-  accuracy to 0.65-0.91; fully autonomous selection fails on one seed (0.63). Autonomous operand selection is not
-  learned.
+  without changing other variants. Identities built from never-trained bytes stay at 0.64-0.71. At 1,024
+  candidates the mean loss against 32 is 0.050, at the 0.05 limit (two seeds lose 0.06 and 0.09). Supervised
+  selection is the labelled diagnostic arm.
+- **Supervision does not transfer to autonomy:** the predeclared principal (supervision annealed to zero) falls to
+  complete spans 0.48-0.66 and unseen accuracy 0.65-0.91, and loses 0.10 at 1,024 candidates; fully autonomous
+  selection fails on one seed (0.63). Autonomous operand selection is not learned.
 
 ## Temporal addressing (R14G)
 

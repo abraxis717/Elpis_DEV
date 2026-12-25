@@ -1183,6 +1183,103 @@ def results_markdown(evidence: Path) -> str:
     return '\n'.join(out)
 
 
+COMMIT_COMPOSITIONS = ('operand_lookup', 'recall_lookup', 'recall_chain', 'update', 'mixed')
+STIM_COMPOSITIONS = ('lookup', 'chain', 'register_lookup', 'delayed', 'mixed')
+
+
+def commitment_gates(evidence: Path) -> list:
+    """R14C trained arms: the soft-hard gap (soft minus hard, mean over seeds) on the composition families."""
+    out = []
+    for name, label, families in (('commitment', 'commit_expected', COMMIT_COMPOSITIONS),
+                                  ('commitment', 'commit_st', COMMIT_COMPOSITIONS),
+                                  ('commitment', 'commit_annealed', COMMIT_COMPOSITIONS),
+                                  ('stimulation', 'stim_annealed', STIM_COMPOSITIONS),
+                                  ('stimulation_bounded', 'stim_hard_bounded', STIM_COMPOSITIONS)):
+        runs = study(evidence, name)
+        label_ = f'{label}: soft-hard gap <= 0.05 on composition families'
+        if values(runs, label, lambda run: 1) is None:
+            out.append(gate(label_, None))
+            continue
+        gaps = {f: mean(values(runs, label, lambda run, f=f: run['evaluation']['families'][f]['soft_accuracy']
+                               - run['evaluation']['families'][f]['accuracy'])) for f in families}
+        worst = max(gaps, key=gaps.get)
+        out.append(gate(label_, gaps[worst] <= 0.05, worst_family=worst, gap=round(gaps[worst], 4),
+                        largest_absolute=round(max(abs(v) for v in gaps.values()), 4)))
+    failed = [r for r in (load(evidence / 'runs' / 'stimulation.json') or {'runs': []})['runs']
+              if r.get('error') and r['config']['label'] == 'stim_hard_forward']
+    if failed:
+        out.append(gate('stim_hard_forward: straight-through hard-forward stimulation trains', False,
+                        stopped_seeds=len(failed), reason='gradient norm overflow (stimulation_gradients.json)'))
+    return out
+
+
+def second_hop_gates(record: dict | None) -> list:
+    if not record or not record.get('successor'):
+        return [gate('R14E second-hop successor', None)]
+    succ = record['successor']
+    two, reference = succ['two_hop_per_seed'], succ['r13_selected_two_hop_per_seed']
+    follow = record['stages']['successor_content']['learned']['second_page_substitution'][
+        'follow_rate_of_originally_correct']
+    removed = succ['ablations']['apra']
+    return [gate('successor two-hop >= 0.70 every seed', every(two, 0.70), per_seed=rounded(two)),
+            gate('successor two-hop mean no lower than the R13 selection', mean(two) >= mean(reference),
+                 mean=round(mean(two), 4), r13=round(mean(reference), 4)),
+            gate('successor held-out chain >= 0.531 every seed', every(succ['held_out_chain_per_seed'], 0.531),
+                 per_seed=rounded(succ['held_out_chain_per_seed'])),
+            gate('successor second-page substitution follow rate >= 0.90', every(follow, 0.90),
+                 per_seed=rounded(follow)),
+            gate('successor APRA removal drop >= 0.25 on two-hop', mean(two) - mean(removed) >= 0.25,
+                 drop=round(mean(two) - mean(removed), 4))]
+
+
+def selection_gates(evidence: Path) -> list:
+    """R14F: the predeclared principal (span supervision annealed to zero) and the labelled diagnostics."""
+    runs = study(evidence, 'selection')
+    out = []
+    for arm, role in (('selection_curriculum', 'principal'), ('selection_supervised', 'diagnostic'),
+                      ('selection_autonomous', 'R13 reference')):
+        pick = lambda variant, *path, arm=arm: values(                                          # noqa: E731
+            runs, arm, lambda run: _dig(run['evaluation']['operands'][variant], path))
+        if pick('unseen', 'ranked', 'accuracy') is None:
+            out.append(gate(f'{arm} ({role}): operand selection', None))
+            continue
+        spans = pick('unseen', 'source_profile', 'complete')
+        unseen = pick('unseen', 'ranked', 'accuracy')
+        drops = [a - b for a, b in zip(pick('candidates_32', 'ranked', 'accuracy'),
+                                       pick('candidates_1024', 'ranked', 'accuracy'))]
+        out += [gate(f'{arm} ({role}): complete-identity selection >= 0.90 on unseen', mean(spans) >= 0.90,
+                     per_seed=rounded(spans)),
+                gate(f'{arm} ({role}): unseen one-hop >= 0.85 every seed', every(unseen, 0.85),
+                     per_seed=rounded(unseen)),
+                gate(f'{arm} ({role}): 1,024 candidates degrade <= 0.05 from 32 (mean)', mean(drops) <= 0.05,
+                     mean_drop=round(mean(drops), 4), per_seed=rounded(drops))]
+    return out
+
+
+def _dig(value, path):
+    for key in path:
+        value = value[key]
+    return value
+
+
+def phase_sections(evidence: Path, files: dict) -> list:
+    """Predeclared rules of the studies the learned-memory and integrated sections do not cover."""
+    justification = (files.get('temporal_addressing.json') or {}).get('justification')
+    verdict = (files.get('frozen_compatibility.json') or {}).get('verdict')
+    return [{'name': 'R14C trained commitment', 'gates': commitment_gates(evidence)},
+            {'name': 'R14E second hop', 'gates': second_hop_gates(files.get('hypothesis_integration.json'))},
+            {'name': 'R14F operand selection and retrieval', 'gates': selection_gates(evidence)},
+            {'name': 'R14G temporal addressing', 'gates': [
+                gate('a temporal composition beats present and history control by 0.10 on every seed',
+                     None if justification is None else justification['justified'],
+                     best=None if justification is None else justification['best'],
+                     margins=None if justification is None else justification['min_margin_per_seed'])]},
+            {'name': 'R14I frozen compatibility', 'gates': [
+                gate('input calibration on pretrained faculties supported (gain >= 0.05, random within 0.02)',
+                     None if verdict is None else verdict['supported'],
+                     gain=None if verdict is None else verdict['calibration_gain_memory_mixed'])]}]
+
+
 def qualification(evidence: Path, sections: list) -> dict:
     counts: dict = {}
     for section in sections:
@@ -1203,6 +1300,7 @@ def main(argv=None) -> int:
                      **{k: v for k, v in followup.items() if k[0].startswith('temporal_')}}
     every_run = {**memory, **credit, **frozen, **temporal_runs, **study(evidence, 'calibration'),
                  **study(evidence, 'integrated'), **study(evidence, 'hop2'), **study(evidence, 'stimulation'),
+                 **study(evidence, 'stimulation_bounded'),
                  **study(evidence, 'selection'), **study(evidence, 'commitment'),
                  **study(evidence, 'hop2_calibration'), **study(evidence, 'integrated_calibration'),
                  **study(evidence, 'integrated_steps'), **study(evidence, 'retrieval_probe'),
@@ -1244,6 +1342,7 @@ def main(argv=None) -> int:
                                                         ('commit_expected', 'commit_st', 'commit_annealed'),
                                                         'hard_commitment.json')}
     sections = [{'name': 'mechanical', 'gates': mechanical_gates(evidence, every_run)}]
+    sections += phase_sections(evidence, files)
     if memory:
         sections.append({'name': 'learned memory', 'gates': files['learned_memory_control.json']['gates']})
     if integrated:

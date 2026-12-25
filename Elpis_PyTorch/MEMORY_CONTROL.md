@@ -33,6 +33,10 @@ four-value protect gate.
 Under `partition` the orientation is computed from the byte columns only and never sees explicit content, so
 whole contexts are processed in one pass and explicit operations interleave at no cost to the recurrence.
 
+Trained with the same controller, only `partition` keeps both stored associations and the byte skills: `augment`
+loses retention over 128 bytes (0.07), `override` loses local and lookup prediction (0.44, 0.28)
+(`evidence/R14/learned_memory_control.json`).
+
 ## The operation contract (`memory.MemoryOp`)
 
 Kinds `noop`, `read`, `overwrite`, `erase`, `accumulate`, `retain`. Payload: key `[4, E]` (explicit
@@ -54,7 +58,9 @@ revision-bound, validated, applied at an action boundary. Publishing a revision 
   have distinct residues among themselves.
 - **dense**: a learned map of the operand's byte embedding (shared by the heads), normalized. Optional temporal
   compositions for the R14G study: the displaced previous byte, two exponential traces, the preceding
-  orientation, or per-head retention; bounded history (at most four bytes and two traces).
+  orientation, or per-head retention; bounded history (at most four bytes and two traces). On context-dependent
+  identities the displaced and multiscale compositions reach 1.00 against 0.75-0.78 for the current byte alone
+  (`evidence/R14/temporal_addressing.json`); geometry and TBCC conditioning do not enter address construction.
 
 ## The controller
 
@@ -109,6 +115,8 @@ host generators and have not been adapted to an accelerator. Nothing has run on 
 
 ## Limits
 
+- Learned control with operation supervision times writes and reads almost exactly; recall of a value held across
+  other operations and selective erasure are not learned (`evidence/R14/FINDINGS.md`).
 - Exact addressing holds 16 byte-keyed associations plus two constant cells; larger loads need narrow cells or
   dense keys, whose recall degrades beyond about 16 items in 18 to 29 dimensions (`memory_capacity.json`).
 - The retrieved value source reads the page the learned query selects; it has no operand lookup unless the R13
