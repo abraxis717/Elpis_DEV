@@ -66,6 +66,14 @@ def private_bytes(session, model: str) -> dict:
     return out
 
 
+def pending_operation_bytes(session) -> dict:
+    """Payloads one drone has queued at a memory commit: the controller request and one operator call (the
+    state slice of an operator call is a view of the drone's own state)."""
+    config = session.model.relational.config.memory
+    key = 4 * config.width() * 4
+    return {'controller_request': 3 * 128 * 4, 'apply_call': key + 4 * 32 * 4 + 3 * 4 * 4, 'read_call': key}
+
+
 def worker(cfg: dict) -> dict:
     import torch
     torch.set_num_threads(cfg['threads'])
@@ -85,6 +93,8 @@ def worker(cfg: dict) -> dict:
     out['memory_idle'] = r13.memory()
     out['marginal_idle_rss_per_drone'] = round((out['memory_idle']['rss'] - out['memory_runtime']['rss']) / resident)
     out['private_state_bytes'] = private_bytes(runtime.drones[ids[0]].session, model)
+    out['pending_operation_bytes'] = pending_operation_bytes(runtime.drones[ids[0]].session) \
+        if model == 'memory' else None
     out['shared_parameter_bytes'] = sum(p.numel() * p.element_size() for p in tower.parameters())
     out['duplicated_parameter_bytes'] = 0
     traffic = r13.Traffic(torch, runtime, ids, eps, 'adaptive')
