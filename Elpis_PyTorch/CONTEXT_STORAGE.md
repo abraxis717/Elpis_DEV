@@ -97,8 +97,9 @@ limit of the keys. `read_bounded` (contiguous and segmented carriers) performs
 the same checks and ranks every same-cue candidate exactly, first maximum in
 candidate order, up to a configured limit, and fails closed above that. Nothing
 is truncated and nothing is re-admitted (`q13_extension`). One read takes about 0.23 ms at 16 same-cue
-candidates and 0.34 ms at 1,024 at one thread; derived bytes per raw byte stay 4.5
-(`evidence/R13/compact_evidence.json`).
+candidates and 0.34 ms at 1,024 at one thread (`evidence/R13/compact_evidence.json`). The contiguous
+carrier it reads holds 4.5 derived bytes per raw byte; the persistent context with address banks and lexical
+postings keeps R12's 41.25 (compact) per appended byte.
 
 ## Bounds
 
