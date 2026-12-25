@@ -183,9 +183,24 @@ def learned_memory_control(evidence: Path, runs: dict) -> dict | None:
                  for e in ('assoc4', 'assoc16', 'memory_mixed')}
              for a in ('mem_exact', 'mem_dense', 'mem_augment', 'mem_override') if values(runs, a, held('assoc4'))}
     return {'schema': 'elpis-r14-learned-memory-control/1', 'arms': arms, 'ablations': ablations,
-            'soft_beside_hard': soft, 'exact_read_rate': exact,
+            'soft_beside_hard': soft, 'exact_read_rate': exact, 'hybrid_condition': hybrid_condition(runs),
             'gates': learned_memory_gates(runs, 'mem_exact') + economy(runs, 'mem_exact'),
             'dense_gates_reported': learned_memory_gates(runs, 'mem_dense')}
+
+
+def hybrid_condition(runs: dict) -> dict | None:
+    """Predeclared: mem_hybrid runs only if dense beats exact on unseen keys and exact beats dense on familiar
+    keys, each by 0.10."""
+    familiar = ('assoc1', 'assoc2', 'assoc4', 'assoc8', 'assoc16')
+    unseen = [values(runs, a, held('assoc_unseen')) for a in ('mem_dense', 'mem_exact')]
+    known = [[values(runs, a, held(e)) for e in familiar] for a in ('mem_exact', 'mem_dense')]
+    if None in unseen or any(x is None for row in known for x in row):
+        return None
+    dense_gain = mean(unseen[0]) - mean(unseen[1])
+    exact_gain = mean([mean(x) for x in known[0]]) - mean([mean(x) for x in known[1]])
+    justified = dense_gain >= 0.10 and exact_gain >= 0.10
+    return {'dense_minus_exact_unseen': round(dense_gain, 4), 'exact_minus_dense_familiar': round(exact_gain, 4),
+            'justified': justified, 'mem_hybrid': 'declared' if justified else 'not run: condition unmet'}
 
 
 def temporal_credit(runs_credit: dict, runs_memory: dict) -> dict | None:
