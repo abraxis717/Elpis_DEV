@@ -286,7 +286,11 @@ def temporal(runs: dict) -> tuple:
                                                         arms['temporal_history_control']['contextual']['per_seed'])]
         justified = {'best': best, 'min_margin_per_seed': [round(m, 4) for m in margins],
                      'justified': all(m >= 0.10 for m in margins)}
-    addressing = {'schema': 'elpis-r14-temporal-addressing/1', 'arms': arms, 'justification': justified}
+    addressing = {'schema': 'elpis-r14-temporal-addressing/1', 'arms': arms, 'justification': justified,
+                  'conditioning': 'Sophontic geometry and TBCC conditioning enter the decision as integration messages, '
+                                  'not address construction (exact keys come from bytes, dense keys from byte '
+                                  'embeddings and, in one arm, the orientation), and the memory fixtures publish no '
+                                  'temporal signal: their effect on address separation or retention is not evaluated'}
     budget = {}
     for label in arms:
         run = runs.get((label, SEEDS[0]))
