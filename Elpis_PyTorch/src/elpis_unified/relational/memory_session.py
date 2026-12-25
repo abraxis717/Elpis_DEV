@@ -38,6 +38,20 @@ class ReadState:
     copy: float
 
 
+ORIENTATION_CAP = 0.125           # a revision moves the orientation by at most this share of its RMS (APRA's cap)
+PROPOSERS = ('decide', 'observe')
+
+
+@dataclasses.dataclass(frozen=True)
+class OrientationProposal:
+    """A revised-orientation proposal from a faculty (APRA: ``decide``). The runtime validates and applies it; the
+    proposer never writes recurrent state. ``delta`` ``[1, 128]``."""
+    source: str
+    revisions: MemoryRevisions
+    sequence: int
+    delta: torch.Tensor
+
+
 class _Staging:
     def __init__(self, session, committed: int = 0):
         """``committed`` bytes are already in the session's position and recent bytes (the batched path)."""
@@ -297,6 +311,37 @@ class MemoryControl:
         self.memory_counters[op.kind] += 1
         self.memory_counters['external'] += 1
         return True, out
+
+    def apply_orientation(self, proposal: OrientationProposal):
+        """Apply a revised-orientation proposal at an action boundary: ``(accepted, reason)``. The orientation
+        moves by the capped delta; no byte is committed, the external position and the recurrent state are
+        unchanged, and pending or older proposals become stale."""
+        self._live()
+        need(self._pending is None, 'a pending action blocks revisions')
+        h = self._h
+        reason = None
+        if proposal.source not in PROPOSERS:
+            reason = 'unknown proposer'
+        elif proposal.sequence <= self.memory_sequence:
+            reason = 'duplicate or out-of-order proposal'
+        elif proposal.revisions != self.memory_revisions():
+            reason = 'stale revision'
+        elif h is None or proposal.delta.shape != h.shape or proposal.delta.dtype != h.dtype \
+                or not bool(torch.isfinite(proposal.delta).all()):
+            reason = 'delta'
+        if reason is not None:
+            self.memory_counters['rejected'] += 1
+            self.memory_log.append(('orientation', reason))
+            return False, reason
+        limit = ORIENTATION_CAP * h.pow(2).mean(-1, keepdim=True).sqrt()
+        size = proposal.delta.pow(2).mean(-1, keepdim=True).sqrt().clamp_min(1e-12)
+        self._h = h + proposal.delta * (limit / size).clamp(max=1.0)
+        self.memory_sequence = proposal.sequence
+        self.memory_revision += 1                     # anything proposed from the old orientation is now stale
+        self.orientation_revision += 1
+        self.decision_revision += 1
+        self.memory_counters['orientation_revisions'] += 1
+        return True, None
 
     # ------------------------------------------------------------- persistence
     def _weights_digest(self) -> str:
