@@ -61,6 +61,10 @@ def main() -> int:
         if data.get('schema') == 'elpis-r13-holdouts/1':
             suite.check(all(r['reproduced'] and r['frozen_unchanged'] for r in data['runs']),
                         f'{path.stem}: every reloaded run reproduced its stored result, frozen unchanged')
+        if data.get('schema') == 'elpis-r13-no-evidence/1':
+            bad = [r for r in data['runs'] if 'error' in r or not r['frozen_unchanged'] or not r.get('reproduced', True)]
+            suite.check(not bad, f'{path.stem}: every run completed, frozen unchanged, stored results reproduced',
+                        bad=[f"{r.get('arm')}/{r.get('seed')}" for r in bad][:4])
         if data.get('schema') == 'elpis-r13-intervention-baselines/1':
             failed = [k for k, v in data['runs'].items() if not (v['reproduced'] and v['frozen_unchanged'])]
             suite.check(not failed, f'{path.stem}: every reloaded run reproduced its stored results, frozen '
