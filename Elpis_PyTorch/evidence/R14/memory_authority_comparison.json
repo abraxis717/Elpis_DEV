@@ -1,0 +1,385 @@
+{
+ "schema": "elpis-r14-memory-authority-comparison/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "0dd5a8edc02061f8452bab1d0dfebeec6f486e2f",
+  "dirty": true
+ },
+ "policies": {
+  "A": "frozen byte controller only",
+  "B": "augment",
+  "C": "override (oracle protect gate)",
+  "D": "partition"
+ },
+ "seeds": {
+  "40001": {
+   "explicit_after_delay": {
+    "augment": {
+     "0": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "1": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.24515822529792786
+     },
+     "4": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.5330349802970886
+     },
+     "16": {
+      "recall_accuracy": 0.984375,
+      "relative_error": 0.9068565368652344
+     },
+     "64": {
+      "recall_accuracy": 0.1171875,
+      "relative_error": 1.0197579860687256
+     },
+     "256": {
+      "recall_accuracy": 0.03125,
+      "relative_error": 1.0219069719314575
+     }
+    },
+    "override_protect_1.0": {
+     "0": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "1": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "4": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "16": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "64": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "256": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     }
+    },
+    "override_protect_0.5": {
+     "0": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "1": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.12323544919490814
+     },
+     "4": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.3041470944881439
+     },
+     "16": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.6994998455047607
+     },
+     "64": {
+      "recall_accuracy": 0.6953125,
+      "relative_error": 0.9798598885536194
+     },
+     "256": {
+      "recall_accuracy": 0.0390625,
+      "relative_error": 1.016089916229248
+     }
+    },
+    "partition": {
+     "0": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "1": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "4": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "16": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "64": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "256": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     }
+    }
+   },
+   "frozen_controller_retention_probe": {
+    "0": 1.0,
+    "1": 0.6000000238418579,
+    "4": 0.28999999165534973,
+    "16": 0.07999999821186066,
+    "64": 0.07000000029802322
+   },
+   "previous_symbol_from_orientation": {
+    "augment": 0.657608687877655,
+    "override_protect_1.0": 0.09578804671764374,
+    "partition": 0.604619562625885
+   }
+  },
+  "7": {
+   "explicit_after_delay": {
+    "augment": {
+     "0": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "1": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.23803362250328064
+     },
+     "4": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.5418331027030945
+     },
+     "16": {
+      "recall_accuracy": 0.9140625,
+      "relative_error": 0.9468927383422852
+     },
+     "64": {
+      "recall_accuracy": 0.0703125,
+      "relative_error": 1.016139268875122
+     },
+     "256": {
+      "recall_accuracy": 0.109375,
+      "relative_error": 1.0155762434005737
+     }
+    },
+    "override_protect_1.0": {
+     "0": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "1": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "4": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "16": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "64": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "256": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     }
+    },
+    "override_protect_0.5": {
+     "0": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "1": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.11998582631349564
+     },
+     "4": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.3107471764087677
+     },
+     "16": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.7400293350219727
+     },
+     "64": {
+      "recall_accuracy": 0.1875,
+      "relative_error": 1.005499005317688
+     },
+     "256": {
+      "recall_accuracy": 0.09375,
+      "relative_error": 1.0095194578170776
+     }
+    },
+    "partition": {
+     "0": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "1": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "4": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "16": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "64": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "256": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     }
+    }
+   },
+   "frozen_controller_retention_probe": {
+    "0": 1.0,
+    "1": 0.47999998927116394,
+    "4": 0.20999999344348907,
+    "16": 0.09000000357627869,
+    "64": 0.07000000029802322
+   },
+   "previous_symbol_from_orientation": {
+    "augment": 0.563858687877655,
+    "override_protect_1.0": 0.1039402186870575,
+    "partition": 0.5618206262588501
+   }
+  },
+  "123": {
+   "explicit_after_delay": {
+    "augment": {
+     "0": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "1": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.22803552448749542
+     },
+     "4": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.6043341159820557
+     },
+     "16": {
+      "recall_accuracy": 0.7890625,
+      "relative_error": 0.960345447063446
+     },
+     "64": {
+      "recall_accuracy": 0.0546875,
+      "relative_error": 1.0158262252807617
+     },
+     "256": {
+      "recall_accuracy": 0.03125,
+      "relative_error": 1.016449213027954
+     }
+    },
+    "override_protect_1.0": {
+     "0": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "1": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "4": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "16": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "64": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "256": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     }
+    },
+    "override_protect_0.5": {
+     "0": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "1": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.11511742323637009
+     },
+     "4": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.3559090793132782
+     },
+     "16": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.7855005264282227
+     },
+     "64": {
+      "recall_accuracy": 0.109375,
+      "relative_error": 1.0058902502059937
+     },
+     "256": {
+      "recall_accuracy": 0.0390625,
+      "relative_error": 1.01068913936615
+     }
+    },
+    "partition": {
+     "0": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "1": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "4": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "16": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "64": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     },
+     "256": {
+      "recall_accuracy": 1.0,
+      "relative_error": 0.0
+     }
+    }
+   },
+   "frozen_controller_retention_probe": {
+    "0": 1.0,
+    "1": 0.3499999940395355,
+    "4": 0.12999999523162842,
+    "16": 0.05999999865889549,
+    "64": 0.12999999523162842
+   },
+   "previous_symbol_from_orientation": {
+    "augment": 0.532608687877655,
+    "override_protect_1.0": 0.09375,
+    "partition": 0.563858687877655
+   }
+  }
+ }
+}
