@@ -216,6 +216,39 @@ def allocations(torch, ep, weights, memory_weights) -> dict:
     return out
 
 
+def specializations(torch, count: int) -> dict:
+    """The two specializations made where the profile justified them: exact-address keys written directly instead
+    of through the general key table, and compatible operations of many drones as one batched operator call."""
+    from elpis_unified.relational import memory as explicit, memory_forward as mf
+    from elpis_unified.relational.memory import MemoryConfig
+    from elpis_unified.relational.memory_session import exact_keys
+    torch.set_num_threads(1)
+    config = MemoryConfig()
+    window = [65, 66, 67, 68]
+    emb = torch.zeros(1, len(window), 128)
+
+    def measure(fn) -> dict:
+        samples = []
+        for _ in range(count + WARM):
+            began = time.perf_counter()
+            fn()
+            samples.append(time.perf_counter() - began)
+        return stats(samples[WARM:])
+    out = {'exact_keys_from_table': measure(lambda: mf.key_table(config, None, torch.tensor([window]), emb,
+                                                                None)[0, -1]),
+           'exact_keys_direct': measure(lambda: exact_keys(config, window))}
+    g = torch.Generator().manual_seed(3)
+    E = config.width()
+    for drones in (16, 64, 256):
+        items = [(torch.randn(4, 32, E, generator=g), torch.nn.functional.one_hot(torch.randint(0, E, (4,),
+                  generator=g), E).float(), torch.randn(4, 32, generator=g), torch.ones(4), torch.ones(4),
+                  torch.ones(4)) for _ in range(drones)]
+        out[f'apply_{drones}_one_call_each'] = measure(lambda: [explicit.operator('apply', item) for item in items])
+        out[f'apply_{drones}_batched'] = measure(lambda: explicit.operator(
+            'apply', tuple(torch.stack(t) for t in zip(*items))).unbind())
+    return out
+
+
 def byte_steps(torch, count: int) -> dict:
     """The canonical and partitioned byte steps, eager and traced (native specialization)."""
     torch.set_num_threads(1)
@@ -334,9 +367,13 @@ def main(argv=None) -> int:
     performance['byte_free_evolution'] = evolution(torch, ep, args.count)
     performance['temporary_allocation'] = allocations(torch, ep, args.weights, args.memory_weights)
     native = {'schema': 'elpis-r14-native-specialization/1', **head, 'byte_steps': byte_steps(torch, args.count),
-              'note': 'the traced partition step is installed with the inference plan and invalidated with it; no '
-                      'numerical contract changes; no native (non-traceable) inference path was added'}
+              'specializations': specializations(torch, args.count),
+              'note': 'the traced partition step is installed with the inference plan and invalidated with it; direct '
+                      'exact keys equal the key table bit for bit and batched operator calls equal single calls '
+                      '(q14_memory_contracts, q14_device); no numerical contract changes; the differentiable path is '
+                      'unchanged and no native (non-traceable) inference path was added'}
     print(json.dumps(native['byte_steps']), flush=True)
+    print(json.dumps(native['specializations']), flush=True)
     print(json.dumps(performance['byte_free_evolution']), flush=True)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
