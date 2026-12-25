@@ -464,6 +464,11 @@ def control_contracts(evidence: Path) -> dict:
             'operator': "S' = retain*S - retain*erase*(S k)k^T + write*v k^T; read o = S' q (ERSA delta_step)",
             'kinds': list(memory.KINDS), 'fields': fields,
             'revisions': [f.name for f in dataclasses.fields(memory.MemoryRevisions)],
+            'revision_rule': 'an operation carries the revisions it was built from; they must equal the '
+                             'destination drone\'s current revisions when it executes, or it is refused',
+            'coefficient_by_kind': {'retain': 'retention r', 'erase': 'erasure e along the key',
+                                    'accumulate': 'write w, no erasure', 'overwrite': 'erasure and write together',
+                                    'read': 'none', 'noop': 'none'},
             'validation': {'key_norm_tolerance': memory.NORM_TOLERANCE, 'value_norm_maximum': memory.VALUE_NORM_MAX,
                            'coefficient_range': [0, 1], 'exact_keys': 'one-hot per participating head',
                            'budget_per_position': memory_session.OPERATION_BUDGET},
