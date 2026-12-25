@@ -183,6 +183,8 @@ def components(torch, ep, memory_weights, count: int) -> dict:
     micro = {}
     for name, fn in (('delta_overwrite', lambda: mem.apply(part, key, value, erase=torch.ones(4), write=torch.ones(4))),
                      ('delta_erase', lambda: mem.apply(part, key, value, erase=torch.ones(4), write=torch.zeros(4))),
+                     ('delta_retain', lambda: mem.apply(part, key, value, erase=torch.zeros(4), write=torch.zeros(4),
+                                                        retain=torch.full((4,), 0.5))),
                      ('delta_read', lambda: mem.read(part, key))):
         samples = []
         for i in range(count + WARM):
