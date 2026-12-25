@@ -1,0 +1,3810 @@
+{
+ "schema": "elpis-r14-swarm/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "54d95b5dca58d815e4b84f7b9cda7049aff0b412",
+  "dirty": false
+ },
+ "weights": {
+  "r13": {
+   "sha256": "0f498c1e64abf2495c6ea565dabfafee38774f753071d023d6eddd6002157321",
+   "name": "compact_cost_0.05-40001.pt"
+  },
+  "memory": {
+   "sha256": "12131fd2772c69e43d4468ef2d59cd3bcf2aee416a3b8b5d335d055af719f517",
+   "name": "mem_exact-random-40001.pt"
+  }
+ },
+ "cells": [
+  {
+   "config": {
+    "model": "memory",
+    "workload": "direct",
+    "resident": 1024,
+    "threads": 4,
+    "weights": "mem_exact-random-40001.pt"
+   },
+   "memory_runtime": {
+    "rss": 538271744,
+    "peak": 537870336
+   },
+   "creation_ms_per_drone": 5.339,
+   "memory_idle": {
+    "rss": 600768512,
+    "peak": 600465408
+   },
+   "marginal_idle_rss_per_drone": 61032,
+   "private_state_bytes": {
+    "recurrent_and_orientation": 18432,
+    "relational_register": 272,
+    "recent_bytes": 1,
+    "memory_read": 528,
+    "memory_history": 0,
+    "memory_revisions": 16,
+    "explicit_state_inside_recurrent": 9216
+   },
+   "pending_operation_bytes": {
+    "controller_request": 1536,
+    "apply_call": 848,
+    "read_call": 288
+   },
+   "shared_parameter_bytes": 3672088,
+   "duplicated_parameter_bytes": 0,
+   "levels": [
+    {
+     "active": 1,
+     "rounds": 32,
+     "completion": {
+      "n": 32,
+      "p50_us": 4530.9,
+      "p99_us": 5679.5,
+      "max_us": 5679.5
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 32,
+      "p50_us": 1901.6,
+      "p99_us": 2347.8,
+      "max_us": 2347.8
+     },
+     "aggregate_actions_per_second": 217.2,
+     "per_drone_actions_per_second": 217.19,
+     "fairness_jain": 1.0,
+     "max_pending_requests": 1,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 384.1,
+       "wait_us_p50": 7.3,
+       "wait_us_p99": 52.4
+      },
+      "relational-act": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 594.3,
+       "wait_us_p50": 25.5,
+       "wait_us_p99": 76.4
+      },
+      "advance": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 1274.9,
+       "wait_us_p50": 25.0,
+       "wait_us_p99": 30.8
+      },
+      "relational-memory": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 211.2,
+       "wait_us_p50": 25.6,
+       "wait_us_p99": 68.6
+      },
+      "relational-memory_apply": {
+       "dispatches": 31,
+       "mean_batch": 1.0,
+       "execute_us_p50": 153.2,
+       "wait_us_p50": 27.9,
+       "wait_us_p99": 73.7
+      },
+      "relational-memory_read": {
+       "dispatches": 29,
+       "mean_batch": 1.0,
+       "execute_us_p50": 51.2,
+       "wait_us_p50": 19.1,
+       "wait_us_p99": 63.7
+      }
+     },
+     "resident": 1024,
+     "rss": 607129600,
+     "peak_rss": 606732288,
+     "marginal_active_peak_per_drone": 5963776,
+     "useful_concurrency": 1.0
+    },
+    {
+     "active": 16,
+     "rounds": 32,
+     "completion": {
+      "n": 512,
+      "p50_us": 25279.3,
+      "p99_us": 29308.5,
+      "max_us": 29512.5
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 32,
+      "p50_us": 1216.8,
+      "p99_us": 1395.4,
+      "max_us": 1395.4
+     },
+     "aggregate_actions_per_second": 609.4,
+     "per_drone_actions_per_second": 38.08,
+     "fairness_jain": 0.9879,
+     "max_pending_requests": 16,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 1055.5,
+       "wait_us_p50": 60.9,
+       "wait_us_p99": 105.9
+      },
+      "relational-act": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 1111.0,
+       "wait_us_p50": 852.7,
+       "wait_us_p99": 1101.0
+      },
+      "advance": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 2886.4,
+       "wait_us_p50": 184.4,
+       "wait_us_p99": 250.9
+      },
+      "relational-memory": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 729.6,
+       "wait_us_p50": 210.1,
+       "wait_us_p99": 269.7
+      },
+      "relational-memory_apply": {
+       "dispatches": 32,
+       "mean_batch": 12.94,
+       "execute_us_p50": 362.4,
+       "wait_us_p50": 6722.4,
+       "wait_us_p99": 7962.0
+      },
+      "relational-memory_read": {
+       "dispatches": 32,
+       "mean_batch": 11.81,
+       "execute_us_p50": 126.7,
+       "wait_us_p50": 798.5,
+       "wait_us_p99": 1573.2
+      }
+     },
+     "resident": 1024,
+     "rss": 620564480,
+     "peak_rss": 620138496,
+     "marginal_active_peak_per_drone": 1210624,
+     "useful_concurrency": 2.81
+    },
+    {
+     "active": 64,
+     "rounds": 16,
+     "completion": {
+      "n": 1024,
+      "p50_us": 97914.1,
+      "p99_us": 121238.9,
+      "max_us": 121922.6
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 16,
+      "p50_us": 1352.9,
+      "p99_us": 1677.0,
+      "max_us": 1677.0
+     },
+     "aggregate_actions_per_second": 623.7,
+     "per_drone_actions_per_second": 9.75,
+     "fairness_jain": 0.9775,
+     "max_pending_requests": 64,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 2888.4,
+       "wait_us_p50": 275.5,
+       "wait_us_p99": 310.0
+      },
+      "relational-act": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 2347.2,
+       "wait_us_p50": 3627.0,
+       "wait_us_p99": 4237.0
+      },
+      "advance": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 5651.6,
+       "wait_us_p50": 744.6,
+       "wait_us_p99": 811.5
+      },
+      "relational-memory": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 2047.0,
+       "wait_us_p50": 849.1,
+       "wait_us_p99": 899.8
+      },
+      "relational-memory_apply": {
+       "dispatches": 16,
+       "mean_batch": 53.31,
+       "execute_us_p50": 1393.9,
+       "wait_us_p50": 31552.3,
+       "wait_us_p99": 47097.7
+      },
+      "relational-memory_read": {
+       "dispatches": 16,
+       "mean_batch": 46.38,
+       "execute_us_p50": 610.2,
+       "wait_us_p50": 3734.9,
+       "wait_us_p99": 6019.6
+      }
+     },
+     "resident": 1024,
+     "rss": 622526464,
+     "peak_rss": 626053120,
+     "marginal_active_peak_per_drone": 395072,
+     "useful_concurrency": 2.87
+    },
+    {
+     "active": 128,
+     "rounds": 8,
+     "completion": {
+      "n": 1024,
+      "p50_us": 177230.0,
+      "p99_us": 241839.7,
+      "max_us": 242715.2
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 8,
+      "p50_us": 1302.0,
+      "p99_us": 1728.0,
+      "max_us": 1728.0
+     },
+     "aggregate_actions_per_second": 674.3,
+     "per_drone_actions_per_second": 5.27,
+     "fairness_jain": 0.9805,
+     "max_pending_requests": 128,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 4582.1,
+       "wait_us_p50": 704.4,
+       "wait_us_p99": 818.2
+      },
+      "relational-act": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 3678.1,
+       "wait_us_p50": 7546.4,
+       "wait_us_p99": 78666.6
+      },
+      "advance": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 7952.4,
+       "wait_us_p50": 1540.7,
+       "wait_us_p99": 1817.6
+      },
+      "relational-memory": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 3839.6,
+       "wait_us_p50": 1796.9,
+       "wait_us_p99": 1982.6
+      },
+      "relational-memory_apply": {
+       "dispatches": 8,
+       "mean_batch": 104.75,
+       "execute_us_p50": 1992.1,
+       "wait_us_p50": 55921.6,
+       "wait_us_p99": 62661.6
+      },
+      "relational-memory_read": {
+       "dispatches": 8,
+       "mean_batch": 94.62,
+       "execute_us_p50": 917.7,
+       "wait_us_p50": 7961.6,
+       "wait_us_p99": 9225.2
+      }
+     },
+     "resident": 1024,
+     "rss": 626880512,
+     "peak_rss": 633892864,
+     "marginal_active_peak_per_drone": 258784,
+     "useful_concurrency": 3.1
+    },
+    {
+     "active": 256,
+     "rounds": 4,
+     "completion": {
+      "n": 1024,
+      "p50_us": 361347.7,
+      "p99_us": 434530.0,
+      "max_us": 435685.3
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 1282.9,
+      "p99_us": 1295.1,
+      "max_us": 1295.1
+     },
+     "aggregate_actions_per_second": 670.9,
+     "per_drone_actions_per_second": 2.62,
+     "fairness_jain": 0.9763,
+     "max_pending_requests": 256,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 8857.6,
+       "wait_us_p50": 1337.9,
+       "wait_us_p99": 1441.8
+      },
+      "relational-act": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 6645.6,
+       "wait_us_p50": 15294.0,
+       "wait_us_p99": 15736.0
+      },
+      "advance": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 14236.4,
+       "wait_us_p50": 3841.0,
+       "wait_us_p99": 3906.0
+      },
+      "relational-memory": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 7144.7,
+       "wait_us_p50": 3989.2,
+       "wait_us_p99": 4009.8
+      },
+      "relational-memory_apply": {
+       "dispatches": 4,
+       "mean_batch": 211.5,
+       "execute_us_p50": 3294.1,
+       "wait_us_p50": 120927.7,
+       "wait_us_p99": 124502.4
+      },
+      "relational-memory_read": {
+       "dispatches": 4,
+       "mean_batch": 188.5,
+       "execute_us_p50": 1599.9,
+       "wait_us_p50": 15263.0,
+       "wait_us_p99": 17812.6
+      }
+     },
+     "resident": 1024,
+     "rss": 633872384,
+     "peak_rss": 649478144,
+     "marginal_active_peak_per_drone": 190272,
+     "useful_concurrency": 3.09
+    },
+    {
+     "active": 512,
+     "rounds": 4,
+     "completion": {
+      "n": 2048,
+      "p50_us": 705236.5,
+      "p99_us": 795721.7,
+      "max_us": 797232.3
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 1284.8,
+      "p99_us": 1398.5,
+      "max_us": 1398.5
+     },
+     "aggregate_actions_per_second": 678.9,
+     "per_drone_actions_per_second": 1.33,
+     "fairness_jain": 0.9718,
+     "max_pending_requests": 512,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 8804.5,
+       "wait_us_p50": 40229.8,
+       "wait_us_p99": 45670.6
+      },
+      "relational-act": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 7151.5,
+       "wait_us_p50": 53317.6,
+       "wait_us_p99": 58059.2
+      },
+      "advance": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 14372.1,
+       "wait_us_p50": 27440.6,
+       "wait_us_p99": 32248.6
+      },
+      "relational-memory": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 7417.3,
+       "wait_us_p50": 240334.5,
+       "wait_us_p99": 253670.0
+      },
+      "relational-memory_apply": {
+       "dispatches": 8,
+       "mean_batch": 209.88,
+       "execute_us_p50": 3689.2,
+       "wait_us_p50": 320757.0,
+       "wait_us_p99": 399824.6
+      },
+      "relational-memory_read": {
+       "dispatches": 8,
+       "mean_batch": 189.25,
+       "execute_us_p50": 1725.6,
+       "wait_us_p50": 18281.8,
+       "wait_us_p99": 22899.6
+      }
+     },
+     "resident": 1024,
+     "rss": 644804608,
+     "peak_rss": 663236608,
+     "marginal_active_peak_per_drone": 122008,
+     "useful_concurrency": 3.13
+    },
+    {
+     "active": 1024,
+     "rounds": 4,
+     "completion": {
+      "n": 4096,
+      "p50_us": 1406358.9,
+      "p99_us": 1611069.3,
+      "max_us": 1616247.3
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 1347.2,
+      "p99_us": 1414.6,
+      "max_us": 1414.6
+     },
+     "aggregate_actions_per_second": 668.8,
+     "per_drone_actions_per_second": 0.65,
+     "fairness_jain": 0.943,
+     "max_pending_requests": 1024,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 8692.8,
+       "wait_us_p50": 97173.6,
+       "wait_us_p99": 178638.6
+      },
+      "relational-act": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 6394.7,
+       "wait_us_p50": 87744.1,
+       "wait_us_p99": 309831.6
+      },
+      "advance": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 12830.6,
+       "wait_us_p50": 269702.5,
+       "wait_us_p99": 399576.0
+      },
+      "relational-memory": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 7799.1,
+       "wait_us_p50": 281507.1,
+       "wait_us_p99": 402904.2
+      },
+      "relational-memory_apply": {
+       "dispatches": 16,
+       "mean_batch": 214.69,
+       "execute_us_p50": 2909.2,
+       "wait_us_p50": 332166.7,
+       "wait_us_p99": 463912.1
+      },
+      "relational-memory_read": {
+       "dispatches": 15,
+       "mean_batch": 200.53,
+       "execute_us_p50": 1870.2,
+       "wait_us_p50": 29390.4,
+       "wait_us_p99": 299535.0
+      }
+     },
+     "resident": 1024,
+     "rss": 687828992,
+     "peak_rss": 687403008,
+     "marginal_active_peak_per_drone": 84604,
+     "useful_concurrency": 3.08
+    }
+   ],
+   "counters": {
+    "proposals": 12154,
+    "retrievals": 12154,
+    "memory_value_retrievals": 12154,
+    "memory_overwrite": 12481,
+    "memory_read": 11138
+   },
+   "bank_materializations": 0,
+   "lifecycle": {
+    "cancelled_before_running": true,
+    "backpressure_refused": 1,
+    "accepted_before_backpressure": 64,
+    "retired_with_pending_request": true,
+    "drones_after_one_retirement": [
+     1024,
+     1023
+    ]
+   },
+   "memory_after_retirement": {
+    "rss": 654831616,
+    "peak": 687403008
+   },
+   "drones_after_retirement": 0,
+   "resident_levels": [
+    {
+     "active": 1,
+     "rounds": 32,
+     "completion": {
+      "n": 32,
+      "p50_us": 4371.8,
+      "p99_us": 6767.8,
+      "max_us": 6767.8
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 32,
+      "p50_us": 1811.5,
+      "p99_us": 2806.1,
+      "max_us": 2806.1
+     },
+     "aggregate_actions_per_second": 219.8,
+     "per_drone_actions_per_second": 219.76,
+     "fairness_jain": 1.0,
+     "max_pending_requests": 1,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 372.4,
+       "wait_us_p50": 6.7,
+       "wait_us_p99": 10.0
+      },
+      "relational-act": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 550.7,
+       "wait_us_p50": 24.4,
+       "wait_us_p99": 84.2
+      },
+      "advance": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 1196.7,
+       "wait_us_p50": 26.2,
+       "wait_us_p99": 86.5
+      },
+      "relational-memory": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 205.2,
+       "wait_us_p50": 22.9,
+       "wait_us_p99": 70.1
+      },
+      "relational-memory_apply": {
+       "dispatches": 31,
+       "mean_batch": 1.0,
+       "execute_us_p50": 140.3,
+       "wait_us_p50": 25.7,
+       "wait_us_p99": 74.6
+      },
+      "relational-memory_read": {
+       "dispatches": 29,
+       "mean_batch": 1.0,
+       "execute_us_p50": 49.6,
+       "wait_us_p50": 17.7,
+       "wait_us_p99": 63.4
+      }
+     },
+     "resident": 1,
+     "idle_rss": 553541632,
+     "rss": 563105792,
+     "peak_rss": 562749440,
+     "marginal_idle_rss_per_drone": 15454208,
+     "marginal_active_peak_per_drone": 9207808,
+     "useful_concurrency": 1.0
+    },
+    {
+     "active": 16,
+     "rounds": 32,
+     "completion": {
+      "n": 512,
+      "p50_us": 27135.7,
+      "p99_us": 31349.4,
+      "max_us": 31610.6
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 32,
+      "p50_us": 1313.8,
+      "p99_us": 1454.9,
+      "max_us": 1454.9
+     },
+     "aggregate_actions_per_second": 572.8,
+     "per_drone_actions_per_second": 35.8,
+     "fairness_jain": 0.9881,
+     "max_pending_requests": 16,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 1111.8,
+       "wait_us_p50": 62.1,
+       "wait_us_p99": 88.1
+      },
+      "relational-act": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 1173.8,
+       "wait_us_p50": 874.6,
+       "wait_us_p99": 1144.9
+      },
+      "advance": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 3035.6,
+       "wait_us_p50": 192.0,
+       "wait_us_p99": 286.0
+      },
+      "relational-memory": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 773.4,
+       "wait_us_p50": 202.4,
+       "wait_us_p99": 298.1
+      },
+      "relational-memory_apply": {
+       "dispatches": 32,
+       "mean_batch": 12.91,
+       "execute_us_p50": 377.0,
+       "wait_us_p50": 7200.5,
+       "wait_us_p99": 8298.1
+      },
+      "relational-memory_read": {
+       "dispatches": 32,
+       "mean_batch": 11.78,
+       "execute_us_p50": 138.7,
+       "wait_us_p50": 821.0,
+       "wait_us_p99": 1692.4
+      }
+     },
+     "resident": 16,
+     "idle_rss": 563691520,
+     "rss": 577593344,
+     "peak_rss": 577224704,
+     "marginal_idle_rss_per_drone": 1600256,
+     "marginal_active_peak_per_drone": 845824,
+     "useful_concurrency": 2.61
+    },
+    {
+     "active": 64,
+     "rounds": 16,
+     "completion": {
+      "n": 1024,
+      "p50_us": 100020.7,
+      "p99_us": 120593.2,
+      "max_us": 121218.3
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 16,
+      "p50_us": 1400.6,
+      "p99_us": 1627.8,
+      "max_us": 1627.8
+     },
+     "aggregate_actions_per_second": 604.5,
+     "per_drone_actions_per_second": 9.45,
+     "fairness_jain": 0.9799,
+     "max_pending_requests": 64,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 2960.2,
+       "wait_us_p50": 285.5,
+       "wait_us_p99": 602.0
+      },
+      "relational-act": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 2476.9,
+       "wait_us_p50": 3595.6,
+       "wait_us_p99": 5643.6
+      },
+      "advance": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 5854.8,
+       "wait_us_p50": 744.0,
+       "wait_us_p99": 965.7
+      },
+      "relational-memory": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 2005.4,
+       "wait_us_p50": 842.7,
+       "wait_us_p99": 1247.2
+      },
+      "relational-memory_apply": {
+       "dispatches": 16,
+       "mean_batch": 53.44,
+       "execute_us_p50": 1294.3,
+       "wait_us_p50": 32271.5,
+       "wait_us_p99": 42575.4
+      },
+      "relational-memory_read": {
+       "dispatches": 16,
+       "mean_batch": 46.62,
+       "execute_us_p50": 620.2,
+       "wait_us_p50": 3889.8,
+       "wait_us_p99": 5724.0
+      }
+     },
+     "resident": 64,
+     "idle_rss": 577593344,
+     "rss": 580472832,
+     "peak_rss": 584241152,
+     "marginal_idle_rss_per_drone": 617280,
+     "marginal_active_peak_per_drone": 103872,
+     "useful_concurrency": 2.75
+    },
+    {
+     "active": 128,
+     "rounds": 8,
+     "completion": {
+      "n": 1024,
+      "p50_us": 190113.7,
+      "p99_us": 211374.7,
+      "max_us": 212162.8
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 8,
+      "p50_us": 1363.2,
+      "p99_us": 1466.5,
+      "max_us": 1466.5
+     },
+     "aggregate_actions_per_second": 647.2,
+     "per_drone_actions_per_second": 5.06,
+     "fairness_jain": 0.9782,
+     "max_pending_requests": 128,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 4806.7,
+       "wait_us_p50": 729.9,
+       "wait_us_p99": 784.6
+      },
+      "relational-act": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 3850.5,
+       "wait_us_p50": 7855.6,
+       "wait_us_p99": 8587.7
+      },
+      "advance": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 8449.0,
+       "wait_us_p50": 1620.3,
+       "wait_us_p99": 1769.7
+      },
+      "relational-memory": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 4016.9,
+       "wait_us_p50": 1980.4,
+       "wait_us_p99": 2706.4
+      },
+      "relational-memory_apply": {
+       "dispatches": 8,
+       "mean_batch": 104.88,
+       "execute_us_p50": 1741.8,
+       "wait_us_p50": 63903.3,
+       "wait_us_p99": 70976.5
+      },
+      "relational-memory_read": {
+       "dispatches": 8,
+       "mean_batch": 92.12,
+       "execute_us_p50": 969.0,
+       "wait_us_p50": 8348.5,
+       "wait_us_p99": 10812.2
+      }
+     },
+     "resident": 128,
+     "idle_rss": 580784128,
+     "rss": 587112448,
+     "peak_rss": 593625088,
+     "marginal_idle_rss_per_drone": 333568,
+     "marginal_active_peak_per_drone": 100320,
+     "useful_concurrency": 2.94
+    },
+    {
+     "active": 256,
+     "rounds": 4,
+     "completion": {
+      "n": 1024,
+      "p50_us": 383609.6,
+      "p99_us": 456122.5,
+      "max_us": 457249.6
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 1416.2,
+      "p99_us": 1625.7,
+      "max_us": 1625.7
+     },
+     "aggregate_actions_per_second": 625.0,
+     "per_drone_actions_per_second": 2.44,
+     "fairness_jain": 0.976,
+     "max_pending_requests": 256,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 8802.7,
+       "wait_us_p50": 1397.8,
+       "wait_us_p99": 1770.0
+      },
+      "relational-act": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 6516.5,
+       "wait_us_p50": 15332.8,
+       "wait_us_p99": 15370.8
+      },
+      "advance": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 14491.1,
+       "wait_us_p50": 3978.0,
+       "wait_us_p99": 4429.0
+      },
+      "relational-memory": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 7916.8,
+       "wait_us_p50": 4062.1,
+       "wait_us_p99": 4170.9
+      },
+      "relational-memory_apply": {
+       "dispatches": 4,
+       "mean_batch": 212.75,
+       "execute_us_p50": 3550.4,
+       "wait_us_p50": 144038.0,
+       "wait_us_p99": 191213.4
+      },
+      "relational-memory_read": {
+       "dispatches": 4,
+       "mean_batch": 188.25,
+       "execute_us_p50": 1602.2,
+       "wait_us_p50": 15762.2,
+       "wait_us_p99": 17693.9
+      }
+     },
+     "resident": 256,
+     "idle_rss": 587337728,
+     "rss": 600760320,
+     "peak_rss": 613847040,
+     "marginal_idle_rss_per_drone": 192384,
+     "marginal_active_peak_per_drone": 103552,
+     "useful_concurrency": 2.84
+    },
+    {
+     "active": 512,
+     "rounds": 4,
+     "completion": {
+      "n": 2048,
+      "p50_us": 768130.9,
+      "p99_us": 922785.3,
+      "max_us": 924430.9
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 1478.2,
+      "p99_us": 1600.5,
+      "max_us": 1600.5
+     },
+     "aggregate_actions_per_second": 609.6,
+     "per_drone_actions_per_second": 1.19,
+     "fairness_jain": 0.9757,
+     "max_pending_requests": 512,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 10927.7,
+       "wait_us_p50": 41899.2,
+       "wait_us_p99": 63193.9
+      },
+      "relational-act": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 6918.2,
+       "wait_us_p50": 55813.8,
+       "wait_us_p99": 82263.8
+      },
+      "advance": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 14817.6,
+       "wait_us_p50": 26041.0,
+       "wait_us_p99": 97106.8
+      },
+      "relational-memory": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 7693.6,
+       "wait_us_p50": 259550.8,
+       "wait_us_p99": 269692.2
+      },
+      "relational-memory_apply": {
+       "dispatches": 8,
+       "mean_batch": 210.25,
+       "execute_us_p50": 3835.1,
+       "wait_us_p50": 351483.1,
+       "wait_us_p99": 444378.5
+      },
+      "relational-memory_read": {
+       "dispatches": 8,
+       "mean_batch": 187.75,
+       "execute_us_p50": 1715.5,
+       "wait_us_p50": 19544.0,
+       "wait_us_p99": 28014.9
+      }
+     },
+     "resident": 512,
+     "idle_rss": 601321472,
+     "rss": 620421120,
+     "peak_rss": 635215872,
+     "marginal_idle_rss_per_drone": 123504,
+     "marginal_active_peak_per_drone": 66200,
+     "useful_concurrency": 2.77
+    },
+    {
+     "active": 1024,
+     "rounds": 4,
+     "completion": {
+      "n": 4096,
+      "p50_us": 1556748.1,
+      "p99_us": 1748540.5,
+      "max_us": 1754803.6
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 1521.9,
+      "p99_us": 1536.6,
+      "max_us": 1536.6
+     },
+     "aggregate_actions_per_second": 601.6,
+     "per_drone_actions_per_second": 0.59,
+     "fairness_jain": 0.9372,
+     "max_pending_requests": 1024,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 8763.2,
+       "wait_us_p50": 98060.4,
+       "wait_us_p99": 182627.5
+      },
+      "relational-act": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 6987.9,
+       "wait_us_p50": 92929.9,
+       "wait_us_p99": 402015.3
+      },
+      "advance": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 15742.7,
+       "wait_us_p50": 276863.3,
+       "wait_us_p99": 455627.6
+      },
+      "relational-memory": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 8189.4,
+       "wait_us_p50": 320774.9,
+       "wait_us_p99": 460545.5
+      },
+      "relational-memory_apply": {
+       "dispatches": 16,
+       "mean_batch": 212.62,
+       "execute_us_p50": 3909.8,
+       "wait_us_p50": 363034.4,
+       "wait_us_p99": 501133.7
+      },
+      "relational-memory_read": {
+       "dispatches": 15,
+       "mean_batch": 199.73,
+       "execute_us_p50": 1942.6,
+       "wait_us_p50": 33869.2,
+       "wait_us_p99": 383761.1
+      }
+     },
+     "resident": 1024,
+     "idle_rss": 622698496,
+     "rss": 671739904,
+     "peak_rss": 677539840,
+     "marginal_idle_rss_per_drone": 82628,
+     "marginal_active_peak_per_drone": 53556,
+     "useful_concurrency": 2.74
+    }
+   ]
+  },
+  {
+   "config": {
+    "model": "memory",
+    "workload": "adaptive",
+    "resident": 1024,
+    "threads": 4,
+    "weights": "mem_exact-random-40001.pt"
+   },
+   "memory_runtime": {
+    "rss": 538103808,
+    "peak": 537608192
+   },
+   "creation_ms_per_drone": 4.7,
+   "memory_idle": {
+    "rss": 600842240,
+    "peak": 600551424
+   },
+   "marginal_idle_rss_per_drone": 61268,
+   "private_state_bytes": {
+    "recurrent_and_orientation": 18432,
+    "relational_register": 272,
+    "recent_bytes": 1,
+    "memory_read": 528,
+    "memory_history": 0,
+    "memory_revisions": 16,
+    "explicit_state_inside_recurrent": 9216
+   },
+   "pending_operation_bytes": {
+    "controller_request": 1536,
+    "apply_call": 848,
+    "read_call": 288
+   },
+   "shared_parameter_bytes": 3672088,
+   "duplicated_parameter_bytes": 0,
+   "levels": [
+    {
+     "active": 1,
+     "rounds": 32,
+     "completion": {
+      "n": 32,
+      "p50_us": 4737.0,
+      "p99_us": 5762.9,
+      "max_us": 5762.9
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 32,
+      "p50_us": 1978.5,
+      "p99_us": 2581.1,
+      "max_us": 2581.1
+     },
+     "aggregate_actions_per_second": 206.5,
+     "per_drone_actions_per_second": 206.52,
+     "fairness_jain": 1.0,
+     "max_pending_requests": 1,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 401.8,
+       "wait_us_p50": 7.5,
+       "wait_us_p99": 22.4
+      },
+      "relational-act": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 623.7,
+       "wait_us_p50": 26.0,
+       "wait_us_p99": 73.7
+      },
+      "advance": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 1322.0,
+       "wait_us_p50": 27.9,
+       "wait_us_p99": 40.3
+      },
+      "relational-memory": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 238.6,
+       "wait_us_p50": 25.5,
+       "wait_us_p99": 42.0
+      },
+      "relational-memory_apply": {
+       "dispatches": 31,
+       "mean_batch": 1.0,
+       "execute_us_p50": 164.2,
+       "wait_us_p50": 28.0,
+       "wait_us_p99": 79.8
+      },
+      "relational-memory_read": {
+       "dispatches": 29,
+       "mean_batch": 1.0,
+       "execute_us_p50": 55.1,
+       "wait_us_p50": 19.5,
+       "wait_us_p99": 62.4
+      }
+     },
+     "resident": 1024,
+     "rss": 606879744,
+     "peak_rss": 606670848,
+     "marginal_active_peak_per_drone": 5828608,
+     "useful_concurrency": 1.0
+    },
+    {
+     "active": 16,
+     "rounds": 32,
+     "completion": {
+      "n": 512,
+      "p50_us": 27466.5,
+      "p99_us": 225962.9,
+      "max_us": 228986.5
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 32,
+      "p50_us": 1333.2,
+      "p99_us": 2260.3,
+      "max_us": 2260.3
+     },
+     "aggregate_actions_per_second": 444.7,
+     "per_drone_actions_per_second": 27.8,
+     "fairness_jain": 0.9914,
+     "max_pending_requests": 16,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 1136.8,
+       "wait_us_p50": 69.6,
+       "wait_us_p99": 108.9
+      },
+      "relational-act": {
+       "dispatches": 33,
+       "mean_batch": 15.52,
+       "execute_us_p50": 1173.0,
+       "wait_us_p50": 891.6,
+       "wait_us_p99": 25023.2
+      },
+      "advance": {
+       "dispatches": 33,
+       "mean_batch": 15.52,
+       "execute_us_p50": 3152.7,
+       "wait_us_p50": 208.0,
+       "wait_us_p99": 148508.0
+      },
+      "relational-memory": {
+       "dispatches": 33,
+       "mean_batch": 15.52,
+       "execute_us_p50": 771.0,
+       "wait_us_p50": 233.1,
+       "wait_us_p99": 32418.4
+      },
+      "relational-memory_apply": {
+       "dispatches": 33,
+       "mean_batch": 12.55,
+       "execute_us_p50": 411.4,
+       "wait_us_p50": 7445.5,
+       "wait_us_p99": 12261.4
+      },
+      "relational-memory_read": {
+       "dispatches": 33,
+       "mean_batch": 11.45,
+       "execute_us_p50": 154.9,
+       "wait_us_p50": 920.7,
+       "wait_us_p99": 3932.5
+      },
+      "relational-hop": {
+       "dispatches": 2,
+       "mean_batch": 1.0,
+       "execute_us_p50": 31417.7,
+       "wait_us_p50": 3068.7,
+       "wait_us_p99": 5961.4
+      }
+     },
+     "resident": 1024,
+     "rss": 628457472,
+     "peak_rss": 628060160,
+     "marginal_active_peak_per_drone": 1701120,
+     "useful_concurrency": 2.15
+    },
+    {
+     "active": 64,
+     "rounds": 16,
+     "completion": {
+      "n": 1024,
+      "p50_us": 100307.7,
+      "p99_us": 145009.2,
+      "max_us": 145950.9
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 16,
+      "p50_us": 1364.0,
+      "p99_us": 1955.4,
+      "max_us": 1955.4
+     },
+     "aggregate_actions_per_second": 583.9,
+     "per_drone_actions_per_second": 9.12,
+     "fairness_jain": 0.9779,
+     "max_pending_requests": 64,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 2871.6,
+       "wait_us_p50": 296.2,
+       "wait_us_p99": 446.4
+      },
+      "relational-act": {
+       "dispatches": 21,
+       "mean_batch": 48.76,
+       "execute_us_p50": 2376.4,
+       "wait_us_p50": 3943.7,
+       "wait_us_p99": 67219.7
+      },
+      "advance": {
+       "dispatches": 21,
+       "mean_batch": 48.76,
+       "execute_us_p50": 5716.1,
+       "wait_us_p50": 1054.7,
+       "wait_us_p99": 89354.5
+      },
+      "relational-memory": {
+       "dispatches": 21,
+       "mean_batch": 48.76,
+       "execute_us_p50": 1921.1,
+       "wait_us_p50": 865.1,
+       "wait_us_p99": 8714.3
+      },
+      "relational-memory_apply": {
+       "dispatches": 21,
+       "mean_batch": 40.62,
+       "execute_us_p50": 1489.6,
+       "wait_us_p50": 29936.5,
+       "wait_us_p99": 44105.3
+      },
+      "relational-memory_read": {
+       "dispatches": 20,
+       "mean_batch": 37.1,
+       "execute_us_p50": 578.5,
+       "wait_us_p50": 4197.2,
+       "wait_us_p99": 7718.4
+      },
+      "relational-hop": {
+       "dispatches": 9,
+       "mean_batch": 1.0,
+       "execute_us_p50": 967.7,
+       "wait_us_p50": 7642.4,
+       "wait_us_p99": 10719.5
+      }
+     },
+     "resident": 1024,
+     "rss": 630599680,
+     "peak_rss": 634134528,
+     "marginal_active_peak_per_drone": 520192,
+     "useful_concurrency": 2.83
+    },
+    {
+     "active": 128,
+     "rounds": 8,
+     "completion": {
+      "n": 1024,
+      "p50_us": 186786.1,
+      "p99_us": 330494.1,
+      "max_us": 339319.2
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 8,
+      "p50_us": 1332.3,
+      "p99_us": 1807.4,
+      "max_us": 1807.4
+     },
+     "aggregate_actions_per_second": 587.3,
+     "per_drone_actions_per_second": 4.59,
+     "fairness_jain": 0.9837,
+     "max_pending_requests": 128,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 4798.6,
+       "wait_us_p50": 783.7,
+       "wait_us_p99": 850.3
+      },
+      "relational-act": {
+       "dispatches": 12,
+       "mean_batch": 85.33,
+       "execute_us_p50": 3690.8,
+       "wait_us_p50": 8244.5,
+       "wait_us_p99": 128305.9
+      },
+      "advance": {
+       "dispatches": 12,
+       "mean_batch": 85.33,
+       "execute_us_p50": 8256.3,
+       "wait_us_p50": 3335.0,
+       "wait_us_p99": 113460.3
+      },
+      "relational-memory": {
+       "dispatches": 12,
+       "mean_batch": 85.33,
+       "execute_us_p50": 4207.8,
+       "wait_us_p50": 2127.0,
+       "wait_us_p99": 25518.1
+      },
+      "relational-memory_apply": {
+       "dispatches": 12,
+       "mean_batch": 69.83,
+       "execute_us_p50": 1887.5,
+       "wait_us_p50": 57745.9,
+       "wait_us_p99": 62556.9
+      },
+      "relational-memory_read": {
+       "dispatches": 12,
+       "mean_batch": 63.08,
+       "execute_us_p50": 871.6,
+       "wait_us_p50": 8410.8,
+       "wait_us_p99": 9596.2
+      },
+      "relational-hop": {
+       "dispatches": 8,
+       "mean_batch": 1.25,
+       "execute_us_p50": 1179.3,
+       "wait_us_p50": 11679.3,
+       "wait_us_p99": 17868.2
+      }
+     },
+     "resident": 1024,
+     "rss": 644845568,
+     "peak_rss": 652443648,
+     "marginal_active_peak_per_drone": 403136,
+     "useful_concurrency": 2.84
+    },
+    {
+     "active": 256,
+     "rounds": 4,
+     "completion": {
+      "n": 1024,
+      "p50_us": 375464.0,
+      "p99_us": 454365.6,
+      "max_us": 459641.8
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 1349.5,
+      "p99_us": 1619.3,
+      "max_us": 1619.3
+     },
+     "aggregate_actions_per_second": 634.3,
+     "per_drone_actions_per_second": 2.48,
+     "fairness_jain": 0.9724,
+     "max_pending_requests": 256,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 8430.4,
+       "wait_us_p50": 1501.0,
+       "wait_us_p99": 1540.8
+      },
+      "relational-act": {
+       "dispatches": 6,
+       "mean_batch": 170.67,
+       "execute_us_p50": 5946.0,
+       "wait_us_p50": 16178.4,
+       "wait_us_p99": 20617.5
+      },
+      "relational-hop": {
+       "dispatches": 3,
+       "mean_batch": 2.0,
+       "execute_us_p50": 1684.5,
+       "wait_us_p50": 21160.2,
+       "wait_us_p99": 21530.1
+      },
+      "advance": {
+       "dispatches": 6,
+       "mean_batch": 170.67,
+       "execute_us_p50": 13273.2,
+       "wait_us_p50": 5406.4,
+       "wait_us_p99": 331263.3
+      },
+      "relational-memory": {
+       "dispatches": 6,
+       "mean_batch": 170.67,
+       "execute_us_p50": 6909.3,
+       "wait_us_p50": 5484.0,
+       "wait_us_p99": 48622.3
+      },
+      "relational-memory_apply": {
+       "dispatches": 6,
+       "mean_batch": 141.0,
+       "execute_us_p50": 2872.4,
+       "wait_us_p50": 118312.2,
+       "wait_us_p99": 163925.4
+      },
+      "relational-memory_read": {
+       "dispatches": 6,
+       "mean_batch": 125.67,
+       "execute_us_p50": 1570.0,
+       "wait_us_p50": 15475.5,
+       "wait_us_p99": 16594.2
+      }
+     },
+     "resident": 1024,
+     "rss": 654991360,
+     "peak_rss": 668438528,
+     "marginal_active_peak_per_drone": 264048,
+     "useful_concurrency": 3.07
+    },
+    {
+     "active": 512,
+     "rounds": 4,
+     "completion": {
+      "n": 2048,
+      "p50_us": 1113276.4,
+      "p99_us": 1348095.2,
+      "max_us": 1350811.2
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 2108.3,
+      "p99_us": 2393.9,
+      "max_us": 2393.9
+     },
+     "aggregate_actions_per_second": 420.1,
+     "per_drone_actions_per_second": 0.82,
+     "fairness_jain": 0.9734,
+     "max_pending_requests": 512,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 13806.4,
+       "wait_us_p50": 69006.5,
+       "wait_us_p99": 75162.9
+      },
+      "relational-act": {
+       "dispatches": 10,
+       "mean_batch": 204.8,
+       "execute_us_p50": 8854.9,
+       "wait_us_p50": 94144.4,
+       "wait_us_p99": 407213.8
+      },
+      "relational-hop": {
+       "dispatches": 4,
+       "mean_batch": 1.75,
+       "execute_us_p50": 2640.7,
+       "wait_us_p50": 76224.0,
+       "wait_us_p99": 112944.6
+      },
+      "advance": {
+       "dispatches": 10,
+       "mean_batch": 204.8,
+       "execute_us_p50": 18849.9,
+       "wait_us_p50": 37263.6,
+       "wait_us_p99": 485614.3
+      },
+      "relational-memory": {
+       "dispatches": 10,
+       "mean_batch": 204.8,
+       "execute_us_p50": 11892.9,
+       "wait_us_p50": 45347.2,
+       "wait_us_p99": 408633.5
+      },
+      "relational-memory_apply": {
+       "dispatches": 10,
+       "mean_batch": 167.9,
+       "execute_us_p50": 4187.3,
+       "wait_us_p50": 248133.6,
+       "wait_us_p99": 542094.6
+      },
+      "relational-memory_read": {
+       "dispatches": 10,
+       "mean_batch": 151.4,
+       "execute_us_p50": 1739.7,
+       "wait_us_p50": 25387.5,
+       "wait_us_p99": 38887.8
+      }
+     },
+     "resident": 1024,
+     "rss": 663535616,
+     "peak_rss": 681545728,
+     "marginal_active_peak_per_drone": 157624,
+     "useful_concurrency": 2.03
+    },
+    {
+     "active": 1024,
+     "rounds": 4,
+     "completion": {
+      "n": 4096,
+      "p50_us": 2387251.5,
+      "p99_us": 2831233.6,
+      "max_us": 2835131.8
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 2436.0,
+      "p99_us": 2491.3,
+      "max_us": 2491.3
+     },
+     "aggregate_actions_per_second": 379.7,
+     "per_drone_actions_per_second": 0.37,
+     "fairness_jain": 0.9421,
+     "max_pending_requests": 1024,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 14090.2,
+       "wait_us_p50": 178506.5,
+       "wait_us_p99": 459021.9
+      },
+      "relational-act": {
+       "dispatches": 18,
+       "mean_batch": 227.56,
+       "execute_us_p50": 9548.8,
+       "wait_us_p50": 160990.5,
+       "wait_us_p99": 553474.1
+      },
+      "advance": {
+       "dispatches": 18,
+       "mean_batch": 227.56,
+       "execute_us_p50": 19213.1,
+       "wait_us_p50": 455949.0,
+       "wait_us_p99": 684231.9
+      },
+      "relational-hop": {
+       "dispatches": 10,
+       "mean_batch": 2.0,
+       "execute_us_p50": 2583.9,
+       "wait_us_p50": 443031.7,
+       "wait_us_p99": 616183.0
+      },
+      "relational-memory": {
+       "dispatches": 18,
+       "mean_batch": 227.56,
+       "execute_us_p50": 12796.4,
+       "wait_us_p50": 477592.2,
+       "wait_us_p99": 694258.5
+      },
+      "relational-memory_apply": {
+       "dispatches": 17,
+       "mean_batch": 202.06,
+       "execute_us_p50": 4550.5,
+       "wait_us_p50": 552461.5,
+       "wait_us_p99": 708605.0
+      },
+      "relational-memory_read": {
+       "dispatches": 16,
+       "mean_batch": 188.0,
+       "execute_us_p50": 2536.8,
+       "wait_us_p50": 57335.3,
+       "wait_us_p99": 646156.3
+      }
+     },
+     "resident": 1024,
+     "rss": 706658304,
+     "peak_rss": 706244608,
+     "marginal_active_peak_per_drone": 102932,
+     "useful_concurrency": 1.84
+    }
+   ],
+   "counters": {
+    "proposals": 12235,
+    "retrievals": 12235,
+    "memory_value_retrievals": 12154,
+    "memory_overwrite": 12481,
+    "memory_read": 11138,
+    "refinements": 81
+   },
+   "bank_materializations": 0,
+   "lifecycle": {
+    "cancelled_before_running": true,
+    "backpressure_refused": 1,
+    "accepted_before_backpressure": 64,
+    "retired_with_pending_request": true,
+    "drones_after_one_retirement": [
+     1024,
+     1023
+    ]
+   },
+   "memory_after_retirement": {
+    "rss": 676364288,
+    "peak": 706244608
+   },
+   "drones_after_retirement": 0,
+   "resident_levels": [
+    {
+     "active": 1,
+     "rounds": 32,
+     "completion": {
+      "n": 32,
+      "p50_us": 4431.5,
+      "p99_us": 6781.5,
+      "max_us": 6781.5
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 32,
+      "p50_us": 1835.5,
+      "p99_us": 4203.2,
+      "max_us": 4203.2
+     },
+     "aggregate_actions_per_second": 219.3,
+     "per_drone_actions_per_second": 219.3,
+     "fairness_jain": 1.0,
+     "max_pending_requests": 1,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 339.8,
+       "wait_us_p50": 7.5,
+       "wait_us_p99": 20.7
+      },
+      "relational-act": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 591.1,
+       "wait_us_p50": 23.8,
+       "wait_us_p99": 30.0
+      },
+      "advance": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 1245.3,
+       "wait_us_p50": 25.6,
+       "wait_us_p99": 28.6
+      },
+      "relational-memory": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 205.4,
+       "wait_us_p50": 24.4,
+       "wait_us_p99": 88.0
+      },
+      "relational-memory_apply": {
+       "dispatches": 31,
+       "mean_batch": 1.0,
+       "execute_us_p50": 144.2,
+       "wait_us_p50": 25.6,
+       "wait_us_p99": 93.4
+      },
+      "relational-memory_read": {
+       "dispatches": 29,
+       "mean_batch": 1.0,
+       "execute_us_p50": 45.8,
+       "wait_us_p50": 18.5,
+       "wait_us_p99": 84.2
+      }
+     },
+     "resident": 1,
+     "idle_rss": 553422848,
+     "rss": 563011584,
+     "peak_rss": 562667520,
+     "marginal_idle_rss_per_drone": 15425536,
+     "marginal_active_peak_per_drone": 9244672,
+     "useful_concurrency": 1.0
+    },
+    {
+     "active": 16,
+     "rounds": 32,
+     "completion": {
+      "n": 512,
+      "p50_us": 27408.0,
+      "p99_us": 148664.1,
+      "max_us": 150961.0
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 32,
+      "p50_us": 1358.0,
+      "p99_us": 2118.2,
+      "max_us": 2118.2
+     },
+     "aggregate_actions_per_second": 465.6,
+     "per_drone_actions_per_second": 29.1,
+     "fairness_jain": 0.9911,
+     "max_pending_requests": 16,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 1146.4,
+       "wait_us_p50": 64.7,
+       "wait_us_p99": 124.4
+      },
+      "relational-act": {
+       "dispatches": 33,
+       "mean_batch": 15.52,
+       "execute_us_p50": 1178.8,
+       "wait_us_p50": 885.1,
+       "wait_us_p99": 17162.6
+      },
+      "advance": {
+       "dispatches": 33,
+       "mean_batch": 15.52,
+       "execute_us_p50": 3129.4,
+       "wait_us_p50": 195.0,
+       "wait_us_p99": 94427.4
+      },
+      "relational-memory": {
+       "dispatches": 33,
+       "mean_batch": 15.52,
+       "execute_us_p50": 784.0,
+       "wait_us_p50": 234.0,
+       "wait_us_p99": 21390.5
+      },
+      "relational-memory_apply": {
+       "dispatches": 33,
+       "mean_batch": 12.52,
+       "execute_us_p50": 435.2,
+       "wait_us_p50": 7177.6,
+       "wait_us_p99": 11487.3
+      },
+      "relational-memory_read": {
+       "dispatches": 33,
+       "mean_batch": 11.42,
+       "execute_us_p50": 141.4,
+       "wait_us_p50": 823.4,
+       "wait_us_p99": 2718.4
+      },
+      "relational-hop": {
+       "dispatches": 2,
+       "mean_batch": 1.0,
+       "execute_us_p50": 20684.9,
+       "wait_us_p50": 2324.9,
+       "wait_us_p99": 4291.8
+      }
+     },
+     "resident": 16,
+     "idle_rss": 563589120,
+     "rss": 585707520,
+     "peak_rss": 585252864,
+     "marginal_idle_rss_per_drone": 1599488,
+     "marginal_active_peak_per_drone": 1353984,
+     "useful_concurrency": 2.12
+    },
+    {
+     "active": 64,
+     "rounds": 16,
+     "completion": {
+      "n": 1024,
+      "p50_us": 99380.7,
+      "p99_us": 137010.2,
+      "max_us": 138535.1
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 16,
+      "p50_us": 1326.3,
+      "p99_us": 1873.8,
+      "max_us": 1873.8
+     },
+     "aggregate_actions_per_second": 599.5,
+     "per_drone_actions_per_second": 9.37,
+     "fairness_jain": 0.9806,
+     "max_pending_requests": 64,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 2923.7,
+       "wait_us_p50": 288.4,
+       "wait_us_p99": 473.3
+      },
+      "relational-act": {
+       "dispatches": 20,
+       "mean_batch": 51.2,
+       "execute_us_p50": 2400.4,
+       "wait_us_p50": 3738.0,
+       "wait_us_p99": 67381.7
+      },
+      "relational-hop": {
+       "dispatches": 6,
+       "mean_batch": 1.0,
+       "execute_us_p50": 1010.9,
+       "wait_us_p50": 6996.4,
+       "wait_us_p99": 12270.9
+      },
+      "advance": {
+       "dispatches": 20,
+       "mean_batch": 51.2,
+       "execute_us_p50": 5601.1,
+       "wait_us_p50": 1064.6,
+       "wait_us_p99": 62140.6
+      },
+      "relational-memory": {
+       "dispatches": 20,
+       "mean_batch": 51.2,
+       "execute_us_p50": 1983.9,
+       "wait_us_p50": 1199.4,
+       "wait_us_p99": 8175.6
+      },
+      "relational-memory_apply": {
+       "dispatches": 20,
+       "mean_batch": 42.75,
+       "execute_us_p50": 1134.3,
+       "wait_us_p50": 30201.0,
+       "wait_us_p99": 42179.1
+      },
+      "relational-memory_read": {
+       "dispatches": 19,
+       "mean_batch": 39.26,
+       "execute_us_p50": 567.6,
+       "wait_us_p50": 3913.4,
+       "wait_us_p99": 9628.5
+      }
+     },
+     "resident": 64,
+     "idle_rss": 585707520,
+     "rss": 589021184,
+     "peak_rss": 592310272,
+     "marginal_idle_rss_per_drone": 745472,
+     "marginal_active_peak_per_drone": 103168,
+     "useful_concurrency": 2.73
+    },
+    {
+     "active": 128,
+     "rounds": 8,
+     "completion": {
+      "n": 1024,
+      "p50_us": 194192.7,
+      "p99_us": 344346.2,
+      "max_us": 352730.0
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 8,
+      "p50_us": 1369.0,
+      "p99_us": 1476.3,
+      "max_us": 1476.3
+     },
+     "aggregate_actions_per_second": 585.8,
+     "per_drone_actions_per_second": 4.58,
+     "fairness_jain": 0.9821,
+     "max_pending_requests": 128,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 5082.0,
+       "wait_us_p50": 723.7,
+       "wait_us_p99": 944.5
+      },
+      "relational-act": {
+       "dispatches": 10,
+       "mean_batch": 102.4,
+       "execute_us_p50": 4022.8,
+       "wait_us_p50": 8258.4,
+       "wait_us_p99": 138773.6
+      },
+      "advance": {
+       "dispatches": 10,
+       "mean_batch": 102.4,
+       "execute_us_p50": 8607.0,
+       "wait_us_p50": 1858.8,
+       "wait_us_p99": 114057.0
+      },
+      "relational-memory": {
+       "dispatches": 10,
+       "mean_batch": 102.4,
+       "execute_us_p50": 4083.0,
+       "wait_us_p50": 1974.2,
+       "wait_us_p99": 24601.8
+      },
+      "relational-memory_apply": {
+       "dispatches": 10,
+       "mean_batch": 83.9,
+       "execute_us_p50": 1831.2,
+       "wait_us_p50": 59995.6,
+       "wait_us_p99": 68999.7
+      },
+      "relational-memory_read": {
+       "dispatches": 10,
+       "mean_batch": 73.7,
+       "execute_us_p50": 957.5,
+       "wait_us_p50": 7679.7,
+       "wait_us_p99": 9145.3
+      },
+      "relational-hop": {
+       "dispatches": 4,
+       "mean_batch": 1.5,
+       "execute_us_p50": 22159.9,
+       "wait_us_p50": 12187.5,
+       "wait_us_p99": 12370.1
+      }
+     },
+     "resident": 128,
+     "idle_rss": 589332480,
+     "rss": 607150080,
+     "peak_rss": 613871616,
+     "marginal_idle_rss_per_drone": 401056,
+     "marginal_active_peak_per_drone": 191712,
+     "useful_concurrency": 2.67
+    },
+    {
+     "active": 256,
+     "rounds": 4,
+     "completion": {
+      "n": 1024,
+      "p50_us": 371714.5,
+      "p99_us": 435222.1,
+      "max_us": 441524.9
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 1401.7,
+      "p99_us": 1511.8,
+      "max_us": 1511.8
+     },
+     "aggregate_actions_per_second": 635.3,
+     "per_drone_actions_per_second": 2.48,
+     "fairness_jain": 0.9765,
+     "max_pending_requests": 256,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 8718.7,
+       "wait_us_p50": 1370.4,
+       "wait_us_p99": 1671.1
+      },
+      "relational-act": {
+       "dispatches": 9,
+       "mean_batch": 113.78,
+       "execute_us_p50": 1277.3,
+       "wait_us_p50": 16544.7,
+       "wait_us_p99": 246742.1
+      },
+      "relational-hop": {
+       "dispatches": 8,
+       "mean_batch": 1.25,
+       "execute_us_p50": 1708.8,
+       "wait_us_p50": 25949.5,
+       "wait_us_p99": 28728.6
+      },
+      "advance": {
+       "dispatches": 9,
+       "mean_batch": 113.78,
+       "execute_us_p50": 2586.5,
+       "wait_us_p50": 32272.8,
+       "wait_us_p99": 298343.9
+      },
+      "relational-memory": {
+       "dispatches": 9,
+       "mean_batch": 113.78,
+       "execute_us_p50": 1182.9,
+       "wait_us_p50": 6348.4,
+       "wait_us_p99": 44292.9
+      },
+      "relational-memory_apply": {
+       "dispatches": 9,
+       "mean_batch": 94.56,
+       "execute_us_p50": 188.2,
+       "wait_us_p50": 1739.9,
+       "wait_us_p99": 165608.5
+      },
+      "relational-memory_read": {
+       "dispatches": 8,
+       "mean_batch": 94.12,
+       "execute_us_p50": 1239.9,
+       "wait_us_p50": 14565.1,
+       "wait_us_p99": 30744.6
+      }
+     },
+     "resident": 256,
+     "idle_rss": 607387648,
+     "rss": 617017344,
+     "peak_rss": 632238080,
+     "marginal_idle_rss_per_drone": 271056,
+     "marginal_active_peak_per_drone": 97072,
+     "useful_concurrency": 2.9
+    },
+    {
+     "active": 512,
+     "rounds": 4,
+     "completion": {
+      "n": 2048,
+      "p50_us": 793780.9,
+      "p99_us": 1074356.8,
+      "max_us": 1078143.7
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 1508.7,
+      "p99_us": 1890.1,
+      "max_us": 1890.1
+     },
+     "aggregate_actions_per_second": 579.5,
+     "per_drone_actions_per_second": 1.13,
+     "fairness_jain": 0.9743,
+     "max_pending_requests": 512,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 10252.7,
+       "wait_us_p50": 42612.9,
+       "wait_us_p99": 54023.2
+      },
+      "relational-act": {
+       "dispatches": 11,
+       "mean_batch": 186.18,
+       "execute_us_p50": 6517.6,
+       "wait_us_p50": 56116.6,
+       "wait_us_p99": 344247.1
+      },
+      "relational-hop": {
+       "dispatches": 7,
+       "mean_batch": 1.57,
+       "execute_us_p50": 1766.6,
+       "wait_us_p50": 53169.0,
+       "wait_us_p99": 109946.8
+      },
+      "advance": {
+       "dispatches": 11,
+       "mean_batch": 186.18,
+       "execute_us_p50": 13895.0,
+       "wait_us_p50": 29254.0,
+       "wait_us_p99": 496618.7
+      },
+      "relational-memory": {
+       "dispatches": 11,
+       "mean_batch": 186.18,
+       "execute_us_p50": 7478.9,
+       "wait_us_p50": 42785.7,
+       "wait_us_p99": 329247.0
+      },
+      "relational-memory_apply": {
+       "dispatches": 11,
+       "mean_batch": 152.91,
+       "execute_us_p50": 2994.3,
+       "wait_us_p50": 162922.7,
+       "wait_us_p99": 557477.3
+      },
+      "relational-memory_read": {
+       "dispatches": 11,
+       "mean_batch": 136.55,
+       "execute_us_p50": 1236.8,
+       "wait_us_p50": 16007.7,
+       "wait_us_p99": 36469.1
+      }
+     },
+     "resident": 512,
+     "idle_rss": 617811968,
+     "rss": 637468672,
+     "peak_rss": 655843328,
+     "marginal_idle_rss_per_drone": 155888,
+     "marginal_active_peak_per_drone": 74280,
+     "useful_concurrency": 2.64
+    },
+    {
+     "active": 1024,
+     "rounds": 4,
+     "completion": {
+      "n": 4096,
+      "p50_us": 1638204.9,
+      "p99_us": 2465274.6,
+      "max_us": 2482513.9
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 1586.8,
+      "p99_us": 2175.1,
+      "max_us": 2175.1
+     },
+     "aggregate_actions_per_second": 526.4,
+     "per_drone_actions_per_second": 0.51,
+     "fairness_jain": 0.9392,
+     "max_pending_requests": 1024,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 10057.7,
+       "wait_us_p50": 103870.0,
+       "wait_us_p99": 240130.2
+      },
+      "relational-act": {
+       "dispatches": 18,
+       "mean_batch": 227.56,
+       "execute_us_p50": 7061.9,
+       "wait_us_p50": 103758.6,
+       "wait_us_p99": 516233.1
+      },
+      "relational-hop": {
+       "dispatches": 14,
+       "mean_batch": 1.93,
+       "execute_us_p50": 2397.2,
+       "wait_us_p50": 86671.6,
+       "wait_us_p99": 578203.1
+      },
+      "advance": {
+       "dispatches": 18,
+       "mean_batch": 227.56,
+       "execute_us_p50": 15511.6,
+       "wait_us_p50": 294300.6,
+       "wait_us_p99": 569916.9
+      },
+      "relational-memory": {
+       "dispatches": 18,
+       "mean_batch": 227.56,
+       "execute_us_p50": 9181.9,
+       "wait_us_p50": 318167.5,
+       "wait_us_p99": 565619.2
+      },
+      "relational-memory_apply": {
+       "dispatches": 17,
+       "mean_batch": 200.12,
+       "execute_us_p50": 4228.4,
+       "wait_us_p50": 378079.5,
+       "wait_us_p99": 634491.2
+      },
+      "relational-memory_read": {
+       "dispatches": 16,
+       "mean_batch": 187.25,
+       "execute_us_p50": 1948.5,
+       "wait_us_p50": 41585.5,
+       "wait_us_p99": 442691.5
+      }
+     },
+     "resident": 1024,
+     "idle_rss": 640581632,
+     "rss": 687677440,
+     "peak_rss": 696020992,
+     "marginal_idle_rss_per_drone": 100180,
+     "marginal_active_peak_per_drone": 54140,
+     "useful_concurrency": 2.4
+    }
+   ]
+  },
+  {
+   "config": {
+    "model": "r13",
+    "workload": "direct",
+    "resident": 1024,
+    "threads": 4,
+    "weights": "compact_cost_0.05-40001.pt"
+   },
+   "memory_runtime": {
+    "rss": 538087424,
+    "peak": 537759744
+   },
+   "creation_ms_per_drone": 2.448,
+   "memory_idle": {
+    "rss": 592920576,
+    "peak": 592506880
+   },
+   "marginal_idle_rss_per_drone": 53548,
+   "private_state_bytes": {
+    "recurrent_and_orientation": 18432,
+    "relational_register": 272,
+    "recent_bytes": 1
+   },
+   "pending_operation_bytes": null,
+   "shared_parameter_bytes": 3612628,
+   "duplicated_parameter_bytes": 0,
+   "levels": [
+    {
+     "active": 1,
+     "rounds": 32,
+     "completion": {
+      "n": 32,
+      "p50_us": 2928.1,
+      "p99_us": 3771.4,
+      "max_us": 3771.4
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 32,
+      "p50_us": 413.5,
+      "p99_us": 691.9,
+      "max_us": 691.9
+     },
+     "aggregate_actions_per_second": 336.4,
+     "per_drone_actions_per_second": 336.42,
+     "fairness_jain": 1.0,
+     "max_pending_requests": 1,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 578.1,
+       "wait_us_p50": 14.6,
+       "wait_us_p99": 67.3
+      },
+      "relational-act": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 988.0,
+       "wait_us_p50": 33.9,
+       "wait_us_p99": 90.3
+      },
+      "advance": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 959.8,
+       "wait_us_p50": 34.9,
+       "wait_us_p99": 56.4
+      }
+     },
+     "resident": 1024,
+     "rss": 593334272,
+     "peak_rss": 592908288,
+     "marginal_active_peak_per_drone": -12288,
+     "useful_concurrency": 1.0
+    },
+    {
+     "active": 16,
+     "rounds": 32,
+     "completion": {
+      "n": 512,
+      "p50_us": 6954.6,
+      "p99_us": 7817.1,
+      "max_us": 7863.2
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 32,
+      "p50_us": 122.1,
+      "p99_us": 135.5,
+      "max_us": 135.5
+     },
+     "aggregate_actions_per_second": 2251.6,
+     "per_drone_actions_per_second": 140.73,
+     "fairness_jain": 1.0,
+     "max_pending_requests": 16,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 1421.6,
+       "wait_us_p50": 79.6,
+       "wait_us_p99": 138.6
+      },
+      "relational-act": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 1622.0,
+       "wait_us_p50": 423.1,
+       "wait_us_p99": 524.1
+      },
+      "advance": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 2066.3,
+       "wait_us_p50": 192.0,
+       "wait_us_p99": 266.3
+      }
+     },
+     "resident": 1024,
+     "rss": 598331392,
+     "peak_rss": 597958656,
+     "marginal_active_peak_per_drone": 314880,
+     "useful_concurrency": 6.69
+    },
+    {
+     "active": 64,
+     "rounds": 16,
+     "completion": {
+      "n": 1024,
+      "p50_us": 19159.6,
+      "p99_us": 19784.7,
+      "max_us": 19867.4
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 16,
+      "p50_us": 106.6,
+      "p99_us": 111.1,
+      "max_us": 111.1
+     },
+     "aggregate_actions_per_second": 3261.0,
+     "per_drone_actions_per_second": 50.95,
+     "fairness_jain": 0.9999,
+     "max_pending_requests": 64,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 3881.3,
+       "wait_us_p50": 331.9,
+       "wait_us_p99": 358.7
+      },
+      "relational-act": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 3119.0,
+       "wait_us_p50": 1730.2,
+       "wait_us_p99": 1920.8
+      },
+      "advance": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 5696.6,
+       "wait_us_p50": 748.8,
+       "wait_us_p99": 799.6
+      }
+     },
+     "resident": 1024,
+     "rss": 599605248,
+     "peak_rss": 604487680,
+     "marginal_active_peak_per_drone": 180736,
+     "useful_concurrency": 9.69
+    },
+    {
+     "active": 128,
+     "rounds": 8,
+     "completion": {
+      "n": 1024,
+      "p50_us": 34446.1,
+      "p99_us": 35604.4,
+      "max_us": 35691.4
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 8,
+      "p50_us": 113.1,
+      "p99_us": 116.8,
+      "max_us": 116.8
+     },
+     "aggregate_actions_per_second": 3606.9,
+     "per_drone_actions_per_second": 28.18,
+     "fairness_jain": 0.9999,
+     "max_pending_requests": 128,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 6838.5,
+       "wait_us_p50": 963.0,
+       "wait_us_p99": 1003.8
+      },
+      "relational-act": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 4958.1,
+       "wait_us_p50": 3877.8,
+       "wait_us_p99": 4023.0
+      },
+      "advance": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 9447.6,
+       "wait_us_p50": 1592.5,
+       "wait_us_p99": 1750.4
+      }
+     },
+     "resident": 1024,
+     "rss": 602431488,
+     "peak_rss": 612376576,
+     "marginal_active_peak_per_drone": 152000,
+     "useful_concurrency": 10.72
+    },
+    {
+     "active": 256,
+     "rounds": 4,
+     "completion": {
+      "n": 1024,
+      "p50_us": 66270.1,
+      "p99_us": 69153.3,
+      "max_us": 69233.9
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 116.7,
+      "p99_us": 119.0,
+      "max_us": 119.0
+     },
+     "aggregate_actions_per_second": 3718.1,
+     "per_drone_actions_per_second": 14.52,
+     "fairness_jain": 0.9999,
+     "max_pending_requests": 256,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 12389.5,
+       "wait_us_p50": 1726.4,
+       "wait_us_p99": 1978.9
+      },
+      "relational-act": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 8542.9,
+       "wait_us_p50": 7998.3,
+       "wait_us_p99": 8008.7
+      },
+      "advance": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 17578.0,
+       "wait_us_p50": 3566.0,
+       "wait_us_p99": 3897.3
+      }
+     },
+     "resident": 1024,
+     "rss": 613130240,
+     "peak_rss": 633659392,
+     "marginal_active_peak_per_drone": 159136,
+     "useful_concurrency": 11.05
+    },
+    {
+     "active": 512,
+     "rounds": 4,
+     "completion": {
+      "n": 2048,
+      "p50_us": 144548.5,
+      "p99_us": 265308.0,
+      "max_us": 265550.5
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 132.2,
+      "p99_us": 369.5,
+      "max_us": 369.5
+     },
+     "aggregate_actions_per_second": 2883.2,
+     "per_drone_actions_per_second": 5.63,
+     "fairness_jain": 0.9955,
+     "max_pending_requests": 512,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 13316.0,
+       "wait_us_p50": 30577.1,
+       "wait_us_p99": 158778.4
+      },
+      "relational-act": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 8492.8,
+       "wait_us_p50": 36073.9,
+       "wait_us_p99": 103397.1
+      },
+      "advance": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 18116.1,
+       "wait_us_p50": 24327.1,
+       "wait_us_p99": 29935.5
+      }
+     },
+     "resident": 1024,
+     "rss": 616386560,
+     "peak_rss": 636932096,
+     "marginal_active_peak_per_drone": 85960,
+     "useful_concurrency": 8.57
+    },
+    {
+     "active": 1024,
+     "rounds": 4,
+     "completion": {
+      "n": 4096,
+      "p50_us": 258891.5,
+      "p99_us": 434780.3,
+      "max_us": 435303.9
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 125.4,
+      "p99_us": 131.1,
+      "max_us": 131.1
+     },
+     "aggregate_actions_per_second": 3163.6,
+     "per_drone_actions_per_second": 3.09,
+     "fairness_jain": 0.9494,
+     "max_pending_requests": 1024,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 13659.3,
+       "wait_us_p50": 77910.0,
+       "wait_us_p99": 150117.9
+      },
+      "relational-act": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 8637.8,
+       "wait_us_p50": 51280.8,
+       "wait_us_p99": 221372.2
+      },
+      "advance": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 17018.4,
+       "wait_us_p50": 46599.8,
+       "wait_us_p99": 216513.9
+      }
+     },
+     "resident": 1024,
+     "rss": 634679296,
+     "peak_rss": 650178560,
+     "marginal_active_peak_per_drone": 55916,
+     "useful_concurrency": 9.4
+    }
+   ],
+   "counters": {},
+   "bank_materializations": 0,
+   "lifecycle": {
+    "cancelled_before_running": true,
+    "backpressure_refused": 1,
+    "accepted_before_backpressure": 64,
+    "retired_with_pending_request": true,
+    "drones_after_one_retirement": [
+     1024,
+     1023
+    ]
+   },
+   "memory_after_retirement": {
+    "rss": 626180096,
+    "peak": 650178560
+   },
+   "drones_after_retirement": 0,
+   "resident_levels": [
+    {
+     "active": 1,
+     "rounds": 32,
+     "completion": {
+      "n": 32,
+      "p50_us": 1706.1,
+      "p99_us": 2082.2,
+      "max_us": 2082.2
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 32,
+      "p50_us": 246.0,
+      "p99_us": 366.0,
+      "max_us": 366.0
+     },
+     "aggregate_actions_per_second": 569.8,
+     "per_drone_actions_per_second": 569.77,
+     "fairness_jain": 1.0,
+     "max_pending_requests": 1,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 310.7,
+       "wait_us_p50": 9.3,
+       "wait_us_p99": 56.5
+      },
+      "relational-act": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 578.9,
+       "wait_us_p50": 17.6,
+       "wait_us_p99": 28.9
+      },
+      "advance": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 596.7,
+       "wait_us_p50": 21.0,
+       "wait_us_p99": 32.7
+      }
+     },
+     "resident": 1,
+     "idle_rss": 555655168,
+     "rss": 564244480,
+     "peak_rss": 563879936,
+     "marginal_idle_rss_per_drone": 17580032,
+     "marginal_active_peak_per_drone": 8224768,
+     "useful_concurrency": 1.0
+    },
+    {
+     "active": 16,
+     "rounds": 32,
+     "completion": {
+      "n": 512,
+      "p50_us": 4631.5,
+      "p99_us": 5566.9,
+      "max_us": 5597.1
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 32,
+      "p50_us": 80.5,
+      "p99_us": 91.0,
+      "max_us": 91.0
+     },
+     "aggregate_actions_per_second": 3347.1,
+     "per_drone_actions_per_second": 209.2,
+     "fairness_jain": 1.0,
+     "max_pending_requests": 16,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 930.7,
+       "wait_us_p50": 51.9,
+       "wait_us_p99": 98.6
+      },
+      "relational-act": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 1083.7,
+       "wait_us_p50": 249.7,
+       "wait_us_p99": 300.1
+      },
+      "advance": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 1432.1,
+       "wait_us_p50": 139.6,
+       "wait_us_p99": 185.5
+      }
+     },
+     "resident": 16,
+     "idle_rss": 568795136,
+     "rss": 581836800,
+     "peak_rss": 581607424,
+     "marginal_idle_rss_per_drone": 1920000,
+     "marginal_active_peak_per_drone": 800768,
+     "useful_concurrency": 5.87
+    },
+    {
+     "active": 64,
+     "rounds": 16,
+     "completion": {
+      "n": 1024,
+      "p50_us": 13399.7,
+      "p99_us": 16323.9,
+      "max_us": 16379.7
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 16,
+      "p50_us": 66.8,
+      "p99_us": 79.0,
+      "max_us": 79.0
+     },
+     "aggregate_actions_per_second": 4539.1,
+     "per_drone_actions_per_second": 70.92,
+     "fairness_jain": 0.9999,
+     "max_pending_requests": 64,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 2648.6,
+       "wait_us_p50": 200.0,
+       "wait_us_p99": 237.5
+      },
+      "relational-act": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 2293.4,
+       "wait_us_p50": 967.5,
+       "wait_us_p99": 1308.3
+      },
+      "advance": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 4348.2,
+       "wait_us_p50": 511.3,
+       "wait_us_p99": 547.5
+      }
+     },
+     "resident": 64,
+     "idle_rss": 582090752,
+     "rss": 583344128,
+     "peak_rss": 588115968,
+     "marginal_idle_rss_per_drone": 687744,
+     "marginal_active_peak_per_drone": 94144,
+     "useful_concurrency": 7.97
+    },
+    {
+     "active": 128,
+     "rounds": 8,
+     "completion": {
+      "n": 1024,
+      "p50_us": 23195.3,
+      "p99_us": 25314.9,
+      "max_us": 25382.3
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 8,
+      "p50_us": 69.5,
+      "p99_us": 73.1,
+      "max_us": 73.1
+     },
+     "aggregate_actions_per_second": 5305.1,
+     "per_drone_actions_per_second": 41.45,
+     "fairness_jain": 0.9999,
+     "max_pending_requests": 128,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 4227.2,
+       "wait_us_p50": 566.7,
+       "wait_us_p99": 605.8
+      },
+      "relational-act": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 3372.1,
+       "wait_us_p50": 2109.2,
+       "wait_us_p99": 2277.0
+      },
+      "advance": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 7315.3,
+       "wait_us_p50": 995.0,
+       "wait_us_p99": 1033.0
+      }
+     },
+     "resident": 128,
+     "idle_rss": 583606272,
+     "rss": 587972608,
+     "peak_rss": 598040576,
+     "marginal_idle_rss_per_drone": 355712,
+     "marginal_active_peak_per_drone": 112768,
+     "useful_concurrency": 9.31
+    },
+    {
+     "active": 256,
+     "rounds": 4,
+     "completion": {
+      "n": 1024,
+      "p50_us": 44197.8,
+      "p99_us": 45552.1,
+      "max_us": 45620.6
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 73.9,
+      "p99_us": 75.6,
+      "max_us": 75.6
+     },
+     "aggregate_actions_per_second": 5594.9,
+     "per_drone_actions_per_second": 21.85,
+     "fairness_jain": 0.9998,
+     "max_pending_requests": 256,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 8261.3,
+       "wait_us_p50": 1128.9,
+       "wait_us_p99": 1146.6
+      },
+      "relational-act": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 6223.3,
+       "wait_us_p50": 4596.1,
+       "wait_us_p99": 4609.7
+      },
+      "advance": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 12668.7,
+       "wait_us_p50": 2420.0,
+       "wait_us_p99": 2430.9
+      }
+     },
+     "resident": 256,
+     "idle_rss": 588709888,
+     "rss": 597946368,
+     "peak_rss": 618582016,
+     "marginal_idle_rss_per_drone": 197792,
+     "marginal_active_peak_per_drone": 116688,
+     "useful_concurrency": 9.82
+    },
+    {
+     "active": 512,
+     "rounds": 4,
+     "completion": {
+      "n": 2048,
+      "p50_us": 96244.9,
+      "p99_us": 102894.2,
+      "max_us": 103085.5
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 82.4,
+      "p99_us": 89.2,
+      "max_us": 89.2
+     },
+     "aggregate_actions_per_second": 5045.7,
+     "per_drone_actions_per_second": 9.85,
+     "fairness_jain": 0.9919,
+     "max_pending_requests": 512,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 8552.6,
+       "wait_us_p50": 18915.9,
+       "wait_us_p99": 21727.2
+      },
+      "relational-act": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 6542.4,
+       "wait_us_p50": 22616.2,
+       "wait_us_p99": 25411.7
+      },
+      "advance": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 13928.0,
+       "wait_us_p50": 18822.3,
+       "wait_us_p99": 20811.9
+      }
+     },
+     "resident": 512,
+     "idle_rss": 599044096,
+     "rss": 608907264,
+     "peak_rss": 629231616,
+     "marginal_idle_rss_per_drone": 119080,
+     "marginal_active_peak_per_drone": 58960,
+     "useful_concurrency": 8.86
+    },
+    {
+     "active": 1024,
+     "rounds": 4,
+     "completion": {
+      "n": 4096,
+      "p50_us": 193627.7,
+      "p99_us": 277806.3,
+      "max_us": 278196.0
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 92.2,
+      "p99_us": 159.2,
+      "max_us": 159.2
+     },
+     "aggregate_actions_per_second": 4434.0,
+     "per_drone_actions_per_second": 4.33,
+     "fairness_jain": 0.9652,
+     "max_pending_requests": 1024,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 9676.9,
+       "wait_us_p50": 55481.8,
+       "wait_us_p99": 124891.5
+      },
+      "relational-act": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 6405.3,
+       "wait_us_p50": 35831.8,
+       "wait_us_p99": 55827.2
+      },
+      "advance": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 13621.6,
+       "wait_us_p50": 33979.9,
+       "wait_us_p99": 52822.8
+      }
+     },
+     "resident": 1024,
+     "idle_rss": 616886272,
+     "rss": 634843136,
+     "peak_rss": 655450112,
+     "marginal_idle_rss_per_drone": 76964,
+     "marginal_active_peak_per_drone": 37660,
+     "useful_concurrency": 7.78
+    }
+   ]
+  },
+  {
+   "config": {
+    "model": "r13",
+    "workload": "adaptive",
+    "resident": 1024,
+    "threads": 4,
+    "weights": "compact_cost_0.05-40001.pt"
+   },
+   "memory_runtime": {
+    "rss": 538120192,
+    "peak": 537755648
+   },
+   "creation_ms_per_drone": 1.731,
+   "memory_idle": {
+    "rss": 592928768,
+    "peak": 592379904
+   },
+   "marginal_idle_rss_per_drone": 53524,
+   "private_state_bytes": {
+    "recurrent_and_orientation": 18432,
+    "relational_register": 272,
+    "recent_bytes": 1
+   },
+   "pending_operation_bytes": null,
+   "shared_parameter_bytes": 3612628,
+   "duplicated_parameter_bytes": 0,
+   "levels": [
+    {
+     "active": 1,
+     "rounds": 32,
+     "completion": {
+      "n": 32,
+      "p50_us": 1780.4,
+      "p99_us": 2997.7,
+      "max_us": 2997.7
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 32,
+      "p50_us": 244.5,
+      "p99_us": 473.2,
+      "max_us": 473.2
+     },
+     "aggregate_actions_per_second": 536.5,
+     "per_drone_actions_per_second": 536.51,
+     "fairness_jain": 1.0,
+     "max_pending_requests": 1,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 325.3,
+       "wait_us_p50": 9.5,
+       "wait_us_p99": 14.6
+      },
+      "relational-act": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 602.5,
+       "wait_us_p50": 18.0,
+       "wait_us_p99": 32.6
+      },
+      "advance": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 615.2,
+       "wait_us_p50": 21.5,
+       "wait_us_p99": 66.8
+      }
+     },
+     "resident": 1024,
+     "rss": 593350656,
+     "peak_rss": 592846848,
+     "marginal_active_peak_per_drone": -81920,
+     "useful_concurrency": 1.0
+    },
+    {
+     "active": 16,
+     "rounds": 32,
+     "completion": {
+      "n": 512,
+      "p50_us": 7215.5,
+      "p99_us": 111063.9,
+      "max_us": 112937.0
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 32,
+      "p50_us": 191.3,
+      "p99_us": 466.2,
+      "max_us": 466.2
+     },
+     "aggregate_actions_per_second": 1132.7,
+     "per_drone_actions_per_second": 70.79,
+     "fairness_jain": 0.96,
+     "max_pending_requests": 16,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 952.9,
+       "wait_us_p50": 60.9,
+       "wait_us_p99": 244.3
+      },
+      "relational-act": {
+       "dispatches": 71,
+       "mean_batch": 7.21,
+       "execute_us_p50": 1013.6,
+       "wait_us_p50": 1355.0,
+       "wait_us_p99": 2922.7
+      },
+      "relational-hop": {
+       "dispatches": 43,
+       "mean_batch": 2.79,
+       "execute_us_p50": 989.9,
+       "wait_us_p50": 1934.3,
+       "wait_us_p99": 4978.3
+      },
+      "advance": {
+       "dispatches": 71,
+       "mean_batch": 7.21,
+       "execute_us_p50": 1221.6,
+       "wait_us_p50": 842.3,
+       "wait_us_p99": 21213.3
+      }
+     },
+     "resident": 1024,
+     "rss": 614289408,
+     "peak_rss": 614031360,
+     "marginal_active_peak_per_drone": 1318912,
+     "useful_concurrency": 2.11
+    },
+    {
+     "active": 64,
+     "rounds": 16,
+     "completion": {
+      "n": 1024,
+      "p50_us": 18785.9,
+      "p99_us": 25800.1,
+      "max_us": 27803.7
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 16,
+      "p50_us": 149.6,
+      "p99_us": 168.1,
+      "max_us": 168.1
+     },
+     "aggregate_actions_per_second": 2632.0,
+     "per_drone_actions_per_second": 41.13,
+     "fairness_jain": 0.9983,
+     "max_pending_requests": 64,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 2547.5,
+       "wait_us_p50": 235.9,
+       "wait_us_p99": 286.3
+      },
+      "relational-act": {
+       "dispatches": 44,
+       "mean_batch": 23.27,
+       "execute_us_p50": 1269.4,
+       "wait_us_p50": 2735.7,
+       "wait_us_p99": 7063.0
+      },
+      "relational-hop": {
+       "dispatches": 29,
+       "mean_batch": 8.62,
+       "execute_us_p50": 1413.6,
+       "wait_us_p50": 5290.2,
+       "wait_us_p99": 8755.3
+      },
+      "advance": {
+       "dispatches": 44,
+       "mean_batch": 23.27,
+       "execute_us_p50": 1649.4,
+       "wait_us_p50": 1316.8,
+       "wait_us_p99": 3903.2
+      }
+     },
+     "resident": 1024,
+     "rss": 616566784,
+     "peak_rss": 619618304,
+     "marginal_active_peak_per_drone": 417024,
+     "useful_concurrency": 4.91
+    },
+    {
+     "active": 128,
+     "rounds": 8,
+     "completion": {
+      "n": 1024,
+      "p50_us": 33425.1,
+      "p99_us": 41749.3,
+      "max_us": 43703.5
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 8,
+      "p50_us": 154.4,
+      "p99_us": 159.9,
+      "max_us": 159.9
+     },
+     "aggregate_actions_per_second": 3101.6,
+     "per_drone_actions_per_second": 24.23,
+     "fairness_jain": 0.9985,
+     "max_pending_requests": 128,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 4359.3,
+       "wait_us_p50": 694.5,
+       "wait_us_p99": 793.8
+      },
+      "relational-act": {
+       "dispatches": 21,
+       "mean_batch": 48.76,
+       "execute_us_p50": 1597.4,
+       "wait_us_p50": 5741.8,
+       "wait_us_p99": 10921.4
+      },
+      "relational-hop": {
+       "dispatches": 16,
+       "mean_batch": 15.56,
+       "execute_us_p50": 1931.2,
+       "wait_us_p50": 9852.5,
+       "wait_us_p99": 10826.5
+      },
+      "advance": {
+       "dispatches": 21,
+       "mean_batch": 48.76,
+       "execute_us_p50": 2319.6,
+       "wait_us_p50": 1545.5,
+       "wait_us_p99": 6190.3
+      }
+     },
+     "resident": 1024,
+     "rss": 619995136,
+     "peak_rss": 626950144,
+     "marginal_active_peak_per_drone": 265792,
+     "useful_concurrency": 5.78
+    },
+    {
+     "active": 256,
+     "rounds": 4,
+     "completion": {
+      "n": 1024,
+      "p50_us": 59625.9,
+      "p99_us": 77173.8,
+      "max_us": 81298.0
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 137.2,
+      "p99_us": 163.6,
+      "max_us": 163.6
+     },
+     "aggregate_actions_per_second": 3504.1,
+     "per_drone_actions_per_second": 13.69,
+     "fairness_jain": 0.9984,
+     "max_pending_requests": 256,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 8313.1,
+       "wait_us_p50": 1479.7,
+       "wait_us_p99": 1587.1
+      },
+      "relational-act": {
+       "dispatches": 12,
+       "mean_batch": 85.33,
+       "execute_us_p50": 2378.0,
+       "wait_us_p50": 9409.9,
+       "wait_us_p99": 16388.1
+      },
+      "relational-hop": {
+       "dispatches": 8,
+       "mean_batch": 27.5,
+       "execute_us_p50": 2723.6,
+       "wait_us_p50": 18043.0,
+       "wait_us_p99": 19402.5
+      },
+      "advance": {
+       "dispatches": 12,
+       "mean_batch": 85.33,
+       "execute_us_p50": 2814.9,
+       "wait_us_p50": 2537.3,
+       "wait_us_p99": 11607.4
+      }
+     },
+     "resident": 1024,
+     "rss": 627429376,
+     "peak_rss": 639102976,
+     "marginal_active_peak_per_drone": 180368,
+     "useful_concurrency": 6.53
+    },
+    {
+     "active": 512,
+     "rounds": 4,
+     "completion": {
+      "n": 2048,
+      "p50_us": 141419.9,
+      "p99_us": 218316.3,
+      "max_us": 223250.4
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 163.1,
+      "p99_us": 302.1,
+      "max_us": 302.1
+     },
+     "aggregate_actions_per_second": 3076.2,
+     "per_drone_actions_per_second": 6.01,
+     "fairness_jain": 0.9973,
+     "max_pending_requests": 512,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 8416.3,
+       "wait_us_p50": 30208.2,
+       "wait_us_p99": 103549.8
+      },
+      "relational-act": {
+       "dispatches": 12,
+       "mean_batch": 170.67,
+       "execute_us_p50": 6338.8,
+       "wait_us_p50": 23683.9,
+       "wait_us_p99": 38059.6
+      },
+      "relational-hop": {
+       "dispatches": 8,
+       "mean_batch": 63.75,
+       "execute_us_p50": 6250.7,
+       "wait_us_p50": 34530.0,
+       "wait_us_p99": 36590.1
+      },
+      "advance": {
+       "dispatches": 12,
+       "mean_batch": 170.67,
+       "execute_us_p50": 13444.5,
+       "wait_us_p50": 23017.9,
+       "wait_us_p99": 35208.1
+      }
+     },
+     "resident": 1024,
+     "rss": 639152128,
+     "peak_rss": 651894784,
+     "marginal_active_peak_per_drone": 115168,
+     "useful_concurrency": 5.73
+    },
+    {
+     "active": 1024,
+     "rounds": 4,
+     "completion": {
+      "n": 4096,
+      "p50_us": 294416.0,
+      "p99_us": 449636.4,
+      "max_us": 454252.1
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 166.0,
+      "p99_us": 171.5,
+      "max_us": 171.5
+     },
+     "aggregate_actions_per_second": 2941.6,
+     "per_drone_actions_per_second": 2.87,
+     "fairness_jain": 0.9721,
+     "max_pending_requests": 1024,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 9292.1,
+       "wait_us_p50": 85386.6,
+       "wait_us_p99": 316828.7
+      },
+      "relational-act": {
+       "dispatches": 20,
+       "mean_batch": 204.8,
+       "execute_us_p50": 6818.2,
+       "wait_us_p50": 40834.4,
+       "wait_us_p99": 200586.8
+      },
+      "relational-hop": {
+       "dispatches": 16,
+       "mean_batch": 61.19,
+       "execute_us_p50": 4830.3,
+       "wait_us_p50": 40831.0,
+       "wait_us_p99": 75478.5
+      },
+      "advance": {
+       "dispatches": 20,
+       "mean_batch": 204.8,
+       "execute_us_p50": 14228.8,
+       "wait_us_p50": 44431.3,
+       "wait_us_p99": 217657.8
+      }
+     },
+     "resident": 1024,
+     "rss": 651063296,
+     "peak_rss": 671604736,
+     "marginal_active_peak_per_drone": 76832,
+     "useful_concurrency": 5.48
+    }
+   ],
+   "counters": {
+    "proposals": 3468,
+    "retrievals": 3468,
+    "refinements": 3468
+   },
+   "bank_materializations": 0,
+   "lifecycle": {
+    "cancelled_before_running": true,
+    "backpressure_refused": 1,
+    "accepted_before_backpressure": 64,
+    "retired_with_pending_request": true,
+    "drones_after_one_retirement": [
+     1024,
+     1023
+    ]
+   },
+   "memory_after_retirement": {
+    "rss": 641413120,
+    "peak": 671604736
+   },
+   "drones_after_retirement": 0,
+   "resident_levels": [
+    {
+     "active": 1,
+     "rounds": 32,
+     "completion": {
+      "n": 32,
+      "p50_us": 3193.4,
+      "p99_us": 3738.3,
+      "max_us": 3738.3
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 32,
+      "p50_us": 458.5,
+      "p99_us": 598.7,
+      "max_us": 598.7
+     },
+     "aggregate_actions_per_second": 307.7,
+     "per_drone_actions_per_second": 307.73,
+     "fairness_jain": 1.0,
+     "max_pending_requests": 1,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 646.0,
+       "wait_us_p50": 14.0,
+       "wait_us_p99": 67.1
+      },
+      "relational-act": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 1056.7,
+       "wait_us_p50": 36.1,
+       "wait_us_p99": 84.4
+      },
+      "advance": {
+       "dispatches": 32,
+       "mean_batch": 1.0,
+       "execute_us_p50": 1053.9,
+       "wait_us_p50": 36.6,
+       "wait_us_p99": 86.2
+      }
+     },
+     "resident": 1,
+     "idle_rss": 555683840,
+     "rss": 564256768,
+     "peak_rss": 563773440,
+     "marginal_idle_rss_per_drone": 17551360,
+     "marginal_active_peak_per_drone": 8089600,
+     "useful_concurrency": 1.0
+    },
+    {
+     "active": 16,
+     "rounds": 32,
+     "completion": {
+      "n": 512,
+      "p50_us": 10496.8,
+      "p99_us": 181880.4,
+      "max_us": 184455.9
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 32,
+      "p50_us": 281.1,
+      "p99_us": 680.4,
+      "max_us": 680.4
+     },
+     "aggregate_actions_per_second": 774.1,
+     "per_drone_actions_per_second": 48.38,
+     "fairness_jain": 0.9544,
+     "max_pending_requests": 16,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 32,
+       "mean_batch": 16.0,
+       "execute_us_p50": 1440.3,
+       "wait_us_p50": 84.8,
+       "wait_us_p99": 188.3
+      },
+      "relational-act": {
+       "dispatches": 71,
+       "mean_batch": 7.21,
+       "execute_us_p50": 1440.5,
+       "wait_us_p50": 1886.2,
+       "wait_us_p99": 4172.2
+      },
+      "relational-hop": {
+       "dispatches": 43,
+       "mean_batch": 2.79,
+       "execute_us_p50": 1431.8,
+       "wait_us_p50": 2914.3,
+       "wait_us_p99": 5912.6
+      },
+      "advance": {
+       "dispatches": 71,
+       "mean_batch": 7.21,
+       "execute_us_p50": 1498.0,
+       "wait_us_p50": 1334.1,
+       "wait_us_p99": 36832.5
+      }
+     },
+     "resident": 16,
+     "idle_rss": 568827904,
+     "rss": 598085632,
+     "peak_rss": 597729280,
+     "marginal_idle_rss_per_drone": 1918464,
+     "marginal_active_peak_per_drone": 1806336,
+     "useful_concurrency": 2.52
+    },
+    {
+     "active": 64,
+     "rounds": 16,
+     "completion": {
+      "n": 1024,
+      "p50_us": 29814.2,
+      "p99_us": 48029.7,
+      "max_us": 51179.2
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 16,
+      "p50_us": 266.1,
+      "p99_us": 443.7,
+      "max_us": 443.7
+     },
+     "aggregate_actions_per_second": 1679.5,
+     "per_drone_actions_per_second": 26.24,
+     "fairness_jain": 0.9986,
+     "max_pending_requests": 64,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 16,
+       "mean_batch": 64.0,
+       "execute_us_p50": 3832.0,
+       "wait_us_p50": 369.2,
+       "wait_us_p99": 417.2
+      },
+      "relational-act": {
+       "dispatches": 41,
+       "mean_batch": 24.98,
+       "execute_us_p50": 1796.4,
+       "wait_us_p50": 5765.3,
+       "wait_us_p99": 10010.5
+      },
+      "relational-hop": {
+       "dispatches": 29,
+       "mean_batch": 8.76,
+       "execute_us_p50": 2158.4,
+       "wait_us_p50": 8650.6,
+       "wait_us_p99": 14763.0
+      },
+      "advance": {
+       "dispatches": 41,
+       "mean_batch": 24.98,
+       "execute_us_p50": 2457.0,
+       "wait_us_p50": 1772.5,
+       "wait_us_p99": 6553.1
+      }
+     },
+     "resident": 64,
+     "idle_rss": 598401024,
+     "rss": 600707072,
+     "peak_rss": 603635712,
+     "marginal_idle_rss_per_drone": 941696,
+     "marginal_active_peak_per_drone": 81792,
+     "useful_concurrency": 5.46
+    },
+    {
+     "active": 128,
+     "rounds": 8,
+     "completion": {
+      "n": 1024,
+      "p50_us": 39819.0,
+      "p99_us": 74031.2,
+      "max_us": 76291.7
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 8,
+      "p50_us": 168.0,
+      "p99_us": 279.9,
+      "max_us": 279.9
+     },
+     "aggregate_actions_per_second": 2357.3,
+     "per_drone_actions_per_second": 18.42,
+     "fairness_jain": 0.9987,
+     "max_pending_requests": 128,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 8,
+       "mean_batch": 128.0,
+       "execute_us_p50": 4966.1,
+       "wait_us_p50": 782.1,
+       "wait_us_p99": 890.4
+      },
+      "relational-act": {
+       "dispatches": 22,
+       "mean_batch": 46.55,
+       "execute_us_p50": 2096.0,
+       "wait_us_p50": 6469.1,
+       "wait_us_p99": 25522.9
+      },
+      "relational-hop": {
+       "dispatches": 16,
+       "mean_batch": 15.12,
+       "execute_us_p50": 2048.0,
+       "wait_us_p50": 11531.1,
+       "wait_us_p99": 29011.3
+      },
+      "advance": {
+       "dispatches": 22,
+       "mean_batch": 46.55,
+       "execute_us_p50": 3026.1,
+       "wait_us_p50": 1757.8,
+       "wait_us_p99": 11094.5
+      }
+     },
+     "resident": 128,
+     "idle_rss": 600707072,
+     "rss": 605151232,
+     "peak_rss": 610844672,
+     "marginal_idle_rss_per_drone": 488864,
+     "marginal_active_peak_per_drone": 79200,
+     "useful_concurrency": 7.66
+    },
+    {
+     "active": 256,
+     "rounds": 4,
+     "completion": {
+      "n": 1024,
+      "p50_us": 65570.2,
+      "p99_us": 81350.9,
+      "max_us": 81460.6
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 156.0,
+      "p99_us": 167.7,
+      "max_us": 167.7
+     },
+     "aggregate_actions_per_second": 3222.5,
+     "per_drone_actions_per_second": 12.59,
+     "fairness_jain": 0.9984,
+     "max_pending_requests": 256,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 4,
+       "mean_batch": 256.0,
+       "execute_us_p50": 8797.4,
+       "wait_us_p50": 1373.7,
+       "wait_us_p99": 1383.3
+      },
+      "relational-act": {
+       "dispatches": 12,
+       "mean_batch": 85.33,
+       "execute_us_p50": 2627.7,
+       "wait_us_p50": 10911.5,
+       "wait_us_p99": 16523.1
+      },
+      "relational-hop": {
+       "dispatches": 8,
+       "mean_batch": 31.38,
+       "execute_us_p50": 3848.6,
+       "wait_us_p50": 19508.4,
+       "wait_us_p99": 21481.5
+      },
+      "advance": {
+       "dispatches": 12,
+       "mean_batch": 85.33,
+       "execute_us_p50": 3557.5,
+       "wait_us_p50": 3062.9,
+       "wait_us_p99": 12530.0
+      }
+     },
+     "resident": 256,
+     "idle_rss": 605659136,
+     "rss": 615956480,
+     "peak_rss": 628109312,
+     "marginal_idle_rss_per_drone": 263776,
+     "marginal_active_peak_per_drone": 87696,
+     "useful_concurrency": 10.47
+    },
+    {
+     "active": 512,
+     "rounds": 4,
+     "completion": {
+      "n": 2048,
+      "p50_us": 138351.1,
+      "p99_us": 156487.0,
+      "max_us": 158163.8
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 164.6,
+      "p99_us": 168.5,
+      "max_us": 168.5
+     },
+     "aggregate_actions_per_second": 3365.8,
+     "per_drone_actions_per_second": 6.57,
+     "fairness_jain": 0.9968,
+     "max_pending_requests": 512,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 8,
+       "mean_batch": 256.0,
+       "execute_us_p50": 9153.4,
+       "wait_us_p50": 30435.5,
+       "wait_us_p99": 35017.7
+      },
+      "relational-act": {
+       "dispatches": 12,
+       "mean_batch": 170.67,
+       "execute_us_p50": 6070.9,
+       "wait_us_p50": 23760.5,
+       "wait_us_p99": 39356.9
+      },
+      "relational-hop": {
+       "dispatches": 8,
+       "mean_batch": 65.38,
+       "execute_us_p50": 6318.6,
+       "wait_us_p50": 35860.1,
+       "wait_us_p99": 39524.1
+      },
+      "advance": {
+       "dispatches": 12,
+       "mean_batch": 170.67,
+       "execute_us_p50": 11908.6,
+       "wait_us_p50": 24431.6,
+       "wait_us_p99": 33374.4
+      }
+     },
+     "resident": 512,
+     "idle_rss": 616951808,
+     "rss": 626905088,
+     "peak_rss": 643448832,
+     "marginal_idle_rss_per_drone": 153944,
+     "marginal_active_peak_per_drone": 51752,
+     "useful_concurrency": 10.94
+    },
+    {
+     "active": 1024,
+     "rounds": 4,
+     "completion": {
+      "n": 4096,
+      "p50_us": 295185.0,
+      "p99_us": 483749.6,
+      "max_us": 490498.8
+     },
+     "internal_event": null,
+     "scheduler_us_per_action": {
+      "n": 4,
+      "p50_us": 251.5,
+      "p99_us": 278.2,
+      "max_us": 278.2
+     },
+     "aggregate_actions_per_second": 2701.2,
+     "per_drone_actions_per_second": 2.64,
+     "fairness_jain": 0.9678,
+     "max_pending_requests": 1024,
+     "kernels": {
+      "relational-orient": {
+       "dispatches": 16,
+       "mean_batch": 256.0,
+       "execute_us_p50": 10058.6,
+       "wait_us_p50": 92085.4,
+       "wait_us_p99": 270639.3
+      },
+      "relational-act": {
+       "dispatches": 20,
+       "mean_batch": 204.8,
+       "execute_us_p50": 6644.8,
+       "wait_us_p50": 52905.0,
+       "wait_us_p99": 126256.6
+      },
+      "relational-hop": {
+       "dispatches": 16,
+       "mean_batch": 63.75,
+       "execute_us_p50": 5003.1,
+       "wait_us_p50": 45669.7,
+       "wait_us_p99": 75580.3
+      },
+      "advance": {
+       "dispatches": 20,
+       "mean_batch": 204.8,
+       "execute_us_p50": 14783.2,
+       "wait_us_p50": 57097.3,
+       "wait_us_p99": 132059.7
+      }
+     },
+     "resident": 1024,
+     "idle_rss": 632819712,
+     "rss": 663625728,
+     "peak_rss": 668995584,
+     "marginal_idle_rss_per_drone": 92468,
+     "marginal_active_peak_per_drone": 35328,
+     "useful_concurrency": 8.78
+    }
+   ]
+  }
+ ]
+}
