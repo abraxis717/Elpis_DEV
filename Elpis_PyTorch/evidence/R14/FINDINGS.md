@@ -1,7 +1,6 @@
 # R14 findings
 
-Draft while studies run: sections marked *pending* have no results yet. Tables: `RESULTS.md` (generated).
-Gates were committed in `predeclared_gates.json` before the runs they judge; amendments there are dated and name
+Verdicts and tables: `ARCHITECTURAL_DISPOSITION.json`, `RESULTS.md` (generated). Gates were committed in `predeclared_gates.json` before the runs they judge; amendments there are dated and name
 what was observed when they were made. All results are CPU, synthetic fixtures, frozen faculties.
 
 ## Reference and failure localization (R14A)
@@ -176,12 +175,14 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
   0.88 and removing that source 0.05, 0.07, 0.78, against 0.17, 0.18, 0.06 for the principal. Both arms keep
   associations, registers and local prediction (1.00), but two-hop stays at chance (0.02-0.06) and unseen one-hop at
   0.03-0.10; route hops are taken on lookup mostly by seed 40001 (0.28-0.33 per position, other seeds 0.00-0.08).
-  Neither arm meets the promotion rule.
+  Neither arm meets the promotion rule. Where an arm takes hops, APRA removal costs lookup accuracy (route-only
+  seed 40001: 0.92 to 0.67).
 - **Zero-price control** (amendment): without operation or hop prices the principal takes both hops at every
   position and recalls more composed values (register-then-lookup 0.26-0.85), but one-hop lookup stays at 0.47-0.87
   and two-hop at chance.
-- **APRA does not participate** (removal changes nothing) and resident evidence barely matters (one-hop lookup entry
-  0.67 to 0.65 without it). Soft-to-hard gaps are at most 0.015 on every composition.
+- **APRA does not participate in the principal** (removal changes nothing), and removing resident evidence moves
+  its lookup entry only from 0.67 to 0.65 (its few one-hop answers, 0.14, fall to 0.06). Soft accuracy exceeds hard
+  by at most 0.015 on every composition.
 - **Economy:** necessary retrieval recall 0.00, necessary write recall 0.64, erase 0.04, read 0.82; unnecessary
   rates at most 0.02.
 - **Operand lookups** (diagnostic, 299,563 parameters, over budget) reach unseen one-hop 0.89-0.92 but still do not
@@ -189,7 +190,26 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
 
 ## Runtime, swarm and retirement (R14K)
 
-*Pending (measured on an idle machine after the training studies).*
+*Measured on an idle 4-core CPU (one torch thread unless stated; `runtime_performance.json`,
+`native_specialization.json`, `swarm_conservation.json`, `retirement_memory.json`).*
+
+- **The complete-byte targets are not met.** Traced p50/p99: core direct 0.89/1.08 ms (0.75/1.0), relational direct
+  1.70/3.44 ms (1.0/1.5), relational adaptive 1.82 ms p50 (1.0). With explicit memory: direct 4.13/7.01 ms,
+  adaptive 5.27/5.71 ms.
+- **Explicit operations run no frozen block:** direct read 0.21/0.36 ms, write 0.59/0.74 ms, erase 0.51/0.64 ms,
+  against 0.76/1.25 ms for R13's latent transition (write 1.3x faster at p50, below the 2x target; read 3.6x). The
+  operator itself takes about 0.09 ms; validation, state cloning and commitment take the rest.
+- **The memory byte pays for more than the memory:** the controller (0.24 ms p50) and the partitioned byte step
+  (0.65 ms traced, against 0.31 ms for the canonical step), and it reads a candidate retrieved value at every
+  position whether or not a write uses it.
+- **Specializations** (bit-exact): one-hot keys written directly (16 against 105 microseconds) and batched operator
+  calls (4x at 16 drones, 2.4x at 64). No native (non-traceable) path was added.
+- **Swarm:** 1,024 resident drones; the memory swarm reaches 600-650 direct actions/s from 64 drones up (R13:
+  4,400-5,600), with 61 KB marginal idle RSS per drone (R13 54 KB), one parameter copy, no bank materialization and
+  swarm results equal to single drones bit for bit (`q14_memory_contracts`).
+- **Retirement:** no retired object stays alive and tensor bytes are flat; late in the run RSS grows 59-77 KB per
+  64-drone cycle (R13 76 KB), and trimming returns about 5.6 MB.
+- **CUDA and the Blackwell target stay BLOCKED** (no device).
 
 ## Protocol notes
 
@@ -199,4 +219,13 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
 - The substitution test ran the random-operation control without its operation rates, so
   `integ_random_ops/seed40001` failed after training. The fix (commit `60ab066`, evaluation only) was applied to the
   queue checkout at 15:33 UTC; the random-control runs and every later integrated run were evaluated with it.
+- Assays declared after observing results are separate and dated in `predeclared_gates.json`: the training
+  configuration and operation-price amendments (before the principal and integrated runs), the integration learning
+  rate, the retrieval paths, the curriculum and the bounded stimulation estimator. The arms they follow stand.
+- The integrated unseen one-hop gate is measured on unseen operands, which the budget-matched principal does not
+  train (only the over-budget operand lookups do).
+- Hypothesis revision and byte-free internal evolution are not part of the integrated evaluation, and geometry and
+  TBCC conditioning never enter address construction, so those interactions are not evaluated.
+- Override-policy commits are serial in the swarm. The final qualification receipts are in
+  `evidence/R14/qualification/`; earlier receipts were not rewritten.
 

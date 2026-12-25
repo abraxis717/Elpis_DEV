@@ -46,8 +46,8 @@ python -B tools/r14_experiments.py \
   --study memory,hop2_calibration,selection,hop2,integrated_calibration,integrated_steps,integrated,credit,temporal,frozen,stimulation,commitment \
   --workers 4 --cache $R14 --out $RUNS
 python -B tools/r14_experiments.py --study retrieval_probe,lr_probe --workers 4 --cache $R14 --out $RUNS
-python -B tools/r14_experiments.py --study followup,retrieval_paths,curriculum,integrated_lr --workers 4 --cache $R14 --out $RUNS
-python -B tools/r14_experiments.py --study stimulation_bounded --workers 3 --cache $R14 --out $RUNS
+python -B tools/r14_experiments.py --study retrieval_paths,followup,curriculum,integrated_lr,stimulation_bounded \
+  --workers 4 --cache $R14 --out $RUNS
 ```
 
 `integrated_lr` runs nothing unless a lower-learning-rate candidate wins the seed-1 rule (it did not).
@@ -83,9 +83,12 @@ python -B tools/r14_retirement.py --out evidence/R14/retirement_memory.json
 
 ## Evidence assembly
 
-The report reads the qualification receipts from the evidence directory:
+The full qualification writes into the R14 evidence directory, so earlier receipts are not rewritten; the report
+reads the three R14 receipts beside the other evidence:
 
 ```bash
-cp qualification-output/R14/q14_{memory_contracts,events,device}.json evidence/R14/
+python -B qualification/run_all.py --evidence evidence/R14/qualification
+cp evidence/R14/qualification/R14/q14_{memory_contracts,events,device}.json evidence/R14/
+cp evidence/R14/qualification/summary.json evidence/summary.json
 python -B tools/r14_report.py --evidence evidence/R14
 ```
