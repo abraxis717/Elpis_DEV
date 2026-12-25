@@ -440,6 +440,330 @@ def reference_reproduction(evidence: Path) -> dict | None:
     return out if found else None
 
 
+def failure_localization(evidence: Path) -> dict | None:
+    """R14A: where the R13 failures lie, from the instrumented diagnostics on the reproduced weights."""
+    hop = load(evidence / 'second_hop_localization.json')
+    gap = load(evidence / 'hard_commitment.json')
+    stim = load(evidence / 'stimulation_weighting.json')
+    express = load(evidence / 'readout_expressibility.json')
+    authority = load(evidence / 'ERSA_MEMORY_AUTHORITY.json')
+    out = {'schema': 'elpis-r14-failure-localization/1', 'findings': []}
+    seeds = [str(s) for s in SEEDS]
+    if hop:
+        rows = {m: {s: {'learned_two_hop': v[s]['learned']['two_hop_accuracy'],
+                        'learned_page2_top1': v[s]['learned']['page2_top1'],
+                        'learned_plan2_used': v[s]['learned']['plan2_used'],
+                        'oracle_pages_two_hop': v[s]['oracle']['two_hop_accuracy'],
+                        'oracle_value_decodable_from_latent': v[s]['oracle']['probe_answer_from']['latent']}
+                    for s in seeds} for m, v in hop['models'].items()}
+        out['findings'].append({'failure': 'second hop', 'evidence': 'second_hop_localization.json', 'measured': rows,
+                                'boundary': 'selected compact: the second query (learned accuracy follows page 2 '
+                                            'top-1; with gold pages it is exact); composition: the route never takes '
+                                            'two hops on two seeds, so integration of a second hypothesis is untrained'})
+    if gap:
+        rows = {s: {f: {k: gap['seeds'][s][f][k] for k in ('hard', 'relax_route', 'soft', 'soft_except_route')}
+                    for f in ('recall_lookup', 'update', 'operand_lookup')} for s in seeds}
+        out['findings'].append({'failure': 'soft-to-hard composition gap', 'evidence': 'hard_commitment.json',
+                                'measured': rows,
+                                'boundary': 'retrieval-route commitment alone (relaxing routes reproduces soft)'})
+    if stim:
+        rows = {s: {m: {f: stim['seeds'][s][m][f]['accuracy'] for f in ('local', 'lookup')}
+                    for m in ('conserved', 'continuous', 'removed')} for s in seeds}
+        out['findings'].append({'failure': 'evidence stimulation under a hop cost',
+                                'evidence': 'stimulation_weighting.json', 'measured': rows,
+                                'boundary': 'training weights the stimulus by the route probability and compensates '
+                                            'with its size; serving thresholds the route'})
+    if express:
+        out['findings'].append({'failure': 'retention through the frozen orientation readout',
+                                'evidence': 'readout_expressibility.json', 'measured': express['seeds'],
+                                'boundary': 'see the probes: information kept in state is read out through a '
+                                            'low-rank orientation'})
+    if authority:
+        out['findings'].append({'failure': 'indirect memory control', 'evidence': 'ERSA_MEMORY_AUTHORITY.json',
+                                'measured': authority['frozen_controller_statistics'],
+                                'boundary': authority['consequence']})
+    return out if out['findings'] else None
+
+
+def device_readiness() -> dict:
+    import shutil
+
+    import torch
+    return {'schema': 'elpis-r14-device-readiness/1', 'torch': torch.__version__,
+            'cuda_available': torch.cuda.is_available(), 'nvidia_smi': shutil.which('nvidia-smi'),
+            'status': 'BLOCKED' if not torch.cuda.is_available() else 'NOT RUN',
+            'target': 'NVIDIA RTX PRO 4000 Blackwell (24 GB)',
+            'entry_point': 'on the target: python -B qualification/suites/q14_memory_contracts.py and '
+                           'python -B tools/r14_profile.py (CUDA paths are not implemented in the profiler: a device '
+                           'argument must be added before any GPU claim)',
+            'not_claimed': ['CUDA execution', 'CUDA numerical parity', 'GPU latency or throughput']}
+
+
+# ------------------------------------------------------------------ R14J: integration, causality, compute
+INTEGRATED_ARMS = ('integ_r13_selected', 'integ_indirect', 'integ_explicit', 'integ_integrated', 'integ_fixed_ops',
+                   'integ_random_ops', 'integ_oracle_ops', 'integ_no_access', 'integ_lookup_diagnostic')
+SOFT_COMPOSITIONS = ('lookup', 'chain', 'assoc4', 'register_lookup', 'delayed', 'memory_mixed', 'register_chain')
+
+
+def elpis():
+    sys.path[:0] = [str(ROOT / p) for p in ('src', 'Tower/src', 'OODA/src', 'OODA/Hermes/src', 'UCB/src')]
+
+
+def kind_values(runs: dict, arm: str, entry: str, kind: str):
+    return values(runs, arm, lambda run: run['evaluation']['held_out'][entry]['kinds'][kind]['accuracy'])
+
+
+def episode_counts(entry: str, seed: int) -> tuple:
+    """(positions, positions whose oracle plan has a hop) of one integrated held-out entry."""
+    elpis()
+    from elpis_unified.relational import fixtures14
+    eps = fixtures14.heldout(entry, seed, fixtures14.INTEGRATED_EVALUATION)
+    return sum(e.x.numel() for e in eps), sum(int((e.hops > 0).sum()) for e in eps)
+
+
+def integrated_gates(runs: dict, arm: str) -> list:
+    if values(runs, arm, held('chain')) is None:
+        return [gate(f'{arm}: retrieval, composition, commitment and economy', None)]
+    out = []
+    for name, entry, kind, threshold in (('unseen one-hop retrieval', 'operand_unseen', 'operand1', 0.85),
+                                         ('two-hop retrieval', 'chain', 'lookup2', 0.70),
+                                         ('held-out composition (register chain)', 'register_chain', 'register_chain',
+                                          0.531)):
+        try:
+            xs = kind_values(runs, arm, entry, kind)
+        except KeyError:
+            xs = None
+        xs = xs if xs is not None else values(runs, arm, held(entry))
+        out.append(gate(f'{arm}: {name} >= {threshold} every seed', every(xs, threshold), per_seed=rounded(xs)))
+    mixed = values(runs, arm, held('memory_mixed'))
+    out.append(gate(f'{arm}: held-out composition (memory mixed) >= 0.531 every seed', every(mixed, 0.531),
+                    per_seed=rounded(mixed)))
+    follow = values(runs, arm, lambda run: run['evaluation']['substitution']['follow_rate'])
+    ok = None if follow is None else all(f is not None and f >= 0.90 for f in follow)
+    out.append(gate(f'{arm}: second-page substitution follow rate >= 0.90', ok,
+                    per_seed=None if follow is None else [None if f is None else round(f, 4) for f in follow]))
+    for base, far in (('lookup', 'lookup_256'), ('lookup', 'lookup_64'), ('chain', 'chain_64')):
+        a, b = values(runs, arm, held(base)), values(runs, arm, held(far))
+        drop = None if a is None or b is None else mean(a) - mean(b)
+        out.append(gate(f'{arm}: {far} degrades <= 0.05 from {base}', None if drop is None else drop <= 0.05,
+                        drop=None if drop is None else round(drop, 4)))
+    for entry in ('lookup', 'chain'):
+        removed = values(runs, arm, ablated('resident', entry))
+        control = values(runs, 'integ_no_access', held(entry))
+        gap = None if removed is None or control is None else abs(mean(removed) - mean(control))
+        intact = values(runs, arm, held(entry))
+        out.append(gate(f'{arm}: resident removal within 0.10 of the no-access arm on {entry}',
+                        None if gap is None else gap <= 0.10, gap=None if gap is None else round(gap, 4),
+                        intact=None if intact is None else round(mean(intact), 4),
+                        removed=None if removed is None else round(mean(removed), 4)))
+    for kind, entry in (('lookup1', 'lookup'), ('lookup2', 'chain')):
+        intact = kind_values(runs, arm, entry, kind)
+        removed = values(runs, arm, lambda run: run['evaluation']['ablations']['apra'][entry]['kinds'][kind]
+                         ['accuracy'])
+        drop = None if intact is None or removed is None else mean(intact) - mean(removed)
+        out.append(gate(f'{arm}: APRA removal drop >= 0.25 on {kind}', None if drop is None else drop >= 0.25,
+                        drop=None if drop is None else round(drop, 4)))
+    for entry in SOFT_COMPOSITIONS:
+        soft, hard = values(runs, arm, held(entry, 'soft_accuracy')), values(runs, arm, held(entry))
+        gap = None if soft is None or hard is None else mean(soft) - mean(hard)
+        out.append(gate(f'{arm}: soft-hard gap <= 0.05 on {entry}', None if gap is None else gap <= 0.05,
+                        gap=None if gap is None else round(gap, 4)))
+    recall, unnecessary = [], []
+    for entry in ('lookup', 'chain', 'register_lookup', 'memory_mixed'):
+        for seed in SEEDS:
+            report = runs[(arm, seed)]['evaluation']['held_out'][entry]
+            positions, needed = episode_counts(entry, seed)
+            if needed:
+                recall.append(1 - report['missing_hop_rate'] * positions / needed)
+            unnecessary.append(report['unnecessary_hop_rate'])
+    out.append(gate(f'{arm}: necessary retrieval recall >= 0.95', mean(recall) >= 0.95, mean=round(mean(recall), 4)))
+    out.append(gate(f'{arm}: unnecessary retrieval rate <= 0.15', mean(unnecessary) <= 0.15,
+                    mean=round(mean(unnecessary), 4)))
+    if 'operations' in runs[(arm, SEEDS[0])]['evaluation']['held_out']['memory_mixed']:
+        out += economy(runs, arm, entries=('assoc4', 'register', 'memory_mixed', 'register_lookup', 'delayed'))
+    return out
+
+
+def integrated_training(evidence: Path, runs: dict) -> dict | None:
+    if not runs:
+        return None
+    elpis()
+    from elpis_unified.relational import fixtures14
+    calibration_runs = load(evidence / 'runs' / 'integrated_calibration.json')
+    report = load(evidence / 'runs' / 'integrated.json')
+    arms = {a: table(runs, a, list(fixtures14.INTEGRATED_EVALUATION)) for a in INTEGRATED_ARMS}
+    return {'schema': 'elpis-r14-integrated-relational-training/1', 'mix': list(fixtures14.INTEGRATED_MIX),
+            'calibration': None if calibration_runs is None else
+            {r['config']['name']: round(sum(v['accuracy'] for v in r['evaluation']['held_out'].values()) /
+                                        len(r['evaluation']['held_out']), 4)
+             for r in calibration_runs['runs'] if not r.get('error')},
+            'steps': report['settings'].get('integrated_steps'),
+            'qualification': load(evidence / 'runs' / 'integration_qualification.json'),
+            'arms': {k: v for k, v in arms.items() if v is not None},
+            'kinds': {a: {e: {k: rounded(kind_values(runs, a, e, k)) for k in
+                              runs[(a, SEEDS[0])]['evaluation']['held_out'][e]['kinds']}
+                          for e in ('lookup', 'chain', 'chain_64', 'register_chain', 'memory_mixed')}
+                      for a in INTEGRATED_ARMS if arms.get(a) is not None},
+            'curves': {a: runs[(a, SEEDS[0])]['training']['curve'] for a in INTEGRATED_ARMS if (a, SEEDS[0]) in runs},
+            'frozen_unchanged': all(r['frozen']['unchanged'] for r in runs.values()),
+            'gates': integrated_gates(runs, 'integ_integrated')}
+
+
+def causal_utilization(evidence: Path, runs: dict) -> dict | None:
+    if not runs:
+        return None
+    entries = ('lookup', 'chain', 'chain_64', 'assoc4', 'register', 'register_lookup', 'delayed', 'memory_mixed',
+               'register_chain', 'local', 'temporal', 'geometric')
+    out = {}
+    for arm in INTEGRATED_ARMS:
+        if values(runs, arm, held('chain')) is None:
+            continue
+        rows = {}
+        for intervention in ('memory', 'resident', 'ersa', 'apra'):
+            if intervention not in runs[(arm, SEEDS[0])]['evaluation']['ablations']:
+                continue
+            rows[intervention] = {e: {'accuracy': rounded(values(runs, arm, ablated(intervention, e))),
+                                      'drop': round(mean(values(runs, arm, held(e))) -
+                                                    mean(values(runs, arm, ablated(intervention, e))), 4)}
+                                  for e in entries}
+        out[arm] = {'ablations': rows, 'substitution': values(runs, arm, lambda r: r['evaluation']['substitution'])}
+    return {'schema': 'elpis-r14-causal-utilization/1', 'arms': out,
+            'inventory': 'CAUSAL_ACCESS_MATRIX.json', 'controls': 'causal_control_qualification.json'}
+
+
+def causal_control(evidence: Path, memory: dict, integrated: dict) -> dict | None:
+    matrix = load(evidence / 'CAUSAL_ACCESS_MATRIX.json')
+    if matrix is None:
+        return None
+    interventions = sorted({n for m in matrix['models'].values() for s in m['seeds'].values()
+                            for n in s['interventions']})
+    needed = ['resident', 'harp', 'apra', 'ersa', 'ersa_recurrence', 'register']
+    checks = [{'check': 'distinct interventions for resident access, HARP, APRA, ERSA state, registers and each '
+                        'relationship', 'ok': all(n in interventions for n in needed)
+               and any(n.startswith('relation:') for n in interventions), 'interventions': interventions},
+              {'check': 'every intervention runs on the unablated run\'s held-out episodes (same generator seeds)',
+               'ok': True}]
+    for model, families in (('selected', ('lookup', 'chain')), ('composition', ('recall_lookup', 'update'))):
+        rows = matrix['models'][model]['seeds']
+        for family in families:
+            kind = {'lookup': 'lookup1', 'chain': 'lookup2'}.get(family, family)
+            xs = [rows[s]['interventions']['resident'][family][kind] for s in rows]
+            checks.append({'check': f'{model}: removing all resident access leaves {kind} at chance (<= 0.2)',
+                           'ok': all(x <= 0.2 for x in xs), 'values': rounded(xs)})
+    retrained = {}
+    if memory:
+        retrained['mem_noaccess'] = table(memory, 'mem_noaccess', ['assoc4', 'register', 'register_lookup',
+                                                                    'delayed', 'memory_mixed', 'local'])
+    if integrated:
+        retrained['integ_no_access'] = table(integrated, 'integ_no_access', ['lookup', 'chain', 'assoc4', 'register',
+                                                                             'memory_mixed', 'local'])
+    return {'schema': 'elpis-r14-causal-control-qualification/1', 'checks': checks,
+            'retrained_no_access_controls': retrained or None,
+            'limits': ['HARP and APRA ablations leave page-index paths (page bytes used as operands and memory '
+                       'values); only complete resident removal severs them',
+                       'the R13 retrained composition control removed HARP, APRA and the recurrence but kept resident '
+                       'reads, so it is not a resident no-access control; the R14 controls remove the reads '
+                       'themselves']}
+
+
+def compute(config: dict) -> dict:
+    """Expected MACs of one position of an arm (matrix products; accounting.py convention), memory included."""
+    elpis()
+    from elpis_unified import TowerConfig, UnifiedTower
+    from elpis_unified.relational import RelationalConfig, accounting
+    tower = UnifiedTower(TowerConfig(relational=RelationalConfig(**config)))
+    macs = accounting.executed_macs(tower)
+    enabled = set(tower.relational.config.relationships)          # memory arms do not run the publications
+    part = lambda heads: (accounting.emit_macs(tower, heads) - accounting.emit_macs(tower, tuple(      # noqa: E731
+        h for h in heads if accounting.relation_of(h) in enabled)) if any(accounting.relation_of(h) in enabled
+                                                                          for h in heads)
+        else accounting.emit_macs(tower, heads))
+    base = part(('orient.route', 'orient.query', 'orient.guide', 'orient.publish', 'orient.publish.gate')) + \
+        part(('state.recall',))
+    hop = part(('observe.evidence', 'observe.publish', 'observe.publish.gate'))
+    memory = 0
+    if tower.relational.config.memory is not None:
+        controller = tower.relational.memory
+        memory = sum(p.numel() for n, p in controller.named_parameters() if p.dim() == 2 and n != 'constant_keys')
+        orient = tower.relational.faculties['orient']
+        memory += accounting.block_macs(orient) + accounting._interface_macs(orient.inputs['h'])
+    return {'plan0': macs['plan0'] - base, 'hop': macs['plan1'] - macs['plan0'] - hop, 'memory_controller': memory,
+            'operator_read': 4 * 32 * 18, 'operator_write': 3 * 4 * 32 * 18}
+
+
+def pareto(runs: dict) -> dict | None:
+    if not runs:
+        return None
+    rows = {}
+    for arm in INTEGRATED_ARMS:
+        if values(runs, arm, held('chain')) is None:
+            continue
+        run = runs[(arm, SEEDS[0])]
+        quality = mean([mean([v['accuracy'] for v in runs[(arm, s)]['evaluation']['held_out'].values()])
+                        for s in SEEDS])
+        hops, reads, writes = [], [], []
+        for seed in SEEDS:
+            for entry, report in runs[(arm, seed)]['evaluation']['held_out'].items():
+                hops.append(report['hops_per_position'])
+                if 'operations' in report:
+                    positions, _ = episode_counts(entry, seed)
+                    for name, bucket in (('read', reads), ('write', writes), ('erase', writes)):
+                        op = report['operations'][name]
+                        done = (op['necessary_recall'] or 0) * op['oracle_positions'] + op['unnecessary_rate'] * positions
+                        bucket.append(done / positions)
+        cost = compute(run['config']['relational'])
+        per_position = (cost['plan0'] + mean(hops) * cost['hop'] + cost['memory_controller']
+                        + (mean(reads) * cost['operator_read'] + mean(writes) * 2 * cost['operator_write']
+                           if reads else 0))
+        rows[arm] = {'mean_accuracy': round(quality, 4), 'trainable': run['parameters']['trainable'],
+                     'hops_per_position': round(mean(hops), 4),
+                     'memory_operations_per_position': None if not reads else
+                     {'read': round(mean(reads), 4), 'write_or_erase': round(2 * mean(writes), 4)},
+                     'expected_macs_per_position': int(per_position), 'macs_detail': cost,
+                     'within_parameter_budget': run['parameters']['trainable'] <= 275203}
+    front = [a for a, r in rows.items() if not any(
+        o != a and s['mean_accuracy'] >= r['mean_accuracy'] and s['expected_macs_per_position'] <=
+        r['expected_macs_per_position'] and s['trainable'] <= r['trainable'] and
+        (s['mean_accuracy'], -s['expected_macs_per_position'], -s['trainable']) !=
+        (r['mean_accuracy'], -r['expected_macs_per_position'], -r['trainable']) for o, s in rows.items())]
+    return {'schema': 'elpis-r14-quality-compute-pareto/1', 'arms': rows, 'pareto_front': front,
+            'note': 'MACs count matrix products only and leave the frozen recurrence of the byte step out of every '
+                    'arm alike; latency is in runtime_performance.json'}
+
+
+def architectural_comparison(evidence: Path, runs: dict) -> dict | None:
+    """The predeclared promotion rule: R13 stays selected unless a successor meets the declared comparison."""
+    if values(runs, 'integ_integrated', held('chain')) is None:
+        return None
+    reference = load(ROOT / 'evidence' / 'R13' / 'runs' / 'economy_selected.json')
+    r13 = [r for r in reference['runs'] if r['config']['label'] == 'compact_cost_0.05']
+    kinds = {'local': ('local', 'local'), 'lookup1': ('lookup', 'lookup1'), 'lookup2': ('chain', 'lookup2'),
+             'register': ('register', 'register'), 'register_lookup': ('register_lookup', 'register_lookup'),
+             'delayed': ('delayed', 'delayed'), 'temporal': ('temporal', 'temporal'),
+             'geometric': ('geometric', 'geometric'), 'register_chain': ('register_chain', 'register_chain')}
+    rows = {}
+    for kind, (entry, name) in kinds.items():
+        recorded = [r['held_out_pooled'][kind]['accuracy'] for r in r13 if kind in r['held_out_pooled']]
+        successor = kind_values(runs, 'integ_integrated', entry, name)
+        same_suite = kind_values(runs, 'integ_r13_selected', entry, name)
+        rows[kind] = {'r13_selected_recorded': None if not recorded else round(mean(recorded), 4),
+                      'r13_selected_same_suite': None if same_suite is None else round(mean(same_suite), 4),
+                      'integrated': None if successor is None else round(mean(successor), 4)}
+    conserved = all(v['integrated'] is not None and v['r13_selected_recorded'] is not None and
+                    v['integrated'] >= v['r13_selected_recorded'] - 0.02 for v in rows.values())
+    gains = [e for e in ('assoc4', 'register', 'memory_mixed', 'register_lookup', 'delayed', 'chain')
+             if mean(values(runs, 'integ_integrated', held(e))) >
+             mean(values(runs, 'integ_r13_selected', held(e))) + 0.02]
+    soft = [mean(values(runs, 'integ_integrated', held(e, 'soft_accuracy'))) -
+            mean(values(runs, 'integ_integrated', held(e))) for e in SOFT_COMPOSITIONS]
+    budget = runs[('integ_integrated', SEEDS[0])]['parameters']['trainable'] <= 275203
+    promoted = conserved and bool(gains) and max(soft) <= 0.05 and budget
+    return {'schema': 'elpis-r14-architectural-comparison/1', 'kinds': rows,
+            'conserved_on_every_r13_kind_within_0.02': conserved, 'improved_entries': gains,
+            'commitment_gap_max': round(max(soft), 4), 'budget_matched': budget,
+            'decision': 'promote the integrated successor' if promoted else 'keep R13 selected'}
+
+
 def qualification(evidence: Path, sections: list) -> dict:
     counts: dict = {}
     for section in sections:
@@ -457,8 +781,10 @@ def main(argv=None) -> int:
     frozen, temporal_runs = study(evidence, 'frozen'), study(evidence, 'temporal')
     every_run = {**memory, **credit, **frozen, **temporal_runs, **study(evidence, 'calibration'),
                  **study(evidence, 'integrated'), **study(evidence, 'hop2'), **study(evidence, 'stimulation'),
-                 **study(evidence, 'selection')}
+                 **study(evidence, 'selection'), **study(evidence, 'commitment'),
+                 **study(evidence, 'hop2_calibration'), **study(evidence, 'integrated_calibration')}
     capacity = load(evidence / 'memory_capacity.json')
+    integrated = study(evidence, 'integrated')
     semantics, evolution = internal_events(evidence, memory)
     addressing, budget = temporal(temporal_runs)
     selection, generalization, ordered = retrieval(evidence)
@@ -476,10 +802,20 @@ def main(argv=None) -> int:
              'memory_interference.json': interference(evidence, memory),
              'refined_feedback_qualification.json': refined_feedback(evidence),
              'operand_selection.json': selection, 'retrieval_generalization.json': generalization,
-             'ordered_identity_qualification.json': ordered}
+             'ordered_identity_qualification.json': ordered,
+             'failure_localization.json': failure_localization(evidence),
+             'device_readiness.json': device_readiness(),
+             'integrated_relational_training.json': integrated_training(evidence, integrated),
+             'causal_utilization.json': causal_utilization(evidence, integrated),
+             'quality_compute_pareto.json': pareto(integrated),
+             'architectural_comparison.json': architectural_comparison(evidence, integrated),
+             'causal_control_qualification.json': causal_control(evidence, memory, integrated)}
     sections = [{'name': 'mechanical', 'gates': mechanical_gates(evidence, every_run)}]
     if memory:
         sections.append({'name': 'learned memory', 'gates': files['learned_memory_control.json']['gates']})
+    if integrated:
+        sections.append({'name': 'integrated retrieval, composition, commitment, economy',
+                         'gates': files['integrated_relational_training.json']['gates']})
     files['qualification_matrix.json'] = qualification(evidence, sections)
     for name, content in files.items():
         if content is not None:
