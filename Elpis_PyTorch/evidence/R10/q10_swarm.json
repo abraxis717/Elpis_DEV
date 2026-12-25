@@ -2,7 +2,7 @@
  "suite": "q10_swarm",
  "phase": "R10",
  "result": "PASS_WITH_BLOCKED_GATES",
- "utc": "2026-12-24T10:25:50+00:00",
+ "utc": "2026-12-25T03:38:04+00:00",
  "seed": 40001,
  "checks_total": 97,
  "checks_passed": 97,
@@ -85,22 +85,22 @@
    ]
   },
   "scaling/bytes_per_second": {
-   "1": 699.1,
-   "16": 3506.5,
-   "64": 5844.6
+   "1": 1009.2,
+   "16": 5146.3,
+   "64": 8488.2
   },
   "scaling/latency": {
    "1": {
-    "p50_ms": 1.383,
-    "p99_ms": 1.914
+    "p50_ms": 0.957,
+    "p99_ms": 1.209
    },
    "16": {
-    "p50_ms": 4.349,
-    "p99_ms": 5.178
+    "p50_ms": 2.973,
+    "p99_ms": 3.851
    },
    "64": {
-    "p50_ms": 9.919,
-    "p99_ms": 15.737
+    "p50_ms": 7.127,
+    "p99_ms": 7.886
    }
   },
   "scaling/drone_storage_total": {
@@ -168,7 +168,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "9511e298901f1cc3ab4dfbcbdcb1106add643fc9",
+  "commit": "62ef9187d5b8183a4408ee294f5170e42767e02b",
   "dirty": false
  },
  "checks": [
@@ -673,9 +673,9 @@
    "check": "batched execution at 64 drones commits at least twice as fast",
    "detail": {
     "rate": {
-     "1": 699.0643312296003,
-     "16": 3506.509884903531,
-     "64": 5844.564127531519
+     "1": 1009.1898817262568,
+     "16": 5146.274489493998,
+     "64": 8488.230160029952
     }
    }
   },
