@@ -39,7 +39,11 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
   multiplies the raw payload before the cap, so a closed gate's backward pass treats a payload that has grown to
   39-91 embedding RMS as added uncapped. The estimator with the gate after the cap (a separately declared assay;
   forward values bit-identical) keeps a median norm of about 0.4 over 200 steps (`stimulation_gradients.json`).
-  *Pending: its training runs and the annealed arm.*
+  *Pending: its training runs.*
+- **Annealed stimulation commitment closes the gap on one seed of three.** Seed 7 commits (route probability 1.00;
+  local 1.00 and register 0.995, soft equal to hard). Seeds 40001 and 123 settle at probability 0.46-0.48, just
+  under the serving threshold: hard serving drops the stimulation (local 0.35 and 0.16) while soft accuracy is
+  1.00.
 - **Resident evidence reaches predictions through page indices** (operand values, retrieved memory values) as well
   as codes; ablating HARP or APRA does not sever it. The R13 no-faculty control kept resident reads, so it is not a
   resident no-access control; R14's controls remove the reads themselves.
