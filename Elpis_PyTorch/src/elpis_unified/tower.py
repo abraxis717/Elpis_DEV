@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import contextlib
 import functools
+import warnings
 import hashlib
 
 import torch
@@ -135,8 +136,14 @@ class UnifiedTower(OODAModel):
         if memory is not None and memory.policy != 'augment':   # R14: the byte step under the authority policy
             need(x.ndim == 2 and 0 < x.shape[1] <= CHUNK and x.shape[0] == state.batch, 'byte geometry')
             from .relational.memory import byte_step
-            h, cells, tails = byte_step(self, m.embed(x), state.cells[0], state.tails[0], memory,
-                                        getattr(state, 'protect', None))
+            plan = getattr(self, '_memory_plan', None)
+            if plan is not None and plan[0] == self.authority.generation and x.shape == (1, 1) \
+                    and not torch.is_grad_enabled() and getattr(state, 'protect', None) is None:
+                self._guard()                               # the traced partitioned step (bit-identical)
+                h, cells, tails = plan[1](m.embed(x), state.cells[0], state.tails[0])
+            else:
+                h, cells, tails = byte_step(self, m.embed(x), state.cells[0], state.tails[0], memory,
+                                            getattr(state, 'protect', None))
             state.cells, state.tails = [cells], [tails]
             state.position += x.shape[1]
             return self.expert('orient', h)
@@ -165,6 +172,28 @@ class UnifiedTower(OODAModel):
             return super().encode_byte(x, state)
         need(x.ndim == 2 and x.shape == (state.batch, 1), 'single-byte geometry')
         return self.encode(x, state)
+
+    def install_inference_plan(self):
+        """The traced canonical plan and, under a partitioned authority policy, a traced byte step for it."""
+        plan = super().install_inference_plan()
+        self._memory_plan = None
+        memory = self.memory_policy()
+        if memory is not None and memory.policy == 'partition':
+            self._memory_plan = (self.authority.generation, self._trace_memory_step(memory))
+        return plan
+
+    def retire_inference_plan(self):
+        super().retire_inference_plan()
+        self._memory_plan = None
+
+    def _trace_memory_step(self, memory):
+        from .relational.memory import byte_step
+        state = self.new_state(1)
+        z = self.core.backbone.embed(torch.zeros(1, 1, dtype=torch.long, device=self.device))
+        with torch.no_grad(), warnings.catch_warnings():
+            warnings.simplefilter('ignore', torch.jit.TracerWarning)
+            return torch.jit.trace(lambda a, b, c: byte_step(self, a, b, c, memory),
+                                   (z, state.cells[0], state.tails[0]), check_trace=False)
 
     def memory_policy(self):
         """The R14 explicit-memory configuration, if any."""
