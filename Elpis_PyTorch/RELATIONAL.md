@@ -307,6 +307,10 @@ python -B tools/r13_baselines.py --cache CACHE
 ```
 
 ```bash
+python -B tools/r13_holdouts.py --cache CACHE
+```
+
+```bash
 python -B tools/r13_profile.py --weights CACHE/compact_cost_0.05-40001.pt --operand-weights CACHE/retrieval_operand-40001.pt
 ```
 
@@ -323,4 +327,5 @@ the value it selected on the R13 host. `composition` takes `--no-compose-stimula
 to drop `orient.stimulate`; the R13 run kept it (see `evidence/R13/FINDINGS.md`, R13G).
 `stimulation_followup` is post hoc and belongs to no gate. `r13_baselines.py` measures
 the unablated reference of each finished run on the two held-out batches its ablations
-used (evaluation only; new studies record it themselves).
+used (evaluation only; new studies record it themselves). `r13_holdouts.py` evaluates the
+saved composition weights on never-trained `register_chain` and on doubled horizons.

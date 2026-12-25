@@ -673,6 +673,23 @@ COMPOSE_ARMS = ('compose_learned', 'compose_predefined_plans', 'compose_fixed_se
 COMPOSE_KINDS = ('recall_lookup', 'recall_chain', 'update', 'operand2')
 
 
+def holdouts() -> dict | None:
+    """``tools/r13_holdouts.py``: never-trained register_chain and doubled horizons (not a gate)."""
+    data = load_json(RUNS / 'holdouts.json')
+    if data is None:
+        return None
+    arms: dict = {}
+    for r in data['runs']:
+        arms.setdefault(r['arm'], {})[r['seed']] = r
+    out = {arm: {'recall_chain': seeds_of(seeds, lambda r: r['recall_chain']),
+                 **{f'{variant}:{kind}': seeds_of(seeds, lambda r, v=variant, k=kind: r['variants'][v].get(k))
+                    for variant in ('register_chain', 'horizon_2x')
+                    for kind in sorted({k for r in seeds.values() for k in r['variants'][variant]})}}
+           for arm, seeds in arms.items()}
+    return {'trained_length': data['trained_length'], 'arms': out,
+            'reproduced_and_frozen': all(r['reproduced'] and r['frozen_unchanged'] for r in data['runs'])}
+
+
 def composition(runs: Runs, declared: dict) -> dict:
     spec = declared['G_compositional']['gates']
     arms = {}
@@ -715,8 +732,10 @@ def composition(runs: Runs, declared: dict) -> dict:
                                           if complete else None, spec['unseen_identities']['min_mean'])
     return {'schema': 'elpis-r13-compositional-reasoning/1', 'arms': arms, 'gates': verdicts, 'causal_drops': causal,
             'oracle': 'compose_learned route_controls oracle (oracle routes, writes and gold pages)',
-            'holdouts': 'recall_chain and register_chain never trained; unseen identities pool; longer horizons '
-                        'by position', 'status': status(list(verdicts.values()))}
+            'holdouts': 'gated: recall_chain (never trained) and unseen identities. Post hoc: register_chain (never '
+                        'trained) and horizons twice the trained length. Not measured: chains longer than two hops, '
+                        'unseen task mixtures, changed evidence order',
+            'holdouts_post_hoc': holdouts(), 'status': status(list(verdicts.values()))}
 
 
 # ------------------------------------------------------------------ ablation reference
@@ -1054,6 +1073,14 @@ def results_markdown(out: dict, evolution: dict) -> str:
     kinds = ('recall_lookup', 'recall_chain', 'update', 'operand2', 'local')
     rows = [[name, *kind_cells(arm, kinds)] for name, arm in g.get('arms', {}).items() if 'accuracy' in arm]
     parts += ['## G: compositions (recall_chain never trained)', table(['arm', *kinds], rows)]
+    held = g.get('holdouts_post_hoc')
+    if held:
+        columns = sorted({k for arm in held['arms'].values() for k in arm})
+        parts += [f"Post hoc, not a gate (stored recall_chain reproduced exactly, frozen unchanged: "
+                  f"{held['reproduced_and_frozen']}): never-trained register_chain, and twice the trained length "
+                  f"of {held['trained_length']}.",
+                  table(['arm', *columns], [[name, *[seed_cells(arm.get(c)) for c in columns]]
+                                            for name, arm in held['arms'].items()])]
     rows = [[title, name, *[seed_cells(arm['soft_minus_hard'].get(k)) for k in keys]]
             for title, section, keys in (('E', e, ('local', 'operand1', 'operand2')),
                                          ('G', g, ('local', 'recall_lookup', 'update')))
