@@ -303,6 +303,10 @@ python -B tools/r13_novel_keys.py --cache CACHE
 ```
 
 ```bash
+python -B tools/r13_baselines.py --cache CACHE
+```
+
+```bash
 python -B tools/r13_profile.py --weights CACHE/compact_cost_0.05-40001.pt --operand-weights CACHE/retrieval_operand-40001.pt
 ```
 
@@ -316,5 +320,7 @@ python -B tools/r13_report.py
 
 The calibration (seed 1) selects the hop cost by the predeclared rule; `--cost 0.05` is
 the value it selected on the R13 host. `composition` takes `--no-compose-stimulation`
-when R13C does not qualify `orient.stimulate`. `stimulation_followup` is post hoc and
-belongs to no gate.
+to drop `orient.stimulate`; the R13 run kept it (see `evidence/R13/FINDINGS.md`, R13G).
+`stimulation_followup` is post hoc and belongs to no gate. `r13_baselines.py` measures
+the unablated reference of each finished run on the two held-out batches its ablations
+used (evaluation only; new studies record it themselves).
