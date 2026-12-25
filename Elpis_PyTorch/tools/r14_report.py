@@ -92,6 +92,9 @@ def mechanical_gates(evidence: Path, runs: dict) -> list:
         ok = None if receipt is None else receipt['checks_failed'] == 0
         out.append(gate(label, ok, checks=None if receipt is None else
                         f"{receipt['checks_passed']}/{receipt['checks_total']}"))
+    leaks = [] if contracts is None else [c for c in contracts['checks'] if 'no future bytes' in c['check']]
+    out.append(gate('no future or oracle information reaches a hard decision', None if not leaks else
+                    all(c['ok'] for c in leaks), configurations=len(leaks)))
     frozen = [r['frozen']['unchanged'] for r in runs.values() if 'frozen' in r]
     out.append(gate('frozen hash changes across every training run: 0', None if not frozen else all(frozen),
                     runs=len(frozen)))

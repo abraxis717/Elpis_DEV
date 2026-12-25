@@ -498,6 +498,38 @@ def frozen(suite, torch):
                 'no frozen parameter carries a gradient')
 
 
+def leakage(suite, torch):
+    """No future or oracle information reaches a hard decision: changing the bytes after a position, the targets,
+    the operation annotations or the gold pages leaves the earlier decisions unchanged."""
+    from elpis_unified.relational import fixtures14 as f14, memory_forward as mf
+    ep = f14.heldout('memory_mixed', 40001)[0]
+    T = ep.x.shape[1]
+    cut = T // 2
+    g = torch.Generator().manual_seed(17)
+    changed = {f.name: getattr(ep, f.name) for f in dataclasses.fields(ep)}
+    changed['x'] = torch.cat((ep.x[:, :cut], torch.randint(48, 123, ep.x[:, cut:].shape, generator=g,
+                                                            dtype=ep.x.dtype)), 1)
+    changed['y'] = torch.randint(48, 123, ep.y.shape, generator=g, dtype=ep.y.dtype)
+    changed['gold'] = torch.full_like(ep.gold, -1)
+    changed['ops'] = {k: torch.zeros_like(v) for k, v in ep.ops.items()}
+    other = type(ep)(**changed)
+
+    def decisions(tower, episode):
+        with torch.no_grad():
+            trace, record = mf.run(tower, episode, decisions='hard', mode='hard')
+            logits = mf.plan_logits(tower, trace)
+            plan = trace.plan()
+            return torch.gather(logits, 0, plan[None, :, :, None].expand(1, *logits.shape[1:]))[0]
+    for label, memory in (('partition', {}), ('augment', {'policy': 'augment'}),
+                          ('dense', {'addressing': 'dense', 'temporal': 'multiscale'})):
+        tower = busy(torch, make_tower(torch, **memory)).eval()
+        base, moved = decisions(tower, ep), decisions(tower, other)
+        worst = float((base[:, :cut] - moved[:, :cut]).abs().max())
+        suite.check(worst == 0.0 and bool((base[:, cut:] != moved[:, cut:]).any()),
+                    f'{label}: no future bytes, targets, operation annotations or gold pages reach an earlier '
+                    'hard decision', positions=cut, difference=worst)
+
+
 def main() -> int:
     import numpy as np
     import torch
@@ -513,6 +545,7 @@ def main() -> int:
     isolation_and_restore(suite, torch)
     swarm(suite, torch)
     frozen(suite, torch)
+    leakage(suite, torch)
     return suite.finish()
 
 
