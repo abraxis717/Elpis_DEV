@@ -101,6 +101,14 @@ candidates and 0.34 ms at 1,024 at one thread (`evidence/R13/compact_evidence.js
 carrier it reads holds 4.5 derived bytes per raw byte; the persistent context with address banks and lexical
 postings keeps R12's 41.25 (compact) per appended byte.
 
+## Explicit memory state (R14)
+
+Explicit associations live inside the drone's ERSA associative state (16,384 bytes per drone, already part of the
+recurrent state); R14 adds no context object, bank or index. Per drone: memory revision and sequence counters and
+the pending read estimate (512 bytes; the override policy adds a four-value protect gate). `memory_snapshot` /
+`memory_restore` carry the recurrent and memory state under the same weights; `reset_active()` erases explicit
+content with the recurrent state.
+
 ## Bounds
 
 A drone's private tensor bytes are its recurrent state and its appended pages

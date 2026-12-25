@@ -339,3 +339,31 @@ to drop `orient.stimulate`; the R13 run kept it (see `evidence/R13/FINDINGS.md`,
 the unablated reference of each finished run on the two held-out batches its ablations
 used (evaluation only; new studies record it themselves). `r13_holdouts.py` evaluates the
 saved composition weights on never-trained `register_chain` and on doubled horizons.
+
+# R14: explicit memory control and integration
+
+Everything R14 adds is opt-in; without it configurations, arithmetic and R12/R13 weights are unchanged bit for bit.
+Measured status: `evidence/R14/RESULTS.md`.
+
+- **Explicit ERSA memory** (`RelationalConfig.memory`, `MemoryConfig`): typed read, write and erase operations on a
+  partition of the drone's own ERSA state, through the conserved delta rule. See `MEMORY_CONTROL.md`; contracts and
+  relationships are in `evidence/R14/ERSA_CONTROL_CONTRACTS.json`.
+- **Second-hop successors** (`RelationalConfig.second_hop`: `'message'`, `'from_neutral'`, `'content'`): a separate
+  second correction message, a second refinement anchored on the neutral latent, or auxiliary supervision of the
+  second page's content. `TrainSpec.hop2_page_weight` supervises the second query's page (training only, annealed).
+- **Verified operand identity** (`ExtensionConfig.verify_top_k`): the exact key bytes among the top ranked pages,
+  for identities the order-blind page encoding cannot separate. The HARP page encoding is unchanged.
+- **Route commitment** (`TrainSpec.route_commitment`: `'st'`, `'annealed'`) and **stimulus commitment**
+  (`TrainSpec.stimulus_commitment`): training alternatives for the soft-to-hard gaps; serving is unchanged.
+
+## R14 state and parameter ownership
+
+The memory controller (`tower.relational.memory`) is shared by all drones; it reads the orientation through the
+orientation faculty with constant weights. Each drone holds its explicit content inside its own ERSA state (no new
+matrix), revision counters, the pending read estimate (512 bytes) and, under the override policy, a four-value
+protect gate. Parameter counts per arm are in `evidence/R14/PARAMETER_OWNERSHIP.json`; the principal trains
+261,850 parameters (R13 compact: 250,185; budget 275,203).
+
+## Reproducing R14
+
+`evidence/R14/REPRODUCTION_COMMANDS.md`.

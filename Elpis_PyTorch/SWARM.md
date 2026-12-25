@@ -161,6 +161,15 @@ Qualification: `q13_extension`, `q13_evolution`. Scaling:
 at 2,775 actions/s at 256 active drones (4 threads), one parameter copy, about 54 KB marginal idle RSS per
 drone. Beyond 256 active drones the extra ones queue.
 
+## Explicit memory (R14)
+
+`relational.memory_swarm.MemorySwarmRuntime` serves drones with `RelationalConfig.memory`: one tower and one
+controller, per-drone ERSA state, revisions and pending read. Byte commits advance in the shared batched ERSA step;
+the controller is evaluated for ready drones together with exact per-item arithmetic (`relational-memory`), and each
+drone executes its own operations; override-policy commits are serial. Swarm and single sessions agree bit for bit
+(`q14_memory_contracts`). No drone materializes a second matrix or a shared memory bank. Scaling:
+`evidence/R14/swarm_conservation.json`; retirement: `evidence/R14/retirement_memory.json`.
+
 ## Context memory
 
 Contexts are persistent segmented structures (`CONTEXT_STORAGE.md`): identical
