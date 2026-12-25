@@ -326,7 +326,74 @@ def second_hop(evidence: Path) -> dict | None:
                             'held_out_chain_per_seed': rounded(values(
                                 final, chosen, lambda run: run['evaluation']['families']['register_chain']
                                 ['accuracy']))}
+    localization = load(evidence / 'second_hop_localization.json')
+    if localization:
+        out.update(hop_stages(localization, out))
     return out
+
+
+def hop_stages(localization: dict, out: dict) -> dict:
+    """The stage-by-stage view of the second hop (R14E): the instrumented stages, the paired second-page
+    substitutions, oracle-supported controls and the mechanism they identify."""
+    keys = [str(s) for s in SEEDS]
+    stages: dict = {}
+    for model, rows in localization['models'].items():
+        stages[model] = {}
+        for label in ('learned', 'oracle'):
+            take = lambda f: rounded([f(rows[k][label]) for k in keys])                     # noqa: E731
+            stages[model][label] = {
+                '1_first_page_top1': take(lambda r: r['page1_top1']),
+                '2_3_second_page_top1': take(lambda r: r['page2_top1']),
+                '4_second_value_decodable_from_evidence': take(lambda r: r['probe_answer_from']['evidence']),
+                '5_apra_correction_decodable': take(lambda r: r['probe_answer_from']['correction']),
+                '6_integration_message_decodable': take(lambda r: r['probe_answer_from']['message']),
+                '7_route_takes_two_hops': take(lambda r: r['plan2_used']),
+                '7_accuracy_when_two_hop_plan_scored': take(lambda r: r['plan2_accuracy']),
+                '7_committed_two_hop_accuracy': take(lambda r: r['two_hop_accuracy']),
+                'refined_latent_decoded_without_integration': take(
+                    lambda r: r['decode_of_refined_latent_without_integration']),
+                'oracle_integration_accuracy': take(lambda r: r['oracle_integration_accuracy']),
+                'second_page_substitution': {
+                    'follow_rate_of_originally_correct': take(
+                        lambda r: r['substitution']['follow_rate_of_originally_correct']),
+                    'correction_relative_change': take(lambda r: r['substitution']['correction_change']),
+                    'latent_relative_change': take(lambda r: r['substitution']['latent_change']),
+                    'message_relative_change': take(lambda r: r['substitution']['message_change']),
+                    'output_distribution_kl': take(lambda r: r['substitution']['distribution_kl']),
+                    'committed_argmax_changed': take(lambda r: r['substitution']['argmax_changed'])}}
+        stages[model]['distractors_48_two_hop'] = rounded([rows[k]['distractors_48']['learned']['two_hop_accuracy']
+                                                          for k in keys])
+        stages[model]['contradiction'] = {k: rows[k]['contradiction'] for k in keys}
+    pick = lambda m, f: ', '.join(f'{x:.2f}' for x in stages[m]['learned'][f])             # noqa: E731
+    mechanism = []
+    if 'selected_compact' in stages:
+        mechanism.append(
+            f"R13 selected compact: two-hop accuracy per seed {pick('selected_compact', '7_committed_two_hop_accuracy')}"
+            f" follows the second-page top-1 {pick('selected_compact', '2_3_second_page_top1')}; with oracle routes "
+            f"and pages it is {', '.join(f'{x:.2f}' for x in stages['selected_compact']['oracle']['7_committed_two_hop_accuracy'])}"
+            ": the boundary is constructing the second query, not refinement, integration or readout")
+    if 'composition_learned' in stages:
+        mechanism.append(
+            f"R13 composition: the route takes two hops on {pick('composition_learned', '7_route_takes_two_hops')} of "
+            "two-hop positions: integration of a second hypothesis is untrained there")
+    if 'successor_content' in stages:
+        mechanism.append(
+            f"successor hop2_content: second-page top-1 {pick('successor_content', '2_3_second_page_top1')} and "
+            f"accuracy when the two-hop plan is scored {pick('successor_content', '7_accuracy_when_two_hop_plan_scored')},"
+            f" but the route takes two hops on {pick('successor_content', '7_route_takes_two_hops')}: the remaining "
+            "failure is plan selection")
+    questions = {
+        'second_page_changes_apra_hypothesis_latent_distribution_and_output':
+            'measured by paired substitution (stages.*.second_page_substitution)',
+        'expressibility': 'oracle integration is exact while the refined latent without integration is near chance: '
+                          'the frozen readout expresses the second value only through the integration path',
+        'anchor_and_caps': 'the from-neutral anchor and separate second-hop message successors (seed1) did not '
+                           'exceed second-page content supervision; no anchor or residual-cap limitation was found on '
+                           'oracle-supported positions',
+        'direct_value_copy': 'not used as a refinement substitute; the successor keeps the integration path',
+        'refined_feedback': 'typed APRA revision proposals are qualified mechanically '
+                            '(refined_feedback_qualification.json); no learned feedback was trained'}
+    return {'stages': stages, 'identified_mechanism': mechanism, 'questions': questions}
 
 
 MEMORY_RELATIONSHIPS = [
