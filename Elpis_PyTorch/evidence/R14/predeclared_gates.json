@@ -369,6 +369,16 @@
    "observation": "the integration calibration varied publications and price only; lr 0.003 came from the memory calibration, selected on memory kinds. On the seed-1 memory calibrations lr 0.001 kept route hops on lookup (0.27-0.45 per position, one-hop 0.78-0.95) while lr 0.003 mostly lost them (0.003-0.20); the seed-1 integrated candidates at lr 0.003 take no hops",
    "added_arms": "the selected integrated candidate at lr 0.001 (4000 and 6000 steps, seed 1); if one wins the predeclared seed-1 rule over all integrated candidates, integ_r13_selected, integ_integrated and integ_no_access also run at lr 0.001 on seeds 40001, 7, 123 (labels *_lr)",
    "rules": "the predeclared arms stand and are reported; the gates and the promotion rule are unchanged"
+  },
+  {
+   "date": "2026-12-25",
+   "declared_before": "any curriculum run",
+   "study": "R14D training curriculum (a separately declared assay)",
+   "observation": "the assignment asks for curriculum training from isolated operations to mixed trajectories followed by joint autonomous training; the memory arms train every family of the mix from the first step and only grow store loads; mem_exact fails composed recall (register_lookup, delayed)",
+   "added_arms": {
+    "mem_curriculum": "mem_exact with a family schedule: isolated operations (assoc, lookup, overwrite, local, erase, register, retain) for the first 35% of steps, then the memory mix plus memory_mixed trajectories; operation supervision annealed to zero at 75% as for every arm (joint autonomous training); same seeds, steps, learning rate and parameters; not part of the integrated selection"
+   },
+   "gates": "the learned memory and economy gates unchanged, reported for the arm; memory_mixed is not comparable with mem_exact for it (it trains on that trajectory family), so that margin is reported but not used; the principal and the integrated selection do not change"
   }
  ]
 }

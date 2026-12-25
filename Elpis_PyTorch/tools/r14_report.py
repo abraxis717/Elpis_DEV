@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = (40001, 7, 123)
 MEMORY_ARMS = ('mem_reference', 'mem_indirect', 'mem_internal', 'mem_fixed', 'mem_oracle', 'mem_exact', 'mem_dense',
-               'mem_random', 'mem_noaccess', 'mem_augment', 'mem_override', 'mem_cost05')
+               'mem_random', 'mem_noaccess', 'mem_augment', 'mem_override', 'mem_cost05', 'mem_curriculum')
 
 
 def load(path: Path):
@@ -187,7 +187,9 @@ def learned_memory_control(evidence: Path, runs: dict) -> dict | None:
     return {'schema': 'elpis-r14-learned-memory-control/1', 'arms': arms, 'ablations': ablations,
             'soft_beside_hard': soft, 'exact_read_rate': exact, 'hybrid_condition': hybrid_condition(runs),
             'gates': learned_memory_gates(runs, 'mem_exact') + economy(runs, 'mem_exact'),
-            'dense_gates_reported': learned_memory_gates(runs, 'mem_dense')}
+            'dense_gates_reported': learned_memory_gates(runs, 'mem_dense'),
+            'curriculum_gates_reported': learned_memory_gates(runs, 'mem_curriculum') + economy(runs, 'mem_curriculum')
+            if values(runs, 'mem_curriculum', held('register')) else None}
 
 
 def hybrid_condition(runs: dict) -> dict | None:
@@ -1120,7 +1122,7 @@ def main(argv=None) -> int:
     parser.add_argument('--evidence', default=str(ROOT / 'evidence' / 'R14'))
     args = parser.parse_args(argv)
     evidence = Path(args.evidence)
-    memory, credit = study(evidence, 'memory'), study(evidence, 'credit')
+    memory, credit = {**study(evidence, 'memory'), **study(evidence, 'curriculum')}, study(evidence, 'credit')
     followup = study(evidence, 'followup')
     frozen = {**study(evidence, 'frozen'), **{k: v for k, v in followup.items() if k[0].startswith('frozen_')}}
     temporal_runs = {**study(evidence, 'temporal'),

@@ -41,12 +41,16 @@ class MemorySpec(TrainSpec):
     memory_explore_final: float = 0.02
     loads: tuple = ((0.0, (1,)), (0.2, (1, 2)), (0.4, (2, 3, 4)))     # (fraction of steps, store loads)
     random_rates: tuple = ()                 # write, erase, read rates of the random-operation arm
+    stages: tuple = ()                       # ((fraction of steps, families), ...); () trains ``families`` throughout
 
     def __post_init__(self):
         super().__post_init__()
         object.__setattr__(self, 'loads', tuple((float(a), tuple(int(n) for n in b)) for a, b in self.loads))
         object.__setattr__(self, 'random_rates', tuple(float(r) for r in self.random_rates))
+        object.__setattr__(self, 'stages', tuple((float(a), tuple(str(f) for f in b)) for a, b in self.stages))
         need(self.supervision >= 0 and 0 < self.supervision_end <= 1 and self.credit_samples >= 1, 'memory spec')
+        need(not self.stages or (self.stages[0][0] == 0 and all(g and set(g) <= set(fixtures14.FAMILIES)
+                                                               for _, g in self.stages)), 'training stages')
 
 
 def training_episode(seed: int, step: int, families: tuple, loads: tuple, steps: int, size: int | None = None):
@@ -175,9 +179,17 @@ class MemoryTrainer(FrozenTrainer):
         return [fixtures14.FAMILIES[f](calibration.SEED + i, rows=16).x
                 for i, f in enumerate(dict.fromkeys(self.spec.families))]
 
+    def families_at(self, step: int) -> tuple:
+        families = self.spec.families
+        for fraction, group in self.spec.stages:
+            if step >= fraction * self.spec.steps:
+                families = group
+        return families
+
     def episode(self, step: int):
         spec = self.spec
-        return training_episode(spec.seed, step, spec.families, spec.loads, spec.steps, self.context_size(step))
+        return training_episode(spec.seed, step, self.families_at(step), spec.loads, spec.steps,
+                                self.context_size(step))
 
     def clipping_groups(self) -> list:
         """The controller's parameters and the rest, each clipped on its own: operation gradients pass through

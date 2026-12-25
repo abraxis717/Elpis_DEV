@@ -340,6 +340,15 @@ def followup_studies(settings: dict) -> list:
     return out
 
 
+def curriculum_studies(settings: dict) -> list:
+    """R14D (amendment): the principal trained from isolated operations to mixed trajectories, then jointly."""
+    from elpis_unified.relational import fixtures14
+    isolated = ['assoc', 'lookup', 'overwrite', 'local', 'erase', 'register', 'retain']
+    mixed = list(fixtures14.MEMORY_MIX) + ['memory_mixed', 'memory_mixed']
+    train = memory_train(settings, stages=[[0.0, isolated], [0.35, mixed]])
+    return [cfg('mem_curriculum', s, relational_config(memory={}), train, memory_eval()) for s in SEEDS]
+
+
 def retrieval_path_arms(settings: dict, steps: int) -> dict:
     """R14J retrieval paths (amendment): the integrated principal with a write of a retrieved value priced like a
     hop, and with the retrieved value source unavailable (lookups can only go through route hops)."""
@@ -746,7 +755,7 @@ STUDIES = {'calibration': calibration_studies, 'integrated_calibration': integra
            'temporal': temporal_studies, 'frozen': frozen_studies, 'commitment': commitment_studies,
            'followup': followup_studies, 'retrieval_probe': retrieval_probe_studies,
            'retrieval_paths': retrieval_paths_studies, 'lr_probe': lr_probe_studies,
-           'integrated_lr': integrated_lr_studies}
+           'integrated_lr': integrated_lr_studies, 'curriculum': curriculum_studies}
 
 
 def launch(config: dict, cache: Path) -> dict:
@@ -799,7 +808,7 @@ def main(argv=None) -> int:
         settings = {}
         integration = name in ('integrated_calibration', 'integrated_steps', 'integrated', 'followup',
                                'retrieval_probe', 'retrieval_paths', 'lr_probe', 'integrated_lr')
-        if integration or name in ('memory', 'credit', 'temporal', 'frozen'):
+        if integration or name in ('memory', 'credit', 'temporal', 'frozen', 'curriculum'):
             settings.update(select(json.loads((out / 'calibration.json').read_text()))['settings'])
         if integration:
             sources = ('memory', 'hop2', 'hop2_calibration', 'selection')
