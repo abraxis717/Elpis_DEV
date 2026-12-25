@@ -1,0 +1,1310 @@
+{
+ "suite": "q6_experts",
+ "phase": "R6",
+ "result": "FAIL",
+ "utc": "2026-12-25T23:33:30+00:00",
+ "seed": 40001,
+ "checks_total": 40,
+ "checks_passed": 37,
+ "checks_failed": 3,
+ "failed": [
+  "smallsum/seed40001: a placement contributes >= 5% held-out improvement",
+  "delay4/seed40001: a placement contributes >= 5% held-out improvement",
+  "delay4/seed7: a placement contributes >= 5% held-out improvement"
+ ],
+ "blocked": [],
+ "metrics": {
+  "parameters": {
+   "full_without_experts": 1257083,
+   "full_with_experts": 1455483,
+   "experts": {
+    "total_parameters": 198400,
+    "expert_weights": 196608,
+    "router": 1024,
+    "site_norms": 768,
+    "active_per_row": 50304,
+    "active_experts_per_row": 2,
+    "routing": "top2",
+    "sites": [
+     "observe",
+     "orient",
+     "decide",
+     "cross",
+     "geometry",
+     "decode"
+    ]
+   }
+  },
+  "gradient_attribution": {
+   "per_expert": [
+    0.18817266821861267,
+    0.004496391396969557,
+    0.00602958258241415,
+    0.006131382659077644,
+    0.005438634194433689,
+    0.005789458751678467,
+    0.006029657553881407,
+    0.22410763800144196
+   ],
+   "router": 0.0018577028531581163,
+   "site_norms": {
+    "observe": 7.772881872369908e-06,
+    "orient": 0.000252748082857579,
+    "decide": 0.0007552773458883166,
+    "cross": 0.00024953699903562665,
+    "geometry": 2.644150754349539e-06,
+    "decode": 0.0002468087477609515
+   }
+  },
+  "usage_one_batch": {
+   "observe": {
+    "calls": 2,
+    "rows": 256,
+    "selections": [
+     0,
+     256,
+     0,
+     0,
+     0,
+     0,
+     256,
+     0
+    ],
+    "utilization": 0.25,
+    "load_entropy": 0.33333333333333337,
+    "routing_entropy": 0.9929030813324313,
+    "contribution_rms_ratio": 0.0046120446640998125,
+    "capped_fraction": 0.0,
+    "zero_target_fraction": 0.0
+   },
+   "orient": {
+    "calls": 2,
+    "rows": 256,
+    "selections": [
+     68,
+     36,
+     66,
+     67,
+     52,
+     67,
+     72,
+     84
+    ],
+    "utilization": 1.0,
+    "load_entropy": 0.9886309468642286,
+    "routing_entropy": 0.9884057923399192,
+    "contribution_rms_ratio": 0.0009348508319817483,
+    "capped_fraction": 0.0,
+    "zero_target_fraction": 0.0
+   },
+   "decide": {
+    "calls": 6,
+    "rows": 260,
+    "selections": [
+     71,
+     28,
+     70,
+     70,
+     56,
+     62,
+     69,
+     94
+    ],
+    "utilization": 1.0,
+    "load_entropy": 0.9809628657983668,
+    "routing_entropy": 0.9881282383593147,
+    "contribution_rms_ratio": 0.0009053869672173348,
+    "capped_fraction": 0.0,
+    "zero_target_fraction": 0.0
+   },
+   "cross": {
+    "calls": 3,
+    "rows": 257,
+    "selections": [
+     69,
+     36,
+     66,
+     67,
+     52,
+     67,
+     72,
+     85
+    ],
+    "utilization": 1.0,
+    "load_entropy": 0.9883552998042472,
+    "routing_entropy": 0.988375516478371,
+    "contribution_rms_ratio": 0.0009099232043766558,
+    "capped_fraction": 0.0,
+    "zero_target_fraction": 0.0
+   },
+   "geometry": {
+    "calls": 2,
+    "rows": 8,
+    "selections": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     5,
+     5,
+     2
+    ],
+    "utilization": 0.875,
+    "load_entropy": 0.8079316468984663,
+    "routing_entropy": 0.9967260263509105,
+    "contribution_rms_ratio": 0.004482230171561241,
+    "capped_fraction": 0.0,
+    "zero_target_fraction": 0.5
+   },
+   "decode": {
+    "calls": 3,
+    "rows": 257,
+    "selections": [
+     68,
+     28,
+     70,
+     70,
+     56,
+     62,
+     69,
+     91
+    ],
+    "utilization": 1.0,
+    "load_entropy": 0.9819509975588424,
+    "routing_entropy": 0.9882205473952728,
+    "contribution_rms_ratio": 0.0009099593699061772,
+    "capped_fraction": 0.0,
+    "zero_target_fraction": 0.0
+   }
+  },
+  "predecessor_negative_results": {
+   "L1": [
+    1.5549,
+    1.6391,
+    false
+   ],
+   "L2": [
+    1.404,
+    1.498,
+    false
+   ]
+  },
+  "placements": {
+   "smallsum/seed40001": {
+    "base_ce": 1.432850956916809,
+    "base_accuracy": 0.2962239583333333,
+    "placements": {
+     "observe": {
+      "held_ce": 1.4324992895126343,
+      "held_accuracy": 0.2962239583333333,
+      "relative_gain": 0.0002454319498320455,
+      "ablated_ce": 1.432850956916809,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "observe": {
+        "rows": 1536,
+        "utilization": 0.25,
+        "load_entropy": 0.33333333333333337,
+        "routing_entropy": 0.3295552480388994,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "orient": {
+      "held_ce": 1.4024131894111633,
+      "held_accuracy": 0.3255208333333333,
+      "relative_gain": 0.021242800836132576,
+      "ablated_ce": 1.432850956916809,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "orient": {
+        "rows": 1536,
+        "utilization": 1.0,
+        "load_entropy": 0.8616148238472479,
+        "routing_entropy": 0.27946532963888154,
+        "contribution_rms_ratio": 0.12352639436721802,
+        "capped_fraction": 0.9563802083333334,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "decide": {
+      "held_ce": 1.4023286700248718,
+      "held_accuracy": 0.3196614583333333,
+      "relative_gain": 0.021301787701363394,
+      "ablated_ce": 1.432850956916809,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "decide": {
+        "rows": 1536,
+        "utilization": 0.875,
+        "load_entropy": 0.71424779540274,
+        "routing_entropy": 0.2599516812332181,
+        "contribution_rms_ratio": 0.12488519152005513,
+        "capped_fraction": 0.9921875,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "cross": {
+      "held_ce": 1.3996610045433044,
+      "held_accuracy": 0.3190104166666667,
+      "relative_gain": 0.0231635762346995,
+      "ablated_ce": 1.432850956916809,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "cross": {
+        "rows": 1536,
+        "utilization": 0.875,
+        "load_entropy": 0.798117862279811,
+        "routing_entropy": 0.39751121627201913,
+        "contribution_rms_ratio": 0.12355471774935722,
+        "capped_fraction": 0.9427083333333334,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "geometry": {
+      "held_ce": 1.4328460693359375,
+      "held_accuracy": 0.2962239583333333,
+      "relative_gain": 3.411088116309785e-06,
+      "ablated_ce": 1.432850956916809,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 48,
+      "usage": {
+       "geometry": {
+        "rows": 48,
+        "utilization": 0.875,
+        "load_entropy": 0.7627886600244117,
+        "routing_entropy": 0.8237808841371397,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.5
+       }
+      }
+     },
+     "decode": {
+      "held_ce": 1.4023286700248718,
+      "held_accuracy": 0.3196614583333333,
+      "relative_gain": 0.021301787701363394,
+      "ablated_ce": 1.432850956916809,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "decode": {
+        "rows": 1536,
+        "utilization": 0.875,
+        "load_entropy": 0.71424779540274,
+        "routing_entropy": 0.2599516812332181,
+        "contribution_rms_ratio": 0.12488519152005513,
+        "capped_fraction": 0.9921875,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "all": {
+      "held_ce": 1.3706792990366619,
+      "held_accuracy": 0.3248697916666667,
+      "relative_gain": 0.043390177868832515,
+      "ablated_ce": 1.432850956916809,
+      "ablation_restores_base": true,
+      "trainable_parameters": 198400,
+      "expert_rows_on_held": 7728,
+      "usage": {
+       "observe": {
+        "rows": 1536,
+        "utilization": 0.25,
+        "load_entropy": 0.33333333333333337,
+        "routing_entropy": 0.9271827872373151,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.0
+       },
+       "orient": {
+        "rows": 1536,
+        "utilization": 0.875,
+        "load_entropy": 0.8331630304392308,
+        "routing_entropy": 0.5308521602040313,
+        "contribution_rms_ratio": 0.10861509417494138,
+        "capped_fraction": 0.548828125,
+        "zero_target_fraction": 0.0
+       },
+       "decide": {
+        "rows": 1536,
+        "utilization": 0.75,
+        "load_entropy": 0.8297216274601764,
+        "routing_entropy": 0.5650235841957969,
+        "contribution_rms_ratio": 0.09465357412894566,
+        "capped_fraction": 0.2760416666666667,
+        "zero_target_fraction": 0.0
+       },
+       "cross": {
+        "rows": 1536,
+        "utilization": 0.75,
+        "load_entropy": 0.829373781093936,
+        "routing_entropy": 0.55089840066105,
+        "contribution_rms_ratio": 0.09712808206677437,
+        "capped_fraction": 0.3600260416666667,
+        "zero_target_fraction": 0.0
+       },
+       "geometry": {
+        "rows": 48,
+        "utilization": 1.0,
+        "load_entropy": 0.8596914596568692,
+        "routing_entropy": 0.9802551236680869,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.5
+       },
+       "decode": {
+        "rows": 1536,
+        "utilization": 0.75,
+        "load_entropy": 0.8253931523214192,
+        "routing_entropy": 0.5862288252915718,
+        "contribution_rms_ratio": 0.08383841315905254,
+        "capped_fraction": 0.20182291666666666,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "orient_hybrid": {
+      "held_ce": 1.4052236278851826,
+      "held_accuracy": 0.3177083333333333,
+      "relative_gain": 0.01928136970440708,
+      "ablated_ce": 1.432850956916809,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "orient": {
+        "rows": 1536,
+        "utilization": 0.875,
+        "load_entropy": 0.6583357671068998,
+        "routing_entropy": 0.5323670693841563,
+        "contribution_rms_ratio": 0.1249972532192866,
+        "capped_fraction": 0.9993489583333334,
+        "zero_target_fraction": 0.0
+       }
+      }
+     }
+    },
+    "best_single_site": "cross"
+   },
+   "smallsum/seed7": {
+    "base_ce": 0.6481292545795441,
+    "base_accuracy": 0.8470052083333334,
+    "placements": {
+     "observe": {
+      "held_ce": 0.6469370822111765,
+      "held_accuracy": 0.84765625,
+      "relative_gain": 0.0018394052728586351,
+      "ablated_ce": 0.6481292545795441,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "observe": {
+        "rows": 1536,
+        "utilization": 0.375,
+        "load_entropy": 0.48826189155322675,
+        "routing_entropy": 0.3446493292783531,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "orient": {
+      "held_ce": 0.44155606627464294,
+      "held_accuracy": 0.93359375,
+      "relative_gain": 0.3187222098760374,
+      "ablated_ce": 0.6481292545795441,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "orient": {
+        "rows": 1536,
+        "utilization": 1.0,
+        "load_entropy": 0.9491406767378625,
+        "routing_entropy": 0.4824795076820619,
+        "contribution_rms_ratio": 0.12477454543113708,
+        "capped_fraction": 0.98828125,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "decide": {
+      "held_ce": 0.4444897423187892,
+      "held_accuracy": 0.9329427083333334,
+      "relative_gain": 0.31419583489231695,
+      "ablated_ce": 0.6481292545795441,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "decide": {
+        "rows": 1536,
+        "utilization": 1.0,
+        "load_entropy": 0.9779694575173118,
+        "routing_entropy": 0.4591108012751666,
+        "contribution_rms_ratio": 0.12460119773944218,
+        "capped_fraction": 0.9811197916666666,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "cross": {
+      "held_ce": 0.44332033892472583,
+      "held_accuracy": 0.93359375,
+      "relative_gain": 0.3160001098664839,
+      "ablated_ce": 0.6481292545795441,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "cross": {
+        "rows": 1536,
+        "utilization": 1.0,
+        "load_entropy": 0.9728778245051942,
+        "routing_entropy": 0.5093987385884696,
+        "contribution_rms_ratio": 0.12477825457851092,
+        "capped_fraction": 0.9915364583333334,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "geometry": {
+      "held_ce": 0.6481024026870728,
+      "held_accuracy": 0.8470052083333334,
+      "relative_gain": 4.142984178168736e-05,
+      "ablated_ce": 0.6481292545795441,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 48,
+      "usage": {
+       "geometry": {
+        "rows": 48,
+        "utilization": 0.75,
+        "load_entropy": 0.773318706544638,
+        "routing_entropy": 0.8918173545827509,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.5
+       }
+      }
+     },
+     "decode": {
+      "held_ce": 0.4444897423187892,
+      "held_accuracy": 0.9329427083333334,
+      "relative_gain": 0.31419583489231695,
+      "ablated_ce": 0.6481292545795441,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "decode": {
+        "rows": 1536,
+        "utilization": 1.0,
+        "load_entropy": 0.9779694575173118,
+        "routing_entropy": 0.4591108012751666,
+        "contribution_rms_ratio": 0.12460119773944218,
+        "capped_fraction": 0.9811197916666666,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "all": {
+      "held_ce": 0.2271027440826098,
+      "held_accuracy": 0.9759114583333334,
+      "relative_gain": 0.6496026950211707,
+      "ablated_ce": 0.6481292545795441,
+      "ablation_restores_base": true,
+      "trainable_parameters": 198400,
+      "expert_rows_on_held": 7728,
+      "usage": {
+       "observe": {
+        "rows": 1536,
+        "utilization": 0.25,
+        "load_entropy": 0.33333333333333337,
+        "routing_entropy": 0.9110783031467465,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.0
+       },
+       "orient": {
+        "rows": 1536,
+        "utilization": 1.0,
+        "load_entropy": 0.9603315882421255,
+        "routing_entropy": 0.5314709537818356,
+        "contribution_rms_ratio": 0.12446596225102742,
+        "capped_fraction": 0.9609375,
+        "zero_target_fraction": 0.0
+       },
+       "decide": {
+        "rows": 1536,
+        "utilization": 1.0,
+        "load_entropy": 0.9594433707992758,
+        "routing_entropy": 0.5090171950775305,
+        "contribution_rms_ratio": 0.1242348092297713,
+        "capped_fraction": 0.958984375,
+        "zero_target_fraction": 0.0
+       },
+       "cross": {
+        "rows": 1536,
+        "utilization": 1.0,
+        "load_entropy": 0.9617644189335159,
+        "routing_entropy": 0.5201272361049011,
+        "contribution_rms_ratio": 0.12450529510776202,
+        "capped_fraction": 0.9674479166666666,
+        "zero_target_fraction": 0.0
+       },
+       "geometry": {
+        "rows": 48,
+        "utilization": 1.0,
+        "load_entropy": 0.7981662511695814,
+        "routing_entropy": 0.9602622360512025,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.5
+       },
+       "decode": {
+        "rows": 1536,
+        "utilization": 1.0,
+        "load_entropy": 0.9610604566579432,
+        "routing_entropy": 0.5041355439695234,
+        "contribution_rms_ratio": 0.12454307327667873,
+        "capped_fraction": 0.9798177083333334,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "orient_hybrid": {
+      "held_ce": 0.44497952858606976,
+      "held_accuracy": 0.9361979166666666,
+      "relative_gain": 0.3134401426228817,
+      "ablated_ce": 0.6481292545795441,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "orient": {
+        "rows": 1536,
+        "utilization": 1.0,
+        "load_entropy": 0.7412941722588033,
+        "routing_entropy": 0.4848059122229873,
+        "contribution_rms_ratio": 0.12474226330717404,
+        "capped_fraction": 0.98828125,
+        "zero_target_fraction": 0.0
+       }
+      }
+     }
+    },
+    "best_single_site": "orient"
+   },
+   "delay4/seed40001": {
+    "base_ce": 3.6730204025904336,
+    "base_accuracy": 0.16145833333333334,
+    "placements": {
+     "observe": {
+      "held_ce": 3.6722978750864663,
+      "held_accuracy": 0.16145833333333334,
+      "relative_gain": 0.00019671208563331572,
+      "ablated_ce": 3.6730204025904336,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "observe": {
+        "rows": 1536,
+        "utilization": 0.25,
+        "load_entropy": 0.33333333333333337,
+        "routing_entropy": 0.15136508881691957,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "orient": {
+      "held_ce": 3.627647638320923,
+      "held_accuracy": 0.16471354166666666,
+      "relative_gain": 0.0123529845457736,
+      "ablated_ce": 3.6730204025904336,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "orient": {
+        "rows": 1536,
+        "utilization": 0.75,
+        "load_entropy": 0.6594130649032854,
+        "routing_entropy": 0.8008921813088026,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "decide": {
+      "held_ce": 3.6266794204711914,
+      "held_accuracy": 0.16666666666666666,
+      "relative_gain": 0.012616587178922221,
+      "ablated_ce": 3.6730204025904336,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "decide": {
+        "rows": 1536,
+        "utilization": 1.0,
+        "load_entropy": 0.6636364378560082,
+        "routing_entropy": 0.7422403550549643,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "cross": {
+      "held_ce": 3.6248939037323,
+      "held_accuracy": 0.16145833333333334,
+      "relative_gain": 0.013102703928405113,
+      "ablated_ce": 3.6730204025904336,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "cross": {
+        "rows": 1536,
+        "utilization": 0.75,
+        "load_entropy": 0.5145132991749815,
+        "routing_entropy": 0.8139525820336911,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "geometry": {
+      "held_ce": 3.672999858856201,
+      "held_accuracy": 0.16145833333333334,
+      "relative_gain": 5.593144600543992e-06,
+      "ablated_ce": 3.6730204025904336,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 48,
+      "usage": {
+       "geometry": {
+        "rows": 48,
+        "utilization": 0.625,
+        "load_entropy": 0.6742732899916698,
+        "routing_entropy": 0.8860363106474649,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.5
+       }
+      }
+     },
+     "decode": {
+      "held_ce": 3.6266794204711914,
+      "held_accuracy": 0.16666666666666666,
+      "relative_gain": 0.012616587178922221,
+      "ablated_ce": 3.6730204025904336,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "decode": {
+        "rows": 1536,
+        "utilization": 1.0,
+        "load_entropy": 0.6636364378560082,
+        "routing_entropy": 0.7422403550549643,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "all": {
+      "held_ce": 3.5772650639216104,
+      "held_accuracy": 0.169921875,
+      "relative_gain": 0.026069917444861142,
+      "ablated_ce": 3.6730204025904336,
+      "ablation_restores_base": true,
+      "trainable_parameters": 198400,
+      "expert_rows_on_held": 7728,
+      "usage": {
+       "observe": {
+        "rows": 1536,
+        "utilization": 0.25,
+        "load_entropy": 0.33333333333333337,
+        "routing_entropy": 0.9734056184051325,
+        "contribution_rms_ratio": 0.11215754970908165,
+        "capped_fraction": 0.0,
+        "zero_target_fraction": 0.0
+       },
+       "orient": {
+        "rows": 1536,
+        "utilization": 0.875,
+        "load_entropy": 0.6482364556939696,
+        "routing_entropy": 0.8588535449923852,
+        "contribution_rms_ratio": 0.1119062714278698,
+        "capped_fraction": 0.4368489583333333,
+        "zero_target_fraction": 0.0
+       },
+       "decide": {
+        "rows": 1536,
+        "utilization": 0.875,
+        "load_entropy": 0.6534621541631871,
+        "routing_entropy": 0.8563471940484029,
+        "contribution_rms_ratio": 0.11338560407360394,
+        "capped_fraction": 0.490234375,
+        "zero_target_fraction": 0.0
+       },
+       "cross": {
+        "rows": 1536,
+        "utilization": 0.875,
+        "load_entropy": 0.6612060183674632,
+        "routing_entropy": 0.8662914602314916,
+        "contribution_rms_ratio": 0.11295886461933453,
+        "capped_fraction": 0.4759114583333333,
+        "zero_target_fraction": 0.0
+       },
+       "geometry": {
+        "rows": 48,
+        "utilization": 0.875,
+        "load_entropy": 0.8034941196399565,
+        "routing_entropy": 0.985253579659805,
+        "contribution_rms_ratio": 0.12429491678873698,
+        "capped_fraction": 0.9583333333333334,
+        "zero_target_fraction": 0.5
+       },
+       "decode": {
+        "rows": 1536,
+        "utilization": 0.875,
+        "load_entropy": 0.6747853524360683,
+        "routing_entropy": 0.8821955654246215,
+        "contribution_rms_ratio": 0.11046605557203293,
+        "capped_fraction": 0.4134114583333333,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "orient_hybrid": {
+      "held_ce": 3.6250518560409546,
+      "held_accuracy": 0.166015625,
+      "relative_gain": 0.013059700543903522,
+      "ablated_ce": 3.6730204025904336,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "orient": {
+        "rows": 1536,
+        "utilization": 0.875,
+        "load_entropy": 0.5455657267858938,
+        "routing_entropy": 0.6004302831319765,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.0
+       }
+      }
+     }
+    },
+    "best_single_site": "cross"
+   },
+   "delay4/seed7": {
+    "base_ce": 3.3372854789098105,
+    "base_accuracy": 0.20182291666666666,
+    "placements": {
+     "observe": {
+      "held_ce": 3.336359659830729,
+      "held_accuracy": 0.20182291666666666,
+      "relative_gain": 0.0002774168062433635,
+      "ablated_ce": 3.3372854789098105,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "observe": {
+        "rows": 1536,
+        "utilization": 0.375,
+        "load_entropy": 0.4863826390090817,
+        "routing_entropy": 0.3144856074450517,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "orient": {
+      "held_ce": 3.2737228075663247,
+      "held_accuracy": 0.22721354166666666,
+      "relative_gain": 0.019046219373552005,
+      "ablated_ce": 3.3372854789098105,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "orient": {
+        "rows": 1536,
+        "utilization": 0.75,
+        "load_entropy": 0.6714803828517872,
+        "routing_entropy": 0.8035659286996246,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "decide": {
+      "held_ce": 3.2735103368759155,
+      "held_accuracy": 0.228515625,
+      "relative_gain": 0.01910988509581398,
+      "ablated_ce": 3.3372854789098105,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "decide": {
+        "rows": 1536,
+        "utilization": 0.875,
+        "load_entropy": 0.6475299821526344,
+        "routing_entropy": 0.8383431997974214,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "cross": {
+      "held_ce": 3.2735037803649902,
+      "held_accuracy": 0.228515625,
+      "relative_gain": 0.01911184971974763,
+      "ablated_ce": 3.3372854789098105,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "cross": {
+        "rows": 1536,
+        "utilization": 0.625,
+        "load_entropy": 0.5526207921933409,
+        "routing_entropy": 0.7689653888847727,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "geometry": {
+      "held_ce": 3.3372685511906943,
+      "held_accuracy": 0.20182291666666666,
+      "relative_gain": 5.07230179233594e-06,
+      "ablated_ce": 3.3372854789098105,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 48,
+      "usage": {
+       "geometry": {
+        "rows": 48,
+        "utilization": 0.625,
+        "load_entropy": 0.751932927026798,
+        "routing_entropy": 0.8987025080273926,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.5
+       }
+      }
+     },
+     "decode": {
+      "held_ce": 3.2735103368759155,
+      "held_accuracy": 0.228515625,
+      "relative_gain": 0.01910988509581398,
+      "ablated_ce": 3.3372854789098105,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "decode": {
+        "rows": 1536,
+        "utilization": 0.875,
+        "load_entropy": 0.6475299821526344,
+        "routing_entropy": 0.8383431997974214,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "all": {
+      "held_ce": 3.194408655166626,
+      "held_accuracy": 0.24869791666666666,
+      "relative_gain": 0.04281228700574278,
+      "ablated_ce": 3.3372854789098105,
+      "ablation_restores_base": true,
+      "trainable_parameters": 198400,
+      "expert_rows_on_held": 7728,
+      "usage": {
+       "observe": {
+        "rows": 1536,
+        "utilization": 0.25,
+        "load_entropy": 0.33333333333333337,
+        "routing_entropy": 0.8908860685283287,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.0
+       },
+       "orient": {
+        "rows": 1536,
+        "utilization": 1.0,
+        "load_entropy": 0.5323178244358217,
+        "routing_entropy": 0.7810053878783171,
+        "contribution_rms_ratio": 0.11331101382772128,
+        "capped_fraction": 0.4270833333333333,
+        "zero_target_fraction": 0.0
+       },
+       "decide": {
+        "rows": 1536,
+        "utilization": 1.0,
+        "load_entropy": 0.5843899857581126,
+        "routing_entropy": 0.8596206927157422,
+        "contribution_rms_ratio": 0.10219376037518184,
+        "capped_fraction": 0.20833333333333334,
+        "zero_target_fraction": 0.0
+       },
+       "cross": {
+        "rows": 1536,
+        "utilization": 1.0,
+        "load_entropy": 0.5534624772145551,
+        "routing_entropy": 0.7954054761258768,
+        "contribution_rms_ratio": 0.11327284077803294,
+        "capped_fraction": 0.4680989583333333,
+        "zero_target_fraction": 0.0
+       },
+       "geometry": {
+        "rows": 48,
+        "utilization": 1.0,
+        "load_entropy": 0.9018784392291683,
+        "routing_entropy": 0.9853023271867328,
+        "contribution_rms_ratio": 0.12394299854834874,
+        "capped_fraction": 0.9166666666666666,
+        "zero_target_fraction": 0.5
+       },
+       "decode": {
+        "rows": 1536,
+        "utilization": 1.0,
+        "load_entropy": 0.6323773510095136,
+        "routing_entropy": 0.88496591929227,
+        "contribution_rms_ratio": 0.1006614367167155,
+        "capped_fraction": 0.19986979166666666,
+        "zero_target_fraction": 0.0
+       }
+      }
+     },
+     "orient_hybrid": {
+      "held_ce": 3.2743961016337075,
+      "held_accuracy": 0.22981770833333334,
+      "relative_gain": 0.0188444703557836,
+      "ablated_ce": 3.3372854789098105,
+      "ablation_restores_base": true,
+      "trainable_parameters": 197760,
+      "expert_rows_on_held": 1536,
+      "usage": {
+       "orient": {
+        "rows": 1536,
+        "utilization": 1.0,
+        "load_entropy": 0.6059856768242589,
+        "routing_entropy": 0.6842056025524219,
+        "contribution_rms_ratio": 0.125,
+        "capped_fraction": 1.0,
+        "zero_target_fraction": 0.0
+       }
+      }
+     }
+    },
+    "best_single_site": "cross"
+   }
+  },
+  "placements_without_contribution": [
+   "delay4/seed40001:geometry",
+   "delay4/seed40001:observe",
+   "delay4/seed7:geometry",
+   "delay4/seed7:observe",
+   "smallsum/seed40001:geometry",
+   "smallsum/seed40001:observe",
+   "smallsum/seed7:geometry",
+   "smallsum/seed7:observe"
+  ]
+ },
+ "notes": [
+  "Placements with < 1% held-out gain (negative results, preserved): ['delay4/seed40001:geometry', 'delay4/seed40001:observe', 'delay4/seed7:geometry', 'delay4/seed7:observe', 'smallsum/seed40001:geometry', 'smallsum/seed40001:observe', 'smallsum/seed7:geometry', 'smallsum/seed7:observe']",
+  "On these fixtures decide and decode are the same computation (both transform the one-hop APRA latent with identically initialized norms); they differ only when evidence hops run.",
+  "observe and geometry receive inputs that carry no target information here (random pages, ramp signal). Their near-zero gains are not evidence about their utility.",
+  "The \"all\" placement shares one bank but runs it once per enabled site, so it is not execution-budget matched with single sites (see expert_rows_on_held).",
+  "Post-hoc diagnostic (not a gate): tools/probe_expert_budget.py."
+ ],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "8386fa74de41b3acbc5e52bb1789ca6e58366d99",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "the default tower owns no expert parameters"
+  },
+  {
+   "ok": true,
+   "check": "every expert parameter is registered exactly once"
+  },
+  {
+   "ok": true,
+   "check": "enabling experts does not change any other initial weight"
+  },
+  {
+   "ok": true,
+   "check": "one shared bank (up, down, router) serves every site"
+  },
+  {
+   "ok": true,
+   "check": "total and active parameter accounting match the tensors",
+   "detail": {
+    "total_parameters": 198400,
+    "expert_weights": 196608,
+    "router": 1024,
+    "site_norms": 768,
+    "active_per_row": 50304,
+    "active_experts_per_row": 2,
+    "routing": "top2",
+    "sites": [
+     "observe",
+     "orient",
+     "decide",
+     "cross",
+     "geometry",
+     "decode"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "the inventory attributes experts"
+  },
+  {
+   "ok": true,
+   "check": "expert configuration and weights round-trip exactly"
+  },
+  {
+   "ok": true,
+   "check": "top-2 routing matches an independent reference (selection, gates, SwiGLU, cap)",
+   "detail": {
+    "max_error": 5.587935447692871e-09
+   }
+  },
+  {
+   "ok": true,
+   "check": "the bank selects the two highest router scores"
+  },
+  {
+   "ok": true,
+   "check": "selection is state conditioned"
+  },
+  {
+   "ok": true,
+   "check": "hybrid routing keeps expert 0 and adds the best routed expert"
+  },
+  {
+   "ok": true,
+   "check": "expert selection and output are reproducible"
+  },
+  {
+   "ok": true,
+   "check": "sparse routing: only the selected experts receive gradient"
+  },
+  {
+   "ok": true,
+   "check": "fresh experts are exactly neutral in the training forward"
+  },
+  {
+   "ok": true,
+   "check": "fresh experts are exactly neutral in direct, refined and recurrent sessions"
+  },
+  {
+   "ok": true,
+   "check": "disabling every site restores the base outputs exactly"
+  },
+  {
+   "ok": true,
+   "check": "site observe affects its path when enabled alone"
+  },
+  {
+   "ok": true,
+   "check": "site orient affects its path when enabled alone"
+  },
+  {
+   "ok": true,
+   "check": "site decide affects its path when enabled alone"
+  },
+  {
+   "ok": true,
+   "check": "site cross affects its path when enabled alone"
+  },
+  {
+   "ok": true,
+   "check": "site decode affects its path when enabled alone"
+  },
+  {
+   "ok": true,
+   "check": "site geometry affects its path when enabled alone"
+  },
+  {
+   "ok": true,
+   "check": "the decide site acts inside the evidence recurrence hops"
+  },
+  {
+   "ok": true,
+   "check": "active experts bypass the traced plan (specialized == canonical)"
+  },
+  {
+   "ok": true,
+   "check": "with experts disabled the traced plan serves the base outputs"
+  },
+  {
+   "ok": true,
+   "check": "every residual is bounded to cap x target RMS even with large weights",
+   "detail": {
+    "max_ratios": {
+     "observe": 0.1250000298023224,
+     "orient": 0.1250000298023224,
+     "decide": 0.1250000298023224,
+     "cross": 0.1250000298023224,
+     "geometry": 0.1250000298023224,
+     "decode": 0.1250000298023224
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "every expert tensor receives finite nonzero gradient after the first step",
+   "detail": {
+    "report": {
+     "experts.bank.up": 0.07343404740095139,
+     "experts.bank.down": 0.28360843658447266,
+     "experts.bank.router.weight": 0.0018577028531581163,
+     "experts.norms.observe.weight": 7.772881872369908e-06,
+     "experts.norms.orient.weight": 0.000252748082857579,
+     "experts.norms.decide.weight": 0.0007552773458883166,
+     "experts.norms.cross.weight": 0.00024953699903562665,
+     "experts.norms.geometry.weight": 2.644150754349539e-06,
+     "experts.norms.decode.weight": 0.0002468087477609515
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "gradient attribution is zero exactly for experts that were never selected"
+  },
+  {
+   "ok": true,
+   "check": "every site was exercised and instrumented"
+  },
+  {
+   "ok": true,
+   "check": "measured contribution ratios respect the cap at every site"
+  },
+  {
+   "ok": true,
+   "check": "TrainingConfig.only trains the expert substrate alone"
+  },
+  {
+   "ok": true,
+   "check": "the predecessor negative learning results reproduce exactly (L1, L2; seed 1, 80 steps)",
+   "detail": {
+    "measured": {
+     "L1": [
+      1.5549,
+      1.6391,
+      false
+     ],
+     "L2": [
+      1.404,
+      1.498,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "smallsum/seed40001: disabling experts restores the frozen base loss exactly"
+  },
+  {
+   "ok": false,
+   "check": "smallsum/seed40001: a placement contributes >= 5% held-out improvement",
+   "detail": {
+    "best": "all",
+    "gain": 0.043390177868832515
+   }
+  },
+  {
+   "ok": true,
+   "check": "smallsum/seed7: disabling experts restores the frozen base loss exactly"
+  },
+  {
+   "ok": true,
+   "check": "smallsum/seed7: a placement contributes >= 5% held-out improvement",
+   "detail": {
+    "best": "all",
+    "gain": 0.6496026950211707
+   }
+  },
+  {
+   "ok": true,
+   "check": "delay4/seed40001: disabling experts restores the frozen base loss exactly"
+  },
+  {
+   "ok": false,
+   "check": "delay4/seed40001: a placement contributes >= 5% held-out improvement",
+   "detail": {
+    "best": "all",
+    "gain": 0.026069917444861142
+   }
+  },
+  {
+   "ok": true,
+   "check": "delay4/seed7: disabling experts restores the frozen base loss exactly"
+  },
+  {
+   "ok": false,
+   "check": "delay4/seed7: a placement contributes >= 5% held-out improvement",
+   "detail": {
+    "best": "all",
+    "gain": 0.04281228700574278
+   }
+  }
+ ]
+}

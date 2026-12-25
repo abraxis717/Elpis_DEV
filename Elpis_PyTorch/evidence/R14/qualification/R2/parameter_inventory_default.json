@@ -1,0 +1,961 @@
+{
+ "schema": "elpis-unified-inventory/1",
+ "config": {
+  "seed": 40001,
+  "evidence": null,
+  "lexical": null,
+  "geometry": {
+   "query": "ELPIS-TOWER-GEOMETRY-v1",
+   "max_gain": 0.125,
+   "temporal_code": true,
+   "bound": 4.0
+  },
+  "experts": null,
+  "relational": null
+ },
+ "total_parameters": 652972,
+ "trainable_parameters": 652972,
+ "persistent_buffer_bytes": 0,
+ "non_persistent_buffer_bytes": 3584,
+ "state_dict_keys": 48,
+ "components": {
+  "core": {
+   "parameters": 627852,
+   "trainable": 627852
+  },
+  "harp": {
+   "parameters": 24992,
+   "trainable": 24992
+  },
+  "geometry": {
+   "parameters": 128,
+   "trainable": 128
+  }
+ },
+ "duplicate_parameter_names": [],
+ "shared_storage": [],
+ "declared_shared_relationships": [
+  {
+   "tensor": "core.backbone.embed.weight",
+   "consumers": [
+    "encode (embedding)",
+    "Decode readout (tied)",
+    "evidence ByteView (rows 0..255)"
+   ]
+  },
+  {
+   "tensor": "core.backbone.apra / query",
+   "consumers": [
+    "Core.decision",
+    "UnifiedTower.latent",
+    "ooda_dev.apra.refine_state (prepare_refined)"
+   ]
+  },
+  {
+   "tensor": "harp.embed / harp.code_proj",
+   "consumers": [
+    "page evidence encoding",
+    "resident byte-code table (derived buffer)"
+   ]
+  }
+ ],
+ "state_semantics": {
+  "learned parameters": "tower.state_dict (persistent checkpoint)",
+  "deterministic operator tables": "non-persistent buffers: core.backbone.walsh, geometry.key",
+  "recurrent state": "State objects (ERSA cells, conv tails, position, n-gram history); per session",
+  "resident context": "harp.resident non-persistent buffers; bounded 10 MiB; retired explicitly",
+  "temporary execution state": "InferencePlan graphs, action tickets; retired on controlled transitions",
+  "temporal records": "session-owned TEMP policy and publication mailbox",
+  "diagnostic accounting": "session/model counters; never serialized"
+ },
+ "component_roles": {
+  "core": {
+   "component": "OODA core",
+   "role": "ERSA orientation, APRA decide, correction, tied Decode (qualified lineage)",
+   "depends_on": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  "harp": {
+   "component": "HARP Observe",
+   "role": "resident page encoder, query and evidence projections",
+   "depends_on": [
+    "orientation h",
+    "resident pages"
+   ]
+  },
+  "geometry": {
+   "component": "Sophontic conditioning",
+   "role": "protected replacement on the ERSA state",
+   "depends_on": [
+    "published temporal signal (optional)",
+    "ERSA state"
+   ]
+  },
+  "evidence": {
+   "component": "APRA evidence recurrence",
+   "role": "HQR hops over exact resident bytes with learned address proposals",
+   "depends_on": [
+    "orientation h",
+    "byte archive",
+    "trigram index",
+    "core byte table"
+   ]
+  },
+  "lexical": {
+   "component": "n-gram / PLE",
+   "role": "hashed n-gram rows fused into the ERSA input",
+   "depends_on": [
+    "byte ids",
+    "n-gram history"
+   ]
+  },
+  "experts": {
+   "component": "expert substrate",
+   "role": "bounded residual routed experts at declared sites",
+   "depends_on": [
+    "site latent"
+   ]
+  },
+  "relational": {
+   "component": "relational substrate",
+   "role": "faculty-specific interfaces, expert banks and destination routers",
+   "depends_on": [
+    "orientation h",
+    "retrieval results",
+    "refinement corrections",
+    "published register"
+   ]
+  }
+ },
+ "modules": [
+  {
+   "path": "core.backbone",
+   "type": "elpis_ooda.runtime.classes.<locals>.Model",
+   "component": "OODA core",
+   "role": "ERSA orientation, APRA decide, correction, tied Decode (qualified lineage)",
+   "parameters": 0,
+   "trainable": 0,
+   "parameter_names": [],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [
+    {
+     "name": "walsh",
+     "elements": 768,
+     "bytes": 3072,
+     "persistent": false
+    }
+   ],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.embed",
+   "type": "torch.nn.modules.sparse.Embedding",
+   "component": "OODA core",
+   "role": "byte table; tied by Decode, HARP byte-code derivation excluded, evidence byte view",
+   "parameters": 32768,
+   "trainable": 32768,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.blocks.0.norm",
+   "type": "torch.nn.modules.normalization.RMSNorm",
+   "component": "OODA core",
+   "role": "ERSA block (partitioned keys, chunked recurrence) and channel Dense",
+   "parameters": 128,
+   "trainable": 128,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.blocks.0.ersa.conv",
+   "type": "torch.nn.modules.conv.Conv1d",
+   "component": "OODA core",
+   "role": "ERSA block (partitioned keys, chunked recurrence) and channel Dense",
+   "parameters": 512,
+   "trainable": 512,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.blocks.0.ersa.q",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "OODA core",
+   "role": "ERSA block (partitioned keys, chunked recurrence) and channel Dense",
+   "parameters": 16384,
+   "trainable": 16384,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.blocks.0.ersa.k",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "OODA core",
+   "role": "ERSA block (partitioned keys, chunked recurrence) and channel Dense",
+   "parameters": 16384,
+   "trainable": 16384,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.blocks.0.ersa.v",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "OODA core",
+   "role": "ERSA block (partitioned keys, chunked recurrence) and channel Dense",
+   "parameters": 16384,
+   "trainable": 16384,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.blocks.0.ersa.gates",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "OODA core",
+   "role": "ERSA block (partitioned keys, chunked recurrence) and channel Dense",
+   "parameters": 1032,
+   "trainable": 1032,
+   "parameter_names": [
+    "weight",
+    "bias"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.blocks.0.ersa.og",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "OODA core",
+   "role": "ERSA block (partitioned keys, chunked recurrence) and channel Dense",
+   "parameters": 516,
+   "trainable": 516,
+   "parameter_names": [
+    "weight",
+    "bias"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.blocks.0.ersa.out",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "OODA core",
+   "role": "ERSA block (partitioned keys, chunked recurrence) and channel Dense",
+   "parameters": 16384,
+   "trainable": 16384,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.blocks.0.channel_norm",
+   "type": "torch.nn.modules.normalization.RMSNorm",
+   "component": "OODA core",
+   "role": "ERSA block (partitioned keys, chunked recurrence) and channel Dense",
+   "parameters": 128,
+   "trainable": 128,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.blocks.0.channel.up",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "OODA core",
+   "role": "ERSA block (partitioned keys, chunked recurrence) and channel Dense",
+   "parameters": 65536,
+   "trainable": 65536,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.blocks.0.channel.down",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "OODA core",
+   "role": "ERSA block (partitioned keys, chunked recurrence) and channel Dense",
+   "parameters": 32768,
+   "trainable": 32768,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.writer.0",
+   "type": "torch.nn.modules.normalization.LayerNorm",
+   "component": "OODA core",
+   "role": "context writer (unused by the byte path; frozen auxiliary by lineage)",
+   "parameters": 512,
+   "trainable": 512,
+   "parameter_names": [
+    "weight",
+    "bias"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.writer.1",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "OODA core",
+   "role": "context writer (unused by the byte path; frozen auxiliary by lineage)",
+   "parameters": 32896,
+   "trainable": 32896,
+   "parameter_names": [
+    "weight",
+    "bias"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.qatt",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "OODA core",
+   "role": "context attention (unused by the byte path; frozen auxiliary by lineage)",
+   "parameters": 128,
+   "trainable": 128,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.query.0",
+   "type": "torch.nn.modules.normalization.LayerNorm",
+   "component": "OODA core",
+   "role": "evidence query conditioning",
+   "parameters": 512,
+   "trainable": 512,
+   "parameter_names": [
+    "weight",
+    "bias"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.query.1",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "OODA core",
+   "role": "evidence query conditioning",
+   "parameters": 32896,
+   "trainable": 32896,
+   "parameter_names": [
+    "weight",
+    "bias"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.apra.0",
+   "type": "torch.nn.modules.normalization.RMSNorm",
+   "component": "OODA core",
+   "role": "APRA first hop (also reused by anchored refinement)",
+   "parameters": 384,
+   "trainable": 384,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.apra.1",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "OODA core",
+   "role": "APRA first hop (also reused by anchored refinement)",
+   "parameters": 98560,
+   "trainable": 98560,
+   "parameter_names": [
+    "weight",
+    "bias"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.apra.3",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "OODA core",
+   "role": "APRA first hop (also reused by anchored refinement)",
+   "parameters": 32768,
+   "trainable": 32768,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.norm",
+   "type": "torch.nn.modules.normalization.RMSNorm",
+   "component": "OODA core",
+   "role": "Decode substrate norm",
+   "parameters": 128,
+   "trainable": 128,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.substrate.up",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "OODA core",
+   "role": "Decode substrate Dense",
+   "parameters": 65536,
+   "trainable": 65536,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.substrate.down",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "OODA core",
+   "role": "Decode substrate Dense",
+   "parameters": 32768,
+   "trainable": 32768,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.backbone.final",
+   "type": "torch.nn.modules.normalization.RMSNorm",
+   "component": "OODA core",
+   "role": "Decode norm",
+   "parameters": 128,
+   "trainable": 128,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.correction.0",
+   "type": "torch.nn.modules.normalization.RMSNorm",
+   "component": "OODA core",
+   "role": "optional bounded second APRA hop (profile \"fixed\"); independent copy of apra at init",
+   "parameters": 384,
+   "trainable": 384,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.correction.1",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "OODA core",
+   "role": "optional bounded second APRA hop (profile \"fixed\"); independent copy of apra at init",
+   "parameters": 98560,
+   "trainable": 98560,
+   "parameter_names": [
+    "weight",
+    "bias"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "core.correction.3",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "OODA core",
+   "role": "optional bounded second APRA hop (profile \"fixed\"); independent copy of apra at init",
+   "parameters": 32768,
+   "trainable": 32768,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "bytes",
+    "recurrent ERSA state"
+   ]
+  },
+  {
+   "path": "harp",
+   "type": "ooda_dev.harp.Observe",
+   "component": "HARP Observe",
+   "role": "resident page encoder, query and evidence projections",
+   "parameters": 384,
+   "trainable": 384,
+   "parameter_names": [
+    "pos",
+    "byte_pos"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "orientation h",
+    "resident pages"
+   ]
+  },
+  {
+   "path": "harp.embed",
+   "type": "torch.nn.modules.sparse.Embedding",
+   "component": "HARP Observe",
+   "role": "resident page encoder, query and evidence projections",
+   "parameters": 8192,
+   "trainable": 8192,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "orientation h",
+    "resident pages"
+   ]
+  },
+  {
+   "path": "harp.page_att.q",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "HARP Observe",
+   "role": "resident page encoder, query and evidence projections",
+   "parameters": 1024,
+   "trainable": 1024,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "orientation h",
+    "resident pages"
+   ]
+  },
+  {
+   "path": "harp.page_att.k",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "HARP Observe",
+   "role": "resident page encoder, query and evidence projections",
+   "parameters": 1024,
+   "trainable": 1024,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "orientation h",
+    "resident pages"
+   ]
+  },
+  {
+   "path": "harp.page_att.v",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "HARP Observe",
+   "role": "resident page encoder, query and evidence projections",
+   "parameters": 1024,
+   "trainable": 1024,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "orientation h",
+    "resident pages"
+   ]
+  },
+  {
+   "path": "harp.page_att.o",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "HARP Observe",
+   "role": "resident page encoder, query and evidence projections",
+   "parameters": 1024,
+   "trainable": 1024,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "orientation h",
+    "resident pages"
+   ]
+  },
+  {
+   "path": "harp.page_norm",
+   "type": "torch.nn.modules.normalization.RMSNorm",
+   "component": "HARP Observe",
+   "role": "resident page encoder, query and evidence projections",
+   "parameters": 32,
+   "trainable": 32,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "orientation h",
+    "resident pages"
+   ]
+  },
+  {
+   "path": "harp.page_ff.0",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "HARP Observe",
+   "role": "resident page encoder, query and evidence projections",
+   "parameters": 2048,
+   "trainable": 2048,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "orientation h",
+    "resident pages"
+   ]
+  },
+  {
+   "path": "harp.page_ff.2",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "HARP Observe",
+   "role": "resident page encoder, query and evidence projections",
+   "parameters": 2048,
+   "trainable": 2048,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "orientation h",
+    "resident pages"
+   ]
+  },
+  {
+   "path": "harp.query_proj",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "HARP Observe",
+   "role": "resident page encoder, query and evidence projections",
+   "parameters": 4096,
+   "trainable": 4096,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "orientation h",
+    "resident pages"
+   ]
+  },
+  {
+   "path": "harp.code_proj",
+   "type": "torch.nn.modules.linear.Linear",
+   "component": "HARP Observe",
+   "role": "resident page encoder, query and evidence projections",
+   "parameters": 4096,
+   "trainable": 4096,
+   "parameter_names": [
+    "weight"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [],
+   "execution_dependencies": [
+    "orientation h",
+    "resident pages"
+   ]
+  },
+  {
+   "path": "harp.resident",
+   "type": "elpis_unified.carrier.CorrectedCarrier",
+   "component": "HARP Observe",
+   "role": "bounded resident context: keys, cues, codes (runtime, never serialized)",
+   "parameters": 0,
+   "trainable": 0,
+   "parameter_names": [],
+   "dtypes": [],
+   "buffers": [
+    {
+     "name": "pages",
+     "elements": null,
+     "bytes": null,
+     "persistent": false
+    },
+    {
+     "name": "keys",
+     "elements": null,
+     "bytes": null,
+     "persistent": false
+    },
+    {
+     "name": "cues",
+     "elements": null,
+     "bytes": null,
+     "persistent": false
+    },
+    {
+     "name": "order",
+     "elements": null,
+     "bytes": null,
+     "persistent": false
+    },
+    {
+     "name": "codes",
+     "elements": null,
+     "bytes": null,
+     "persistent": false
+    }
+   ],
+   "execution_dependencies": [
+    "orientation h",
+    "resident pages"
+   ]
+  },
+  {
+   "path": "geometry",
+   "type": "elpis_unified.geometry.GeometricConditioner",
+   "component": "Sophontic conditioning",
+   "role": "protected replacement on the ERSA state",
+   "parameters": 128,
+   "trainable": 128,
+   "parameter_names": [
+    "code"
+   ],
+   "dtypes": [
+    "torch.float32"
+   ],
+   "buffers": [
+    {
+     "name": "key",
+     "elements": 128,
+     "bytes": 512,
+     "persistent": false
+    }
+   ],
+   "execution_dependencies": [
+    "published temporal signal (optional)",
+    "ERSA state"
+   ]
+  }
+ ]
+}
