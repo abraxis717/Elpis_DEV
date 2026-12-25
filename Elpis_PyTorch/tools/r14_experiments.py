@@ -435,6 +435,14 @@ def stimulation_studies(settings=None) -> list:
     return out
 
 
+def stimulation_bounded_studies(settings=None) -> list:
+    """R14C, declared after the straight-through arm's gradient overflow (a separate assay): the same arm with
+    the gate multiplying the capped payload, so the forward values are unchanged and a gate's gradient is bounded
+    by what the cap admits."""
+    return [cfg('stim_hard_bounded', c['seed'], c['relational'], {**c['train'], 'stimulus_commitment': 'st_bounded'},
+                c['eval']) for c in stimulation_studies() if c['label'] == 'stim_hard_forward']
+
+
 def commitment_studies(settings=None) -> list:
     """R14C: the R13 composition (route commitment is the soft-hard gap, see hard_commitment) with expected-plan
     training (the R13 weights), straight-through and annealed retrieval decisions."""
@@ -751,7 +759,8 @@ DEPENDS = {'hop2': {'hop2_calibration': None}, 'integrated': {'integrated_steps'
            'integrated_lr': {'integrated_steps': None, 'lr_probe': None}}
 STUDIES = {'calibration': calibration_studies, 'integrated_calibration': integrated_calibration_studies,
            'integrated_steps': integrated_steps_studies,
-           'integrated': integrated_studies, 'selection': selection_studies, 'stimulation': stimulation_studies, 'hop2_calibration': hop2_calibration_studies, 'hop2': hop2_studies, 'memory': memory_studies, 'credit': credit_studies,
+           'integrated': integrated_studies, 'selection': selection_studies, 'stimulation': stimulation_studies,
+           'stimulation_bounded': stimulation_bounded_studies, 'hop2_calibration': hop2_calibration_studies, 'hop2': hop2_studies, 'memory': memory_studies, 'credit': credit_studies,
            'temporal': temporal_studies, 'frozen': frozen_studies, 'commitment': commitment_studies,
            'followup': followup_studies, 'retrieval_probe': retrieval_probe_studies,
            'retrieval_paths': retrieval_paths_studies, 'lr_probe': lr_probe_studies,

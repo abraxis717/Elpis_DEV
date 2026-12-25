@@ -639,10 +639,15 @@ def failure_localization(evidence: Path) -> dict | None:
     return out if out['findings'] else None
 
 
-def trained_commitment(evidence: Path, runs: dict, labels: tuple, filename: str) -> dict | None:
-    """The R14C arms trained with other commitments, added to the evaluation-only record ``filename``."""
+def trained_commitment(evidence: Path, studies: tuple, labels: tuple, filename: str) -> dict | None:
+    """The R14C arms trained with other commitments, added to the evaluation-only record ``filename``; runs that
+    stopped with an error are listed with it, and the stimulation estimators' gradient measurement."""
+    runs = {key: run for name in studies for key, run in study(evidence, name).items()}
     base = load(evidence / filename)
-    if base is None or not any((label, s) in runs for label in labels for s in SEEDS):
+    failed = [{'arm': r['config']['label'], 'seed': r['config']['seed'], 'error': r['error'].strip().splitlines()[-1]}
+              for name in studies for r in (load(evidence / 'runs' / f'{name}.json') or {}).get('runs', [])
+              if r.get('error')]
+    if base is None or not (failed or any((label, s) in runs for label in labels for s in SEEDS)):
         return None
     arms: dict = {}
     for label in labels:
@@ -659,6 +664,15 @@ def trained_commitment(evidence: Path, runs: dict, labels: tuple, filename: str)
                     row[extra] = evaluation[extra]
             arms.setdefault(label, {})[str(s)] = row
     base['trained_arms'] = arms
+    if failed:
+        base['failed_runs'] = failed
+    gradients = load(evidence / 'stimulation_gradients.json') if 'stimulation' in studies else None
+    if gradients:
+        keys = ('steps_run', 'overflow_step', 'every_gradient_element_finite', 'gradient_norm_median',
+                'gradient_norm_max', 'payload_rms_over_embedding_last', 'stimulus_cap')
+        base['estimator_stability'] = {'file': 'stimulation_gradients.json',
+                                       'arms': {label: {s: {k: row[k] for k in keys} for s, row in per.items()}
+                                                for label, per in gradients['arms'].items()}}
     return base
 
 
@@ -1037,8 +1051,22 @@ def results_markdown(evidence: Path) -> str:
     for title, filename in (('Stimulation weighting, trained arms (R14C)', 'stimulation_weighting.json'),
                             ('Route and operand commitment, trained arms (R14C)', 'hard_commitment.json')):
         record = read(filename)
-        if record and record.get('trained_arms'):
-            out += [f'## {title}', '', 'Hard accuracy, soft beside, mean over seeds.', '', trained_table(record), '']
+        if record and (record.get('trained_arms') or record.get('failed_runs')):
+            out += [f'## {title}', '']
+            if record.get('trained_arms'):
+                out += ['Hard accuracy, soft beside, mean over seeds.', '', trained_table(record), '']
+            if record.get('failed_runs'):
+                out += ['Runs stopped with an error: ' + '; '.join(
+                    f"{f['arm']} seed {f['seed']} ({f['error']})" for f in record['failed_runs']) + '.', '']
+        stability = record.get('estimator_stability') if record else None
+        if stability:
+            rows = [[label, s, r['steps_run'], r['overflow_step'], f"{r['gradient_norm_median']:.3g}",
+                     f"{r['gradient_norm_max']:.3g}", f"{r['payload_rms_over_embedding_last']:.0f}"]
+                    for label, per in stability['arms'].items() for s, r in per.items()]
+            out += ['Unclipped training-gradient norms of the hard-forward estimators (float64; the payload RMS is '
+                    'relative to the input embedding, the cap is 1).', '',
+                    md_table(['arm', 'seed', 'steps run', 'overflow step', 'median norm', 'max norm', 'payload RMS'],
+                             rows), '']
     learned = read('learned_memory_control.json')
     if learned:
         entries = ['assoc4', 'assoc16', 'overwrite', 'erase', 'register', 'retain128', 'register_lookup', 'delayed',
@@ -1209,10 +1237,10 @@ def main(argv=None) -> int:
              'quality_compute_pareto.json': pareto(integrated, evidence),
              'architectural_comparison.json': architectural_comparison(evidence, integrated),
              'causal_control_qualification.json': causal_control(evidence, memory, integrated),
-             'stimulation_weighting.json': trained_commitment(evidence, study(evidence, 'stimulation'),
-                                                              ('stim_hard_forward', 'stim_annealed'),
-                                                              'stimulation_weighting.json'),
-             'hard_commitment.json': trained_commitment(evidence, study(evidence, 'commitment'),
+             'stimulation_weighting.json': trained_commitment(evidence, ('stimulation', 'stimulation_bounded'),
+                                                              ('stim_hard_forward', 'stim_hard_bounded',
+                                                               'stim_annealed'), 'stimulation_weighting.json'),
+             'hard_commitment.json': trained_commitment(evidence, ('commitment',),
                                                         ('commit_expected', 'commit_st', 'commit_annealed'),
                                                         'hard_commitment.json')}
     sections = [{'name': 'mechanical', 'gates': mechanical_gates(evidence, every_run)}]

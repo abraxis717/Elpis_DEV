@@ -47,6 +47,7 @@ python -B tools/r14_experiments.py \
   --workers 4 --cache $R14 --out $RUNS
 python -B tools/r14_experiments.py --study retrieval_probe,lr_probe --workers 4 --cache $R14 --out $RUNS
 python -B tools/r14_experiments.py --study followup,retrieval_paths,curriculum,integrated_lr --workers 4 --cache $R14 --out $RUNS
+python -B tools/r14_experiments.py --study stimulation_bounded --workers 3 --cache $R14 --out $RUNS
 ```
 
 `integrated_lr` runs nothing unless a lower-learning-rate candidate wins the seed-1 rule (it did not).
@@ -60,6 +61,7 @@ python -B tools/r14_localize.py --cache $R13 --out evidence/R14/second_hop_local
 python -B tools/r14_localize.py --cache $R13 --r14-cache $R14 --models successor_content \
   --out evidence/R14/second_hop_localization.json          # after the hop2 study
 python -B tools/r14_commitment.py --cache $R13 --out evidence/R14
+python -B tools/r14_commitment.py --cache $R14 --out evidence/R14 --only instability --steps 200
 python -B tools/r14_causal.py --cache $R13 --models selected,composition,composition_retrained_no_access \
   --out evidence/R14/CAUSAL_ACCESS_MATRIX.json
 python -B tools/r14_causal.py --cache $R13 --r14-cache $R14 --models explicit_memory,integrated,integrated_no_access \

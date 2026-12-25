@@ -108,7 +108,8 @@ def run(tower, ep, *, routes: Routes = Routes(), decisions: str = 'soft', oracle
     """Execute every plan of episode ``ep`` (see ``fixtures.Episode``) on ``tower``. ``orientation`` is a
     precomputed ``(h, geometry)`` (R14 memory policies); None computes it here. ``stimulus_mode`` sets how the
     evidence stimulation is weighted (R14C): None follows ``decisions`` (R13), 'soft' the route probability,
-    'hard' the served threshold, 'st' the threshold with a straight-through gradient, 'annealed' the
+    'hard' the served threshold, 'st' the threshold with a straight-through gradient, 'st_bounded' the same
+    with the gate applied to the capped payload, 'annealed' the
     probability sharpened by ``gate_temperature``."""
     if decisions not in DECISIONS:
         raise ValueError(f'decisions in {DECISIONS}')
@@ -335,15 +336,16 @@ def _stimulated(tower, ep, retrieve, perturbed, decisions, enabled, mode=None, t
     if ep.signal is not None:
         tower.condition(state, ep.signal)
     geometry = tower.geometry.addressed(state.cells[0]).flatten(1)
-    stimulus, outputs, executed = None, [], []
+    stimulus, gate, outputs, executed = None, None, [], []
     embed = tower.core.backbone.embed.weight
     cap = tower.relational.config.stimulus_cap
     for t in range(T):
         with torch.no_grad():
             z = embed[ep.x[:, t:t + 1]]
             added = torch.zeros_like(z) if stimulus is None else ops.capped(stimulus[:, None, :], z, cap)
+            added = added if gate is None else gate * added
             executed.append(added.pow(2).mean(-1).sqrt() / z.pow(2).mean(-1).sqrt().clamp_min(1e-12))
-        h = ops.orient_step(tower, ep.x[:, t:t + 1], state, stimulus)
+        h = ops.orient_step(tower, ep.x[:, t:t + 1], state, stimulus, gate)
         outputs.append(h)
         here = h[:, None, :]
         oriented = sub.emit_many(('orient.query', 'orient.route'), h=here)
@@ -357,10 +359,14 @@ def _stimulated(tower, ep, retrieve, perturbed, decisions, enabled, mode=None, t
             weight = torch.sigmoid(logit / temperature)
         else:
             weight = (logit > 0).to(h.dtype)
-            if chosen == 'st':
+            if chosen in ('st', 'st_bounded'):
                 p = torch.sigmoid(logit)
                 weight = weight + (p - p.detach())
         if not enabled('orient.route'):
             weight = torch.zeros_like(weight)
-        stimulus = (weight[..., None] * sub.emit('observe.stimulate', code=code, h=here))[:, 0]
+        payload = sub.emit('observe.stimulate', code=code, h=here)
+        if chosen == 'st_bounded':                      # same forward values; the gate follows the cap
+            stimulus, gate = payload[:, 0], weight[..., None]
+        else:
+            stimulus = (weight[..., None] * payload)[:, 0]
     return torch.stack(outputs, 1), geometry, torch.cat(executed, 1)

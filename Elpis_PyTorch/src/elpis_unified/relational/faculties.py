@@ -102,15 +102,17 @@ def orient(tower, x: torch.Tensor, signal: torch.Tensor | None):
     return tower.orient(x, state), geometry
 
 
-def orient_step(tower, x: torch.Tensor, state, stimulus: torch.Tensor | None):
+def orient_step(tower, x: torch.Tensor, state, stimulus: torch.Tensor | None, gate: torch.Tensor | None = None):
     """One recurrent step ``x [B,1]``, its input optionally stimulated; ``h [B,128]``.
-    The recurrence is the canonical block; with no stimulus this is ``encode_bytes``."""
+    The recurrence is the canonical block; with no stimulus this is ``encode_bytes``. ``gate [B,1,1]`` multiplies
+    the capped stimulus (R14C bounded straight-through), so a gate's gradient never exceeds what the cap admits."""
     model = tower.core.backbone
     z = model.embed(x)
     if tower.lexical is not None and tower.lexical.enabled:
         z, state.history = tower.lexical(z, x, state.history)
     if stimulus is not None:
-        z = z + capped(stimulus[:, None, :], z, tower.relational.config.stimulus_cap)
+        added = capped(stimulus[:, None, :], z, tower.relational.config.stimulus_cap)
+        z = z + (added if gate is None else gate * added)
     z, cells, tails = model.blocks[0](z, state.cells[0], state.tails[0])
     state.cells, state.tails = [cells], [tails]
     state.position += 1

@@ -1,0 +1,837 @@
+{
+ "schema": "elpis-r14-instability/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "55763cff21597323817bf833d20ab8d929343d97",
+  "dirty": true
+ },
+ "steps": 200,
+ "arms": {
+  "stim_hard_forward": {
+   "40001": {
+    "steps_run": 65,
+    "overflow_step": 64,
+    "every_gradient_element_finite": true,
+    "gradient_norm_median": 17624623.18489063,
+    "gradient_norm_max": 7.82621986571647e+20,
+    "payload_rms_over_embedding_last": 39.47182794715115,
+    "stimulus_cap": 1.0,
+    "largest_at_overflow": [
+     {
+      "parameter": "relational.faculties.orient.heads.orient_route.weight",
+      "gradient_norm": 6.926237894199079e+20
+     },
+     {
+      "parameter": "relational.faculties.orient.inputs.h.1.weight",
+      "gradient_norm": 3.108330366336844e+20
+     },
+     {
+      "parameter": "relational.faculties.orient.heads.orient_route.bias",
+      "gradient_norm": 1.3909446613970977e+20
+     },
+     {
+      "parameter": "relational.faculties.orient.block.up.weight",
+      "gradient_norm": 7.471862878940961e+19
+     },
+     {
+      "parameter": "relational.faculties.orient.block.gate.weight",
+      "gradient_norm": 6.7640390216106205e+19
+     },
+     {
+      "parameter": "relational.faculties.orient.block.out.weight",
+      "gradient_norm": 5.9635165819434115e+19
+     }
+    ],
+    "trace": [
+     {
+      "step": 0,
+      "loss": 5.6279,
+      "gradient_norm": 0.4033021935277775,
+      "payload_rms_over_embedding": 0.0
+     },
+     {
+      "step": 8,
+      "loss": 5.3815,
+      "gradient_norm": 15.029293473999777,
+      "payload_rms_over_embedding": 5.320752366080088
+     },
+     {
+      "step": 16,
+      "loss": 5.0644,
+      "gradient_norm": 1.4843952278427326,
+      "payload_rms_over_embedding": 11.212565106516374
+     },
+     {
+      "step": 24,
+      "loss": 5.4547,
+      "gradient_norm": 2446.6845469302148,
+      "payload_rms_over_embedding": 20.992025603040013
+     },
+     {
+      "step": 32,
+      "loss": 5.1489,
+      "gradient_norm": 325220.499787876,
+      "payload_rms_over_embedding": 23.232032870090137
+     },
+     {
+      "step": 40,
+      "loss": 5.0389,
+      "gradient_norm": 1154075234212157.0,
+      "payload_rms_over_embedding": 25.7587949633493
+     },
+     {
+      "step": 48,
+      "loss": 5.2577,
+      "gradient_norm": 195270378789.45966,
+      "payload_rms_over_embedding": 26.42758682657802
+     },
+     {
+      "step": 56,
+      "loss": 5.0911,
+      "gradient_norm": 475549128499126.56,
+      "payload_rms_over_embedding": 36.320288484641
+     },
+     {
+      "step": 64,
+      "loss": 5.2593,
+      "gradient_norm": 7.82621986571647e+20,
+      "payload_rms_over_embedding": 39.47182794715115
+     },
+     {
+      "step": 64,
+      "loss": 5.2593,
+      "gradient_norm": 7.82621986571647e+20,
+      "payload_rms_over_embedding": 39.47182794715115
+     }
+    ]
+   },
+   "7": {
+    "steps_run": 89,
+    "overflow_step": 88,
+    "every_gradient_element_finite": true,
+    "gradient_norm_median": 61.403675938668975,
+    "gradient_norm_max": 1.7210592705835663e+29,
+    "payload_rms_over_embedding_last": 91.32200653304716,
+    "stimulus_cap": 1.0,
+    "largest_at_overflow": [
+     {
+      "parameter": "relational.faculties.orient.heads.orient_route.weight",
+      "gradient_norm": 1.5885036935192185e+29
+     },
+     {
+      "parameter": "relational.faculties.observe.heads.observe_stimulate.weight",
+      "gradient_norm": 3.818401840605465e+28
+     },
+     {
+      "parameter": "relational.faculties.orient.inputs.h.1.weight",
+      "gradient_norm": 3.7651675313739673e+28
+     },
+     {
+      "parameter": "relational.faculties.orient.block.up.weight",
+      "gradient_norm": 2.393218772929505e+28
+     },
+     {
+      "parameter": "relational.faculties.orient.block.gate.weight",
+      "gradient_norm": 1.818471001417823e+28
+     },
+     {
+      "parameter": "relational.faculties.orient.block.out.weight",
+      "gradient_norm": 1.530751439315961e+28
+     }
+    ],
+    "trace": [
+     {
+      "step": 0,
+      "loss": 5.5746,
+      "gradient_norm": 0.340657314057277,
+      "payload_rms_over_embedding": 0.0
+     },
+     {
+      "step": 8,
+      "loss": 5.4939,
+      "gradient_norm": 3.8418558449539657,
+      "payload_rms_over_embedding": 6.190950410433461
+     },
+     {
+      "step": 16,
+      "loss": 5.1069,
+      "gradient_norm": 1.1941714246156023,
+      "payload_rms_over_embedding": 13.731669832776118
+     },
+     {
+      "step": 24,
+      "loss": 5.3872,
+      "gradient_norm": 1.6478142460712386,
+      "payload_rms_over_embedding": 26.251246083918662
+     },
+     {
+      "step": 32,
+      "loss": 5.2229,
+      "gradient_norm": 379495.4440221036,
+      "payload_rms_over_embedding": 24.90051135987442
+     },
+     {
+      "step": 40,
+      "loss": 5.1462,
+      "gradient_norm": 69330.16788835265,
+      "payload_rms_over_embedding": 32.67348427211102
+     },
+     {
+      "step": 48,
+      "loss": 5.2723,
+      "gradient_norm": 117.11082749615623,
+      "payload_rms_over_embedding": 35.2360039993548
+     },
+     {
+      "step": 56,
+      "loss": 5.122,
+      "gradient_norm": 0.9238428549061878,
+      "payload_rms_over_embedding": 49.14104680985337
+     },
+     {
+      "step": 64,
+      "loss": 5.495,
+      "gradient_norm": 11.439961837216158,
+      "payload_rms_over_embedding": 49.94415333943061
+     },
+     {
+      "step": 72,
+      "loss": 5.2388,
+      "gradient_norm": 245.999528307076,
+      "payload_rms_over_embedding": 59.00606883301789
+     },
+     {
+      "step": 80,
+      "loss": 5.1008,
+      "gradient_norm": 8373.403492021675,
+      "payload_rms_over_embedding": 64.73590496267111
+     },
+     {
+      "step": 88,
+      "loss": 5.2366,
+      "gradient_norm": 1.7210592705835663e+29,
+      "payload_rms_over_embedding": 91.32200653304716
+     },
+     {
+      "step": 88,
+      "loss": 5.2366,
+      "gradient_norm": 1.7210592705835663e+29,
+      "payload_rms_over_embedding": 91.32200653304716
+     }
+    ]
+   },
+   "123": {
+    "steps_run": 71,
+    "overflow_step": 70,
+    "every_gradient_element_finite": true,
+    "gradient_norm_median": 13.80454678653548,
+    "gradient_norm_max": 2.77163023347653e+23,
+    "payload_rms_over_embedding_last": 53.409643235903104,
+    "stimulus_cap": 1.0,
+    "largest_at_overflow": [
+     {
+      "parameter": "relational.faculties.observe.heads.observe_stimulate.weight",
+      "gradient_norm": 2.3925115296862374e+23
+     },
+     {
+      "parameter": "relational.faculties.observe.inputs.code.1.weight",
+      "gradient_norm": 7.254406052354415e+22
+     },
+     {
+      "parameter": "relational.faculties.observe.inputs.h.1.weight",
+      "gradient_norm": 7.070641104328686e+22
+     },
+     {
+      "parameter": "relational.faculties.orient.heads.orient_route.weight",
+      "gradient_norm": 6.9698688196852155e+22
+     },
+     {
+      "parameter": "relational.faculties.orient.inputs.h.1.weight",
+      "gradient_norm": 4.798553227142715e+22
+     },
+     {
+      "parameter": "relational.faculties.observe.heads.observe_stimulate.bias",
+      "gradient_norm": 2.2167187885200394e+22
+     }
+    ],
+    "trace": [
+     {
+      "step": 0,
+      "loss": 5.5444,
+      "gradient_norm": 0.3329349619510184,
+      "payload_rms_over_embedding": 0.0
+     },
+     {
+      "step": 8,
+      "loss": 5.4727,
+      "gradient_norm": 3.2430474762052746,
+      "payload_rms_over_embedding": 5.235643081125769
+     },
+     {
+      "step": 16,
+      "loss": 5.1165,
+      "gradient_norm": 24.035681537147727,
+      "payload_rms_over_embedding": 12.133787120842287
+     },
+     {
+      "step": 24,
+      "loss": 5.4109,
+      "gradient_norm": 11.62263792889295,
+      "payload_rms_over_embedding": 18.805950136447212
+     },
+     {
+      "step": 32,
+      "loss": 5.1028,
+      "gradient_norm": 1.0668815384746353,
+      "payload_rms_over_embedding": 28.87623139164932
+     },
+     {
+      "step": 40,
+      "loss": 5.0494,
+      "gradient_norm": 43.34145154095454,
+      "payload_rms_over_embedding": 31.984929270030804
+     },
+     {
+      "step": 48,
+      "loss": 5.0816,
+      "gradient_norm": 272.45717390467644,
+      "payload_rms_over_embedding": 41.766813494713254
+     },
+     {
+      "step": 56,
+      "loss": 5.0255,
+      "gradient_norm": 1957986.352081905,
+      "payload_rms_over_embedding": 49.43565003675377
+     },
+     {
+      "step": 64,
+      "loss": 5.334,
+      "gradient_norm": 21831005245.546135,
+      "payload_rms_over_embedding": 52.579281440373784
+     },
+     {
+      "step": 70,
+      "loss": 5.0432,
+      "gradient_norm": 2.77163023347653e+23,
+      "payload_rms_over_embedding": 53.409643235903104
+     }
+    ]
+   }
+  },
+  "stim_hard_bounded": {
+   "40001": {
+    "steps_run": 200,
+    "overflow_step": null,
+    "every_gradient_element_finite": true,
+    "gradient_norm_median": 0.3609587410477647,
+    "gradient_norm_max": 17.439901478865433,
+    "payload_rms_over_embedding_last": 139.72902658744783,
+    "stimulus_cap": 1.0,
+    "largest_at_overflow": [],
+    "trace": [
+     {
+      "step": 0,
+      "loss": 5.6279,
+      "gradient_norm": 0.4033021935277775,
+      "payload_rms_over_embedding": 0.0
+     },
+     {
+      "step": 8,
+      "loss": 5.3284,
+      "gradient_norm": 3.740892135557278,
+      "payload_rms_over_embedding": 5.345325262832948
+     },
+     {
+      "step": 16,
+      "loss": 5.1117,
+      "gradient_norm": 0.3369293078516025,
+      "payload_rms_over_embedding": 10.383091307691233
+     },
+     {
+      "step": 24,
+      "loss": 5.3441,
+      "gradient_norm": 1.4799464318573063,
+      "payload_rms_over_embedding": 15.143093672857315
+     },
+     {
+      "step": 32,
+      "loss": 5.1157,
+      "gradient_norm": 0.38287499168634437,
+      "payload_rms_over_embedding": 19.753215871229973
+     },
+     {
+      "step": 40,
+      "loss": 5.0273,
+      "gradient_norm": 0.3104065787754081,
+      "payload_rms_over_embedding": 26.355229899674022
+     },
+     {
+      "step": 48,
+      "loss": 5.1301,
+      "gradient_norm": 0.36025641799952596,
+      "payload_rms_over_embedding": 27.588802143217322
+     },
+     {
+      "step": 56,
+      "loss": 4.9892,
+      "gradient_norm": 0.2844531420896278,
+      "payload_rms_over_embedding": 42.73603715344997
+     },
+     {
+      "step": 64,
+      "loss": 5.1472,
+      "gradient_norm": 0.9007747474767807,
+      "payload_rms_over_embedding": 52.21857396890524
+     },
+     {
+      "step": 72,
+      "loss": 5.1662,
+      "gradient_norm": 0.33060736333246,
+      "payload_rms_over_embedding": 57.90674583551562
+     },
+     {
+      "step": 80,
+      "loss": 5.1169,
+      "gradient_norm": 0.2584953428679434,
+      "payload_rms_over_embedding": 59.384709590321926
+     },
+     {
+      "step": 88,
+      "loss": 5.1479,
+      "gradient_norm": 0.17600004883659176,
+      "payload_rms_over_embedding": 64.04865317556435
+     },
+     {
+      "step": 96,
+      "loss": 5.0807,
+      "gradient_norm": 0.320350801437632,
+      "payload_rms_over_embedding": 56.196651419798044
+     },
+     {
+      "step": 104,
+      "loss": 5.1103,
+      "gradient_norm": 0.27694986713465847,
+      "payload_rms_over_embedding": 74.51559426899229
+     },
+     {
+      "step": 112,
+      "loss": 5.1827,
+      "gradient_norm": 0.5740014923778912,
+      "payload_rms_over_embedding": 72.13075478046187
+     },
+     {
+      "step": 120,
+      "loss": 5.1133,
+      "gradient_norm": 0.2872483874114543,
+      "payload_rms_over_embedding": 66.77661386024822
+     },
+     {
+      "step": 128,
+      "loss": 5.1709,
+      "gradient_norm": 0.39539210071145264,
+      "payload_rms_over_embedding": 80.7478673898344
+     },
+     {
+      "step": 136,
+      "loss": 5.0215,
+      "gradient_norm": 0.3201323048086346,
+      "payload_rms_over_embedding": 100.67664448647726
+     },
+     {
+      "step": 144,
+      "loss": 4.9779,
+      "gradient_norm": 0.537320669625231,
+      "payload_rms_over_embedding": 109.2541940450499
+     },
+     {
+      "step": 152,
+      "loss": 5.0422,
+      "gradient_norm": 0.31329876947885243,
+      "payload_rms_over_embedding": 109.42094228479168
+     },
+     {
+      "step": 160,
+      "loss": 4.9157,
+      "gradient_norm": 1.2873261225952615,
+      "payload_rms_over_embedding": 136.68276898233268
+     },
+     {
+      "step": 168,
+      "loss": 5.0382,
+      "gradient_norm": 0.3296402299371983,
+      "payload_rms_over_embedding": 144.3968656815339
+     },
+     {
+      "step": 176,
+      "loss": 4.7817,
+      "gradient_norm": 0.34931851660012403,
+      "payload_rms_over_embedding": 160.34550811088852
+     },
+     {
+      "step": 184,
+      "loss": 5.1069,
+      "gradient_norm": 0.3761272040338855,
+      "payload_rms_over_embedding": 139.6558223067503
+     },
+     {
+      "step": 192,
+      "loss": 5.0278,
+      "gradient_norm": 0.273438267195729,
+      "payload_rms_over_embedding": 145.12589517505182
+     },
+     {
+      "step": 199,
+      "loss": 5.2044,
+      "gradient_norm": 0.35459334797434133,
+      "payload_rms_over_embedding": 139.72902658744783
+     }
+    ]
+   },
+   "7": {
+    "steps_run": 200,
+    "overflow_step": null,
+    "every_gradient_element_finite": true,
+    "gradient_norm_median": 0.41604580467878066,
+    "gradient_norm_max": 20.64915282518453,
+    "payload_rms_over_embedding_last": 178.829394756321,
+    "stimulus_cap": 1.0,
+    "largest_at_overflow": [],
+    "trace": [
+     {
+      "step": 0,
+      "loss": 5.5746,
+      "gradient_norm": 0.340657314057277,
+      "payload_rms_over_embedding": 0.0
+     },
+     {
+      "step": 8,
+      "loss": 5.439,
+      "gradient_norm": 2.193302437547685,
+      "payload_rms_over_embedding": 6.336380220354532
+     },
+     {
+      "step": 16,
+      "loss": 5.0765,
+      "gradient_norm": 0.573724004487622,
+      "payload_rms_over_embedding": 12.373212801092645
+     },
+     {
+      "step": 24,
+      "loss": 5.4234,
+      "gradient_norm": 1.2200906608990716,
+      "payload_rms_over_embedding": 17.22705866063959
+     },
+     {
+      "step": 32,
+      "loss": 5.1656,
+      "gradient_norm": 0.6487594188728562,
+      "payload_rms_over_embedding": 24.150858452574337
+     },
+     {
+      "step": 40,
+      "loss": 4.9728,
+      "gradient_norm": 2.719934642515032,
+      "payload_rms_over_embedding": 32.27629080364763
+     },
+     {
+      "step": 48,
+      "loss": 5.1419,
+      "gradient_norm": 0.44497161167681654,
+      "payload_rms_over_embedding": 36.711962322043895
+     },
+     {
+      "step": 56,
+      "loss": 5.0006,
+      "gradient_norm": 0.5157019093015927,
+      "payload_rms_over_embedding": 48.77669563292334
+     },
+     {
+      "step": 64,
+      "loss": 5.1447,
+      "gradient_norm": 0.9550177677566389,
+      "payload_rms_over_embedding": 54.689022398819844
+     },
+     {
+      "step": 72,
+      "loss": 5.135,
+      "gradient_norm": 0.46046524315412746,
+      "payload_rms_over_embedding": 68.77135656669859
+     },
+     {
+      "step": 80,
+      "loss": 5.0839,
+      "gradient_norm": 0.44049890442519174,
+      "payload_rms_over_embedding": 72.85094454437879
+     },
+     {
+      "step": 88,
+      "loss": 5.0932,
+      "gradient_norm": 0.21281063716651322,
+      "payload_rms_over_embedding": 121.89278030778662
+     },
+     {
+      "step": 96,
+      "loss": 5.0734,
+      "gradient_norm": 0.3645194693207836,
+      "payload_rms_over_embedding": 128.14801550079642
+     },
+     {
+      "step": 104,
+      "loss": 5.0963,
+      "gradient_norm": 0.24934717074247523,
+      "payload_rms_over_embedding": 140.96462379942977
+     },
+     {
+      "step": 112,
+      "loss": 5.2477,
+      "gradient_norm": 0.5333626979316676,
+      "payload_rms_over_embedding": 152.05017672917447
+     },
+     {
+      "step": 120,
+      "loss": 5.0417,
+      "gradient_norm": 0.2500647478184722,
+      "payload_rms_over_embedding": 142.94094841391336
+     },
+     {
+      "step": 128,
+      "loss": 5.1173,
+      "gradient_norm": 0.4542930235850862,
+      "payload_rms_over_embedding": 179.81161021947142
+     },
+     {
+      "step": 136,
+      "loss": 4.8948,
+      "gradient_norm": 0.3306722819176721,
+      "payload_rms_over_embedding": 155.5011630426112
+     },
+     {
+      "step": 144,
+      "loss": 5.1818,
+      "gradient_norm": 0.4184676860559718,
+      "payload_rms_over_embedding": 169.09718456305507
+     },
+     {
+      "step": 152,
+      "loss": 4.9656,
+      "gradient_norm": 0.41826145305279167,
+      "payload_rms_over_embedding": 198.49160509723657
+     },
+     {
+      "step": 160,
+      "loss": 4.7314,
+      "gradient_norm": 0.474750530317572,
+      "payload_rms_over_embedding": 205.80503693237193
+     },
+     {
+      "step": 168,
+      "loss": 5.0053,
+      "gradient_norm": 0.2796032582321206,
+      "payload_rms_over_embedding": 158.00072413320152
+     },
+     {
+      "step": 176,
+      "loss": 4.7147,
+      "gradient_norm": 0.37564686133966596,
+      "payload_rms_over_embedding": 186.29660395643427
+     },
+     {
+      "step": 184,
+      "loss": 5.0646,
+      "gradient_norm": 0.48282674099258477,
+      "payload_rms_over_embedding": 176.30452373384176
+     },
+     {
+      "step": 192,
+      "loss": 5.0164,
+      "gradient_norm": 0.24839198976333798,
+      "payload_rms_over_embedding": 182.7081763317896
+     },
+     {
+      "step": 199,
+      "loss": 5.0974,
+      "gradient_norm": 0.2849785396107249,
+      "payload_rms_over_embedding": 178.829394756321
+     }
+    ]
+   },
+   "123": {
+    "steps_run": 200,
+    "overflow_step": null,
+    "every_gradient_element_finite": true,
+    "gradient_norm_median": 0.41341121091609834,
+    "gradient_norm_max": 20.389556717137925,
+    "payload_rms_over_embedding_last": 158.42470601658314,
+    "stimulus_cap": 1.0,
+    "largest_at_overflow": [],
+    "trace": [
+     {
+      "step": 0,
+      "loss": 5.5444,
+      "gradient_norm": 0.3329349619510184,
+      "payload_rms_over_embedding": 0.0
+     },
+     {
+      "step": 8,
+      "loss": 5.4496,
+      "gradient_norm": 4.5350201105228365,
+      "payload_rms_over_embedding": 5.4197084504684465
+     },
+     {
+      "step": 16,
+      "loss": 5.0738,
+      "gradient_norm": 0.49133965862825746,
+      "payload_rms_over_embedding": 10.643678935693057
+     },
+     {
+      "step": 24,
+      "loss": 5.3622,
+      "gradient_norm": 2.4989417803308673,
+      "payload_rms_over_embedding": 15.57163992899882
+     },
+     {
+      "step": 32,
+      "loss": 5.1091,
+      "gradient_norm": 0.34010915337160236,
+      "payload_rms_over_embedding": 20.880147071201314
+     },
+     {
+      "step": 40,
+      "loss": 5.1501,
+      "gradient_norm": 3.6925043790440113,
+      "payload_rms_over_embedding": 27.64947137227176
+     },
+     {
+      "step": 48,
+      "loss": 5.1219,
+      "gradient_norm": 0.3079071718411412,
+      "payload_rms_over_embedding": 28.162557071220018
+     },
+     {
+      "step": 56,
+      "loss": 4.9678,
+      "gradient_norm": 0.35272426218494163,
+      "payload_rms_over_embedding": 38.338838356348866
+     },
+     {
+      "step": 64,
+      "loss": 5.0406,
+      "gradient_norm": 1.879561195182966,
+      "payload_rms_over_embedding": 41.835255845533155
+     },
+     {
+      "step": 72,
+      "loss": 5.1392,
+      "gradient_norm": 0.306910845997269,
+      "payload_rms_over_embedding": 47.88899300898987
+     },
+     {
+      "step": 80,
+      "loss": 5.1217,
+      "gradient_norm": 0.3303540632483347,
+      "payload_rms_over_embedding": 53.734406580889164
+     },
+     {
+      "step": 88,
+      "loss": 5.1354,
+      "gradient_norm": 0.2743725289733296,
+      "payload_rms_over_embedding": 71.31929220776387
+     },
+     {
+      "step": 96,
+      "loss": 5.0475,
+      "gradient_norm": 0.4583901167185608,
+      "payload_rms_over_embedding": 67.65601143949469
+     },
+     {
+      "step": 104,
+      "loss": 5.135,
+      "gradient_norm": 0.3663834705056766,
+      "payload_rms_over_embedding": 102.04319500323273
+     },
+     {
+      "step": 112,
+      "loss": 5.1346,
+      "gradient_norm": 0.5562788801090178,
+      "payload_rms_over_embedding": 97.1263379588844
+     },
+     {
+      "step": 120,
+      "loss": 5.0861,
+      "gradient_norm": 0.3150148347973814,
+      "payload_rms_over_embedding": 130.62366082534197
+     },
+     {
+      "step": 128,
+      "loss": 5.2096,
+      "gradient_norm": 0.4557415649334628,
+      "payload_rms_over_embedding": 136.15488582015155
+     },
+     {
+      "step": 136,
+      "loss": 4.9702,
+      "gradient_norm": 0.3123479226895214,
+      "payload_rms_over_embedding": 157.8390255854885
+     },
+     {
+      "step": 144,
+      "loss": 5.1391,
+      "gradient_norm": 0.5728174780801552,
+      "payload_rms_over_embedding": 149.53827797822456
+     },
+     {
+      "step": 152,
+      "loss": 5.0897,
+      "gradient_norm": 0.2430229219468011,
+      "payload_rms_over_embedding": 144.54336963820447
+     },
+     {
+      "step": 160,
+      "loss": 4.7821,
+      "gradient_norm": 0.46013960308764734,
+      "payload_rms_over_embedding": 154.95353238353357
+     },
+     {
+      "step": 168,
+      "loss": 5.0147,
+      "gradient_norm": 0.34998736452805085,
+      "payload_rms_over_embedding": 153.12153359556635
+     },
+     {
+      "step": 176,
+      "loss": 4.8637,
+      "gradient_norm": 0.47603184570447377,
+      "payload_rms_over_embedding": 159.12542818612184
+     },
+     {
+      "step": 184,
+      "loss": 5.2375,
+      "gradient_norm": 0.5945392599927164,
+      "payload_rms_over_embedding": 141.6484281917331
+     },
+     {
+      "step": 192,
+      "loss": 5.1013,
+      "gradient_norm": 0.19699165244074118,
+      "payload_rms_over_embedding": 173.5517099700296
+     },
+     {
+      "step": 199,
+      "loss": 5.1502,
+      "gradient_norm": 0.48670409079291704,
+      "payload_rms_over_embedding": 158.42470601658314
+     }
+    ]
+   }
+  }
+ }
+}

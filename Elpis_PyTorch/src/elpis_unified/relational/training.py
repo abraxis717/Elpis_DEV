@@ -96,7 +96,7 @@ class TrainSpec:
         need(0 <= self.explore_final <= self.explore < 1, 'exploration floor')
         need(0 < self.gate_temperature <= 1, 'gate temperature')
         need(self.stimulate_timing in ('learned', 'oracle', 'always'), 'stimulation timing')
-        need(self.stimulus_commitment in (None, 'soft', 'st', 'annealed'), 'stimulus commitment')
+        need(self.stimulus_commitment in (None, 'soft', 'st', 'st_bounded', 'annealed'), 'stimulus commitment')
         need(self.route_commitment in (None, 'st', 'annealed'), 'route commitment')
         need(self.route_commitment is None or self.method == 'expected', 'route commitment with expected loss')
         need(self.credit in (None, 'counterfactual'), 'publication credit')

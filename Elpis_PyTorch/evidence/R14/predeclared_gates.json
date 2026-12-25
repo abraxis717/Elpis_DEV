@@ -379,6 +379,14 @@
     "mem_curriculum": "mem_exact with a family schedule: isolated operations (assoc, lookup, overwrite, local, erase, register, retain) for the first 35% of steps, then the memory mix plus memory_mixed trajectories; operation supervision annealed to zero at 75% as for every arm (joint autonomous training); same seeds, steps, learning rate and parameters; not part of the integrated selection"
    },
    "gates": "the learned memory and economy gates unchanged, reported for the arm; memory_mixed is not comparable with mem_exact for it (it trains on that trajectory family), so that margin is reported but not used; the principal and the integrated selection do not change"
+  },
+  {
+   "date": "2026-12-25",
+   "declared_before": "any bounded straight-through stimulation run",
+   "study": "R14C stimulation estimator (a separately declared assay)",
+   "observation": "the declared straight-through arm (stim_hard_forward) stopped on a non-finite gradient norm on seeds 40001, 7 and 123; replaying seed 40001, the unclipped norm grew from 0.4 to 7.8e20 by step 64 (float32 overflow), largest in the orientation route head; no gradient element was non-finite. The estimator multiplies the raw payload by the gate and caps afterwards, so at a closed gate its backward pass treats the payload as added uncapped, which no execution does",
+   "added_arm": "stim_hard_bounded: stim_hard_forward with the gate multiplying the capped payload (same forward values; the gradient of a gate never exceeds what the cap lets through), seeds 40001, 7, 123",
+   "rules": "the declared straight-through arm's failure stands and is reported; same mix, steps, price, parameters and evaluation; not part of any selection"
   }
  ]
 }

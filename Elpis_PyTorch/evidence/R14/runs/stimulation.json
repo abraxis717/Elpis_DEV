@@ -1,0 +1,212 @@
+{
+ "runs": [
+  {
+   "config": {
+    "name": "stim_hard_forward/random/seed40001",
+    "label": "stim_hard_forward",
+    "seed": 40001,
+    "condition": "random",
+    "arm": "relational",
+    "relational": {
+     "dense_hidden": 64,
+     "relationships": [
+      "orient.route",
+      "orient.query",
+      "orient.guide",
+      "orient.publish",
+      "observe.evidence",
+      "observe.publish",
+      "decide.correct",
+      "decide.continue",
+      "decide.query",
+      "geometry.condition",
+      "temporal.condition",
+      "state.recall",
+      "observe.stimulate"
+     ]
+    },
+    "train": {
+     "steps": 6000,
+     "cost": 0.05,
+     "families": [
+      "lookup",
+      "local",
+      "chain",
+      "lookup",
+      "register",
+      "chain",
+      "lookup",
+      "register_lookup",
+      "register",
+      "delayed",
+      "temporal",
+      "geometric",
+      "mixed",
+      "mixed",
+      "mixed"
+     ],
+     "stimulus_commitment": "st"
+    },
+    "eval": {
+     "families": [
+      "local",
+      "lookup",
+      "chain",
+      "register",
+      "register_lookup",
+      "delayed",
+      "mixed"
+     ],
+     "stimulus_profile": true
+    },
+    "save": "stim_hard_forward-random-40001.pt"
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/user/elpis_worktrees/r14run/Elpis_PyTorch/tools/r14_experiments.py\", line 813, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/home/user/elpis_worktrees/r14run/Elpis_PyTorch/tools/r14_experiments.py\", line 707, in main\n    print(json.dumps(run(json.loads(args.run), cache)))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/elpis_worktrees/r14run/Elpis_PyTorch/tools/r14_experiments.py\", line 115, in run\n    window.append(trainer.step())\n                  ^^^^^^^^^^^^^^\n  File \"/home/user/elpis_worktrees/r14run/Elpis_PyTorch/src/elpis_unified/relational/training.py\", line 413, in step\n    need(math.isfinite(float(norm)), 'non-finite gradient')\n  File \"/home/user/elpis_worktrees/r14run/Elpis_PyTorch/src/elpis_unified/relational/training.py\", line 45, in need\n    raise RuntimeError(msg)\nRuntimeError: non-finite gradient\n",
+   "commit": "3c8af75a91fa001226afbfcfb565d83f2ac7c3f5"
+  },
+  {
+   "config": {
+    "name": "stim_hard_forward/random/seed7",
+    "label": "stim_hard_forward",
+    "seed": 7,
+    "condition": "random",
+    "arm": "relational",
+    "relational": {
+     "dense_hidden": 64,
+     "relationships": [
+      "orient.route",
+      "orient.query",
+      "orient.guide",
+      "orient.publish",
+      "observe.evidence",
+      "observe.publish",
+      "decide.correct",
+      "decide.continue",
+      "decide.query",
+      "geometry.condition",
+      "temporal.condition",
+      "state.recall",
+      "observe.stimulate"
+     ]
+    },
+    "train": {
+     "steps": 6000,
+     "cost": 0.05,
+     "families": [
+      "lookup",
+      "local",
+      "chain",
+      "lookup",
+      "register",
+      "chain",
+      "lookup",
+      "register_lookup",
+      "register",
+      "delayed",
+      "temporal",
+      "geometric",
+      "mixed",
+      "mixed",
+      "mixed"
+     ],
+     "stimulus_commitment": "st"
+    },
+    "eval": {
+     "families": [
+      "local",
+      "lookup",
+      "chain",
+      "register",
+      "register_lookup",
+      "delayed",
+      "mixed"
+     ],
+     "stimulus_profile": true
+    },
+    "save": "stim_hard_forward-random-7.pt"
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/user/elpis_worktrees/r14run/Elpis_PyTorch/tools/r14_experiments.py\", line 813, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/home/user/elpis_worktrees/r14run/Elpis_PyTorch/tools/r14_experiments.py\", line 707, in main\n    print(json.dumps(run(json.loads(args.run), cache)))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/elpis_worktrees/r14run/Elpis_PyTorch/tools/r14_experiments.py\", line 115, in run\n    window.append(trainer.step())\n                  ^^^^^^^^^^^^^^\n  File \"/home/user/elpis_worktrees/r14run/Elpis_PyTorch/src/elpis_unified/relational/training.py\", line 413, in step\n    need(math.isfinite(float(norm)), 'non-finite gradient')\n  File \"/home/user/elpis_worktrees/r14run/Elpis_PyTorch/src/elpis_unified/relational/training.py\", line 45, in need\n    raise RuntimeError(msg)\nRuntimeError: non-finite gradient\n",
+   "commit": "3c8af75a91fa001226afbfcfb565d83f2ac7c3f5"
+  },
+  {
+   "config": {
+    "name": "stim_hard_forward/random/seed123",
+    "label": "stim_hard_forward",
+    "seed": 123,
+    "condition": "random",
+    "arm": "relational",
+    "relational": {
+     "dense_hidden": 64,
+     "relationships": [
+      "orient.route",
+      "orient.query",
+      "orient.guide",
+      "orient.publish",
+      "observe.evidence",
+      "observe.publish",
+      "decide.correct",
+      "decide.continue",
+      "decide.query",
+      "geometry.condition",
+      "temporal.condition",
+      "state.recall",
+      "observe.stimulate"
+     ]
+    },
+    "train": {
+     "steps": 6000,
+     "cost": 0.05,
+     "families": [
+      "lookup",
+      "local",
+      "chain",
+      "lookup",
+      "register",
+      "chain",
+      "lookup",
+      "register_lookup",
+      "register",
+      "delayed",
+      "temporal",
+      "geometric",
+      "mixed",
+      "mixed",
+      "mixed"
+     ],
+     "stimulus_commitment": "st"
+    },
+    "eval": {
+     "families": [
+      "local",
+      "lookup",
+      "chain",
+      "register",
+      "register_lookup",
+      "delayed",
+      "mixed"
+     ],
+     "stimulus_profile": true
+    },
+    "save": "stim_hard_forward-random-123.pt"
+   },
+   "error": "Traceback (most recent call last):\n  File \"/home/user/elpis_worktrees/r14run/Elpis_PyTorch/tools/r14_experiments.py\", line 813, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/home/user/elpis_worktrees/r14run/Elpis_PyTorch/tools/r14_experiments.py\", line 707, in main\n    print(json.dumps(run(json.loads(args.run), cache)))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/elpis_worktrees/r14run/Elpis_PyTorch/tools/r14_experiments.py\", line 115, in run\n    window.append(trainer.step())\n                  ^^^^^^^^^^^^^^\n  File \"/home/user/elpis_worktrees/r14run/Elpis_PyTorch/src/elpis_unified/relational/training.py\", line 413, in step\n    need(math.isfinite(float(norm)), 'non-finite gradient')\n  File \"/home/user/elpis_worktrees/r14run/Elpis_PyTorch/src/elpis_unified/relational/training.py\", line 45, in need\n    raise RuntimeError(msg)\nRuntimeError: non-finite gradient\n",
+   "commit": "3c8af75a91fa001226afbfcfb565d83f2ac7c3f5"
+  }
+ ],
+ "study": "stimulation",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "settings": {},
+ "git": {
+  "commit": "3c8af75a91fa001226afbfcfb565d83f2ac7c3f5",
+  "dirty": true
+ }
+}
