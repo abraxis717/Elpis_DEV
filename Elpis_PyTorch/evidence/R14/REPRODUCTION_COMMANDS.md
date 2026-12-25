@@ -53,6 +53,8 @@ python -B tools/r14_experiments.py --study followup --workers 4 --cache $R14 --o
 python -B tools/r14_inventory.py --out evidence/R14/ERSA_MEMORY_AUTHORITY.json
 python -B tools/r14_capacity.py --out evidence/R14
 python -B tools/r14_localize.py --cache $R13 --out evidence/R14/second_hop_localization.json
+python -B tools/r14_localize.py --cache $R13 --r14-cache $R14 --models successor_content \
+  --out evidence/R14/second_hop_localization.json          # after the hop2 study
 python -B tools/r14_commitment.py --cache $R13 --out evidence/R14
 python -B tools/r14_causal.py --cache $R13 --models selected,composition,composition_retrained_no_access \
   --out evidence/R14/CAUSAL_ACCESS_MATRIX.json

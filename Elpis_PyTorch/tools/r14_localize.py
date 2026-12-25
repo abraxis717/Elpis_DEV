@@ -28,7 +28,11 @@ SEEDS = (40001, 7, 123)
 MODELS = {
     'selected_compact': {'weights': 'compact_cost_0.05-{seed}.pt', 'family': 'chain', 'runner': 'forward'},
     'composition_learned': {'weights': 'compose_learned-{seed}.pt', 'family': 'operand_lookup', 'runner': 'evolution'},
+    # the R14E successor selected on seed 1 (the hop2 study's three seeds; weights from the R14 cache)
+    'successor_content': {'weights': 'hop2_content-random-{seed}.pt', 'family': 'chain', 'runner': 'forward',
+                          'r14': ('hop2', 'hop2_content')},
 }
+R13_MODELS = ('selected_compact', 'composition_learned')
 
 
 def ridge(x, y, xv, yv, classes: int = 16, lam: float = 1e-2) -> float:
@@ -41,7 +45,14 @@ def ridge(x, y, xv, yv, classes: int = 16, lam: float = 1e-2) -> float:
 
 
 def config_of(model: str, seed: int) -> dict:
-    """The R13 configuration the weights were trained under."""
+    """The configuration the weights were trained under."""
+    if 'r14' in MODELS[model]:
+        study, label = MODELS[model]['r14']
+        report = json.loads((ROOT / 'evidence' / 'R14' / 'runs' / f'{study}.json').read_text())
+        for run in report['runs']:
+            if run['config']['label'] == label and run['config']['seed'] == seed:
+                return run['config']
+        raise KeyError((study, label, seed))
     if model == 'selected_compact':
         return {'arm': 'relational', 'seed': seed, 'condition': 'random', 'relational': {'dense_hidden': 64}}
     report = json.loads((ROOT / 'evidence' / 'R13' / 'runs' / 'composition.json').read_text())
@@ -240,22 +251,26 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--cache', required=True)
     parser.add_argument('--out', default=str(ROOT / 'evidence' / 'R14' / 'second_hop_localization.json'))
-    parser.add_argument('--models', default=','.join(MODELS))
+    parser.add_argument('--r14-cache', default=None)
+    parser.add_argument('--models', default=','.join(R13_MODELS))
     args = parser.parse_args(argv)
     sys.path[:0] = [str(ROOT / p) for p in r12.PATHS] + [str(ROOT / 'qualification')]
     import torch
     from harness import environment, git_head, sha256_file
     torch.set_num_threads(1)
     cache = Path(args.cache)
+    out = Path(args.out)
+    previous = json.loads(out.read_text()) if out.is_file() else {'models': {}}
     report = {'schema': 'elpis-r14-second-hop-localization/1', 'environment': environment(), 'git': git_head(),
-              'note': 'evaluation only; weights from the R13 runs (not published), identified by their digests',
-              'models': {}}
+              'note': 'evaluation only; weights from the R13 and R14 runs (not published), identified by their '
+                      'digests', 'models': previous['models']}
     for model in args.models.split(','):
         spec = MODELS[model]
         entry = report['models'][model] = {}
+        directory = Path(args.r14_cache) if 'r14' in spec else cache
         for seed in SEEDS:
-            path = cache / spec['weights'].format(seed=seed)
-            tower = r12.build_tower(config_of(model, seed), cache)
+            path = directory / spec['weights'].format(seed=seed)
+            tower = r12.build_tower(config_of(model, seed), directory)
             tower.relational.load_state_dict(torch.load(path, map_location='cpu', weights_only=True))
             tower.seal_inference()
             entry[str(seed)] = {'weights_sha256': sha256_file(path), **analyse(tower, model, spec, seed)}
@@ -268,7 +283,6 @@ def main(argv=None) -> int:
                   flush=True)
             print(model, seed, json.dumps({k: entry[str(seed)][k] for k in ('distractors_48', 'contradiction')}),
                   flush=True)
-    out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=1) + '\n')
     return 0
