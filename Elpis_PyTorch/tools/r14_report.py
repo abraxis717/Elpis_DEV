@@ -621,7 +621,8 @@ def device_readiness() -> dict:
 # ------------------------------------------------------------------ R14J: integration, causality, compute
 INTEGRATED_ARMS = ('integ_r13_selected', 'integ_indirect', 'integ_explicit', 'integ_integrated', 'integ_fixed_ops',
                    'integ_random_ops', 'integ_oracle_ops', 'integ_no_access', 'integ_lookup_diagnostic',
-                   'integ_zero_cost')
+                   'integ_zero_cost', 'integ_priced_retrieval', 'integ_route_retrieval')
+CANDIDATES = ('integ_integrated', 'integ_priced_retrieval', 'integ_route_retrieval')   # in selection order
 SOFT_COMPOSITIONS = ('lookup', 'chain', 'assoc4', 'register_lookup', 'delayed', 'memory_mixed', 'register_chain')
 
 
@@ -726,7 +727,8 @@ def integrated_training(evidence: Path, runs: dict) -> dict | None:
                       for a in INTEGRATED_ARMS if arms.get(a) is not None},
             'curves': {a: runs[(a, SEEDS[0])]['training']['curve'] for a in INTEGRATED_ARMS if (a, SEEDS[0]) in runs},
             'frozen_unchanged': all(r['frozen']['unchanged'] for r in runs.values()),
-            'gates': integrated_gates(runs, 'integ_integrated')}
+            'gates': integrated_gates(runs, 'integ_integrated'),
+            'retrieval_path_gates': {a: integrated_gates(runs, a) for a in CANDIDATES[1:] if arms.get(a) is not None}}
 
 
 def causal_utilization(evidence: Path, runs: dict) -> dict | None:
@@ -807,11 +809,28 @@ def compute(config: dict) -> dict:
         memory = sum(p.numel() for n, p in controller.named_parameters() if p.dim() == 2 and n != 'constant_keys')
         orient = tower.relational.faculties['orient']
         memory += accounting.block_macs(orient) + accounting._interface_macs(orient.inputs['h'])
+    lookup = accounting.emit_macs(tower, ('orient.query',)) + accounting.frozen_macs(tower, 16)['retrieval']
     return {'plan0': macs['plan0'] - base, 'hop': macs['plan1'] - macs['plan0'] - hop, 'memory_controller': memory,
-            'operator_read': 4 * 32 * 18, 'operator_write': 3 * 4 * 32 * 18}
+            'operator_read': 4 * 32 * 18, 'operator_write': 3 * 4 * 32 * 18, 'value_retrieval': lookup}
 
 
-def pareto(runs: dict) -> dict | None:
+def value_retrievals(evidence: Path, arm: str) -> dict | None:
+    """Measured retrievals per position of an arm on the entries of value_retrieval.json: by route hops and by
+    writes of a retrieved value (the memory's own retrieval path)."""
+    report = load(evidence / 'value_retrieval.json')
+    if report is None:
+        return None
+    rows = [r for r in report['runs'].values() if r['label'] == arm]
+    if not rows:
+        return None
+    hops = [e['hop_retrievals_per_position'] for r in rows for e in r['served'].values()]
+    writes = [e['value_retrievals_per_position'] for r in rows for e in r['served'].values()]
+    return {'entries': sorted(rows[0]['served']), 'seeds': sorted(r['seed'] for r in rows),
+            'route_hops_per_position': round(mean(hops), 4), 'retrieved_value_writes_per_position':
+            round(mean(writes), 4), 'retrievals_per_position': round(mean(hops) + mean(writes), 4)}
+
+
+def pareto(runs: dict, evidence: Path) -> dict | None:
     if not runs:
         return None
     rows = {}
@@ -832,11 +851,16 @@ def pareto(runs: dict) -> dict | None:
                         done = (op['necessary_recall'] or 0) * op['oracle_positions'] + op['unnecessary_rate'] * positions
                         bucket.append(done / positions)
         cost = compute(run['config']['relational'])
+        path = value_retrievals(evidence, arm)
+        value_rate = 0.0 if run['config']['relational'].get('memory') is None else \
+            None if path is None else path['retrieved_value_writes_per_position']
         per_position = (cost['plan0'] + mean(hops) * cost['hop'] + cost['memory_controller']
+                        + (value_rate or 0.0) * cost['value_retrieval']
                         + (mean(reads) * cost['operator_read'] + mean(writes) * 2 * cost['operator_write']
                            if reads else 0))
         rows[arm] = {'mean_accuracy': round(quality, 4), 'trainable': run['parameters']['trainable'],
-                     'hops_per_position': round(mean(hops), 4),
+                     'hops_per_position': round(mean(hops), 4), 'retrieval_path': path,
+                     'value_retrievals_measured': value_rate is not None,
                      'memory_operations_per_position': None if not reads else
                      {'read': round(mean(reads), 4), 'write_or_erase': round(2 * mean(writes), 4)},
                      'expected_macs_per_position': int(per_position), 'macs_detail': cost,
@@ -852,9 +876,17 @@ def pareto(runs: dict) -> dict | None:
 
 
 def architectural_comparison(evidence: Path, runs: dict) -> dict | None:
-    """The predeclared promotion rule: R13 stays selected unless a successor meets the declared comparison."""
+    """The predeclared promotion rule: R13 stays selected unless a successor meets the declared comparison. The
+    integrated principal is compared first, then the separately declared retrieval-path arms."""
     if values(runs, 'integ_integrated', held('chain')) is None:
         return None
+    rows = {arm: compare_with_r13(runs, arm) for arm in CANDIDATES if values(runs, arm, held('chain')) is not None}
+    chosen = next((arm for arm, row in rows.items() if row['meets_rule']), None)
+    return {'schema': 'elpis-r14-architectural-comparison/1', 'candidates': rows,
+            'decision': 'keep R13 selected' if chosen is None else f'promote {chosen}'}
+
+
+def compare_with_r13(runs: dict, arm: str) -> dict:
     reference = load(ROOT / 'evidence' / 'R13' / 'runs' / 'economy_selected.json')
     r13 = [r for r in reference['runs'] if r['config']['label'] == 'compact_cost_0.05']
     kinds = {'local': ('local', 'local'), 'lookup1': ('lookup', 'lookup1'), 'lookup2': ('chain', 'lookup2'),
@@ -864,24 +896,21 @@ def architectural_comparison(evidence: Path, runs: dict) -> dict | None:
     rows = {}
     for kind, (entry, name) in kinds.items():
         recorded = [r['held_out_pooled'][kind]['accuracy'] for r in r13 if kind in r['held_out_pooled']]
-        successor = kind_values(runs, 'integ_integrated', entry, name)
+        successor = kind_values(runs, arm, entry, name)
         same_suite = kind_values(runs, 'integ_r13_selected', entry, name)
         rows[kind] = {'r13_selected_recorded': None if not recorded else round(mean(recorded), 4),
                       'r13_selected_same_suite': None if same_suite is None else round(mean(same_suite), 4),
-                      'integrated': None if successor is None else round(mean(successor), 4)}
-    conserved = all(v['integrated'] is not None and v['r13_selected_recorded'] is not None and
-                    v['integrated'] >= v['r13_selected_recorded'] - 0.02 for v in rows.values())
+                      'successor': None if successor is None else round(mean(successor), 4)}
+    conserved = all(v['successor'] is not None and v['r13_selected_recorded'] is not None and
+                    v['successor'] >= v['r13_selected_recorded'] - 0.02 for v in rows.values())
     gains = [e for e in ('assoc4', 'register', 'memory_mixed', 'register_lookup', 'delayed', 'chain')
-             if mean(values(runs, 'integ_integrated', held(e))) >
-             mean(values(runs, 'integ_r13_selected', held(e))) + 0.02]
-    soft = [mean(values(runs, 'integ_integrated', held(e, 'soft_accuracy'))) -
-            mean(values(runs, 'integ_integrated', held(e))) for e in SOFT_COMPOSITIONS]
-    budget = runs[('integ_integrated', SEEDS[0])]['parameters']['trainable'] <= 275203
-    promoted = conserved and bool(gains) and max(soft) <= 0.05 and budget
-    return {'schema': 'elpis-r14-architectural-comparison/1', 'kinds': rows,
-            'conserved_on_every_r13_kind_within_0.02': conserved, 'improved_entries': gains,
+             if mean(values(runs, arm, held(e))) > mean(values(runs, 'integ_r13_selected', held(e))) + 0.02]
+    soft = [mean(values(runs, arm, held(e, 'soft_accuracy'))) - mean(values(runs, arm, held(e)))
+            for e in SOFT_COMPOSITIONS]
+    budget = runs[(arm, SEEDS[0])]['parameters']['trainable'] <= 275203
+    return {'kinds': rows, 'conserved_on_every_r13_kind_within_0.02': conserved, 'improved_entries': gains,
             'commitment_gap_max': round(max(soft), 4), 'budget_matched': budget,
-            'decision': 'promote the integrated successor' if promoted else 'keep R13 selected'}
+            'meets_rule': conserved and bool(gains) and max(soft) <= 0.05 and budget}
 
 
 # ------------------------------------------------------------------ RESULTS.md, from the evidence only
@@ -962,17 +991,24 @@ def results_markdown(evidence: Path) -> str:
                 f"{integrated_.get('calibration')}", '', arm_table(integrated_['arms'], entries), '']
     comparison = read('architectural_comparison.json')
     if comparison:
-        rows = [[k, v['r13_selected_recorded'], v['r13_selected_same_suite'], v['integrated']]
-                for k, v in comparison['kinds'].items()]
-        out += [md_table(['kind', 'R13 selected (recorded)', 'R13 config, this suite', 'integrated'], rows), '',
-                f"Decision: {comparison['decision']} (commitment gap {comparison['commitment_gap_max']}, budget "
-                f"matched {comparison['budget_matched']}).", '']
+        arms_ = list(comparison['candidates'])
+        first = comparison['candidates'][arms_[0]]['kinds']
+        rows = [[k, v['r13_selected_recorded'], v['r13_selected_same_suite']]
+                + [comparison['candidates'][a]['kinds'][k]['successor'] for a in arms_] for k, v in first.items()]
+        out += [md_table(['kind', 'R13 selected (recorded)', 'R13 config, this suite'] + arms_, rows), '',
+                f"Decision: {comparison['decision']}. " + '; '.join(
+                    f"{a}: conserved {c['conserved_on_every_r13_kind_within_0.02']}, commitment gap "
+                    f"{c['commitment_gap_max']}, budget matched {c['budget_matched']}"
+                    for a, c in comparison['candidates'].items()) + '.', '']
     front = read('quality_compute_pareto.json')
     if front:
         rows = [[a, v['mean_accuracy'], v['trainable'], v['expected_macs_per_position'],
-                 v['hops_per_position'], v['memory_operations_per_position']] for a, v in front['arms'].items()]
+                 v['hops_per_position'],
+                 None if v['retrieval_path'] is None else v['retrieval_path']['retrievals_per_position'],
+                 v['memory_operations_per_position']] for a, v in front['arms'].items()]
         out += ['## Quality and compute', '', md_table(['arm', 'mean accuracy', 'trainable', 'MACs/position',
-                                                        'hops/position', 'memory operations/position'], rows), '',
+                                                        'hops/position', 'retrievals/position (hops and writes)',
+                                                        'memory operations/position'], rows), '',
                 f"Pareto front: {front['pareto_front']}", '']
     performance = read('runtime_performance.json')
     if performance:
@@ -1041,9 +1077,10 @@ def main(argv=None) -> int:
                  **study(evidence, 'integrated'), **study(evidence, 'hop2'), **study(evidence, 'stimulation'),
                  **study(evidence, 'selection'), **study(evidence, 'commitment'),
                  **study(evidence, 'hop2_calibration'), **study(evidence, 'integrated_calibration'),
-                 **study(evidence, 'integrated_steps')}
+                 **study(evidence, 'integrated_steps'), **study(evidence, 'retrieval_probe'),
+                 **study(evidence, 'retrieval_paths')}
     capacity = load(evidence / 'memory_capacity.json')
-    integrated = {**study(evidence, 'integrated'),
+    integrated = {**study(evidence, 'integrated'), **study(evidence, 'retrieval_paths'),
                   **{k: v for k, v in followup.items() if k[0].startswith('integ_')}}
     semantics, evolution = internal_events(evidence, memory)
     addressing, budget = temporal(temporal_runs)
@@ -1067,7 +1104,7 @@ def main(argv=None) -> int:
              'device_readiness.json': device_readiness(),
              'integrated_relational_training.json': integrated_training(evidence, integrated),
              'causal_utilization.json': causal_utilization(evidence, integrated),
-             'quality_compute_pareto.json': pareto(integrated),
+             'quality_compute_pareto.json': pareto(integrated, evidence),
              'architectural_comparison.json': architectural_comparison(evidence, integrated),
              'causal_control_qualification.json': causal_control(evidence, memory, integrated)}
     sections = [{'name': 'mechanical', 'gates': mechanical_gates(evidence, every_run)}]
@@ -1076,6 +1113,8 @@ def main(argv=None) -> int:
     if integrated:
         sections.append({'name': 'integrated retrieval, composition, commitment, economy',
                          'gates': files['integrated_relational_training.json']['gates']})
+        for arm, gates_ in files['integrated_relational_training.json']['retrieval_path_gates'].items():
+            sections.append({'name': f'retrieval-path assay: {arm}', 'gates': gates_})
     files['qualification_matrix.json'] = qualification(evidence, sections)
     for name, content in files.items():
         if content is not None:
