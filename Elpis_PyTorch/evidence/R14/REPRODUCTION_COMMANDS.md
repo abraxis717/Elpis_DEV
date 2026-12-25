@@ -26,7 +26,8 @@ The diagnostics below use the R13 weights of the R13 studies (`compact_cost_0.05
 ```bash
 python -B qualification/suites/q14_memory_contracts.py
 python -B qualification/suites/q14_events.py
-python -B qualification/run_all.py            # every suite; q6_experts fails by design (R6 contribution gate)
+python -B qualification/suites/q14_device.py  # CPU checks; CUDA gates BLOCKED without a device
+OMP_NUM_THREADS=1 python -B qualification/run_all.py   # every suite; q6_experts fails by design (R6 contribution gate)
 ```
 
 ## Training studies
@@ -42,10 +43,13 @@ cp $R13/retrieval_operand-{40001,7,123}.pt $R14/ && for s in 40001 7 123; do
   cp $R13/pretrained-$s.pt $R14/pretrained-$s.pt; done
 python -B tools/r14_experiments.py --study calibration --workers 4 --cache $R14 --out $RUNS
 python -B tools/r14_experiments.py \
-  --study memory,hop2_calibration,selection,hop2,integrated_calibration,integrated,credit,temporal,frozen,stimulation,commitment \
+  --study memory,hop2_calibration,selection,hop2,integrated_calibration,integrated_steps,integrated,credit,temporal,frozen,stimulation,commitment \
   --workers 4 --cache $R14 --out $RUNS
-python -B tools/r14_experiments.py --study followup --workers 4 --cache $R14 --out $RUNS
+python -B tools/r14_experiments.py --study retrieval_probe,lr_probe --workers 4 --cache $R14 --out $RUNS
+python -B tools/r14_experiments.py --study followup,retrieval_paths,integrated_lr --workers 4 --cache $R14 --out $RUNS
 ```
+
+`integrated_lr` runs nothing unless a lower-learning-rate candidate wins the seed-1 rule (it did not).
 
 ## Diagnostics (evaluation only)
 
@@ -61,6 +65,8 @@ python -B tools/r14_causal.py --cache $R13 --models selected,composition,composi
 python -B tools/r14_causal.py --cache $R13 --r14-cache $R14 --models explicit_memory,integrated,integrated_no_access \
   --out evidence/R14/CAUSAL_ACCESS_MATRIX.json          # after the training studies
 python -B tools/r14_frozen.py --cache $R14 --out evidence/R14/readout_expressibility.json
+python -B tools/r14_value_retrieval.py --cache $R14 --out evidence/R14/value_retrieval.json \
+  --runs memory:mem_exact,integrated_calibration,integrated_steps,integrated,retrieval_paths,followup:integ_zero_cost
 python -B tools/r14_held_value.py --cache $R14 --out evidence/R14/held_value_diagnostic.json
 ```
 
@@ -75,6 +81,9 @@ python -B tools/r14_retirement.py --out evidence/R14/retirement_memory.json
 
 ## Evidence assembly
 
+The report reads the qualification receipts from the evidence directory:
+
 ```bash
+cp qualification-output/R14/q14_{memory_contracts,events,device}.json evidence/R14/
 python -B tools/r14_report.py --evidence evidence/R14
 ```
