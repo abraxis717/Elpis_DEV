@@ -301,6 +301,18 @@
    "study": "R14D_memory / R14H learned internal evolution",
    "added_arm": "mem_internal: R13 byte-free internal evolution (orient.stimulate + orient.evolve) on the memory mix",
    "question": "does direct memory evolution improve learned byte-free evolution, and with how many frozen block executions (mem_exact against mem_internal; R14H)"
+  },
+  {
+   "date": "2026-12-25",
+   "declared_before": "any R14D principal result, and any R14E/R14F successor result",
+   "study": "R14J integration",
+   "qualification_for_integration": {
+    "explicit_memory": "mem_exact passes isolated register, retention H128, load 4 and the memory-ablation drop on register and load 4 (retrieval-dependent gates are judged on the integrated arm)",
+    "second_hop": "the selected R14E successor reaches two-hop >= 0.70 on every seed with a mean no lower than R13's selected 0.788",
+    "operand_selection": "an R14F arm reaches unseen one-hop >= 0.85 on every seed with >= 0.90 complete-span selection; the key check counts when it raises anagram top-1 without changing other variants"
+   },
+   "arms": "the integrated principal is budget-matched: operand lookups (about 34k parameters) run only as a labelled over-budget diagnostic; the no-access arm trains with resident reads removed and reads zeroed",
+   "integrated_mix": "the memory mix with R12 chain, temporal and geometric families (fixtures14.INTEGRATED_MIX); held-out compositions are memory_mixed and register_chain"
   }
  ]
 }

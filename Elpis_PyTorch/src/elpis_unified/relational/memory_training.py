@@ -59,7 +59,7 @@ def training_episode(seed: int, step: int, families: tuple, loads: tuple, steps:
             if step >= fraction * steps:
                 allowed = group
         options['load'] = allowed[(step // len(families)) % len(allowed)]
-    elif family == 'lookup' and size is not None and size < len(fixtures.KEYS):
+    elif family in ('lookup', 'chain') and size is not None and size < len(fixtures.KEYS):
         options['size'] = size
     return fixtures14.FAMILIES[family](seed * 1_000_000 + step, **options)
 

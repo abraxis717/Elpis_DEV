@@ -178,26 +178,58 @@ def evaluate_families(tower, wanted: dict, seed: int) -> dict:
     return out
 
 
+def substitution_following(tower, seed: int) -> dict:
+    """Two-hop positions whose second page's value alone changes: the share of originally correct answers that
+    follow the new value (hard serving)."""
+    import torch
+
+    from elpis_unified.relational import fixtures14, memory_training as mt
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import r14_localize
+
+    g = torch.Generator().manual_seed(seed)
+    base = fixtures14.heldout('chain', seed, fixtures14.INTEGRATED_EVALUATION)
+    swapped = [r14_localize.substitute(ep, g) for ep in base]
+    right = followed = 0
+    for a, b in zip(base, swapped):
+        with torch.no_grad():
+            first, _ = mt._execute(tower, a, 'hard', (), None, __import__('elpis_unified').relational.forward.Routes(),
+                                   None, False)
+            second, _ = mt._execute(tower, b, 'hard', (), None,
+                                    __import__('elpis_unified').relational.forward.Routes(), None, False)
+            pick = lambda t: torch.gather(mt._logits(tower, t), 0, t.plan()[None, :, :, None].expand(  # noqa: E731
+                1, *a.x.shape, 256))[0].argmax(-1)
+            at = a.mask & (a.hops == 2) & (pick(first) == a.y)
+            right += int(at.sum())
+            followed += int((pick(second) == b.y)[at].sum())
+    return {'originally_correct': right, 'follow_rate': followed / right if right else None}
+
+
 def evaluate_run(tower, config: dict, spec, seed: int) -> dict:
-    from elpis_unified.relational import memory_training as mt
+    from elpis_unified.relational import fixtures14, memory_training as mt
     wanted = config.get('eval', {})
     if 'families' in wanted:
         return evaluate_families(tower, wanted, seed)
     rates = getattr(spec, 'random_rates', ()) or None
     entries = wanted.get('entries', ())
     soft = set(wanted.get('soft_entries', ()))
+    suite = fixtures14.INTEGRATED_EVALUATION if wanted.get('suite') == 'integrated' else fixtures14.EVALUATION
+    always = tuple(wanted.get('always', ()))
     out = {'held_out': {}}
     for name in entries:
-        out['held_out'].update(mt.evaluate(tower, (name,), seed, rates=rates, soft=name in soft))
+        out['held_out'].update(mt.evaluate(tower, (name,), seed, ablate=always, rates=rates, soft=name in soft,
+                                           evaluation=suite))
     ablations = {}
     chosen = [n for n in wanted.get('ablation_entries', ()) if n in entries]
     for intervention in wanted.get('ablations', ()):
         if intervention == 'memory' and tower.relational.config.memory is None:
             continue
-        report = mt.evaluate(tower, chosen, seed, ablate=(intervention,), rates=rates)
+        report = mt.evaluate(tower, chosen, seed, ablate=always + (intervention,), rates=rates, evaluation=suite)
         ablations[intervention] = {n: {'accuracy': report[n]['accuracy'],
                                        'kinds': report[n]['kinds']} for n in chosen}
     out['ablations'] = ablations
+    if wanted.get('substitution'):
+        out['substitution'] = substitution_following(tower, seed)
     return out
 
 
@@ -434,7 +466,82 @@ def first_page_top1(tower, episodes: list) -> float:
     return right / max(1, total)
 
 
-STUDIES = {'calibration': calibration_studies, 'selection': selection_studies, 'stimulation': stimulation_studies, 'hop2_calibration': hop2_calibration_studies, 'hop2': hop2_studies, 'memory': memory_studies, 'credit': credit_studies,
+INTEGRATED_ABLATIONS = ('memory', 'resident', 'ersa', 'apra')
+INTEGRATED_ABLATED = ('lookup', 'chain', 'chain_64', 'assoc4', 'register', 'register_lookup', 'delayed',
+                      'memory_mixed', 'register_chain', 'local', 'temporal', 'geometric')
+INTEGRATED_SOFT = ('lookup', 'chain', 'assoc4', 'register_lookup', 'delayed', 'memory_mixed', 'register_chain')
+
+
+def integrated_train(settings: dict, steps: int, **extra) -> dict:
+    from elpis_unified.relational import fixtures14
+    return {**memory_train(settings), 'families': list(fixtures14.INTEGRATED_MIX), 'steps': steps,
+            'curriculum_families': ['lookup', 'chain'], **extra}
+
+
+def integrated_eval(**extra) -> dict:
+    from elpis_unified.relational import fixtures14
+    return {'suite': 'integrated', 'entries': list(fixtures14.INTEGRATED_EVALUATION),
+            'ablations': list(INTEGRATED_ABLATIONS), 'ablation_entries': list(INTEGRATED_ABLATED),
+            'soft_entries': list(INTEGRATED_SOFT), 'substitution': True, **extra}
+
+
+def integrated_parts(settings: dict) -> tuple:
+    """(memory or None, relational extras, training extras) of the integrated principal from the qualifications."""
+    memory = {} if settings.get('qualified_memory', True) else None
+    successor = settings.get('qualified_second_hop')
+    relational, train = SECOND_HOP_ARMS[successor] if successor else ({}, {})
+    return memory, relational, train
+
+
+def integrated_arms(settings: dict, steps: int) -> dict:
+    memory, relational, train_extra = integrated_parts(settings)
+    base = integrated_train(settings, steps)
+    with_parts = {**base, **train_extra}
+    principal = lambda **m: {**relational_config(memory=None if memory is None else {**memory, **m}),  # noqa: E731
+                             **relational}
+    arms = {
+        'integ_r13_selected': (relational_config(publications=True), base),
+        'integ_indirect': (relational_config(extension={'relationships': ['orient.stimulate']}, publications=True),
+                           base),
+        'integ_explicit': (relational_config(memory={}), base),
+        'integ_integrated': (principal(), with_parts),
+        'integ_fixed_ops': (principal(controller='fixed'), with_parts),
+        'integ_random_ops': (principal(controller='random'), with_parts),
+        'integ_oracle_ops': (principal(controller='oracle'), with_parts),
+        'integ_no_access': (principal(read_access=False), {**with_parts, 'ablate': ['resident']}),
+    }
+    return arms
+
+
+def integrated_arm_eval(label: str) -> dict:
+    # the no-access control is also served without resident reads
+    return integrated_eval(always=['resident']) if label == 'integ_no_access' else integrated_eval()
+
+
+def integrated_calibration_studies(settings=None) -> list:
+    out = []
+    for steps in (4000, 6000):
+        relational, train = integrated_arms(settings, steps)['integ_integrated']
+        out.append(cfg(f'integrate_steps{steps}', CALIBRATION_SEED, relational, train, integrated_eval()))
+    return out
+
+
+def select_integrated(result: dict) -> int:
+    """The steps with the best seed-1 mean accuracy over the integrated entries."""
+    def score(run_):
+        held = run_['evaluation']['held_out']
+        return (sum(v['accuracy'] for v in held.values()) / len(held), -run_['training']['spec']['steps'])
+    return max((r for r in result['runs'] if not r.get('error')), key=score)['training']['spec']['steps']
+
+
+def integrated_studies(settings) -> list:
+    steps = settings['integrated_steps']
+    return [cfg(label, s, relational, train, integrated_arm_eval(label))
+            for label, (relational, train) in integrated_arms(settings, steps).items() for s in SEEDS]
+
+
+STUDIES = {'calibration': calibration_studies, 'integrated_calibration': integrated_calibration_studies,
+           'integrated': integrated_studies, 'selection': selection_studies, 'stimulation': stimulation_studies, 'hop2_calibration': hop2_calibration_studies, 'hop2': hop2_studies, 'memory': memory_studies, 'credit': credit_studies,
            'temporal': temporal_studies, 'frozen': frozen_studies}
 
 
@@ -468,6 +575,13 @@ def main(argv=None) -> int:
     settings = {}
     if any(s not in ('calibration', 'hop2_calibration', 'hop2', 'stimulation', 'selection') for s in studies):
         settings.update(select(json.loads((out / 'calibration.json').read_text()))['settings'])
+    if 'integrated_calibration' in studies or 'integrated' in studies:
+        qualified = out / 'integration_qualification.json'
+        if qualified.is_file():
+            settings.update(json.loads(qualified.read_text()))
+        if 'integrated' in studies:
+            settings['integrated_steps'] = select_integrated(json.loads((out / 'integrated_calibration.json')
+                                                                        .read_text()))
     if 'hop2' in studies:
         settings['second_hop'] = select_second_hop(json.loads((out / 'hop2_calibration.json').read_text()))
     queue, reports = [], {}

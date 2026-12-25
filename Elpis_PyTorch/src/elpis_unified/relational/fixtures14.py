@@ -324,8 +324,34 @@ def contextual(seed: int, rows: int = fx.ROWS, length: int = 48, *, queries: int
     return annotate(ep, ops)
 
 
+def chain(seed: int, rows: int = fx.ROWS, length: int = fx.LENGTH, **context) -> MemoryEpisode:
+    return annotate(fx.chain(seed, rows, length, **context))
+
+
+def register_chain(seed: int, rows: int = fx.ROWS, length: int = fx.LENGTH, **context) -> MemoryEpisode:
+    """R12's held-out composition: a pointer identity shown once, its final value asked later (never trained)."""
+    return annotate(fx.register_chain(seed, rows, length, **context))
+
+
+def temporal(seed: int, rows: int = fx.ROWS, length: int = fx.LENGTH) -> MemoryEpisode:
+    return annotate(fx.temporal(seed, rows, length))
+
+
+def geometric(seed: int, rows: int = fx.ROWS, length: int = fx.LENGTH) -> MemoryEpisode:
+    return annotate(fx.geometric(seed, rows, length))
+
+
+def operand_lookup(seed: int, rows: int = fx.ROWS, length: int = fx.LENGTH, **options) -> MemoryEpisode:
+    """R13 identity lookups (operand page schema), no memory operation."""
+    return annotate(fixtures13.operand_lookup(seed, rows, length, **options))
+
+
 FAMILIES = {f.__name__: f for f in (assoc, overwrite, erase, register, retain, register_lookup, delayed, local,
-                                    lookup, memory_mixed, contextual)}
+                                    lookup, memory_mixed, contextual, chain, register_chain, temporal, geometric,
+                                    operand_lookup)}
+# R14J: the integrated arms train retrieval composition and the temporal and geometric signals beside memory
+INTEGRATED_MIX = ('assoc', 'lookup', 'overwrite', 'local', 'erase', 'chain', 'register', 'retain', 'local', 'lookup',
+                  'register_lookup', 'delayed', 'assoc', 'chain', 'temporal', 'geometric')
 # the R13 training mix discovers retrieval and local prediction from about half of its steps; the memory mix keeps
 # lookup and local at comparable shares (first calibration: at one in ten each they stayed at chance, with or
 # without the controller)
@@ -342,6 +368,14 @@ EVALUATION = {**{f'assoc{n}': ('assoc', {'load': n}, 4) for n in (1, 2, 4, 8, 16
               'assoc_unseen': ('assoc', {'load': 4, 'unseen': True}, 4),
               'contextual': ('contextual', {}, 8), 'contextual_reversed': ('contextual', {'reversal': True}, 8),
               'contextual_shared': ('contextual', {'reversal': False}, 8)}
+# R14J: the integrated suite; the shared names keep their held-out seeds
+INTEGRATED_EVALUATION = {**EVALUATION, 'chain': ('chain', {}, 4), 'register_chain': ('register_chain', {}, 4),
+                         'temporal': ('temporal', {}, 4), 'geometric': ('geometric', {}, 4),
+                         'lookup_64': ('lookup', {'distractors': 48}, 4),
+                         'chain_64': ('chain', {'distractors': 48}, 4),
+                         'lookup_256': ('lookup', {'distractors': 240}, 2),
+                         'operand_unseen': ('operand_lookup', {'unseen': True, 'chain_share': 0.0}, 4),
+                         'operand_unseen_two_hop': ('operand_lookup', {'unseen': True, 'chain_share': 1.0}, 4)}
 
 
 def heldout(name: str, seed: int, evaluation: dict = EVALUATION) -> list:
