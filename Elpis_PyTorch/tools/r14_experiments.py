@@ -178,12 +178,13 @@ def evaluate_families(tower, wanted: dict, seed: int) -> dict:
     return out
 
 
-def substitution_following(tower, seed: int) -> dict:
+def substitution_following(tower, seed: int, rates=None) -> dict:
     """Two-hop positions whose second page's value alone changes: the share of originally correct answers that
-    follow the new value (hard serving)."""
+    follow the new value (hard serving). A random-operation control draws the same operations for both members of a
+    pair."""
     import torch
 
-    from elpis_unified.relational import fixtures14, memory_training as mt
+    from elpis_unified.relational import fixtures14, forward, memory_training as mt
     sys.path.insert(0, str(ROOT / 'tools'))
     import r14_localize
 
@@ -191,12 +192,11 @@ def substitution_following(tower, seed: int) -> dict:
     base = fixtures14.heldout('chain', seed, fixtures14.INTEGRATED_EVALUATION)
     swapped = [r14_localize.substitute(ep, g) for ep in base]
     right = followed = 0
-    for a, b in zip(base, swapped):
+    for k, (a, b) in enumerate(zip(base, swapped)):
         with torch.no_grad():
-            first, _ = mt._execute(tower, a, 'hard', (), None, __import__('elpis_unified').relational.forward.Routes(),
-                                   None, False)
-            second, _ = mt._execute(tower, b, 'hard', (), None,
-                                    __import__('elpis_unified').relational.forward.Routes(), None, False)
+            draws = (lambda: None) if rates is None else (lambda: torch.Generator().manual_seed(seed + 97 + k))
+            first, _ = mt._execute(tower, a, 'hard', (), rates, forward.Routes(), draws(), False)
+            second, _ = mt._execute(tower, b, 'hard', (), rates, forward.Routes(), draws(), False)
             pick = lambda t: torch.gather(mt._logits(tower, t), 0, t.plan()[None, :, :, None].expand(  # noqa: E731
                 1, *a.x.shape, 256))[0].argmax(-1)
             at = a.mask & (a.hops == 2) & (pick(first) == a.y)
@@ -232,7 +232,7 @@ def evaluate_run(tower, config: dict, spec, seed: int) -> dict:
                                        'kinds': report[n]['kinds']} for n in chosen}
     out['ablations'] = ablations
     if wanted.get('substitution'):
-        out['substitution'] = substitution_following(tower, seed)
+        out['substitution'] = substitution_following(tower, seed, rates)
     return out
 
 

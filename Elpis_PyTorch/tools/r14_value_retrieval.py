@@ -24,7 +24,7 @@ import relational_experiments as r12  # noqa: E402
 ENTRIES = ('lookup', 'chain', 'memory_mixed', 'register_lookup', 'delayed', 'local', 'lookup_64')
 
 
-def measure(tower, seed: int, entries, blocked: bool) -> dict:
+def measure(tower, seed: int, entries, blocked: bool, rates=None) -> dict:
     import torch
 
     from elpis_unified.relational import fixtures14, forward
@@ -49,7 +49,7 @@ def measure(tower, seed: int, entries, blocked: bool) -> dict:
             for ep in fixtures14.heldout(name, seed, fixtures14.INTEGRATED_EVALUATION):
                 with torch.no_grad():
                     trace, record = mf.run(tower, ep, routes=forward.Routes(), decisions='hard', mode='hard',
-                                           generator=torch.Generator().manual_seed(seed + 97))
+                                           rates=rates, generator=torch.Generator().manual_seed(seed + 97))
                     logits = tower_logits(tower, trace)
                 plan = trace.plan()
                 pick = torch.gather(logits, 0, plan[None, :, :, None].expand(1, *logits.shape[1:]))[0]
@@ -113,9 +113,10 @@ def main(argv=None) -> int:
             tower.relational.load_state_dict(torch.load(path, map_location='cpu', weights_only=True))
             tower.seal_inference()
             entries = args.entries.split(',')
+            rates = tuple(run.get('training', {}).get('spec', {}).get('random_rates') or ()) or None
             record = {'study': study, 'label': config['label'], 'seed': config['seed'],
-                      'weights_sha256': sha256_file(path), 'served': measure(tower, config['seed'], entries, False),
-                      'retrieved_source_blocked': measure(tower, config['seed'], entries, True)}
+                      'weights_sha256': sha256_file(path), 'served': measure(tower, config['seed'], entries, False, rates),
+                      'retrieved_source_blocked': measure(tower, config['seed'], entries, True, rates)}
             report['runs'][config['name']] = record
             summary = {n: (round(v['accuracy'], 3), round(v['value_retrievals_per_position'], 3),
                            round(v['hop_retrievals_per_position'], 3),
