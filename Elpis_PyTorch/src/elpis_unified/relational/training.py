@@ -79,6 +79,7 @@ class TrainSpec:
     credit_content_weight: float = 0.5
     content_weight: float = 0.5              # R14E 'content' successor: second-page value from the correction
     hop2_page_weight: float = 0.0            # R14E: the second query's page scores against the gold page
+    stimulus_commitment: str | None = None   # R14C: evidence stimulation weighting in training (see forward.run)
 
     def __post_init__(self):
         object.__setattr__(self, 'families', tuple(self.families))
@@ -92,6 +93,7 @@ class TrainSpec:
         need(0 <= self.explore_final <= self.explore < 1, 'exploration floor')
         need(0 < self.gate_temperature <= 1, 'gate temperature')
         need(self.stimulate_timing in ('learned', 'oracle', 'always'), 'stimulation timing')
+        need(self.stimulus_commitment in (None, 'soft', 'st', 'annealed'), 'stimulus commitment')
         need(self.credit in (None, 'counterfactual'), 'publication credit')
 
     def to_dict(self) -> dict:
@@ -354,7 +356,7 @@ class FrozenTrainer:
         if uses_evolution(self.tower, spec):
             trace = evolution.run(self.tower, ep, stimulate_timing=spec.stimulate_timing, **options)
         else:
-            trace = forward.run(self.tower, ep, **options)
+            trace = forward.run(self.tower, ep, stimulus_mode=spec.stimulus_commitment, **options)
         loss, metrics = self.objective(ep, trace, step, generator)
         need(torch.isfinite(loss), 'non-finite loss')
         loss.backward()

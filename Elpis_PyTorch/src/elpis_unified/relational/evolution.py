@@ -144,8 +144,10 @@ def _bernoulli(p: torch.Tensor, generator) -> torch.Tensor:
 
 def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str = 'soft', oracle_pages: bool = False,
         ablate=frozenset(), generator: torch.Generator | None = None, gate_temperature: float = 1.0,
-        stimulate_timing: str = 'learned', encoder: opn.OperandEncoder | None = None) -> Trace:
-    """Execute every plan of episode ``ep`` with the extension relationships of ``tower``."""
+        stimulate_timing: str = 'learned', encoder: opn.OperandEncoder | None = None, relax=frozenset()) -> Trace:
+    """Execute every plan of episode ``ep`` with the extension relationships of ``tower``. ``relax`` keeps
+    some decision parts relaxed under hard execution (R14C diagnosis of the soft-hard gap; never served):
+    'retrieval', 'retention', 'source', 'publication', 'copy', 'route'."""
     if decisions not in forward.DECISIONS:
         raise ValueError(f'decisions in {forward.DECISIONS}')
     unknown = [a for a in ablate if a not in forward.INTERVENTIONS and not a.startswith('relation:')]
@@ -173,7 +175,7 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
         keys, values, mask, pages = keys.roll(1, 0), values.roll(1, 0), mask.roll(1, 0), pages.roll(1, 0)
 
     def retrieve(u, hop, step=None, hard=None):
-        hard = decisions == 'hard' if hard is None else hard
+        hard = decisions == 'hard' and 'retrieval' not in relax if hard is None else hard
         if oracle_pages:
             gold = ep.gold[..., hop] if step is None else ep.gold[:, step:step + 1, hop]
             if gold.shape[1] != u.shape[1]:                      # several candidates per position
@@ -198,14 +200,19 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
         return u
 
     randomly = ext is not None and ext.random_selection
+    if set(relax) - {'retrieval', 'retention', 'source', 'publication', 'copy', 'route'}:
+        raise ValueError('unknown decision part')
 
-    def gate_value(logit, oracle=None):
+    def how(part):
+        return 'soft' if part in relax else decisions
+
+    def gate_value(logit, oracle=None, part=None):
         """A publication-like gate: oracle, or the learned relaxation / threshold / sample."""
         if oracle is not None:
             return oracle.to(tower.dtype)
         if randomly:
             return _bernoulli(torch.full_like(logit, routes.probabilities[2]), generator)
-        if decisions == 'soft':
+        if how(part) == 'soft':
             return torch.sigmoid(logit / gate_temperature)
         if decisions == 'hard':
             return (logit > 0).to(logit.dtype)
@@ -220,7 +227,7 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
     if ext is None and observes:
         if decisions not in ('soft', 'hard'):
             raise ValueError('stimulation is defined for soft and hard decisions')
-        h, geometry = forward._stimulated(tower, ep, retrieve, perturbed, decisions, enabled)
+        h, geometry, _ = forward._stimulated(tower, ep, retrieve, perturbed, decisions, enabled)
     elif stimulates or observes:
         h, geometry, stimulate_gates = _evolve(tower, ep, retrieve, perturbed, decisions, enabled, extended,
                                                gate_value, generator, stimulate_timing)
@@ -275,9 +282,9 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
         out = ext_emit('orient', 'orient.retain', h=h, window=window)['orient.retain.gate']
         keep_logits = out[..., 1:].masked_fill(~span_valid, float('-inf'))
         keep_logits = torch.where(span_valid.any(-1, keepdim=True), keep_logits, torch.zeros_like(keep_logits))
-        keep = _choose(keep_logits, decisions)
+        keep = _choose(keep_logits, how('retention'))
         oracle = ep.write_o if (routes.writes or routes.mode) == 'oracle' else None
-        g_ro = gate_value(out[..., 0], oracle) * span_valid.any(-1)
+        g_ro = gate_value(out[..., 0], oracle, 'retention') * span_valid.any(-1)
 
     # --------------------------------------------------------------- the retrieval decision (depends on h only)
     def decide(logit, oracle, fixed, chance):
@@ -287,7 +294,7 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
             return torch.full_like(logit, float(fixed))
         if routes.mode == 'random':
             return _bernoulli(torch.full_like(logit, chance), generator)
-        if decisions == 'soft':
+        if how('route') == 'soft':
             return torch.sigmoid(logit)
         if decisions == 'hard':
             return (logit > 0).to(logit.dtype)
@@ -342,7 +349,7 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
         # input-stream sources first: they decide what observe.retain may keep
         stream_valid = torch.cat((torch.ones(B, T, 1, dtype=torch.bool), span_valid), -1)
         stream = logits[..., :1 + n].masked_fill(~stream_valid, float('-inf'))
-        stream_pi = _choose(stream, decisions)
+        stream_pi = _choose(stream, how('source'))
         # the source choice depends on h alone (the register source is always available)
         all_logits = logits.masked_fill(~torch.cat((stream_valid, torch.ones(B, T, 1, dtype=torch.bool)), -1),
                                         float('-inf'))
@@ -350,7 +357,7 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
             pi1 = _control_choice(ext, all_logits, 0, generator)
             stream_pi = pi1[..., :1 + n] * (pi1[..., :1 + n].sum(-1, keepdim=True) > 0)
         else:
-            pi1 = _choose(all_logits, decisions)
+            pi1 = _choose(all_logits, how('source'))
         stream_codes = torch.cat((code_l[:, :, None], span_reads[0]), 2)
         stream_index = torch.cat((index_l[:, :, None], span_reads[1]), 2)
         stream_best = stream_pi.detach().argmax(-1)
@@ -373,7 +380,7 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
             observed_code = codes[torch.gather(values, 1, observed_index.clamp_min(0))]
             gate_logit = ext_emit('observe', 'observe.retain', code=observed_code, h=h)['observe.retain.gate'][..., 0]
             oracle = ep.write_e if (routes.writes or routes.mode) == 'oracle' else None
-            g_re = gate_value(gate_logit, oracle) * value_valid * early[0]     # only after a retrieval
+            g_re = gate_value(gate_logit, oracle, 'retention') * value_valid * early[0]     # only after a retrieval
             if pi1 is not None:             # a value reached through the register is not re-retained
                 g_re = g_re * (1 - pi1[..., -1])
         S = spans.shape[2]
@@ -447,7 +454,7 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
                                torch.ones(B, T, 1, dtype=torch.bool), span_valid), -1)
             masked2 = logits2.masked_fill(~valid, float('-inf'))
             pi2 = _control_choice(ext, masked2, 1, generator) if ext.fixed_sources or randomly \
-                else _choose(masked2, decisions)
+                else _choose(masked2, how('source'))
             code2 = torch.einsum('bts,btsd->btd', pi2, candidates)
             index2 = torch.gather(indices, 2, pi2.detach().argmax(-1)[..., None])[..., 0]
         else:
@@ -498,7 +505,7 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
             fixed = torch.zeros_like(logit)
             fixed[:, 0] = 1.0
             return fixed
-        if decisions == 'soft':
+        if how('publication') == 'soft':
             return torch.sigmoid(logit / gate_temperature)
         if decisions == 'hard':
             return (logit > 0).to(logit.dtype)
@@ -529,7 +536,7 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
     if extended('state.copy') and alpha is not None:
         direction = torch.einsum('btk,bkd->btd', alpha, opn.operand_embedding(tower, slots).to(h.dtype))
         out = ext_emit('orient', 'state.copy', h=h)['state.copy.gate'][..., 0]
-        copy_gate = gate_value(out)
+        copy_gate = gate_value(out, part='copy')
         copy_value = direction / (direction.pow(2).mean(-1, keepdim=True) + 1e-12).sqrt()
         copy_value = copy_value * (direction.pow(2).sum(-1, keepdim=True) > 0)
 

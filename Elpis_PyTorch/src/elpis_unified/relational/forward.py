@@ -100,9 +100,12 @@ def _bernoulli(p: torch.Tensor, generator) -> torch.Tensor:
 
 def run(tower, ep, *, routes: Routes = Routes(), decisions: str = 'soft', oracle_pages: bool = False,
         ablate=frozenset(), generator: torch.Generator | None = None, gate_temperature: float = 1.0,
-        orientation: tuple | None = None) -> Trace:
+        orientation: tuple | None = None, stimulus_mode: str | None = None) -> Trace:
     """Execute every plan of episode ``ep`` (see ``fixtures.Episode``) on ``tower``. ``orientation`` is a
-    precomputed ``(h, geometry)`` (R14 memory policies); None computes it here."""
+    precomputed ``(h, geometry)`` (R14 memory policies); None computes it here. ``stimulus_mode`` sets how the
+    evidence stimulation is weighted (R14C): None follows ``decisions`` (R13), 'soft' the route probability,
+    'hard' the served threshold, 'st' the threshold with a straight-through gradient, 'annealed' the
+    probability sharpened by ``gate_temperature``."""
     if decisions not in DECISIONS:
         raise ValueError(f'decisions in {DECISIONS}')
     unknown = [a for a in ablate if a not in INTERVENTIONS and not a.startswith('relation:')]
@@ -141,6 +144,8 @@ def run(tower, ep, *, routes: Routes = Routes(), decisions: str = 'soft', oracle
             code, index = torch.zeros_like(code), torch.full_like(index, -1)
         return code, index
 
+    stimulus_record = None
+
     def perturbed(u):
         if 'query_noise' in ablate:
             noise = torch.randn(u.shape, generator=generator, dtype=u.dtype, device=u.device)
@@ -153,7 +158,9 @@ def run(tower, ep, *, routes: Routes = Routes(), decisions: str = 'soft', oracle
     elif cfg.enabled('observe.stimulate') and 'relation:observe.stimulate' not in ablate:
         if decisions not in ('soft', 'hard'):
             raise ValueError('stimulation is defined for soft and hard decisions')
-        h, geometry = _stimulated(tower, ep, retrieve, perturbed, decisions, enabled)
+        h, geometry, executed = _stimulated(tower, ep, retrieve, perturbed, decisions, enabled, stimulus_mode,
+                                            gate_temperature)
+        stimulus_record = executed
     else:
         h, geometry = ops.orient(tower, ep.x, ep.signal)
     if 'ersa_recurrence' in ablate:
@@ -310,21 +317,28 @@ def run(tower, ep, *, routes: Routes = Routes(), decisions: str = 'soft', oracle
     z = torch.stack((z0, z1, z2))
     return Trace(z=z, messages=messages, p1=p1, p2=p2, write_o=g_orient, write_e=g_evidence,
                  logits={'route': route_logit, 'continue': continue_logit, 'write_o': go_logit, 'write_e': ge_logit,
-                         **extra_logits},
+                         **extra_logits, **({} if stimulus_record is None else {'stimulus_rms': stimulus_record})},
                  values=utility, index=torch.stack((index1, index2), -1), h=h)
 
 
-def _stimulated(tower, ep, retrieve, perturbed, decisions, enabled):
+def _stimulated(tower, ep, retrieve, perturbed, decisions, enabled, mode=None, temperature: float = 1.0):
     """Orientation where each step's input is stimulated by the previous step's retrieval: the
-    recurrence is unchanged and gradients pass through it (``observe.stimulate``)."""
+    recurrence is unchanged and gradients pass through it (``observe.stimulate``). Also returns the executed
+    stimulus RMS relative to the input embedding's, ``[B, T]``."""
     sub = tower.relational
     B, T = ep.x.shape
     state = tower.new_state(B)
     if ep.signal is not None:
         tower.condition(state, ep.signal)
     geometry = tower.geometry.addressed(state.cells[0]).flatten(1)
-    stimulus, outputs = None, []
+    stimulus, outputs, executed = None, [], []
+    embed = tower.core.backbone.embed.weight
+    cap = tower.relational.config.stimulus_cap
     for t in range(T):
+        with torch.no_grad():
+            z = embed[ep.x[:, t:t + 1]]
+            added = torch.zeros_like(z) if stimulus is None else ops.capped(stimulus[:, None, :], z, cap)
+            executed.append(added.pow(2).mean(-1).sqrt() / z.pow(2).mean(-1).sqrt().clamp_min(1e-12))
         h = ops.orient_step(tower, ep.x[:, t:t + 1], state, stimulus)
         outputs.append(h)
         here = h[:, None, :]
@@ -332,8 +346,17 @@ def _stimulated(tower, ep, retrieve, perturbed, decisions, enabled):
         u = perturbed(here + oriented['orient.query'] if enabled('orient.query') else here)
         code, _ = retrieve(u, 0, t)
         logit = oriented['orient.route'][..., 0]
-        weight = torch.sigmoid(logit) if decisions == 'soft' else (logit > 0).to(h.dtype)
+        chosen = mode or ('soft' if decisions == 'soft' else 'hard')
+        if chosen == 'soft':
+            weight = torch.sigmoid(logit)
+        elif chosen == 'annealed':
+            weight = torch.sigmoid(logit / temperature)
+        else:
+            weight = (logit > 0).to(h.dtype)
+            if chosen == 'st':
+                p = torch.sigmoid(logit)
+                weight = weight + (p - p.detach())
         if not enabled('orient.route'):
             weight = torch.zeros_like(weight)
         stimulus = (weight[..., None] * sub.emit('observe.stimulate', code=code, h=here))[:, 0]
-    return torch.stack(outputs, 1), geometry
+    return torch.stack(outputs, 1), geometry, torch.cat(executed, 1)

@@ -1,0 +1,422 @@
+{
+ "schema": "elpis-r14-stimulation/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "7c05b713edf7ee88c774ddba4a561a39e074873d",
+  "dirty": true
+ },
+ "weights": "R13 local runs (not published)",
+ "seeds": {
+  "40001": {
+   "conserved": {
+    "local": {
+     "accuracy": 0.19657258064516128,
+     "hops_per_position": 0.212890625,
+     "route_probability": 0.2566954791545868,
+     "executed_stimulus_rms_over_embedding": 0.208984375
+    },
+    "lookup": {
+     "accuracy": 0.16125150421179302,
+     "hops_per_position": 0.216796875,
+     "route_probability": 0.2666817009449005,
+     "executed_stimulus_rms_over_embedding": 0.2119140625
+    },
+    "chain": {
+     "accuracy": 0.13520097442143728,
+     "hops_per_position": 0.2412109375,
+     "route_probability": 0.28650763630867004,
+     "executed_stimulus_rms_over_embedding": 0.23046875
+    },
+    "register": {
+     "accuracy": 0.08333333333333333,
+     "hops_per_position": 0.279296875,
+     "route_probability": 0.30870530009269714,
+     "executed_stimulus_rms_over_embedding": 0.2705078125
+    },
+    "register_lookup": {
+     "accuracy": 0.020833333333333332,
+     "hops_per_position": 0.2109375,
+     "route_probability": 0.26529717445373535,
+     "executed_stimulus_rms_over_embedding": 0.205078125
+    },
+    "delayed": {
+     "accuracy": 0.078125,
+     "hops_per_position": 0.255859375,
+     "route_probability": 0.3009885251522064,
+     "executed_stimulus_rms_over_embedding": 0.2490234375
+    },
+    "mixed": {
+     "accuracy": 0.12017937219730941,
+     "hops_per_position": 0.24934895833333334,
+     "route_probability": 0.29291656613349915,
+     "executed_stimulus_rms_over_embedding": 0.2428385317325592
+    }
+   },
+   "continuous": {
+    "local": {
+     "accuracy": 1.0,
+     "hops_per_position": 0.01171875,
+     "route_probability": 0.015915386378765106,
+     "executed_stimulus_rms_over_embedding": 0.9686365127563477
+    },
+    "lookup": {
+     "accuracy": 0.7364620938628159,
+     "hops_per_position": 0.009765625,
+     "route_probability": 0.014401081949472427,
+     "executed_stimulus_rms_over_embedding": 0.9681611061096191
+    },
+    "chain": {
+     "accuracy": 0.7040194884287454,
+     "hops_per_position": 0.0087890625,
+     "route_probability": 0.01348095666617155,
+     "executed_stimulus_rms_over_embedding": 0.9677077531814575
+    },
+    "register": {
+     "accuracy": 0.7135416666666666,
+     "hops_per_position": 0.021484375,
+     "route_probability": 0.02657291293144226,
+     "executed_stimulus_rms_over_embedding": 0.9683070778846741
+    },
+    "register_lookup": {
+     "accuracy": 0.06770833333333333,
+     "hops_per_position": 0.0087890625,
+     "route_probability": 0.01704050600528717,
+     "executed_stimulus_rms_over_embedding": 0.9618030786514282
+    },
+    "delayed": {
+     "accuracy": 0.03125,
+     "hops_per_position": 0.00390625,
+     "route_probability": 0.010601302608847618,
+     "executed_stimulus_rms_over_embedding": 0.9611002802848816
+    },
+    "mixed": {
+     "accuracy": 0.5668161434977579,
+     "hops_per_position": 0.005208333333333333,
+     "route_probability": 0.010615130886435509,
+     "executed_stimulus_rms_over_embedding": 0.9783961772918701
+    }
+   },
+   "removed": {
+    "local": {
+     "accuracy": 0.9969758064516129,
+     "hops_per_position": 0.005859375,
+     "route_probability": 0.0029296933207660913,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "lookup": {
+     "accuracy": 0.9566787003610109,
+     "hops_per_position": 0.43359375,
+     "route_probability": 0.2322193682193756,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "chain": {
+     "accuracy": 0.8526187576126675,
+     "hops_per_position": 0.4833984375,
+     "route_probability": 0.254850834608078,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "register": {
+     "accuracy": 0.10416666666666667,
+     "hops_per_position": 0.435546875,
+     "route_probability": 0.2232452780008316,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "register_lookup": {
+     "accuracy": 0.06770833333333333,
+     "hops_per_position": 0.447265625,
+     "route_probability": 0.2331797033548355,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "delayed": {
+     "accuracy": 0.046875,
+     "hops_per_position": 0.3046875,
+     "route_probability": 0.15751685202121735,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "mixed": {
+     "accuracy": 0.7623318385650224,
+     "hops_per_position": 0.4296875,
+     "route_probability": 0.23119206726551056,
+     "executed_stimulus_rms_over_embedding": 0.0
+    }
+   }
+  },
+  "7": {
+   "conserved": {
+    "local": {
+     "accuracy": 0.22681451612903225,
+     "hops_per_position": 0.51171875,
+     "route_probability": 0.39301031827926636,
+     "executed_stimulus_rms_over_embedding": 0.3623046875
+    },
+    "lookup": {
+     "accuracy": 0.2702702702702703,
+     "hops_per_position": 0.7109375,
+     "route_probability": 0.492692768573761,
+     "executed_stimulus_rms_over_embedding": 0.46484375
+    },
+    "chain": {
+     "accuracy": 0.1935483870967742,
+     "hops_per_position": 0.6962890625,
+     "route_probability": 0.47854727506637573,
+     "executed_stimulus_rms_over_embedding": 0.451171875
+    },
+    "register": {
+     "accuracy": 0.07291666666666667,
+     "hops_per_position": 0.634765625,
+     "route_probability": 0.45796477794647217,
+     "executed_stimulus_rms_over_embedding": 0.4306640625
+    },
+    "register_lookup": {
+     "accuracy": 0.11979166666666667,
+     "hops_per_position": 0.646484375,
+     "route_probability": 0.47574740648269653,
+     "executed_stimulus_rms_over_embedding": 0.453125
+    },
+    "delayed": {
+     "accuracy": 0.0078125,
+     "hops_per_position": 0.5576171875,
+     "route_probability": 0.42756447196006775,
+     "executed_stimulus_rms_over_embedding": 0.400390625
+    },
+    "mixed": {
+     "accuracy": 0.1982142857142857,
+     "hops_per_position": 0.6595052083333334,
+     "route_probability": 0.47138670086860657,
+     "executed_stimulus_rms_over_embedding": 0.4388020932674408
+    }
+   },
+   "continuous": {
+    "local": {
+     "accuracy": 1.0,
+     "hops_per_position": 0.0,
+     "route_probability": 0.014309543184936047,
+     "executed_stimulus_rms_over_embedding": 0.96875
+    },
+    "lookup": {
+     "accuracy": 0.9778869778869779,
+     "hops_per_position": 0.4775390625,
+     "route_probability": 0.25447070598602295,
+     "executed_stimulus_rms_over_embedding": 0.96875
+    },
+    "chain": {
+     "accuracy": 0.826302729528536,
+     "hops_per_position": 0.4599609375,
+     "route_probability": 0.24343132972717285,
+     "executed_stimulus_rms_over_embedding": 0.96875
+    },
+    "register": {
+     "accuracy": 0.057291666666666664,
+     "hops_per_position": 0.033203125,
+     "route_probability": 0.032102856785058975,
+     "executed_stimulus_rms_over_embedding": 0.96875
+    },
+    "register_lookup": {
+     "accuracy": 0.15625,
+     "hops_per_position": 0.0546875,
+     "route_probability": 0.04338613525032997,
+     "executed_stimulus_rms_over_embedding": 0.96875
+    },
+    "delayed": {
+     "accuracy": 0.0703125,
+     "hops_per_position": 0.080078125,
+     "route_probability": 0.053592536598443985,
+     "executed_stimulus_rms_over_embedding": 0.96875
+    },
+    "mixed": {
+     "accuracy": 0.7705357142857143,
+     "hops_per_position": 0.3723958333333333,
+     "route_probability": 0.20589204132556915,
+     "executed_stimulus_rms_over_embedding": 0.9791666865348816
+    }
+   },
+   "removed": {
+    "local": {
+     "accuracy": 0.7368951612903226,
+     "hops_per_position": 0.00390625,
+     "route_probability": 0.0031417137943208218,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "lookup": {
+     "accuracy": 0.8071253071253072,
+     "hops_per_position": 0.3115234375,
+     "route_probability": 0.250842422246933,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "chain": {
+     "accuracy": 0.6997518610421837,
+     "hops_per_position": 0.388671875,
+     "route_probability": 0.2646782398223877,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "register": {
+     "accuracy": 0.13020833333333334,
+     "hops_per_position": 0.064453125,
+     "route_probability": 0.05557138845324516,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "register_lookup": {
+     "accuracy": 0.11458333333333333,
+     "hops_per_position": 0.1416015625,
+     "route_probability": 0.11278095096349716,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "delayed": {
+     "accuracy": 0.109375,
+     "hops_per_position": 0.125,
+     "route_probability": 0.10424293577671051,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "mixed": {
+     "accuracy": 0.6169642857142857,
+     "hops_per_position": 0.2649739583333333,
+     "route_probability": 0.21797579526901245,
+     "executed_stimulus_rms_over_embedding": 0.0
+    }
+   }
+  },
+  "123": {
+   "conserved": {
+    "local": {
+     "accuracy": 0.13407258064516128,
+     "hops_per_position": 0.15234375,
+     "route_probability": 0.19075113534927368,
+     "executed_stimulus_rms_over_embedding": 0.1474609375
+    },
+    "lookup": {
+     "accuracy": 0.11648079306071871,
+     "hops_per_position": 0.1611328125,
+     "route_probability": 0.1957198977470398,
+     "executed_stimulus_rms_over_embedding": 0.1591796875
+    },
+    "chain": {
+     "accuracy": 0.09645909645909646,
+     "hops_per_position": 0.1435546875,
+     "route_probability": 0.1822059154510498,
+     "executed_stimulus_rms_over_embedding": 0.140625
+    },
+    "register": {
+     "accuracy": 0.0625,
+     "hops_per_position": 0.212890625,
+     "route_probability": 0.24860751628875732,
+     "executed_stimulus_rms_over_embedding": 0.2041015625
+    },
+    "register_lookup": {
+     "accuracy": 0.026041666666666668,
+     "hops_per_position": 0.203125,
+     "route_probability": 0.23825211822986603,
+     "executed_stimulus_rms_over_embedding": 0.193359375
+    },
+    "delayed": {
+     "accuracy": 0.015625,
+     "hops_per_position": 0.1513671875,
+     "route_probability": 0.20615962147712708,
+     "executed_stimulus_rms_over_embedding": 0.14453125
+    },
+    "mixed": {
+     "accuracy": 0.07085201793721974,
+     "hops_per_position": 0.15690104166666666,
+     "route_probability": 0.19489160180091858,
+     "executed_stimulus_rms_over_embedding": 0.15234375
+    }
+   },
+   "continuous": {
+    "local": {
+     "accuracy": 1.0,
+     "hops_per_position": 0.01171875,
+     "route_probability": 0.015359882265329361,
+     "executed_stimulus_rms_over_embedding": 0.96875
+    },
+    "lookup": {
+     "accuracy": 0.6976456009913259,
+     "hops_per_position": 0.009765625,
+     "route_probability": 0.012954184785485268,
+     "executed_stimulus_rms_over_embedding": 0.9686194658279419
+    },
+    "chain": {
+     "accuracy": 0.7167277167277167,
+     "hops_per_position": 0.0048828125,
+     "route_probability": 0.009563691914081573,
+     "executed_stimulus_rms_over_embedding": 0.9683881998062134
+    },
+    "register": {
+     "accuracy": 1.0,
+     "hops_per_position": 0.0166015625,
+     "route_probability": 0.03542091324925423,
+     "executed_stimulus_rms_over_embedding": 0.9685618877410889
+    },
+    "register_lookup": {
+     "accuracy": 0.03125,
+     "hops_per_position": 0.01171875,
+     "route_probability": 0.014393997378647327,
+     "executed_stimulus_rms_over_embedding": 0.9680002927780151
+    },
+    "delayed": {
+     "accuracy": 0.0390625,
+     "hops_per_position": 0.0,
+     "route_probability": 0.006745604332536459,
+     "executed_stimulus_rms_over_embedding": 0.9682065844535828
+    },
+    "mixed": {
+     "accuracy": 0.568609865470852,
+     "hops_per_position": 0.00390625,
+     "route_probability": 0.010060765780508518,
+     "executed_stimulus_rms_over_embedding": 0.9790317416191101
+    }
+   },
+   "removed": {
+    "local": {
+     "accuracy": 0.9848790322580645,
+     "hops_per_position": 0.0078125,
+     "route_probability": 0.008690143935382366,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "lookup": {
+     "accuracy": 0.9628252788104089,
+     "hops_per_position": 0.2578125,
+     "route_probability": 0.2580040991306305,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "chain": {
+     "accuracy": 0.9768009768009768,
+     "hops_per_position": 0.359375,
+     "route_probability": 0.24217838048934937,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "register": {
+     "accuracy": 0.24479166666666666,
+     "hops_per_position": 0.1220703125,
+     "route_probability": 0.12104421854019165,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "register_lookup": {
+     "accuracy": 0.041666666666666664,
+     "hops_per_position": 0.158203125,
+     "route_probability": 0.15887807309627533,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "delayed": {
+     "accuracy": 0.0546875,
+     "hops_per_position": 0.1552734375,
+     "route_probability": 0.15637558698654175,
+     "executed_stimulus_rms_over_embedding": 0.0
+    },
+    "mixed": {
+     "accuracy": 0.747982062780269,
+     "hops_per_position": 0.251953125,
+     "route_probability": 0.25078853964805603,
+     "executed_stimulus_rms_over_embedding": 0.0
+    }
+   }
+  }
+ }
+}

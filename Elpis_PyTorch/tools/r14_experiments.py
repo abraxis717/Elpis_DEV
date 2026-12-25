@@ -41,6 +41,10 @@ CONTEXT_MIX = ('contextual', 'contextual', 'assoc', 'local', 'lookup')
 R13_EVAL = ('local', 'lookup', 'chain', 'register', 'register_lookup', 'delayed', 'temporal', 'geometric',
             'register_chain')                     # the R12/R13 held-out families
 R13_STEPS = 6000
+MEMORY_ONLY_FAMILIES = {'assoc', 'overwrite', 'erase', 'retain', 'contextual', 'memory_mixed'}
+# R13C's stimulation mix (tools/r13_experiments.MIX_STIM)
+MIX_STIM = ('lookup', 'local', 'chain', 'lookup', 'register', 'chain', 'lookup', 'register_lookup', 'register',
+            'delayed', 'temporal', 'geometric', 'mixed', 'mixed', 'mixed')
 SECOND_HOP_ARMS = {'hop2_message': ({'second_hop': 'message'}, {}),
                    'hop2_from_neutral': ({'second_hop': 'from_neutral'}, {}),
                    'hop2_content': ({'second_hop': 'content'}, {}),
@@ -95,8 +99,13 @@ def run(config: dict, cache: Path) -> dict:
     if 'routes' in train:
         train['routes'] = forward.Routes(**{**train['routes'], **(
             {'probabilities': tuple(train['routes']['probabilities'])} if 'probabilities' in train['routes'] else {})})
-    spec = mt.MemorySpec(seed=seed, **train)
-    trainer = mt.MemoryTrainer(tower, spec)
+    if tower.relational.config.memory is not None or set(train.get('families', ())) & MEMORY_ONLY_FAMILIES:
+        spec = mt.MemorySpec(seed=seed, **train)
+        trainer = mt.MemoryTrainer(tower, spec)
+    else:                                  # R13-style arms: R13's trainer and episodes, exactly
+        from elpis_unified.relational.training import FrozenTrainer, TrainSpec
+        spec = TrainSpec(seed=seed, **train)
+        trainer = FrozenTrainer(tower, spec)
     spec = trainer.spec
     out: dict = {'config': config, 'parameters': {'total': sum(p.numel() for p in tower.parameters())}}
     if config.get('load'):
@@ -127,6 +136,22 @@ def run(config: dict, cache: Path) -> dict:
     return out
 
 
+def stimulus_profile(tower, held: list) -> dict:
+    """Executed stimulus size (relative to the input embedding) and route probability under hard serving."""
+    import torch
+
+    from elpis_unified.relational import forward
+    sizes, routes = [], []
+    for ep in held:
+        with torch.no_grad():
+            trace = forward.run(tower, ep, decisions='hard')
+        routes.append(float(torch.sigmoid(trace.logits['route']).mean()))
+        if 'stimulus_rms' in trace.logits:
+            sizes.append(float(trace.logits['stimulus_rms'].mean()))
+    return {'route_probability': sum(routes) / len(routes),
+            'executed_stimulus_rms_over_embedding': sum(sizes) / len(sizes) if sizes else 0.0}
+
+
 def evaluate_families(tower, wanted: dict, seed: int) -> dict:
     """The R12/R13 held-out families with hard execution (and the relaxation beside it), per scored kind."""
     from elpis_unified.relational import fixtures13
@@ -141,6 +166,8 @@ def evaluate_families(tower, wanted: dict, seed: int) -> dict:
                                    'missing_hop_rate': report['missing_hop_rate'],
                                    'kinds': {k: {'accuracy': v['accuracy'], 'soft_accuracy': v['soft_accuracy'],
                                                  'n': v['n']} for k, v in report['kinds'].items()}}
+        if wanted.get('stimulus_profile'):
+            out.setdefault('stimulus', {})[family] = stimulus_profile(tower, held)
         for intervention in wanted.get('ablations', ()):
             ablated = evaluate(tower, held, ablate=(intervention,))
             out['ablations'].setdefault(intervention, {})[family] = {
@@ -153,7 +180,7 @@ def evaluate_run(tower, config: dict, spec, seed: int) -> dict:
     wanted = config.get('eval', {})
     if 'families' in wanted:
         return evaluate_families(tower, wanted, seed)
-    rates = spec.random_rates or None
+    rates = getattr(spec, 'random_rates', ()) or None
     entries = wanted.get('entries', ())
     soft = set(wanted.get('soft_entries', ()))
     out = {'held_out': {}}
@@ -283,7 +310,22 @@ def hop2_studies(settings) -> list:
     return [second_hop_config(chosen, s) for s in SEEDS]
 
 
-STUDIES = {'calibration': calibration_studies, 'hop2_calibration': hop2_calibration_studies, 'hop2': hop2_studies, 'memory': memory_studies, 'credit': credit_studies,
+def stimulation_studies(settings=None) -> list:
+    """R14C: R13's evidence stimulation arm trained with hard selection (straight-through) and with annealed
+    commitment; the conserved, continuous and removed arms are measured on the R13 weights (r14_commitment)."""
+    from elpis_unified.relational.config import RelationalConfig
+    relational = {**COMPACT, 'relationships': list(RelationalConfig().relationships) + ['observe.stimulate']}
+    out = []
+    for label, commitment in (('stim_hard_forward', 'st'), ('stim_annealed', 'annealed')):
+        train = {'steps': R13_STEPS, 'cost': HOP_COST, 'families': list(MIX_STIM),
+                 'stimulus_commitment': commitment}
+        evaluation = {'families': ['local', 'lookup', 'chain', 'register', 'register_lookup', 'delayed', 'mixed'],
+                      'stimulus_profile': True}
+        out += [cfg(label, s, relational, train, evaluation) for s in SEEDS]
+    return out
+
+
+STUDIES = {'calibration': calibration_studies, 'stimulation': stimulation_studies, 'hop2_calibration': hop2_calibration_studies, 'hop2': hop2_studies, 'memory': memory_studies, 'credit': credit_studies,
            'temporal': temporal_studies, 'frozen': frozen_studies}
 
 
@@ -315,7 +357,7 @@ def main(argv=None) -> int:
     head = git_head()
     studies = args.study.split(',')
     settings = {}
-    if any(s not in ('calibration', 'hop2_calibration', 'hop2') for s in studies):
+    if any(s not in ('calibration', 'hop2_calibration', 'hop2', 'stimulation') for s in studies):
         settings.update(select(json.loads((out / 'calibration.json').read_text()))['settings'])
     if 'hop2' in studies:
         settings['second_hop'] = select_second_hop(json.loads((out / 'hop2_calibration.json').read_text()))
