@@ -690,6 +690,32 @@ def holdouts() -> dict | None:
             'reproduced_and_frozen': all(r['reproduced'] and r['frozen_unchanged'] for r in data['runs'])}
 
 
+def resident_evidence(runs: Runs) -> dict | None:
+    """``tools/r13_no_evidence.py``: every resident read returns no page (not a gate). The ``harp`` ablation
+    zeroes only the retrieved code, so retention (value bytes read through the page index) survives it."""
+    data = load_json(RUNS / 'no_evidence.json')
+    if data is None:
+        return None
+    kinds = COMPOSE_KINDS + ('local', 'register', 'temporal')
+    evaluated, control = {}, {}
+    for r in data['runs']:
+        if 'error' in r:
+            continue
+        (control if r['kind'] == 'train' else evaluated.setdefault(r['arm'], {}))[r['seed']] = r
+    out = {arm: {k: {'intact': seeds_of(seeds, lambda r, k=k: r['intact'].get(k)),
+                     'removed': seeds_of(seeds, lambda r, k=k: r['removed'].get(k))} for k in kinds}
+           for arm, seeds in evaluated.items()}
+    learned = runs.seeds('compose_learned')
+    return {'arms': out,
+            'control_without_resident_evidence': {k: seeds_of(control, lambda r, k=k: r['held_out'].get(k))
+                                                  for k in kinds} if control else None,
+            'learned_composition_mean': mean_complete(macro(r, kinds=COMPOSE_KINDS) for r in learned.values()),
+            'control_composition_mean': mean_complete(None if any(r['held_out'].get(k) is None for k in COMPOSE_KINDS)
+                                                      else statistics.fmean(r['held_out'][k] for k in COMPOSE_KINDS)
+                                                      for r in control.values()) if control else None,
+            'errors': [r.get('name') for r in data['runs'] if 'error' in r]}
+
+
 def composition(runs: Runs, declared: dict) -> dict:
     spec = declared['G_compositional']['gates']
     arms = {}
@@ -735,7 +761,11 @@ def composition(runs: Runs, declared: dict) -> dict:
             'holdouts': 'gated: recall_chain (never trained) and unseen identities. Post hoc: register_chain (never '
                         'trained) and horizons twice the trained length. Not measured: chains longer than two hops, '
                         'unseen task mixtures, changed evidence order',
-            'holdouts_post_hoc': holdouts(), 'status': status(list(verdicts.values()))}
+            'holdouts_post_hoc': holdouts(), 'resident_evidence_post_hoc': resident_evidence(runs),
+            'ablation_note': 'the harp ablation zeroes the retrieved code only; retention reads value bytes through '
+                             'the page index, so the harp gate and the no-faculty control keep that access. See '
+                             'resident_evidence_post_hoc',
+            'status': status(list(verdicts.values()))}
 
 
 # ------------------------------------------------------------------ ablation reference
@@ -1081,6 +1111,19 @@ def results_markdown(out: dict, evolution: dict) -> str:
                   f"of {held['trained_length']}.",
                   table(['arm', *columns], [[name, *[seed_cells(arm.get(c)) for c in columns]]
                                             for name, arm in held['arms'].items()])]
+    removed = g.get('resident_evidence_post_hoc')
+    if removed:
+        columns = ('recall_lookup', 'update', 'operand2', 'recall_chain', 'local', 'register')
+        rows = [[f'{name}, {state}', *[seed_cells(arm[k][state]) for k in columns]]
+                for name, arm in removed['arms'].items() for state in ('intact', 'removed')]
+        control = removed.get('control_without_resident_evidence')
+        if control:
+            rows.append(['control retrained without resident evidence, APRA or recurrence',
+                         *[seed_cells(control[k]) for k in columns]])
+        parts += ["Post hoc, not a gate. The `harp` ablation zeroes only the retrieved code, so retention (value "
+                  "bytes read through the page index) survives it, and so does the study's no-faculty control. Here "
+                  "every resident read returns no page:",
+                  table(['arm', *columns], rows)]
     rows = [[title, name, *[seed_cells(arm['soft_minus_hard'].get(k)) for k in keys]]
             for title, section, keys in (('E', e, ('local', 'operand1', 'operand2')),
                                          ('G', g, ('local', 'recall_lookup', 'update')))
