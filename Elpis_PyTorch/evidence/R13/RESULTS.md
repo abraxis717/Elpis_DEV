@@ -176,6 +176,67 @@ ones.
   synthetic nonzero code it is learned (1.00) and removing geometry returns it to chance. The R12 geometry gap
   on random towers is signal availability. The synthetic code is not a pretrained asset.
 
+### Runtime (R13I)
+
+One drone at one thread, complete action (hypothesis and commitment), p50 / p99 in milliseconds:
+
+| path | eager (R12 execution) | traced | speedup | R12 published |
+|---|---|---|---|---|
+| core direct | 2.21 / 2.71 | 1.17 / 2.13 | 1.9x | 1.35 |
+| relational direct | 5.95 / 6.67 | 2.22 / 2.65 | 2.7x | 3.54 |
+| one hop | 9.40 / 10.61 | 3.74 / 4.44 | 2.5x | 5.59 |
+| two hops | 12.94 / 13.93 | 4.95 / 5.90 | 2.6x | 7.61 |
+| adaptive (trained policy) | 6.08 / 13.61 | 2.32 / 5.15 | 2.6x | |
+
+- The one- and two-hop 2x targets pass against the R12 path measured in the same run. Against R12's
+  published numbers the gain is only 1.5x: the unchanged eager core now runs 1.64x slower than R12
+  published, with no core code changed, so this host is slower than R12's run was.
+- The core targets (p50 .75 ms, p99 1 ms), the relational direct targets (1 ms, 1.5 ms) and the
+  sub-millisecond complete byte all fail.
+- The specialization is TorchScript tracing inside the per-item exact mode: the same operators without
+  the mode's Python dispatch, bit-identical. No C++ operator was added: the traced two-hop action still
+  makes about 3,300 operator calls with no dominant kernel. Packing faculty projections and static
+  execution descriptors (I1) were not implemented beyond R12's shared representation per faculty.
+- In the eager two-hop action the largest components are APRA refinement (2.2 ms), the recurrent step
+  (1.9 ms) and the faculty projections; the resident read is .37 ms per hop.
+- Internal events: transition 1.82 ms, reflection 1.63 ms (p50). Operand-lookup actions 3.56 ms p50,
+  8.49 ms p99. The bounded exact read takes .23 ms at 16 same-cue candidates and .34 ms at 1,024;
+  derived bytes per raw byte stay 4.5.
+- CUDA: blocked, no device. No GPU performance or parity is claimed.
+
+### Shared swarm (R13J)
+
+1,024 resident drones over one frozen tower and one relational substrate, 4 threads, the trained compact
+policy (adaptive workloads never use oracle routing; forced workloads fix hops through the route biases).
+
+| workload | peak actions/s | at active | p50 / p99 there (ms) |
+|---|---|---|---|
+| core only | 9,231 | 256 | 26 / 28 |
+| relational direct | 4,022 | 256 | 64 / 67 |
+| one hop | 1,598 | 256 | 159 / 163 |
+| two hops | 1,005 | 128 | 127 / 131 |
+| adaptive (trained policy) | 2,775 | 256 | 79 / 96 |
+| mixed trajectories | 1,421 | 256 | 136 / 189 |
+| internal evolution | 1,137 | 256 | 205 / 237 |
+| observations during evolution | 547 | 256 | 453 / 476 |
+| long, divergent contexts | 1,309 | 1024 | 651 / 887 |
+
+- Throughput saturates at 128 to 256 active drones for most workloads; more active drones add only
+  queueing. Completions over one second occur only that way, at 512 to 1,024 active (observations during
+  evolution: 1.85 s p50 at 1,024, about 2,000 requests pending); no single operation takes a second.
+- The adaptive policy peaks at 2,775 actions/s. R12's dense policy, which retrieved twice on every byte,
+  peaked at 1,563 (same VM image, not the same run).
+- One shared copy of 3.61 MB of parameters (3.65 MB with the internal-evolution extension), none per drone.
+  Each drone holds 18.4 KB of recurrent state and orientation, 272 B of register and operand, and 512 B of
+  pending transition; marginal idle RSS per resident drone is about 54 KB at 1,024 (77 KB with 512 appended
+  pages, which share identical segments).
+- Cancellation before execution, backpressure at 64 pending, and retirement with a pending request behave
+  as specified; after retiring all drones none remain. Process RSS does not return to its pre-admission
+  level; allocator retention is the likely reason but was not checked. Stale internal transitions are
+  dropped (`q13_evolution`).
+- Jain fairness is 0.87 or higher at every level. The long-context setup took 0.69 s per drone to append
+  its pages.
+
 ### A training and serving gap in `observe.stimulate`
 
 `observe.stimulate` weights its stimulus by the route probability while decisions are soft (training) and by
@@ -237,6 +298,13 @@ no-recurrence).
 | G compositional reasoning | causal_apra | FAIL |
 | G compositional reasoning | unseen_recall_lookup | PASS |
 | G compositional reasoning | unseen_update | PASS |
+| I runtime | core_direct_p50 | FAIL |
+| I runtime | core_direct_p99 | FAIL |
+| I runtime | relational_direct_p50 | FAIL |
+| I runtime | relational_direct_p99 | FAIL |
+| I runtime | one_hop_2x | PASS |
+| I runtime | two_hop_2x | PASS |
+| I runtime | complete_byte_below_1ms | FAIL |
 | F independent evolution (learned) | register_every_seed | FAIL |
 | F independent evolution (learned) | transition_causal | FAIL |
 
@@ -447,3 +515,40 @@ Input calibration: pretrained macro +0.140 (criterion at least +0.05); random ca
 
 | path | p50 | p99 | eager p50 | speedup | R12 reported |
 |---|---|---|---|---|---|
+| core_direct | 1174.8 | 2134.8 | 2211.6 | 1.88 | 1350 |
+| relational_direct | 2215.8 | 2649.3 | 5954.9 | 2.69 | 3540 |
+| one_hop | 3744.8 | 4435.5 | 9401.0 | 2.51 | 5590 |
+| two_hop | 4953.9 | 5901.6 | 12941.4 | 2.61 | 7610 |
+| adaptive | 2318.1 | 5153.4 | 6084.1 | 2.62 | - |
+
+## J: shared swarm
+
+| workload | active | actions/s | p50 us | p99 us | fairness | idle RSS/drone |
+|---|---|---|---|---|---|---|
+| core | 1 | 951.2 | 1002.5 | 1721.4 | 1.0 | 53664 |
+| core | 64 | 7098.8 | 8498.5 | 9731.9 | 0.9997 | 53664 |
+| core | 1024 | 7846.9 | 91801.2 | 180676.5 | 0.8952 | 53664 |
+| relational_direct | 1 | 432.8 | 2215.5 | 2836.6 | 1.0 | 53728 |
+| relational_direct | 64 | 3334.5 | 18352.1 | 22307.8 | 0.9999 | 53728 |
+| relational_direct | 1024 | 3686.3 | 235505.1 | 322133.4 | 0.9523 | 53728 |
+| one_hop | 1 | 248.9 | 3936.5 | 4897.6 | 1.0 | 53684 |
+| one_hop | 64 | 1401.0 | 44664.2 | 47752.0 | 1.0 | 53684 |
+| one_hop | 1024 | 1514.9 | 626093.8 | 743681.9 | 0.994 | 53684 |
+| two_hop | 1 | 202.0 | 4881.5 | 5477.8 | 1.0 | 53680 |
+| two_hop | 64 | 945.3 | 67017.4 | 69153.4 | 1.0 | 53680 |
+| two_hop | 1024 | 943.5 | 1031064.4 | 1129275.7 | 0.9851 | 53680 |
+| adaptive | 1 | 326.9 | 3015.4 | 3530.2 | 1.0 | 53692 |
+| adaptive | 64 | 1843.8 | 27082.1 | 37464.6 | 0.9986 | 53692 |
+| adaptive | 1024 | 2615.6 | 343775.8 | 440379.1 | 0.9703 | 53692 |
+| mixed | 1 | 459.3 | 2125.9 | 2707.2 | 1.0 | 53712 |
+| mixed | 64 | 1059.7 | 40927.8 | 67076.2 | 0.9125 | 53712 |
+| mixed | 1024 | 1098.0 | 591537.1 | 1043359.2 | 0.8964 | 53712 |
+| internal_evolution | 1 | 188.9 | 5153.7 | 6599.0 | 1.0 | 53696 |
+| internal_evolution | 64 | 560.9 | 95346.5 | 143587.4 | 0.9996 | 53696 |
+| internal_evolution | 1024 | 1038.0 | 904814.9 | 1117735.4 | 0.9924 | 53696 |
+| observation_during_evolution | 1 | 242.3 | 4061.4 | 4493.0 | 1.0 | 53748 |
+| observation_during_evolution | 64 | 493.6 | 123265.4 | 133956.4 | 0.9985 | 53748 |
+| observation_during_evolution | 1024 | 531.9 | 1850778.1 | 2064963.1 | 0.9986 | 53748 |
+| long_context | 1 | 69.4 | 5746.5 | 283648.9 | 1.0 | 76616 |
+| long_context | 64 | 892.8 | 55281.3 | 83414.2 | 0.9988 | 76616 |
+| long_context | 1024 | 1309.3 | 650534.8 | 886978.1 | 0.9602 | 76616 |

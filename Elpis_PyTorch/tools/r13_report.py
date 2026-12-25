@@ -883,8 +883,9 @@ def execution(_runs: Runs) -> dict:
                                         targets['complete_relational_stretch'], False)}
     return {'schema': 'elpis-r13-runtime-performance/1', 'environment': profile['environment'],
             'threads_1': one, 'threads_4': profile['latency'][1], 'measured': measured, 'gates': verdicts,
-            'note': 'speedups compare the traced kernels against the eager R12 execution path on this host; the R12 '
-                    'numbers were measured on a faster host and are listed for reference only',
+            'note': 'speedups compare the traced kernels with the eager R12 execution path measured in the same run. '
+                    'R12 published numbers (same VM image, earlier) are lower than those eager paths now, the '
+                    'unchanged core included, so they are listed for reference only',
             'status': status(list(verdicts.values()))}
 
 

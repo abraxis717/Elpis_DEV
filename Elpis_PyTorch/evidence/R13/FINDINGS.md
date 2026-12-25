@@ -172,6 +172,67 @@ ones.
   synthetic nonzero code it is learned (1.00) and removing geometry returns it to chance. The R12 geometry gap
   on random towers is signal availability. The synthetic code is not a pretrained asset.
 
+### Runtime (R13I)
+
+One drone at one thread, complete action (hypothesis and commitment), p50 / p99 in milliseconds:
+
+| path | eager (R12 execution) | traced | speedup | R12 published |
+|---|---|---|---|---|
+| core direct | 2.21 / 2.71 | 1.17 / 2.13 | 1.9x | 1.35 |
+| relational direct | 5.95 / 6.67 | 2.22 / 2.65 | 2.7x | 3.54 |
+| one hop | 9.40 / 10.61 | 3.74 / 4.44 | 2.5x | 5.59 |
+| two hops | 12.94 / 13.93 | 4.95 / 5.90 | 2.6x | 7.61 |
+| adaptive (trained policy) | 6.08 / 13.61 | 2.32 / 5.15 | 2.6x | |
+
+- The one- and two-hop 2x targets pass against the R12 path measured in the same run. Against R12's
+  published numbers the gain is only 1.5x: the unchanged eager core now runs 1.64x slower than R12
+  published, with no core code changed, so this host is slower than R12's run was.
+- The core targets (p50 .75 ms, p99 1 ms), the relational direct targets (1 ms, 1.5 ms) and the
+  sub-millisecond complete byte all fail.
+- The specialization is TorchScript tracing inside the per-item exact mode: the same operators without
+  the mode's Python dispatch, bit-identical. No C++ operator was added: the traced two-hop action still
+  makes about 3,300 operator calls with no dominant kernel. Packing faculty projections and static
+  execution descriptors (I1) were not implemented beyond R12's shared representation per faculty.
+- In the eager two-hop action the largest components are APRA refinement (2.2 ms), the recurrent step
+  (1.9 ms) and the faculty projections; the resident read is .37 ms per hop.
+- Internal events: transition 1.82 ms, reflection 1.63 ms (p50). Operand-lookup actions 3.56 ms p50,
+  8.49 ms p99. The bounded exact read takes .23 ms at 16 same-cue candidates and .34 ms at 1,024;
+  derived bytes per raw byte stay 4.5.
+- CUDA: blocked, no device. No GPU performance or parity is claimed.
+
+### Shared swarm (R13J)
+
+1,024 resident drones over one frozen tower and one relational substrate, 4 threads, the trained compact
+policy (adaptive workloads never use oracle routing; forced workloads fix hops through the route biases).
+
+| workload | peak actions/s | at active | p50 / p99 there (ms) |
+|---|---|---|---|
+| core only | 9,231 | 256 | 26 / 28 |
+| relational direct | 4,022 | 256 | 64 / 67 |
+| one hop | 1,598 | 256 | 159 / 163 |
+| two hops | 1,005 | 128 | 127 / 131 |
+| adaptive (trained policy) | 2,775 | 256 | 79 / 96 |
+| mixed trajectories | 1,421 | 256 | 136 / 189 |
+| internal evolution | 1,137 | 256 | 205 / 237 |
+| observations during evolution | 547 | 256 | 453 / 476 |
+| long, divergent contexts | 1,309 | 1024 | 651 / 887 |
+
+- Throughput saturates at 128 to 256 active drones for most workloads; more active drones add only
+  queueing. Completions over one second occur only that way, at 512 to 1,024 active (observations during
+  evolution: 1.85 s p50 at 1,024, about 2,000 requests pending); no single operation takes a second.
+- The adaptive policy peaks at 2,775 actions/s. R12's dense policy, which retrieved twice on every byte,
+  peaked at 1,563 (same VM image, not the same run).
+- One shared copy of 3.61 MB of parameters (3.65 MB with the internal-evolution extension), none per drone.
+  Each drone holds 18.4 KB of recurrent state and orientation, 272 B of register and operand, and 512 B of
+  pending transition; marginal idle RSS per resident drone is about 54 KB at 1,024 (77 KB with 512 appended
+  pages, which share identical segments).
+- Cancellation before execution, backpressure at 64 pending, and retirement with a pending request behave
+  as specified; after retiring all drones none remain. Process RSS does not return to its pre-admission
+  level; allocator retention is the likely reason but was not checked. Stale internal transitions are
+  dropped (`q13_evolution`).
+- Jain fairness is 0.87 or higher at every level. The long-context setup took 0.69 s per drone to append
+  its pages.
+
 ### A training and serving gap in `observe.stimulate`
 
 `observe.stimulate` weights its stimulus by the route probability while decisions are soft (training) and by

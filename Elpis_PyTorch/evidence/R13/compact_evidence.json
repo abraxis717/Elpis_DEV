@@ -1,6 +1,63 @@
 {
  "schema": "elpis-r13-compact-evidence/1",
- "bounded_read": null,
+ "bounded_read": [
+  {
+   "candidates": 16,
+   "read": {
+    "n": 200,
+    "p50_us": 227.9,
+    "p99_us": 373.8,
+    "mean_us": 245.9,
+    "max_us": 504.1
+   },
+   "allocated_bytes_per_read": 3064,
+   "resident_bytes": 2816,
+   "raw_bytes": 512,
+   "derived_bytes_per_raw_byte": 4.5
+  },
+  {
+   "candidates": 64,
+   "read": {
+    "n": 200,
+    "p50_us": 246.1,
+    "p99_us": 436.7,
+    "mean_us": 261.5,
+    "max_us": 649.1
+   },
+   "allocated_bytes_per_read": 9400,
+   "resident_bytes": 11264,
+   "raw_bytes": 2048,
+   "derived_bytes_per_raw_byte": 4.5
+  },
+  {
+   "candidates": 256,
+   "read": {
+    "n": 200,
+    "p50_us": 261.2,
+    "p99_us": 418.0,
+    "mean_us": 275.5,
+    "max_us": 548.6
+   },
+   "allocated_bytes_per_read": 34744,
+   "resident_bytes": 45056,
+   "raw_bytes": 8192,
+   "derived_bytes_per_raw_byte": 4.5
+  },
+  {
+   "candidates": 1024,
+   "read": {
+    "n": 200,
+    "p50_us": 337.8,
+    "p99_us": 480.2,
+    "mean_us": 352.4,
+    "max_us": 666.4
+   },
+   "allocated_bytes_per_read": 136120,
+   "resident_bytes": 180224,
+   "raw_bytes": 32768,
+   "derived_bytes_per_raw_byte": 4.5
+  }
+ ],
  "r12_compact_evidence": {
   "schema": "elpis-compact-evidence/1",
   "context": "1024 resident pages, two drones over one admission",
