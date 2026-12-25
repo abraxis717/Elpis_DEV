@@ -354,7 +354,9 @@ Measured status: `evidence/R14/RESULTS.md`.
 - **Verified operand identity** (`ExtensionConfig.verify_top_k`): the exact key bytes among the top ranked pages,
   for identities the order-blind page encoding cannot separate. The HARP page encoding is unchanged.
 - **Route commitment** (`TrainSpec.route_commitment`: `'st'`, `'annealed'`) and **stimulus commitment**
-  (`TrainSpec.stimulus_commitment`): training alternatives for the soft-to-hard gaps; serving is unchanged.
+  (`TrainSpec.stimulus_commitment`: `'soft'`, `'st'`, `'annealed'`, `'st_bounded'`): training alternatives for the
+  soft-to-hard gaps; serving is unchanged. Use `'st_bounded'` (the gate follows the stimulus cap) for hard
+  stimulation: the plain `'st'` gradient diverges (`evidence/R14/stimulation_gradients.json`).
 - **Bounded interface calibration** (`RelationalConfig.interface_calibration='bounded'`): a learned, bounded
   shift and scale of each faculty interface input, for pretrained frozen faculties (R14I).
 - **Retrieved values** (`MemoryConfig.value_retrieval`, `MemorySpec.price_value_retrieval`): the memory controller
