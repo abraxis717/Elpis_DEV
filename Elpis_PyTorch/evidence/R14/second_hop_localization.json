@@ -11,10 +11,10 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "9bcd080b195038649a06a13c8ee0faaa07717f9b",
-  "dirty": true
+  "commit": "7f799b58e632aa3c1f0b8103c5c3246170d8d80c",
+  "dirty": false
  },
- "note": "evaluation only; weights from the R13 runs (not published), identified by their digests",
+ "note": "evaluation only; weights from the R13 and R14 runs (not published), identified by their digests",
  "models": {
   "selected_compact": {
    "40001": {
@@ -467,6 +467,233 @@
      "original": 0.29310344827586204,
      "contradicting": 0.4367816091954023,
      "neither": 0.27011494252873564
+    }
+   }
+  },
+  "successor_content": {
+   "40001": {
+    "weights_sha256": "de8500d43d09d87faecbd142f703d0ba7175a0a5716debcabd7cf5c33553ac26",
+    "learned": {
+     "positions": 246,
+     "two_hop_accuracy": 0.642276406288147,
+     "plan2_used": 0.6341463327407837,
+     "plan2_accuracy": 0.9756097793579102,
+     "decode_of_refined_latent_without_integration": 0.028455285355448723,
+     "page1_top1": 0.9756097793579102,
+     "page2_top1": 0.9756097793579102,
+     "probe_answer_from": {
+      "evidence": 0.9756097793579102,
+      "correction": 0.9756097793579102,
+      "latent": 0.6178861856460571,
+      "message": 0.9756097793579102,
+      "final": 0.9756097793579102,
+      "first_correction_pointer": 0.9715447425842285
+     },
+     "correction_to_latent_norm": 0.12518654763698578,
+     "oracle_integration_accuracy": 1.0,
+     "substitution": {
+      "substituted_accuracy": 0.6382113695144653,
+      "follow_rate_of_originally_correct": 0.9746835231781006,
+      "correction_change": 1.2625784873962402,
+      "latent_change": 0.15854743123054504,
+      "message_change": 1.3759530782699585,
+      "distribution_kl": 0.08208548277616501,
+      "argmax_changed": 0.9878048896789551
+     }
+    },
+    "oracle": {
+     "positions": 246,
+     "two_hop_accuracy": 1.0,
+     "plan2_used": 1.0,
+     "plan2_accuracy": 1.0,
+     "decode_of_refined_latent_without_integration": 0.028455285355448723,
+     "page1_top1": 1.0,
+     "page2_top1": 1.0,
+     "probe_answer_from": {
+      "evidence": 1.0,
+      "correction": 1.0,
+      "latent": 0.6341463327407837,
+      "message": 1.0,
+      "final": 1.0,
+      "first_correction_pointer": 1.0
+     },
+     "correction_to_latent_norm": 0.1252322643995285,
+     "oracle_integration_accuracy": 1.0,
+     "substitution": {
+      "substituted_accuracy": 0.9959349632263184,
+      "follow_rate_of_originally_correct": 0.9959349632263184,
+      "correction_change": 1.278572916984558,
+      "latent_change": 0.16010886430740356,
+      "message_change": 1.3883706331253052,
+      "distribution_kl": 0.08415994048118591,
+      "argmax_changed": 1.0
+     }
+    },
+    "distractors_48": {
+     "learned": {
+      "two_hop_accuracy": 0.4841269850730896,
+      "page2_top1": 0.9365079402923584
+     },
+     "oracle": {
+      "two_hop_accuracy": 1.0,
+      "page2_top1": 1.0
+     }
+    },
+    "contradiction": {
+     "positions": 134,
+     "original": 0.22388059701492538,
+     "contradicting": 0.3582089552238806,
+     "neither": 0.417910447761194
+    }
+   },
+   "7": {
+    "weights_sha256": "c802220d0f92c6789fdd03f3b6ef23028d36bf998c6ed12478e42b90e554ac63",
+    "learned": {
+     "positions": 273,
+     "two_hop_accuracy": 0.8278388381004333,
+     "plan2_used": 0.8205128312110901,
+     "plan2_accuracy": 0.9523809552192688,
+     "decode_of_refined_latent_without_integration": 0.007326007355004549,
+     "page1_top1": 0.9560439586639404,
+     "page2_top1": 0.9523809552192688,
+     "probe_answer_from": {
+      "evidence": 0.9523809552192688,
+      "correction": 0.9523809552192688,
+      "latent": 0.6556776762008667,
+      "message": 0.9523809552192688,
+      "final": 0.9523809552192688,
+      "first_correction_pointer": 0.9560439586639404
+     },
+     "correction_to_latent_norm": 0.12497888505458832,
+     "oracle_integration_accuracy": 1.0,
+     "substitution": {
+      "substituted_accuracy": 0.8351648449897766,
+      "follow_rate_of_originally_correct": 1.0,
+      "correction_change": 1.2624646425247192,
+      "latent_change": 0.15863312780857086,
+      "message_change": 1.4022586345672607,
+      "distribution_kl": 0.08219186216592789,
+      "argmax_changed": 0.970695972442627
+     }
+    },
+    "oracle": {
+     "positions": 273,
+     "two_hop_accuracy": 1.0,
+     "plan2_used": 1.0,
+     "plan2_accuracy": 1.0,
+     "decode_of_refined_latent_without_integration": 0.007326007355004549,
+     "page1_top1": 1.0,
+     "page2_top1": 1.0,
+     "probe_answer_from": {
+      "evidence": 1.0,
+      "correction": 1.0,
+      "latent": 0.6813187003135681,
+      "message": 1.0,
+      "final": 1.0,
+      "first_correction_pointer": 1.0
+     },
+     "correction_to_latent_norm": 0.12494707107543945,
+     "oracle_integration_accuracy": 1.0,
+     "substitution": {
+      "substituted_accuracy": 1.0,
+      "follow_rate_of_originally_correct": 1.0,
+      "correction_change": 1.302743911743164,
+      "latent_change": 0.16277286410331726,
+      "message_change": 1.444199800491333,
+      "distribution_kl": 0.08576877415180206,
+      "argmax_changed": 1.0
+     }
+    },
+    "distractors_48": {
+     "learned": {
+      "two_hop_accuracy": 0.805084764957428,
+      "page2_top1": 0.9745762944221497
+     },
+     "oracle": {
+      "two_hop_accuracy": 1.0,
+      "page2_top1": 1.0
+     }
+    },
+    "contradiction": {
+     "positions": 138,
+     "original": 0.463768115942029,
+     "contradicting": 0.36231884057971014,
+     "neither": 0.17391304347826086
+    }
+   },
+   "123": {
+    "weights_sha256": "e6d3121596aba0e22da7af502a2f5056d039aab61bf67ef851d2118453631453",
+    "learned": {
+     "positions": 245,
+     "two_hop_accuracy": 0.7795918583869934,
+     "plan2_used": 0.7673469185829163,
+     "plan2_accuracy": 0.9755101799964905,
+     "decode_of_refined_latent_without_integration": 0.02857142873108387,
+     "page1_top1": 0.9755101799964905,
+     "page2_top1": 0.9755101799964905,
+     "probe_answer_from": {
+      "evidence": 0.9755101799964905,
+      "correction": 0.9755101799964905,
+      "latent": 0.5428571701049805,
+      "message": 0.9755101799964905,
+      "final": 0.9755101799964905,
+      "first_correction_pointer": 0.9755101799964905
+     },
+     "correction_to_latent_norm": 0.1252436637878418,
+     "oracle_integration_accuracy": 1.0,
+     "substitution": {
+      "substituted_accuracy": 0.7673469185829163,
+      "follow_rate_of_originally_correct": 0.9842932224273682,
+      "correction_change": 1.2816996574401855,
+      "latent_change": 0.1614261269569397,
+      "message_change": 1.3974961042404175,
+      "distribution_kl": 0.08508683741092682,
+      "argmax_changed": 0.9795918464660645
+     }
+    },
+    "oracle": {
+     "positions": 245,
+     "two_hop_accuracy": 1.0,
+     "plan2_used": 1.0,
+     "plan2_accuracy": 1.0,
+     "decode_of_refined_latent_without_integration": 0.02857142873108387,
+     "page1_top1": 1.0,
+     "page2_top1": 1.0,
+     "probe_answer_from": {
+      "evidence": 1.0,
+      "correction": 1.0,
+      "latent": 0.5714285969734192,
+      "message": 1.0,
+      "final": 1.0,
+      "first_correction_pointer": 1.0
+     },
+     "correction_to_latent_norm": 0.12524746358394623,
+     "oracle_integration_accuracy": 1.0,
+     "substitution": {
+      "substituted_accuracy": 1.0,
+      "follow_rate_of_originally_correct": 1.0,
+      "correction_change": 1.3079798221588135,
+      "latent_change": 0.16381804645061493,
+      "message_change": 1.4230185747146606,
+      "distribution_kl": 0.08786424994468689,
+      "argmax_changed": 1.0
+     }
+    },
+    "distractors_48": {
+     "learned": {
+      "two_hop_accuracy": 0.699999988079071,
+      "page2_top1": 0.8416666388511658
+     },
+     "oracle": {
+      "two_hop_accuracy": 1.0,
+      "page2_top1": 1.0
+     }
+    },
+    "contradiction": {
+     "positions": 130,
+     "original": 0.4846153846153846,
+     "contradicting": 0.26153846153846155,
+     "neither": 0.25384615384615383
     }
    }
   }
