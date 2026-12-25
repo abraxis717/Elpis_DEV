@@ -1,0 +1,82 @@
+{
+ "schema": "elpis-r14-architectural-disposition/1",
+ "programme": "ELPIS_EXPLICIT_MEMORY_CONTROL_R14",
+ "written": "by hand from the committed evidence; each number is in the named evidence file",
+ "status": "PARTIAL",
+ "production_qualified": false,
+ "selected": {
+  "configuration": "R13's selected configuration, unchanged: RelationalConfig(dense_hidden=64), no R14 option; TrainSpec(cost=0.05)",
+  "parameters": {"trainable": 250185, "frozen": 652972},
+  "reason": "no R14 successor meets the predeclared promotion rule",
+  "pending": "the retrieval-path assay arms are eligible under the same rule and have not finished"
+ },
+ "opt_in_successor_mechanisms": "explicit ERSA memory on a state partition (RelationalConfig.memory), temporal address composition, verified operand identity, second-hop successors, bounded interface calibration, bounded stimulation estimator: all opt-in; without them R12/R13 behaviour is unchanged bit for bit",
+ "questions": {
+  "1_is_indirect_stimulation_the_principal_memory_control_limitation": {
+   "answer": "For associative memory, yes; it is not the only limitation.",
+   "detail": "Direct operations learn associations at loads 1-16 (0.99-1.00) that R13 feedback stimulation does not (0.05-0.38 at load 4). The remaining limits are learning, not the operator: composed recall, selective erasure and, in the integrated arm, joint learning of operations and retrieval routing; with oracle operations all of these memory kinds are exact.",
+   "evidence": ["learned_memory_control.json", "integrated_relational_training.json"]
+  },
+  "2_can_the_existing_ersa_geometry_hold_multiple_useful_associations": {
+   "answer": "Yes.",
+   "detail": "Mechanically, exact addresses recall up to 29 (wide) and 116 (narrow) associations in the drone's own state; learned direct control reaches 0.99 at 16 and 0.98-1.00 over 128 bytes, beyond the trained retention horizons (4-48).",
+   "evidence": ["memory_capacity.json", "learned_memory_control.json"]
+  },
+  "3_does_direct_control_outperform_indirect_stimulation_under_matched_conditions": {
+   "answer": "On associations and retention, yes; on local and lookup prediction, no.",
+   "detail": "Load 4: 1.00 against 0.05-0.38; R13 latent evolution and feedback keep local and lookup prediction at 0.90-1.00, where the memory configurations reach 0.80-0.83 because they drop R13's publication register.",
+   "evidence": ["learned_memory_control.json", "learned_internal_evolution.json"]
+  },
+  "4_which_memory_authority_policy_is_justified": {
+   "answer": "Partition (byte columns 3..13, explicit columns 14..31).",
+   "detail": "Augment loses explicit content to byte writes (retention over 128 bytes 0.07 learned, 0.12 recall after 64 steps mechanically); override keeps it only by stopping the byte recurrence (local 0.44, lookup 0.28); partition keeps content exactly (256 steps) and prediction.",
+   "evidence": ["memory_authority_comparison.json", "learned_memory_control.json"]
+  },
+  "5_does_temporal_composition_improve_addressing": {
+   "answer": "Yes, on context-dependent identities.",
+   "detail": "Displaced and multiscale composition reach 1.00 on every seed; the current-byte address and the history control reach 0.75-0.78 (0.54-0.60 on identities sharing a byte). Displaced composition needs no extra per-drone state. Retention was not part of the task; geometry and TBCC conditioning never enter address construction and were not evaluated for it.",
+   "evidence": ["temporal_addressing.json", "temporal_state_budget.json"]
+  },
+  "6_can_internal_memory_operations_avoid_modifying_external_byte_convolution_history": {
+   "answer": "Yes.",
+   "detail": "Explicit operations and reads run no frozen block and change no byte position, convolution history or recent bytes; R13's latent transition runs the block once and advances the history. Learned byte-free evolution through the latent transition does not learn associations (load 4: 0.05-0.34).",
+   "evidence": ["INTERNAL_EVENT_SEMANTICS.json", "independent_memory_evolution.json", "learned_internal_evolution.json"]
+  },
+  "7_has_learned_memory_timing_improved": {
+   "answer": "Write and read timing with operation supervision, yes; held values and erasure, no.",
+   "detail": "Immediate operation supervision learns near-oracle timing (write and read recall 1.00, unnecessary at most 0.2% on mixed trajectories). The principal's credit combination writes unnecessarily on 28-41% of mixed positions, rarely erases and fails composed recall (register-then-lookup, delayed); delayed utility and counterfactual credit alone stay at chance.",
+   "evidence": ["memory_temporal_credit.json", "learned_memory_control.json"]
+  },
+  "8_has_second_hop_content_integration_improved": {
+   "answer": "No qualified improvement.",
+   "detail": "The selected content successor reaches two-hop 0.61, 0.83, 0.79 against R13's 0.79, 0.68, 0.90. Its second-page content is retrieved and integrated (0.95-0.98 when the hop is taken); it takes the second hop on only 63-82% of positions that need it.",
+   "evidence": ["hypothesis_integration.json", "second_hop_localization.json"]
+  },
+  "9_does_apra_causally_participate_in_the_claimed_reasoning_tasks": {
+   "answer": "Where retrieval hops run, yes; in the integrated principal, no.",
+   "detail": "In the second-hop successor, removing APRA drops two-hop from 0.61-0.83 to 0.03-0.10; in integrated arms that take hops it costs up to 0.28 on lookup and chain. The integrated principal takes no hops and is unaffected by APRA removal.",
+   "evidence": ["hypothesis_integration.json", "causal_utilization.json"]
+  },
+  "10_does_the_integrated_successor_outperform_r13_in_hard_serving": {
+   "answer": "No (retrieval-path arms pending).",
+   "detail": "The integrated principal adds associations, registers and mixed memory but fails one-hop retrieval (0.06-0.18), two-hop (0.05-0.07) and composed recall, so it cannot replace R13's selected configuration (one-hop 0.90, two-hop 0.79).",
+   "evidence": ["architectural_comparison.json", "integrated_relational_training.json"]
+  },
+  "11_what_remains_unqualified": {
+   "answer": "Listed with statuses in REMAINING_BLOCKERS.json.",
+   "detail": "CUDA and the RTX PRO 4000 Blackwell, accelerator training, historical weights, composed recall, selective erasure, integrated retrieval, second-hop successor, autonomous operand selection, hypothesis revision and internal evolution in integration, production use.",
+   "evidence": ["REMAINING_BLOCKERS.json"]
+  },
+  "12_is_any_architectural_expansion_justified_by_measured_capacity_limitations": {
+   "answer": "No.",
+   "detail": "Oracle operations are exact on every memory kind and the capacity of the existing geometry is not reached; the failures are in learning (held values, erasure, routing). The over-budget operand lookups improve unseen one-hop but not route retrieval. No expert bank, external memory or CGC integration is justified by these measurements.",
+   "evidence": ["learned_memory_control.json", "memory_capacity.json", "integrated_relational_training.json"]
+  }
+ },
+ "next_boundary": [
+  "joint learning of memory operations and retrieval routing, with a selection rule that scores retrieval on its own",
+  "temporal credit for held values and erasure without operation supervision",
+  "a learned decision to take the second hop",
+  "accelerator placement and measurement"
+ ]
+}
