@@ -466,6 +466,9 @@ def counterfactual(tower, record: Record, writes: torch.Tensor) -> torch.Tensor:
     chosen = selected(props, rows(record.keys), rows(record.values), rows(record.present))
     if config.policy == 'partition':
         reads, _ = recurrence(chosen, exact=False)
+    elif chosen['retain'] is None:
+        reads = _merged_replay(config, tuple(rows(t) if t is not None else None for t in record.signals), chosen,
+                               None if props.protect is None else props.protect.detach())
     else:
         query, key, value, retain, erase, write_b, _ = (rows(t) if t is not None else None for t in record.signals)
         state = tower.core.backbone.new_state(K * B).cells[0]                # protected columns take no part
@@ -494,6 +497,30 @@ def counterfactual(tower, record: Record, writes: torch.Tensor) -> torch.Tensor:
     if not config.read_access:
         estimate = torch.zeros_like(estimate)
     return estimate.reshape(K, B, T, -1)
+
+
+def _merged_replay(config: MemoryConfig, signals: tuple, chosen: dict, protect: torch.Tensor | None) -> torch.Tensor:
+    """The interleaved recurrence with every proposal known, as one chunked scan of ``2T`` steps (byte step, then
+    the explicit operation on the full columns): reads ``[B, T, 4, 32]``, to rounding equal to the loop."""
+    query, key, value, retain, erase, write, _ = signals
+    B, T = chosen['write'].shape
+    shield = torch.zeros(B, T, HEADS)                    # protect of position t-1 decides byte step t
+    if config.policy == 'override' and protect is not None:
+        shield[:, 1:] = protect[:, :-1]
+    r = retain + shield * (1 - retain)
+    w, e = write * (1 - shield), erase * (1 - shield)
+    pad = lambda x: torch.cat((x.new_zeros(*x.shape[:-1], PROTECTED), x), -1)      # noqa: E731
+    explicit_key = pad(_expand(chosen['write_key']))
+    explicit_query = pad(_expand(chosen['read_key']))
+    gates = lambda name: chosen[name][..., None].expand(B, T, HEADS)               # noqa: E731
+    merge = lambda a, b: torch.stack((a, b), 2).flatten(1, 2)                      # noqa: E731
+    queries = merge(torch.zeros_like(explicit_query), explicit_query)
+    keys = merge(key, explicit_key)
+    values = merge(value, chosen['value'].reshape(B, T, HEADS, VALUE))
+    state = key.new_zeros(B, HEADS, VALUE, key.shape[-1])
+    reads, _ = chunked_scan(state, queries, keys, values, merge(r, torch.ones_like(r)), merge(e, gates('erase')),
+                            merge(w, gates('write')))
+    return reads[:, 1::2]
 
 
 def plan_logits(tower, trace) -> torch.Tensor:
