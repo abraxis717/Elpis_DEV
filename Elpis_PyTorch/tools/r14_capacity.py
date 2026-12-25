@@ -111,7 +111,7 @@ def capacity(torch, tower, seed: int) -> dict:
             spectrum = torch.linalg.svdvals(state.reshape(4 * 32, E))
             rank = float((spectrum.sum() ** 2) / (spectrum ** 2).sum().clamp_min(1e-30))
             rows[load] = {
-                'within_capacity': distinct is None or load <= distinct,
+                'within_capacity': None if distinct is None else load <= distinct,   # dense: no hard bound
                 'recall_accuracy': float(correct.float().mean()),
                 'recall_exact': float(((reads - want).abs().flatten(1).amax(1) < 1e-6).float().mean()),
                 'relative_error': float(((reads - want).norm(dim=-1).sum() / want.norm(dim=-1).sum().clamp_min(1e-9))),
