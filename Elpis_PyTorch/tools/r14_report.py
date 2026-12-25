@@ -482,7 +482,11 @@ def failure_localization(evidence: Path) -> dict | None:
                         'learned_page2_top1': v[s]['learned']['page2_top1'],
                         'learned_plan2_used': v[s]['learned']['plan2_used'],
                         'oracle_pages_two_hop': v[s]['oracle']['two_hop_accuracy'],
-                        'oracle_value_decodable_from_latent': v[s]['oracle']['probe_answer_from']['latent']}
+                        'oracle_value_decodable_from_latent': v[s]['oracle']['probe_answer_from']['latent'],
+                        'oracle_integration_accuracy': v[s]['learned'].get('oracle_integration_accuracy'),
+                        'two_hop_among_48_distractors': v[s].get('distractors_48', {}).get('learned', {})
+                        .get('two_hop_accuracy'),
+                        'contradiction': v[s].get('contradiction')}
                     for s in seeds} for m, v in hop['models'].items()}
         out['findings'].append({'failure': 'second hop', 'evidence': 'second_hop_localization.json', 'measured': rows,
                                 'boundary': 'selected compact: the second query (learned accuracy follows page 2 '
