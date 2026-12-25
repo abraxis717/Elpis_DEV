@@ -112,8 +112,9 @@ def traces(emb: torch.Tensor, decays: tuple) -> list:
 
 
 def key_table(config: MemoryConfig, controller, x: torch.Tensor, emb: torch.Tensor,
-              h: torch.Tensor | None) -> torch.Tensor:
-    """``[B, T, 5, E]``: the key each source would give at each position (zero: no operand, no address)."""
+              h: torch.Tensor | None, history: list | None = None) -> torch.Tensor:
+    """``[B, T, 5, E]``: the key each source would give at each position (zero: no operand, no address).
+    ``history`` supplies the multiscale traces when ``x`` is a window of a longer stream."""
     B, T = x.shape
     E = config.width()
     keys = []
@@ -124,7 +125,8 @@ def key_table(config: MemoryConfig, controller, x: torch.Tensor, emb: torch.Tens
         for i in range(2):
             keys.append(F.one_hot(torch.full((B, T), i), E).to(emb.dtype))
     else:
-        history = traces(emb, config.traces) if config.temporal == 'multiscale' else None
+        if history is None and config.temporal == 'multiscale':
+            history = traces(emb, config.traces)
         for k in OFFSETS:
             operand = shift(emb, k)
             if config.temporal in ('present', 'subspaces'):

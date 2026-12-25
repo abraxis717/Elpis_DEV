@@ -158,6 +158,16 @@ class RelationalKernels:
         return extra
 
     @torch.no_grad()
+    def memory(self, items: list) -> list:
+        """The memory controller's outputs for each ``(h, current, previous)`` of ``[1, 1, 128]``."""
+        tensors = tuple(torch.cat([item[i] for item in items]) for i in range(3))
+        return _split(self._run('memory', self._memory, tensors), len(items))
+
+    def _memory(self, h, current, previous) -> dict:
+        sub = self.tower.relational
+        return sub.memory(sub.faculties['orient'], h, current, previous)
+
+    @torch.no_grad()
     def hop(self, items: list) -> list:
         """One refinement with a retrieved code, then the APRA and publication heads, per ``(h, code, base)``."""
         tensors = tuple(torch.cat([item[i] for item in items]) for i in range(3))
@@ -188,7 +198,8 @@ class RelationalKernels:
     @torch.no_grad()
     def act(self, items: list) -> list:
         """Messages, integration and Decode, per ``(z, guide, correct, geometry, publication, recalled)``
-        (with an extension also the retained operand's code, copy gate and copy direction)."""
+        (with an extension also the retained operand's code, copy gate and copy direction; with explicit memory
+        the read's message, copy gate and copy direction)."""
         tensors = tuple(torch.cat([item[i] for item in items]) for i in range(len(items[0])))
         logits = self._run('act', self._act, tensors)['logits']
         finite = torch.isfinite(logits).all(-1)
@@ -209,7 +220,9 @@ class RelationalKernels:
             message = sub.extension.emit(sub.faculties['state'], 'state.operand',
                                          {'r': recalled, 'operand': operand})['state.operand']
             messages = (*messages[:4], messages[4] + message)
+        if cfg.memory is not None:                        # the explicit read's message and copy
+            messages = (*messages[:4], messages[4] + operand)
         delta = ops.capped(sub.integrate(z, torch.cat(messages, -1)), z, cfg.integrate_cap)
-        if ext is not None and ext.enabled('state.copy'):
+        if cfg.memory is not None or ext is not None and ext.enabled('state.copy'):
             delta = delta + gate * z.pow(2).mean(-1, keepdim=True).sqrt() * direction
         return {'logits': tower.act(z + delta)}
