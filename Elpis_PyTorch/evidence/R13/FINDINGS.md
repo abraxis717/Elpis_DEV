@@ -196,8 +196,9 @@ One drone at one thread, complete action (hypothesis and commitment), p50 / p99 
 - In the eager two-hop action the largest components are APRA refinement (2.2 ms), the recurrent step
   (1.9 ms) and the faculty projections; the resident read is .37 ms per hop.
 - Internal events: transition 1.82 ms, reflection 1.63 ms (p50). Operand-lookup actions 3.56 ms p50,
-  8.49 ms p99. The bounded exact read takes .23 ms at 16 same-cue candidates and .34 ms at 1,024;
-  derived bytes per raw byte stay 4.5.
+  8.49 ms p99. The bounded exact read takes .23 ms at 16 same-cue candidates and .34 ms at 1,024 (the
+  read carrier holds 4.5 derived bytes per raw byte; the persistent context with address banks is R12's,
+  41.25 per appended byte, unchanged).
 - CUDA: blocked, no device. No GPU performance or parity is claimed.
 
 ### Shared swarm (R13J)

@@ -2,7 +2,7 @@
  "suite": "q5_geometry_temporal",
  "phase": "R5",
  "result": "PASS_WITH_BLOCKED_GATES",
- "utc": "2026-12-24T08:40:58+00:00",
+ "utc": "2026-12-25T03:01:06+00:00",
  "seed": 40001,
  "checks_total": 71,
  "checks_passed": 71,
@@ -12,7 +12,7 @@
   {
    "gate": "chronos_live_serving",
    "status": "BLOCKED",
-   "reason": "MissingAsset: missing external asset 'chronos.model' (Chronos3-tiny forecaster weights), sha256 cb2bcc4c3fdd82bf1a76c19f1265c2eea42eb0639f010239e5f35bd9417ed582.\nNeeded for: numerical_parity, full_qualification. Tried:\n  /home/user/elpis_dev/models/Chronos3/chronos-3-tiny/model.safetensors\n  /home/user/elpis_dev/Elpis_PyTorch/UCB/dependencies/models/Chronos3/chronos-3-tiny/model.safetensors\nSet ELPIS_ROOT to a directory holding 'models/Chronos3/chronos-3-tiny/model.safetensors'. Fresh initialization does not need it, but is not checkpoint parity."
+   "reason": "MissingAsset: missing external asset 'chronos.model' (Chronos3-tiny forecaster weights), sha256 cb2bcc4c3fdd82bf1a76c19f1265c2eea42eb0639f010239e5f35bd9417ed582.\nNeeded for: numerical_parity, full_qualification. Tried:\n  /home/user/elpis_worktrees/r13impl/models/Chronos3/chronos-3-tiny/model.safetensors\n  /home/user/elpis_worktrees/r13impl/Elpis_PyTorch/UCB/dependencies/models/Chronos3/chronos-3-tiny/model.safetensors\nSet ELPIS_ROOT to a directory holding 'models/Chronos3/chronos-3-tiny/model.safetensors'. Fresh initialization does not need it, but is not checkpoint parity."
   }
  ],
  "metrics": {
@@ -31,9 +31,9 @@
    "bound": 4.0
   },
   "nonblocking": {
-   "stalled_32_bytes_s": 0.1595,
-   "control_32_bytes_s": 0.1631,
-   "submit_8_samples_s": 0.000133
+   "stalled_32_bytes_s": 0.1506,
+   "control_32_bytes_s": 0.1405,
+   "submit_8_samples_s": 7.4e-05
   },
   "interventions": {
    "40001": {
@@ -181,7 +181,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "9511e298901f1cc3ab4dfbcbdcb1106add643fc9",
+  "commit": "4de9b373928a35c666b00e2fa4b2e6f91d440ea8",
   "dirty": false
  },
  "checks": [
@@ -411,7 +411,7 @@
    "ok": true,
    "check": "submitting samples never waits for the stalled lane",
    "detail": {
-    "seconds": 0.00013308799998412724
+    "seconds": 7.350000669248402e-05
    }
   },
   {

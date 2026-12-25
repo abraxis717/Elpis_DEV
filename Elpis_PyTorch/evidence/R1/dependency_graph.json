@@ -1,5 +1,5 @@
 {
- "modules": 129,
+ "modules": 135,
  "package_edges": {
   "elpis_unified": [
    "elpis_ooda",
@@ -44,6 +44,7 @@
   "random",
   "re",
   "resource",
+  "string",
   "threading",
   "time",
   "types",
@@ -141,14 +142,34 @@
    "elpis_unified.config"
   ],
   "elpis_unified.relational.accounting": [
+   "elpis_unified.relational.extension",
    "elpis_unified.relational.substrate"
   ],
+  "elpis_unified.relational.calibration": [
+   "elpis_unified.relational.faculties"
+  ],
   "elpis_unified.relational.config": [
+   "elpis_unified.relational.contracts",
+   "elpis_unified.relational.extension"
+  ],
+  "elpis_unified.relational.credit": [
+   "elpis_unified.relational.evolution"
+  ],
+  "elpis_unified.relational.evolution": [
+   "elpis_tower.components.ersa.kernel",
+   "elpis_unified.relational.faculties",
+   "elpis_unified.relational.forward",
+   "elpis_unified.relational.operands"
+  ],
+  "elpis_unified.relational.extension": [
    "elpis_unified.relational.contracts"
   ],
   "elpis_unified.relational.faculties": [
    "elpis_unified.config",
    "ooda_dev.apra"
+  ],
+  "elpis_unified.relational.fixtures13": [
+   "elpis_unified.relational.fixtures"
   ],
   "elpis_unified.relational.forward": [
    "elpis_unified.relational.faculties"
@@ -156,6 +177,10 @@
   "elpis_unified.relational.kernels": [
    "elpis_unified.relational.faculties",
    "elpis_unified.swarm.exact"
+  ],
+  "elpis_unified.relational.operands": [
+   "elpis_unified.relational.extension",
+   "elpis_unified.relational.faculties"
   ],
   "elpis_unified.relational.pretrain": [
    "elpis_unified.assays",
@@ -168,8 +193,10 @@
   "elpis_unified.relational.session": [
    "elpis_ooda.runtime",
    "elpis_unified.relational.contracts",
+   "elpis_unified.relational.evolution",
    "elpis_unified.relational.faculties",
    "elpis_unified.relational.kernels",
+   "elpis_unified.relational.operands",
    "elpis_unified.session"
   ],
   "elpis_unified.relational.substrate": [
@@ -185,7 +212,11 @@
   ],
   "elpis_unified.relational.training": [
    "elpis_unified.checkpoint",
+   "elpis_unified.relational.calibration",
+   "elpis_unified.relational.credit",
+   "elpis_unified.relational.evolution",
    "elpis_unified.relational.fixtures",
+   "elpis_unified.relational.fixtures13",
    "elpis_unified.relational.forward"
   ],
   "elpis_unified.session": [
@@ -449,6 +480,9 @@
    "elpis_ooda.checkpoint",
    "ooda_dev.checkpoint"
   ],
+  "elpis_unified.relational.kernels": [
+   "elpis_unified.relational.evolution"
+  ],
   "elpis_unified.state": [
    "elpis_unified.temporal"
   ],
@@ -460,6 +494,7 @@
    "elpis_unified.swarm.segmented_evidence"
   ],
   "elpis_unified.tower": [
+   "elpis_unified.relational.extension",
    "elpis_unified.relational.substrate"
   ],
   "elpis_unified.training": [
