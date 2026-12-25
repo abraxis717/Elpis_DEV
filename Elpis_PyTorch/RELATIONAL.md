@@ -355,6 +355,12 @@ Measured status: `evidence/R14/RESULTS.md`.
   for identities the order-blind page encoding cannot separate. The HARP page encoding is unchanged.
 - **Route commitment** (`TrainSpec.route_commitment`: `'st'`, `'annealed'`) and **stimulus commitment**
   (`TrainSpec.stimulus_commitment`): training alternatives for the soft-to-hard gaps; serving is unchanged.
+- **Bounded interface calibration** (`RelationalConfig.interface_calibration='bounded'`): a learned, bounded
+  shift and scale of each faculty interface input, for pretrained frozen faculties (R14I).
+- **Retrieved values** (`MemoryConfig.value_retrieval`, `MemorySpec.price_value_retrieval`): the memory controller
+  may write a retrieved page's value byte; the two options remove that source or price it like a route hop.
+- **Training stages** (`MemorySpec.stages`): a schedule of family mixes, from isolated operations to mixed
+  trajectories (training only; serving never follows a plan from it).
 
 ## R14 state and parameter ownership
 
