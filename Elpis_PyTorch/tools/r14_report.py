@@ -316,6 +316,102 @@ def second_hop(evidence: Path) -> dict | None:
     return out
 
 
+def control_contracts(evidence: Path) -> dict:
+    """The operation contract as implemented (constants read from the code), with the authority policies."""
+    sys.path[:0] = [str(ROOT / p) for p in ('src', 'Tower/src', 'OODA/src', 'OODA/Hermes/src', 'UCB/src')]
+    import dataclasses
+
+    from elpis_unified.relational import memory, memory_session
+    fields = {f.name: str(f.type) for f in dataclasses.fields(memory.MemoryOp)}
+    authority = load(evidence / 'memory_authority_comparison.json')
+    after = None
+    if authority:
+        after = {p: {d: round(sum(authority['seeds'][str(s)]['explicit_after_delay'][p][d]['recall_accuracy']
+                                  for s in SEEDS) / len(SEEDS), 4)
+                     for d in authority['seeds'][str(SEEDS[0])]['explicit_after_delay'][p]}
+                 for p in authority['seeds'][str(SEEDS[0])]['explicit_after_delay']}
+    return {'schema': 'elpis-r14-ersa-control-contracts/1',
+            'operator': "S' = retain*S - retain*erase*(S k)k^T + write*v k^T; read o = S' q (ERSA delta_step)",
+            'kinds': list(memory.KINDS), 'fields': fields,
+            'revisions': [f.name for f in dataclasses.fields(memory.MemoryRevisions)],
+            'validation': {'key_norm_tolerance': memory.NORM_TOLERANCE, 'value_norm_maximum': memory.VALUE_NORM_MAX,
+                           'coefficient_range': [0, 1], 'exact_keys': 'one-hot per participating head',
+                           'budget_per_position': memory_session.OPERATION_BUDGET},
+            'orientation_revision': {'proposers': list(memory_session.PROPOSERS),
+                                     'cap_of_orientation_rms': memory_session.ORIENTATION_CAP},
+            'atomicity': 'a refused or failed operation leaves the state bit-identical; reads return the input tensor',
+            'policies': {p: d for p, d in (('augment', 'byte step unchanged'), ('override', 'learned protect gate'),
+                                           ('partition', 'byte columns 3..13, explicit 14..31'))},
+            'recall_after_byte_steps': after}
+
+
+def operator_qualification(evidence: Path) -> dict | None:
+    receipt = load(evidence / 'q14_memory_contracts.json')
+    if receipt is None:
+        return None
+    return {'schema': 'elpis-r14-memory-operator-qualification/1', 'result': receipt['result'],
+            'checks': f"{receipt['checks_passed']}/{receipt['checks_total']}",
+            'environment': receipt['environment'], 'git': receipt['git'],
+            'cases': [{'ok': c['ok'], 'check': c['check']} for c in receipt['checks']],
+            'metrics': receipt['metrics']}
+
+
+def interference(evidence: Path, runs: dict) -> dict | None:
+    capacity = load(evidence / 'memory_capacity.json')
+    if capacity is None:
+        return None
+    out = {'schema': 'elpis-r14-memory-interference/1',
+           'stored_associations': {s: {k: {load: v['recall_accuracy'] for load, v in r.items()}
+                                       for k, r in capacity['seeds'][s]['capacity'].items()}
+                                   for s in capacity['seeds']},
+           'byte_updates': 'memory_authority_comparison.json (recall after t frozen byte steps per policy)',
+           'harp_retrieval_and_apra': {s: capacity['seeds'][s]['interference'] for s in capacity['seeds']}}
+    if runs:
+        out['learned_unnecessary_operations'] = {
+            arm: {e: values(runs, arm, lambda run, e=e: run['evaluation']['held_out'][e]['operations'])
+                  for e in ('local', 'lookup', 'memory_mixed')} for arm in ('mem_exact', 'mem_dense')
+            if values(runs, arm, held('local')) is not None}
+    return out
+
+
+def refined_feedback(evidence: Path) -> dict | None:
+    events = load(evidence / 'q14_events.json')
+    if events is None:
+        return None
+    cases = [c for c in events['checks'] if any(w in c['check'] for w in
+                                                 ('revision', 'proposal', 'APRA', 'contradict', 'propos'))]
+    return {'schema': 'elpis-r14-refined-feedback-qualification/1', 'result': events['result'],
+            'cases': [{'ok': c['ok'], 'check': c['check']} for c in cases], 'metrics': events['metrics'].get('feedback'),
+            'learned': 'no learned revision relationship was trained; the typed, validated path is qualified '
+                       'mechanically'}
+
+
+def retrieval(evidence: Path) -> tuple:
+    runs = study(evidence, 'selection')
+    if not runs:
+        return None, None, None
+    arms = ('selection_autonomous', 'selection_supervised', 'selection_curriculum')
+    selection, generalization, ordered = {}, {}, {}
+    for arm in arms:
+        if any((arm, s) not in runs for s in SEEDS):
+            continue
+        ops = [runs[(arm, s)]['evaluation']['operands'] for s in SEEDS]
+        selection[arm] = {v: [o[v].get('source_profile') for o in ops] for v in
+                          ('unseen', 'anagrams', 'two_hop', 'never_trained_bytes')}
+        generalization[arm] = {v: {reader: {'accuracy': rounded([o[v][reader]['accuracy'] for o in ops]),
+                                            'kinds': [o[v][reader]['kinds'] for o in ops],
+                                            'first_page_top1': rounded([o[v][reader]['first_page_top1'] for o in ops])}
+                                   for reader in ('ranked', 'verified')} for v in ops[0]}
+        ordered[arm] = {v: {reader: {'accuracy': rounded([o[v][reader]['accuracy'] for o in ops]),
+                                     'first_page_top1': rounded([o[v][reader]['first_page_top1'] for o in ops])}
+                            for reader in ('ranked', 'verified')} for v in ('anagrams',)}
+    return ({'schema': 'elpis-r14-operand-selection/1', 'profiles': selection},
+            {'schema': 'elpis-r14-retrieval-generalization/1', 'arms': generalization},
+            {'schema': 'elpis-r14-ordered-identity-qualification/1', 'arms': ordered,
+             'mechanism': 'exact key bytes among the top eight ranked pages (opt-in), ties in candidate order',
+             'conservation': 'HARP page encoding unchanged'})
+
+
 def reference_reproduction(evidence: Path) -> dict | None:
     """Fresh R13 reference runs (unchanged R13 code) against R13's recorded values."""
     fresh = evidence / 'runs'
@@ -365,6 +461,7 @@ def main(argv=None) -> int:
     capacity = load(evidence / 'memory_capacity.json')
     semantics, evolution = internal_events(evidence, memory)
     addressing, budget = temporal(temporal_runs)
+    selection, generalization, ordered = retrieval(evidence)
     files = {'learned_memory_control.json': learned_memory_control(evidence, memory),
              'memory_temporal_credit.json': temporal_credit(credit, memory),
              'PARAMETER_OWNERSHIP.json': parameter_ownership(memory, capacity),
@@ -373,7 +470,13 @@ def main(argv=None) -> int:
              'frozen_compatibility.json': frozen_compatibility(evidence, frozen, memory),
              'temporal_addressing.json': addressing, 'temporal_state_budget.json': budget,
              'hypothesis_integration.json': second_hop(evidence),
-             'reference_reproduction.json': reference_reproduction(evidence)}
+             'reference_reproduction.json': reference_reproduction(evidence),
+             'ERSA_CONTROL_CONTRACTS.json': control_contracts(evidence),
+             'memory_operator_qualification.json': operator_qualification(evidence),
+             'memory_interference.json': interference(evidence, memory),
+             'refined_feedback_qualification.json': refined_feedback(evidence),
+             'operand_selection.json': selection, 'retrieval_generalization.json': generalization,
+             'ordered_identity_qualification.json': ordered}
     sections = [{'name': 'mechanical', 'gates': mechanical_gates(evidence, every_run)}]
     if memory:
         sections.append({'name': 'learned memory', 'gates': files['learned_memory_control.json']['gates']})
