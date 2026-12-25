@@ -1082,6 +1082,14 @@ def results_markdown(evidence: Path) -> str:
                     f"{cell_.get('marginal_idle_rss_per_drone')} B; private state {cell_.get('private_state_bytes')})",
                     '', md_table(['resident', 'active', 'RSS MB', 'peak MB', 'actions/s', 'p50 us', 'p99 us',
                                   'fairness', 'max pending', 'useful concurrency'], rows), '']
+            if cell_.get('resident_levels'):
+                rows = [[r['resident'], r['active'], round(r['rss'] / 1e6), round(r['peak_rss'] / 1e6),
+                         r['aggregate_actions_per_second'], r['completion']['p50_us'], r['completion']['p99_us'],
+                         r['fairness_jain'], r['max_pending_requests'], r['marginal_idle_rss_per_drone']]
+                        for r in cell_['resident_levels']]
+                out += ['Resident and active populations equal:', '',
+                        md_table(['resident', 'active', 'RSS MB', 'peak MB', 'actions/s', 'p50 us', 'p99 us',
+                                  'fairness', 'max pending', 'idle RSS per drone B'], rows), '']
     retirement = read('retirement_memory.json')
     if retirement:
         rows = [[r['config']['model'], r['config']['malloc_arena_max'], r['config']['drones'], r['config']['cycles'],

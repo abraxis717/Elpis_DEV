@@ -74,6 +74,32 @@ def pending_operation_bytes(session) -> dict:
     return {'controller_request': 3 * 128 * 4, 'apply_call': key + 4 * 32 * 4 + 3 * 4 * 4, 'read_call': key}
 
 
+def sweep(torch, runtime, eps: list, resident: int) -> list:
+    """Resident and active populations equal at each level, the population grown in one process."""
+    ids, rows = [], []
+    gc.collect()
+    base = r13.memory()['rss']
+    for n in [a for a in LEVELS if a <= resident]:
+        ids += runtime.create_many([dict(pages=e.pages[0], prefix=e.x[0, :1].to(torch.uint8))
+                                    for e in eps[len(ids):n]])
+        gc.collect()
+        idle = r13.memory()['rss']
+        traffic = r13.Traffic(torch, runtime, ids, eps, 'adaptive')
+        r13.level(torch, runtime, traffic, n, 2)           # warm-up
+        row = r13.level(torch, runtime, traffic, n, max(4, min(32, 1024 // n)))
+        after = r13.memory()
+        row.update(resident=n, idle_rss=idle, rss=after['rss'], peak_rss=after['peak'],
+                   marginal_idle_rss_per_drone=round((idle - base) / n),
+                   marginal_active_peak_per_drone=round((after['peak'] - idle) / n))
+        rows.append(row)
+    for row in rows:
+        row['useful_concurrency'] = round(row['aggregate_actions_per_second']
+                                          / rows[0]['aggregate_actions_per_second'], 2)
+    for d in list(runtime.drones):
+        runtime.retire(d)
+    return rows
+
+
 def worker(cfg: dict) -> dict:
     import torch
     torch.set_num_threads(cfg['threads'])
@@ -84,6 +110,10 @@ def worker(cfg: dict) -> dict:
     tower = build(torch, model, workload, cfg.get('weights'))
     runtime = (MemorySwarmRuntime if model == 'memory' else RelationalSwarmRuntime)(tower)
     eps = r13.episodes(workload, resident)
+    if cfg.get('sweep'):
+        out['resident_levels'] = sweep(torch, runtime, eps, resident)
+        runtime.close()
+        return out
     gc.collect()
     out['memory_runtime'] = r13.memory()
     start = time.perf_counter()
@@ -106,6 +136,7 @@ def worker(cfg: dict) -> dict:
         row['resident'] = resident
         row['rss'] = r13.memory()['rss']
         row['peak_rss'] = r13.memory()['peak']
+        row['marginal_active_peak_per_drone'] = round((row['peak_rss'] - out['memory_idle']['rss']) / active)
         row['useful_concurrency'] = None
         out['levels'].append(row)
     one = out['levels'][0]['aggregate_actions_per_second']
@@ -158,6 +189,13 @@ def main(argv=None) -> int:
                               text=True, env=env, timeout=7200)
         cell = json.loads(proc.stdout.strip().splitlines()[-1]) if not proc.returncode else \
             {'config': cfg, 'error': (proc.stdout + proc.stderr)[-3000:]}
+        if 'error' not in cell:
+            swept = subprocess.run([sys.executable, '-B', __file__, '--worker', json.dumps({**cfg, 'sweep': True})],
+                                   capture_output=True, text=True, env=env, timeout=7200)
+            if swept.returncode:
+                cell['resident_error'] = (swept.stdout + swept.stderr)[-3000:]
+            else:
+                cell['resident_levels'] = json.loads(swept.stdout.strip().splitlines()[-1])['resident_levels']
         if cell.get('config', {}).get('weights'):
             cell['config']['weights'] = Path(cell['config']['weights']).name
         report['cells'].append(cell)
