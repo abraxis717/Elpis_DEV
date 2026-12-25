@@ -98,6 +98,15 @@ single calls, and swarm and single sessions agree bit for bit. Under exact addre
 keys directly (checked against the differentiable key table). The partitioned byte step has a traced graph under
 the inference plan (bit-identical to the eager step).
 
+## Devices
+
+The memory path creates its keys, masks, coefficients and random-controller draws on the device of its inputs;
+byte packets and the resident cue bytes stay on the host by contract. `qualification/suites/q14_device.py` is the
+hardware entry point: on the CPU it audits every tensor the relational code creates during serving, swarm serving
+and hard forward, and checks protected columns and batched against single operator calls; with CUDA it also checks
+placement, parity, controller decisions and latency against the CPU reference. Sampled (training) modes draw with
+host generators and have not been adapted to an accelerator. Nothing has run on a GPU.
+
 ## Limits
 
 - Exact addressing holds 16 byte-keyed associations plus two constant cells; larger loads need narrow cells or
