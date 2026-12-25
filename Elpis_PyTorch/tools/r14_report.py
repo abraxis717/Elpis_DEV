@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = (40001, 7, 123)
 MEMORY_ARMS = ('mem_reference', 'mem_indirect', 'mem_internal', 'mem_fixed', 'mem_oracle', 'mem_exact', 'mem_dense',
-               'mem_random', 'mem_noaccess', 'mem_augment', 'mem_override')
+               'mem_random', 'mem_noaccess', 'mem_augment', 'mem_override', 'mem_cost05')
 
 
 def load(path: Path):
@@ -615,15 +615,15 @@ def integrated_training(evidence: Path, runs: dict) -> dict | None:
         return None
     elpis()
     from elpis_unified.relational import fixtures14
-    calibration_runs = load(evidence / 'runs' / 'integrated_calibration.json')
+    candidates = [r for name in ('integrated_calibration', 'integrated_steps')
+                  for r in (load(evidence / 'runs' / f'{name}.json') or {'runs': []})['runs'] if not r.get('error')]
     report = load(evidence / 'runs' / 'integrated.json')
     arms = {a: table(runs, a, list(fixtures14.INTEGRATED_EVALUATION)) for a in INTEGRATED_ARMS}
     return {'schema': 'elpis-r14-integrated-relational-training/1', 'mix': list(fixtures14.INTEGRATED_MIX),
-            'calibration': None if calibration_runs is None else
-            {r['config']['name']: round(sum(v['accuracy'] for v in r['evaluation']['held_out'].values()) /
-                                        len(r['evaluation']['held_out']), 4)
-             for r in calibration_runs['runs'] if not r.get('error')},
-            'steps': report['settings'].get('integrated_steps'),
+            'calibration': {r['config']['name']: round(sum(v['accuracy'] for v in r['evaluation']['held_out']
+                                                           .values()) / len(r['evaluation']['held_out']), 4)
+                            for r in candidates},
+            'selected': {k: v for k, v in report['settings'].items() if k.startswith('integrated_')},
             'qualification': load(evidence / 'runs' / 'integration_qualification.json'),
             'arms': {k: v for k, v in arms.items() if v is not None},
             'kinds': {a: {e: {k: rounded(kind_values(runs, a, e, k)) for k in
@@ -808,7 +808,8 @@ def main(argv=None) -> int:
     every_run = {**memory, **credit, **frozen, **temporal_runs, **study(evidence, 'calibration'),
                  **study(evidence, 'integrated'), **study(evidence, 'hop2'), **study(evidence, 'stimulation'),
                  **study(evidence, 'selection'), **study(evidence, 'commitment'),
-                 **study(evidence, 'hop2_calibration'), **study(evidence, 'integrated_calibration')}
+                 **study(evidence, 'hop2_calibration'), **study(evidence, 'integrated_calibration'),
+                 **study(evidence, 'integrated_steps')}
     capacity = load(evidence / 'memory_capacity.json')
     integrated = study(evidence, 'integrated')
     semantics, evolution = internal_events(evidence, memory)

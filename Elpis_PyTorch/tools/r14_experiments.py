@@ -284,6 +284,7 @@ def memory_studies(settings: dict) -> list:
         'mem_noaccess': (learned(read_access=False), train),
         'mem_augment': (learned(policy='augment'), train),
         'mem_override': (learned(policy='override'), train),
+        'mem_cost05': (learned(), {**train, 'memory_cost': 0.05}),     # write discipline (amendment)
     }
     return [cfg(label, s, rc, t, memory_eval()) for label, (rc, t) in arms.items() for s in SEEDS]
 
@@ -597,9 +598,10 @@ def integrated_parts(settings: dict) -> tuple:
 def integrated_arms(settings: dict, steps: int) -> dict:
     memory, relational, train_extra = integrated_parts(settings)
     base = integrated_train(settings, steps)
-    with_parts = {**base, **train_extra}
-    principal = lambda **m: {**relational_config(memory=None if memory is None else {**memory, **m}),  # noqa: E731
-                             **relational}
+    with_parts = {**base, **train_extra, 'memory_cost': settings.get('integrated_memory_cost', 0.01)}
+    publications = settings.get('integrated_publications', False)
+    principal = lambda **m: {**relational_config(memory=None if memory is None else {**memory, **m},  # noqa: E731
+                                                 publications=publications), **relational}
     arms = {
         'integ_r13_selected': (relational_config(publications=True), base),
         'integ_indirect': (relational_config(extension={'relationships': ['orient.stimulate']}, publications=True),
@@ -632,20 +634,37 @@ def integrated_arm_eval(label: str) -> dict:
     return integrated_eval(always=['resident']) if label == 'integ_no_access' else integrated_eval()
 
 
+def integrated_candidate(settings, publications: bool, memory_cost: float, steps: int) -> dict:
+    relational, train = integrated_arms({**settings, 'integrated_publications': publications,
+                                         'integrated_memory_cost': memory_cost}, steps)['integ_integrated']
+    name = f"integrate_{'pub' if publications else 'nopub'}_cost{memory_cost:g}_steps{steps}"
+    return cfg(name, CALIBRATION_SEED, relational, train, integrated_eval())
+
+
 def integrated_calibration_studies(settings=None) -> list:
-    out = []
-    for steps in (4000, 6000):
-        relational, train = integrated_arms(settings, steps)['integ_integrated']
-        out.append(cfg(f'integrate_steps{steps}', CALIBRATION_SEED, relational, train, integrated_eval()))
-    return out
+    """Publications and operation price of the integrated principal on the calibration seed (amendment)."""
+    return [integrated_candidate(settings, publications, cost, 4000)
+            for publications in (False, True) for cost in (0.01, 0.05)]
 
 
-def select_integrated(result: dict) -> int:
-    """The steps with the best seed-1 mean accuracy over the integrated entries."""
+def integrated_steps_studies(settings) -> list:
+    return [integrated_candidate(settings, settings['integrated_publications'],
+                                 settings['integrated_memory_cost'], 6000)]
+
+
+def select_integrated(runs: list) -> dict:
+    """The seed-1 candidate with the best mean accuracy over the integrated entries (ties: fewer steps)."""
     def score(run_):
         held = run_['evaluation']['held_out']
-        return (sum(v['accuracy'] for v in held.values()) / len(held), -run_['training']['spec']['steps'])
-    return max((r for r in result['runs'] if not r.get('error')), key=score)['training']['spec']['steps']
+        return (round(sum(v['accuracy'] for v in held.values()) / len(held), 4),
+                -run_['training']['spec']['steps'])
+    done = [r for r in runs if not r.get('error')]
+    if not done:
+        raise KeyError('no integrated candidates yet')
+    best = max(done, key=score)
+    return {'integrated_publications': 'orient.publish' in best['config']['relational']['relationships'],
+            'integrated_memory_cost': best['config']['train'].get('memory_cost', 0.01),
+            'integrated_steps': best['training']['spec']['steps']}
 
 
 def integrated_studies(settings) -> list:
@@ -655,9 +674,11 @@ def integrated_studies(settings) -> list:
 
 
 # a study is built when the runs it depends on are complete
-DEPENDS = {'hop2': {'hop2_calibration': None}, 'integrated': {'integrated_calibration': None},
+DEPENDS = {'hop2': {'hop2_calibration': None}, 'integrated': {'integrated_steps': None},
+           'integrated_steps': {'integrated_calibration': None},
            'integrated_calibration': {'memory': 'mem_exact', 'hop2': None, 'selection': None}}
 STUDIES = {'calibration': calibration_studies, 'integrated_calibration': integrated_calibration_studies,
+           'integrated_steps': integrated_steps_studies,
            'integrated': integrated_studies, 'selection': selection_studies, 'stimulation': stimulation_studies, 'hop2_calibration': hop2_calibration_studies, 'hop2': hop2_studies, 'memory': memory_studies, 'credit': credit_studies,
            'temporal': temporal_studies, 'frozen': frozen_studies, 'commitment': commitment_studies}
 
@@ -708,16 +729,20 @@ def main(argv=None) -> int:
 
     def settings_for(name) -> dict:
         settings = {}
-        if name in ('memory', 'credit', 'temporal', 'frozen', 'integrated_calibration', 'integrated'):
+        integration = name in ('integrated_calibration', 'integrated_steps', 'integrated')
+        if integration or name in ('memory', 'credit', 'temporal', 'frozen'):
             settings.update(select(json.loads((out / 'calibration.json').read_text()))['settings'])
-        if name in ('integrated_calibration', 'integrated'):
+        if integration:
             sources = ('memory', 'hop2', 'hop2_calibration', 'selection')
             qualified = qualification({s: reports[s][1] if s in reports else
                                        json.loads((out / f'{s}.json').read_text()) for s in sources})
             (out / 'integration_qualification.json').write_text(json.dumps(qualified, indent=1) + '\n')
             settings.update(qualified)
+        if name == 'integrated_steps':
+            settings.update(select_integrated(reports['integrated_calibration'][1]['runs']))
         if name == 'integrated':
-            settings['integrated_steps'] = select_integrated(reports['integrated_calibration'][1])
+            settings.update(select_integrated(reports['integrated_calibration'][1]['runs']
+                                              + reports['integrated_steps'][1]['runs']))
         if name == 'hop2':
             settings['second_hop'] = reports['hop2_calibration'][1]['selected']
         return settings

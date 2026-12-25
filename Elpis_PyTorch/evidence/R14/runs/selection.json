@@ -1,0 +1,896 @@
+{
+ "runs": [
+  {
+   "config": {
+    "name": "selection_autonomous/random/seed40001",
+    "label": "selection_autonomous",
+    "seed": 40001,
+    "condition": "random",
+    "arm": "relational",
+    "relational": {
+     "dense_hidden": 64,
+     "relationships": [
+      "orient.route",
+      "orient.query",
+      "orient.guide",
+      "orient.publish",
+      "observe.evidence",
+      "observe.publish",
+      "decide.correct",
+      "decide.continue",
+      "decide.query",
+      "geometry.condition",
+      "temporal.condition",
+      "state.recall"
+     ],
+     "extension": {
+      "relationships": [
+       "orient.lookup",
+       "decide.lookup"
+      ],
+      "candidate_limit": 1024
+     }
+    },
+    "train": {
+     "steps": 6000,
+     "cost": 0.05,
+     "families": [
+      "operand_lookup",
+      "local"
+     ],
+     "curriculum": []
+    },
+    "eval": {
+     "operand_variants": true
+    },
+    "save": null,
+    "load": "r13_retrieval_operand-40001.pt"
+   },
+   "parameters": {
+    "total": 937670,
+    "relational": 284698,
+    "by_part": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 37893,
+      "active_per_relationship": 20672
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 50049,
+      "active_per_relationship": 28992
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 50049,
+      "active_per_relationship": 37312
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 49856,
+      "active_per_relationship": 41472
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 24896,
+      "active_per_relationship": 20672
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 16706,
+      "active_per_relationship": 12482
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 20736,
+      "active_per_relationship": 16512
+     },
+     "extension": {
+      "embeddings": 128,
+      "output_heads": 1105,
+      "interfaces": 33280,
+      "total": 34513
+     }
+    },
+    "trainable": 284698,
+    "active_per_route": {
+     "plan0": 149892,
+     "plan1": 241606,
+     "plan2": 241606
+    }
+   },
+   "training": {
+    "curve": [],
+    "seconds": 2.5,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.05,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "operand_lookup",
+      "local"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0,
+      "commitment": "soft",
+      "temperature": 1.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 40001,
+     "stimulate_timing": "learned",
+     "stimulate_cost": 0.0,
+     "calibration": [],
+     "credit": null,
+     "credit_samples": 4,
+     "credit_gate_weight": 1.0,
+     "credit_content_weight": 0.5,
+     "content_weight": 0.5,
+     "hop2_page_weight": 0.0,
+     "stimulus_commitment": null,
+     "route_commitment": null,
+     "span_supervision": 0.0,
+     "span_anneal": false
+    }
+   },
+   "frozen": {
+    "before": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "after": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 284698
+   },
+   "evaluation": {
+    "operands": {
+     "familiar": {
+      "ranked": {
+       "accuracy": 0.6518987341772152,
+       "kinds": {
+        "operand1": 0.9603960396039604,
+        "operand2": 0.10526315789473684
+       },
+       "first_page_top1": 0.9746835443037974
+      },
+      "verified": {
+       "accuracy": 0.6518987341772152,
+       "kinds": {
+        "operand1": 0.9603960396039604,
+        "operand2": 0.10526315789473684
+       },
+       "first_page_top1": 0.9746835443037974
+      }
+     },
+     "unseen": {
+      "ranked": {
+       "accuracy": 0.625,
+       "kinds": {
+        "operand1": 0.9587628865979382,
+        "operand2": 0.1111111111111111
+       },
+       "first_page_top1": 0.975
+      },
+      "verified": {
+       "accuracy": 0.625,
+       "kinds": {
+        "operand1": 0.9587628865979382,
+        "operand2": 0.1111111111111111
+       },
+       "first_page_top1": 0.975
+      },
+      "source_profile": {
+       "complete": 0.575,
+       "partial": 0.0,
+       "over_complete": 0.425,
+       "offset0": 0.0,
+       "learned": 0.0,
+       "register": 0.0
+      }
+     },
+     "prefix": {
+      "ranked": {
+       "accuracy": 0.54375,
+       "kinds": {
+        "operand1": 0.9759036144578314,
+        "operand2": 0.07792207792207792
+       },
+       "first_page_top1": 0.98125
+      },
+      "verified": {
+       "accuracy": 0.54375,
+       "kinds": {
+        "operand1": 0.9759036144578314,
+        "operand2": 0.07792207792207792
+       },
+       "first_page_top1": 0.98125
+      }
+     },
+     "anagrams": {
+      "ranked": {
+       "accuracy": 0.46875,
+       "kinds": {
+        "operand1": 0.6923076923076923,
+        "operand2": 0.05357142857142857
+       },
+       "first_page_top1": 0.7125
+      },
+      "verified": {
+       "accuracy": 0.625,
+       "kinds": {
+        "operand1": 0.9230769230769231,
+        "operand2": 0.07142857142857142
+       },
+       "first_page_top1": 0.94375
+      },
+      "source_profile": {
+       "complete": 0.6375,
+       "partial": 0.0,
+       "over_complete": 0.3625,
+       "offset0": 0.0,
+       "learned": 0.0,
+       "register": 0.0
+      }
+     },
+     "two_hop": {
+      "ranked": {
+       "accuracy": 0.050314465408805034,
+       "kinds": {
+        "operand2": 0.050314465408805034
+       },
+       "first_page_top1": 0.9685534591194969
+      },
+      "verified": {
+       "accuracy": 0.050314465408805034,
+       "kinds": {
+        "operand2": 0.050314465408805034
+       },
+       "first_page_top1": 0.9685534591194969
+      },
+      "source_profile": {
+       "complete": 0.5660377358490566,
+       "partial": 0.006289308176100629,
+       "over_complete": 0.4276729559748428,
+       "offset0": 0.0,
+       "learned": 0.0,
+       "register": 0.0
+      }
+     },
+     "never_trained_bytes": {
+      "ranked": {
+       "accuracy": 0.575,
+       "kinds": {
+        "operand1": 0.9479166666666666,
+        "operand2": 0.015625
+       },
+       "first_page_top1": 0.95625
+      },
+      "verified": {
+       "accuracy": 0.575,
+       "kinds": {
+        "operand1": 0.9479166666666666,
+        "operand2": 0.015625
+       },
+       "first_page_top1": 0.95625
+      },
+      "source_profile": {
+       "complete": 0.575,
+       "partial": 0.05,
+       "over_complete": 0.375,
+       "offset0": 0.0,
+       "learned": 0.0,
+       "register": 0.0
+      }
+     },
+     "candidates_32": {
+      "ranked": {
+       "accuracy": 0.56875,
+       "kinds": {
+        "operand1": 0.9565217391304348,
+        "operand2": 0.04411764705882353
+       },
+       "first_page_top1": 0.95
+      },
+      "verified": {
+       "accuracy": 0.56875,
+       "kinds": {
+        "operand1": 0.9565217391304348,
+        "operand2": 0.04411764705882353
+       },
+       "first_page_top1": 0.95
+      }
+     },
+     "candidates_64": {
+      "ranked": {
+       "accuracy": 0.5625,
+       "kinds": {
+        "operand1": 0.967032967032967,
+        "operand2": 0.028985507246376812
+       },
+       "first_page_top1": 0.9625
+      },
+      "verified": {
+       "accuracy": 0.5625,
+       "kinds": {
+        "operand1": 0.967032967032967,
+        "operand2": 0.028985507246376812
+       },
+       "first_page_top1": 0.9625
+      }
+     },
+     "candidates_96": {
+      "ranked": {
+       "accuracy": 0.5875,
+       "kinds": {
+        "operand1": 0.9354838709677419,
+        "operand2": 0.1044776119402985
+       },
+       "first_page_top1": 0.9375
+      },
+      "verified": {
+       "accuracy": 0.5875,
+       "kinds": {
+        "operand1": 0.9354838709677419,
+        "operand2": 0.1044776119402985
+       },
+       "first_page_top1": 0.9375
+      }
+     },
+     "candidates_272": {
+      "ranked": {
+       "accuracy": 0.5375,
+       "kinds": {
+        "operand1": 0.8367346938775511,
+        "operand2": 0.06451612903225806
+       },
+       "first_page_top1": 0.9
+      },
+      "verified": {
+       "accuracy": 0.5375,
+       "kinds": {
+        "operand1": 0.8367346938775511,
+        "operand2": 0.06451612903225806
+       },
+       "first_page_top1": 0.9
+      }
+     },
+     "candidates_1024": {
+      "ranked": {
+       "accuracy": 0.5125,
+       "kinds": {
+        "operand1": 0.7872340425531915,
+        "operand2": 0.12121212121212122
+       },
+       "first_page_top1": 0.8
+      },
+      "verified": {
+       "accuracy": 0.5125,
+       "kinds": {
+        "operand1": 0.7872340425531915,
+        "operand2": 0.12121212121212122
+       },
+       "first_page_top1": 0.8
+      }
+     }
+    }
+   },
+   "seconds": 68.6,
+   "commit": "c54b4bf4b255e2edc887d4e625047ace9e5d7a80"
+  },
+  {
+   "config": {
+    "name": "selection_autonomous/random/seed7",
+    "label": "selection_autonomous",
+    "seed": 7,
+    "condition": "random",
+    "arm": "relational",
+    "relational": {
+     "dense_hidden": 64,
+     "relationships": [
+      "orient.route",
+      "orient.query",
+      "orient.guide",
+      "orient.publish",
+      "observe.evidence",
+      "observe.publish",
+      "decide.correct",
+      "decide.continue",
+      "decide.query",
+      "geometry.condition",
+      "temporal.condition",
+      "state.recall"
+     ],
+     "extension": {
+      "relationships": [
+       "orient.lookup",
+       "decide.lookup"
+      ],
+      "candidate_limit": 1024
+     }
+    },
+    "train": {
+     "steps": 6000,
+     "cost": 0.05,
+     "families": [
+      "operand_lookup",
+      "local"
+     ],
+     "curriculum": []
+    },
+    "eval": {
+     "operand_variants": true
+    },
+    "save": null,
+    "load": "r13_retrieval_operand-7.pt"
+   },
+   "parameters": {
+    "total": 937670,
+    "relational": 284698,
+    "by_part": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 37893,
+      "active_per_relationship": 20672
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 50049,
+      "active_per_relationship": 28992
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 50049,
+      "active_per_relationship": 37312
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 49856,
+      "active_per_relationship": 41472
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 24896,
+      "active_per_relationship": 20672
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 16706,
+      "active_per_relationship": 12482
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 20736,
+      "active_per_relationship": 16512
+     },
+     "extension": {
+      "embeddings": 128,
+      "output_heads": 1105,
+      "interfaces": 33280,
+      "total": 34513
+     }
+    },
+    "trainable": 284698,
+    "active_per_route": {
+     "plan0": 149892,
+     "plan1": 241606,
+     "plan2": 241606
+    }
+   },
+   "training": {
+    "curve": [],
+    "seconds": 3.1,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.05,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "operand_lookup",
+      "local"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0,
+      "commitment": "soft",
+      "temperature": 1.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 7,
+     "stimulate_timing": "learned",
+     "stimulate_cost": 0.0,
+     "calibration": [],
+     "credit": null,
+     "credit_samples": 4,
+     "credit_gate_weight": 1.0,
+     "credit_content_weight": 0.5,
+     "content_weight": 0.5,
+     "hop2_page_weight": 0.0,
+     "stimulus_commitment": null,
+     "route_commitment": null,
+     "span_supervision": 0.0,
+     "span_anneal": false
+    }
+   },
+   "frozen": {
+    "before": "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+    "after": "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 284698
+   },
+   "evaluation": {
+    "operands": {
+     "familiar": {
+      "ranked": {
+       "accuracy": 0.9119496855345912,
+       "kinds": {
+        "operand1": 0.8969072164948454,
+        "operand2": 0.9354838709677419
+       },
+       "first_page_top1": 0.89937106918239
+      },
+      "verified": {
+       "accuracy": 0.9119496855345912,
+       "kinds": {
+        "operand1": 0.8969072164948454,
+        "operand2": 0.9354838709677419
+       },
+       "first_page_top1": 0.89937106918239
+      }
+     },
+     "unseen": {
+      "ranked": {
+       "accuracy": 0.9182389937106918,
+       "kinds": {
+        "operand1": 0.9047619047619048,
+        "operand2": 0.9444444444444444
+       },
+       "first_page_top1": 0.9245283018867925
+      },
+      "verified": {
+       "accuracy": 0.9182389937106918,
+       "kinds": {
+        "operand1": 0.9047619047619048,
+        "operand2": 0.9444444444444444
+       },
+       "first_page_top1": 0.9245283018867925
+      },
+      "source_profile": {
+       "complete": 0.10062893081761007,
+       "partial": 0.0,
+       "over_complete": 0.15723270440251572,
+       "offset0": 0.7421383647798742,
+       "learned": 0.0,
+       "register": 0.0
+      }
+     },
+     "prefix": {
+      "ranked": {
+       "accuracy": 0.84375,
+       "kinds": {
+        "operand1": 0.88,
+        "operand2": 0.7833333333333333
+       },
+       "first_page_top1": 0.8125
+      },
+      "verified": {
+       "accuracy": 0.84375,
+       "kinds": {
+        "operand1": 0.88,
+        "operand2": 0.7833333333333333
+       },
+       "first_page_top1": 0.8125
+      }
+     },
+     "anagrams": {
+      "ranked": {
+       "accuracy": 0.6792452830188679,
+       "kinds": {
+        "operand1": 0.7419354838709677,
+        "operand2": 0.5909090909090909
+       },
+       "first_page_top1": 0.7610062893081762
+      },
+      "verified": {
+       "accuracy": 0.8050314465408805,
+       "kinds": {
+        "operand1": 0.8172043010752689,
+        "operand2": 0.7878787878787878
+       },
+       "first_page_top1": 0.7169811320754716
+      },
+      "source_profile": {
+       "complete": 0.11949685534591195,
+       "partial": 0.006289308176100629,
+       "over_complete": 0.10062893081761007,
+       "offset0": 0.7735849056603774,
+       "learned": 0.0,
+       "register": 0.0
+      }
+     },
+     "two_hop": {
+      "ranked": {
+       "accuracy": 0.9625,
+       "kinds": {
+        "operand2": 0.9625
+       },
+       "first_page_top1": 0.95625
+      },
+      "verified": {
+       "accuracy": 0.9625,
+       "kinds": {
+        "operand2": 0.9625
+       },
+       "first_page_top1": 0.95625
+      },
+      "source_profile": {
+       "complete": 0.1375,
+       "partial": 0.0,
+       "over_complete": 0.125,
+       "offset0": 0.7375,
+       "learned": 0.0,
+       "register": 0.0
+      }
+     },
+     "never_trained_bytes": {
+      "ranked": {
+       "accuracy": 0.6792452830188679,
+       "kinds": {
+        "operand1": 0.7613636363636364,
+        "operand2": 0.5774647887323944
+       },
+       "first_page_top1": 0.8238993710691824
+      },
+      "verified": {
+       "accuracy": 0.6792452830188679,
+       "kinds": {
+        "operand1": 0.7613636363636364,
+        "operand2": 0.5774647887323944
+       },
+       "first_page_top1": 0.8238993710691824
+      },
+      "source_profile": {
+       "complete": 0.20754716981132076,
+       "partial": 0.012578616352201259,
+       "over_complete": 0.23270440251572327,
+       "offset0": 0.5408805031446541,
+       "learned": 0.006289308176100629,
+       "register": 0.0
+      }
+     },
+     "candidates_32": {
+      "ranked": {
+       "accuracy": 0.8417721518987342,
+       "kinds": {
+        "operand1": 0.8172043010752689,
+        "operand2": 0.8769230769230769
+       },
+       "first_page_top1": 0.7911392405063291
+      },
+      "verified": {
+       "accuracy": 0.8417721518987342,
+       "kinds": {
+        "operand1": 0.8172043010752689,
+        "operand2": 0.8769230769230769
+       },
+       "first_page_top1": 0.7911392405063291
+      }
+     },
+     "candidates_64": {
+      "ranked": {
+       "accuracy": 0.7735849056603774,
+       "kinds": {
+        "operand1": 0.7474747474747475,
+        "operand2": 0.8166666666666667
+       },
+       "first_page_top1": 0.779874213836478
+      },
+      "verified": {
+       "accuracy": 0.7735849056603774,
+       "kinds": {
+        "operand1": 0.7474747474747475,
+        "operand2": 0.8166666666666667
+       },
+       "first_page_top1": 0.779874213836478
+      }
+     },
+     "candidates_96": {
+      "ranked": {
+       "accuracy": 0.7358490566037735,
+       "kinds": {
+        "operand1": 0.8,
+        "operand2": 0.6621621621621622
+       },
+       "first_page_top1": 0.6918238993710691
+      },
+      "verified": {
+       "accuracy": 0.7358490566037735,
+       "kinds": {
+        "operand1": 0.8,
+        "operand2": 0.6621621621621622
+       },
+       "first_page_top1": 0.6918238993710691
+      }
+     },
+     "candidates_272": {
+      "ranked": {
+       "accuracy": 0.775,
+       "kinds": {
+        "operand1": 0.8775510204081632,
+        "operand2": 0.6129032258064516
+       },
+       "first_page_top1": 0.6375
+      },
+      "verified": {
+       "accuracy": 0.775,
+       "kinds": {
+        "operand1": 0.8775510204081632,
+        "operand2": 0.6129032258064516
+       },
+       "first_page_top1": 0.6375
+      }
+     },
+     "candidates_1024": {
+      "ranked": {
+       "accuracy": 0.5375,
+       "kinds": {
+        "operand1": 0.625,
+        "operand2": 0.40625
+       },
+       "first_page_top1": 0.3625
+      },
+      "verified": {
+       "accuracy": 0.5375,
+       "kinds": {
+        "operand1": 0.625,
+        "operand2": 0.40625
+       },
+       "first_page_top1": 0.3625
+      }
+     }
+    }
+   },
+   "seconds": 77.5,
+   "commit": "c54b4bf4b255e2edc887d4e625047ace9e5d7a80"
+  }
+ ],
+ "study": "selection",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "settings": {},
+ "git": {
+  "commit": "c54b4bf4b255e2edc887d4e625047ace9e5d7a80",
+  "dirty": false
+ }
+}
