@@ -281,7 +281,7 @@ def temporal_studies(settings: dict) -> list:
 def frozen_studies(settings: dict) -> list:
     """R14I: the principal on synthetically pretrained faculties, with and without fixed input calibration."""
     train = memory_train(settings)
-    calibrated = {**train, 'calibration': ['h', 'd', 'z']}
+    calibrated = {**train, 'calibration': ['h', 'z']}
     out = []
     for label, t in (('frozen_pretrained', train), ('frozen_calibrated', calibrated)):
         out += [cfg(label, s, relational_config(memory={}), t, memory_eval(), condition='pretrained') for s in SEEDS]
