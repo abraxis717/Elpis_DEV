@@ -3,8 +3,10 @@
 One frozen tower and one controller serve every drone; each drone's explicit memory is a column slice of its
 own ERSA state, with its own revisions. A commit advances the byte in the shared batched ERSA step, then the
 controller is evaluated for the ready drones together (``relational-memory``, exact arithmetic) and each drone
-executes its own operations. Admission and observation run through the drone's session, byte by byte where
-the policy shares columns. The override policy commits serially (its protect gate belongs to one drone).
+validates and commits its own operations. Admission and observation run through the drone's session, byte by byte where
+the policy shares columns. The operator calls of ready drones run in batches (``relational-memory_apply`` and
+``relational-memory_read``), whatever byte or stage each drone is at. The override policy commits serially
+(its protect gate belongs to one drone).
 """
 from __future__ import annotations
 
@@ -69,11 +71,13 @@ class MemoryDroneSession(MemoryControl, RelationalDroneSession):
         return (self._h[:, None], current,
                 torch.zeros_like(current) if previous is None else embed[previous][None, None])
 
-    def memory_after(self, byte: int, out: dict) -> None:
-        """This drone's operations for the committed byte, with the controller outputs computed in a batch."""
+    def memory_after(self, byte: int, out: dict):
+        """This drone's operations for the committed byte, with the controller outputs computed in a batch: a
+        generator of operator calls whose results the runtime sends back. The staged state is published when it
+        finishes, and discarded if it fails."""
         state = self._clone()
         with self._memory_boundary(committed=1):
-            self._memory_position(state, self._h[:, None], byte, out)
+            yield from self._memory_steps(state, self._h[:, None], byte, out)
         self._s = state
 
 
@@ -95,12 +99,25 @@ class MemorySwarmRuntime(RelationalSwarmRuntime):
             return
         yield from super()._commit(drone, ticket, byte)
         out = yield from self._forward_memory(s.memory_request(byte))
-        s.memory_after(byte, out)
+        yield from self._operations(s.memory_after(byte, out))
 
     def _forward_memory(self, request):
         from ..swarm.runtime import Op
         out = yield Op(('relational-memory',), request)
         return out
+
+    def _operations(self, steps):
+        from ..swarm.runtime import Op
+        result = None
+        while True:
+            try:
+                name, args = steps.send(result)
+            except StopIteration:
+                return
+            try:
+                result = yield Op((f'relational-memory_{name}',), args)
+            except Exception as exc:
+                steps.throw(exc)                       # the drone's staged operations are discarded
 
     def _observe_external(self, drone, data, resident):
         yield from ()

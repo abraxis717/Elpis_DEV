@@ -146,14 +146,16 @@ def components(torch, ep, memory_weights, count: int) -> dict:
     patch(session, '_value', 'value_construction')
     patch(session, '_read_inputs', 'read_out')
     patch(ms, 'validate', 'validation')
-    original_execute = ms.execute
+    original_operator = ms.operator
 
-    def execute(cells, op, config):
+    def operator(name, args):
         began = time.perf_counter()
-        out = original_execute(cells, op, config)
-        times.setdefault(f'operation_{op.kind}', []).append(time.perf_counter() - began)
+        out = original_operator(name, args)
+        times.setdefault(f'operator_{name}', []).append(time.perf_counter() - began)
         return out
-    ms.execute = execute
+    ms.operator = operator
+    patch(ms, 'prepare', 'operation_prepare')
+    patch(ms, 'finish', 'operation_commit')
     patch(tower.core.backbone, 'encode', 'byte_step_block') if hasattr(tower.core.backbone, 'encode') else None
     patch(session.core.backbone, 'encode', 'byte_boundary')
     patch(ops, 'refine', 'apra_refinement')
@@ -165,7 +167,7 @@ def components(torch, ep, memory_weights, count: int) -> dict:
     try:
         actions(torch, session, 'memory', ep.x, count)
     finally:
-        ms.execute = original_execute
+        ms.operator = original_operator
         for obj, name, original in reversed(restore):
             if original is None:
                 delattr(obj, name)

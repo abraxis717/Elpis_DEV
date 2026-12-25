@@ -194,29 +194,46 @@ def validate(op: MemoryOp, config: MemoryConfig, current: MemoryRevisions, last_
     return None
 
 
-def execute(cells: torch.Tensor, op: MemoryOp, config: MemoryConfig) -> tuple:
-    """``(new cells, read)`` for a validated operation on ``cells [1, 4, 32, 32]``. The input tensor is never
-    modified; a read returns the input tensor itself. Only the explicit slice of participating heads changes."""
-    explicit = config.explicit()
-    part = cells[0][..., explicit]                                          # [4, 32, E]
+def prepare(cells: torch.Tensor, op: MemoryOp, config: MemoryConfig) -> tuple | None:
+    """The operator call a validated operation needs: ``(name, tensors)`` on the explicit slice of
+    ``cells [1, 4, 32, 32]`` (None for a no-operation). ``read`` takes ``(slice, key)``; ``apply`` takes
+    ``(slice, key, value, erase, write, retain)``. Nothing is mutated."""
+    if op.kind == 'noop':
+        return None
+    part = cells[0][..., config.explicit()]                                 # [4, 32, E]
+    if op.kind == 'read':
+        return 'read', (part, op.key.to(part.dtype))
+    c = op.coefficient.to(part.dtype)
+    zero, one = torch.zeros_like(c), torch.ones_like(c)
+    value = part.new_zeros(part.shape[:-1])
+    if op.kind == 'retain':
+        return 'apply', (part, part.new_zeros(HEADS, part.shape[-1]), value, zero, zero, c)
+    if op.kind != 'erase':
+        value = op.value.to(part.dtype)
+    erase = zero if op.kind == 'accumulate' else c
+    write = zero if op.kind == 'erase' else c
+    return 'apply', (part, op.key.to(part.dtype), value, erase, write, one)
+
+
+def operator(name: str, args: tuple) -> torch.Tensor:
+    """The operator over one operation (``args`` as ``prepare`` gives them) or over a stack of them."""
+    if name == 'read':
+        return read(*args)
+    part, key, value, erase, write, retain = args
+    return apply(part, key, value, erase=erase, write=write, retain=retain)
+
+
+def finish(cells: torch.Tensor, op: MemoryOp, config: MemoryConfig, result: torch.Tensor | None) -> tuple:
+    """``(new cells, read)`` from the operator's result. The input tensor is never modified; a read returns the
+    input tensor itself. Only the explicit slice of participating heads changes."""
     if op.kind == 'noop':
         return cells, None
     mask = torch.tensor(op.heads)
     if op.kind == 'read':
-        out = read(part, op.key.to(part.dtype))
-        return cells, out * mask[:, None]
-    c = op.coefficient.to(part.dtype)
-    zero = torch.zeros_like(c)
-    if op.kind == 'retain':
-        key = torch.zeros(HEADS, part.shape[-1], dtype=part.dtype)
-        new = apply(part, key, None, erase=zero, write=zero, retain=c)
-    else:
-        key = op.key.to(part.dtype)
-        value = None if op.kind == 'erase' else op.value.to(part.dtype)
-        erase = zero if op.kind == 'accumulate' else c
-        write = zero if op.kind == 'erase' else c
-        new = apply(part, key, value, erase=erase, write=write)
-    new = torch.where(mask[:, None, None], new, part)
+        return cells, result * mask[:, None]
+    explicit = config.explicit()
+    part = cells[0][..., explicit]
+    new = torch.where(mask[:, None, None], result, part)
     if not bool(torch.isfinite(new).all()):
         raise FloatingPointError('the transition would leave the state non-finite; nothing was changed')
     out = cells.clone()
@@ -224,6 +241,12 @@ def execute(cells: torch.Tensor, op: MemoryOp, config: MemoryConfig) -> tuple:
     if not torch.equal(out[..., :PROTECTED], cells[..., :PROTECTED]):
         raise RuntimeError('protected columns changed')
     return out, None
+
+
+def execute(cells: torch.Tensor, op: MemoryOp, config: MemoryConfig) -> tuple:
+    """``(new cells, read)`` for a validated operation on ``cells [1, 4, 32, 32]``."""
+    request = prepare(cells, op, config)
+    return finish(cells, op, config, None if request is None else operator(*request))
 
 
 # ------------------------------------------------------------------ the byte step under a policy

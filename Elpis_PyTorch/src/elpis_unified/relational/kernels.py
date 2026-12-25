@@ -22,7 +22,7 @@ import torch
 from torch.nn import functional as F
 
 from ..swarm.exact import RowExact, _linear_per_item
-from . import faculties as ops
+from . import faculties as ops, memory as explicit
 
 ORIENT_HEADS = ('orient.route', 'orient.query', 'orient.guide', 'orient.publish', 'orient.publish.gate')
 DECIDE_HEADS = ('decide.continue', 'decide.correct', 'decide.query')
@@ -162,6 +162,17 @@ class RelationalKernels:
         """The memory controller's outputs for each ``(h, current, previous)`` of ``[1, 1, 128]``."""
         tensors = tuple(torch.cat([item[i] for item in items]) for i in range(3))
         return _split(self._run('memory', self._memory, tensors), len(items))
+
+    @torch.no_grad()
+    def memory_apply(self, items: list) -> list:
+        """One batched explicit transition: each item's ``(slice, key, value, erase, write, retain)``. The
+        operator is matrix products and element-wise arithmetic, so a row equals the same call made alone."""
+        return list(explicit.operator('apply', tuple(torch.stack(t) for t in zip(*items))).unbind())
+
+    @torch.no_grad()
+    def memory_read(self, items: list) -> list:
+        """One batched explicit read: each item's ``(slice, key)``."""
+        return list(explicit.operator('read', tuple(torch.stack(t) for t in zip(*items))).unbind())
 
     def _memory(self, h, current, previous) -> dict:
         sub = self.tower.relational

@@ -22,7 +22,7 @@ from elpis_ooda.runtime import need
 
 from ..checkpoint import state_digest
 from . import memory_forward as mf
-from .memory import HEADS, PROTECTED, VALUE, MemoryOp, MemoryRevisions, execute, validate
+from .memory import HEADS, PROTECTED, VALUE, MemoryOp, MemoryRevisions, execute, finish, operator, prepare, validate
 from .session import RelationalCore, RelationalSession, _RelationalBackbone
 
 WINDOW = 4                       # bytes of history an address can use (the operand and the byte before it)
@@ -179,9 +179,10 @@ class MemoryControl:
         orientations = torch.cat(padding + previous + [h], 1)
         return mf.key_table(config, tower.relational.memory, x, emb, orientations, history)[0, -1]
 
-    def _execute(self, config, cells, kind: str, staging: _Staging, position: int, key=None, value=None,
+    def _operate(self, config, cells, kind: str, staging: _Staging, position: int, key=None, value=None,
                  coefficient=None):
-        """Validate and execute one operation on staged state; returns ``(cells, read)``."""
+        """One operation on staged state, returning ``(cells, read)``: validate it, yield the operator call
+        (answered by this session, or by a swarm in a batch), then commit its result."""
         staging.sequence += 1
         op = MemoryOp(kind, self._revisions_at(position, staging.revision), staging.sequence, key, value,
                       coefficient)
@@ -191,13 +192,25 @@ class MemoryControl:
             staging.counters['rejected'] += 1
             self.memory_log.append((kind, reason))
             return cells, None
-        cells, out = execute(cells, op, config)
+        request = prepare(cells, op, config)
+        result = None if request is None else (yield request)
+        cells, out = finish(cells, op, config, result)
         if kind != 'read':
             staging.revision += 1
         staging.counters[kind] += 1
         return cells, out
 
     def _memory_position(self, state, h: torch.Tensor, byte: int, out: dict | None = None) -> None:
+        """The memory step of one admitted byte, with this session evaluating its operator calls."""
+        steps = self._memory_steps(state, h, byte, out)
+        result = None
+        try:
+            while True:
+                result = operator(*steps.send(result))
+        except StopIteration:
+            pass
+
+    def _memory_steps(self, state, h: torch.Tensor, byte: int, out: dict | None = None):
         tower = self.model
         config = tower.relational.config.memory
         staging = self._staging
@@ -224,17 +237,19 @@ class MemoryControl:
         if write:
             value = self._value(config, int(props.write_value[0, 0].argmax()), window, h, staging)
         if props.retain is not None:              # the operator retains before it erases and writes
-            cells, _ = self._execute(config, cells, 'retain', staging, position,
-                                     coefficient=props.retain[0, 0].clamp(0, 1))
+            cells, _ = yield from self._operate(config, cells, 'retain', staging, position,
+                                                coefficient=props.retain[0, 0].clamp(0, 1))
         if write and value is not None and bool(write_key.any()):
-            cells, _ = self._execute(config, cells, 'overwrite', staging, position, write_key.expand(HEADS, e),
-                                     value.reshape(HEADS, VALUE), torch.ones(HEADS))
+            cells, _ = yield from self._operate(config, cells, 'overwrite', staging, position,
+                                                write_key.expand(HEADS, e), value.reshape(HEADS, VALUE),
+                                                torch.ones(HEADS))
         elif erase and bool(write_key.any()):
-            cells, _ = self._execute(config, cells, 'erase', staging, position, write_key.expand(HEADS, e), None,
-                                     torch.ones(HEADS))
+            cells, _ = yield from self._operate(config, cells, 'erase', staging, position,
+                                                write_key.expand(HEADS, e), None, torch.ones(HEADS))
         estimate = embed.new_zeros(1, 128)
         if wanted and bool(read_key.any()) and config.read_access:
-            cells, read = self._execute(config, cells, 'read', staging, position, read_key.expand(HEADS, e))
+            cells, read = yield from self._operate(config, cells, 'read', staging, position,
+                                                   read_key.expand(HEADS, e))
             if read is not None:
                 estimate = read.reshape(1, -1) / config.value_gain
         state.cells = [cells]
