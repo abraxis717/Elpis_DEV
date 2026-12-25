@@ -239,6 +239,8 @@ def memory_studies(settings: dict) -> list:
         'mem_reference': (relational_config(publications=True), train),
         'mem_indirect': (relational_config(extension={'relationships': ['orient.stimulate']}, publications=True),
                          train),
+        'mem_internal': (relational_config(extension={'relationships': ['orient.stimulate', 'orient.evolve']},
+                                           publications=True), train),
         'mem_fixed': (learned(controller='fixed'), train),
         'mem_oracle': (learned(controller='oracle'), train),
         'mem_exact': (learned(), train),

@@ -294,6 +294,13 @@
     "memory mix: lookup 4/14 and local 2/14 of training steps (were 1/10 each); memory families unchanged",
     "calibration grid, criterion and seeds unchanged"
    ]
+  },
+  {
+   "date": "2026-12-25",
+   "declared_before": "any R14D principal run",
+   "study": "R14D_memory / R14H learned internal evolution",
+   "added_arm": "mem_internal: R13 byte-free internal evolution (orient.stimulate + orient.evolve) on the memory mix",
+   "question": "does direct memory evolution improve learned byte-free evolution, and with how many frozen block executions (mem_exact against mem_internal; R14H)"
   }
  ]
 }
