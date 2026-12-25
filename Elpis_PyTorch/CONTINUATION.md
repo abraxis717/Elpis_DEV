@@ -133,6 +133,26 @@ Next boundary, in order:
    Packing faculty projections and native operators were not attempted.
 10. **GPU.** Still nothing has run on one; CUDA claims stay blocked.
 
+## Explicit memory control (R14)
+
+Start with `MEMORY_CONTROL.md` and the R14 section of `RELATIONAL.md`, then `evidence/R14/FINDINGS.md` and
+`RESULTS.md`; `ARCHITECTURAL_DISPOSITION.json` answers the programme's questions and `REMAINING_BLOCKERS.json`
+lists what is open. Requalify with `qualification/run_all.py` (`q14_*`); reproduce with
+`evidence/R14/REPRODUCTION_COMMANDS.md`; gates and their dated amendments are in `predeclared_gates.json`. A new
+question needs a new, predeclared assay. R13's selected configuration stays selected.
+
+Next boundary, in order:
+
+1. **Retrieval and memory together.** Joint training learns the memory operations and loses route retrieval;
+   oracle operations restore it. Select integrated candidates by a rule that scores retrieval on its own: the
+   predeclared mean barely weighted it.
+2. **Held values and erasure.** Composed recall (register-then-lookup, delayed) and selective erasure need credit
+   that works without operation supervision; the capacity and the operator are not the limit.
+3. **Second hop.** The content successor integrates the second page correctly when it takes the hop; the decision
+   to take it is what fails.
+4. **Autonomous operand selection**, learned only with span supervision.
+5. **Accelerator.** Move episode tensors and generators to the device, run `q14_device.py` on CUDA, then measure.
+
 ## Boundaries to keep
 
 - New behavior goes in `src/elpis_unified/`; conserved trees stay byte-identical.
