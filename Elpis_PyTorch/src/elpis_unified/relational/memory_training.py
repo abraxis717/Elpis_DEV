@@ -13,6 +13,7 @@ Without a memory configuration the trainer is the R12/R13 one on the R14 familie
 from __future__ import annotations
 
 import dataclasses
+import math
 
 import torch
 from torch.nn import functional as F
@@ -172,6 +173,22 @@ class MemoryTrainer(FrozenTrainer):
     def episode(self, step: int):
         spec = self.spec
         return training_episode(spec.seed, step, spec.families, spec.loads, spec.steps, self.context_size(step))
+
+    def clipping_groups(self) -> list:
+        """The controller's parameters and the rest, each clipped on its own: operation gradients pass through
+        reads divided by the small embedding scale and must not scale down the other relationships' updates."""
+        memory = {id(p) for p in (self.tower.relational.memory.parameters() if self.memory is not None else ())}
+        groups = [[p for p in self.parameters if id(p) in memory], [p for p in self.parameters if id(p) not in memory]]
+        return [g for g in groups if g]
+
+    def step(self) -> dict:
+        metrics = self.backward(self.episode(self.step_count), self.step_count)
+        norms = [torch.nn.utils.clip_grad_norm_(group, self.spec.grad_clip) for group in self.clipping_groups()]
+        need(all(math.isfinite(float(n)) for n in norms), 'non-finite gradient')
+        self.optimizer.step()
+        self.step_count += 1
+        metrics.update(grad_norm=[round(float(n), 4) for n in norms], step=self.step_count)
+        return metrics
 
     def supervision_weight(self, step: int) -> float:
         spec = self.spec

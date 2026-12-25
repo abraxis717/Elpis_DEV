@@ -282,6 +282,18 @@
    "observation": "localization of the R13 weights (evidence/R14/second_hop_localization.json): the selected compact model is 1.00 on two-hop with gold pages on every seed and its learned accuracy follows the second page top-1, so the boundary is second-query construction; the composition arm never routes to two hops on two of three seeds",
    "added_arm": "hop2_page: training-only cross-entropy of the second query page scores against the gold page, weight 0.5, annealed to zero over the second half (no serving change)",
    "selection": "hop2_page competes with the three predeclared successors on the same seed-1 rule"
+  },
+  {
+   "date": "2026-12-25",
+   "declared_before": "any R14D principal run; the calibration is rerun from scratch",
+   "study": "R14D training configuration",
+   "observation": "the first calibration (two runs, evidence/R14/runs/calibration_joint_clip.json) stored associations exactly but left lookup and local at 0.07-0.15; a diagnostic without the controller reached only 0.31 lookup and 0.45 local on the same mix at 2000 steps; the controller's task gradient (up to ~160, from reads divided by the small embedding scale) reached the shared orientation faculty and dominated the joint clip",
+   "changes": [
+    "the controller uses the orientation faculty with its weights held constant (gradients reach its own parameters only)",
+    "controller parameters and other relational parameters are clipped separately (arms without a controller clip exactly as R13)",
+    "memory mix: lookup 4/14 and local 2/14 of training steps (were 1/10 each); memory families unchanged",
+    "calibration grid, criterion and seeds unchanged"
+   ]
   }
  ]
 }

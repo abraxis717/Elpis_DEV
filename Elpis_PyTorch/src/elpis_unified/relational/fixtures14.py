@@ -326,8 +326,11 @@ def contextual(seed: int, rows: int = fx.ROWS, length: int = 48, *, queries: int
 
 FAMILIES = {f.__name__: f for f in (assoc, overwrite, erase, register, retain, register_lookup, delayed, local,
                                     lookup, memory_mixed, contextual)}
-MEMORY_MIX = ('assoc', 'overwrite', 'erase', 'register', 'retain', 'register_lookup', 'delayed', 'assoc', 'local',
-              'lookup')
+# the R13 training mix discovers retrieval and local prediction from about half of its steps; the memory mix keeps
+# lookup and local at comparable shares (first calibration: at one in ten each they stayed at chance, with or
+# without the controller)
+MEMORY_MIX = ('assoc', 'lookup', 'overwrite', 'local', 'erase', 'lookup', 'register', 'retain', 'local', 'lookup',
+              'register_lookup', 'delayed', 'assoc', 'lookup')
 STORE_FAMILIES = ('assoc', 'overwrite', 'erase')
 
 # the held-out evaluation suite: name -> (family, options, episodes)
