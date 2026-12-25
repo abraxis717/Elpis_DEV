@@ -157,7 +157,9 @@ pending transition payload (128 floats), an operand register (16 bytes) and the
 position bookkeeping that limits evolution to one transition and one reflection
 per position; the operand query cache is one LRU-bounded table per tower.
 Qualification: `q13_extension`, `q13_evolution`. Scaling:
-`evidence/R13/relational_swarm_qualification.json`.
+`evidence/R13/relational_swarm_qualification.json`: 1,024 resident drones, the trained adaptive policy peaks
+at 2,775 actions/s at 256 active drones (4 threads), one parameter copy, about 54 KB marginal idle RSS per
+drone. Beyond 256 active drones the extra ones queue.
 
 ## Context memory
 

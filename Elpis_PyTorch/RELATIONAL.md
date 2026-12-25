@@ -249,6 +249,16 @@ parameter anywhere in R13 is the R13H geometry fixture, which sets a synthetic
 temporal code before training on a labelled synthetic tower; it is not a
 deployable configuration.
 
+## Measuring what a relationship uses
+
+Ablations are compared with the unablated run on the same held-out batches. `harp` zeroes the retrieved
+code only: `observe.retain` and the value-field lookup read the selected page's bytes through its index, so a
+configuration with retention keeps resident evidence under `harp`. To remove it, make the resident read
+return no page (`tools/r13_no_evidence.py`); R13G's learned compositions fall to chance under it.
+
+Composition with retention also serves below its soft-decision accuracy (R13G: recall-then-lookup .73
+served, .96 soft): the relaxed gates and source choice do not commit cleanly.
+
 ## A known training/serving gap: `observe.stimulate` under a hop cost
 
 The stimulus of `observe.stimulate` is weighted by the route: by its probability in

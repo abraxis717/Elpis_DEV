@@ -110,19 +110,28 @@ Start with the R13 sections of `RELATIONAL.md`, then `evidence/R13/FINDINGS.md` 
 
 Next boundary, in order:
 
-1. **Choosing what to look up.** The operand lookups query the exact identity on only 8 to 61% of queries and
+1. **Using a second hop.** Two-hop lookup and the never-trained chain fail even with oracle routes, writes
+   and pages: the second page is found but its content is not used reliably.
+2. **Committing relaxed decisions.** Composed recall and update serve about 0.23 below their soft-decision
+   accuracy (retention gates and source choice; which one is not isolated).
+3. **Ablating resident evidence.** The `harp` ablation covers the retrieved code only; retention reads value
+   bytes by page index. Predeclare a no-resident-read ablation and control (`tools/r13_no_evidence.py`) for
+   any configuration with retention, and measure ablations on the same batches as their reference.
+4. **Choosing what to look up.** The operand lookups query the exact identity on only 8 to 61% of queries and
    otherwise a partial span; that is the loss beyond 64 same-cue pages. One seed never queries the retrieved
    value for the second hop.
-2. **Composed recalls.** Operand retention answers register recall but not register-then-lookup or delayed
+5. **Composed recalls.** Operand retention answers register recall but not register-then-lookup or delayed
    recall. Removing the ERSA recurrence at evaluation raised both on two seeds, which suggests interference;
    it has not been tested.
-3. **`observe.stimulate` serving weight.** Make serving use the weight training uses (or drop the
+6. **`observe.stimulate` serving weight.** Make serving use the weight training uses (or drop the
    relationship), then rerun the combined stimulation arm; it cannot be combined with a hop cost as it is.
-4. **Byte-free evolution.** `orient.evolve` did not learn the write that next-byte feedback learns. Cause
+7. **Byte-free evolution.** `orient.evolve` did not learn the write that next-byte feedback learns. Cause
    unknown.
-5. **Pretrained faculties.** Low-rank orientation, a confident direct output, and on two seeds a frozen readout
+8. **Pretrained faculties.** Low-rank orientation, a confident direct output, and on two seeds a frozen readout
    that cannot express the temporal targets. Input calibration helps (+0.14 macro) but is not qualified.
-6. **GPU.** Still nothing has run on one; CUDA claims stay blocked.
+9. **Latency.** Traced core direct 1.17 ms and relational direct 2.22 ms p50 against 0.75 and 1 ms targets.
+   Packing faculty projections and native operators were not attempted.
+10. **GPU.** Still nothing has run on one; CUDA claims stay blocked.
 
 ## Boundaries to keep
 
