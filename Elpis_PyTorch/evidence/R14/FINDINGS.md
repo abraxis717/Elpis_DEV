@@ -6,9 +6,9 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
 
 ## Reference and failure localization (R14A)
 
-- **R13 reproduces exactly.** Retrained from the pinned R13 code (`e7d439d`), the finished reference runs
-  (selected configuration, feedback and combined stimulation, retention; three seeds each) equal R13's recorded
-  accuracy on every kind (difference 0.0). *Pending: operand retrieval and composition reruns.*
+- **R13 reproduces exactly.** Retrained from the pinned R13 code (`e7d439d`), all 18 reference runs (selected
+  configuration, feedback and combined stimulation, retention, operand retrieval and composition; three seeds each)
+  equal R13's recorded accuracy on every kind (difference 0.0).
 - **The frozen byte controller is a decaying memory.** On every byte it keeps about 0.85 of the state and writes
   about half of its own value along its own dense key (`ERSA_MEMORY_AUTHORITY.json`); content any other authority
   writes into those columns fades within tens of bytes.
@@ -50,6 +50,10 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
 - **Selective erasure is not learned** (erase operations almost never performed).
 - **Local and lookup prediction regress** (0.77-0.88): the memory configurations drop the publication register
   R13 used for the previous byte, and the controller writes on almost every local position instead.
+- **Lookups go through a second, unpriced retrieval path.** The controller writes a retrieved value and reads it
+  back on 90-96% of positions while the route takes hops on at most 1%; blocking the retrieved source lowers lookup
+  accuracy from 0.77-0.84 to 0.43-0.52 (`value_retrieval.json`). This is direct value copying, not refinement, and
+  it can carry one hop only (two-hop 0.01).
 
 ## Second hop (R14E)
 
