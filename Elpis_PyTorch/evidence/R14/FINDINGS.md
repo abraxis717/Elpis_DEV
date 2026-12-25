@@ -40,7 +40,7 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
 
 ## Learned explicit memory (R14D)
 
-*Principal (three seeds); control, temporal-credit and policy arms pending.*
+*Principal, controls and credit sources complete (three seeds); policy and curriculum arms pending.*
 
 - **Direct control learns what indirect stimulation did not:** associations (load 1 to 16) 0.99-1.00, register
   recall 0.97-1.00, retention over 128 bytes 0.98-1.00, with associative-state removal dropping them to chance.
@@ -54,6 +54,19 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
   back on 90-96% of positions while the route takes hops on at most 1%; blocking the retrieved source lowers lookup
   accuracy from 0.77-0.84 to 0.43-0.52 (`value_retrieval.json`). This is direct value copying, not refinement, and
   it can carry one hop only (two-hop 0.01).
+- **Controls:** with oracle operations every memory kind is exact (1.00), composed recall included, so the learned
+  composed-recall failure is not a capacity or readout limit. Fixed (write and read every byte), random and
+  no-access arms stay near chance on associations (at most 0.43, 0.16 and 0.19); learned exact control beats fixed by
+  0.24 and random by 0.33 on mixed memory. Dense addressing is not better than exact on unseen keys (0.98, 0.84,
+  0.97 against 0.99, 0.93, 1.00), so the hybrid arm's predeclared condition is not met.
+- **Direct against indirect under matched conditions:** R13's feedback-only stimulation and latent evolution hold one
+  register (0.77-0.90 and 0.16-1.00) but not associations (0.05-0.38 at load 4, against 1.00 for direct control);
+  they keep local and lookup prediction (0.90-1.00), which the explicit-memory configurations partly lose.
+- **Temporal credit:** immediate operation supervision alone learns near-oracle timing (write and read recall 1.00,
+  unnecessary operations at most 0.2% on mixed trajectories). Delayed prediction utility, counterfactual write credit
+  and counterfactual read credit alone each stay at chance. The combined principal writes unnecessarily at 28-41% of
+  mixed positions and almost never erases, so the extra credit terms cost precision. No learned arm passes composed
+  recall on all three seeds (supervision alone: register-then-lookup 0.32-0.78, delayed 0.06-0.15).
 
 ## Second hop (R14E)
 
@@ -85,7 +98,10 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
 - Direct operations and reads run no frozen block and change no byte position, convolution history or recent
   bytes; the R13 latent transition runs the block once and advances the convolution history. Proposals are
   revision-bound; stale, duplicate and contradicting proposals are refused; APRA proposes orientation revisions
-  without touching recurrent state. *Pending: learned internal evolution against explicit memory.*
+  without touching recurrent state.
+- **Learned byte-free evolution does not learn associations:** the R13 latent transition with learned stimulation
+  learns local and lookup prediction but not associations (load 4: 0.05-0.34) and registers only on some seeds
+  (0.16-1.00); direct operations learn them (1.00) and run no recurrent block.
 
 ## Frozen faculty compatibility (R14I)
 
