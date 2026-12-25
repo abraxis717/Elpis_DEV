@@ -313,8 +313,19 @@ def second_hop(evidence: Path) -> dict | None:
         for intervention in ('harp', 'apra'):
             ablations[intervention] = rounded(values(final, chosen, lambda run: run['evaluation']['ablations']
                                                      [intervention]['chain']['lookup2']))
+        recorded = load(ROOT / 'evidence' / 'R13' / 'runs' / 'economy_selected.json')['runs']
+        r13 = {r['config']['seed']: r['held_out_pooled']['lookup2']['accuracy'] for r in recorded
+               if r['config']['label'] == 'compact_cost_0.05'}
         out['successor'] = {'two_hop_per_seed': rounded(xs), 'ablations': ablations,
-                            'gate_two_hop_0.70_every_seed': status(every(xs, 0.70))}
+                            'r13_selected_two_hop_per_seed': rounded([r13[s] for s in SEEDS]),
+                            'gate_two_hop_0.70_every_seed': status(every(xs, 0.70)),
+                            'qualified_for_integration': None if xs is None else
+                            all(x >= 0.70 for x in xs) and mean(xs) >= 0.788,
+                            'local_per_seed': rounded(values(final, chosen, lambda run: run['evaluation']['families']
+                                                             ['local']['accuracy'])),
+                            'held_out_chain_per_seed': rounded(values(
+                                final, chosen, lambda run: run['evaluation']['families']['register_chain']
+                                ['accuracy']))}
     return out
 
 
