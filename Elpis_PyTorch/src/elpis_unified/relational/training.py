@@ -80,6 +80,8 @@ class TrainSpec:
     content_weight: float = 0.5              # R14E 'content' successor: second-page value from the correction
     hop2_page_weight: float = 0.0            # R14E: the second query's page scores against the gold page
     stimulus_commitment: str | None = None   # R14C: evidence stimulation weighting in training (see forward.run)
+    span_supervision: float = 0.0            # R14F: the first lookup against the complete identity span
+    span_anneal: bool = False                # annealed to zero by mid-training (curriculum arm)
 
     def __post_init__(self):
         object.__setattr__(self, 'families', tuple(self.families))
@@ -219,9 +221,36 @@ class Objective:
                         loss = loss + spec.credit_gate_weight * terms['gate'] + spec.credit_content_weight * terms['content']
                         metrics['credit_positive'] = float(terms['positive'])
                 metrics['task'] = float(task.detach())
+        if spec.span_supervision and getattr(trace, 'lookup', None) is not None:
+            loss = loss + self._span_supervision(ep, trace, step, metrics)
         if 'content2' in trace.logits or spec.hop2_page_weight:
             loss = loss + self._second_hop_supervision(ep, trace, step, metrics)
         return loss + entropy, metrics
+
+    def _span_supervision(self, ep, trace, step: int, metrics):
+        """Training-only supervision of the first operand source: the complete identity before the query mark."""
+        spec = self.spec
+        anneal = max(0.0, min(1.0, 2 * (1 - 2 * step / max(1.0, spec.steps)))) if spec.span_anneal else 1.0
+        ext = self.tower.relational.config.extension
+        at = ep.mask & (ep.x == fixtures.ASK)
+        if not anneal or not at.any():
+            return 0.0
+        letters = (ep.x >= 65) & (ep.x <= 90)
+        length = torch.zeros_like(ep.x)
+        run = torch.zeros(len(ep.x), dtype=torch.long)
+        for t in range(ep.x.shape[1]):                       # letters ending just before t
+            length[:, t] = run
+            run = torch.where(letters[:, t], run + 1, torch.zeros_like(run))
+        spans = ext.spans()
+        index = {(o, n): 1 + i for i, (o, n) in enumerate(spans)}
+        usable = at & (length >= 1) & (length <= ext.span_length)
+        if not usable.any():
+            return 0.0
+        gold = torch.tensor([index[(1, int(n))] for n in length[usable]])
+        picked = trace.lookup[usable].gather(1, gold[:, None])[:, 0]
+        loss = -(picked.clamp_min(1e-9)).log().mean()
+        metrics['span_supervision'] = float(loss.detach())
+        return anneal * spec.span_supervision * loss
 
     def _second_hop_supervision(self, ep, trace, step: int, metrics):
         """Training-only supervision of the second hop (R14E), annealed to zero over the second half."""

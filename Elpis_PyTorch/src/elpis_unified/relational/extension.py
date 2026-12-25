@@ -107,6 +107,8 @@ class ExtensionConfig:
     candidate_limit: int = 64                # exact candidates per cue the successor read ranks
     fixed_sources: tuple = ()                # control: the first and second operand source, always
     random_selection: bool = False           # control: sources and retention gates drawn at random
+    verify_top_k: int = 0                    # R14F: among the top ranked, the first page whose key bytes are the
+                                             # operand's (0: the ranking alone decides, as R13)
 
     def __post_init__(self):
         object.__setattr__(self, 'relationships', tuple(self.relationships))
@@ -119,7 +121,7 @@ class ExtensionConfig:
                                    or self.fixed_sources[1] not in self.sources2()):
             raise ValueError('fixed sources name one of sources() and one of sources2()')
         if not (1 <= self.span_offsets <= 4 and 1 <= self.span_length <= 8 and 1 <= self.window <= 8
-                and self.candidate_limit >= 1):
+                and self.candidate_limit >= 1 and self.verify_top_k >= 0):
             raise ValueError('extension geometry')
 
     def enabled(self, relation: str) -> bool:

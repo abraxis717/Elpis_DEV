@@ -1707,6 +1707,904 @@
      }
     }
    }
+  },
+  "composition_retrained_no_access": {
+   "spec": {
+    "source": [
+     "r13",
+     "composition",
+     "compose_learned"
+    ],
+    "weights": "compose_no_resident_evidence-{seed}.pt",
+    "families": [
+     "recall_lookup",
+     "update",
+     "operand_lookup",
+     "local",
+     "register"
+    ],
+    "always": [
+     "resident"
+    ]
+   },
+   "seeds": {
+    "40001": {
+     "intact": {
+      "recall_lookup": {
+       "recall_lookup": 0.0234375
+      },
+      "update": {
+       "update": 0.0390625
+      },
+      "operand_lookup": {
+       "operand1": 0.02040816326530612,
+       "operand2": 0.04838709677419355
+      },
+      "local": {
+       "local": 0.10181451612903226
+      },
+      "register": {
+       "register": 0.057291666666666664
+      }
+     },
+     "interventions": {
+      "resident": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "harp": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "apra": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "register": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.03125
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.055443548387096774
+       },
+       "register": {
+        "register": 0.026041666666666668
+       }
+      },
+      "ersa": {
+       "recall_lookup": {
+        "recall_lookup": 0.0546875
+       },
+       "update": {
+        "update": 0.0078125
+       },
+       "operand_lookup": {
+        "operand1": 0.04081632653061224,
+        "operand2": 0.03225806451612903
+       },
+       "local": {
+        "local": 0.0655241935483871
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "ersa_recurrence": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.09183673469387756,
+        "operand2": 0.016129032258064516
+       },
+       "local": {
+        "local": 0.22983870967741934
+       },
+       "register": {
+        "register": 0.08854166666666667
+       }
+      },
+      "relation:orient.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "relation:decide.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "relation:state.recall": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.046875
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.08064516129032258
+       },
+       "register": {
+        "register": 0.0625
+       }
+      },
+      "relation:orient.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "relation:decide.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "relation:observe.retain": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "relation:state.operand": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.03125
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.06451612903225806
+       },
+       "local": {
+        "local": 0.09778225806451613
+       },
+       "register": {
+        "register": 0.052083333333333336
+       }
+      },
+      "relation:state.copy": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10080645161290322
+       },
+       "register": {
+        "register": 0.03125
+       }
+      },
+      "relation:orient.stimulate": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      }
+     }
+    },
+    "7": {
+     "intact": {
+      "recall_lookup": {
+       "recall_lookup": 0.0390625
+      },
+      "update": {
+       "update": 0.015625
+      },
+      "operand_lookup": {
+       "operand1": 0.08139534883720931,
+       "operand2": 0.125
+      },
+      "local": {
+       "local": 0.13004032258064516
+      },
+      "register": {
+       "register": 0.18229166666666666
+      }
+     },
+     "interventions": {
+      "resident": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "harp": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "apra": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "register": {
+       "recall_lookup": {
+        "recall_lookup": 0.046875
+       },
+       "update": {
+        "update": 0.0078125
+       },
+       "operand_lookup": {
+        "operand1": 0.03488372093023256,
+        "operand2": 0.1527777777777778
+       },
+       "local": {
+        "local": 0.05241935483870968
+       },
+       "register": {
+        "register": 0.026041666666666668
+       }
+      },
+      "ersa": {
+       "recall_lookup": {
+        "recall_lookup": 0.0546875
+       },
+       "update": {
+        "update": 0.0234375
+       },
+       "operand_lookup": {
+        "operand1": 0.03488372093023256,
+        "operand2": 0.08333333333333333
+       },
+       "local": {
+        "local": 0.06149193548387097
+       },
+       "register": {
+        "register": 0.125
+       }
+      },
+      "ersa_recurrence": {
+       "recall_lookup": {
+        "recall_lookup": 0.15625
+       },
+       "update": {
+        "update": 0.03125
+       },
+       "operand_lookup": {
+        "operand1": 0.10465116279069768,
+        "operand2": 0.1111111111111111
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 0.6875
+       }
+      },
+      "relation:orient.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "relation:decide.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "relation:state.recall": {
+       "recall_lookup": {
+        "recall_lookup": 0.046875
+       },
+       "update": {
+        "update": 0.0078125
+       },
+       "operand_lookup": {
+        "operand1": 0.05813953488372093,
+        "operand2": 0.1388888888888889
+       },
+       "local": {
+        "local": 0.06754032258064516
+       },
+       "register": {
+        "register": 0.16145833333333334
+       }
+      },
+      "relation:orient.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "relation:decide.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "relation:observe.retain": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "relation:state.operand": {
+       "recall_lookup": {
+        "recall_lookup": 0.046875
+       },
+       "update": {
+        "update": 0.0078125
+       },
+       "operand_lookup": {
+        "operand1": 0.03488372093023256,
+        "operand2": 0.1388888888888889
+       },
+       "local": {
+        "local": 0.1310483870967742
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "relation:state.copy": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.020833333333333332
+       }
+      },
+      "relation:orient.stimulate": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      }
+     }
+    },
+    "123": {
+     "intact": {
+      "recall_lookup": {
+       "recall_lookup": 0.03125
+      },
+      "update": {
+       "update": 0.0
+      },
+      "operand_lookup": {
+       "operand1": 0.03125,
+       "operand2": 0.06349206349206349
+      },
+      "local": {
+       "local": 0.03528225806451613
+      },
+      "register": {
+       "register": 0.5052083333333334
+      }
+     },
+     "interventions": {
+      "resident": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "harp": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "apra": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "register": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.020833333333333332,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03225806451612903
+       },
+       "register": {
+        "register": 0.020833333333333332
+       }
+      },
+      "ersa": {
+       "recall_lookup": {
+        "recall_lookup": 0.015625
+       },
+       "update": {
+        "update": 0.0078125
+       },
+       "operand_lookup": {
+        "operand1": 0.020833333333333332,
+        "operand2": 0.047619047619047616
+       },
+       "local": {
+        "local": 0.04435483870967742
+       },
+       "register": {
+        "register": 0.234375
+       }
+      },
+      "ersa_recurrence": {
+       "recall_lookup": {
+        "recall_lookup": 0.09375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.052083333333333336,
+        "operand2": 0.07936507936507936
+       },
+       "local": {
+        "local": 0.08064516129032258
+       },
+       "register": {
+        "register": 0.9375
+       }
+      },
+      "relation:orient.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "relation:decide.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "relation:state.recall": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.020833333333333332,
+        "operand2": 0.047619047619047616
+       },
+       "local": {
+        "local": 0.034274193548387094
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "relation:orient.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "relation:decide.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "relation:observe.retain": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "relation:state.operand": {
+       "recall_lookup": {
+        "recall_lookup": 0.046875
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.036290322580645164
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "relation:state.copy": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.010416666666666666
+       }
+      },
+      "relation:orient.stimulate": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      }
+     }
+    }
+   }
   }
  },
  "schema": "elpis-r14-causal-access/1",

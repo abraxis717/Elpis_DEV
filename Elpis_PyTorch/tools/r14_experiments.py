@@ -131,7 +131,10 @@ def run(config: dict, cache: Path) -> dict:
     if config.get('save') and not config.get('load'):
         cache.mkdir(parents=True, exist_ok=True)
         torch.save(tower.relational.state_dict(), cache / config['save'])
-    out['evaluation'] = evaluate_run(tower, config, spec, seed)
+    if config.get('eval', {}).get('operand_variants'):
+        out['evaluation'] = {'operands': evaluate_operands(tower, config, cache, seed)}
+    else:
+        out['evaluation'] = evaluate_run(tower, config, spec, seed)
     out['seconds'] = round(time.perf_counter() - started, 1)
     return out
 
@@ -325,7 +328,111 @@ def stimulation_studies(settings=None) -> list:
     return out
 
 
-STUDIES = {'calibration': calibration_studies, 'stimulation': stimulation_studies, 'hop2_calibration': hop2_calibration_studies, 'hop2': hop2_studies, 'memory': memory_studies, 'credit': credit_studies,
+def retrieval_variants() -> dict:
+    """R14F held-out operand lookups: (generator options, episodes)."""
+    unseen = {'unseen': True}
+    out = {'familiar': ({}, 4), 'unseen': (unseen, 4), 'prefix': ({**unseen, 'prefix_distractors': 8}, 4),
+           'anagrams': ({**unseen, 'anagrams': 8}, 4), 'two_hop': ({**unseen, 'chain_share': 1.0}, 4),
+           'never_trained_bytes': ({'alphabet': list(range(113, 123))}, 4)}
+    for candidates in (32, 64, 96, 272, 1024):
+        out[f'candidates_{candidates}'] = ({**unseen, 'distractors': candidates - 16}, 2 if candidates > 100 else 4)
+    return out
+
+
+def selection_config(label: str, seed: int, *, verify: int = 0) -> dict:
+    """The R13 operand-retrieval configuration (lookups over window spans, bounded to 1,024 candidates)."""
+    extension = {'relationships': ['orient.lookup', 'decide.lookup'], 'candidate_limit': 1024}
+    if verify:
+        extension['verify_top_k'] = verify
+    relational = relational_config(extension=extension, publications=True)
+    train = {'steps': R13_STEPS, 'cost': HOP_COST, 'families': ['operand_lookup', 'local'], 'curriculum': []}
+    if label == 'selection_supervised':
+        train['span_supervision'] = 1.0
+    if label == 'selection_curriculum':
+        train.update(span_supervision=1.0, span_anneal=True)
+    return cfg(label, seed, relational, train, {'operand_variants': True})
+
+
+def selection_studies(settings=None) -> list:
+    autonomous = []
+    for s in SEEDS:                               # the R13 autonomous weights, evaluated only
+        config = selection_config('selection_autonomous', s)
+        config['load'], config['save'] = f'r13_retrieval_operand-{s}.pt', None
+        autonomous.append(config)
+    return autonomous + [selection_config(label, s) for label in ('selection_supervised', 'selection_curriculum')
+                         for s in SEEDS]
+
+
+def source_profile(tower, episodes: list) -> dict:
+    """Which operand the first lookup selects at query positions (argmax)."""
+    import torch
+
+    from elpis_unified.relational import evolution
+    ext = tower.relational.config.extension
+    names = ext.sources()
+    counts = {k: 0 for k in ('complete', 'partial', 'over_complete', 'offset0', 'learned', 'register')}
+    total = 0
+    for ep in episodes:
+        with torch.no_grad():
+            trace = evolution.run(tower, ep, decisions='hard')
+        letters = (ep.x >= 65) & (ep.x <= 90) | (ep.x >= 113) & (ep.x <= 122)
+        for r, t in (ep.mask & (ep.x == ord('?'))).nonzero().tolist():
+            n = 0
+            while t - n - 1 >= 0 and letters[r, t - n - 1]:
+                n += 1
+            chosen = names[int(trace.lookup[r, t].argmax())]
+            if chosen in ('learned', 'register'):
+                kind = chosen
+            else:
+                offset, length = map(int, chosen[4:].split('.'))
+                kind = 'offset0' if offset == 0 else 'complete' if length == n else \
+                    'partial' if length < n else 'over_complete'
+            counts[kind] += 1
+            total += 1
+    return {k: v / max(1, total) for k, v in counts.items()}
+
+
+def evaluate_operands(tower, config: dict, cache_dir, seed: int) -> dict:
+    """Every variant with ranking alone and with the exact key-byte check among the top eight."""
+    import torch
+
+    from elpis_unified.relational import fixtures13
+    from elpis_unified.relational.training import evaluate
+    verified = r12.build_tower({**config, 'relational': {**config['relational'], 'extension': {
+        **config['relational']['extension'], 'verify_top_k': 8}}}, cache_dir)
+    verified.relational.load_state_dict(tower.relational.state_dict())
+    verified.seal_inference()
+    out = {}
+    for name, (options, count) in retrieval_variants().items():
+        options = {k: (tuple(v) if k == 'lengths' else v) for k, v in options.items()}
+        base = seed * 1_000_000 + 500_000 + 60_000 + 100 * list(retrieval_variants()).index(name)
+        held = [fixtures13.operand_lookup(base + i, **options) for i in range(count)]
+        entry = out[name] = {}
+        for label, t in (('ranked', tower), ('verified', verified)):
+            report = evaluate(t, held)
+            entry[label] = {'accuracy': report['accuracy'], 'kinds': {k: v['accuracy'] for k, v in
+                                                                      report['kinds'].items()}}
+            entry[label]['first_page_top1'] = first_page_top1(t, held)
+        if name in ('unseen', 'anagrams', 'two_hop', 'never_trained_bytes'):
+            entry['source_profile'] = source_profile(tower, held)
+    return out
+
+
+def first_page_top1(tower, episodes: list) -> float:
+    import torch
+
+    from elpis_unified.relational import evolution
+    right = total = 0
+    for ep in episodes:
+        with torch.no_grad():
+            trace = evolution.run(tower, ep, decisions='hard')
+        at = ep.mask & (ep.gold[..., 0] >= 0) & (ep.x == ord('?'))
+        right += int((trace.index[..., 0] == ep.gold[..., 0])[at].sum())
+        total += int(at.sum())
+    return right / max(1, total)
+
+
+STUDIES = {'calibration': calibration_studies, 'selection': selection_studies, 'stimulation': stimulation_studies, 'hop2_calibration': hop2_calibration_studies, 'hop2': hop2_studies, 'memory': memory_studies, 'credit': credit_studies,
            'temporal': temporal_studies, 'frozen': frozen_studies}
 
 
@@ -357,7 +464,7 @@ def main(argv=None) -> int:
     head = git_head()
     studies = args.study.split(',')
     settings = {}
-    if any(s not in ('calibration', 'hop2_calibration', 'hop2', 'stimulation') for s in studies):
+    if any(s not in ('calibration', 'hop2_calibration', 'hop2', 'stimulation', 'selection') for s in studies):
         settings.update(select(json.loads((out / 'calibration.json').read_text()))['settings'])
     if 'hop2' in studies:
         settings['second_hop'] = select_second_hop(json.loads((out / 'hop2_calibration.json').read_text()))
@@ -394,7 +501,8 @@ def main(argv=None) -> int:
             reports[name][1]['runs'].append(result)
             save(name)
             evaluation = result.get('evaluation', {})
-            held = evaluation.get('held_out') or evaluation.get('families', {})
+            held = evaluation.get('held_out') or evaluation.get('families', {}) or \
+                {k: v['ranked'] for k, v in evaluation.get('operands', {}).items()}
             print(json.dumps({'done': f'{done_}/{total}', 'study': name, 'name': result['config']['name'],
                               'seconds': result.get('seconds'),
                               'accuracy': {k: round(v['accuracy'], 3) for k, v in held.items()},

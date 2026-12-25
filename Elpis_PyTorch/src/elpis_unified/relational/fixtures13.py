@@ -60,12 +60,15 @@ def _multiset(s: bytes) -> bytes:
     return bytes(sorted(s))
 
 
-def _distinct(g, count: int, lengths: tuple, unseen: bool, taken: set) -> list:
+def _distinct(g, count: int, lengths: tuple, unseen: bool, taken: set, alphabet: bytes | None = None) -> list:
     out = []
     while len(out) < count:
         length = lengths[int(torch.randint(0, len(lengths), (), generator=g))]
-        items = pool(length, unseen)
-        s = items[int(torch.randint(0, len(items), (), generator=g))]
+        if alphabet is None:
+            items = pool(length, unseen)
+            s = items[int(torch.randint(0, len(items), (), generator=g))]
+        else:                                    # R14F: identities over bytes the identity pools never hold
+            s = bytes(alphabet[i] for i in torch.randint(0, len(alphabet), (length,), generator=g).tolist())
         if _multiset(s) not in taken:
             taken.add(_multiset(s))
             out.append(s)
@@ -76,10 +79,13 @@ class Library:
     """One row's operand pages: direct identities, pointer identities and distractors."""
 
     def __init__(self, g, *, direct: int = 12, pointers: int = 4, lengths: tuple = (1, 2, 3), unseen: bool = False,
-                 distractors: int = 0, prefix_distractors: int = 0, foreign: int = 0):
+                 distractors: int = 0, prefix_distractors: int = 0, foreign: int = 0, anagrams: int = 0,
+                 alphabet: bytes | None = None):
         taken: set = set()
-        self.direct = _distinct(g, direct, lengths, unseen, taken)
-        self.pointer = _distinct(g, pointers, lengths, unseen, taken)
+        if alphabet is not None:
+            alphabet = bytes(alphabet)
+        self.direct = _distinct(g, direct, lengths, unseen, taken, alphabet)
+        self.pointer = _distinct(g, pointers, lengths, unseen, taken, alphabet)
         values = _sample(g, direct, [bytes((v,)) for v in VALUES])
         self.value = dict(zip(self.direct, values))
         targets = torch.randint(0, direct, (pointers,), generator=g).tolist()
@@ -97,7 +103,17 @@ class Library:
             taken.add(_multiset(extra))
             pages.append(page(NAMESPACE, extra, bytes((VALUES[int(torch.randint(0, 16, (), generator=g))],))))
             names.append(None)
-        for k in _distinct(g, distractors, lengths, unseen, taken):
+        # R14F competitors: same bytes in another order (the order-blind page encoder gives them equal keys)
+        added = 0
+        for base in (k for k in asked * 2 if len(set(k)) > 1):
+            if added >= anagrams:
+                break
+            other = bytes(base[i] for i in torch.randperm(len(base), generator=g).tolist())
+            if other != base and other not in self.value and other not in self.points_to:
+                pages.append(page(NAMESPACE, other, bytes((VALUES[int(torch.randint(0, 16, (), generator=g))],))))
+                names.append(None)
+                added += 1
+        for k in _distinct(g, distractors, lengths, unseen, taken, alphabet):
             pages.append(page(NAMESPACE, k, bytes((VALUES[int(torch.randint(0, 16, (), generator=g))],))))
             names.append(None)
         for i in range(foreign):

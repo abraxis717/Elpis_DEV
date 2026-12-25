@@ -240,9 +240,33 @@ class RelationalPass:
         return window, spans, valid
 
     def _lookup(self, operand: torch.Tensor, hop: int, relation: str):
-        """One operand lookup through the frozen read."""
-        u = self._operand_encoder().queries(operand[None])
-        return self._retrieve(relation, u.to(self.model.dtype), hop)
+        """One operand lookup through the frozen read (R14F: optionally verified against the operand's bytes)."""
+        u = self._operand_encoder().queries(operand[None]).to(self.model.dtype)
+        read = self._retrieve(relation, u, hop)
+        ext = self.model.relational.config.extension
+        if read is None or not ext.verify_top_k:
+            return read
+        return self._verify(read, u, operand, ext.verify_top_k)
+
+    def _verify(self, read, u: torch.Tensor, operand: torch.Tensor, top_k: int):
+        """Among the ``top_k`` ranked same-cue pages, the first whose key bytes are the operand's."""
+        carrier = self.model.resident
+        cue = int(carrier.cue(self._cue()))
+        segmented = hasattr(carrier, 'gather')
+        cand = torch.as_tensor(carrier.candidates(cue)) if segmented else carrier.cue_candidates(cue)
+        keys = carrier.gather('keys', cand.numpy()) if segmented else carrier.keys[cand]
+        scores = keys @ self.model.harp.project_query(u)[0]
+        ranking = cand[scores.argsort(descending=True, stable=True)[:top_k]].tolist()   # ties: candidate order
+        for i in ranking:
+            page = (torch.from_numpy(carrier.page_rows(cand.new_tensor([i]).numpy())[0]) if segmented
+                    else carrier.pages[i])
+            if torch.equal(page[8:24], operand.to(page.dtype)):
+                return read if i == read[0] else self._verified_read(carrier, i, page)
+        return read
+
+    def _verified_read(self, carrier, index: int, page: torch.Tensor):
+        self.relational_counters['verified_corrections'] += 1
+        return index, carrier.codes[page[self.model.relational.config.cursor].long()][None].clone()
 
     def _extended_pass(self, orientation=None):
         config = self.model.relational.config

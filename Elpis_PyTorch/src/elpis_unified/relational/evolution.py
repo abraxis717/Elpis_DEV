@@ -24,6 +24,7 @@ from . import faculties as ops
 from . import forward
 from . import operands as opn
 from elpis_tower.components.ersa.kernel import delta_step, read_cells
+from ooda_dev.carrier import ResidentCarrier
 
 EXTENSION_GATES = ('stimulate', 'retain_o', 'retain_e', 'copy')
 
@@ -174,7 +175,7 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
     if 'evidence_substitution' in ablate:
         keys, values, mask, pages = keys.roll(1, 0), values.roll(1, 0), mask.roll(1, 0), pages.roll(1, 0)
 
-    def retrieve(u, hop, step=None, hard=None):
+    def retrieve(u, hop, step=None, hard=None, operand=None):
         hard = decisions == 'hard' and 'retrieval' not in relax if hard is None else hard
         if oracle_pages:
             gold = ep.gold[..., hop] if step is None else ep.gold[:, step:step + 1, hop]
@@ -183,8 +184,11 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
             code = codes[torch.gather(values, 1, gold.clamp_min(0))] * (gold >= 0)[..., None]
             index = gold
         else:
-            code, index = ops.read(ops.scores(tower, u, keys, mask), values, codes, hard=hard,
-                                   temperature=cfg.temperature)
+            ranked = ops.scores(tower, u, keys, mask)
+            code, index = ops.read(ranked, values, codes, hard=hard, temperature=cfg.temperature)
+            if operand is not None and hard and ext is not None and ext.verify_top_k:
+                index = _verified(ranked, index, pages, operand, ext.verify_top_k)
+                code = codes[torch.gather(values, 1, index.clamp_min(0))] * (index >= 0)[..., None]
         if 'harp' in ablate:
             code = torch.zeros_like(code)
         if 'harp_permute' in ablate:
@@ -338,7 +342,7 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
         flat = spans.reshape(-1, spans.shape[-1])
         queries = encoder.queries(flat).to(h.dtype).reshape(B, T * spans.shape[2], -1)
         span_queries = queries
-        code_s, index_s = retrieve(queries, 0, hard=True)
+        code_s, index_s = retrieve(queries, 0, hard=True, operand=flat.reshape(B, -1, flat.shape[-1]))
         span_reads = (code_s.reshape(B, T, spans.shape[2], -1), index_s.reshape(B, T, spans.shape[2]))
 
     pi1 = None
@@ -405,7 +409,7 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
             alpha = torch.zeros_like(alpha)
         if extended('orient.lookup') or extended('decide.lookup'):
             queries = encoder.queries(slots.reshape(-1, opn.KEY_WIDTH)).to(h.dtype).reshape(B, slots.shape[1], -1)
-            code_r, index_r = retrieve(queries, 0, hard=True)
+            code_r, index_r = retrieve(queries, 0, hard=True, operand=slots)
             register_reads = (code_r, index_r)
 
     def register_source(valid_like):
@@ -442,10 +446,10 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
             code_u, index_u = retrieve(u2, 1)
             value2, value2_valid = opn.value_operand(pages, index1)
             qv = encoder.queries(value2.reshape(-1, opn.KEY_WIDTH)).to(h.dtype).reshape(B, T, -1)
-            code_v, index_v = retrieve(qv, 1, hard=True)
+            code_v, index_v = retrieve(qv, 1, hard=True, operand=value2)
             reg_code, reg_index = register_source(index_u)
             n = spans.shape[2]
-            code_s2, index_s2 = retrieve(span_queries, 1, hard=True)
+            code_s2, index_s2 = retrieve(span_queries, 1, hard=True, operand=spans.reshape(B, -1, spans.shape[-1]))
             candidates = torch.cat((code_u[:, :, None], code_v[:, :, None], reg_code[:, :, None],
                                     code_s2.reshape(B, T, n, -1)), 2)
             indices = torch.cat((index_u[:, :, None], index_v[:, :, None], reg_index[:, :, None],
@@ -548,6 +552,26 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
                  values=utility, index=torch.stack((index1, index2), -1), h=h, copy_gate=copy_gate,
                  copy_value=copy_value, lookup=pi1, lookup2=pi2, stimulate=stimulate_gates, retain_o=g_ro,
                  retain_e=g_re, value_o=v_orient, value_e=v_evidence)
+
+
+def _verified(ranked: torch.Tensor, index: torch.Tensor, pages: torch.Tensor, operand: torch.Tensor,
+              top_k: int) -> torch.Tensor:
+    """Per query ``[B, Q]``: among the ``top_k`` ranked candidates, the first whose key bytes (8..23) equal the
+    operand's; the best ranked when none does. Equal scores (identical keys) are ordered as the contiguous
+    carrier orders its candidates, so serving chooses the same page."""
+    k = min(top_k, ranked.shape[-1])
+    order = torch.stack([ResidentCarrier.cue(row).sort().indices for row in pages])    # the directory's order
+    arranged = torch.gather(ranked, 2, order[:, None].expand_as(ranked))
+    ranking = arranged.argsort(dim=-1, descending=True, stable=True)[..., :k]
+    values = torch.gather(arranged, 2, ranking)                                        # [B, Q, k]
+    top = torch.gather(order[:, None].expand_as(ranked), 2, ranking)
+    index = torch.where(index >= 0, top[..., 0], index)
+    keys = pages[:, :, 8:24]                                                           # [B, P, 16]
+    picked = torch.gather(keys[:, None].expand(-1, top.shape[1], -1, -1), 2, top[..., None].expand(*top.shape, 16))
+    match = (picked == operand[:, :, None].to(picked.dtype)).all(-1) & torch.isfinite(values)
+    first = match.int().argmax(-1)
+    chosen = torch.gather(top, 2, first[..., None])[..., 0]
+    return torch.where(match.any(-1), chosen, index)
 
 
 def _control_choice(ext, masked: torch.Tensor, hop: int, generator) -> torch.Tensor:

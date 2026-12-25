@@ -107,6 +107,8 @@ class TowerConfig:
             extension = out["relational"].pop("extension")
             if extension is not None:                    # R12 configurations serialize unchanged
                 extension["relationships"] = list(extension["relationships"])
+                if not extension.get("verify_top_k"):    # R13 extensions serialize unchanged
+                    extension.pop("verify_top_k", None)
                 out["relational"]["extension"] = extension
         return out
 
