@@ -64,6 +64,11 @@ proposes write, erase and read gates, key sources (current, previous, two back, 
 (current, previous, the value byte of the page the query retrieves) and a copy gate. Gates start closed: an
 untrained controller performs no operation and the action equals the tower's direct action under the policy.
 
+The retrieved value source reads a resident page without a route hop: writing it and reading it back is direct
+value copying, a second retrieval path that trained controllers used on most lookup positions
+(`evidence/R14/value_retrieval.json`). `MemorySpec.price_value_retrieval` prices each such write like a hop;
+`MemoryConfig.value_retrieval=False` removes the source (its writes are blocked). Both are off by default.
+
 A read reaches the decision as a message to the integration (zero for an empty read) and as a gated copy of the
 read estimate's direction into the decision latent.
 
