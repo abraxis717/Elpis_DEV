@@ -343,6 +343,12 @@
     "frozen_learned": "pretrained faculties with a bounded learned interface calibration: per input dimension a gain in [0.5, 1.5] and a shift of at most half the input RMS (zero parameters: identity)"
    },
    "rules": "the temporal justification rule and the calibration comparison apply unchanged; both arms run after the queued studies in a study of their own (followup.json)"
+  },
+  {
+   "date": "2026-12-25",
+   "declared_before": "any R14J integrated run",
+   "study": "R14J computation economy",
+   "added_arm": "integ_zero_cost: the integrated principal trained with zero hop and operation price, seeds 40001, 7, 123, in the follow-up study (the matched zero-cost control the assignment names)"
   }
  ]
 }

@@ -334,6 +334,9 @@ def followup_studies(settings: dict) -> list:
     train = memory_train(settings)
     out += [cfg('frozen_learned', s, {**relational_config(memory={}), 'interface_calibration': 'bounded'}, train,
                 memory_eval(), condition='pretrained') for s in SEEDS]
+    relational, principal = integrated_arms(settings, settings['integrated_steps'])['integ_integrated']
+    free = {**principal, 'cost': 0.0, 'memory_cost': 0.0}      # the matched zero-cost control (amendment)
+    out += [cfg('integ_zero_cost', s, relational, free, integrated_eval()) for s in SEEDS]
     return out
 
 
@@ -689,7 +692,8 @@ def integrated_studies(settings) -> list:
 # a study is built when the runs it depends on are complete
 DEPENDS = {'hop2': {'hop2_calibration': None}, 'integrated': {'integrated_steps': None},
            'integrated_steps': {'integrated_calibration': None},
-           'integrated_calibration': {'memory': 'mem_exact', 'hop2': None, 'selection': None}}
+           'integrated_calibration': {'memory': 'mem_exact', 'hop2': None, 'selection': None},
+           'followup': {'integrated_steps': None}}
 STUDIES = {'calibration': calibration_studies, 'integrated_calibration': integrated_calibration_studies,
            'integrated_steps': integrated_steps_studies,
            'integrated': integrated_studies, 'selection': selection_studies, 'stimulation': stimulation_studies, 'hop2_calibration': hop2_calibration_studies, 'hop2': hop2_studies, 'memory': memory_studies, 'credit': credit_studies,
@@ -732,7 +736,9 @@ def main(argv=None) -> int:
     for name in needed:
         path = out / f'{name}.json'
         report = json.loads(path.read_text()) if path.is_file() else {'runs': []}
-        kept = [r for r in report['runs'] if not r.get('error') and r12.same_sources(r.get('commit', ''))]
+        # studies being run keep only runs of unchanged sources; dependencies are read as inputs, never re-saved
+        kept = [r for r in report['runs'] if not r.get('error')
+                and (name not in studies or r12.same_sources(r.get('commit', '')))]
         report.update(study=name, environment=environment(), runs=kept)
         if name == 'calibration':
             report['grid'] = {k: list(v) for k, v in GRID.items()}
@@ -743,8 +749,8 @@ def main(argv=None) -> int:
 
     def settings_for(name) -> dict:
         settings = {}
-        integration = name in ('integrated_calibration', 'integrated_steps', 'integrated')
-        if integration or name in ('memory', 'credit', 'temporal', 'frozen', 'followup'):
+        integration = name in ('integrated_calibration', 'integrated_steps', 'integrated', 'followup')
+        if integration or name in ('memory', 'credit', 'temporal', 'frozen'):
             settings.update(select(json.loads((out / 'calibration.json').read_text()))['settings'])
         if integration:
             sources = ('memory', 'hop2', 'hop2_calibration', 'selection')
@@ -754,7 +760,7 @@ def main(argv=None) -> int:
             settings.update(qualified)
         if name == 'integrated_steps':
             settings.update(select_integrated(reports['integrated_calibration'][1]['runs']))
-        if name == 'integrated':
+        if name in ('integrated', 'followup'):
             settings.update(select_integrated(reports['integrated_calibration'][1]['runs']
                                               + reports['integrated_steps'][1]['runs']))
         if name == 'hop2':

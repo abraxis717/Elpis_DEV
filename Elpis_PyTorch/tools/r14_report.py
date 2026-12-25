@@ -542,7 +542,8 @@ def device_readiness() -> dict:
 
 # ------------------------------------------------------------------ R14J: integration, causality, compute
 INTEGRATED_ARMS = ('integ_r13_selected', 'integ_indirect', 'integ_explicit', 'integ_integrated', 'integ_fixed_ops',
-                   'integ_random_ops', 'integ_oracle_ops', 'integ_no_access', 'integ_lookup_diagnostic')
+                   'integ_random_ops', 'integ_oracle_ops', 'integ_no_access', 'integ_lookup_diagnostic',
+                   'integ_zero_cost')
 SOFT_COMPOSITIONS = ('lookup', 'chain', 'assoc4', 'register_lookup', 'delayed', 'memory_mixed', 'register_chain')
 
 
@@ -829,7 +830,8 @@ def main(argv=None) -> int:
                  **study(evidence, 'hop2_calibration'), **study(evidence, 'integrated_calibration'),
                  **study(evidence, 'integrated_steps')}
     capacity = load(evidence / 'memory_capacity.json')
-    integrated = study(evidence, 'integrated')
+    integrated = {**study(evidence, 'integrated'),
+                  **{k: v for k, v in followup.items() if k[0].startswith('integ_')}}
     semantics, evolution = internal_events(evidence, memory)
     addressing, budget = temporal(temporal_runs)
     selection, generalization, ordered = retrieval(evidence)
