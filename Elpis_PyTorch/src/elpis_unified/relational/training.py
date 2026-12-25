@@ -340,9 +340,8 @@ class FrozenTrainer:
         self.tower, self.spec = tower, spec
         tower.set_mode(False)
         if spec.calibration:                  # from the frozen weights as they now are (also on resume)
-            streams = [fixtures13.FAMILIES[f](calibration.SEED + i, rows=16).x
-                       for i, f in enumerate(dict.fromkeys(spec.families))]     # inputs only, never targets
-            self.calibration_report = calibration.calibrate(tower, spec.calibration, streams=streams)
+            self.calibration_report = calibration.calibrate(tower, spec.calibration,
+                                                            streams=self.calibration_streams())
         self.groups = ownership(tower, spec.joint)
         trainable = set(self.groups['trainable'])
         for name, p in tower.named_parameters():
@@ -354,6 +353,11 @@ class FrozenTrainer:
         self.digest_before = frozen_digest(tower, self.frozen_names)
         self.objective = Objective(tower, spec)
         self.step_count = 0
+
+    def calibration_streams(self) -> list:
+        """Inputs only (never targets), from the trained families."""
+        return [fixtures13.FAMILIES[f](calibration.SEED + i, rows=16).x
+                for i, f in enumerate(dict.fromkeys(self.spec.families))]
 
     def context_size(self, step: int) -> int | None:
         size = None

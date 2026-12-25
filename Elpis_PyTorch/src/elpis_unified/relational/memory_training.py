@@ -18,7 +18,7 @@ import math
 import torch
 from torch.nn import functional as F
 
-from . import evolution, fixtures, fixtures14, forward, memory_forward as mf
+from . import calibration, evolution, fixtures, fixtures14, forward, memory_forward as mf
 from .memory_control import KEY_SOURCES, VALUE_SOURCES
 from .training import FrozenTrainer, TrainSpec, _ce, need
 
@@ -169,6 +169,10 @@ class MemoryTrainer(FrozenTrainer):
         if self.memory is not None and self.memory.controller == 'random' and not spec.random_rates:
             self.spec = spec = dataclasses.replace(spec, random_rates=oracle_rates(spec))
             self.objective.spec = spec
+
+    def calibration_streams(self) -> list:
+        return [fixtures14.FAMILIES[f](calibration.SEED + i, rows=16).x
+                for i, f in enumerate(dict.fromkeys(self.spec.families))]
 
     def episode(self, step: int):
         spec = self.spec
