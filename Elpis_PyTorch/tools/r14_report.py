@@ -200,19 +200,23 @@ def temporal_credit(runs_credit: dict, runs_memory: dict) -> dict | None:
 
 
 def parameter_ownership(runs: dict, capacity: dict | None) -> dict | None:
+    """Parameters, optimizer and frozen conservation of every trained arm (all seeds)."""
     if not runs:
         return None
     out = {}
-    for arm in MEMORY_ARMS:
-        run = runs.get((arm, SEEDS[0]))
-        if run is None:
-            continue
-        p = run['parameters']
+    for arm in dict.fromkeys(label for label, _ in runs if not label.startswith(('calibrate_', 'integrate_', 'probe_'))):
+        rows = [runs[(arm, s)] for s in SEEDS if (arm, s) in runs] or [r for (a, _), r in runs.items() if a == arm]
+        p = rows[0]['parameters']
+        frozen = [r['frozen'] for r in rows]
         out[arm] = {'total': p['total'], 'trainable': p['trainable'], 'relational': p['relational'],
-                    'frozen': run['frozen']['frozen_parameters'],
+                    'active_per_route': p.get('active_per_route'), 'frozen': frozen[0]['frozen_parameters'],
                     'by_part': {k: v.get('total') for k, v in p['by_part'].items()},
-                    'within_budget': p['trainable'] <= 275203}
+                    'within_budget': p['trainable'] <= 275203,
+                    'frozen_hash_before_and_after': sorted({(f['before'], f['after']) for f in frozen}),
+                    'frozen_unchanged_every_run': all(f['unchanged'] for f in frozen)}
     return {'schema': 'elpis-r14-parameter-ownership/1', 'budget': {'r13_trainable': 250185, 'maximum': 275203},
+            'optimizer': 'AdamW over the relational substrate only; frozen faculties (and their buffers) receive no '
+                         'gradient and are excluded (q14_memory_contracts)',
             'arms': out, 'private_state': None if capacity is None else capacity.get('private_state')}
 
 
@@ -1087,7 +1091,7 @@ def main(argv=None) -> int:
     selection, generalization, ordered = retrieval(evidence)
     files = {'learned_memory_control.json': learned_memory_control(evidence, memory),
              'memory_temporal_credit.json': temporal_credit(credit, memory),
-             'PARAMETER_OWNERSHIP.json': parameter_ownership(memory, capacity),
+             'PARAMETER_OWNERSHIP.json': parameter_ownership(every_run, capacity),
              'INTERNAL_EVENT_SEMANTICS.json': semantics, 'independent_memory_evolution.json': evolution,
              'learned_internal_evolution.json': learned_internal(memory),
              'frozen_compatibility.json': frozen_compatibility(evidence, frozen, memory),
