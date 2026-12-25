@@ -2555,6 +2555,1362 @@
    },
    "seconds": 2107.2,
    "commit": "3c8af75a91fa001226afbfcfb565d83f2ac7c3f5"
+  },
+  {
+   "config": {
+    "name": "commit_annealed/random/seed7",
+    "label": "commit_annealed",
+    "seed": 7,
+    "condition": "random",
+    "arm": "relational",
+    "relational": {
+     "dense_hidden": 64,
+     "relationships": [
+      "orient.route",
+      "orient.query",
+      "orient.guide",
+      "orient.publish",
+      "observe.evidence",
+      "observe.publish",
+      "decide.correct",
+      "decide.continue",
+      "decide.query",
+      "geometry.condition",
+      "temporal.condition",
+      "state.recall"
+     ],
+     "extension": {
+      "relationships": [
+       "orient.lookup",
+       "decide.lookup",
+       "orient.retain",
+       "observe.retain",
+       "state.operand",
+       "state.copy",
+       "orient.stimulate"
+      ],
+      "candidate_limit": 1024
+     }
+    },
+    "train": {
+     "steps": 6000,
+     "cost": 0.05,
+     "families": [
+      "operand_lookup",
+      "recall_lookup",
+      "update",
+      "local",
+      "register",
+      "temporal",
+      "mixed",
+      "operand_lookup",
+      "recall_lookup"
+     ],
+     "curriculum": [],
+     "route_commitment": "annealed"
+    },
+    "eval": {
+     "families": [
+      "operand_lookup",
+      "recall_lookup",
+      "recall_chain",
+      "update",
+      "local",
+      "register",
+      "temporal",
+      "mixed"
+     ],
+     "estimator_profile": true
+    },
+    "save": "commit_annealed-random-7.pt"
+   },
+   "parameters": {
+    "total": 959440,
+    "relational": 306468,
+    "by_part": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 37893,
+      "active_per_relationship": 20672
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 50049,
+      "active_per_relationship": 28992
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 50049,
+      "active_per_relationship": 37312
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 49856,
+      "active_per_relationship": 41472
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 24896,
+      "active_per_relationship": 20672
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 16706,
+      "active_per_relationship": 12482
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 20736,
+      "active_per_relationship": 16512
+     },
+     "extension": {
+      "embeddings": 448,
+      "output_heads": 14235,
+      "interfaces": 41600,
+      "total": 56283
+     }
+    },
+    "trainable": 306468,
+    "active_per_route": {
+     "plan0": 149892,
+     "plan1": 241606,
+     "plan2": 241606
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 600,
+      "loss": 4.3605,
+      "p_hop1": 0.0653
+     },
+     {
+      "step": 1200,
+      "loss": 4.0287,
+      "p_hop1": 0.0136
+     },
+     {
+      "step": 1800,
+      "loss": 3.865,
+      "p_hop1": 0.0139
+     },
+     {
+      "step": 2400,
+      "loss": 3.8251,
+      "p_hop1": 0.0312
+     },
+     {
+      "step": 3000,
+      "loss": 3.8961,
+      "p_hop1": 0.1109
+     },
+     {
+      "step": 3600,
+      "loss": 3.7062,
+      "p_hop1": 0.0935
+     },
+     {
+      "step": 4200,
+      "loss": 3.6606,
+      "p_hop1": 0.0993
+     },
+     {
+      "step": 4800,
+      "loss": 3.5885,
+      "p_hop1": 0.0909
+     },
+     {
+      "step": 5400,
+      "loss": 3.5364,
+      "p_hop1": 0.0804
+     },
+     {
+      "step": 6000,
+      "loss": 3.4735,
+      "p_hop1": 0.0745
+     }
+    ],
+    "seconds": 2257.3,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.05,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "operand_lookup",
+      "recall_lookup",
+      "update",
+      "local",
+      "register",
+      "temporal",
+      "mixed",
+      "operand_lookup",
+      "recall_lookup"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0,
+      "commitment": "soft",
+      "temperature": 1.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 7,
+     "stimulate_timing": "learned",
+     "stimulate_cost": 0.0,
+     "calibration": [],
+     "credit": null,
+     "credit_samples": 4,
+     "credit_gate_weight": 1.0,
+     "credit_content_weight": 0.5,
+     "content_weight": 0.5,
+     "hop2_page_weight": 0.0,
+     "stimulus_commitment": null,
+     "route_commitment": "annealed",
+     "span_supervision": 0.0,
+     "span_anneal": false
+    }
+   },
+   "frozen": {
+    "before": "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+    "after": "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 306468
+   },
+   "evaluation": {
+    "families": {
+     "operand_lookup": {
+      "accuracy": 0.879746835443038,
+      "soft_accuracy": 0.5886018638369404,
+      "hops_per_position": 0.2265625,
+      "unnecessary_hop_rate": 0.0107421875,
+      "missing_hop_rate": 0.01171875,
+      "kinds": {
+       "operand1": {
+        "accuracy": 0.9186046511627907,
+        "soft_accuracy": 0.6162740685218988,
+        "n": 86
+       },
+       "operand2": {
+        "accuracy": 0.8333333333333334,
+        "soft_accuracy": 0.5555489526854621,
+        "n": 72
+       }
+      }
+     },
+     "recall_lookup": {
+      "accuracy": 0.84375,
+      "soft_accuracy": 0.8749980926513672,
+      "hops_per_position": 0.0458984375,
+      "unnecessary_hop_rate": 0.0126953125,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "recall_lookup": {
+        "accuracy": 0.84375,
+        "soft_accuracy": 0.8749980926513672,
+        "n": 128
+       }
+      }
+     },
+     "recall_chain": {
+      "accuracy": 0.0390625,
+      "soft_accuracy": 0.039148789630417014,
+      "hops_per_position": 0.0673828125,
+      "unnecessary_hop_rate": 0.0126953125,
+      "missing_hop_rate": 0.013671875,
+      "kinds": {
+       "recall_chain": {
+        "accuracy": 0.0390625,
+        "soft_accuracy": 0.039148789630417014,
+        "n": 128
+       }
+      }
+     },
+     "update": {
+      "accuracy": 0.7734375,
+      "soft_accuracy": 0.7812500149011612,
+      "hops_per_position": 0.0791015625,
+      "unnecessary_hop_rate": 0.0185546875,
+      "missing_hop_rate": 0.001953125,
+      "kinds": {
+       "update": {
+        "accuracy": 0.7734375,
+        "soft_accuracy": 0.7812500149011612,
+        "n": 128
+       }
+      }
+     },
+     "local": {
+      "accuracy": 0.998991935483871,
+      "soft_accuracy": 0.998991935483871,
+      "hops_per_position": 0.0,
+      "unnecessary_hop_rate": 0.0,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "local": {
+        "accuracy": 0.998991935483871,
+        "soft_accuracy": 0.998991935483871,
+        "n": 992
+       }
+      }
+     },
+     "register": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "hops_per_position": 0.1904296875,
+      "unnecessary_hop_rate": 0.173828125,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 1.0,
+        "soft_accuracy": 1.0,
+        "n": 192
+       }
+      }
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "hops_per_position": 0.001953125,
+      "unnecessary_hop_rate": 0.001953125,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "temporal": {
+        "accuracy": 1.0,
+        "soft_accuracy": 1.0,
+        "n": 1024
+       }
+      }
+     },
+     "mixed": {
+      "accuracy": 0.6625,
+      "soft_accuracy": 0.6669632034642355,
+      "hops_per_position": 0.004557291666666667,
+      "unnecessary_hop_rate": 0.0013020833333333333,
+      "missing_hop_rate": 0.18489583333333334,
+      "kinds": {
+       "local": {
+        "accuracy": 0.9884868421052632,
+        "soft_accuracy": 0.9884759501407021,
+        "n": 608
+       },
+       "lookup1": {
+        "accuracy": 0.046875,
+        "soft_accuracy": 0.039083633571863174,
+        "n": 256
+       },
+       "register": {
+        "accuracy": 0.9453125,
+        "soft_accuracy": 1.0,
+        "n": 128
+       },
+       "delayed": {
+        "accuracy": 0.0625,
+        "soft_accuracy": 0.0625,
+        "n": 128
+       }
+      }
+     }
+    },
+    "ablations": {},
+    "estimator": {
+     "samples": 32,
+     "episodes": [
+      {
+       "family": "recall_lookup",
+       "exact_norm": 0.0019447589293122292,
+       "bias_relative": 0.4176171123981476,
+       "variance_relative": 1.8251389265060425,
+       "cosine_of_mean": 0.9834252595901489,
+       "route_probability_uncommitted": 0.0
+      },
+      {
+       "family": "update",
+       "exact_norm": 0.0073106130585074425,
+       "bias_relative": 0.5558117628097534,
+       "variance_relative": 4.000596046447754,
+       "cosine_of_mean": 0.9946818947792053,
+       "route_probability_uncommitted": 0.0
+      },
+      {
+       "family": "operand_lookup",
+       "exact_norm": 1.3240412473678589,
+       "bias_relative": 0.9917153716087341,
+       "variance_relative": 5.243950454314472e-06,
+       "cosine_of_mean": 0.7582416534423828,
+       "route_probability_uncommitted": 0.0
+      }
+     ]
+    }
+   },
+   "seconds": 2285.4,
+   "commit": "3c8af75a91fa001226afbfcfb565d83f2ac7c3f5"
+  },
+  {
+   "config": {
+    "name": "commit_st/random/seed123",
+    "label": "commit_st",
+    "seed": 123,
+    "condition": "random",
+    "arm": "relational",
+    "relational": {
+     "dense_hidden": 64,
+     "relationships": [
+      "orient.route",
+      "orient.query",
+      "orient.guide",
+      "orient.publish",
+      "observe.evidence",
+      "observe.publish",
+      "decide.correct",
+      "decide.continue",
+      "decide.query",
+      "geometry.condition",
+      "temporal.condition",
+      "state.recall"
+     ],
+     "extension": {
+      "relationships": [
+       "orient.lookup",
+       "decide.lookup",
+       "orient.retain",
+       "observe.retain",
+       "state.operand",
+       "state.copy",
+       "orient.stimulate"
+      ],
+      "candidate_limit": 1024
+     }
+    },
+    "train": {
+     "steps": 6000,
+     "cost": 0.05,
+     "families": [
+      "operand_lookup",
+      "recall_lookup",
+      "update",
+      "local",
+      "register",
+      "temporal",
+      "mixed",
+      "operand_lookup",
+      "recall_lookup"
+     ],
+     "curriculum": [],
+     "route_commitment": "st"
+    },
+    "eval": {
+     "families": [
+      "operand_lookup",
+      "recall_lookup",
+      "recall_chain",
+      "update",
+      "local",
+      "register",
+      "temporal",
+      "mixed"
+     ],
+     "estimator_profile": true
+    },
+    "save": "commit_st-random-123.pt"
+   },
+   "parameters": {
+    "total": 959440,
+    "relational": 306468,
+    "by_part": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 37893,
+      "active_per_relationship": 20672
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 50049,
+      "active_per_relationship": 28992
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 50049,
+      "active_per_relationship": 37312
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 49856,
+      "active_per_relationship": 41472
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 24896,
+      "active_per_relationship": 20672
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 16706,
+      "active_per_relationship": 12482
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 20736,
+      "active_per_relationship": 16512
+     },
+     "extension": {
+      "embeddings": 448,
+      "output_heads": 14235,
+      "interfaces": 41600,
+      "total": 56283
+     }
+    },
+    "trainable": 306468,
+    "active_per_route": {
+     "plan0": 149892,
+     "plan1": 241606,
+     "plan2": 241606
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 600,
+      "loss": 4.38,
+      "p_hop1": 0.663
+     },
+     {
+      "step": 1200,
+      "loss": 4.2301,
+      "p_hop1": 0.6916
+     },
+     {
+      "step": 1800,
+      "loss": 4.2563,
+      "p_hop1": 0.6584
+     },
+     {
+      "step": 2400,
+      "loss": 4.1704,
+      "p_hop1": 0.6766
+     },
+     {
+      "step": 3000,
+      "loss": 4.1292,
+      "p_hop1": 0.7027
+     },
+     {
+      "step": 3600,
+      "loss": 4.0278,
+      "p_hop1": 0.6802
+     },
+     {
+      "step": 4200,
+      "loss": 4.3785,
+      "p_hop1": 0.6575
+     },
+     {
+      "step": 4800,
+      "loss": 4.2209,
+      "p_hop1": 0.4272
+     },
+     {
+      "step": 5400,
+      "loss": 3.9227,
+      "p_hop1": 0.5341
+     },
+     {
+      "step": 6000,
+      "loss": 3.8899,
+      "p_hop1": 0.6157
+     }
+    ],
+    "seconds": 2191.6,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.05,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "operand_lookup",
+      "recall_lookup",
+      "update",
+      "local",
+      "register",
+      "temporal",
+      "mixed",
+      "operand_lookup",
+      "recall_lookup"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0,
+      "commitment": "soft",
+      "temperature": 1.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 123,
+     "stimulate_timing": "learned",
+     "stimulate_cost": 0.0,
+     "calibration": [],
+     "credit": null,
+     "credit_samples": 4,
+     "credit_gate_weight": 1.0,
+     "credit_content_weight": 0.5,
+     "content_weight": 0.5,
+     "hop2_page_weight": 0.0,
+     "stimulus_commitment": null,
+     "route_commitment": "st",
+     "span_supervision": 0.0,
+     "span_anneal": false
+    }
+   },
+   "frozen": {
+    "before": "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+    "after": "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 306468
+   },
+   "evaluation": {
+    "families": {
+     "operand_lookup": {
+      "accuracy": 0.660377358490566,
+      "soft_accuracy": 0.654074250527148,
+      "hops_per_position": 0.962890625,
+      "unnecessary_hop_rate": 0.8076171875,
+      "missing_hop_rate": 0.0615234375,
+      "kinds": {
+       "operand1": {
+        "accuracy": 0.875,
+        "soft_accuracy": 0.875,
+        "n": 96
+       },
+       "operand2": {
+        "accuracy": 0.3333333333333333,
+        "soft_accuracy": 0.3174254894256592,
+        "n": 63
+       }
+      }
+     },
+     "recall_lookup": {
+      "accuracy": 0.578125,
+      "soft_accuracy": 0.578125,
+      "hops_per_position": 0.9736328125,
+      "unnecessary_hop_rate": 0.9423828125,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "recall_lookup": {
+        "accuracy": 0.578125,
+        "soft_accuracy": 0.578125,
+        "n": 128
+       }
+      }
+     },
+     "recall_chain": {
+      "accuracy": 0.203125,
+      "soft_accuracy": 0.1484250770881772,
+      "hops_per_position": 0.9580078125,
+      "unnecessary_hop_rate": 0.9267578125,
+      "missing_hop_rate": 0.03125,
+      "kinds": {
+       "recall_chain": {
+        "accuracy": 0.203125,
+        "soft_accuracy": 0.1484250770881772,
+        "n": 128
+       }
+      }
+     },
+     "update": {
+      "accuracy": 0.7265625,
+      "soft_accuracy": 0.7265625,
+      "hops_per_position": 0.9765625,
+      "unnecessary_hop_rate": 0.9140625,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "update": {
+        "accuracy": 0.7265625,
+        "soft_accuracy": 0.7265625,
+        "n": 128
+       }
+      }
+     },
+     "local": {
+      "accuracy": 0.9979838709677419,
+      "soft_accuracy": 0.9969758064516129,
+      "hops_per_position": 0.26171875,
+      "unnecessary_hop_rate": 0.26171875,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "local": {
+        "accuracy": 0.9979838709677419,
+        "soft_accuracy": 0.9969758064516129,
+        "n": 992
+       }
+      }
+     },
+     "register": {
+      "accuracy": 0.8072916666666666,
+      "soft_accuracy": 0.8698057730992635,
+      "hops_per_position": 0.9423828125,
+      "unnecessary_hop_rate": 0.9423828125,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.8072916666666666,
+        "soft_accuracy": 0.8698057730992635,
+        "n": 192
+       }
+      }
+     },
+     "temporal": {
+      "accuracy": 0.998046875,
+      "soft_accuracy": 0.998046875,
+      "hops_per_position": 0.24609375,
+      "unnecessary_hop_rate": 0.24609375,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "temporal": {
+        "accuracy": 0.998046875,
+        "soft_accuracy": 0.998046875,
+        "n": 1024
+       }
+      }
+     },
+     "mixed": {
+      "accuracy": 0.46367713004484307,
+      "soft_accuracy": 0.4663643986654923,
+      "hops_per_position": 0.7545572916666666,
+      "unnecessary_hop_rate": 0.5833333333333334,
+      "missing_hop_rate": 0.016276041666666668,
+      "kinds": {
+       "local": {
+        "accuracy": 0.7993366500829188,
+        "soft_accuracy": 0.7923132673424867,
+        "n": 603
+       },
+       "lookup1": {
+        "accuracy": 0.04296875,
+        "soft_accuracy": 0.038888939656317234,
+        "n": 256
+       },
+       "register": {
+        "accuracy": 0.0859375,
+        "soft_accuracy": 0.16301179863512516,
+        "n": 128
+       },
+       "delayed": {
+        "accuracy": 0.1015625,
+        "soft_accuracy": 0.08914316818118095,
+        "n": 128
+       }
+      }
+     }
+    },
+    "ablations": {},
+    "estimator": {
+     "samples": 32,
+     "episodes": [
+      {
+       "family": "recall_lookup",
+       "exact_norm": 0.06326581537723541,
+       "bias_relative": 0.006253430154174566,
+       "variance_relative": 0.00500514404848218,
+       "cosine_of_mean": 0.9999873042106628,
+       "route_probability_uncommitted": 0.0
+      },
+      {
+       "family": "update",
+       "exact_norm": 0.04535973072052002,
+       "bias_relative": 0.009680395945906639,
+       "variance_relative": 0.000432753877248615,
+       "cosine_of_mean": 0.9999991059303284,
+       "route_probability_uncommitted": 0.0
+      },
+      {
+       "family": "operand_lookup",
+       "exact_norm": 0.06591582298278809,
+       "bias_relative": 0.34704896807670593,
+       "variance_relative": 7.495643615722656,
+       "cosine_of_mean": 0.9379677772521973,
+       "route_probability_uncommitted": 0.0
+      }
+     ]
+    }
+   },
+   "seconds": 2227.7,
+   "commit": "3c8af75a91fa001226afbfcfb565d83f2ac7c3f5"
+  },
+  {
+   "config": {
+    "name": "commit_annealed/random/seed123",
+    "label": "commit_annealed",
+    "seed": 123,
+    "condition": "random",
+    "arm": "relational",
+    "relational": {
+     "dense_hidden": 64,
+     "relationships": [
+      "orient.route",
+      "orient.query",
+      "orient.guide",
+      "orient.publish",
+      "observe.evidence",
+      "observe.publish",
+      "decide.correct",
+      "decide.continue",
+      "decide.query",
+      "geometry.condition",
+      "temporal.condition",
+      "state.recall"
+     ],
+     "extension": {
+      "relationships": [
+       "orient.lookup",
+       "decide.lookup",
+       "orient.retain",
+       "observe.retain",
+       "state.operand",
+       "state.copy",
+       "orient.stimulate"
+      ],
+      "candidate_limit": 1024
+     }
+    },
+    "train": {
+     "steps": 6000,
+     "cost": 0.05,
+     "families": [
+      "operand_lookup",
+      "recall_lookup",
+      "update",
+      "local",
+      "register",
+      "temporal",
+      "mixed",
+      "operand_lookup",
+      "recall_lookup"
+     ],
+     "curriculum": [],
+     "route_commitment": "annealed"
+    },
+    "eval": {
+     "families": [
+      "operand_lookup",
+      "recall_lookup",
+      "recall_chain",
+      "update",
+      "local",
+      "register",
+      "temporal",
+      "mixed"
+     ],
+     "estimator_profile": true
+    },
+    "save": "commit_annealed-random-123.pt"
+   },
+   "parameters": {
+    "total": 959440,
+    "relational": 306468,
+    "by_part": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 37893,
+      "active_per_relationship": 20672
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 50049,
+      "active_per_relationship": 28992
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 50049,
+      "active_per_relationship": 37312
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 49856,
+      "active_per_relationship": 41472
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 24896,
+      "active_per_relationship": 20672
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 16706,
+      "active_per_relationship": 12482
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 20736,
+      "active_per_relationship": 16512
+     },
+     "extension": {
+      "embeddings": 448,
+      "output_heads": 14235,
+      "interfaces": 41600,
+      "total": 56283
+     }
+    },
+    "trainable": 306468,
+    "active_per_route": {
+     "plan0": 149892,
+     "plan1": 241606,
+     "plan2": 241606
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 600,
+      "loss": 4.3682,
+      "p_hop1": 0.2935
+     },
+     {
+      "step": 1200,
+      "loss": 3.9564,
+      "p_hop1": 0.305
+     },
+     {
+      "step": 1800,
+      "loss": 3.8178,
+      "p_hop1": 0.0714
+     },
+     {
+      "step": 2400,
+      "loss": 3.6845,
+      "p_hop1": 0.0728
+     },
+     {
+      "step": 3000,
+      "loss": 3.5809,
+      "p_hop1": 0.043
+     },
+     {
+      "step": 3600,
+      "loss": 3.5557,
+      "p_hop1": 0.1412
+     },
+     {
+      "step": 4200,
+      "loss": 3.6192,
+      "p_hop1": 0.1495
+     },
+     {
+      "step": 4800,
+      "loss": 3.551,
+      "p_hop1": 0.1565
+     },
+     {
+      "step": 5400,
+      "loss": 3.475,
+      "p_hop1": 0.1644
+     },
+     {
+      "step": 6000,
+      "loss": 3.4831,
+      "p_hop1": 0.1901
+     }
+    ],
+    "seconds": 2282.3,
+    "spec": {
+     "steps": 6000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.05,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "operand_lookup",
+      "recall_lookup",
+      "update",
+      "local",
+      "register",
+      "temporal",
+      "mixed",
+      "operand_lookup",
+      "recall_lookup"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0,
+      "commitment": "soft",
+      "temperature": 1.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [],
+     "curriculum_families": [
+      "lookup",
+      "chain"
+     ],
+     "seed": 123,
+     "stimulate_timing": "learned",
+     "stimulate_cost": 0.0,
+     "calibration": [],
+     "credit": null,
+     "credit_samples": 4,
+     "credit_gate_weight": 1.0,
+     "credit_content_weight": 0.5,
+     "content_weight": 0.5,
+     "hop2_page_weight": 0.0,
+     "stimulus_commitment": null,
+     "route_commitment": "annealed",
+     "span_supervision": 0.0,
+     "span_anneal": false
+    }
+   },
+   "frozen": {
+    "before": "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+    "after": "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 306468
+   },
+   "evaluation": {
+    "families": {
+     "operand_lookup": {
+      "accuracy": 0.8805031446540881,
+      "soft_accuracy": 0.8519361124098676,
+      "hops_per_position": 0.6650390625,
+      "unnecessary_hop_rate": 0.509765625,
+      "missing_hop_rate": 0.0615234375,
+      "kinds": {
+       "operand1": {
+        "accuracy": 0.9791666666666666,
+        "soft_accuracy": 0.978092352549235,
+        "n": 96
+       },
+       "operand2": {
+        "accuracy": 0.7301587301587301,
+        "soft_accuracy": 0.6596980321974981,
+        "n": 63
+       }
+      }
+     },
+     "recall_lookup": {
+      "accuracy": 0.875,
+      "soft_accuracy": 0.9375,
+      "hops_per_position": 0.3330078125,
+      "unnecessary_hop_rate": 0.3076171875,
+      "missing_hop_rate": 0.005859375,
+      "kinds": {
+       "recall_lookup": {
+        "accuracy": 0.875,
+        "soft_accuracy": 0.9375,
+        "n": 128
+       }
+      }
+     },
+     "recall_chain": {
+      "accuracy": 0.0,
+      "soft_accuracy": 0.11321146413683891,
+      "hops_per_position": 0.3369140625,
+      "unnecessary_hop_rate": 0.3095703125,
+      "missing_hop_rate": 0.03125,
+      "kinds": {
+       "recall_chain": {
+        "accuracy": 0.0,
+        "soft_accuracy": 0.11321146413683891,
+        "n": 128
+       }
+      }
+     },
+     "update": {
+      "accuracy": 0.84375,
+      "soft_accuracy": 0.96875,
+      "hops_per_position": 0.384765625,
+      "unnecessary_hop_rate": 0.349609375,
+      "missing_hop_rate": 0.02734375,
+      "kinds": {
+       "update": {
+        "accuracy": 0.84375,
+        "soft_accuracy": 0.96875,
+        "n": 128
+       }
+      }
+     },
+     "local": {
+      "accuracy": 0.998991935483871,
+      "soft_accuracy": 0.998988151550293,
+      "hops_per_position": 0.0,
+      "unnecessary_hop_rate": 0.0,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "local": {
+        "accuracy": 0.998991935483871,
+        "soft_accuracy": 0.998988151550293,
+        "n": 992
+       }
+      }
+     },
+     "register": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "hops_per_position": 0.4228515625,
+      "unnecessary_hop_rate": 0.4228515625,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 1.0,
+        "soft_accuracy": 1.0,
+        "n": 192
+       }
+      }
+     },
+     "temporal": {
+      "accuracy": 1.0,
+      "soft_accuracy": 1.0,
+      "hops_per_position": 0.0,
+      "unnecessary_hop_rate": 0.0,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "temporal": {
+        "accuracy": 1.0,
+        "soft_accuracy": 1.0,
+        "n": 1024
+       }
+      }
+     },
+     "mixed": {
+      "accuracy": 0.6618834080717488,
+      "soft_accuracy": 0.6734589855232581,
+      "hops_per_position": 0.008463541666666666,
+      "unnecessary_hop_rate": 0.00390625,
+      "missing_hop_rate": 0.18294270833333334,
+      "kinds": {
+       "local": {
+        "accuracy": 0.9917081260364843,
+        "soft_accuracy": 0.9916555426804778,
+        "n": 603
+       },
+       "lookup1": {
+        "accuracy": 0.05078125,
+        "soft_accuracy": 0.058683759765699506,
+        "n": 256
+       },
+       "register": {
+        "accuracy": 0.90625,
+        "soft_accuracy": 0.9909006357192993,
+        "n": 128
+       },
+       "delayed": {
+        "accuracy": 0.0859375,
+        "soft_accuracy": 0.08656369335949421,
+        "n": 128
+       }
+      }
+     }
+    },
+    "ablations": {},
+    "estimator": {
+     "samples": 32,
+     "episodes": [
+      {
+       "family": "recall_lookup",
+       "exact_norm": 0.3501806855201721,
+       "bias_relative": 137190.265625,
+       "variance_relative": 40495128576.0,
+       "cosine_of_mean": 0.21809665858745575,
+       "route_probability_uncommitted": 1.0
+      },
+      {
+       "family": "update",
+       "exact_norm": 0.2815256416797638,
+       "bias_relative": 184930.359375,
+       "variance_relative": 46600986624.0,
+       "cosine_of_mean": -0.9720104336738586,
+       "route_probability_uncommitted": 1.0
+      },
+      {
+       "family": "operand_lookup",
+       "exact_norm": 1.488869309425354,
+       "bias_relative": 2417.080322265625,
+       "variance_relative": 6342025.5,
+       "cosine_of_mean": 0.9598252773284912,
+       "route_probability_uncommitted": 0.22499999403953552
+      }
+     ]
+    }
+   },
+   "seconds": 2320.9,
+   "commit": "3c8af75a91fa001226afbfcfb565d83f2ac7c3f5"
   }
  ],
  "study": "commitment",
