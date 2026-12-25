@@ -636,6 +636,44 @@ def failure_localization(evidence: Path) -> dict | None:
     return out if out['findings'] else None
 
 
+def trained_commitment(evidence: Path, runs: dict, labels: tuple, filename: str) -> dict | None:
+    """The R14C arms trained with other commitments, added to the evaluation-only record ``filename``."""
+    base = load(evidence / filename)
+    if base is None or not any((label, s) in runs for label in labels for s in SEEDS):
+        return None
+    arms: dict = {}
+    for label in labels:
+        for s in SEEDS:
+            run = runs.get((label, s))
+            if run is None:
+                continue
+            evaluation = run['evaluation']
+            row = {'families': {f: {'hard': v['accuracy'], 'soft': v['soft_accuracy'],
+                                    'kinds': {k: x['accuracy'] for k, x in v['kinds'].items()}}
+                                for f, v in evaluation['families'].items()}}
+            for extra in ('stimulus', 'estimator'):
+                if extra in evaluation:
+                    row[extra] = evaluation[extra]
+            arms.setdefault(label, {})[str(s)] = row
+    base['trained_arms'] = arms
+    return base
+
+
+def trained_table(record: dict) -> str:
+    """Mean hard accuracy (soft beside) per family of each trained commitment arm."""
+    arms = record['trained_arms']
+    families = list(next(iter(next(iter(arms.values())).values()))['families'])
+    rows = []
+    for label, per_seed in arms.items():
+        row = [label]
+        for f in families:
+            hard = [v['families'][f]['hard'] for v in per_seed.values()]
+            soft = [v['families'][f]['soft'] for v in per_seed.values()]
+            row.append(f'{mean(hard):.3f} ({mean(soft):.3f})')
+        rows.append(row)
+    return md_table(['arm'] + families, rows)
+
+
 def device_readiness(evidence: Path) -> dict:
     import shutil
 
@@ -993,6 +1031,11 @@ def results_markdown(evidence: Path) -> str:
             rows = [[g['status'], g['gate'], ', '.join(f'{k}={v}' for k, v in g.items() if k not in
                                                        ('gate', 'status'))] for g in section['gates']]
             out += [f"### {section['name']}", '', md_table(['status', 'gate', 'measured'], rows), '']
+    for title, filename in (('Stimulation weighting, trained arms (R14C)', 'stimulation_weighting.json'),
+                            ('Route and operand commitment, trained arms (R14C)', 'hard_commitment.json')):
+        record = read(filename)
+        if record and record.get('trained_arms'):
+            out += [f'## {title}', '', 'Hard accuracy, soft beside, mean over seeds.', '', trained_table(record), '']
     learned = read('learned_memory_control.json')
     if learned:
         entries = ['assoc4', 'assoc16', 'overwrite', 'erase', 'register', 'retain128', 'register_lookup', 'delayed',
@@ -1162,7 +1205,13 @@ def main(argv=None) -> int:
              'causal_utilization.json': causal_utilization(evidence, integrated),
              'quality_compute_pareto.json': pareto(integrated, evidence),
              'architectural_comparison.json': architectural_comparison(evidence, integrated),
-             'causal_control_qualification.json': causal_control(evidence, memory, integrated)}
+             'causal_control_qualification.json': causal_control(evidence, memory, integrated),
+             'stimulation_weighting.json': trained_commitment(evidence, study(evidence, 'stimulation'),
+                                                              ('stim_hard_forward', 'stim_annealed'),
+                                                              'stimulation_weighting.json'),
+             'hard_commitment.json': trained_commitment(evidence, study(evidence, 'commitment'),
+                                                        ('commit_expected', 'commit_st', 'commit_annealed'),
+                                                        'hard_commitment.json')}
     sections = [{'name': 'mechanical', 'gates': mechanical_gates(evidence, every_run)}]
     if memory:
         sections.append({'name': 'learned memory', 'gates': files['learned_memory_control.json']['gates']})
