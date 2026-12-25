@@ -182,6 +182,7 @@ def components(torch, ep, memory_weights, count: int) -> dict:
     part = cells[0][..., config.explicit()]
     micro = {}
     for name, fn in (('delta_overwrite', lambda: mem.apply(part, key, value, erase=torch.ones(4), write=torch.ones(4))),
+                     ('delta_erase', lambda: mem.apply(part, key, value, erase=torch.ones(4), write=torch.zeros(4))),
                      ('delta_read', lambda: mem.read(part, key))):
         samples = []
         for i in range(count + WARM):
@@ -190,6 +191,24 @@ def components(torch, ep, memory_weights, count: int) -> dict:
             samples.append(time.perf_counter() - began)
         micro[name] = stats(samples[WARM:])
     out['operator_micro'] = micro
+    return out
+
+
+def allocations(torch, ep, weights, memory_weights) -> dict:
+    """Bytes allocated by one complete one-hop action (CPU allocator, profiler): temporary tensors."""
+    from torch.profiler import ProfilerActivity, profile
+    torch.set_num_threads(1)
+    out = {}
+    for model, w in (('relational', weights), ('memory', memory_weights)):
+        tower = build(torch, 'r13' if model == 'relational' else 'memory', w, 1, False)
+        session = session_of(torch, tower, 'r13' if model == 'relational' else 'memory', False, ep)
+        actions(torch, session, 'r13' if model == 'relational' else 'memory', ep.x, 1)
+        with profile(activities=[ProfilerActivity.CPU], profile_memory=True) as prof:
+            ticket, _, _ = session.prepare_relational()
+            session.commit(ticket, ep.x[0, 3].reshape(1, 1))
+        allocated = sum(e.self_cpu_memory_usage for e in prof.key_averages() if e.self_cpu_memory_usage > 0)
+        out[model] = {'bytes_allocated_per_action': int(allocated)}
+        session.retire()
     return out
 
 
@@ -309,6 +328,7 @@ def main(argv=None) -> int:
                                    performance['complete_actions'][f'{threads}_threads'].items()}), flush=True)
     performance['components_memory_one_hop'] = components(torch, ep, args.memory_weights, args.count)
     performance['byte_free_evolution'] = evolution(torch, ep, args.count)
+    performance['temporary_allocation'] = allocations(torch, ep, args.weights, args.memory_weights)
     native = {'schema': 'elpis-r14-native-specialization/1', **head, 'byte_steps': byte_steps(torch, args.count),
               'note': 'the traced partition step is installed with the inference plan and invalidated with it; no '
                       'numerical contract changes; no native (non-traceable) inference path was added'}
