@@ -46,7 +46,7 @@ python -B tools/r14_experiments.py \
   --study memory,hop2_calibration,selection,hop2,integrated_calibration,integrated_steps,integrated,credit,temporal,frozen,stimulation,commitment \
   --workers 4 --cache $R14 --out $RUNS
 python -B tools/r14_experiments.py --study retrieval_probe,lr_probe --workers 4 --cache $R14 --out $RUNS
-python -B tools/r14_experiments.py --study followup,retrieval_paths,integrated_lr --workers 4 --cache $R14 --out $RUNS
+python -B tools/r14_experiments.py --study followup,retrieval_paths,curriculum,integrated_lr --workers 4 --cache $R14 --out $RUNS
 ```
 
 `integrated_lr` runs nothing unless a lower-learning-rate candidate wins the seed-1 rule (it did not).
