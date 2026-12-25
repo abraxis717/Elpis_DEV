@@ -244,12 +244,52 @@ def feedback(suite, torch):
                               'rejected': int(session.memory_counters['rejected'])})
 
 
+def horizon(suite, torch):
+    """A long context: explicit content, protected columns, and where the context is encoded."""
+    from elpis_unified import TowerConfig, UnifiedTower
+    from elpis_unified.relational import RelationalConfig
+    from elpis_unified.relational import fixtures14 as f14
+    from elpis_unified.relational.memory import MemoryConfig, MemoryOp
+    from elpis_unified.relational.memory_session import MemorySession
+    ep = f14.heldout('memory_mixed', 40001)[0]
+    tower = UnifiedTower(TowerConfig(seed=40001, relational=RelationalConfig(dense_hidden=64, memory=MemoryConfig())))
+    tower.seal_inference()                                    # untrained: the controller performs no operation
+    session = MemorySession(tower)
+    encodes: list = []
+    published, appended = tower.publish_resident, getattr(session, 'ingest_resident')
+    tower.publish_resident = lambda *a, **k: (encodes.append('publish'), published(*a, **k))[1]
+    session.ingest_resident = lambda *a, **k: (encodes.append('append'), appended(*a, **k))[1]
+    session.admit_initial(ep.pages[0], ep.x[0, :12])
+    config = tower.relational.config.memory
+    key = torch.zeros(4, config.width())
+    key[:, 7] = 1.0
+    value = (config.value_gain * tower.core.backbone.embed.weight[ord('q')]).reshape(4, 32)
+    written, _ = session.apply_memory(MemoryOp('overwrite', session.memory_revisions(), session.memory_sequence + 1,
+                                               key, value, torch.ones(4)))
+    data = bytes(int(v) for v in ep.x.reshape(-1).tolist())
+    stream = (data * (4096 // len(data) + 1))[:4096]
+    for byte in stream:
+        session.observe_external(bytes([byte]), resident=False)
+    _, later = session.apply_memory(MemoryOp('read', session.memory_revisions(), session.memory_sequence + 1, key))
+    cells = session._s.cells[0]
+    suite.check(written and torch.equal(later, value) and bool(torch.isfinite(cells).all())
+                and bool((cells[..., :3] == 0).all()),
+                'long horizon: after 4096 byte steps an explicit association reads back exactly, the state is finite '
+                'and the protected columns are untouched', steps=len(stream), position=session._s.position)
+    suite.check(encodes == ['publish'] and session.full_context_admissions == 1,
+                'the context is encoded once at initial admission; byte steps and internal operations encode none',
+                encodes=encodes, full_context_admissions=session.full_context_admissions)
+    suite.metric('long_horizon', {'byte_steps': len(stream), 'full_context_admissions': session.full_context_admissions,
+                                  'context_encodes_after_admission': len(encodes) - 1})
+
+
 def main() -> int:
     import torch
     torch.set_num_threads(1)
     suite = Suite('q14_events', 'R14', seed=40001)
     events(suite, torch)
     feedback(suite, torch)
+    horizon(suite, torch)
     return suite.finish()
 
 
