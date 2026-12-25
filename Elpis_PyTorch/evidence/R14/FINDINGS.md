@@ -55,8 +55,7 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
 
 ## Learned explicit memory (R14D)
 
-*Principal, controls, authority policies and credit sources complete (three seeds); the curriculum arm is
-pending.*
+*All arms complete (three seeds).*
 
 - **Direct control learns what indirect stimulation did not:** associations (load 1 to 16) 0.99-1.00, register
   recall 0.97-1.00, retention over 128 bytes 0.98-1.00, with associative-state removal dropping them to chance.
@@ -82,6 +81,9 @@ pending.*
 - **Operation price 0.05** (amendment arm) holds values better (register-then-lookup 0.67, delayed 0.34, erase
   0.91 on average) at the price of retention over 128 bytes (0.85) and a soft-to-hard gap of 0.13; its gates still
   fail.
+- **Curriculum training** (isolated operations, then mixed trajectories; separately declared) does not fix composed
+  recall (register-then-lookup 0.10-0.35, delayed 0.06-0.31) or the unnecessary writes, and lowers lookup to 0.60;
+  associations stay at 1.00.
 - **Direct against indirect under matched conditions:** R13's feedback-only stimulation and latent evolution hold one
   register (0.77-0.90 and 0.16-1.00) but not associations (0.05-0.38 at load 4, against 1.00 for direct control);
   they keep local and lookup prediction (0.90-1.00), which the explicit-memory configurations partly lose.
@@ -121,7 +123,8 @@ pending.*
   not composed into the address) reach 0.75-0.78, and 0.54-0.60 on identities sharing their second byte. The margin
   over both controls is at least 0.22 on every seed (predeclared 0.10). Swapped order is 1.00 for every arm.
 - Retention over 16 bytes is at chance for every temporal arm (0.00-0.08): the contextual mix trains no retention.
-  *Pending: preceding-orientation addressing.*
+  Composing from the preceding orientation reaches 0.94-0.97 on the contexts but lowers plain associations (load 4
+  0.48-0.90), so the displaced composition remains the best.
 - Geometry and TBCC conditioning reach decisions only as integration messages, never address construction, and the
   memory fixtures publish no temporal signal, so their effect on address separation or retention is not evaluated.
 
@@ -143,7 +146,8 @@ pending.*
 - **On the synthetically pretrained faculties the principal keeps values but not associations:** registers and
   retention to 512 bytes are exact (1.00), associations at load 4 are 0.13-0.33 and local and lookup prediction
   0.03-0.30. The fixed input calibration adds 0.02 on mixed memory, below the predeclared 0.05, so calibration is
-  not supported. *Pending: the bounded learned calibration.* Historical trained weights stay BLOCKED.
+  not supported. The bounded learned calibration does not help either (mixed memory 0.17 against 0.16). Historical trained
+  weights stay BLOCKED.
 
 ## Integration (R14J)
 
@@ -171,6 +175,9 @@ pending.*
   associations, registers and local prediction (1.00), but two-hop stays at chance (0.02-0.06) and unseen one-hop at
   0.03-0.10; route hops are taken on lookup mostly by seed 40001 (0.28-0.33 per position, other seeds 0.00-0.08).
   Neither arm meets the promotion rule.
+- **Zero-price control** (amendment): without operation or hop prices the principal takes both hops at every
+  position and recalls more composed values (register-then-lookup 0.26-0.85), but one-hop lookup stays at 0.47-0.87
+  and two-hop at chance.
 - **APRA does not participate** (removal changes nothing) and resident evidence barely matters (one-hop lookup entry
   0.67 to 0.65 without it). Soft-to-hard gaps are at most 0.015 on every composition.
 - **Economy:** necessary retrieval recall 0.00, necessary write recall 0.64, erase 0.04, read 0.82; unnecessary

@@ -7499,6 +7499,306 @@
      }
     }
    }
+  },
+  "integ_zero_cost/random/seed123": {
+   "study": "followup",
+   "label": "integ_zero_cost",
+   "seed": 123,
+   "weights_sha256": "3a6d3d7c1465383ca8739667c6986c5cfb7fae6e83bfad7bccfaef1f3feee285",
+   "served": {
+    "lookup": {
+     "accuracy": 0.8223039215686274,
+     "hop_retrievals_per_position": 2.0,
+     "value_retrievals_per_position": 0.1513671875,
+     "kinds": {
+      "local": {
+       "accuracy": 0.9770723104056437,
+       "n": 567,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.015873015873015872
+      },
+      "lookup1": {
+       "accuracy": 0.46987951807228917,
+       "n": 249,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.5783132530120482
+      }
+     }
+    },
+    "chain": {
+     "accuracy": 0.7731196054254007,
+     "hop_retrievals_per_position": 2.0,
+     "value_retrievals_per_position": 0.1787109375,
+     "kinds": {
+      "local": {
+       "accuracy": 0.9910071942446043,
+       "n": 556,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.030575539568345324
+      },
+      "lookup1": {
+       "accuracy": 0.553030303030303,
+       "n": 132,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.6515151515151515
+      },
+      "lookup2": {
+       "accuracy": 0.024390243902439025,
+       "n": 123,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.6260162601626016
+      }
+     }
+    },
+    "memory_mixed": {
+     "accuracy": 0.7916666666666666,
+     "hop_retrievals_per_position": 2.0,
+     "value_retrievals_per_position": 0.0712890625,
+     "kinds": {
+      "local": {
+       "accuracy": 0.7984496124031008,
+       "n": 129,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.06976744186046512
+      },
+      "lookup1": {
+       "accuracy": 0.34375,
+       "n": 96,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.4270833333333333
+      },
+      "register": {
+       "accuracy": 0.984375,
+       "n": 64,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      },
+      "assoc": {
+       "accuracy": 1.0,
+       "n": 65,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      },
+      "overwritten": {
+       "accuracy": 1.0,
+       "n": 41,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      },
+      "erased": {
+       "accuracy": 1.0,
+       "n": 37,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      }
+     }
+    },
+    "register_lookup": {
+     "accuracy": 0.6458333333333334,
+     "hop_retrievals_per_position": 1.9990234375,
+     "value_retrievals_per_position": 0.0263671875,
+     "kinds": {
+      "register_lookup": {
+       "accuracy": 0.6458333333333334,
+       "n": 192,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.026041666666666668
+      }
+     }
+    },
+    "delayed": {
+     "accuracy": 0.3046875,
+     "hop_retrievals_per_position": 1.998046875,
+     "value_retrievals_per_position": 0.009765625,
+     "kinds": {
+      "delayed": {
+       "accuracy": 0.3046875,
+       "n": 128,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      }
+     }
+    },
+    "local": {
+     "accuracy": 0.9969758064516129,
+     "hop_retrievals_per_position": 2.0,
+     "value_retrievals_per_position": 0.0419921875,
+     "kinds": {
+      "local": {
+       "accuracy": 0.9969758064516129,
+       "n": 992,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.04334677419354839
+      }
+     }
+    },
+    "lookup_64": {
+     "accuracy": 0.8396572827417381,
+     "hop_retrievals_per_position": 2.0,
+     "value_retrievals_per_position": 0.1767578125,
+     "kinds": {
+      "local": {
+       "accuracy": 0.973404255319149,
+       "n": 564,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.031914893617021274
+      },
+      "lookup1": {
+       "accuracy": 0.541501976284585,
+       "n": 253,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.6363636363636364
+      }
+     }
+    }
+   },
+   "retrieved_source_blocked": {
+    "lookup": {
+     "accuracy": 0.6948529411764706,
+     "hop_retrievals_per_position": 2.0,
+     "value_retrievals_per_position": 0.0,
+     "kinds": {
+      "local": {
+       "accuracy": 0.9770723104056437,
+       "n": 567,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      },
+      "lookup1": {
+       "accuracy": 0.05220883534136546,
+       "n": 249,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      }
+     }
+    },
+    "chain": {
+     "accuracy": 0.6954377311960542,
+     "hop_retrievals_per_position": 2.0,
+     "value_retrievals_per_position": 0.0,
+     "kinds": {
+      "local": {
+       "accuracy": 0.9910071942446043,
+       "n": 556,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      },
+      "lookup1": {
+       "accuracy": 0.06818181818181818,
+       "n": 132,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      },
+      "lookup2": {
+       "accuracy": 0.032520325203252036,
+       "n": 123,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      }
+     }
+    },
+    "memory_mixed": {
+     "accuracy": 0.7314814814814815,
+     "hop_retrievals_per_position": 2.0,
+     "value_retrievals_per_position": 0.0,
+     "kinds": {
+      "local": {
+       "accuracy": 0.8062015503875969,
+       "n": 129,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      },
+      "lookup1": {
+       "accuracy": 0.052083333333333336,
+       "n": 96,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      },
+      "register": {
+       "accuracy": 1.0,
+       "n": 64,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      },
+      "assoc": {
+       "accuracy": 1.0,
+       "n": 65,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      },
+      "overwritten": {
+       "accuracy": 1.0,
+       "n": 41,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      },
+      "erased": {
+       "accuracy": 1.0,
+       "n": 37,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      }
+     }
+    },
+    "register_lookup": {
+     "accuracy": 0.06770833333333333,
+     "hop_retrievals_per_position": 1.9990234375,
+     "value_retrievals_per_position": 0.0,
+     "kinds": {
+      "register_lookup": {
+       "accuracy": 0.06770833333333333,
+       "n": 192,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      }
+     }
+    },
+    "delayed": {
+     "accuracy": 0.0859375,
+     "hop_retrievals_per_position": 1.998046875,
+     "value_retrievals_per_position": 0.0,
+     "kinds": {
+      "delayed": {
+       "accuracy": 0.0859375,
+       "n": 128,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      }
+     }
+    },
+    "local": {
+     "accuracy": 0.9969758064516129,
+     "hop_retrievals_per_position": 2.0,
+     "value_retrievals_per_position": 0.0,
+     "kinds": {
+      "local": {
+       "accuracy": 0.9969758064516129,
+       "n": 992,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      }
+     }
+    },
+    "lookup_64": {
+     "accuracy": 0.6878824969400245,
+     "hop_retrievals_per_position": 2.0,
+     "value_retrievals_per_position": 0.0,
+     "kinds": {
+      "local": {
+       "accuracy": 0.973404255319149,
+       "n": 564,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      },
+      "lookup1": {
+       "accuracy": 0.05138339920948617,
+       "n": 253,
+       "route_hop_rate": 1.0,
+       "retrieved_write_rate": 0.0
+      }
+     }
+    }
+   }
   }
  },
  "schema": "elpis-r14-value-retrieval/1",
@@ -7513,7 +7813,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "569a3f91ab058901da9c7b32caf4f7cd60a69ec6",
+  "commit": "e09c633f19a084680a6b37098ef012d782c2b8d5",
   "dirty": false
  },
  "note": "evaluation only; weights from the R14 runs (not published), identified by their digests; held-out entries of fixtures14.INTEGRATED_EVALUATION at each run seed"
