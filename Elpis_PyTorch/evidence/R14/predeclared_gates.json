@@ -1,0 +1,277 @@
+{
+ "schema": "elpis-r14-predeclared-gates/1",
+ "programme": "ELPIS_EXPLICIT_MEMORY_CONTROL_R14",
+ "base_commit": "e7d439d84a1470b568c47435d5cdf08dcd6ea48a",
+ "committed_before": "every R14 principal training run; R13 reference reproduction runs use the unchanged R13 code and were started before this file (they test no R14 question)",
+ "rule": "thresholds, arms and seeds are not changed after results; a different question needs a separately declared assay; calibration seed 1 is never an evaluation seed",
+ "seeds": {
+  "calibration": [
+   1
+  ],
+  "evaluation": [
+   40001,
+   7,
+   123
+  ]
+ },
+ "measurement": {
+  "accuracy": "hard serving decisions on held-out episodes (seed-offset disjoint from training), per scored kind; mean over seeds unless 'every seed'",
+  "ablation_reference": "every ablation is compared with the unablated run on the same held-out episodes",
+  "leakage": "no oracle targets, fixture metadata or future bytes reach a serving decision; oracle arms are diagnostic only"
+ },
+ "parameter_budget": {
+  "r13_trainable": 250185,
+  "matched_maximum": 275203,
+  "rule": "arms above it are diagnostic and excluded from budget-matched claims; total and active parameters are reported"
+ },
+ "training": {
+  "optimizer": "AdamW, frozen faculties, relational substrate only",
+  "calibration": {
+   "principal": "mem_exact",
+   "grid": {
+    "lr": [
+     0.001,
+     0.003
+    ],
+    "steps": [
+     2000,
+     4000
+    ],
+    "supervision_end": [
+     0.5,
+     0.75
+    ]
+   },
+   "criterion": "seed 1 held-out mean accuracy over the memory eval kinds; the selected values apply to every memory-study arm",
+   "integrated": "steps in {4000, 6000} on seed 1 of the integrated arm; hop cost 0.05 (R13 selection) is not re-selected"
+  }
+ },
+ "memory_tasks": {
+  "markers": {
+   "assign": ":",
+   "query": "/",
+   "erase": "-",
+   "null_answer": ".",
+   "register_query": "?",
+   "register_lookup_query": "!",
+   "delayed_query": "="
+  },
+  "keys": "A..P familiar, Q..Z never used as keys in training",
+  "values": "a..p, drawn per episode",
+  "memory_mix": [
+   "assoc",
+   "overwrite",
+   "erase",
+   "register",
+   "retain",
+   "register_lookup",
+   "delayed",
+   "assoc",
+   "local",
+   "lookup"
+  ],
+  "eval": [
+   "assoc at loads 1,2,4,8,16",
+   "overwrite",
+   "erase",
+   "register",
+   "retain at H 1,4,16,64,128,256,512",
+   "register_lookup",
+   "delayed",
+   "local",
+   "lookup",
+   "memory_mixed",
+   "assoc with unseen keys"
+  ]
+ },
+ "authority_policies": {
+  "A": "frozen byte controller only (no explicit operations)",
+  "B": "augment: explicit operations on unprotected columns, byte step unchanged",
+  "C": "override: the byte step's retain/write/erase are moved toward identity per head by a learned gate",
+  "D": "partition: byte keys/queries and updates restricted to columns [3,14); explicit operations on columns [14,32)"
+ },
+ "mechanical_gates_zero_tolerance": {
+  "protected_coordinates_bit_identical": true,
+  "read_only_state_mutation": 0,
+  "unauthorized_parameter_mutation": 0,
+  "frozen_hash_changes": 0,
+  "stale_or_invalid_operations_committed": 0,
+  "internal_operations_advancing_external_position": 0,
+  "duplicate_external_commitments": 0,
+  "exact_mode_discrete_mismatches": 0,
+  "exact_mode_batch_single_state_mismatches": 0,
+  "full_context_reencoding_during_internal_execution": 0
+ },
+ "exact_address_oracle_gates": {
+  "recall_within_capacity": 1.0,
+  "overwrite_correct": 1.0,
+  "erase_correct": 1.0,
+  "protected_conservation": 1.0,
+  "retention_at_coefficient_one_bit_exact": true,
+  "capacity": "29 wide cells (all heads, 128-d values) and 116 narrow cells per the unprotected geometry; loads above are reported as over-capacity"
+ },
+ "dense_capability": "report load-recall curves to 116 with key Gram conditioning and interference; no perfect-recall requirement; learned dense arms are judged only up to loads where the oracle reaches 0.80",
+ "studies": {
+  "R14D_memory": {
+   "principal": "mem_exact (learned exact-address controller, policy D, straight-through hard-forward, supervision annealed to zero, delayed utility, counterfactual read and write credit)",
+   "arms": {
+    "mem_reference": "R13 selected configuration (compact, hop cost 0.05), no memory control",
+    "mem_indirect": "R13 orientation-feedback stimulation (orient.stimulate) on the same mix",
+    "mem_fixed": "explicit memory, time-invariant rule: write(key two bytes back, value current) and read(key previous) at every position",
+    "mem_oracle": "oracle operations and operands (diagnostic)",
+    "mem_exact": "principal",
+    "mem_dense": "learned dense keys (learned address projection)",
+    "mem_hybrid": "only if dense beats exact on unseen keys and exact beats dense on familiar keys, each by 0.10",
+    "mem_random": "random operations and addresses at the oracle operation rates",
+    "mem_noaccess": "principal's parameters, memory reads return zero (trained and served)",
+    "mem_augment": "principal under policy B",
+    "mem_override": "principal under policy C"
+   }
+  },
+  "R14D_temporal_credit": {
+   "arms": {
+    "credit_immediate": "operation supervision only (no task gradient into operation decisions)",
+    "credit_delayed": "task loss through the differentiable memory only",
+    "credit_cfwrite": "delayed + counterfactual write/no-write credit",
+    "credit_cfread": "delayed + counterfactual read/no-read credit",
+    "combined": "the principal"
+   }
+  },
+  "R14C_stimulation": {
+   "arms": {
+    "conserved": "R13 stim_evidence weights, hard serving",
+    "continuous": "R13 weights served with the training weighting",
+    "hard_forward_st": "trained with hard operation selection, straight-through",
+    "annealed": "trained with annealed commitment",
+    "removed": "R13 stim_none"
+   }
+  },
+  "R14C_commitment": "decompose the R13 composition soft-hard gap (retention gates, source choice, route) on the reproduced compose_learned weights, evaluation only",
+  "R14E_second_hop": {
+   "localization": "stage instrumentation and paired second-page substitutions on the reproduced selected and composition weights (diagnostic)",
+   "successors": {
+    "hop2_message": "a separate second-hop correction message into integration",
+    "hop2_from_neutral": "second refinement anchored on the neutral latent instead of the first refinement",
+    "hop2_content": "auxiliary supervision of the second page content"
+   },
+   "principal": "the successor with the best seed-1 two-hop accuracy"
+  },
+  "R14F_selection": {
+   "arms": {
+    "autonomous": "R13 retrieval_operand (reproduced)",
+    "supervised": "complete-span supervision throughout (diagnostic)",
+    "curriculum": "span supervision annealed to zero (principal)"
+   },
+   "lexical_verification": "opt-in exact key-byte check among top-ranked candidates (mechanical)"
+  },
+  "R14G_temporal": {
+   "arms": {
+    "present": "address from the current operand only",
+    "displaced": "plus one-step displaced operand",
+    "multiscale": "plus bounded exponential traces at two scales",
+    "subspaces": "heads with independently controlled retention",
+    "history_control": "present addressing with a matched extra parameter and history budget"
+   },
+   "task": "contextual associations: two-byte keys sharing bytes, order reversal, delayed recall",
+   "justified_if": "best temporal arm beats both present and history_control by 0.10 on every seed"
+  },
+  "R14I_frozen": {
+   "arms": {
+    "random": "the principal",
+    "pretrained": "R12 synthetic pretraining",
+    "pretrained_calibrated": "plus fixed input calibration"
+   },
+   "calibration_supported_if": "pretrained gain >= 0.05 and random within 0.02"
+  },
+  "R14J_integrated": {
+   "arms": {
+    "r13_selected": "R13 selected configuration",
+    "best_indirect": "orientation feedback",
+    "explicit_memory": "best explicit memory alone",
+    "integrated": "principal: every individually qualified mechanism",
+    "fixed_ops": "integrated with fixed operations",
+    "random_ops": "integrated with random operations",
+    "oracle_ops": "integrated with oracle operations (diagnostic)",
+    "no_access": "integrated parameters with memory and resident reads removed (trained)"
+   }
+  }
+ },
+ "learned_memory_gates": {
+  "arm_under_test": "mem_exact (and reported for mem_dense)",
+  "isolated_register_recall_every_seed": 0.9,
+  "retain_H128_every_seed": 0.85,
+  "register_lookup_and_delayed": {
+   "mean": 0.7,
+   "every_seed": 0.531
+  },
+  "assoc_load_4_every_seed": 0.8,
+  "assoc_state_ablation_min_drop": {
+   "tasks": [
+    "register",
+    "register_lookup",
+    "delayed",
+    "assoc load 4"
+   ],
+   "each": 0.25
+  },
+  "beats_fixed_and_random_on_memory_mixed": 0.1,
+  "local_regression": "local accuracy at least max(mem_noaccess, 0.982 R13 selected) - 0.02"
+ },
+ "retrieval_and_composition_gates": {
+  "arm_under_test": "integrated",
+  "unseen_one_hop_every_seed": 0.85,
+  "two_hop_every_seed": 0.7,
+  "held_out_composition_every_seed": 0.531,
+  "second_page_substitution": "of positions answered correctly with the original second page, >= 0.90 answer the substituted value",
+  "full_identity_selection": 0.9,
+  "distractors": "report up to 1024 candidates; promoted range degrades <= 0.05 from the low-distractor baseline",
+  "resident_ablation": "evidence-dependent accuracy under complete resident-access removal within 0.10 of the no-access arm",
+  "apra_causal_min_drop": {
+   "tasks": [
+    "lookup1",
+    "lookup2"
+   ],
+   "drop": 0.25
+  }
+ },
+ "commitment_gates": {
+  "soft_hard_gap_max": 0.05,
+  "scope": "principal composition tasks of the arm under test",
+  "hard_forward_semantics_equal_serving": true,
+  "future_information_leakage": 0,
+  "oracle_leakage": 0
+ },
+ "economy_gates": {
+  "necessary_operation_recall_min": 0.95,
+  "unnecessary_operation_rate_max": 0.15,
+  "applies_to": [
+   "retrieval hops",
+   "memory writes and erases",
+   "memory reads"
+  ],
+  "report": [
+   "MACs",
+   "memory operations",
+   "retrievals",
+   "hops",
+   "internal events"
+  ]
+ },
+ "runtime_targets": {
+  "core_direct_p50_us": 750,
+  "core_direct_p99_us": 1000,
+  "relational_direct_p50_us": 1000,
+  "relational_direct_p99_us": 1500,
+  "adaptive_byte_us": 1000,
+  "internal_memory_vs_latent_evolution_speedup": 2.0,
+  "environment": "speedups compare paths measured in the same run"
+ },
+ "statuses": [
+  "PASS",
+  "PARTIAL",
+  "HOLD",
+  "FAIL",
+  "BLOCKED"
+ ],
+ "promotion": "no successor is selected merely for passing mechanics; R13 stays selected unless a successor meets the declared comparison: at least equal on every R13-selected evaluation kind within 0.02, better on memory or composition kinds, commitment gap <= 0.05, budget-matched"
+}
