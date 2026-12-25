@@ -38,6 +38,13 @@ CALIBRATION_ENTRIES = ('assoc1', 'assoc2', 'assoc4', 'overwrite', 'erase', 'regi
                        'register_lookup', 'delayed', 'memory_mixed', 'local', 'lookup', 'assoc8', 'assoc16')
 CRITERION = CALIBRATION_ENTRIES[:11]              # the memory entries
 CONTEXT_MIX = ('contextual', 'contextual', 'assoc', 'local', 'lookup')
+R13_EVAL = ('local', 'lookup', 'chain', 'register', 'register_lookup', 'delayed', 'temporal', 'geometric',
+            'register_chain')                     # the R12/R13 held-out families
+R13_STEPS = 6000
+SECOND_HOP_ARMS = {'hop2_message': ({'second_hop': 'message'}, {}),
+                   'hop2_from_neutral': ({'second_hop': 'from_neutral'}, {}),
+                   'hop2_content': ({'second_hop': 'content'}, {}),
+                   'hop2_page': ({}, {'hop2_page_weight': 0.5})}
 
 
 def relational_config(memory: dict | None = None, extension: dict | None = None, *, publications: bool = False,
@@ -120,9 +127,32 @@ def run(config: dict, cache: Path) -> dict:
     return out
 
 
+def evaluate_families(tower, wanted: dict, seed: int) -> dict:
+    """The R12/R13 held-out families with hard execution (and the relaxation beside it), per scored kind."""
+    from elpis_unified.relational import fixtures13
+    from elpis_unified.relational.training import evaluate
+    out = {'families': {}, 'ablations': {}}
+    for family in wanted['families']:
+        held = fixtures13.heldout(family, seed, wanted.get('count', 4))
+        report = evaluate(tower, held)
+        out['families'][family] = {'accuracy': report['accuracy'], 'soft_accuracy': report['soft_accuracy'],
+                                   'hops_per_position': report['hops_per_position'],
+                                   'unnecessary_hop_rate': report['unnecessary_hop_rate'],
+                                   'missing_hop_rate': report['missing_hop_rate'],
+                                   'kinds': {k: {'accuracy': v['accuracy'], 'soft_accuracy': v['soft_accuracy'],
+                                                 'n': v['n']} for k, v in report['kinds'].items()}}
+        for intervention in wanted.get('ablations', ()):
+            ablated = evaluate(tower, held, ablate=(intervention,))
+            out['ablations'].setdefault(intervention, {})[family] = {
+                k: v['accuracy'] for k, v in ablated['kinds'].items()}
+    return out
+
+
 def evaluate_run(tower, config: dict, spec, seed: int) -> dict:
     from elpis_unified.relational import memory_training as mt
     wanted = config.get('eval', {})
+    if 'families' in wanted:
+        return evaluate_families(tower, wanted, seed)
     rates = spec.random_rates or None
     entries = wanted.get('entries', ())
     soft = set(wanted.get('soft_entries', ()))
@@ -226,7 +256,34 @@ def frozen_studies(settings: dict) -> list:
     return out
 
 
-STUDIES = {'calibration': calibration_studies, 'memory': memory_studies, 'credit': credit_studies,
+def second_hop_config(label: str, seed: int) -> dict:
+    """R14E: a successor of the R13 selected configuration (same mix, steps and hop cost as R13)."""
+    from elpis_unified.relational import fixtures
+    relational, train = SECOND_HOP_ARMS[label]
+    base = {'steps': R13_STEPS, 'cost': HOP_COST, 'families': list(fixtures.TRAIN_MIX), **train}
+    return cfg(label, seed, {**COMPACT, **relational}, base,
+               {'families': list(R13_EVAL), 'ablations': ['harp', 'apra']})
+
+
+def hop2_calibration_studies(settings=None) -> list:
+    return [second_hop_config(label, CALIBRATION_SEED) for label in SECOND_HOP_ARMS]
+
+
+def two_hop(run_: dict) -> float:
+    return run_['evaluation']['families']['chain']['kinds']['lookup2']['accuracy']
+
+
+def select_second_hop(result: dict) -> str:
+    """The successor with the best seed-1 two-hop accuracy."""
+    return max((r for r in result['runs'] if not r.get('error')), key=two_hop)['config']['label']
+
+
+def hop2_studies(settings) -> list:
+    chosen = settings['second_hop']
+    return [second_hop_config(chosen, s) for s in SEEDS]
+
+
+STUDIES = {'calibration': calibration_studies, 'hop2_calibration': hop2_calibration_studies, 'hop2': hop2_studies, 'memory': memory_studies, 'credit': credit_studies,
            'temporal': temporal_studies, 'frozen': frozen_studies}
 
 
@@ -257,9 +314,11 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     head = git_head()
     studies = args.study.split(',')
-    settings = None
-    if studies != ['calibration']:
-        settings = select(json.loads((out / 'calibration.json').read_text()))['settings']
+    settings = {}
+    if any(s not in ('calibration', 'hop2_calibration', 'hop2') for s in studies):
+        settings.update(select(json.loads((out / 'calibration.json').read_text()))['settings'])
+    if 'hop2' in studies:
+        settings['second_hop'] = select_second_hop(json.loads((out / 'hop2_calibration.json').read_text()))
     queue, reports = [], {}
     for name in studies:
         path = out / f'{name}.json'
@@ -279,6 +338,8 @@ def main(argv=None) -> int:
         path, report = reports[name]
         if name == 'calibration' and report['runs']:
             report['selected'] = select(report)
+        if name == 'hop2_calibration' and report['runs']:
+            report['selected'] = select_second_hop(report)
         report['git'] = git_head()
         path.write_text(json.dumps(report, indent=1) + '\n')
 
@@ -290,7 +351,8 @@ def main(argv=None) -> int:
             result['commit'] = head['commit']
             reports[name][1]['runs'].append(result)
             save(name)
-            held = result.get('evaluation', {}).get('held_out', {})
+            evaluation = result.get('evaluation', {})
+            held = evaluation.get('held_out') or evaluation.get('families', {})
             print(json.dumps({'done': f'{done_}/{total}', 'study': name, 'name': result['config']['name'],
                               'seconds': result.get('seconds'),
                               'accuracy': {k: round(v['accuracy'], 3) for k, v in held.items()},

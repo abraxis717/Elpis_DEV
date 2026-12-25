@@ -122,13 +122,16 @@ def run(tower, ep, *, routes: Routes = Routes(), decisions: str = 'soft', oracle
     if 'evidence_substitution' in ablate:
         keys, values, mask = keys.roll(1, 0), values.roll(1, 0), mask.roll(1, 0)
 
+    scored: dict = {}                                  # the ranking of each hop's read (training supervision)
+
     def retrieve(u, hop, step=None):
         if oracle_pages:
             gold = ep.gold[..., hop] if step is None else ep.gold[:, step:step + 1, hop]
             code = codes[torch.gather(values, 1, gold.clamp_min(0))] * (gold >= 0)[..., None]
             index = gold
         else:
-            code, index = ops.read(ops.scores(tower, u, keys, mask), values, codes, hard=decisions == 'hard',
+            scored[hop] = ops.scores(tower, u, keys, mask)
+            code, index = ops.read(scored[hop], values, codes, hard=decisions == 'hard',
                                    temperature=cfg.temperature)
         if 'harp' in ablate:
             code = torch.zeros_like(code)
@@ -204,10 +207,17 @@ def run(tower, ep, *, routes: Routes = Routes(), decisions: str = 'soft', oracle
     v1, ge_logit = published['observe.publish'], published['observe.publish.gate'][..., 0]
 
     # --------------------------------------------------------------- hop 2
+    extra_logits: dict = {}
     if cfg.max_hops >= 2:
         code2, index2 = retrieve(u2, 1)
-        z2, d2 = refine(z1, code2)
+        z2, d2 = refine(h if cfg.second_hop == 'from_neutral' else z1, code2)
         m2 = message('decide.correct', d=d2, z=z2, h=h)
+        if cfg.second_hop == 'message':
+            m2 = m2 + sub.second_hop(d2)
+        elif cfg.second_hop == 'content':
+            extra_logits['content2'] = sub.second_hop(d2) @ tower.core.backbone.embed.weight.T
+        if 1 in scored:
+            extra_logits['scores2'] = scored[1] * cfg.temperature
         v2 = sub.emit('observe.publish', code=code2, h=h)
     else:
         z2, m2, v2, index2 = z1, m1, v1, torch.full_like(index1, -1)
@@ -299,7 +309,8 @@ def run(tower, ep, *, routes: Routes = Routes(), decisions: str = 'soft', oracle
     messages = torch.stack([torch.cat((shared[0], m, *shared[1:]), -1) for m in (zero_message(), m1, m2)])
     z = torch.stack((z0, z1, z2))
     return Trace(z=z, messages=messages, p1=p1, p2=p2, write_o=g_orient, write_e=g_evidence,
-                 logits={'route': route_logit, 'continue': continue_logit, 'write_o': go_logit, 'write_e': ge_logit},
+                 logits={'route': route_logit, 'continue': continue_logit, 'write_o': go_logit, 'write_e': ge_logit,
+                         **extra_logits},
                  values=utility, index=torch.stack((index1, index2), -1), h=h)
 
 

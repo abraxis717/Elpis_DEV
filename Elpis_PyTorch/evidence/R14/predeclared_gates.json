@@ -273,5 +273,15 @@
   "FAIL",
   "BLOCKED"
  ],
- "promotion": "no successor is selected merely for passing mechanics; R13 stays selected unless a successor meets the declared comparison: at least equal on every R13-selected evaluation kind within 0.02, better on memory or composition kinds, commitment gap <= 0.05, budget-matched"
+ "promotion": "no successor is selected merely for passing mechanics; R13 stays selected unless a successor meets the declared comparison: at least equal on every R13-selected evaluation kind within 0.02, better on memory or composition kinds, commitment gap <= 0.05, budget-matched",
+ "amendments": [
+  {
+   "date": "2026-12-25",
+   "declared_before": "any R14E successor training run",
+   "study": "R14E_second_hop",
+   "observation": "localization of the R13 weights (evidence/R14/second_hop_localization.json): the selected compact model is 1.00 on two-hop with gold pages on every seed and its learned accuracy follows the second page top-1, so the boundary is second-query construction; the composition arm never routes to two hops on two of three seeds",
+   "added_arm": "hop2_page: training-only cross-entropy of the second query page scores against the gold page, weight 0.5, annealed to zero over the second half (no serving change)",
+   "selection": "hop2_page competes with the three predeclared successors on the same seed-1 rule"
+  }
+ ]
 }

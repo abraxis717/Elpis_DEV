@@ -77,6 +77,8 @@ class TrainSpec:
     credit_samples: int = 4
     credit_gate_weight: float = 1.0
     credit_content_weight: float = 0.5
+    content_weight: float = 0.5              # R14E 'content' successor: second-page value from the correction
+    hop2_page_weight: float = 0.0            # R14E: the second query's page scores against the gold page
 
     def __post_init__(self):
         object.__setattr__(self, 'families', tuple(self.families))
@@ -215,7 +217,27 @@ class Objective:
                         loss = loss + spec.credit_gate_weight * terms['gate'] + spec.credit_content_weight * terms['content']
                         metrics['credit_positive'] = float(terms['positive'])
                 metrics['task'] = float(task.detach())
+        if 'content2' in trace.logits or spec.hop2_page_weight:
+            loss = loss + self._second_hop_supervision(ep, trace, step, metrics)
         return loss + entropy, metrics
+
+    def _second_hop_supervision(self, ep, trace, step: int, metrics):
+        """Training-only supervision of the second hop (R14E), annealed to zero over the second half."""
+        spec = self.spec
+        anneal = max(0.0, min(1.0, 2 * (1 - step / max(1.0, spec.steps))))
+        at = ep.mask & (ep.hops == 2)
+        if not anneal or not at.any():
+            return 0.0
+        total = 0.0
+        if 'content2' in trace.logits:
+            page = torch.gather(ep.pages[:, :, self.tower.relational.config.cursor].long(), 1,
+                                ep.gold[..., 1].clamp_min(0))
+            total = total + spec.content_weight * F.cross_entropy(trace.logits['content2'][at], page[at])
+        if spec.hop2_page_weight and 'scores2' in trace.logits:
+            scores = trace.logits['scores2'][at]
+            total = total + spec.hop2_page_weight * F.cross_entropy(scores, ep.gold[..., 1][at])
+        metrics['second_hop_supervision'] = float(total.detach()) if torch.is_tensor(total) else 0.0
+        return anneal * total
 
     def _gumbel(self, ep, trace, mask, positions, floor, generator, metrics):
         spec = self.spec

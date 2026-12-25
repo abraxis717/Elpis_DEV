@@ -16,6 +16,10 @@ from .memory import MemoryConfig
 SUBSTRATES = ('dense', 'sparse', 'hybrid')
 EXPERT_FACULTIES = ('orient', 'observe', 'decide', 'act')       # geometry and temporal stay dense
 NAMESPACE = 'CTXT:ns0'
+# R14E: 'message' adds a second-hop correction message of its own; 'from_neutral' anchors the second
+# refinement on the direct latent instead of the first refinement; 'content' supervises the second page's value
+# from the second correction in training
+SECOND_HOPS = ('message', 'from_neutral', 'content')
 
 
 @dataclass(frozen=True)
@@ -39,6 +43,7 @@ class RelationalConfig:
     relationships: tuple = tuple(n for n in RELATIONSHIPS if n != 'observe.stimulate')
     extension: ExtensionConfig | None = None          # R13 relationships; None is exactly R12
     memory: MemoryConfig | None = None                # R14 explicit memory control; None is exactly R13
+    second_hop: str | None = None                     # R14E successor of the second hop; None is exactly R13
 
     def __post_init__(self):
         if isinstance(self.extension, dict):
@@ -65,6 +70,9 @@ class RelationalConfig:
         if self.memory is not None and (self.expert_faculties() or 'observe.stimulate' in self.relationships):
             raise ValueError('explicit memory is computed by dense faculties and not combined with evidence '
                              'stimulation')
+
+        if self.second_hop not in (None, *SECOND_HOPS):
+            raise ValueError(f'second_hop in {SECOND_HOPS}')
 
     def expert_faculties(self) -> tuple:
         if self.substrate == 'sparse':

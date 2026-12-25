@@ -91,13 +91,16 @@ class UnifiedTower(OODAModel):
             self.experts.reset_from_seed(component_seed(config.seed, 'experts-reset'))
         self.relational = None
         if config.relational is not None:
-            from .relational.substrate import RelationalSubstrate
+            from .relational.substrate import RelationalSubstrate, second_hop_module
             with seeded(config.seed, 'relational'):
                 self.relational = RelationalSubstrate(config.relational)
             if config.relational.extension is not None:       # its own stream: R12 weights are unchanged
                 from .relational.extension import Extension
                 with seeded(config.seed, 'relational-r13'):
                     self.relational.extension = Extension(config.relational)
+            if config.relational.second_hop in ('message', 'content'):
+                with seeded(config.seed, 'relational-r14-hop2'):
+                    self.relational.second_hop = second_hop_module(config.relational)
             if config.relational.memory is not None:          # R14 controller, again its own stream
                 from .relational.memory_control import MemoryController
                 with seeded(config.seed, 'relational-r14'):

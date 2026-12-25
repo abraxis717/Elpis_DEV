@@ -163,6 +163,15 @@ class FacultySubstrate(nn.Module):
         return out
 
 
+def second_hop_module(config: RelationalConfig) -> nn.Sequential:
+    """The R14E head on the second correction ``d2``: a message of width ``w`` ('message') or a value-content
+    readout of width 128 tied to the byte embedding ('content'). Zero output weights: neutral until trained."""
+    size = config.width if config.second_hop == 'message' else DIM
+    module = nn.Sequential(nn.RMSNorm(DIM, eps=1e-6), nn.Linear(DIM, size, bias=False))
+    nn.init.zeros_(module[1].weight)
+    return module
+
+
 class RelationalSubstrate(nn.Module):
     """All faculty substrates of one tower. Parameters are shared; drones own only activations,
     their register and their pending proposals."""
@@ -175,6 +184,7 @@ class RelationalSubstrate(nn.Module):
                                         for name, (inputs, heads) in faculty_layout(config).items()})
         self.extension = None               # R13 relationships, attached by the tower when configured
         self.memory = None                  # R14 memory controller, attached by the tower when configured
+        self.second_hop = None              # R14E head on the second correction, when configured
 
     def emit_many(self, heads: tuple, **values) -> dict:
         """Run several heads of one faculty on tensors of any leading shape."""
@@ -223,6 +233,8 @@ class RelationalSubstrate(nn.Module):
                                 'output_heads': sum(p.numel() for p in self.extension.heads.parameters()),
                                 'interfaces': sum(p.numel() for p in self.extension.inputs.parameters()),
                                 'total': self.extension.parameter_count()}
+        if self.second_hop is not None:
+            out['second_hop'] = {'total': sum(p.numel() for p in self.second_hop.parameters())}
         if self.memory is not None:
             out['memory'] = {'interfaces': sum(p.numel() for p in self.memory.window.parameters()),
                              'relationship_embedding': self.memory.embedding.numel(),
