@@ -33,7 +33,7 @@
   },
   "5_does_temporal_composition_improve_addressing": {
    "answer": "Yes, on context-dependent identities.",
-   "detail": "Displaced and multiscale composition reach 1.00 on every seed; the current-byte address and the history control reach 0.75-0.78 (0.54-0.60 on identities sharing a byte). Displaced composition needs no extra per-drone state. Retention was not part of the task; geometry and TBCC conditioning never enter address construction and were not evaluated for it.",
+   "detail": "Displaced and multiscale composition reach 1.00 on every seed; the current-byte address and the history control reach 0.75-0.78 (0.54-0.60 on identities sharing a byte). Displaced composition needs no extra per-drone state; composing from the preceding orientation reaches 0.94-0.97 but lowers plain associations. Retention was not part of the task; geometry and TBCC conditioning never enter address construction and were not evaluated for it.",
    "evidence": ["temporal_addressing.json", "temporal_state_budget.json"]
   },
   "6_can_internal_memory_operations_avoid_modifying_external_byte_convolution_history": {
@@ -43,7 +43,7 @@
   },
   "7_has_learned_memory_timing_improved": {
    "answer": "Write and read timing with operation supervision, yes; held values and erasure, no.",
-   "detail": "Immediate operation supervision learns near-oracle timing (write and read recall 1.00, unnecessary at most 0.2% on mixed trajectories). The principal's credit combination writes unnecessarily on 28-41% of mixed positions, rarely erases and fails composed recall (register-then-lookup, delayed); delayed utility and counterfactual credit alone stay at chance.",
+   "detail": "Immediate operation supervision learns near-oracle timing (write and read recall 1.00, unnecessary at most 0.2% on mixed trajectories). The principal's credit combination writes unnecessarily on 28-41% of mixed positions, rarely erases and fails composed recall (register-then-lookup, delayed); delayed utility and counterfactual credit alone stay at chance, and curriculum training does not fix composed recall.",
    "evidence": ["memory_temporal_credit.json", "learned_memory_control.json"]
   },
   "8_has_second_hop_content_integration_improved": {
