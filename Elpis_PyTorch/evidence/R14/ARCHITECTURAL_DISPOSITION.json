@@ -7,8 +7,7 @@
  "selected": {
   "configuration": "R13's selected configuration, unchanged: RelationalConfig(dense_hidden=64), no R14 option; TrainSpec(cost=0.05)",
   "parameters": {"trainable": 250185, "frozen": 652972},
-  "reason": "no R14 successor meets the predeclared promotion rule",
-  "pending": "the retrieval-path assay arms are eligible under the same rule and have not finished"
+  "reason": "no R14 successor, the retrieval-path arms included, meets the predeclared promotion rule"
  },
  "opt_in_successor_mechanisms": "explicit ERSA memory on a state partition (RelationalConfig.memory), temporal address composition, verified operand identity, second-hop successors, bounded interface calibration, bounded stimulation estimator: all opt-in; without them R12/R13 behaviour is unchanged bit for bit",
  "questions": {
@@ -58,8 +57,8 @@
    "evidence": ["hypothesis_integration.json", "causal_utilization.json"]
   },
   "10_does_the_integrated_successor_outperform_r13_in_hard_serving": {
-   "answer": "No (retrieval-path arms pending).",
-   "detail": "The integrated principal adds associations, registers and mixed memory but fails one-hop retrieval (0.06-0.18), two-hop (0.05-0.07) and composed recall, so it cannot replace R13's selected configuration (one-hop 0.90, two-hop 0.79).",
+   "answer": "No.",
+   "detail": "The integrated principal adds associations, registers and mixed memory but fails one-hop retrieval (0.06-0.18), two-hop (0.05-0.07) and composed recall, so it cannot replace R13's selected configuration (one-hop 0.90, two-hop 0.79). The retrieval-path arms raise one-hop lookup (0.05-0.88 across seeds) but leave two-hop at chance.",
    "evidence": ["architectural_comparison.json", "integrated_relational_training.json"]
   },
   "11_what_remains_unqualified": {

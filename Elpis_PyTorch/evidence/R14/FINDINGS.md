@@ -147,7 +147,7 @@ pending.*
 
 ## Integration (R14J)
 
-*Complete for the predeclared arms (27 runs); the retrieval-path arms are pending.*
+*Complete for the predeclared arms (27 runs) and the retrieval-path assay (6 runs).*
 
 - **R13 stays selected.** The integrated principal (publications kept, memory price 0.05, 6,000 steps, selected on
   seed 1) does not reproduce its seed-1 result (mean over tasks 0.82 on seed 1, 0.68 on the evaluation seeds). It
@@ -166,6 +166,11 @@ pending.*
 - **Learning rate (separately declared assay):** at lr 0.001 the seed-1 candidates learn retrieval (one-hop
   0.93-0.95, two-hop 0.51 at 6,000 steps) but lose the predeclared mean rule (0.81 and 0.79 against 0.82), so they
   did not run on the evaluation seeds.
+- **Retrieval-path assay (separately declared):** pricing retrieved-value writes gives one-hop lookup 0.49, 0.14,
+  0.88 and removing that source 0.05, 0.07, 0.78, against 0.17, 0.18, 0.06 for the principal. Both arms keep
+  associations, registers and local prediction (1.00), but two-hop stays at chance (0.02-0.06) and unseen one-hop at
+  0.03-0.10; route hops are taken on lookup mostly by seed 40001 (0.28-0.33 per position, other seeds 0.00-0.08).
+  Neither arm meets the promotion rule.
 - **APRA does not participate** (removal changes nothing) and resident evidence barely matters (one-hop lookup entry
   0.67 to 0.65 without it). Soft-to-hard gaps are at most 0.015 on every composition.
 - **Economy:** necessary retrieval recall 0.00, necessary write recall 0.64, erase 0.04, read 0.82; unnecessary
