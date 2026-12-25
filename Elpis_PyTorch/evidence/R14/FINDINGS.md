@@ -95,7 +95,31 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
 
 ## Integration (R14J)
 
-*Pending.*
+*Complete for the predeclared arms (27 runs); the retrieval-path arms are pending.*
+
+- **R13 stays selected.** The integrated principal (publications kept, memory price 0.05, 6,000 steps, selected on
+  seed 1) does not reproduce its seed-1 result (mean over tasks 0.82 on seed 1, 0.68 on the evaluation seeds). It
+  gains associations at load 4 (0.37, 1.00, 1.00 against at most 0.12), registers (0.97-1.00 against 0.10-0.15) and
+  mixed memory (0.32-0.66 against 0.28-0.31), and fails retrieval (one-hop 0.06-0.18, two-hop 0.05-0.07; it takes no
+  hops) and composed recall (register-then-lookup 0.06-0.14, delayed 0.01-0.21).
+- **The integrated mix does not teach retrieval to R13's configuration either:** one-hop 0.04-0.07 against 0.90 on
+  R13's own mix. The same-suite comparison therefore says nothing about retrieval, and the promotion rule's
+  comparison with R13's recorded values is the meaningful one.
+- **The limitation is learning, not the operator, capacity or readout.** With oracle memory operations the same
+  integrated model solves composed recall (1.00) and learns routes (one-hop 0.89-0.91, two-hop 0.73-0.95, second-page
+  substitutions followed 0.97-0.99). Random operations and no memory access stay at chance on associations.
+- **Plain explicit memory beats the integrated principal** (no publications, price 0.01: mean 0.76 against 0.68).
+  The predeclared selection rule, a mean over tasks in which lookup's local positions dominate, barely weighted
+  retrieval.
+- **Learning rate (separately declared assay):** at lr 0.001 the seed-1 candidates learn retrieval (one-hop
+  0.93-0.95, two-hop 0.51 at 6,000 steps) but lose the predeclared mean rule (0.81 and 0.79 against 0.82), so they
+  did not run on the evaluation seeds.
+- **APRA does not participate** (removal changes nothing) and resident evidence barely matters (one-hop lookup entry
+  0.67 to 0.65 without it). Soft-to-hard gaps are at most 0.015 on every composition.
+- **Economy:** necessary retrieval recall 0.00, necessary write recall 0.64, erase 0.04, read 0.82; unnecessary
+  rates at most 0.02.
+- **Operand lookups** (diagnostic, 299,563 parameters, over budget) reach unseen one-hop 0.89-0.92 but still do not
+  learn route retrieval (0.16-0.31) or composed recall.
 
 ## Runtime, swarm and retirement (R14K)
 
