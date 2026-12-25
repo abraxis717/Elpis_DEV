@@ -1043,7 +1043,7 @@ def results_markdown(evidence: Path) -> str:
            'with the lowest seed in parentheses.', '']
     matrix = read('qualification_matrix.json')
     if matrix:
-        out += ['## Gates', '', f"Counts: {matrix['counts']}", '']
+        out += ['## Gates', '', 'Counts: ' + ', '.join(f'{k} {v}' for k, v in matrix['counts'].items()) + '.', '']
         for section in matrix['sections']:
             rows = [[g['status'], g['gate'], ', '.join(f'{k}={v}' for k, v in g.items() if k not in
                                                        ('gate', 'status'))] for g in section['gates']]
@@ -1080,19 +1080,30 @@ def results_markdown(evidence: Path) -> str:
     if temporal_:
         entries = ['contextual', 'contextual_reversed', 'contextual_shared', 'assoc4', 'retain16', 'local']
         out += ['## Temporal addressing (R14G)', '', arm_table(temporal_['arms'], entries), '',
-                f"Justification (best against present and history control): {temporal_.get('justification')}", '']
+                *([] if temporal_.get('justification') is None else [
+                    f"Best composition {temporal_['justification']['best']}: margin over present and history control "
+                    f"{temporal_['justification']['min_margin_per_seed']} per seed; justified: "
+                    f"{temporal_['justification']['justified']}.", ''])]
     frozen = read('frozen_compatibility.json')
     if frozen:
         entries = ['assoc4', 'register', 'retain16', 'register_lookup', 'delayed', 'memory_mixed', 'local', 'lookup']
         out += ['## Frozen faculty compatibility (R14I)', '', arm_table(frozen['arms'], entries), '',
-                f"Fixed calibration: {frozen.get('verdict')}", '']
+                *([] if frozen.get('verdict') is None else [
+                    f"Fixed calibration gain on mixed memory {frozen['verdict']['calibration_gain_memory_mixed']}; "
+                    f"supported: {frozen['verdict']['supported']}.", ''])]
     hop = read('hypothesis_integration.json')
     if hop:
         rows = [[k, v] for k, v in hop.get('seed1', {}).items()]
         out += ['## Second hop (R14E)', '', f"Seed 1 two-hop accuracy; selected {hop.get('selected')}.", '',
                 md_table(['successor', 'two-hop'], rows), '']
-        if 'successor' in hop:
-            out += [f"Selected successor on the evaluation seeds: {hop['successor']}", '']
+        succ = hop.get('successor')
+        if succ:
+            rows = [['two-hop', succ['two_hop_per_seed']], ['two-hop, R13 selection', succ['r13_selected_two_hop_per_seed']],
+                    ['two-hop without APRA', succ['ablations']['apra']], ['two-hop without HARP code',
+                    succ['ablations']['harp']], ['local', succ['local_per_seed']],
+                    ['held-out chain', succ['held_out_chain_per_seed']]]
+            out += ['Selected successor on the evaluation seeds (40001, 7, 123):', '',
+                    md_table(['measure', 'per seed'], rows), '']
     general = read('retrieval_generalization.json')
     if general:
         variants = ['familiar', 'unseen', 'prefix', 'anagrams', 'two_hop', 'never_trained_bytes', 'candidates_32',
@@ -1107,8 +1118,11 @@ def results_markdown(evidence: Path) -> str:
     if integrated_:
         entries = ['lookup', 'chain', 'register_chain', 'assoc4', 'register', 'retain128', 'register_lookup',
                    'delayed', 'memory_mixed', 'local', 'operand_unseen']
-        out += ['## Integration (R14J)', '', f"Selected on seed 1: {integrated_.get('selected')}; calibration means: "
-                f"{integrated_.get('calibration')}", '', arm_table(integrated_['arms'], entries), '']
+        out += ['## Integration (R14J)', '', 'Selected on seed 1: ' + ', '.join(
+                    f'{k} {v}' for k, v in (integrated_.get('selected') or {}).items()) + '.', '',
+                md_table(['seed-1 candidate', 'mean accuracy'], [[k, v] for k, v in
+                                                               (integrated_.get('calibration') or {}).items()]), '',
+                arm_table(integrated_['arms'], entries), '']
     comparison = read('architectural_comparison.json')
     if comparison:
         arms_ = list(comparison['candidates'])
@@ -1125,7 +1139,9 @@ def results_markdown(evidence: Path) -> str:
         rows = [[a, v['mean_accuracy'], v['trainable'], v['expected_macs_per_position'],
                  v['hops_per_position'],
                  None if v['retrieval_path'] is None else v['retrieval_path']['retrievals_per_position'],
-                 v['memory_operations_per_position']] for a, v in front['arms'].items()]
+                 None if v['memory_operations_per_position'] is None else ', '.join(
+                     f'{k} {x:.3f}' for k, x in v['memory_operations_per_position'].items())]
+                for a, v in front['arms'].items()]
         out += ['## Quality and compute', '', md_table(['arm', 'mean accuracy', 'trainable', 'MACs/position',
                                                         'hops/position', 'retrievals/position (hops and writes)',
                                                         'memory operations/position'], rows), '',
