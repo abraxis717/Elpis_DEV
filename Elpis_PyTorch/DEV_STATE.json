@@ -6,7 +6,7 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "R13 (relational state evolution and temporal credit assignment): studies running",
+ "active_phase": "R13 delivered: PARTIAL; next boundary in CONTINUATION.md",
  "completed_phases": [
   "R0",
   "R1",
@@ -20,7 +20,8 @@
   "R9",
   "R10",
   "R11",
-  "R12"
+  "R12",
+  "R13"
  ],
  "phase_status": {
   "R0": "PASS",
@@ -35,9 +36,11 @@
   "R9": "PASS",
   "R10": "PARTIAL",
   "R11": "PARTIAL",
-  "R12": "PARTIAL"
+  "R12": "PARTIAL",
+  "R13 delivered: PARTIAL; next boundary in CONTINUATION.md": "IN_PROGRESS",
+  "R13": "PARTIAL"
  },
- "latest_implementation_commit": "33bfb61a168a753a31a8151061f6539bd2d0dfab",
+ "latest_implementation_commit": "7045f5026445a3f5af55c82575db6cf76d2835aa",
  "components": {
   "HARP": "SESSION_PASS_SWARM_SEAL_CORRECTED_16_KEY_RETRIEVAL_AT_CHANCE",
   "ERSA": "GRADIENT_PASS",
@@ -53,8 +56,8 @@
   "TRAINING": "FROZEN_FACULTY_TRAINER_PASS",
   "PERFORMANCE": "CPU_SWARM_MEASURED_TARGETS_PARTLY_UNMET_NO_HARDWARE_QUALIFICATION",
   "SWARM_RUNTIME": "CPU_QUALIFIED_EXACT_CONSERVATION_SEGMENTED_CONTEXT",
-  "RELATIONAL": "RETRIEVAL_1HOP_AND_TEMPORAL_LEARNED_FROZEN_FACULTIES;REGISTER_WRITES_AND_ZERO_COST_2HOP_UNMET",
-  "R13_EXTENSION": "IMPLEMENTED_AND_MECHANICALLY_QUALIFIED_IN_q13;LEARNED_UTILIZATION_STUDIES_RUNNING"
+  "RELATIONAL": "R12_COMPACT_HOP_COST_0.05_SELECTED;TWO_HOP_PER_SEED_AND_COMPOSED_CHAINS_UNMET",
+  "R13_EXTENSION": "MECHANICALLY_QUALIFIED;LEARNED_PARTIAL;NONE_PROMOTED"
  },
  "predecessor_baseline": {
   "note": "UCB suites run unmodified on the untouched baseline with torch 2.8.0+cu128 / Python 3.11 (CPU)",
@@ -109,7 +112,13 @@
    "R12: geometry carries no signal with random frozen faculties (zero temporal code)",
    "R12: pretrained-condition outcomes depend on the frozen weights (temporal/geometric learned on one seed of three)",
    "R12: synthetic fixtures only; no claim about a pretrained Tower",
-   "R12 serving kept the relational register and pending stimulation across reset_active (fixed in R13)"
+   "R12 serving kept the relational register and pending stimulation across reset_active (fixed in R13)",
+   "R13: a second hop's content is not reliably used (two-hop and the never-trained chain fail even with oracle routes, writes and pages)",
+   "R13: composed recall and update serve about 0.23 below their soft-decision accuracy (retention gates or source choice)",
+   "R13: the harp ablation zeroes retrieved codes only; retention reads value bytes by page index, so causality claims need resident-read removal",
+   "R13: operand lookups fail beyond 64 same-cue candidates because the learned source choice queries partial identities",
+   "R13: read_bounded ranks every same-cue candidate up to its configured limit; the incumbent read still fails closed above 64",
+   "R13: byte-free learned state evolution and publication timing are not learned"
   ],
   "performance": [
    "CPU only; no GPU measurement, no hardware qualification",
@@ -118,18 +127,21 @@
    "homogeneous open-loop p99 at half sustainable capacity: 4.4 ms median (6.4 ms with settle), not reliably under 5 ms",
    "expert overhead 44% lower than R10 (50% target unmet); synchronous accounting 94% lower",
    "shared virtual machine with two speed states: run-to-run latency varies up to about 2x",
-   "R12 relational action, 1 thread, p50: act-only 3.5 ms, one hop 5.6 ms, two hops 7.6 ms; core direct byte 1.4 ms"
+   "R12 relational action, 1 thread, p50: act-only 3.5 ms, one hop 5.6 ms, two hops 7.6 ms; core direct byte 1.4 ms",
+   "R13: traced relational direct 2.2 ms and adaptive 2.3 ms p50 at one thread (1 ms targets unmet); the container changes virtual CPU between runs, so compare only within a run",
+   "R13: adaptive compact swarm peaks at 2,775 actions/s at 256 active drones (4 threads, 1,024 resident)"
   ]
  },
  "last_full_qualification": {
-  "commit": "9511e298901f1cc3ab4dfbcbdcb1106add643fc9",
+  "commit": "62ef9187d5b8183a4408ee294f5170e42767e02b",
   "dirty": false,
-  "checks_passed": 698,
-  "checks_total": 701,
+  "checks_passed": 846,
+  "checks_total": 849,
   "blocked_gates": 28,
   "failed_suites": [
    "q6_experts"
-  ]
+  ],
+  "note": "started at 4de9b37; the commits made during the run differ only under evidence/"
  },
  "continuation": "CONTINUATION.md",
  "swarm_runtime_r10": {
@@ -185,6 +197,33 @@
    "full-Tower direct byte < 1 ms (1.22 ms)",
    "open-loop p99 < 5 ms at 50% load (not reliably)",
    "95% divergence saving for 4-16 KiB appends on short prefixes"
+  ]
+ },
+ "relational_r13": {
+  "programme": "ELPIS_RELATIONAL_STATE_EVOLUTION_R13",
+  "start_commit": "fe770884442f8413d845a5699c556172ac77f73f",
+  "phase_status": {
+   "R13A": "PASS",
+   "R13B": "PARTIAL",
+   "R13C": "PARTIAL",
+   "R13D": "PARTIAL",
+   "R13E": "PARTIAL",
+   "R13F": "PARTIAL",
+   "R13G": "PARTIAL",
+   "R13H": "PASS",
+   "R13I": "PARTIAL",
+   "R13J": "PASS",
+   "R13K": "PASS"
+  },
+  "selected": "R12 compact relational substrate trained at hop cost 0.05 (evidence/R13/ARCHITECTURAL_DISPOSITION.json)",
+  "entry_point": "RELATIONAL.md",
+  "results": "evidence/R13/RESULTS.md",
+  "unmet_targets": [
+   "two-hop on every seed at the selected cost (0.68 on seed 7)",
+   "held-out composed chain and two-hop composition",
+   "core direct p50 < 750 us and p99 < 1 ms (1.17 / 2.13 ms)",
+   "relational direct p50 < 1 ms and p99 < 1.5 ms (2.22 / 2.65 ms)",
+   "complete relational byte < 1 ms (2.32 ms p50)"
   ]
  }
 }
