@@ -100,3 +100,13 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
 ## Runtime, swarm and retirement (R14K)
 
 *Pending (measured on an idle machine after the training studies).*
+
+## Protocol notes
+
+- The training container restarted at about 15:00 UTC on 25 December. The queue was restarted from the same
+  checkout: finished runs were kept (their `src/` is unchanged) and the four runs in progress were trained again
+  from scratch with the same seeds.
+- The substitution test ran the random-operation control without its operation rates, so
+  `integ_random_ops/seed40001` failed after training. The fix (commit `60ab066`, evaluation only) was applied to the
+  queue checkout at 15:33 UTC; the random-control runs and every later integrated run were evaluated with it.
+
