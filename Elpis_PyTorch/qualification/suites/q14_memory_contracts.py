@@ -233,6 +233,25 @@ def recurrence_parity(suite, torch):
     suite.check(float((chunked - batched).abs().max()) < 1e-5,
                 'the chunked training form equals the serial reference to rounding',
                 max_difference=float((chunked - batched).abs().max()))
+    serving_keys(suite, torch)
+
+
+def serving_keys(suite, torch):
+    """Serving writes exact-address keys directly; they must be the differentiable key table's."""
+    from elpis_unified.relational import memory_forward as mf
+    from elpis_unified.relational.memory import MemoryConfig
+    from elpis_unified.relational.memory_session import exact_keys
+    g = torch.Generator().manual_seed(5)
+    mismatched = 0
+    for policy in ('augment', 'override', 'partition'):
+        config = MemoryConfig(policy=policy)
+        for length in (1, 2, 3, 4, 6):
+            for _ in range(40):
+                window = torch.randint(0, 256, (length,), generator=g).tolist()
+                table = mf.key_table(config, None, torch.tensor([window]), torch.zeros(1, length, 128), None)[0, -1]
+                mismatched += int(not torch.equal(table, exact_keys(config, window)))
+    suite.check(mismatched == 0, 'serving exact-address keys equal the differentiable key table bit for bit',
+                windows=600, mismatched=mismatched)
 
 
 def neutrality(suite, torch):

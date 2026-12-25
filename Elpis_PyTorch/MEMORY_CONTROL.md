@@ -86,9 +86,12 @@ or advancing the external position. `memory_snapshot` / `memory_restore` carry t
 under the same weights. `reset_active` erases explicit content with the recurrent state.
 
 `MemorySwarmRuntime`: one tower and controller for all drones; commits advance in the shared batched ERSA step,
-the controller is evaluated for ready drones together with exact (per item) arithmetic, and each drone executes
-its own operations. Swarm and single sessions agree bit for bit. The partitioned byte step has a traced graph
-under the inference plan (bit-identical to the eager step).
+the controller is evaluated for ready drones together with exact (per item) arithmetic, and the operator calls of
+ready drones run in one batch per kind (`relational-memory_apply`, `relational-memory_read`), whatever byte or
+stage each drone is at; each drone validates and commits its own operations. Batched rows are bit-identical to
+single calls, and swarm and single sessions agree bit for bit. Under exact addressing serving writes the one-hot
+keys directly (checked against the differentiable key table). The partitioned byte step has a traced graph under
+the inference plan (bit-identical to the eager step).
 
 ## Limits
 

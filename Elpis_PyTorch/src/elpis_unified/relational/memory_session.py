@@ -52,6 +52,17 @@ class OrientationProposal:
     delta: torch.Tensor
 
 
+def exact_keys(config, window: list) -> torch.Tensor:
+    """``mf.key_table`` of the newest byte under exact addressing, written directly (one-hot cells of the bytes
+    at t, t-1, t-2 that exist, then the two constant cells); inference only, equal to the table bit for bit."""
+    keys = torch.zeros(len(mf.OFFSETS) + 2, config.width())
+    for source, back in enumerate(mf.OFFSETS):
+        if len(window) > back:
+            keys[source, config.constants + window[-1 - back] % config.addresses] = 1
+    keys[len(mf.OFFSETS), 0] = keys[len(mf.OFFSETS) + 1, 1] = 1
+    return keys
+
+
 class _Staging:
     def __init__(self, session, committed: int = 0):
         """``committed`` bytes are already in the session's position and recent bytes (the batched path)."""
@@ -169,6 +180,8 @@ class MemoryControl:
 
     def _keys(self, config, window: list, staging: _Staging, h: torch.Tensor) -> torch.Tensor:
         """``[5, E]``: the key each source gives at this position, from the bounded history."""
+        if config.addressing == 'exact':
+            return exact_keys(config, window)
         tower = self.model
         x = torch.tensor([window], dtype=torch.long)
         emb = tower.core.backbone.embed(x)

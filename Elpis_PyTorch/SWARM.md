@@ -165,8 +165,10 @@ drone. Beyond 256 active drones the extra ones queue.
 
 `relational.memory_swarm.MemorySwarmRuntime` serves drones with `RelationalConfig.memory`: one tower and one
 controller, per-drone ERSA state, revisions and pending read. Byte commits advance in the shared batched ERSA step;
-the controller is evaluated for ready drones together with exact per-item arithmetic (`relational-memory`), and each
-drone executes its own operations; override-policy commits are serial. Swarm and single sessions agree bit for bit
+the controller is evaluated for ready drones together with exact per-item arithmetic (`relational-memory`), and the
+explicit-memory operator calls of ready drones run in one batch per kind (`relational-memory_apply`,
+`relational-memory_read`) without waiting for drones at other stages; each drone validates and commits its own
+operations. Override-policy commits are serial. Swarm and single sessions agree bit for bit
 (`q14_memory_contracts`). No drone materializes a second matrix or a shared memory bank. Scaling:
 `evidence/R14/swarm_conservation.json`; retirement: `evidence/R14/retirement_memory.json`.
 
