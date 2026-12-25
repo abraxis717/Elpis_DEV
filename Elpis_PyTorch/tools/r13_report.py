@@ -60,17 +60,27 @@ def write(name: str, value) -> None:
 
 
 class Runs:
-    """Runs of every study keyed by (label, condition, seed); later studies replace earlier ones."""
+    """Runs of every study keyed by (label, condition, seed); later studies replace earlier ones.
 
-    def __init__(self):
+    ``reference`` sets what an ablation is compared with: ``same_episodes`` (the unablated run on the two batches
+    the ablations used, recorded by the study or recomputed by ``r13_baselines.py``) or ``full_held_out`` (the
+    four-batch accuracy, as the report first did; kept only to show what that changes)."""
+
+    def __init__(self, reference: str = 'same_episodes'):
         self.runs: dict = {}
         self.sources: dict = {}
+        baselines = (load_json(RUNS / 'intervention_baselines.json') or {}).get('runs', {})
         for path in sorted(RUNS.glob('*.json')):
             data = json.loads(path.read_text())
             if 'runs' not in data or not str(data.get('schema', '')).startswith('elpis-relational-study'):
                 continue
             for run in data['runs']:
                 cfg = run['config']
+                entry = baselines.get(f"{path.stem}:{cfg['name']}")
+                if reference == 'full_held_out':
+                    run['interventions_baseline'] = run.get('held_out_pooled')
+                elif 'interventions_baseline' not in run and entry and entry['reproduced'] and entry['frozen_unchanged']:
+                    run['interventions_baseline'] = entry['baseline']
                 key = (cfg['label'], cfg['condition'], cfg['seed'])
                 self.runs[key] = run
                 self.sources[key] = {'study': data['study'], 'commit': data['git']['commit'],
@@ -101,6 +111,24 @@ def acc(run, kind, source='held_out_pooled'):
 def macro(run, source='held_out_pooled', kinds=TRAINED_KINDS):
     values = [acc(run, k, source) for k in kinds]
     return None if any(v is None for v in values) else round(statistics.fmean(values), 4)
+
+
+def mean_complete(values):
+    """The mean, or None if any value is missing (a gate then reads NOT_EXECUTED)."""
+    values = list(values)
+    return None if not values or any(v is None for v in values) else round(statistics.fmean(values), 4)
+
+
+def intervention_acc(run, name, kind):
+    table = run.get('interventions', {}).get(name, {})
+    return table.get(kind, {}).get('accuracy')
+
+
+def ablation_drop(run, name, kind):
+    """Accuracy lost under ablation ``name`` against the unablated run on the same held-out episodes."""
+    base = ((run.get('interventions_baseline') or {}).get(kind) or {}).get('accuracy')
+    ablated = intervention_acc(run, name, kind)
+    return None if base is None or ablated is None else round(base - ablated, 4)
 
 
 def seeds_of(runs: dict, fn):
@@ -315,6 +343,7 @@ def economy(runs: Runs, declared: dict) -> dict:
     profile = load_json(RUNS / 'profile.json')
     return {'schema': 'elpis-r13-compact-economy/1', 'calibration_seed_1': rows, 'selected_cost': cost,
             'selected_label': selected_label, 'arms': arms, 'mac_reduction': reduction, 'gates': verdicts,
+            'causal_drops': regression_drops(chosen) if chosen else {},
             'cost_components': {'retrieval_hop_cost': cost, 'publication_cost': 0.0, 'refinement_cost':
                                 'included in the hop cost (one refinement per retrieval)', 'stimulation_cost': 0.0,
                                 'complete_executed_computation': 'executed_macs_per_position'},
@@ -322,26 +351,26 @@ def economy(runs: Runs, declared: dict) -> dict:
             'status': status(list(verdicts.values()))}
 
 
+def regression_drops(chosen: dict) -> dict:
+    return {f'{name}:{kind}': mean_complete(ablation_drop(r, name, kind) for r in chosen.values())
+            for name, kind in (('harp', 'lookup1'), ('apra', 'lookup1'), ('temporal', 'temporal'))}
+
+
 def regression(reference: dict, chosen: dict):
     if len(chosen) < len(SEEDS) or len(reference) < len(SEEDS):
         return 'NOT_EXECUTED'
-    ok = all(mean([acc(r, k) for r in chosen.values()]) >= mean([acc(r, k) for r in reference.values()]) - 0.02
-             for k in ('local', 'temporal'))
-    for intervention, kind in (('harp', 'lookup1'), ('apra', 'lookup1'), ('temporal', 'temporal')):
-        drops = [acc(r, kind) - r['interventions'][intervention][kind]['accuracy'] for r in chosen.values()
-                 if intervention in r.get('interventions', {}) and kind in r['interventions'][intervention]]
-        ok = ok and len(drops) == len(SEEDS) and statistics.fmean(drops) >= 0.25
-    return 'PASS' if ok else 'FAIL'
+    if not all(mean([acc(r, k) for r in chosen.values()]) >= mean([acc(r, k) for r in reference.values()]) - 0.02
+               for k in ('local', 'temporal')):
+        return 'FAIL'
+    drops = regression_drops(chosen).values()
+    if any(d is None for d in drops):
+        return 'NOT_EXECUTED'
+    return 'PASS' if all(d >= 0.25 for d in drops) else 'FAIL'
 
 
 # ------------------------------------------------------------------ R13C (and the learned arm of R13F)
 STIM_ARMS = ('stim_none', 'stim_evidence', 'stim_feedback', 'stim_both', 'stim_fixed', 'stim_random',
              'stim_oracle_timing', 'stim_no_recurrence', 'stim_internal')
-
-
-def intervention_acc(run, name, kind):
-    table = run.get('interventions', {}).get(name, {})
-    return table.get(kind, {}).get('accuracy')
 
 
 def soft_gap(run, kind):
@@ -412,11 +441,10 @@ def stimulation(runs: Runs, declared: dict) -> dict:
         gap = round(mean([acc(r, 'register') for r in both.values()])
                     - mean([acc(r, 'register') for r in none.values()]), 4)
     verdicts['matched_control_gap'] = gate(gap, g['matched_control_gap']['min_gap_over_no_stimulation'])
-    drop = mean([acc(r, 'register') - intervention_acc(r, 'ersa_recurrence', 'register')
-                 for r in both.values()]) if complete else None
+    drop = mean_complete(ablation_drop(r, 'ersa_recurrence', 'register') for r in both.values()) if complete else None
     verdicts['recurrence_causal'] = gate(drop, g['recurrence_causal']['min_drop_under_ersa_recurrence'])
-    change = mean([abs(acc(r, 'register') - intervention_acc(r, 'register', 'register'))
-                   for r in both.values()]) if complete else None
+    changes = [ablation_drop(r, 'register', 'register') for r in both.values()]
+    change = mean_complete(None if c is None else abs(c) for c in changes) if complete else None
     verdicts['register_not_the_carrier'] = gate(change, g['register_not_the_carrier']
                                                 ['max_change_under_register_neutralization'], False)
     local = None
@@ -441,8 +469,7 @@ def internal_evolution_learned(runs: Runs, declared: dict) -> dict:
     complete = len(r) == len(SEEDS)
     verdicts = {'register_every_seed': all_seeds(r, lambda x: acc(x, 'register'),
                                                  spec['register_every_seed']['min_each_seed'])}
-    drop = mean([acc(x, 'register') - intervention_acc(x, 'relation:orient.evolve', 'register')
-                 for x in r.values()]) if complete else None
+    drop = mean_complete(ablation_drop(x, 'relation:orient.evolve', 'register') for x in r.values()) if complete else None
     verdicts['transition_causal'] = gate(drop, spec['transition_causal']['min_drop'])
     out = {'arm': 'stim_internal', **evolution_arm(r), 'transition_drop': drop, 'gates': verdicts,
            'status': status(list(verdicts.values()))}
@@ -458,8 +485,7 @@ def internal_evolution_learned(runs: Runs, declared: dict) -> dict:
 def evolution_arm(r: dict) -> dict:
     if not r:
         return {'register': None}
-    drop = lambda name: seeds_of(r, lambda x: None if intervention_acc(x, name, 'register') is None else round(  # noqa: E731
-        acc(x, 'register') - intervention_acc(x, name, 'register'), 4))
+    drop = lambda name: seeds_of(r, lambda x: ablation_drop(x, name, 'register'))  # noqa: E731
     return {'register': seeds_of(r, lambda x: acc(x, 'register')), 'local': seeds_of(r, lambda x: acc(x, 'local')),
             'soft_minus_hard_local': seeds_of(r, lambda x: soft_gap(x, 'local')),
             'register_drop_under_orient_evolve': drop('relation:orient.evolve'),
@@ -503,10 +529,11 @@ def temporal_credit(runs: Runs, declared: dict) -> dict:
     drops = {}
     for name in interventions:
         if chosen:
-            values = [mean([acc(r, k) - intervention_acc(r, name, k) for k in RECALL
-                            if intervention_acc(r, name, k) is not None]) for r in chosen.values()]
-            drops[name] = mean(values)
-    verdicts['causal_retention'] = gate(max(drops.values()) if drops else None,
+            drops[name] = mean_complete(mean_complete(ablation_drop(r, name, k) for k in RECALL
+                                                      if intervention_acc(r, name, k) is not None)
+                                        for r in chosen.values())
+    known = [d for d in drops.values() if d is not None]
+    verdicts['causal_retention'] = gate(max(known) if known and len(known) == len(drops) else None,
                                         spec['causal_retention']['min_drop_recall_mean'])
     baseline = runs.seeds('credit_baseline')
     local = None
@@ -678,17 +705,50 @@ def composition(runs: Runs, declared: dict) -> dict:
             gain = round(mean([macro(r, kinds=COMPOSE_KINDS) for r in learned.values()])
                          - mean([macro(r, kinds=COMPOSE_KINDS) for r in o.values()]), 4)
         verdicts[f'better_than_{other}'] = gate(gain, spec['better_than_predefined_and_random'][key])
+    causal = {}
     for name in spec['faculty_causality']['interventions']:
-        drop = mean([macro(r, kinds=COMPOSE_KINDS) - mean([intervention_acc(r, name, k) for k in COMPOSE_KINDS])
-                     for r in learned.values()]) if complete else None
-        verdicts[f'causal_{name}'] = gate(drop, spec['faculty_causality']['min_drop_on_composition_kinds'])
+        causal[name] = mean_complete(mean_complete(ablation_drop(r, name, k) for k in COMPOSE_KINDS)
+                                     for r in learned.values()) if complete else None
+        verdicts[f'causal_{name}'] = gate(causal[name], spec['faculty_causality']['min_drop_on_composition_kinds'])
     for kind in spec['unseen_identities']['kinds']:
         verdicts[f'unseen_{kind}'] = gate(mean([variant_acc(r, 'unseen', kind) for r in learned.values()])
                                           if complete else None, spec['unseen_identities']['min_mean'])
-    return {'schema': 'elpis-r13-compositional-reasoning/1', 'arms': arms, 'gates': verdicts,
+    return {'schema': 'elpis-r13-compositional-reasoning/1', 'arms': arms, 'gates': verdicts, 'causal_drops': causal,
             'oracle': 'compose_learned route_controls oracle (oracle routes, writes and gold pages)',
             'holdouts': 'recall_chain and register_chain never trained; unseen identities pool; longer horizons '
                         'by position', 'status': status(list(verdicts.values()))}
+
+
+# ------------------------------------------------------------------ ablation reference
+CAUSAL = (('B compact economy', economy, ('no_utilization_regression',), 'causal_drops'),
+          ('C ERSA stimulation', stimulation, ('recurrence_causal',), 'recurrence_drop'),
+          ('C ERSA stimulation', stimulation, ('register_not_the_carrier',), 'register_neutralization_change'),
+          ('D temporal credit', temporal_credit, ('causal_retention',), 'causal_drops'),
+          ('F independent evolution', internal_evolution_learned, ('transition_causal',), 'transition_drop'),
+          ('G compositional reasoning', composition, ('causal_harp', 'causal_apra'), 'causal_drops'))
+
+
+def ablation_reference(declared: dict) -> dict:
+    """Every causal gate computed against the ablations' own episodes and, for comparison, against the four-batch
+    held-out accuracy (as the report first did). The verdict uses the same episodes."""
+    both = {reference: Runs(reference) for reference in ('same_episodes', 'full_held_out')}
+    computed = {(reference, fn): fn(both[reference], declared) for reference in both for _, fn, _, _ in CAUSAL}
+    rows = []
+    for phase, fn, names, key in CAUSAL:
+        for gate_name in names:
+            row = {'phase': phase, 'gate': gate_name}
+            for reference in both:
+                result = computed[reference, fn]
+                value = result.get(key)
+                if key == 'causal_drops' and gate_name.startswith('causal_') and fn is composition:
+                    value = value.get(gate_name.removeprefix('causal_')) if value else None
+                row[reference] = {'value': value, 'verdict': result.get('gates', {}).get(gate_name)}
+            row['verdict_changed'] = row['same_episodes']['verdict'] != row['full_held_out']['verdict']
+            rows.append(row)
+    return {'schema': 'elpis-r13-ablation-reference/1',
+            'what': 'ablations ran on the first two held-out batches; the unablated reference must use the same two',
+            'gates': {f"{r['phase'][0]}:{r['gate']}": r['same_episodes']['verdict'] for r in rows},
+            'comparison': rows}
 
 
 # ------------------------------------------------------------------ R13H
@@ -899,6 +959,13 @@ def results_markdown(out: dict, evolution: dict) -> str:
     gate_rows += [['F independent evolution (learned)', name, verdict]
                   for name, verdict in evolution.get('gates', {}).items()]
     parts += ['## Gate verdicts', table(['phase', 'gate', 'verdict'], gate_rows)]
+    comparison = out.get('ablation_reference.json', {}).get('comparison', [])
+    rows = [[r['phase'], r['gate'], json.dumps(r['same_episodes']['value']), r['same_episodes']['verdict'],
+             json.dumps(r['full_held_out']['value']), r['full_held_out']['verdict']] for r in comparison]
+    if rows:
+        parts += ['Causal gates compare each ablation with the unablated run on the same two held-out batches. The '
+                  'report first compared them with the four-batch accuracy, which mixes samples; both are shown.',
+                  table(['phase', 'gate', 'same two batches', 'verdict', 'four batches', 'verdict'], rows)]
 
     b = out.get('compact_computational_economy.json', {})
     rows = [[fmt(r['cost'], 3), fmt(r.get('macro')), fmt(r.get('one_hop')), fmt(r.get('two_hop')),
@@ -1057,6 +1124,7 @@ def main(argv=None) -> int:
     out['temporal_credit_assignment.json'] = temporal_credit(runs, declared)
     out['generalizable_retrieval.json'] = retrieval(runs, declared)
     out['compositional_relational_reasoning.json'] = composition(runs, declared)
+    out['ablation_reference.json'] = ablation_reference(declared)
     out['frozen_faculty_compatibility.json'] = compatibility(runs, declared)
     prof, native, compact, device, perf = execution_files(runs)
     out['relational_execution_profile.json'] = prof
@@ -1079,6 +1147,8 @@ def main(argv=None) -> int:
     for name, value in out.items():
         if isinstance(value, dict) and 'status' in value:
             print(f'{name:44s} {value["status"]:8s} {value.get("gates", "")}')
+    for row in out['ablation_reference.json']['comparison']:
+        print(f"ablation reference {row['gate']}: {row['same_episodes']} (four batches {row['full_held_out']})")
     return 0
 
 

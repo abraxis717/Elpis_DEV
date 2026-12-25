@@ -58,6 +58,10 @@ def main() -> int:
         if data.get('schema') == 'elpis-r13-novel-keys/1':
             suite.check(all(r['frozen_unchanged'] for r in data['runs']),
                         f'{path.stem}: frozen parameters and buffers unchanged in every run')
+        if data.get('schema') == 'elpis-r13-intervention-baselines/1':
+            failed = [k for k, v in data['runs'].items() if not (v['reproduced'] and v['frozen_unchanged'])]
+            suite.check(not failed, f'{path.stem}: every reloaded run reproduced its stored results, frozen '
+                        'unchanged', failed=failed[:4])
     weights = [str(p.relative_to(ROOT)) for p in (ROOT / 'evidence').rglob('*') if p.suffix in ('.pt', '.pth', '.bin')]
     suite.check(not weights, 'no weights among the evidence', found=weights[:4])
     return suite.finish()

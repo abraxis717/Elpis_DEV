@@ -158,6 +158,8 @@ def run(cfg: dict, cache: Path) -> dict:
     out['interventions'] = {}
     for name in wanted.get('interventions', ()):
         out['interventions'][name] = r12.pooled({f: measure(held[f][:2], ablate=split(name)) for f in families})
+    if out['interventions']:                # the unablated reference on the same two batches as the ablations
+        out['interventions_baseline'] = r12.pooled({f: measure(held[f][:2]) for f in families})
     out['route_controls'] = {}
     for name, control in wanted.get('route_controls', {}).items():
         control = dict(control)
