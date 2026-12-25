@@ -52,7 +52,19 @@ MODELS = {
     'composition_retrained_no_access': {'source': ('r13', 'composition', 'compose_learned'),
                                         'weights': 'compose_no_resident_evidence-{seed}.pt',
                                         'families': ['recall_lookup', 'update', 'operand_lookup', 'local', 'register'],
-                                        'always': ['resident']},
+                                        'always': ['resident'],
+                                        'note': 'R13 control trained with HARP, APRA and the recurrence removed but '
+                                                'resident reads available: not a resident no-access control'},
+    'explicit_memory': {'source': ('r14', 'memory', 'mem_exact'), 'weights': 'mem_exact-random-{seed}.pt',
+                        'families': ['assoc4', 'register', 'register_lookup', 'delayed', 'memory_mixed', 'local',
+                                     'lookup']},
+    'integrated': {'source': ('r14', 'integrated', 'integ_integrated'), 'suite': 'integrated',
+                   'weights': 'integ_integrated-random-{seed}.pt',
+                   'families': ['lookup', 'chain', 'register_chain', 'assoc4', 'register_lookup', 'memory_mixed',
+                                'local']},
+    'integrated_no_access': {'source': ('r14', 'integrated', 'integ_no_access'), 'suite': 'integrated',
+                             'weights': 'integ_no_access-random-{seed}.pt', 'always': ['resident'],
+                             'families': ['lookup', 'chain', 'register_chain', 'assoc4', 'memory_mixed', 'local']},
 }
 
 
@@ -87,12 +99,13 @@ def interventions(tower) -> list:
     return names + [f'relation:{r}' for r in relations if r in wanted]
 
 
-def measure(tower, family: str, seed: int, ablate: tuple) -> dict:
+def measure(tower, family: str, seed: int, ablate: tuple, suite: str | None = None) -> dict:
     """Accuracy per scored kind on the same held-out episodes for every intervention."""
-    from elpis_unified.relational import fixtures13
-    if tower.relational.config.memory is not None:
+    from elpis_unified.relational import fixtures13, fixtures14
+    if tower.relational.config.memory is not None or suite == 'integrated':
         from elpis_unified.relational import memory_training as mt
-        report = mt.evaluate(tower, (family,), seed, ablate=ablate)[family]
+        evaluation = fixtures14.INTEGRATED_EVALUATION if suite == 'integrated' else fixtures14.EVALUATION
+        report = mt.evaluate(tower, (family,), seed, ablate=ablate, evaluation=evaluation)[family]
         return {k: v['accuracy'] for k, v in report['kinds'].items()}
     from elpis_unified.relational.training import evaluate
     report = evaluate(tower, fixtures13.heldout(family, seed, 4), ablate=ablate)
@@ -112,15 +125,15 @@ def analyse(model: str, spec: dict, cache: Path, r14_cache: Path | None) -> dict
         path = directory / spec['weights'].format(seed=seed)
         tower.relational.load_state_dict(torch.load(path, map_location='cpu', weights_only=True))
         tower.seal_inference()
-        families = spec['families']
-        if tower.relational.config.memory is not None:
+        families, suite = spec['families'], spec.get('suite')
+        if tower.relational.config.memory is not None and suite is None:
             families = [f for f in families if f in fixtures14.EVALUATION]
         always = tuple(spec.get('always', ()))
         entry = out[str(seed)] = {'intact': {}, 'interventions': {}}
         for family in families:
-            entry['intact'][family] = measure(tower, family, seed, always)
+            entry['intact'][family] = measure(tower, family, seed, always, suite)
         for name in interventions(tower):
-            entry['interventions'][name] = {f: measure(tower, f, seed, always + (name,)) for f in families}
+            entry['interventions'][name] = {f: measure(tower, f, seed, always + (name,), suite) for f in families}
         print(model, seed, json.dumps({n: {f: round(sum(v.values()) / len(v), 2) for f, v in r.items()}
                                        for n, r in [('intact', entry['intact'])] + list(entry['interventions'].items())
                                        if n in ('intact', 'resident', 'harp', 'apra', 'register', 'memory')}),

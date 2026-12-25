@@ -44,6 +44,7 @@ python -B tools/r14_experiments.py --study calibration --workers 4 --cache $R14 
 python -B tools/r14_experiments.py \
   --study memory,hop2_calibration,selection,hop2,integrated_calibration,integrated,credit,temporal,frozen,stimulation,commitment \
   --workers 4 --cache $R14 --out $RUNS
+python -B tools/r14_experiments.py --study followup --workers 4 --cache $R14 --out $RUNS
 ```
 
 ## Diagnostics (evaluation only)
@@ -53,8 +54,10 @@ python -B tools/r14_inventory.py --out evidence/R14/ERSA_MEMORY_AUTHORITY.json
 python -B tools/r14_capacity.py --out evidence/R14
 python -B tools/r14_localize.py --cache $R13 --out evidence/R14/second_hop_localization.json
 python -B tools/r14_commitment.py --cache $R13 --out evidence/R14
-python -B tools/r14_causal.py --cache $R13 --r14-cache $R14 --models selected,composition,composition_retrained_no_access \
+python -B tools/r14_causal.py --cache $R13 --models selected,composition,composition_retrained_no_access \
   --out evidence/R14/CAUSAL_ACCESS_MATRIX.json
+python -B tools/r14_causal.py --cache $R13 --r14-cache $R14 --models explicit_memory,integrated,integrated_no_access \
+  --out evidence/R14/CAUSAL_ACCESS_MATRIX.json          # after the training studies
 python -B tools/r14_frozen.py --cache $R14 --out evidence/R14/readout_expressibility.json
 python -B tools/r14_held_value.py --cache $R14 --out evidence/R14/held_value_diagnostic.json
 ```
