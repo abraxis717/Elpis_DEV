@@ -504,6 +504,15 @@ def failure_localization(evidence: Path) -> dict | None:
                                 'evidence': 'readout_expressibility.json', 'measured': express['seeds'],
                                 'boundary': 'see the probes: information kept in state is read out through a '
                                             'low-rank orientation'})
+    held_value = load(evidence / 'held_value_diagnostic.json')
+    if held_value:
+        out['findings'].append({'failure': 'held-value recall of the explicit-memory principal (register-lookup, '
+                                           'delayed)', 'evidence': 'held_value_diagnostic.json',
+                                'measured': {s: {f: v[f] for f in ('register_lookup', 'delayed')}
+                                             for s, v in held_value['seeds'].items()},
+                                'boundary': 'write discipline: later writes into the held constant cell (accuracy '
+                                            'returns when oracle pages make those writes empty), and for delayed '
+                                            'also the page selected at the key position'})
     if authority:
         out['findings'].append({'failure': 'indirect memory control', 'evidence': 'ERSA_MEMORY_AUTHORITY.json',
                                 'measured': authority['frozen_controller_statistics'],

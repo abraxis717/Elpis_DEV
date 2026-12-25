@@ -56,6 +56,7 @@ python -B tools/r14_commitment.py --cache $R13 --out evidence/R14
 python -B tools/r14_causal.py --cache $R13 --r14-cache $R14 --models selected,composition,composition_retrained_no_access \
   --out evidence/R14/CAUSAL_ACCESS_MATRIX.json
 python -B tools/r14_frozen.py --cache $R14 --out evidence/R14/readout_expressibility.json
+python -B tools/r14_held_value.py --cache $R14 --out evidence/R14/held_value_diagnostic.json
 ```
 
 ## Runtime, swarm, retirement (idle machine)
