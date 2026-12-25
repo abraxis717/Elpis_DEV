@@ -15,7 +15,7 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
 
 ## Operator and authority (R14B)
 
-- The typed operation contract over the existing delta rule passes 56 mechanical checks (exact cells bit for bit,
+- The typed operation contract over the existing delta rule passes 63 mechanical checks (exact cells bit for bit,
   independent oracle, refusals, atomicity, restore, swarm equal to single drones).
 - **Capacity of the existing geometry** (mechanical, oracle keys): wide exact addresses recall perfectly up to 29
   and narrow ones up to 116; dense random keys degrade above 16 (0.66 at 29), orthogonal dense keys hold to 29.
@@ -34,13 +34,20 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
 - **Straight-through route gradients are unstable here:** on the trained composition weights a sampled-off gate
   passes through normalizations of zero vectors, and the estimate is orders of magnitude larger than the exact
   expected-plan gradient. *Pending: the commitment training arms.*
+- **Training the stimulation with hard selection and a plain straight-through gradient diverges** on every seed: the
+  unclipped gradient norm passes float32 range after 64, 88 and 70 steps (no element is non-finite). The gate
+  multiplies the raw payload before the cap, so a closed gate's backward pass treats a payload that has grown to
+  39-91 embedding RMS as added uncapped. The estimator with the gate after the cap (a separately declared assay;
+  forward values bit-identical) keeps a median norm of about 0.4 over 200 steps (`stimulation_gradients.json`).
+  *Pending: its training runs and the annealed arm.*
 - **Resident evidence reaches predictions through page indices** (operand values, retrieved memory values) as well
   as codes; ablating HARP or APRA does not sever it. The R13 no-faculty control kept resident reads, so it is not a
   resident no-access control; R14's controls remove the reads themselves.
 
 ## Learned explicit memory (R14D)
 
-*Principal, controls and credit sources complete (three seeds); policy and curriculum arms pending.*
+*Principal, controls, authority policies and credit sources complete (three seeds); the curriculum arm is
+pending.*
 
 - **Direct control learns what indirect stimulation did not:** associations (load 1 to 16) 0.99-1.00, register
   recall 0.97-1.00, retention over 128 bytes 0.98-1.00, with associative-state removal dropping them to chance.
@@ -59,6 +66,13 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
   no-access arms stay near chance on associations (at most 0.43, 0.16 and 0.19); learned exact control beats fixed by
   0.24 and random by 0.33 on mixed memory. Dense addressing is not better than exact on unseen keys (0.98, 0.84,
   0.97 against 0.99, 0.93, 1.00), so the hybrid arm's predeclared condition is not met.
+- **Authority policies in training** (same controller and task): augmenting keeps associations at load 4 at only
+  0.51 and retention over 128 bytes at 0.07 (byte writes erase explicit content); overriding keeps them (0.98, 0.95)
+  but loses local and lookup prediction (0.44, 0.28) because protecting the state stops the byte recurrence; the
+  partition has both (1.00, 0.99 and 0.83, 0.80), with a soft-to-hard gap of 0.016 against 0.055 and 0.086.
+- **Operation price 0.05** (amendment arm) holds values better (register-then-lookup 0.67, delayed 0.34, erase
+  0.91 on average) at the price of retention over 128 bytes (0.85) and a soft-to-hard gap of 0.13; its gates still
+  fail.
 - **Direct against indirect under matched conditions:** R13's feedback-only stimulation and latent evolution hold one
   register (0.77-0.90 and 0.16-1.00) but not associations (0.05-0.38 at load 4, against 1.00 for direct control);
   they keep local and lookup prediction (0.90-1.00), which the explicit-memory configurations partly lose.
@@ -91,7 +105,15 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
 
 ## Temporal addressing (R14G)
 
-*Pending.*
+- **Composing the address from recent operands is justified.** The contextual task's two-byte identities either
+  share their second byte or swap their order. The displaced and multiscale compositions reach 1.00 on every seed;
+  the address of the current byte alone, the subspace composition and the history control (history available but
+  not composed into the address) reach 0.75-0.78, and 0.54-0.60 on identities sharing their second byte. The margin
+  over both controls is at least 0.22 on every seed (predeclared 0.10). Swapped order is 1.00 for every arm.
+- Retention over 16 bytes is at chance for every temporal arm (0.00-0.08): the contextual mix trains no retention.
+  *Pending: preceding-orientation addressing.*
+- Geometry and TBCC conditioning reach decisions only as integration messages, never address construction, and the
+  memory fixtures publish no temporal signal, so their effect on address separation or retention is not evaluated.
 
 ## Internal evolution and event semantics (R14H)
 
@@ -107,7 +129,11 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
 
 - Random frozen faculties have a full-rank orientation (participation about 49 of 128) but forget a byte within a
   few steps; synthetically pretrained ones keep it for 64 steps but through an orientation of rank 5-11, where the
-  capped correction reaches only 0.58-0.91 of targets. *Pending: the training comparison.*
+  capped correction reaches only 0.58-0.91 of targets.
+- **On the synthetically pretrained faculties the principal keeps values but not associations:** registers and
+  retention to 512 bytes are exact (1.00), associations at load 4 are 0.13-0.33 and local and lookup prediction
+  0.03-0.30. The fixed input calibration adds 0.02 on mixed memory, below the predeclared 0.05, so calibration is
+  not supported. *Pending: the bounded learned calibration.* Historical trained weights stay BLOCKED.
 
 ## Integration (R14J)
 
