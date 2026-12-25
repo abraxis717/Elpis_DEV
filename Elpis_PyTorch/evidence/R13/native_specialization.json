@@ -3,6 +3,27 @@
  "specialization": "TorchScript traces of the relational kernels, taken inside the per-item exact mode (same operators, no Python dispatch); inference only; training uses the eager forward",
  "native_cpp_operators": "none added: the profile shows Python dispatch and many small operators rather than one dominant kernel",
  "native_autograd": "not applicable",
- "checks": [],
- "verdict": null
+ "checks": [
+  {
+   "check": "r12 with stimulation: traced kernels equal eager ones, and a batch equals each row alone",
+   "ok": true
+  },
+  {
+   "check": "lookups: traced kernels equal eager ones, and a batch equals each row alone",
+   "ok": true
+  },
+  {
+   "check": "stimulation and internal transitions: traced kernels equal eager ones, and a batch equals each row alone",
+   "ok": true
+  },
+  {
+   "check": "calibrated: traced kernels equal eager ones, and a batch equals each row alone",
+   "ok": true
+  },
+  {
+   "check": "a specialized session (traced kernels) equals the eager session bit for bit",
+   "ok": true
+  }
+ ],
+ "verdict": true
 }

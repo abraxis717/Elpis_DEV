@@ -400,5 +400,182 @@
     "missing": []
    }
   }
- ]
+ ],
+ "learned_utilization": {
+  "arm": "stim_internal",
+  "register": {
+   "per_seed": {
+    "40001": 0.0375,
+    "7": 0.0375,
+    "123": 0.6125
+   },
+   "mean": 0.2292
+  },
+  "local": {
+   "per_seed": {
+    "40001": 0.9898,
+    "7": 0.9863,
+    "123": 0.9838
+   },
+   "mean": 0.9866
+  },
+  "soft_minus_hard_local": {
+   "per_seed": {
+    "40001": 0.0083,
+    "7": 0.0002,
+    "123": 0.0115
+   },
+   "mean": 0.0067
+  },
+  "register_drop_under_orient_evolve": {
+   "per_seed": {
+    "40001": 0.0062,
+    "7": -0.0375,
+    "123": 0.4687
+   },
+   "mean": 0.1458
+  },
+  "register_drop_under_ersa_recurrence": {
+   "per_seed": {
+    "40001": 0.0125,
+    "7": 0.0125,
+    "123": 0.5125
+   },
+   "mean": 0.1792
+  },
+  "retention": {
+   "1": {
+    "per_seed": {
+     "40001": 0.3125,
+     "7": 0.625,
+     "123": 0.96875
+    },
+    "mean": 0.6354
+   },
+   "4": {
+    "per_seed": {
+     "40001": 0.15625,
+     "7": 0.09375,
+     "123": 0.96875
+    },
+    "mean": 0.4062
+   },
+   "16": {
+    "per_seed": {
+     "40001": 0.09375,
+     "7": 0.0625,
+     "123": 1.0
+    },
+    "mean": 0.3854
+   },
+   "64": {
+    "per_seed": {
+     "40001": 0.0625,
+     "7": 0.03125,
+     "123": 0.96875
+    },
+    "mean": 0.3542
+   },
+   "128": {
+    "per_seed": {
+     "40001": 0.03125,
+     "7": 0.03125,
+     "123": 0.875
+    },
+    "mean": 0.3125
+   }
+  },
+  "transition_drop": 0.1458,
+  "gates": {
+   "register_every_seed": "FAIL",
+   "transition_causal": "FAIL"
+  },
+  "status": "FAIL",
+  "post_hoc_feedback_only": {
+   "arm": "stim_internal_feedback",
+   "note": "added after the gate arms showed the soft route-weight leak of observe.stimulate; reported, not a gate arm",
+   "register": {
+    "per_seed": {
+     "40001": 0.0656,
+     "7": 0.0375,
+     "123": 0.0875
+    },
+    "mean": 0.0635
+   },
+   "local": {
+    "per_seed": {
+     "40001": 0.9996,
+     "7": 1.0,
+     "123": 1.0
+    },
+    "mean": 0.9999
+   },
+   "soft_minus_hard_local": {
+    "per_seed": {
+     "40001": 0.0,
+     "7": 0.0,
+     "123": 0.0
+    },
+    "mean": 0.0
+   },
+   "register_drop_under_orient_evolve": {
+    "per_seed": {
+     "40001": -0.0063,
+     "7": -0.0062,
+     "123": -0.025
+    },
+    "mean": -0.0125
+   },
+   "register_drop_under_ersa_recurrence": {
+    "per_seed": {
+     "40001": 0.0062,
+     "7": 0.0125,
+     "123": 0.0
+    },
+    "mean": 0.0062
+   },
+   "retention": {
+    "1": {
+     "per_seed": {
+      "40001": 0.75,
+      "7": 0.46875,
+      "123": 0.53125
+     },
+     "mean": 0.5833
+    },
+    "4": {
+     "per_seed": {
+      "40001": 0.125,
+      "7": 0.125,
+      "123": 0.09375
+     },
+     "mean": 0.1146
+    },
+    "16": {
+     "per_seed": {
+      "40001": 0.0625,
+      "7": 0.0625,
+      "123": 0.0625
+     },
+     "mean": 0.0625
+    },
+    "64": {
+     "per_seed": {
+      "40001": 0.0625,
+      "7": 0.03125,
+      "123": 0.0625
+     },
+     "mean": 0.0521
+    },
+    "128": {
+     "per_seed": {
+      "40001": 0.03125,
+      "7": 0.03125,
+      "123": 0.03125
+     },
+     "mean": 0.0312
+    }
+   }
+  }
+ }
 }

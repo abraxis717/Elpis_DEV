@@ -186,7 +186,8 @@ One drone at one thread, complete action (hypothesis and commitment), p50 / p99 
 
 - The one- and two-hop 2x targets pass against the R12 path measured in the same run. Against R12's
   published numbers the gain is only 1.5x: the unchanged eager core now runs 1.64x slower than R12
-  published, with no core code changed, so this host is slower than R12's run was.
+  published, with no core code changed. The container has restarted onto different virtual CPUs during
+  the programme, so timings from separate runs are not comparable.
 - The core targets (p50 .75 ms, p99 1 ms), the relational direct targets (1 ms, 1.5 ms) and the
   sub-millisecond complete byte all fail.
 - The specialization is TorchScript tracing inside the per-item exact mode: the same operators without

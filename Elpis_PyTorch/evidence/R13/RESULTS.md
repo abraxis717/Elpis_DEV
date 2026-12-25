@@ -190,7 +190,8 @@ One drone at one thread, complete action (hypothesis and commitment), p50 / p99 
 
 - The one- and two-hop 2x targets pass against the R12 path measured in the same run. Against R12's
   published numbers the gain is only 1.5x: the unchanged eager core now runs 1.64x slower than R12
-  published, with no core code changed, so this host is slower than R12's run was.
+  published, with no core code changed. The container has restarted onto different virtual CPUs during
+  the programme, so timings from separate runs are not comparable.
 - The core targets (p50 .75 ms, p99 1 ms), the relational direct targets (1 ms, 1.5 ms) and the
   sub-millisecond complete byte all fail.
 - The specialization is TorchScript tracing inside the per-item exact mode: the same operators without
@@ -200,8 +201,9 @@ One drone at one thread, complete action (hypothesis and commitment), p50 / p99 
 - In the eager two-hop action the largest components are APRA refinement (2.2 ms), the recurrent step
   (1.9 ms) and the faculty projections; the resident read is .37 ms per hop.
 - Internal events: transition 1.82 ms, reflection 1.63 ms (p50). Operand-lookup actions 3.56 ms p50,
-  8.49 ms p99. The bounded exact read takes .23 ms at 16 same-cue candidates and .34 ms at 1,024;
-  derived bytes per raw byte stay 4.5.
+  8.49 ms p99. The bounded exact read takes .23 ms at 16 same-cue candidates and .34 ms at 1,024 (the
+  read carrier holds 4.5 derived bytes per raw byte; the persistent context with address banks is R12's,
+  41.25 per appended byte, unchanged).
 - CUDA: blocked, no device. No GPU performance or parity is claimed.
 
 ### Shared swarm (R13J)
@@ -280,8 +282,8 @@ no-recurrence).
 | D temporal credit | held_out_retention_128 | PASS |
 | D temporal credit | causal_retention | PASS |
 | D temporal credit | local_regression | PASS |
-| D temporal credit | no_future_information | NOT_EXECUTED |
-| D temporal credit | bounded_state | NOT_EXECUTED |
+| D temporal credit | no_future_information | PASS |
+| D temporal credit | bounded_state | PASS |
 | E generalizable retrieval | unseen_one_hop_every_seed | PASS |
 | E generalizable retrieval | unseen_two_hop_mean | PASS |
 | E generalizable retrieval | familiarity_gap | PASS |
