@@ -69,8 +69,12 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
 ## Operand selection and retrieval (R14F)
 
 - **Complete-span supervision qualifies** (unseen identities 0.95-0.98, complete spans 0.99-1.00); the opt-in
-  exact key check resolves anagrams that the order-blind page encoding cannot (top-1 1.0) without changing other
-  variants. *Pending: the annealed-supervision arm.*
+  exact key check resolves anagrams that the order-blind page encoding cannot (top-1 1.0, accuracy 0.93-0.98)
+  without changing other variants. Identities built from never-trained bytes stay at 0.64-0.71, and at 1,024
+  candidates two seeds lose more than 0.05 against 32 (0.89-0.95 against 0.94-0.98).
+- **Supervision does not transfer to autonomy:** annealed away, complete spans fall to 0.48-0.66 and unseen
+  accuracy to 0.65-0.91; fully autonomous selection fails on one seed (0.63). Autonomous operand selection is not
+  learned.
 
 ## Temporal addressing (R14G)
 
