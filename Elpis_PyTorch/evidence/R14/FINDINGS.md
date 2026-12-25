@@ -1,0 +1,94 @@
+# R14 findings
+
+Draft while studies run: sections marked *pending* have no results yet. Tables: `RESULTS.md` (generated).
+Gates were committed in `predeclared_gates.json` before the runs they judge; amendments there are dated and name
+what was observed when they were made. All results are CPU, synthetic fixtures, frozen faculties.
+
+## Reference and failure localization (R14A)
+
+- **R13 reproduces exactly.** Retrained from the pinned R13 code (`e7d439d`), the finished reference runs
+  (selected configuration, feedback and combined stimulation, retention; three seeds each) equal R13's recorded
+  accuracy on every kind (difference 0.0). *Pending: operand retrieval and composition reruns.*
+- **The frozen byte controller is a decaying memory.** On every byte it keeps about 0.85 of the state and writes
+  about half of its own value along its own dense key (`ERSA_MEMORY_AUTHORITY.json`); content any other authority
+  writes into those columns fades within tens of bytes.
+
+## Operator and authority (R14B)
+
+- The typed operation contract over the existing delta rule passes 56 mechanical checks (exact cells bit for bit,
+  independent oracle, refusals, atomicity, restore, swarm equal to single drones).
+- **Capacity of the existing geometry** (mechanical, oracle keys): wide exact addresses recall perfectly up to 29
+  and narrow ones up to 116; dense random keys degrade above 16 (0.66 at 29), orthogonal dense keys hold to 29.
+  A stored value reads out exactly through the frozen decoder by the copy path.
+- **Authority policies** (explicit content after *t* frozen byte steps): augmenting loses it (0.12 at 64);
+  overriding keeps it only with full protection, which stops the recurrence carrying earlier bytes; partitioning
+  (byte columns 3..13, explicit 14..31) keeps it exactly at 256. The partition is the principal policy.
+
+## Commitment and causal integrity (R14C)
+
+- **The R13 composition soft-to-hard gap is route commitment alone.** Relaxing only the retrieval decisions
+  reproduces the soft accuracy; relaxing retention, operand source, publication or copy changes nothing.
+- **Evidence stimulation served near chance** because training weighted it by a route probability that collapsed to
+  about 0.015 while the model enlarged the payload to the cap; serving then thresholds the route away. Serving with
+  the training weighting restores local accuracy to 1.0.
+- **Straight-through route gradients are unstable here:** on the trained composition weights a sampled-off gate
+  passes through normalizations of zero vectors, and the estimate is orders of magnitude larger than the exact
+  expected-plan gradient. *Pending: the commitment training arms.*
+- **Resident evidence reaches predictions through page indices** (operand values, retrieved memory values) as well
+  as codes; ablating HARP or APRA does not sever it. The R13 no-faculty control kept resident reads, so it is not a
+  resident no-access control; R14's controls remove the reads themselves.
+
+## Learned explicit memory (R14D)
+
+*Principal (three seeds); control, temporal-credit and policy arms pending.*
+
+- **Direct control learns what indirect stimulation did not:** associations (load 1 to 16) 0.99-1.00, register
+  recall 0.97-1.00, retention over 128 bytes 0.98-1.00, with associative-state removal dropping them to chance.
+- **Held values are overwritten.** Register-then-lookup 0.13-1.00 and delayed recall 0.06-0.20 fail the gates: the
+  controller writes on many positions, later writes hit the constant cell holding the value, and with oracle pages
+  (which make those writes empty) seed 40001 recovers 0.92 (`held_value_diagnostic.json`).
+- **Selective erasure is not learned** (erase operations almost never performed).
+- **Local and lookup prediction regress** (0.77-0.88): the memory configurations drop the publication register
+  R13 used for the previous byte, and the controller writes on almost every local position instead.
+
+## Second hop (R14E)
+
+- **Localization (R13 weights):** the selected compact model is exact with gold pages on every seed; its learned
+  two-hop accuracy follows the second page's top-1. The composition model never takes two hops on two seeds, so a
+  second hypothesis is never integrated there, although the value is decodable from the latent.
+- **The frozen readout can express the second value** in every model (oracle integration 1.0); 48 extra pages
+  change little; with a contradicting page of the same key the answer follows the read's candidate order.
+- **The content successor was selected on seed 1 (0.91) and does not qualify** on the evaluation seeds: two-hop
+  0.61, 0.83, 0.79 against R13's 0.79, 0.68, 0.90. Its second-page retrieval (0.95-0.98) and two-hop answers
+  (0.95-0.98 when taken) are fine; it takes the second hop on only 63-82% of the positions that need it.
+
+## Operand selection and retrieval (R14F)
+
+- **Complete-span supervision qualifies** (unseen identities 0.95-0.98, complete spans 0.99-1.00); the opt-in
+  exact key check resolves anagrams that the order-blind page encoding cannot (top-1 1.0) without changing other
+  variants. *Pending: the annealed-supervision arm.*
+
+## Temporal addressing (R14G)
+
+*Pending.*
+
+## Internal evolution and event semantics (R14H)
+
+- Direct operations and reads run no frozen block and change no byte position, convolution history or recent
+  bytes; the R13 latent transition runs the block once and advances the convolution history. Proposals are
+  revision-bound; stale, duplicate and contradicting proposals are refused; APRA proposes orientation revisions
+  without touching recurrent state. *Pending: learned internal evolution against explicit memory.*
+
+## Frozen faculty compatibility (R14I)
+
+- Random frozen faculties have a full-rank orientation (participation about 49 of 128) but forget a byte within a
+  few steps; synthetically pretrained ones keep it for 64 steps but through an orientation of rank 5-11, where the
+  capped correction reaches only 0.58-0.91 of targets. *Pending: the training comparison.*
+
+## Integration (R14J)
+
+*Pending.*
+
+## Runtime, swarm and retirement (R14K)
+
+*Pending (measured on an idle machine after the training studies).*
