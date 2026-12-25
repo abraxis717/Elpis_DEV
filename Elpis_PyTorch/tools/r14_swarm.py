@@ -148,6 +148,7 @@ def worker(cfg: dict) -> dict:
         counters.update(session.relational_counters)
         counters.update({f'memory_{k}': v for k, v in getattr(session, 'memory_counters', {}).items()})
     out['counters'] = dict(counters)
+    out['bank_materializations'] = runtime.pool.product.materializations
     out['lifecycle'] = r13.lifecycle(torch, runtime, ids, traffic)
     for d in list(runtime.drones):
         runtime.retire(d)

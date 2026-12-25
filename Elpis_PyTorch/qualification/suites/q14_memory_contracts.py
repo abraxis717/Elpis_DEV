@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import dataclasses
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -454,10 +455,12 @@ def swarm(suite, torch):
             states = {r: runtime.drones[d].session._s.cells[0].clone() for r, d in zip(order, ids)}
             counts = dict(collections.Counter(k for d in ids for k, v in
                                               runtime.drones[d].session.memory_counters.items() for _ in range(v)))
+            materialized.append(runtime.pool.product.materializations)
             runtime.close()
             return out, states, counts
 
         import collections
+        materialized: list = []
         base, base_states, counts = drive(list(range(8)))
         single_out, single_state = {}, {}
         for r in (0, 3, 6):
@@ -478,6 +481,8 @@ def swarm(suite, torch):
         suite.check(all(torch.equal(torch.cat(permuted[r]), torch.cat(base[r]))
                         and torch.equal(permuted_states[r], base_states[r]) for r in base),
                     f'{policy}: a permutation of the drones leaves every trajectory bit-identical (isolation)')
+        suite.check(set(materialized) == {0}, f'{policy}: the memory swarm materializes no resident bank',
+                    materializations=materialized)
         suite.metric(f'swarm_operations_{policy}', counts)
 
 
@@ -496,6 +501,18 @@ def frozen(suite, torch):
                 'only relational parameters change', outside=[n for n in changed if not n.startswith('relational.')])
     suite.check(not trainer.gradient_report()['frozen_parameters_with_gradient'],
                 'no frozen parameter carries a gradient')
+    with tempfile.TemporaryDirectory() as directory:
+        interrupted = mt.MemoryTrainer(make_tower(torch), spec)
+        for _ in range(5):
+            interrupted.step()
+        interrupted.save(Path(directory) / 'checkpoint.pt')
+        resumed_tower = make_tower(torch)
+        resumed = mt.MemoryTrainer.load(Path(directory) / 'checkpoint.pt', resumed_tower)
+        for _ in range(5):
+            resumed.step()
+    straight = dict(tower.named_parameters())
+    suite.check(all(torch.equal(p, straight[n]) for n, p in resumed_tower.named_parameters()),
+                'memory training resumed from a checkpoint equals the uninterrupted run bit for bit')
 
 
 def leakage(suite, torch):

@@ -318,7 +318,7 @@ def evolution(torch, ep, count: int) -> dict:
     session = MemorySession(tower)
     session.admit_initial(ep.pages[0], ep.x[0, :1])
     width = tower.relational.config.memory.width()
-    for kind in ('overwrite', 'read'):
+    for kind in ('overwrite', 'read', 'erase'):
         samples = []
         for t in range(count + WARM):
             key = torch.zeros(4, width)
@@ -326,7 +326,7 @@ def evolution(torch, ep, count: int) -> dict:
             began = time.perf_counter()
             op = MemoryOp(kind, session.memory_revisions(), session.memory_sequence + 1, key,
                           torch.ones(4, 32) if kind == 'overwrite' else None,
-                          torch.ones(4) if kind == 'overwrite' else None)
+                          None if kind == 'read' else torch.ones(4))
             accepted, _ = session.apply_memory(op)
             samples.append(time.perf_counter() - began)
             assert accepted
