@@ -316,6 +316,31 @@ def second_hop(evidence: Path) -> dict | None:
     return out
 
 
+MEMORY_RELATIONSHIPS = [
+    {'name': 'orient.memory', 'source': 'orient', 'destination': 'ERSA explicit columns',
+     'purpose': 'propose write, erase and read with key sources, value source and copy gate',
+     'payload': 'gates, key and value source selections (packed head over the orientation and two bytes)',
+     'ownership': "the drone's associative state", 'differentiable': 'straight-through hard operations; through the '
+     'recurrence', 'validity': 'MemoryOp contract: revisions, budget, one-hot or normalized keys, coefficient and '
+     'norm bounds, finite', 'cost': '1 controller pass and at most 3 delta-rule operations per position',
+     'test': 'q14_memory_contracts; learned gates in learned_memory_control.json'},
+    {'name': 'observe.value', 'source': 'observe', 'destination': 'ERSA explicit columns',
+     'purpose': 'write content taken from the retrieved page (the byte the query selects)',
+     'payload': 'the selected page index of the learned query', 'ownership': 'resident context: the drone',
+     'differentiable': 'the page value table (relaxed selection in training)', 'validity': 'context revision and '
+     'address epoch current', 'cost': '1 table read', 'test': 'memory_mixed and lookup rows'},
+    {'name': 'memory.read', 'source': 'ERSA explicit columns', 'destination': 'act',
+     'purpose': 'bring a stored value into the decision', 'payload': 'read message (width w) and a gated copy of the '
+     "read estimate's direction", 'ownership': 'nothing written', 'differentiable': 'continuous',
+     'validity': 'read-only: state bit-identical', 'cost': '1 read and 1 message', 'test': 'q14_memory_contracts'},
+    {'name': 'orientation.revise', 'source': 'decide or observe', 'destination': 'published orientation',
+     'purpose': 'hypothesis revision without byte commitment', 'payload': 'capped displacement (0.125 RMS(h))',
+     'ownership': "the drone's orientation", 'differentiable': 'not trained in R14',
+     'validity': 'revision-bound; refused when stale or oversized; applied at an action boundary',
+     'cost': '1 vector', 'test': 'q14_events'},
+]
+
+
 def control_contracts(evidence: Path) -> dict:
     """The operation contract as implemented (constants read from the code), with the authority policies."""
     sys.path[:0] = [str(ROOT / p) for p in ('src', 'Tower/src', 'OODA/src', 'OODA/Hermes/src', 'UCB/src')]
@@ -340,6 +365,7 @@ def control_contracts(evidence: Path) -> dict:
             'orientation_revision': {'proposers': list(memory_session.PROPOSERS),
                                      'cap_of_orientation_rms': memory_session.ORIENTATION_CAP},
             'atomicity': 'a refused or failed operation leaves the state bit-identical; reads return the input tensor',
+            'relationships': MEMORY_RELATIONSHIPS,
             'policies': {p: d for p, d in (('augment', 'byte step unchanged'), ('override', 'learned protect gate'),
                                            ('partition', 'byte columns 3..13, explicit 14..31'))},
             'recall_after_byte_steps': after}
