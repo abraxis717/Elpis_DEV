@@ -242,7 +242,8 @@ class MemoryControl:
         if props.protect is not None:
             staging.protect = props.protect[:, 0]
         staging.bytes = window[-(WINDOW - 1):]
-        staging.orientations = (staging.orientations + [h])[-(WINDOW - 1):]
+        if config.temporal == 'orientation':       # only orientation-composed addresses keep past orientations
+            staging.orientations = (staging.orientations + [h])[-(WINDOW - 1):]
         staging.position = position + 1
 
     def _value(self, config, source: int, window: list, h: torch.Tensor, staging: _Staging):

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import torch
 from torch import nn
-from torch.func import functional_call
+from torch.nn import functional as F
 
 from ..config import DIM
 from .memory import HEADS, MemoryConfig, unit
@@ -23,10 +23,23 @@ COMPONENTS = {'present': 1, 'displaced': 2, 'orientation': 2, 'multiscale': 4, '
 RETENTION_BIAS = 3.0                                          # subspace retention starts near 1
 
 
-def _detached(module: nn.Module, *args) -> torch.Tensor:
-    """The module's computation with its parameters held constant: gradients reach the inputs, never the weights."""
-    weights = {name: p.detach() for name, p in module.named_parameters()}
-    return functional_call(module, weights, args)
+# The orientation faculty's computations with their weights held constant: gradients reach the inputs, never the
+# weights. Written with the same operations as the modules (so bit-identical to them), and traceable.
+def _rms_norm(norm: nn.RMSNorm, x: torch.Tensor) -> torch.Tensor:
+    return F.rms_norm(x, norm.normalized_shape, norm.weight.detach(), norm.eps)
+
+
+def _interface(interface, x: torch.Tensor) -> torch.Tensor:
+    mean = getattr(interface, 'calibration_mean', None)
+    if mean is not None:
+        x = F.linear(x - mean, interface.calibration_matrix)
+    norm, projection = interface[0], interface[1]
+    return F.linear(_rms_norm(norm, x), projection.weight.detach())
+
+
+def _dense_block(block, x: torch.Tensor) -> torch.Tensor:
+    return F.linear(F.silu(F.linear(x, block.gate.weight.detach())) * F.linear(x, block.up.weight.detach()),
+                    block.out.weight.detach())
 
 
 def layout(config: MemoryConfig) -> tuple:
@@ -75,10 +88,10 @@ class MemoryController(nn.Module):
         """
         shape = h.shape[:-1]
         flat = lambda x: x.reshape(-1, x.shape[-1])                 # noqa: E731
-        projected = _detached(faculty.inputs['h'], flat(h)) \
+        projected = _interface(faculty.inputs['h'], flat(h)) \
             + self.window(torch.cat((flat(current), flat(previous)), -1))
         x = projected + self.embedding
-        rep = x + _detached(faculty.block, _detached(faculty.norm, x), 0)
+        rep = x + _dense_block(faculty.block, _rms_norm(faculty.norm, x))
         values = self.head(rep).split([n for _, n in self.outputs], -1)
         return {name: v.reshape(*shape, v.shape[-1]) for (name, _), v in zip(self.outputs, values)}
 
