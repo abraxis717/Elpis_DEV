@@ -254,9 +254,10 @@ def frozen_compatibility(evidence: Path, runs_frozen: dict, runs_memory: dict) -
     entries = ['assoc4', 'register', 'retain16', 'register_lookup', 'delayed', 'memory_mixed', 'local', 'lookup']
     arms = {'random': table(runs_memory, 'mem_exact', entries),
             'pretrained': table(runs_frozen, 'frozen_pretrained', entries),
-            'pretrained_calibrated': table(runs_frozen, 'frozen_calibrated', entries)}
+            'pretrained_calibrated': table(runs_frozen, 'frozen_calibrated', entries),
+            'pretrained_learned_calibration': table(runs_frozen, 'frozen_learned', entries)}
     verdict = None
-    if all(arms.values()):
+    if all(arms[a] for a in ('random', 'pretrained', 'pretrained_calibrated')):
         gain = arms['pretrained_calibrated']['memory_mixed']['mean'] - arms['pretrained']['memory_mixed']['mean']
         verdict = {'calibration_gain_memory_mixed': round(gain, 4),
                    'supported': gain >= 0.05 and arms['random']['memory_mixed']['mean']
@@ -271,11 +272,11 @@ def temporal(runs: dict) -> tuple:
     arms = {f'temporal_{a}': table(runs, f'temporal_{a}',
                                    ['contextual', 'contextual_reversed', 'contextual_shared', 'assoc4', 'retain16',
                                     'local'])
-            for a in ('present', 'displaced', 'multiscale', 'subspaces', 'history_control')}
+            for a in ('present', 'displaced', 'multiscale', 'subspaces', 'history_control', 'orientation')}
     justified = None
-    if all(arms.values()):
-        best = max(('temporal_displaced', 'temporal_multiscale', 'temporal_subspaces'),
-                   key=lambda a: arms[a]['contextual']['mean'])
+    if all(v for k, v in arms.items() if k != 'temporal_orientation'):
+        best = max((a for a in ('temporal_displaced', 'temporal_multiscale', 'temporal_subspaces',
+                                'temporal_orientation') if arms[a]), key=lambda a: arms[a]['contextual']['mean'])
         margins = [min(b - p, b - h) for b, p, h in zip(arms[best]['contextual']['per_seed'],
                                                         arms['temporal_present']['contextual']['per_seed'],
                                                         arms['temporal_history_control']['contextual']['per_seed'])]
@@ -289,8 +290,9 @@ def temporal(runs: dict) -> tuple:
             budget[label] = {'trainable': run['parameters']['trainable'],
                              'memory_parameters': run['parameters']['by_part'].get('memory'),
                              'history_bytes_per_drone': {'temporal_present': 0, 'temporal_displaced': 0,
-                                                         'temporal_multiscale': 4 * 512, 'temporal_subspaces': 0,
-                                                         'temporal_history_control': 0}[label]}
+                                                         'temporal_multiscale': 2 * 4 * 512, 'temporal_subspaces': 0,
+                                                         'temporal_history_control': 0,
+                                                         'temporal_orientation': 3 * 512}[label]}
     return addressing, {'schema': 'elpis-r14-temporal-state-budget/1', 'arms': budget,
                         'note': 'recent bytes (64) are kept by every session; displaced and control arms reuse them'}
 
@@ -813,7 +815,10 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     evidence = Path(args.evidence)
     memory, credit = study(evidence, 'memory'), study(evidence, 'credit')
-    frozen, temporal_runs = study(evidence, 'frozen'), study(evidence, 'temporal')
+    followup = study(evidence, 'followup')
+    frozen = {**study(evidence, 'frozen'), **{k: v for k, v in followup.items() if k[0].startswith('frozen_')}}
+    temporal_runs = {**study(evidence, 'temporal'),
+                     **{k: v for k, v in followup.items() if k[0].startswith('temporal_')}}
     every_run = {**memory, **credit, **frozen, **temporal_runs, **study(evidence, 'calibration'),
                  **study(evidence, 'integrated'), **study(evidence, 'hop2'), **study(evidence, 'stimulation'),
                  **study(evidence, 'selection'), **study(evidence, 'commitment'),

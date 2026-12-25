@@ -362,7 +362,7 @@ The memory controller (`tower.relational.memory`) is shared by all drones; it re
 orientation faculty with constant weights. Each drone holds its explicit content inside its own ERSA state (no new
 matrix), revision counters, the pending read estimate (512 bytes) and, under the override policy, a four-value
 protect gate. Parameter counts per arm are in `evidence/R14/PARAMETER_OWNERSHIP.json`; the principal trains
-261,850 parameters (R13 compact: 250,185; budget 275,203).
+265,050 parameters (R13 compact: 250,185; budget 275,203).
 
 ## Reproducing R14
 

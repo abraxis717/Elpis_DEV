@@ -333,6 +333,16 @@
    "observation": "mem_exact (seeds 40001, 7, 123) recalls associations, registers and long retention, but writes on about 98% of local and lookup positions; its delayed and register-lookup failures trace on the saved weights to later writes into the held constant cell (with oracle pages those writes are empty and register-lookup accuracy of seed 40001 rises from 0.13 to 0.92); local accuracy 0.81-0.88 while the memory configurations drop the publication register R13 used for the previous byte",
    "added_arm": "mem_cost05: the principal with operation price 0.05 (principal 0.01), seeds 40001, 7, 123",
    "integration_factors": "seed 1: publications of the integrated principal {dropped, kept} x operation price {0.01, 0.05} at 4000 steps, then the best at 6000 steps; selection by the predeclared mean accuracy over the integrated entries (ties: fewer steps); controls follow the principal; integ_explicit stays the qualified memory configuration"
+  },
+  {
+   "date": "2026-12-25",
+   "declared_before": "any temporal or frozen-compatibility run",
+   "study": "R14G temporal and R14I frozen compatibility, two arms named by the assignment and not yet listed",
+   "added_arms": {
+    "temporal_orientation": "the preceding orientation composes the address (contextual task)",
+    "frozen_learned": "pretrained faculties with a bounded learned interface calibration: per input dimension a gain in [0.5, 1.5] and a shift of at most half the input RMS (zero parameters: identity)"
+   },
+   "rules": "the temporal justification rule and the calibration comparison apply unchanged; both arms run after the queued studies in a study of their own (followup.json)"
   }
  ]
 }

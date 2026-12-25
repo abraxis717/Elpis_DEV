@@ -324,6 +324,19 @@ def frozen_studies(settings: dict) -> list:
     return out
 
 
+def followup_studies(settings: dict) -> list:
+    """Arms declared later (amendment), in a study of their own: preceding-orientation addressing (R14G) and
+    bounded learned interface calibration on the pretrained faculties (R14I)."""
+    temporal = [c for c in temporal_studies(settings) if c['label'] == 'temporal_present']
+    out = [cfg('temporal_orientation', c['seed'], relational_config(memory={'addressing': 'dense',
+                                                                          'temporal': 'orientation'}),
+               c['train'], c['eval']) for c in temporal]
+    train = memory_train(settings)
+    out += [cfg('frozen_learned', s, {**relational_config(memory={}), 'interface_calibration': 'bounded'}, train,
+                memory_eval(), condition='pretrained') for s in SEEDS]
+    return out
+
+
 def second_hop_config(label: str, seed: int) -> dict:
     """R14E: a successor of the R13 selected configuration (same mix, steps and hop cost as R13)."""
     from elpis_unified.relational import fixtures
@@ -680,7 +693,8 @@ DEPENDS = {'hop2': {'hop2_calibration': None}, 'integrated': {'integrated_steps'
 STUDIES = {'calibration': calibration_studies, 'integrated_calibration': integrated_calibration_studies,
            'integrated_steps': integrated_steps_studies,
            'integrated': integrated_studies, 'selection': selection_studies, 'stimulation': stimulation_studies, 'hop2_calibration': hop2_calibration_studies, 'hop2': hop2_studies, 'memory': memory_studies, 'credit': credit_studies,
-           'temporal': temporal_studies, 'frozen': frozen_studies, 'commitment': commitment_studies}
+           'temporal': temporal_studies, 'frozen': frozen_studies, 'commitment': commitment_studies,
+           'followup': followup_studies}
 
 
 def launch(config: dict, cache: Path) -> dict:
@@ -730,7 +744,7 @@ def main(argv=None) -> int:
     def settings_for(name) -> dict:
         settings = {}
         integration = name in ('integrated_calibration', 'integrated_steps', 'integrated')
-        if integration or name in ('memory', 'credit', 'temporal', 'frozen'):
+        if integration or name in ('memory', 'credit', 'temporal', 'frozen', 'followup'):
             settings.update(select(json.loads((out / 'calibration.json').read_text()))['settings'])
         if integration:
             sources = ('memory', 'hop2', 'hop2_calibration', 'selection')

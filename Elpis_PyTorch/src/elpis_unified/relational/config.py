@@ -44,6 +44,7 @@ class RelationalConfig:
     extension: ExtensionConfig | None = None          # R13 relationships; None is exactly R12
     memory: MemoryConfig | None = None                # R14 explicit memory control; None is exactly R13
     second_hop: str | None = None                     # R14E successor of the second hop; None is exactly R13
+    interface_calibration: str | None = None          # R14I: 'bounded' learned input gains; None is exactly R13
 
     def __post_init__(self):
         if isinstance(self.extension, dict):
@@ -58,6 +59,8 @@ class RelationalConfig:
             raise ValueError(f'expert faculties in {EXPERT_FACULTIES}')
         if not set(self.relationships) <= set(RELATIONSHIPS):
             raise ValueError('unknown relationship')
+        if self.interface_calibration not in (None, 'bounded'):
+            raise ValueError('interface calibration')
         if self.width < 8 or self.dense_hidden < 1 or self.experts < 2 or self.expert_hidden < 1 \
                 or not 1 <= self.top_k <= self.experts or self.register_width < 1 or not 1 <= self.max_hops <= 4 \
                 or not self.temperature > 0 or not 24 <= self.cursor < 32 or len(self.namespace.encode()) != 8:

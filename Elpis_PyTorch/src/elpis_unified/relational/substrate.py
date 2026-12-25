@@ -60,11 +60,24 @@ class Interface(nn.Sequential):
         self.register_buffer('calibration_mean', mean.clone())
         self.register_buffer('calibration_matrix', matrix.clone())
 
+    def add_bounded_calibration(self, size: int) -> None:
+        """R14I: learned per-dimension gain in [0.5, 1.5] and shift of at most half the input's RMS."""
+        self.register_parameter('gain', nn.Parameter(torch.zeros(size)))
+        self.register_parameter('shift', nn.Parameter(torch.zeros(size)))
+
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         mean = getattr(self, 'calibration_mean', None)
         if mean is not None:                 # linear, so exact batching computes it item by item
             x = F.linear(x - mean, self.calibration_matrix)          # the matrix is symmetric
+        gain = getattr(self, 'gain', None)
+        if gain is not None:
+            x = bounded_calibration(x, gain, self.shift)
         return super().forward(x)
+
+
+def bounded_calibration(x: torch.Tensor, gain: torch.Tensor, shift: torch.Tensor) -> torch.Tensor:
+    rms = x.pow(2).mean(-1, keepdim=True).clamp_min(1e-24).sqrt()      # zero inputs keep a zero gradient path
+    return x * (1 + 0.5 * torch.tanh(gain)) + 0.5 * torch.tanh(shift) * rms
 
 
 class DenseBlock(nn.Module):
@@ -131,6 +144,9 @@ class FacultySubstrate(nn.Module):
         self.relations = tuple(dict.fromkeys(relation_of(h) for h in heads))
         self.inputs = nn.ModuleDict({name: Interface(nn.RMSNorm(size, eps=1e-6), nn.Linear(size, w, bias=False))
                                      for name, size in inputs.items()})
+        if config.interface_calibration == 'bounded':
+            for name, size in inputs.items():
+                self.inputs[name].add_bounded_calibration(size)
         self.relation = nn.Parameter(torch.zeros(len(self.relations), w))
         nn.init.normal_(self.relation, std=0.02)
         self.norm = nn.RMSNorm(w, eps=1e-6)

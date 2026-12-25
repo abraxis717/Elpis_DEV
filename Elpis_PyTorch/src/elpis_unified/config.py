@@ -100,6 +100,8 @@ class TowerConfig:
             out["relational"]["relationships"] = list(out["relational"]["relationships"])
             if out["relational"].get("second_hop") is None:
                 out["relational"].pop("second_hop", None)
+            if out["relational"].get("interface_calibration") is None:
+                out["relational"].pop("interface_calibration", None)
             if out["relational"].get("memory") is None:  # R13 configurations serialize unchanged
                 out["relational"].pop("memory", None)
             else:

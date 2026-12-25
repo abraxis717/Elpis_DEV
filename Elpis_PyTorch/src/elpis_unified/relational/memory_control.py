@@ -12,6 +12,7 @@ from torch.nn import functional as F
 
 from ..config import DIM
 from .memory import HEADS, MemoryConfig, unit
+from .substrate import bounded_calibration
 
 KEY_SOURCES = ('cur', 'prev', 'back2', 'const0', 'const1')     # the operand a key is made from
 VALUE_SOURCES = ('cur', 'prev', 'retrieved')                    # what is stored
@@ -33,6 +34,9 @@ def _interface(interface, x: torch.Tensor) -> torch.Tensor:
     mean = getattr(interface, 'calibration_mean', None)
     if mean is not None:
         x = F.linear(x - mean, interface.calibration_matrix)
+    gain = getattr(interface, 'gain', None)
+    if gain is not None:
+        x = bounded_calibration(x, gain.detach(), interface.shift.detach())
     norm, projection = interface[0], interface[1]
     return F.linear(_rms_norm(norm, x), projection.weight.detach())
 

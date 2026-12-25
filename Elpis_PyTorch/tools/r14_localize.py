@@ -8,7 +8,9 @@ oracle routing and pages. Stage by stage: page retrieval (top-1), linear decodab
 from the evidence handed to APRA, the APRA correction and latent, the second-hop message and the integrated
 latent (probes fit on separate episodes), Decode accuracy before and after integration, and paired
 substitutions: only the second page's value changes, and a position counts as following it when it answers the
-new value. Nothing is trained into the model.
+new value. Further: the same positions among 48 additional resident pages (distractors); with a second page of the
+same key and another value (contradiction); and with the integrated latent replaced by an oracle copy of the answer
+(diagnostic integration: can the frozen readout express it). Nothing is trained into the model.
 """
 from __future__ import annotations
 
@@ -73,6 +75,56 @@ def substitute(ep, g):
     return dataclasses.replace(ep, pages=pages, y=y)
 
 
+def contradict(ep, g):
+    """In each row, an unused resident page becomes a copy of the most used second page with another value."""
+    import collections
+    import dataclasses
+
+    import torch
+    pages = ep.pages.clone()
+    values = list(range(97, 113))
+    rows: dict = {}
+    for r, t in (ep.mask & (ep.hops == 2)).nonzero().tolist():
+        rows.setdefault(r, collections.Counter())[int(ep.gold[r, t, 1])] += 1
+    changed: dict = {}
+    for r, counts in rows.items():
+        page = counts.most_common(1)[0][0]
+        used = {int(p) for t in range(ep.x.shape[1]) if ep.mask[r, t] for p in ep.gold[r, t] if int(p) >= 0}
+        free = [p for p in range(ep.pages.shape[1]) if p not in used]
+        if not free:
+            continue
+        other = free[int(torch.randint(0, len(free), (), generator=g))]
+        old = int(pages[r, page, 24])
+        new = values[(values.index(old) + 1 + int(torch.randint(0, 15, (), generator=g))) % 16]
+        width = int((pages[r, page, 24:] != 0).sum())
+        pages[r, other] = pages[r, page]
+        pages[r, other, 24:24 + width] = new
+        changed[r] = (page, new)
+    return dataclasses.replace(ep, pages=pages), changed
+
+
+def contradiction_outcome(tower, runner, episodes, seed: int) -> dict:
+    """Answers at two-hop positions that use the contradicted page: the original value, the other value, neither."""
+    import torch
+
+    from elpis_unified.relational import forward
+    g = torch.Generator().manual_seed(seed + 5)
+    counts = {'original': 0, 'contradicting': 0, 'neither': 0}
+    for ep in episodes:
+        doubled, changed = contradict(ep, g)
+        with torch.no_grad():
+            trace = runner.run(tower, doubled, routes=forward.Routes(), decisions='hard')
+            logits = runner.plan_logits(tower, trace)
+        answer = torch.gather(logits, 0, trace.plan()[None, :, :, None].expand(1, *logits.shape[1:]))[0].argmax(-1)
+        for r, t in (ep.mask & (ep.hops == 2)).nonzero().tolist():
+            if r in changed and int(ep.gold[r, t, 1]) == changed[r][0]:
+                got = int(answer[r, t])
+                counts['original' if got == int(ep.y[r, t]) else 'contradicting' if got == changed[r][1]
+                       else 'neither'] += 1
+    total = max(1, sum(counts.values()))
+    return {'positions': sum(counts.values()), **{k: v / total for k, v in counts.items()}}
+
+
 def analyse(tower, model: str, spec: dict, seed: int) -> dict:
     import torch
 
@@ -118,6 +170,8 @@ def analyse(tower, model: str, spec: dict, seed: int) -> dict:
                     'plan2': (trace.plan() == 2)[at],
                     'correction_ratio': (d2.norm(dim=-1) / z2.norm(dim=-1).clamp_min(1e-9))[at],
                     'answer_logit': logits[2][at],
+                    'oracle_integration': (ops.decode(tower, z2 + torch.nn.functional.normalize(embed[ep.y], dim=-1)
+                                                      * z2.norm(dim=-1, keepdim=True)).argmax(-1) == ep.y)[at],
                     'd1_value_probe': (z1 - ops.neutral(tower, trace.h))[at]}
 
     def collect(episodes, oracle):
@@ -158,6 +212,7 @@ def analyse(tower, model: str, spec: dict, seed: int) -> dict:
             'page2_top1': float(held['retrieved2'].float().mean()),
             'probe_answer_from': probes,
             'correction_to_latent_norm': float(held['correction_ratio'].mean()),
+            'oracle_integration_accuracy': float(held['oracle_integration'].float().mean()),
             'substitution': {
                 'substituted_accuracy': float(follow.float().mean()),
                 'follow_rate_of_originally_correct': float(follow[base].float().mean()) if base.any() else None,
@@ -170,6 +225,14 @@ def analyse(tower, model: str, spec: dict, seed: int) -> dict:
                 'distribution_kl': float(kl.mean()),
                 'argmax_changed': float((other['answer_logit'].argmax(-1) != held['answer_logit'].argmax(-1))
                                         .float().mean())}}
+    far = fixtures13.heldout(family, seed, 4, **options, distractors=48)
+    out['distractors_48'] = {}
+    for oracle in (False, True):
+        held = collect(far, oracle)
+        out['distractors_48']['oracle' if oracle else 'learned'] = {
+            'two_hop_accuracy': float(held['selected_correct'].float().mean()),
+            'page2_top1': float(held['retrieved2'].float().mean())}
+    out['contradiction'] = contradiction_outcome(tower, runner, test, seed)
     return out
 
 
@@ -201,7 +264,10 @@ def main(argv=None) -> int:
                                               'probes': {a: round(b, 2) for a, b in v['probe_answer_from'].items()},
                                               'p2': round(v['page2_top1'], 2),
                                               'latent_only': round(v['decode_of_refined_latent_without_integration'], 2)}
-                                          for k, v in entry[str(seed)].items() if isinstance(v, dict)}), flush=True)
+                                          for k, v in entry[str(seed)].items() if k in ('learned', 'oracle')}),
+                  flush=True)
+            print(model, seed, json.dumps({k: entry[str(seed)][k] for k in ('distractors_48', 'contradiction')}),
+                  flush=True)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=1) + '\n')
