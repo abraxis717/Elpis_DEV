@@ -19,7 +19,8 @@ from harness import Suite, add_repo_paths, run_main  # noqa: E402
 add_repo_paths()
 
 
-def memory_tower(torch, seed=40001):
+def memory_tower(torch, seed=40001, silent: bool = False):
+    """A memory tower whose controller operates at random (``silent``: every operation gate closed).""" 
     from elpis_unified import TowerConfig, UnifiedTower
     from elpis_unified.relational import RelationalConfig
     from elpis_unified.relational.memory import MemoryConfig
@@ -27,8 +28,9 @@ def memory_tower(torch, seed=40001):
     g = torch.Generator().manual_seed(7)
     with torch.no_grad():
         head = tower.relational.memory.head
-        head.weight.copy_(torch.randn(head.weight.shape, generator=g) * 0.6)
-        head.bias.zero_()
+        head.weight.copy_(torch.zeros(head.weight.shape) if silent
+                          else torch.randn(head.weight.shape, generator=g) * 0.6)
+        head.bias.fill_(-4.0 if silent else 0.0)
     tower.seal_inference()
     return tower
 
@@ -188,15 +190,28 @@ def events(suite, torch):
     suite.check(all(refused), 'no internal operation while an action is pending')
     session.discard(ticket)
 
-    # interleaving: an internal write, then byte commitment, then the value is still there
+    # interleaving with a silent controller: an internal write, then observation, a hypothesis revision and a
+    # byte commitment; the written value is still there bit for bit and only the two bytes advanced the position
+    quiet = memory_tower(torch, silent=True)
+    session = MemorySession(quiet)
+    session.admit_initial(ep.pages[0], ep.x[0, :12])
+    position, commits = session.position, session.commits
     session.apply_memory(op('overwrite', key=key, value=value, coefficient=torch.ones(4)))
+    session.observe_external(bytes([int(ep.x[0, 12])]), resident=False)
+    revised, _ = session.apply_orientation(OrientationProposal(
+        'decide', session.memory_revisions(), session.memory_sequence + 1, 0.05 * session._h))
     ticket, _, _ = session.prepare_relational()
-    session.commit(ticket, torch.tensor([[int(ep.x[0, 14])]]))
-    _, later = session.apply_memory(op('read', key=key))
-    controller_touched = bool((later != value).any())
-    table['internal_write_then_commit'] = {'value_preserved': not controller_touched}
-    suite.check(not controller_touched or int(session.memory_counters['overwrite']) > 0,
-                'the internal write survives the byte commitment unless the controller itself rewrites its key')
+    session.commit(ticket, torch.tensor([[int(ep.x[0, 13])]]))
+    accepted, later = session.apply_memory(op('read', key=key))
+    ran = session.memory_counters['overwrite'] + session.memory_counters['erase']
+    table['internal_write_observe_revise_commit'] = {
+        'value_preserved': bool(torch.equal(later, value)), 'revision_applied': revised,
+        'positions_advanced': session.position - position, 'commits': session.commits - commits,
+        'controller_mutations': ran - 1}
+    suite.check(accepted and revised and torch.equal(later, value) and session.position - position == 2
+                and session.commits - commits == 1 and ran == 1,
+                'interleaved internal write, observation, revision and commitment keep the written value',
+                table=table['internal_write_observe_revise_commit'])
     hook.remove()
     suite.metric('internal_event_semantics', table)
 
