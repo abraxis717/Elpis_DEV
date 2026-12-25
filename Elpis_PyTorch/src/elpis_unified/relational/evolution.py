@@ -145,7 +145,8 @@ def _bernoulli(p: torch.Tensor, generator) -> torch.Tensor:
 
 def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str = 'soft', oracle_pages: bool = False,
         ablate=frozenset(), generator: torch.Generator | None = None, gate_temperature: float = 1.0,
-        stimulate_timing: str = 'learned', encoder: opn.OperandEncoder | None = None, relax=frozenset()) -> Trace:
+        stimulate_timing: str = 'learned', encoder: opn.OperandEncoder | None = None, relax=frozenset(),
+        orientation: tuple | None = None) -> Trace:
     """Execute every plan of episode ``ep`` with the extension relationships of ``tower``. ``relax`` keeps
     some decision parts relaxed under hard execution (R14C diagnosis of the soft-hard gap; never served):
     'retrieval', 'retention', 'source', 'publication', 'copy', 'route'."""
@@ -228,7 +229,9 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
     stimulates = ext is not None and ext.stimulates() and 'relation:orient.stimulate' not in ablate
     observes = enabled('observe.stimulate')
     stimulate_gates = None
-    if ext is None and observes:
+    if orientation is not None:                       # precomputed (R14 memory policies)
+        h, geometry = orientation
+    elif ext is None and observes:
         if decisions not in ('soft', 'hard'):
             raise ValueError('stimulation is defined for soft and hard decisions')
         h, geometry, _ = forward._stimulated(tower, ep, retrieve, perturbed, decisions, enabled)

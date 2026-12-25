@@ -314,9 +314,11 @@ def assemble(trace: forward.Trace, message: torch.Tensor, gate_: torch.Tensor,
     """The plan traces with the read's message added to the recall slot and its copy."""
     width = message.shape[-1]
     messages = torch.cat((trace.messages[..., :-width], trace.messages[..., -width:] + message), -1)
-    fields = {f.name: getattr(trace, f.name) for f in dataclasses.fields(forward.Trace)}
-    fields['messages'] = messages
-    return evolution.Trace(**fields, copy_gate=gate_, copy_value=direction)
+    fields = {f.name: getattr(trace, f.name) for f in dataclasses.fields(trace)}
+    if fields.get('copy_value') is not None:
+        raise ValueError('one copy route: the register copy and the memory copy are not combined')
+    fields.update(messages=messages, copy_gate=gate_, copy_value=direction)
+    return evolution.Trace(**fields)
 
 
 @dataclasses.dataclass
@@ -425,8 +427,15 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
     if zero_read:
         estimate = torch.zeros_like(estimate)
     passed = frozenset(a for a in ablate if a not in ('ersa', 'ersa_recurrence', 'memory'))
-    base = forward.run(tower, ep, routes=routes, decisions=decisions, oracle_pages=oracle_pages, ablate=passed,
-                       generator=generator, gate_temperature=gate_temperature, orientation=(h, geometry))
+    if cfg.extension is not None:                     # R14J: operand lookups beside explicit memory
+        if cfg.extension.stimulates():
+            raise ValueError('explicit memory is not combined with stimulation')
+        base = evolution.run(tower, ep, routes=routes, decisions=decisions, oracle_pages=oracle_pages,
+                             ablate=passed, generator=generator, gate_temperature=gate_temperature,
+                             orientation=(h, geometry))
+    else:
+        base = forward.run(tower, ep, routes=routes, decisions=decisions, oracle_pages=oracle_pages, ablate=passed,
+                           generator=generator, gate_temperature=gate_temperature, orientation=(h, geometry))
     message, copy_gate, direction = readout(controller, estimate, props.read, props.copy)
     trace = assemble(base, message, copy_gate, direction)
     return trace, Record(props, chosen, reads, estimate, h, keys, values, present, base, signals, cells)
