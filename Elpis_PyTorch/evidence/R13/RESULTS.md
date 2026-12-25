@@ -107,6 +107,54 @@ identity bytes with the frozen page encoder.
 - The frozen page encoder is order-blind within eight-byte groups, so anagrams share a key (98% of familiar
   identities have one). Libraries never hold two anagrams; content retrieval cannot separate them.
 
+### Compositional reasoning (R13G)
+
+Learned relationship selection (operand lookups, operand retention and copy, feedback stimulation)
+against R12 predefined plans, a fixed relationship sequence, random selection, an oracle control and a
+control without faculty access. `recall_chain` (a pointer identity retained and resolved through two
+lookups) is never trained.
+
+| composition | learned (mean; 40001, 7, 123) | predefined | fixed | random | gate (>= .531) |
+|---|---|---|---|---|---|
+| retain, then look up | .734 (.84 .76 .60) | .117 | .328 | .073 | PASS |
+| update (most recent identity) | .714 (.96 .47 .71) | .141 | .320 | .060 | PASS |
+| two-hop lookup | .328 (.05 .11 .83) | .100 | .102 | .136 | FAIL |
+| held-out chain | .060 (.04 .08 .06) | .156 | .039 | .052 | FAIL |
+
+Gains over predefined (+.33) and random selection (+.38) pass, and unseen identities pass for both
+trained compositions (.68, .76). The learned arm keeps local (.99), temporal (1.00) and register (.74).
+On the held-out chain it does worse than the predefined plans.
+
+The learned arm's recall-then-lookup and update are .73 and .71 as served but .96 and .95 with
+probability-weighted (soft) decisions: its relaxed retention gates and source choice do not commit
+cleanly to hard decisions. Which one is responsible was not isolated.
+
+**The declared HARP and APRA ablations do not reach this solution.** They lower the composition mean by
+about .05-.06 (gate .25): FAIL. The recall and update answers are a value byte that `observe.retain`
+reads from the selected page through its index and `state.copy` moves into the decision latent; neither
+uses the retrieved code or APRA refinement. Ablating `observe.retain` removes it and ablating
+`state.copy` takes most of it. A post hoc ablation that makes every resident read return no page drops recall and update to chance (.05,
+.05): the learned compositions do depend on resident evidence, through the retention path, not through
+APRA.
+
+**The study's no-faculty control was not one.** It removed the retrieved code, APRA and recurrence but
+kept the index path, and reached .71 recall and .66 update. Retrained with every resident read
+returning no page (post hoc), it is at chance: recall .09, update .03.
+
+**Where two hops fail.** With oracle routes, writes and pages the learned arm scores 1.00 on recall and
+update but .00-.11 on the held-out chain and .09, .13 and 1.00 on two-hop: finding the second page is
+not the limit; using it is.
+
+**Stimulation.** The declaration allowed feedback stimulation only if R13C qualified it. R13C's arm
+under test failed, while its feedback-only arm met the register and retention criteria; I included it on
+that reading. It carries weight: ablating `orient.stimulate` lowers local prediction from .99 to .10-.19
+and recall-then-lookup from .73 to about .30.
+
+**Holdouts.** R12's never-trained `register_chain` stays at chance for every arm (.01-.09). At twice the
+trained length, recall-then-lookup (.91, .85, .39; .84, .76, .60 at the trained length) and update
+(.90, .60, .80; .96, .47, .71) mostly hold and the chain stays at chance. Not measured: chains longer
+than two hops, unseen task mixtures, changed evidence order.
+
 ### Frozen faculty compatibility (R13H, diagnostic)
 
 Synthetically pretrained frozen faculties reach macro 0.22, 0.44, 0.22 against 0.52, 0.49, 0.53 for random
@@ -179,18 +227,30 @@ no-recurrence).
 | E generalizable retrieval | distractor_robustness | PASS |
 | E generalizable retrieval | causal_harp | PASS |
 | E generalizable retrieval | beyond_candidate_cap | FAIL |
-| G compositional reasoning | held_out_composition_mean | NOT_EXECUTED |
-| G compositional reasoning | trained_recall_lookup | NOT_EXECUTED |
-| G compositional reasoning | trained_update | NOT_EXECUTED |
-| G compositional reasoning | trained_operand2 | NOT_EXECUTED |
-| G compositional reasoning | better_than_compose_predefined_plans | NOT_EXECUTED |
-| G compositional reasoning | better_than_compose_random_selection | NOT_EXECUTED |
-| G compositional reasoning | causal_harp | NOT_EXECUTED |
-| G compositional reasoning | causal_apra | NOT_EXECUTED |
-| G compositional reasoning | unseen_recall_lookup | NOT_EXECUTED |
-| G compositional reasoning | unseen_update | NOT_EXECUTED |
+| G compositional reasoning | held_out_composition_mean | FAIL |
+| G compositional reasoning | trained_recall_lookup | PASS |
+| G compositional reasoning | trained_update | PASS |
+| G compositional reasoning | trained_operand2 | FAIL |
+| G compositional reasoning | better_than_compose_predefined_plans | PASS |
+| G compositional reasoning | better_than_compose_random_selection | PASS |
+| G compositional reasoning | causal_harp | FAIL |
+| G compositional reasoning | causal_apra | FAIL |
+| G compositional reasoning | unseen_recall_lookup | PASS |
+| G compositional reasoning | unseen_update | PASS |
 | F independent evolution (learned) | register_every_seed | FAIL |
 | F independent evolution (learned) | transition_causal | FAIL |
+
+Causal gates compare each ablation with the unablated run on the same two held-out batches. The report first compared them with the four-batch accuracy, which mixes samples; both are shown.
+
+| phase | gate | same two batches | verdict | four batches | verdict |
+|---|---|---|---|---|---|
+| B compact economy | no_utilization_regression | {"harp:lookup1": 0.837, "apra:lookup1": 0.8415, "temporal:temporal": 0.8867} | PASS | {"harp:lookup1": 0.8306, "apra:lookup1": 0.8351, "temporal:temporal": 0.8854} | PASS |
+| C ERSA stimulation | recurrence_causal | 0.1771 | FAIL | 0.175 | FAIL |
+| C ERSA stimulation | register_not_the_carrier | 0.0521 | PASS | 0.05 | PASS |
+| D temporal credit | causal_retention | {"register": 0.4879, "relation:state.copy": 0.0139} | PASS | {"register": 0.4418, "relation:state.copy": -0.0321} | PASS |
+| F independent evolution | transition_causal | 0.1458 | FAIL | 0.1479 | FAIL |
+| G compositional reasoning | causal_harp | 0.0625 | FAIL | 0.0517 | FAIL |
+| G compositional reasoning | causal_apra | 0.0625 | FAIL | 0.0517 | FAIL |
 
 ## B: compact economy (selected hop cost 0.05)
 
@@ -267,8 +327,8 @@ Probability-weighted accuracy minus serving accuracy (0 means training and servi
 
 | arm | register | local | drop without orient.evolve | drop without recurrence | retention 64 |
 |---|---|---|---|---|---|
-| stim_internal | 0.229 (0.04, 0.04, 0.61) | 0.987 (0.99, 0.99, 0.98) | 0.148 (0.01, -0.05, 0.48) | 0.181 (0.02, 0.00, 0.53) | 0.354 (0.06, 0.03, 0.97) |
-| stim_internal_feedback (post hoc, not a gate) | 0.064 (0.07, 0.04, 0.09) | 1.000 (1.00, 1.00, 1.00) | -0.001 (0.03, -0.01, -0.03) | 0.018 (0.04, 0.01, 0.00) | 0.052 (0.06, 0.03, 0.06) |
+| stim_internal | 0.229 (0.04, 0.04, 0.61) | 0.987 (0.99, 0.99, 0.98) | 0.146 (0.01, -0.04, 0.47) | 0.179 (0.01, 0.01, 0.51) | 0.354 (0.06, 0.03, 0.97) |
+| stim_internal_feedback (post hoc, not a gate) | 0.064 (0.07, 0.04, 0.09) | 1.000 (1.00, 1.00, 1.00) | -0.013 (-0.01, -0.01, -0.03) | 0.006 (0.01, 0.01, 0.00) | 0.052 (0.06, 0.03, 0.06) |
 
 ## D: temporal credit (selected mechanism: credit_retention)
 
@@ -320,6 +380,31 @@ Post hoc: which operand the learned lookups query (retrieval_operand):
 
 | arm | recall_lookup | recall_chain | update | operand2 | local |
 |---|---|---|---|---|---|
+| compose_learned | 0.734 (0.84, 0.76, 0.60) | 0.060 (0.04, 0.08, 0.06) | 0.714 (0.96, 0.47, 0.71) | 0.328 (0.05, 0.11, 0.83) | 0.987 (0.99, 0.97, 1.00) |
+| compose_predefined_plans | 0.117 (0.14, 0.12, 0.09) | 0.156 (0.16, 0.10, 0.21) | 0.141 (0.12, 0.15, 0.16) | 0.100 (0.08, 0.14, 0.08) | 0.959 (0.98, 0.96, 0.93) |
+| compose_fixed_sequence | 0.328 (0.46, 0.12, 0.41) | 0.039 (0.05, 0.06, 0.00) | 0.320 (0.46, 0.03, 0.47) | 0.102 (0.16, 0.10, 0.05) | 0.997 (1.00, 1.00, 1.00) |
+| compose_random_selection | 0.073 (0.05, 0.09, 0.08) | 0.052 (0.02, 0.08, 0.05) | 0.060 (0.05, 0.07, 0.05) | 0.136 (0.10, 0.15, 0.16) | 0.981 (0.99, 0.98, 0.97) |
+| compose_no_faculty_access | 0.708 (0.94, 0.62, 0.56) | 0.021 (0.03, 0.00, 0.03) | 0.664 (0.89, 0.49, 0.61) | 0.042 (0.00, 0.01, 0.11) | 0.569 (0.10, 0.81, 0.80) |
+
+Post hoc, not a gate (stored recall_chain reproduced exactly, frozen unchanged: True): never-trained register_chain, and twice the trained length of 32.
+
+| arm | horizon_2x:recall_chain | horizon_2x:recall_lookup | horizon_2x:update | recall_chain | register_chain:register_chain |
+|---|---|---|---|---|---|
+| compose_fixed_sequence | 0.016 (0.02, 0.02, 0.00) | 0.286 (0.24, 0.05, 0.56) | 0.336 (0.52, 0.05, 0.43) | 0.039 (0.05, 0.06, 0.00) | 0.043 (0.06, 0.06, 0.02) |
+| compose_learned | 0.031 (0.06, 0.01, 0.02) | 0.716 (0.91, 0.85, 0.39) | 0.768 (0.90, 0.60, 0.80) | 0.060 (0.04, 0.08, 0.06) | 0.038 (0.09, 0.01, 0.02) |
+| compose_predefined_plans | 0.143 (0.10, 0.16, 0.17) | 0.096 (0.12, 0.05, 0.12) | 0.130 (0.11, 0.12, 0.16) | 0.156 (0.16, 0.10, 0.21) | 0.029 (0.03, 0.03, 0.03) |
+
+Post hoc, not a gate. The `harp` ablation zeroes only the retrieved code, so retention (value bytes read through the page index) survives it, and so does the study's no-faculty control. Here every resident read returns no page:
+
+| arm | recall_lookup | update | operand2 | recall_chain | local | register |
+|---|---|---|---|---|---|---|
+| compose_fixed_sequence, intact | 0.328 (0.46, 0.12, 0.41) | 0.320 (0.46, 0.03, 0.47) | 0.102 (0.16, 0.10, 0.05) | 0.039 (0.05, 0.06, 0.00) | 0.997 (1.00, 1.00, 1.00) | 0.862 (0.96, 0.90, 0.72) |
+| compose_fixed_sequence, removed | 0.088 (0.07, 0.12, 0.07) | 0.031 (0.02, 0.03, 0.05) | 0.059 (0.03, 0.10, 0.05) | 0.055 (0.09, 0.06, 0.02) | 0.997 (1.00, 1.00, 1.00) | 0.958 (0.98, 0.98, 0.92) |
+| compose_learned, intact | 0.734 (0.84, 0.76, 0.60) | 0.714 (0.96, 0.47, 0.71) | 0.328 (0.05, 0.11, 0.83) | 0.060 (0.04, 0.08, 0.06) | 0.987 (0.99, 0.97, 1.00) | 0.739 (0.62, 0.88, 0.71) |
+| compose_learned, removed | 0.050 (0.06, 0.02, 0.07) | 0.050 (0.03, 0.04, 0.08) | 0.042 (0.02, 0.11, 0.00) | 0.052 (0.02, 0.04, 0.09) | 0.983 (0.98, 0.97, 1.00) | 0.804 (0.79, 0.88, 0.74) |
+| compose_predefined_plans, intact | 0.117 (0.14, 0.12, 0.09) | 0.141 (0.12, 0.15, 0.16) | 0.100 (0.08, 0.14, 0.08) | 0.156 (0.16, 0.10, 0.21) | 0.959 (0.98, 0.96, 0.93) | 0.072 (0.06, 0.06, 0.09) |
+| compose_predefined_plans, removed | 0.042 (0.05, 0.02, 0.06) | 0.075 (0.05, 0.09, 0.08) | 0.076 (0.05, 0.08, 0.10) | 0.021 (0.02, 0.03, 0.02) | 0.959 (0.98, 0.96, 0.93) | 0.097 (0.08, 0.09, 0.12) |
+| control retrained without resident evidence, APRA or recurrence | 0.094 (0.03, 0.16, 0.09) | 0.029 (0.02, 0.03, 0.04) | 0.069 (0.02, 0.11, 0.08) | 0.062 (0.06, 0.09, 0.03) | 0.430 (0.22, 0.98, 0.09) | 0.567 (0.12, 0.70, 0.89) |
 
 Probability-weighted minus serving accuracy in E (local, operand1, operand2) and G (local, recall_lookup, update):
 
@@ -328,6 +413,11 @@ Probability-weighted minus serving accuracy in E (local, operand1, operand2) and
 | E | retrieval_learned_query | 0.000 (0.00, 0.00, 0.00) | -0.047 (-0.03, -0.00, -0.11) | 0.072 (0.10, 0.07, 0.05) |
 | E | retrieval_operand | 0.000 (0.00, 0.00, 0.00) | 0.000 (0.00, 0.00, 0.00) | 0.000 (0.00, 0.00, 0.00) |
 | E | retrieval_gold_pages | 0.000 (0.00) | 0.000 (0.00) | 0.000 (0.00) |
+| G | compose_learned | -0.004 (-0.01, -0.00, 0.00) | 0.224 (0.12, 0.18, 0.37) | 0.237 (0.02, 0.42, 0.27) |
+| G | compose_predefined_plans | 0.000 (0.00, 0.00, 0.00) | -0.003 (-0.02, -0.04, 0.05) | 0.029 (0.03, 0.04, 0.02) |
+| G | compose_fixed_sequence | 0.000 (0.00, 0.00, 0.00) | 0.031 (0.06, 0.00, 0.03) | 0.055 (0.07, 0.00, 0.09) |
+| G | compose_random_selection | -0.001 (0.00, -0.01, 0.00) | -0.016 (0.00, -0.02, -0.02) | 0.001 (-0.02, 0.01, 0.01) |
+| G | compose_no_faculty_access | 0.002 (0.00, 0.03, -0.02) | 0.167 (0.00, 0.25, 0.25) | 0.141 (0.00, 0.22, 0.20) |
 
 ## H: frozen faculty compatibility
 

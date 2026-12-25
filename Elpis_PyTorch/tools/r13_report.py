@@ -132,7 +132,8 @@ def ablation_drop(run, name, kind):
 
 
 def seeds_of(runs: dict, fn):
-    out = {str(s): fn(r) for s, r in runs.items()}
+    order = {s: i for i, s in enumerate(SEEDS)}                  # tables list seeds as 40001, 7, 123
+    out = {str(s): fn(r) for s, r in sorted(runs.items(), key=lambda kv: order.get(kv[0], len(order)))}
     return {'per_seed': out, 'mean': mean(out.values())}
 
 

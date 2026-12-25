@@ -12,7 +12,7 @@
   "numpy": "2.4.6"
  },
  "git": {
-  "commit": "2b2e34fbf8642817a25d239790509266a141b5ce",
+  "commit": "89da03abdbd204ba62f55ba432c7dd523f15ac3f",
   "dirty": false
  },
  "runs": {
@@ -4689,7 +4689,955 @@
     }
    },
    "commit": "2b2e34fbf8642817a25d239790509266a141b5ce"
+  },
+  "composition:compose_fixed_sequence/random/seed123": {
+   "weights_sha256": "d20aa5406e221ada6eb8fe512dddfa076a317d67d754b01b2362ad36fe81aa24",
+   "checked_intervention": "harp",
+   "reproduced": true,
+   "frozen_unchanged": true,
+   "baseline": {
+    "operand1": {
+     "accuracy": 0.2766,
+     "soft_accuracy": 0.5106,
+     "ce": 4.8206,
+     "hops": 0.0,
+     "n": 47
+    },
+    "operand2": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0312,
+     "ce": 5.1417,
+     "hops": 0.0,
+     "n": 32
+    },
+    "recall_lookup": {
+     "accuracy": 0.3125,
+     "soft_accuracy": 0.375,
+     "ce": 4.6313,
+     "hops": 0.0,
+     "n": 64
+    },
+    "recall_chain": {
+     "accuracy": 0.0,
+     "soft_accuracy": 0.0,
+     "ce": 5.1944,
+     "hops": 0.0,
+     "n": 64
+    },
+    "update": {
+     "accuracy": 0.5781,
+     "soft_accuracy": 0.6562,
+     "ce": 4.069,
+     "hops": 0.0,
+     "n": 64
+    },
+    "local": {
+     "accuracy": 0.9975,
+     "soft_accuracy": 0.9962,
+     "ce": 3.2945,
+     "hops": 0.003,
+     "n": 793
+    },
+    "register": {
+     "accuracy": 0.6875,
+     "soft_accuracy": 0.9187,
+     "ce": 3.901,
+     "hops": 0.0,
+     "n": 160
+    },
+    "temporal": {
+     "accuracy": 1.0,
+     "soft_accuracy": 1.0,
+     "ce": 3.2781,
+     "hops": 0.008,
+     "n": 512
+    },
+    "lookup1": {
+     "accuracy": 0.0391,
+     "soft_accuracy": 0.024,
+     "ce": 5.1823,
+     "hops": 0.039,
+     "n": 128
+    },
+    "delayed": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0469,
+     "ce": 5.1475,
+     "hops": 0.0,
+     "n": 64
+    }
+   },
+   "commit": "89da03abdbd204ba62f55ba432c7dd523f15ac3f"
+  },
+  "composition:compose_fixed_sequence/random/seed40001": {
+   "weights_sha256": "276c977de26aa2180fcd1c4883662fefc720149ef541eced55f2c2e4e3b65761",
+   "checked_intervention": "harp",
+   "reproduced": true,
+   "frozen_unchanged": true,
+   "baseline": {
+    "operand1": {
+     "accuracy": 0.4,
+     "soft_accuracy": 0.4667,
+     "ce": 4.3991,
+     "hops": 0.0,
+     "n": 45
+    },
+    "operand2": {
+     "accuracy": 0.1143,
+     "soft_accuracy": 0.1429,
+     "ce": 5.0908,
+     "hops": 0.0,
+     "n": 35
+    },
+    "recall_lookup": {
+     "accuracy": 0.2656,
+     "soft_accuracy": 0.375,
+     "ce": 4.7873,
+     "hops": 0.0,
+     "n": 64
+    },
+    "recall_chain": {
+     "accuracy": 0.0312,
+     "soft_accuracy": 0.0156,
+     "ce": 5.2341,
+     "hops": 0.0,
+     "n": 64
+    },
+    "update": {
+     "accuracy": 0.375,
+     "soft_accuracy": 0.4062,
+     "ce": 4.5087,
+     "hops": 0.0,
+     "n": 64
+    },
+    "local": {
+     "accuracy": 0.995,
+     "soft_accuracy": 0.995,
+     "ce": 3.2461,
+     "hops": 0.0,
+     "n": 798
+    },
+    "register": {
+     "accuracy": 0.9625,
+     "soft_accuracy": 0.9875,
+     "ce": 3.2902,
+     "hops": 0.0,
+     "n": 160
+    },
+    "temporal": {
+     "accuracy": 1.0,
+     "soft_accuracy": 1.0,
+     "ce": 3.2094,
+     "hops": 0.0,
+     "n": 512
+    },
+    "lookup1": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0625,
+     "ce": 5.1418,
+     "hops": 0.0,
+     "n": 128
+    },
+    "delayed": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0625,
+     "ce": 5.1453,
+     "hops": 0.0,
+     "n": 64
+    }
+   },
+   "commit": "89da03abdbd204ba62f55ba432c7dd523f15ac3f"
+  },
+  "composition:compose_fixed_sequence/random/seed7": {
+   "weights_sha256": "adcd05bcaf7422bbc4d00cbb9d7a1d44cc41df2eb2a5e9c02df489c9f59db518",
+   "checked_intervention": "harp",
+   "reproduced": true,
+   "frozen_unchanged": true,
+   "baseline": {
+    "operand1": {
+     "accuracy": 0.1522,
+     "soft_accuracy": 0.3043,
+     "ce": 4.9732,
+     "hops": 0.0,
+     "n": 46
+    },
+    "operand2": {
+     "accuracy": 0.1562,
+     "soft_accuracy": 0.1562,
+     "ce": 4.9892,
+     "hops": 0.0,
+     "n": 32
+    },
+    "recall_lookup": {
+     "accuracy": 0.1406,
+     "soft_accuracy": 0.1406,
+     "ce": 5.0142,
+     "hops": 0.0,
+     "n": 64
+    },
+    "recall_chain": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0625,
+     "ce": 5.0771,
+     "hops": 0.0,
+     "n": 64
+    },
+    "update": {
+     "accuracy": 0.0,
+     "soft_accuracy": 0.0,
+     "ce": 5.0961,
+     "hops": 0.0,
+     "n": 64
+    },
+    "local": {
+     "accuracy": 0.9963,
+     "soft_accuracy": 0.9963,
+     "ce": 3.3253,
+     "hops": 0.0,
+     "n": 806
+    },
+    "register": {
+     "accuracy": 0.95,
+     "soft_accuracy": 1.0,
+     "ce": 3.3115,
+     "hops": 0.0,
+     "n": 160
+    },
+    "temporal": {
+     "accuracy": 1.0,
+     "soft_accuracy": 1.0,
+     "ce": 3.238,
+     "hops": 0.0,
+     "n": 512
+    },
+    "lookup1": {
+     "accuracy": 0.0156,
+     "soft_accuracy": 0.0156,
+     "ce": 5.19,
+     "hops": 0.0,
+     "n": 128
+    },
+    "delayed": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0625,
+     "ce": 5.0464,
+     "hops": 0.0,
+     "n": 64
+    }
+   },
+   "commit": "89da03abdbd204ba62f55ba432c7dd523f15ac3f"
+  },
+  "composition:compose_learned/random/seed123": {
+   "weights_sha256": "7972533252d8b7165753b85525d4e0279de4515c61d7ed6b4a861bb5e9ff670d",
+   "checked_intervention": "harp",
+   "reproduced": true,
+   "frozen_unchanged": true,
+   "baseline": {
+    "operand1": {
+     "accuracy": 0.9787,
+     "soft_accuracy": 0.9787,
+     "ce": 3.2066,
+     "hops": 1.0,
+     "n": 47
+    },
+    "operand2": {
+     "accuracy": 0.8438,
+     "soft_accuracy": 0.8437,
+     "ce": 3.4985,
+     "hops": 1.094,
+     "n": 32
+    },
+    "recall_lookup": {
+     "accuracy": 0.7656,
+     "soft_accuracy": 1.0,
+     "ce": 3.6633,
+     "hops": 0.0,
+     "n": 64
+    },
+    "recall_chain": {
+     "accuracy": 0.0,
+     "soft_accuracy": 0.0,
+     "ce": 5.4023,
+     "hops": 0.031,
+     "n": 64
+    },
+    "update": {
+     "accuracy": 0.6875,
+     "soft_accuracy": 0.9844,
+     "ce": 3.823,
+     "hops": 0.031,
+     "n": 64
+    },
+    "local": {
+     "accuracy": 0.9975,
+     "soft_accuracy": 0.9975,
+     "ce": 3.2821,
+     "hops": 0.0,
+     "n": 793
+    },
+    "register": {
+     "accuracy": 0.7063,
+     "soft_accuracy": 0.7,
+     "ce": 3.6977,
+     "hops": 0.044,
+     "n": 160
+    },
+    "temporal": {
+     "accuracy": 1.0,
+     "soft_accuracy": 1.0,
+     "ce": 3.2485,
+     "hops": 0.0,
+     "n": 512
+    },
+    "lookup1": {
+     "accuracy": 0.0391,
+     "soft_accuracy": 0.0388,
+     "ce": 5.1431,
+     "hops": 0.008,
+     "n": 128
+    },
+    "delayed": {
+     "accuracy": 0.0156,
+     "soft_accuracy": 0.0156,
+     "ce": 5.1072,
+     "hops": 0.0,
+     "n": 64
+    }
+   },
+   "commit": "89da03abdbd204ba62f55ba432c7dd523f15ac3f"
+  },
+  "composition:compose_learned/random/seed40001": {
+   "weights_sha256": "958e9edd8a74cfbe501383cb6e506ff1a6c29eaeb1f1d962966f16cdae9a7475",
+   "checked_intervention": "harp",
+   "reproduced": true,
+   "frozen_unchanged": true,
+   "baseline": {
+    "operand1": {
+     "accuracy": 0.8444,
+     "soft_accuracy": 0.8889,
+     "ce": 3.4509,
+     "hops": 0.911,
+     "n": 45
+    },
+    "operand2": {
+     "accuracy": 0.0286,
+     "soft_accuracy": 0.0,
+     "ce": 5.004,
+     "hops": 1.0,
+     "n": 35
+    },
+    "recall_lookup": {
+     "accuracy": 0.875,
+     "soft_accuracy": 0.9375,
+     "ce": 3.3641,
+     "hops": 0.0,
+     "n": 64
+    },
+    "recall_chain": {
+     "accuracy": 0.0156,
+     "soft_accuracy": 0.0161,
+     "ce": 5.2085,
+     "hops": 0.0,
+     "n": 64
+    },
+    "update": {
+     "accuracy": 0.9531,
+     "soft_accuracy": 0.9531,
+     "ce": 3.2364,
+     "hops": 0.0,
+     "n": 64
+    },
+    "local": {
+     "accuracy": 0.9912,
+     "soft_accuracy": 0.9774,
+     "ce": 3.2934,
+     "hops": 0.0,
+     "n": 798
+    },
+    "register": {
+     "accuracy": 0.6375,
+     "soft_accuracy": 0.8562,
+     "ce": 4.0293,
+     "hops": 0.256,
+     "n": 160
+    },
+    "temporal": {
+     "accuracy": 1.0,
+     "soft_accuracy": 1.0,
+     "ce": 3.2375,
+     "hops": 0.0,
+     "n": 512
+    },
+    "lookup1": {
+     "accuracy": 0.0703,
+     "soft_accuracy": 0.068,
+     "ce": 5.156,
+     "hops": 0.242,
+     "n": 128
+    },
+    "delayed": {
+     "accuracy": 0.0312,
+     "soft_accuracy": 0.0471,
+     "ce": 5.1086,
+     "hops": 0.094,
+     "n": 64
+    }
+   },
+   "commit": "89da03abdbd204ba62f55ba432c7dd523f15ac3f"
+  },
+  "composition:compose_learned/random/seed7": {
+   "weights_sha256": "ece60c40ab8b32f1cda09e4eef07f232de55c950d1290b40e4438fb12da8a6f4",
+   "checked_intervention": "harp",
+   "reproduced": true,
+   "frozen_unchanged": true,
+   "baseline": {
+    "operand1": {
+     "accuracy": 0.1739,
+     "soft_accuracy": 0.6087,
+     "ce": 4.9727,
+     "hops": 0.0,
+     "n": 46
+    },
+    "operand2": {
+     "accuracy": 0.1875,
+     "soft_accuracy": 0.1562,
+     "ce": 5.0051,
+     "hops": 0.0,
+     "n": 32
+    },
+    "recall_lookup": {
+     "accuracy": 0.7656,
+     "soft_accuracy": 1.0,
+     "ce": 3.7301,
+     "hops": 0.0,
+     "n": 64
+    },
+    "recall_chain": {
+     "accuracy": 0.1094,
+     "soft_accuracy": 0.0313,
+     "ce": 5.3304,
+     "hops": 0.0,
+     "n": 64
+    },
+    "update": {
+     "accuracy": 0.4062,
+     "soft_accuracy": 0.9062,
+     "ce": 4.5353,
+     "hops": 0.0,
+     "n": 64
+    },
+    "local": {
+     "accuracy": 0.9665,
+     "soft_accuracy": 0.9665,
+     "ce": 3.3725,
+     "hops": 0.0,
+     "n": 806
+    },
+    "register": {
+     "accuracy": 0.9,
+     "soft_accuracy": 0.9,
+     "ce": 3.3631,
+     "hops": 0.0,
+     "n": 160
+    },
+    "temporal": {
+     "accuracy": 0.9961,
+     "soft_accuracy": 0.9961,
+     "ce": 3.2689,
+     "hops": 0.0,
+     "n": 512
+    },
+    "lookup1": {
+     "accuracy": 0.0234,
+     "soft_accuracy": 0.0234,
+     "ce": 5.2562,
+     "hops": 0.0,
+     "n": 128
+    },
+    "delayed": {
+     "accuracy": 0.0312,
+     "soft_accuracy": 0.0312,
+     "ce": 5.3259,
+     "hops": 0.0,
+     "n": 64
+    }
+   },
+   "commit": "89da03abdbd204ba62f55ba432c7dd523f15ac3f"
+  },
+  "composition:compose_predefined_plans/random/seed123": {
+   "weights_sha256": "b67c0f65c7b15d206d093a1ffa516a0958a32cd8a533b2ca1932730e3470aa95",
+   "checked_intervention": "harp",
+   "reproduced": true,
+   "frozen_unchanged": true,
+   "baseline": {
+    "operand1": {
+     "accuracy": 0.1915,
+     "soft_accuracy": 0.0851,
+     "ce": 5.0614,
+     "hops": 1.723,
+     "n": 47
+    },
+    "operand2": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0938,
+     "ce": 5.1702,
+     "hops": 1.562,
+     "n": 32
+    },
+    "recall_lookup": {
+     "accuracy": 0.1094,
+     "soft_accuracy": 0.125,
+     "ce": 5.0053,
+     "hops": 1.828,
+     "n": 64
+    },
+    "recall_chain": {
+     "accuracy": 0.2969,
+     "soft_accuracy": 0.2187,
+     "ce": 4.9601,
+     "hops": 1.969,
+     "n": 64
+    },
+    "update": {
+     "accuracy": 0.0781,
+     "soft_accuracy": 0.1094,
+     "ce": 5.0927,
+     "hops": 1.859,
+     "n": 64
+    },
+    "local": {
+     "accuracy": 0.9218,
+     "soft_accuracy": 0.9218,
+     "ce": 3.7998,
+     "hops": 0.0,
+     "n": 793
+    },
+    "register": {
+     "accuracy": 0.1062,
+     "soft_accuracy": 0.1,
+     "ce": 5.0679,
+     "hops": 1.156,
+     "n": 160
+    },
+    "temporal": {
+     "accuracy": 0.998,
+     "soft_accuracy": 0.998,
+     "ce": 3.457,
+     "hops": 0.0,
+     "n": 512
+    },
+    "lookup1": {
+     "accuracy": 0.0234,
+     "soft_accuracy": 0.0232,
+     "ce": 5.2388,
+     "hops": 0.086,
+     "n": 128
+    },
+    "delayed": {
+     "accuracy": 0.1406,
+     "soft_accuracy": 0.1406,
+     "ce": 5.1617,
+     "hops": 0.281,
+     "n": 64
+    }
+   },
+   "commit": "89da03abdbd204ba62f55ba432c7dd523f15ac3f"
+  },
+  "composition:compose_predefined_plans/random/seed40001": {
+   "weights_sha256": "277ca418ca94cabaf2901c0248a84b2783a76b54a65a9bb1621f33bf08a75db3",
+   "checked_intervention": "harp",
+   "reproduced": true,
+   "frozen_unchanged": true,
+   "baseline": {
+    "operand1": {
+     "accuracy": 0.3111,
+     "soft_accuracy": 0.3333,
+     "ce": 4.8651,
+     "hops": 2.0,
+     "n": 45
+    },
+    "operand2": {
+     "accuracy": 0.0571,
+     "soft_accuracy": 0.1714,
+     "ce": 5.1321,
+     "hops": 2.0,
+     "n": 35
+    },
+    "recall_lookup": {
+     "accuracy": 0.0312,
+     "soft_accuracy": 0.1406,
+     "ce": 5.1051,
+     "hops": 2.0,
+     "n": 64
+    },
+    "recall_chain": {
+     "accuracy": 0.1875,
+     "soft_accuracy": 0.1094,
+     "ce": 4.9531,
+     "hops": 2.0,
+     "n": 64
+    },
+    "update": {
+     "accuracy": 0.125,
+     "soft_accuracy": 0.1398,
+     "ce": 5.0521,
+     "hops": 1.938,
+     "n": 64
+    },
+    "local": {
+     "accuracy": 0.9825,
+     "soft_accuracy": 0.9825,
+     "ce": 3.529,
+     "hops": 0.003,
+     "n": 798
+    },
+    "register": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0625,
+     "ce": 5.1046,
+     "hops": 1.975,
+     "n": 160
+    },
+    "temporal": {
+     "accuracy": 1.0,
+     "soft_accuracy": 1.0,
+     "ce": 3.4007,
+     "hops": 0.0,
+     "n": 512
+    },
+    "lookup1": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0547,
+     "ce": 5.1774,
+     "hops": 0.109,
+     "n": 128
+    },
+    "delayed": {
+     "accuracy": 0.0938,
+     "soft_accuracy": 0.1286,
+     "ce": 5.1256,
+     "hops": 0.953,
+     "n": 64
+    }
+   },
+   "commit": "89da03abdbd204ba62f55ba432c7dd523f15ac3f"
+  },
+  "composition:compose_predefined_plans/random/seed7": {
+   "weights_sha256": "a5439aaa5c01f4764c524534fcdf28b7c09fa1a1d1b43e4f64c4e6e3d627a267",
+   "checked_intervention": "harp",
+   "reproduced": true,
+   "frozen_unchanged": true,
+   "baseline": {
+    "operand1": {
+     "accuracy": 0.3478,
+     "soft_accuracy": 0.3261,
+     "ce": 4.8443,
+     "hops": 2.0,
+     "n": 46
+    },
+    "operand2": {
+     "accuracy": 0.25,
+     "soft_accuracy": 0.1562,
+     "ce": 4.9681,
+     "hops": 1.969,
+     "n": 32
+    },
+    "recall_lookup": {
+     "accuracy": 0.1406,
+     "soft_accuracy": 0.0625,
+     "ce": 4.9821,
+     "hops": 2.0,
+     "n": 64
+    },
+    "recall_chain": {
+     "accuracy": 0.0469,
+     "soft_accuracy": 0.0938,
+     "ce": 5.2229,
+     "hops": 2.0,
+     "n": 64
+    },
+    "update": {
+     "accuracy": 0.0938,
+     "soft_accuracy": 0.1875,
+     "ce": 5.1118,
+     "hops": 2.0,
+     "n": 64
+    },
+    "local": {
+     "accuracy": 0.9566,
+     "soft_accuracy": 0.9566,
+     "ce": 3.6547,
+     "hops": 0.002,
+     "n": 806
+    },
+    "register": {
+     "accuracy": 0.075,
+     "soft_accuracy": 0.0813,
+     "ce": 5.0611,
+     "hops": 1.738,
+     "n": 160
+    },
+    "temporal": {
+     "accuracy": 0.9961,
+     "soft_accuracy": 0.9961,
+     "ce": 3.4278,
+     "hops": 0.0,
+     "n": 512
+    },
+    "lookup1": {
+     "accuracy": 0.0078,
+     "soft_accuracy": 0.0078,
+     "ce": 5.1646,
+     "hops": 0.156,
+     "n": 128
+    },
+    "delayed": {
+     "accuracy": 0.0938,
+     "soft_accuracy": 0.094,
+     "ce": 5.0795,
+     "hops": 1.031,
+     "n": 64
+    }
+   },
+   "commit": "89da03abdbd204ba62f55ba432c7dd523f15ac3f"
+  },
+  "composition:compose_random_selection/random/seed123": {
+   "weights_sha256": "04da0b0e6202acdffb21b6a8d3edfe5d12c76094d5a57a644b42821942c93475",
+   "checked_intervention": "harp",
+   "reproduced": true,
+   "frozen_unchanged": true,
+   "baseline": {
+    "operand1": {
+     "accuracy": 0.383,
+     "soft_accuracy": 0.4255,
+     "ce": 4.7897,
+     "hops": 1.383,
+     "n": 47
+    },
+    "operand2": {
+     "accuracy": 0.2188,
+     "soft_accuracy": 0.1875,
+     "ce": 5.0116,
+     "hops": 1.344,
+     "n": 32
+    },
+    "recall_lookup": {
+     "accuracy": 0.0312,
+     "soft_accuracy": 0.0312,
+     "ce": 5.0564,
+     "hops": 0.219,
+     "n": 64
+    },
+    "recall_chain": {
+     "accuracy": 0.1094,
+     "soft_accuracy": 0.0938,
+     "ce": 5.083,
+     "hops": 0.172,
+     "n": 64
+    },
+    "update": {
+     "accuracy": 0.0,
+     "soft_accuracy": 0.0312,
+     "ce": 5.1098,
+     "hops": 0.203,
+     "n": 64
+    },
+    "local": {
+     "accuracy": 0.971,
+     "soft_accuracy": 0.9735,
+     "ce": 3.5759,
+     "hops": 0.0,
+     "n": 793
+    },
+    "register": {
+     "accuracy": 0.0938,
+     "soft_accuracy": 0.1187,
+     "ce": 5.0981,
+     "hops": 1.075,
+     "n": 160
+    },
+    "temporal": {
+     "accuracy": 0.9941,
+     "soft_accuracy": 0.9922,
+     "ce": 3.4467,
+     "hops": 0.0,
+     "n": 512
+    },
+    "lookup1": {
+     "accuracy": 0.0391,
+     "soft_accuracy": 0.0312,
+     "ce": 5.2578,
+     "hops": 0.125,
+     "n": 128
+    },
+    "delayed": {
+     "accuracy": 0.1406,
+     "soft_accuracy": 0.1406,
+     "ce": 5.1285,
+     "hops": 0.0,
+     "n": 64
+    }
+   },
+   "commit": "89da03abdbd204ba62f55ba432c7dd523f15ac3f"
+  },
+  "composition:compose_random_selection/random/seed40001": {
+   "weights_sha256": "9f6b354f7a2f460e66e2e2903c1a08f4c4478418a343f3cc987a6b83309dd6bc",
+   "checked_intervention": "harp",
+   "reproduced": true,
+   "frozen_unchanged": true,
+   "baseline": {
+    "operand1": {
+     "accuracy": 0.0889,
+     "soft_accuracy": 0.0889,
+     "ce": 5.0609,
+     "hops": 0.0,
+     "n": 45
+    },
+    "operand2": {
+     "accuracy": 0.0286,
+     "soft_accuracy": 0.0286,
+     "ce": 5.1631,
+     "hops": 0.0,
+     "n": 35
+    },
+    "recall_lookup": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0781,
+     "ce": 5.0676,
+     "hops": 0.0,
+     "n": 64
+    },
+    "recall_chain": {
+     "accuracy": 0.0312,
+     "soft_accuracy": 0.0312,
+     "ce": 5.0234,
+     "hops": 0.0,
+     "n": 64
+    },
+    "update": {
+     "accuracy": 0.0469,
+     "soft_accuracy": 0.0312,
+     "ce": 5.0814,
+     "hops": 0.0,
+     "n": 64
+    },
+    "local": {
+     "accuracy": 0.9937,
+     "soft_accuracy": 0.9937,
+     "ce": 3.4172,
+     "hops": 0.0,
+     "n": 798
+    },
+    "register": {
+     "accuracy": 0.0563,
+     "soft_accuracy": 0.0625,
+     "ce": 5.0641,
+     "hops": 0.0,
+     "n": 160
+    },
+    "temporal": {
+     "accuracy": 1.0,
+     "soft_accuracy": 1.0,
+     "ce": 3.3705,
+     "hops": 0.0,
+     "n": 512
+    },
+    "lookup1": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0625,
+     "ce": 5.1393,
+     "hops": 0.0,
+     "n": 128
+    },
+    "delayed": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0312,
+     "ce": 5.1187,
+     "hops": 0.0,
+     "n": 64
+    }
+   },
+   "commit": "89da03abdbd204ba62f55ba432c7dd523f15ac3f"
+  },
+  "composition:compose_random_selection/random/seed7": {
+   "weights_sha256": "1aec8907dcf8e83035e8862b74807c7e425fec8173f16b94a58c8269b36565ce",
+   "checked_intervention": "harp",
+   "reproduced": true,
+   "frozen_unchanged": true,
+   "baseline": {
+    "operand1": {
+     "accuracy": 0.3478,
+     "soft_accuracy": 0.3043,
+     "ce": 4.7658,
+     "hops": 1.913,
+     "n": 46
+    },
+    "operand2": {
+     "accuracy": 0.1875,
+     "soft_accuracy": 0.1875,
+     "ce": 5.0112,
+     "hops": 1.938,
+     "n": 32
+    },
+    "recall_lookup": {
+     "accuracy": 0.0781,
+     "soft_accuracy": 0.0781,
+     "ce": 5.0022,
+     "hops": 1.078,
+     "n": 64
+    },
+    "recall_chain": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0312,
+     "ce": 5.1092,
+     "hops": 0.719,
+     "n": 64
+    },
+    "update": {
+     "accuracy": 0.0469,
+     "soft_accuracy": 0.0625,
+     "ce": 5.1259,
+     "hops": 0.75,
+     "n": 64
+    },
+    "local": {
+     "accuracy": 0.9826,
+     "soft_accuracy": 0.9777,
+     "ce": 3.4552,
+     "hops": 0.0,
+     "n": 806
+    },
+    "register": {
+     "accuracy": 0.0688,
+     "soft_accuracy": 0.075,
+     "ce": 5.0692,
+     "hops": 1.869,
+     "n": 160
+    },
+    "temporal": {
+     "accuracy": 1.0,
+     "soft_accuracy": 0.998,
+     "ce": 3.3814,
+     "hops": 0.0,
+     "n": 512
+    },
+    "lookup1": {
+     "accuracy": 0.0312,
+     "soft_accuracy": 0.0156,
+     "ce": 5.1534,
+     "hops": 0.109,
+     "n": 128
+    },
+    "delayed": {
+     "accuracy": 0.0625,
+     "soft_accuracy": 0.0625,
+     "ce": 5.0701,
+     "hops": 0.062,
+     "n": 64
+    }
+   },
+   "commit": "89da03abdbd204ba62f55ba432c7dd523f15ac3f"
   }
  },
- "seconds": 1234.5
+ "seconds": 192.7
 }
