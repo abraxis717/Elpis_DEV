@@ -48,10 +48,14 @@ class Routes:
     probabilities: tuple = (0.25, 0.5, 0.05)     # random: hop 1, hop 2 given hop 1, a publication
     cost: float = 0.0                            # value routing: price of one hop
     explore: float = 0.0                         # floor on sampled retrieval and continuation decisions
+    commitment: str = 'soft'                     # R14C training: 'st' samples routes in soft passes (straight-through)
+    temperature: float = 1.0                     # R14C training: of the route probabilities in soft passes
 
     def __post_init__(self):
         if self.mode not in ('learned', 'value', 'oracle', 'fixed', 'random'):
             raise ValueError('unknown routing mode')
+        if self.commitment not in ('soft', 'st') or not self.temperature > 0:
+            raise ValueError('route commitment')
 
 
 @dataclasses.dataclass
@@ -252,14 +256,14 @@ def run(tower, ep, *, routes: Routes = Routes(), decisions: str = 'soft', oracle
             return torch.full_like(logit, float(fixed))
         if routes.mode == 'random':
             return _bernoulli(torch.full_like(logit, chance), generator)
-        if decisions == 'soft':
-            return torch.sigmoid(logit)
+        if decisions == 'soft' and routes.commitment == 'soft':
+            return torch.sigmoid(logit if routes.temperature == 1 else logit / routes.temperature)
         if decisions == 'hard':
             return (logit > 0).to(logit.dtype)
         p = torch.sigmoid(logit)
         behaviour = (1 - routes.explore) * p.detach() + routes.explore / 2 if routes.explore else p.detach()
         sample = _bernoulli(behaviour, generator)
-        return sample + p - p.detach() if decisions == 'st' else sample
+        return sample + p - p.detach() if decisions in ('st', 'soft') else sample
 
     p_hop1, p_hop2 = routes.probabilities[0], routes.probabilities[1]
     if not enabled('orient.route'):

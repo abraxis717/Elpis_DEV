@@ -209,7 +209,10 @@ def evaluate_run(tower, config: dict, spec, seed: int) -> dict:
     from elpis_unified.relational import fixtures14, memory_training as mt
     wanted = config.get('eval', {})
     if 'families' in wanted:
-        return evaluate_families(tower, wanted, seed)
+        out = evaluate_families(tower, wanted, seed)
+        if wanted.get('estimator_profile'):
+            out['estimator'] = estimator_profile(tower, spec, seed)
+        return out
     rates = getattr(spec, 'random_rates', ()) or None
     entries = wanted.get('entries', ())
     soft = set(wanted.get('soft_entries', ()))
@@ -362,6 +365,69 @@ def stimulation_studies(settings=None) -> list:
     return out
 
 
+def commitment_studies(settings=None) -> list:
+    """R14C: the R13 composition (route commitment is the soft-hard gap, see hard_commitment) with expected-plan
+    training (the R13 weights), straight-through and annealed retrieval decisions."""
+    import r13_experiments as r13
+    out = []
+    for c in r13.composition_studies(HOP_COST, True)['composition']:
+        if c['label'] != 'compose_learned':
+            continue
+        seed = c['seed']
+        base = cfg('commit_expected', seed, c['relational'], c['train'],
+                   {'families': list(r13.EVAL_COMPOSE), 'estimator_profile': True}, save=False)
+        base['load'] = f'r13_compose_learned-{seed}.pt'
+        out.append(base)
+        for label, commitment in (('commit_st', 'st'), ('commit_annealed', 'annealed')):
+            out.append(cfg(label, seed, c['relational'], {**c['train'], 'route_commitment': commitment},
+                           {'families': list(r13.EVAL_COMPOSE), 'estimator_profile': True}))
+    return out
+
+
+def estimator_profile(tower, spec, seed: int, samples: int = 32) -> dict:
+    """The retrieval-head gradient at the trained weights: straight-through samples against the exact expected-plan
+    gradient (same episodes, no entropy or supervision terms)."""
+    import dataclasses
+
+    import torch
+
+    from elpis_unified.relational import evolution, fixtures13
+    from elpis_unified.relational.training import Objective
+    base = dataclasses.replace(spec, route_commitment=None, entropy=0.0, span_supervision=0.0,
+                               hop2_page_weight=0.0)
+    objective = Objective(tower, base)
+    heads = [p for f, h in (('orient', 'orient_route'), ('decide', 'decide_continue'))
+             for p in tower.relational.faculties[f].heads[h].parameters()]
+    flags = [p.requires_grad for p in heads]
+    for p in heads:
+        p.requires_grad_(True)
+    step, floor = spec.steps, spec.explore_final
+    sampled = dataclasses.replace(base.routes, commitment='st', explore=floor)
+    rows = []
+    for k, family in enumerate(('recall_lookup', 'update', 'operand_lookup')):
+        ep = fixtures13.heldout(family, seed * 1_000_000 + 900_000 + k, 1)[0]
+
+        def grad(routes, generator):
+            trace = evolution.run(tower, ep, routes=routes, decisions='soft', generator=generator,
+                                  gate_temperature=objective.temperature(step))
+            loss, _ = objective(ep, trace, step, generator)
+            return torch.cat([g.flatten() for g in torch.autograd.grad(loss, heads)])
+        exact = grad(base.routes, None)
+        with torch.no_grad():
+            probability = torch.sigmoid(evolution.run(tower, ep, decisions='hard').logits['route'])
+        grads = torch.stack([grad(sampled, torch.Generator().manual_seed(1000 * k + i)) for i in range(samples)])
+        mean, scale = grads.mean(0), exact.norm().clamp_min(1e-12)
+        rows.append({'family': family, 'exact_norm': float(exact.norm()),
+                     'bias_relative': float((mean - exact).norm() / scale),
+                     'variance_relative': float(((grads - mean) ** 2).sum(1).mean() / scale ** 2),
+                     'cosine_of_mean': float(torch.nn.functional.cosine_similarity(mean, exact, 0)),
+                     'route_probability_uncommitted': float(((probability > 0.1) & (probability < 0.9))[ep.mask]
+                                                            .float().mean())})
+    for p, flag in zip(heads, flags):
+        p.requires_grad_(flag)
+    return {'samples': samples, 'episodes': rows}
+
+
 def retrieval_variants() -> dict:
     """R14F held-out operand lookups: (generator options, episodes)."""
     unseen = {'unseen': True}
@@ -485,6 +551,41 @@ def integrated_eval(**extra) -> dict:
             'soft_entries': list(INTEGRATED_SOFT), 'substitution': True, **extra}
 
 
+def qualification(reports: dict) -> dict:
+    """The R14J integration rules, as declared before any result (predeclared_gates.json amendment)."""
+    runs = lambda study: {(r['config']['label'], r['config']['seed']): r for r in reports[study]['runs']
+                          if not r.get('error')}                                                    # noqa: E731
+    memory, hop2, selection = runs('memory'), runs('hop2'), runs('selection')
+    held = lambda r, e: r['evaluation']['held_out'][e]['accuracy']                                  # noqa: E731
+    drop = lambda r, e: held(r, e) - r['evaluation']['ablations']['memory'][e]['accuracy']          # noqa: E731
+    per_seed = {}
+    for s in SEEDS:
+        r = memory[('mem_exact', s)]
+        per_seed[s] = {'register': held(r, 'register'), 'retain128': held(r, 'retain128'),
+                       'assoc4': held(r, 'assoc4'), 'memory_drop_register': drop(r, 'register'),
+                       'memory_drop_assoc4': drop(r, 'assoc4')}
+    explicit = all(v['register'] >= 0.9 and v['retain128'] >= 0.85 and v['assoc4'] >= 0.8 and
+                   v['memory_drop_register'] >= 0.25 and v['memory_drop_assoc4'] >= 0.25 for v in per_seed.values())
+    chosen = reports['hop2_calibration']['selected']
+    second = {s: two_hop(hop2[(chosen, s)]) for s in SEEDS}
+    second_ok = all(v >= 0.70 for v in second.values()) and sum(second.values()) / len(SEEDS) >= 0.788
+    operands = {}
+    for arm in ('selection_autonomous', 'selection_supervised', 'selection_curriculum'):
+        rows = [selection[(arm, s)]['evaluation']['operands'] for s in SEEDS]
+        ranked_top = sum(r['anagrams']['ranked']['first_page_top1'] for r in rows)
+        verified_top = sum(r['anagrams']['verified']['first_page_top1'] for r in rows)
+        unchanged = all(r[v]['verified']['accuracy'] == r[v]['ranked']['accuracy']
+                        for r in rows for v in r if v != 'anagrams')
+        reader = 'verified' if verified_top > ranked_top and unchanged else 'ranked'
+        operands[arm] = {'reader': reader, 'unseen': [r['unseen'][reader]['accuracy'] for r in rows],
+                         'complete_span': [r['unseen']['source_profile']['complete'] for r in rows]}
+    qualified = [a for a, v in operands.items() if min(v['unseen']) >= 0.85 and min(v['complete_span']) >= 0.9]
+    best = max(qualified, key=lambda a: sum(operands[a]['unseen'])) if qualified else None
+    return {'qualified_memory': explicit, 'qualified_second_hop': chosen if second_ok else None,
+            'qualified_operands': best, 'operand_reader': operands[best]['reader'] if best else None,
+            'memory': per_seed, 'second_hop': {'arm': chosen, 'two_hop': second}, 'operands': operands}
+
+
 def integrated_parts(settings: dict) -> tuple:
     """(memory or None, relational extras, training extras) of the integrated principal from the qualifications."""
     memory = {} if settings.get('qualified_memory', True) else None
@@ -510,6 +611,19 @@ def integrated_arms(settings: dict, steps: int) -> dict:
         'integ_oracle_ops': (principal(controller='oracle'), with_parts),
         'integ_no_access': (principal(read_access=False), {**with_parts, 'ablate': ['resident']}),
     }
+    if memory is None:                                   # no explicit memory qualified: no memory controls
+        for label in ('integ_fixed_ops', 'integ_random_ops', 'integ_oracle_ops'):
+            del arms[label]
+    lookups = settings.get('qualified_operands')
+    if lookups and memory is not None:                   # over the parameter budget: labelled diagnostic only
+        extension = {'relationships': ['orient.lookup', 'decide.lookup'], 'candidate_limit': 1024}
+        if settings.get('operand_reader') == 'verified':
+            extension['verify_top_k'] = 8
+        spans = {} if lookups == 'selection_autonomous' else \
+            {'span_supervision': 1.0, **({'span_anneal': True} if lookups == 'selection_curriculum' else {})}
+        arms['integ_lookup_diagnostic'] = (
+            {**principal(), 'extension': extension},
+            {**with_parts, **spans, 'families': list(base['families']) + ['operand_lookup', 'operand_lookup']})
     return arms
 
 
@@ -540,9 +654,12 @@ def integrated_studies(settings) -> list:
             for label, (relational, train) in integrated_arms(settings, steps).items() for s in SEEDS]
 
 
+# a study is built when the runs it depends on are complete
+DEPENDS = {'hop2': {'hop2_calibration': None}, 'integrated': {'integrated_calibration': None},
+           'integrated_calibration': {'memory': 'mem_exact', 'hop2': None, 'selection': None}}
 STUDIES = {'calibration': calibration_studies, 'integrated_calibration': integrated_calibration_studies,
            'integrated': integrated_studies, 'selection': selection_studies, 'stimulation': stimulation_studies, 'hop2_calibration': hop2_calibration_studies, 'hop2': hop2_studies, 'memory': memory_studies, 'credit': credit_studies,
-           'temporal': temporal_studies, 'frozen': frozen_studies}
+           'temporal': temporal_studies, 'frozen': frozen_studies, 'commitment': commitment_studies}
 
 
 def launch(config: dict, cache: Path) -> dict:
@@ -557,6 +674,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--study', default=None, help='comma-separated study names')
     parser.add_argument('--only', default=None, help='comma-separated label prefixes')
+    parser.add_argument('--priority', default=None, help='comma-separated label prefixes to run first, in order')
     parser.add_argument('--run', default=None)
     parser.add_argument('--cache', required=True)
     parser.add_argument('--out', default=str(ROOT / 'evidence' / 'R14' / 'runs'))
@@ -572,32 +690,51 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     head = git_head()
     studies = args.study.split(',')
-    settings = {}
-    if any(s not in ('calibration', 'hop2_calibration', 'hop2', 'stimulation', 'selection') for s in studies):
-        settings.update(select(json.loads((out / 'calibration.json').read_text()))['settings'])
-    if 'integrated_calibration' in studies or 'integrated' in studies:
-        qualified = out / 'integration_qualification.json'
-        if qualified.is_file():
-            settings.update(json.loads(qualified.read_text()))
-        if 'integrated' in studies:
-            settings['integrated_steps'] = select_integrated(json.loads((out / 'integrated_calibration.json')
-                                                                        .read_text()))
-    if 'hop2' in studies:
-        settings['second_hop'] = select_second_hop(json.loads((out / 'hop2_calibration.json').read_text()))
-    queue, reports = [], {}
-    for name in studies:
+    needed = list(studies)
+    for name in needed:
+        needed += [d for d in DEPENDS.get(name, {}) if d not in needed]
+    reports = {}
+    for name in needed:
         path = out / f'{name}.json'
         report = json.loads(path.read_text()) if path.is_file() else {'runs': []}
         kept = [r for r in report['runs'] if not r.get('error') and r12.same_sources(r.get('commit', ''))]
-        report.update(study=name, environment=environment(), runs=kept, settings=settings)
+        report.update(study=name, environment=environment(), runs=kept)
         if name == 'calibration':
             report['grid'] = {k: list(v) for k, v in GRID.items()}
         reports[name] = (path, report)
-        done = {r['config']['name'] for r in kept}
-        for config in STUDIES[name](settings):
-            if config['name'] in done or args.only and not config['label'].startswith(tuple(args.only.split(','))):
-                continue
-            queue.append((name, config))
+
+    def done_names(study) -> set:
+        return {r['config']['name'] for r in reports[study][1]['runs'] if not r.get('error')}
+
+    def settings_for(name) -> dict:
+        settings = {}
+        if name in ('memory', 'credit', 'temporal', 'frozen', 'integrated_calibration', 'integrated'):
+            settings.update(select(json.loads((out / 'calibration.json').read_text()))['settings'])
+        if name in ('integrated_calibration', 'integrated'):
+            sources = ('memory', 'hop2', 'hop2_calibration', 'selection')
+            qualified = qualification({s: reports[s][1] if s in reports else
+                                       json.loads((out / f'{s}.json').read_text()) for s in sources})
+            (out / 'integration_qualification.json').write_text(json.dumps(qualified, indent=1) + '\n')
+            settings.update(qualified)
+        if name == 'integrated':
+            settings['integrated_steps'] = select_integrated(reports['integrated_calibration'][1])
+        if name == 'hop2':
+            settings['second_hop'] = reports['hop2_calibration'][1]['selected']
+        return settings
+
+    def expected(name) -> list:
+        return STUDIES[name](settings_for(name))
+
+    def ready(name) -> bool:
+        for dependency, prefix in DEPENDS.get(name, {}).items():
+            try:
+                configs = expected(dependency)
+            except (KeyError, FileNotFoundError):
+                return False
+            required = {c['name'] for c in configs if prefix is None or c['label'].startswith(prefix)}
+            if not required <= done_names(dependency):
+                return False
+        return True
 
     def save(name):
         path, report = reports[name]
@@ -608,21 +745,41 @@ def main(argv=None) -> int:
         report['git'] = git_head()
         path.write_text(json.dumps(report, indent=1) + '\n')
 
-    total = len(queue)
+    order = args.priority.split(',') if args.priority else []
+    rank = lambda item: next((i for i, p in enumerate(order) if item[1]['label'].startswith(p)), len(order))  # noqa
+    pending, queue, running, finished, submitted = list(studies), [], {}, 0, 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {pool.submit(launch, config, cache): name for name, config in queue}
-        for done_, future in enumerate(concurrent.futures.as_completed(futures), 1):
-            name, result = futures[future], future.result()
-            result['commit'] = head['commit']
-            reports[name][1]['runs'].append(result)
-            save(name)
-            evaluation = result.get('evaluation', {})
-            held = evaluation.get('held_out') or evaluation.get('families', {}) or \
-                {k: v['ranked'] for k, v in evaluation.get('operands', {}).items()}
-            print(json.dumps({'done': f'{done_}/{total}', 'study': name, 'name': result['config']['name'],
-                              'seconds': result.get('seconds'),
-                              'accuracy': {k: round(v['accuracy'], 3) for k, v in held.items()},
-                              'error': result.get('error', '')[-800:]}), flush=True)
+        while pending or queue or running:
+            for name in [n for n in pending if ready(n)]:
+                settings = settings_for(name)
+                reports[name][1]['settings'] = settings
+                done = done_names(name)
+                queue += [(name, c) for c in STUDIES[name](settings) if c['name'] not in done
+                          and not (args.only and not c['label'].startswith(tuple(args.only.split(','))))]
+                queue.sort(key=rank)
+                pending.remove(name)
+            while queue and len(running) < args.workers:
+                name, config = queue.pop(0)
+                running[pool.submit(launch, config, cache)] = name
+                submitted += 1
+            if not running:
+                if pending:
+                    print(json.dumps({'not_ready': pending}), flush=True)
+                break
+            done_set, _ = concurrent.futures.wait(running, return_when=concurrent.futures.FIRST_COMPLETED)
+            for future in done_set:
+                name, result = running.pop(future), future.result()
+                result['commit'] = head['commit']
+                reports[name][1]['runs'].append(result)
+                save(name)
+                finished += 1
+                evaluation = result.get('evaluation', {})
+                held = evaluation.get('held_out') or evaluation.get('families', {}) or \
+                    {k: v['ranked'] for k, v in evaluation.get('operands', {}).items()}
+                print(json.dumps({'done': f'{finished}/{submitted + len(queue)}', 'study': name,
+                                  'name': result['config']['name'], 'seconds': result.get('seconds'),
+                                  'accuracy': {k: round(v['accuracy'], 3) for k, v in held.items()},
+                                  'error': result.get('error', '')[-800:]}), flush=True)
     return 0
 
 

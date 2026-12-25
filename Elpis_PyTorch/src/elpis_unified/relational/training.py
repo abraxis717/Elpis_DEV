@@ -80,6 +80,7 @@ class TrainSpec:
     content_weight: float = 0.5              # R14E 'content' successor: second-page value from the correction
     hop2_page_weight: float = 0.0            # R14E: the second query's page scores against the gold page
     stimulus_commitment: str | None = None   # R14C: evidence stimulation weighting in training (see forward.run)
+    route_commitment: str | None = None      # R14C: retrieval decisions in training; None: probabilities
     span_supervision: float = 0.0            # R14F: the first lookup against the complete identity span
     span_anneal: bool = False                # annealed to zero by mid-training (curriculum arm)
 
@@ -96,6 +97,8 @@ class TrainSpec:
         need(0 < self.gate_temperature <= 1, 'gate temperature')
         need(self.stimulate_timing in ('learned', 'oracle', 'always'), 'stimulation timing')
         need(self.stimulus_commitment in (None, 'soft', 'st', 'annealed'), 'stimulus commitment')
+        need(self.route_commitment in (None, 'st', 'annealed'), 'route commitment')
+        need(self.route_commitment is None or self.method == 'expected', 'route commitment with expected loss')
         need(self.credit in (None, 'counterfactual'), 'publication credit')
 
     def to_dict(self) -> dict:
@@ -187,7 +190,10 @@ class Objective:
         learned = spec.routes.mode in ('learned', 'value')
         entropy = 0.0
         if learned and spec.entropy and anneal and spec.method != 'reinforce':
-            entropy = -spec.entropy * anneal * (_bernoulli_entropy(trace.p1).mean() + _bernoulli_entropy(trace.p2).mean())
+            p1, p2 = trace.p1, trace.p2
+            if spec.route_commitment == 'st':           # sampled decisions: the entropy of their probabilities
+                p1, p2 = torch.sigmoid(trace.logits['route']), torch.sigmoid(trace.logits['continue'])
+            entropy = -spec.entropy * anneal * (_bernoulli_entropy(p1).mean() + _bernoulli_entropy(p2).mean())
         metrics = {}
         floor = self.floor(step) if learned else 0.0
         if spec.method == 'reinforce' and learned:
@@ -383,6 +389,10 @@ class FrozenTrainer:
         routes = spec.routes
         if spec.method == 'reinforce' and routes.mode == 'learned':
             routes = dataclasses.replace(routes, explore=self.objective.floor(step))
+        elif spec.route_commitment == 'st' and routes.mode == 'learned':
+            routes = dataclasses.replace(routes, commitment='st', explore=self.objective.floor(step))
+        elif spec.route_commitment == 'annealed' and routes.mode == 'learned':
+            routes = dataclasses.replace(routes, temperature=self.objective.temperature(step))
         options = dict(routes=routes, decisions=self.objective.decisions(), oracle_pages=spec.oracle_pages,
                        ablate=frozenset(spec.ablate), generator=generator,
                        gate_temperature=self.objective.temperature(step))

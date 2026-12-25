@@ -313,6 +313,18 @@
    },
    "arms": "the integrated principal is budget-matched: operand lookups (about 34k parameters) run only as a labelled over-budget diagnostic; the no-access arm trains with resident reads removed and reads zeroed",
    "integrated_mix": "the memory mix with R12 chain, temporal and geometric families (fixtures14.INTEGRATED_MIX); held-out compositions are memory_mixed and register_chain"
+  },
+  {
+   "date": "2026-12-25",
+   "declared_before": "any R14C route-commitment training run",
+   "study": "R14C commitment",
+   "observation": "the evaluation-only decomposition (hard_commitment.json) attributes the R13 composition soft-hard gap to retrieval-route decisions alone",
+   "added_arms": {
+    "commit_expected": "R13 compose_learned weights (expected-plan training), evaluation only",
+    "commit_st": "the same configuration with sampled route decisions, straight-through",
+    "commit_annealed": "the same configuration with route probabilities annealed like publications"
+   },
+   "measure": "hard and soft accuracy per composition family (gap <= 0.05), and the straight-through retrieval-head gradient against the exact expected-plan gradient at the trained weights"
   }
  ]
 }

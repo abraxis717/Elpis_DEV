@@ -301,14 +301,14 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
             return torch.full_like(logit, float(fixed))
         if routes.mode == 'random':
             return _bernoulli(torch.full_like(logit, chance), generator)
-        if how('route') == 'soft':
-            return torch.sigmoid(logit)
+        if how('route') == 'soft' and routes.commitment == 'soft':
+            return torch.sigmoid(logit if routes.temperature == 1 else logit / routes.temperature)
         if decisions == 'hard':
             return (logit > 0).to(logit.dtype)
         p = torch.sigmoid(logit)
         behaviour = (1 - routes.explore) * p.detach() + routes.explore / 2 if routes.explore else p.detach()
         sample = _bernoulli(behaviour, generator)
-        return sample + p - p.detach() if decisions == 'st' else sample
+        return sample + p - p.detach() if decisions in ('st', 'soft') else sample
 
     def first_hop():
         if not enabled('orient.route'):
