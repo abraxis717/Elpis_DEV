@@ -22973,6 +22973,4641 @@
    },
    "seconds": 1521.9,
    "commit": "3c8af75a91fa001226afbfcfb565d83f2ac7c3f5"
+  },
+  {
+   "config": {
+    "name": "mem_noaccess/random/seed40001",
+    "label": "mem_noaccess",
+    "seed": 40001,
+    "condition": "random",
+    "arm": "relational",
+    "relational": {
+     "dense_hidden": 64,
+     "relationships": [
+      "orient.route",
+      "orient.query",
+      "orient.guide",
+      "observe.evidence",
+      "decide.correct",
+      "decide.continue",
+      "decide.query",
+      "geometry.condition",
+      "temporal.condition"
+     ],
+     "memory": {
+      "read_access": false
+     }
+    },
+    "train": {
+     "families": [
+      "assoc",
+      "lookup",
+      "overwrite",
+      "local",
+      "erase",
+      "lookup",
+      "register",
+      "retain",
+      "local",
+      "lookup",
+      "register_lookup",
+      "delayed",
+      "assoc",
+      "lookup"
+     ],
+     "curriculum_families": [
+      "lookup"
+     ],
+     "cost": 0.05,
+     "steps": 4000,
+     "lr": 0.003,
+     "supervision_end": 0.75
+    },
+    "eval": {
+     "entries": [
+      "assoc1",
+      "assoc2",
+      "assoc4",
+      "assoc8",
+      "assoc16",
+      "overwrite",
+      "erase",
+      "register",
+      "retain1",
+      "retain4",
+      "retain16",
+      "retain64",
+      "retain128",
+      "retain256",
+      "retain512",
+      "register_lookup",
+      "delayed",
+      "local",
+      "lookup",
+      "memory_mixed",
+      "assoc_unseen"
+     ],
+     "ablations": [
+      "memory",
+      "resident",
+      "ersa"
+     ],
+     "ablation_entries": [
+      "assoc4",
+      "register",
+      "retain16",
+      "register_lookup",
+      "delayed",
+      "memory_mixed",
+      "overwrite",
+      "local",
+      "lookup"
+     ],
+     "soft_entries": [
+      "assoc4",
+      "register_lookup",
+      "delayed",
+      "memory_mixed"
+     ]
+    },
+    "save": "mem_noaccess-random-40001.pt"
+   },
+   "parameters": {
+    "total": 918022,
+    "relational": 265050,
+    "by_part": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 37893,
+      "active_per_relationship": 20672
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 50049,
+      "active_per_relationship": 28992
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 50049,
+      "active_per_relationship": 37312
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 49856,
+      "active_per_relationship": 41472
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 24896,
+      "active_per_relationship": 20672
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 16706,
+      "active_per_relationship": 12482
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 20736,
+      "active_per_relationship": 16512
+     },
+     "memory": {
+      "interfaces": 5376,
+      "relationship_embedding": 64,
+      "output_heads": 1105,
+      "read_message": 8320,
+      "address": 0,
+      "total": 14865
+     }
+    },
+    "trainable": 265050,
+    "active_per_route": {
+     "plan0": 149892,
+     "plan1": 241606,
+     "plan2": 241606
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 400,
+      "loss": 5.4575,
+      "writes": 0.1143,
+      "erases": 0.1003,
+      "reads": 0.1303,
+      "supervision": 0.3576,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0871
+     },
+     {
+      "step": 800,
+      "loss": 4.9004,
+      "writes": 0.1025,
+      "erases": 0.0828,
+      "reads": 0.1211,
+      "supervision": 0.0352,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0426
+     },
+     {
+      "step": 1200,
+      "loss": 4.8069,
+      "writes": 0.0949,
+      "erases": 0.0727,
+      "reads": 0.118,
+      "supervision": 0.035,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0477
+     },
+     {
+      "step": 1600,
+      "loss": 4.7554,
+      "writes": 0.0829,
+      "erases": 0.0626,
+      "reads": 0.1043,
+      "supervision": 0.0329,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0467
+     },
+     {
+      "step": 2000,
+      "loss": 4.7226,
+      "writes": 0.0818,
+      "erases": 0.0515,
+      "reads": 0.1068,
+      "supervision": 0.0379,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0481
+     },
+     {
+      "step": 2400,
+      "loss": 4.6789,
+      "writes": 0.0734,
+      "erases": 0.039,
+      "reads": 0.0974,
+      "supervision": 0.033,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0549
+     },
+     {
+      "step": 2800,
+      "loss": 4.6543,
+      "writes": 0.0616,
+      "erases": 0.0279,
+      "reads": 0.0878,
+      "supervision": 0.0321,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0555
+     },
+     {
+      "step": 3200,
+      "loss": 4.637,
+      "writes": 0.0516,
+      "erases": 0.0183,
+      "reads": 0.0792,
+      "supervision": 0.0278,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0506
+     },
+     {
+      "step": 3600,
+      "loss": 4.6128,
+      "writes": 0.0429,
+      "erases": 0.0121,
+      "reads": 0.0741,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0579
+     },
+     {
+      "step": 4000,
+      "loss": 4.6075,
+      "writes": 0.0393,
+      "erases": 0.012,
+      "reads": 0.0728,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0569
+     }
+    ],
+    "seconds": 1654.5,
+    "spec": {
+     "steps": 4000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.05,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "assoc",
+      "lookup",
+      "overwrite",
+      "local",
+      "erase",
+      "lookup",
+      "register",
+      "retain",
+      "local",
+      "lookup",
+      "register_lookup",
+      "delayed",
+      "assoc",
+      "lookup"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0,
+      "commitment": "soft",
+      "temperature": 1.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [
+      [
+       0.0,
+       1
+      ],
+      [
+       0.15,
+       2
+      ],
+      [
+       0.3,
+       4
+      ],
+      [
+       0.45,
+       8
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "curriculum_families": [
+      "lookup"
+     ],
+     "seed": 40001,
+     "stimulate_timing": "learned",
+     "stimulate_cost": 0.0,
+     "calibration": [],
+     "credit": null,
+     "credit_samples": 8,
+     "credit_gate_weight": 1.0,
+     "credit_content_weight": 0.5,
+     "content_weight": 0.5,
+     "hop2_page_weight": 0.0,
+     "stimulus_commitment": null,
+     "route_commitment": null,
+     "span_supervision": 0.0,
+     "span_anneal": false,
+     "supervision": 1.0,
+     "supervision_end": 0.75,
+     "positive_weight": 4.0,
+     "credit_write": true,
+     "credit_read": true,
+     "credit_weight": 0.5,
+     "memory_cost": 0.01,
+     "immediate_only": false,
+     "memory_explore": 0.2,
+     "memory_explore_final": 0.02,
+     "loads": [
+      [
+       0.0,
+       [
+        1
+       ]
+      ],
+      [
+       0.2,
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       0.4,
+       [
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "random_rates": []
+    }
+   },
+   "frozen": {
+    "before": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "after": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 265050
+   },
+   "evaluation": {
+    "held_out": {
+     "assoc1": {
+      "n": 32,
+      "accuracy": 0.0625,
+      "ce": 5.187073826789856,
+      "hops_per_position": 0.024739583333333332,
+      "unnecessary_hop_rate": 0.024088541666666668,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.0625,
+        "n": 32
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 32,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 32,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "assoc2": {
+      "n": 83,
+      "accuracy": 0.07228915662650602,
+      "ce": 5.053463120058359,
+      "hops_per_position": 0.056640625,
+      "unnecessary_hop_rate": 0.055989583333333336,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.07228915662650602,
+        "n": 83
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 83,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "assoc4": {
+      "n": 177,
+      "accuracy": 0.0903954802259887,
+      "ce": 5.0272670250154485,
+      "hops_per_position": 0.12890625,
+      "unnecessary_hop_rate": 0.12565104166666666,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.0903954802259887,
+        "n": 177
+       }
+      },
+      "soft_accuracy": 0.09039553141189834,
+      "operations": {
+       "write": {
+        "oracle_positions": 128,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 177,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "assoc8": {
+      "n": 366,
+      "accuracy": 0.09836065573770492,
+      "ce": 5.04801799169655,
+      "hops_per_position": 0.16570723684210525,
+      "unnecessary_hop_rate": 0.15995065789473684,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.09836065573770492,
+        "n": 366
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 256,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.00041118421052631577
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 366,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "assoc16": {
+      "n": 737,
+      "accuracy": 0.08819538670284939,
+      "ce": 5.103588502798507,
+      "hops_per_position": 0.19270833333333334,
+      "unnecessary_hop_rate": 0.1884469696969697,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.08819538670284939,
+        "n": 737
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 512,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 737,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.00023674242424242425
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "overwrite": {
+      "n": 147,
+      "accuracy": 0.17687074829931973,
+      "ce": 4.928835291440795,
+      "hops_per_position": 0.10611979166666667,
+      "unnecessary_hop_rate": 0.10481770833333333,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.20930232558139536,
+        "n": 86
+       },
+       "overwritten": {
+        "accuracy": 0.13114754098360656,
+        "n": 61
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 154,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 147,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "erase": {
+      "n": 141,
+      "accuracy": 0.2978723404255319,
+      "ce": 4.8795770956269395,
+      "hops_per_position": 0.08984375,
+      "unnecessary_hop_rate": 0.08854166666666667,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.15,
+        "n": 80
+       },
+       "erased": {
+        "accuracy": 0.4918032786885246,
+        "n": 61
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 96,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 53,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 141,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.4326241134751773
+     },
+     "register": {
+      "n": 192,
+      "accuracy": 0.125,
+      "ce": 5.0441099007924395,
+      "hops_per_position": 0.3046875,
+      "unnecessary_hop_rate": 0.1572265625,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.125,
+        "n": 192
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 32,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 192,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain1": {
+      "n": 64,
+      "accuracy": 0.078125,
+      "ce": 4.912116289138794,
+      "hops_per_position": 0.671875,
+      "unnecessary_hop_rate": 0.3515625,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.078125,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain4": {
+      "n": 64,
+      "accuracy": 0.140625,
+      "ce": 4.997566998004913,
+      "hops_per_position": 0.278125,
+      "unnecessary_hop_rate": 0.15,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.140625,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain16": {
+      "n": 64,
+      "accuracy": 0.0625,
+      "ce": 5.128308892250061,
+      "hops_per_position": 0.08639705882352941,
+      "unnecessary_hop_rate": 0.04503676470588235,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.0625,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain64": {
+      "n": 64,
+      "accuracy": 0.125,
+      "ce": 4.998605847358704,
+      "hops_per_position": 0.02548076923076923,
+      "unnecessary_hop_rate": 0.013942307692307693,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.125,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain128": {
+      "n": 64,
+      "accuracy": 0.046875,
+      "ce": 5.088866293430328,
+      "hops_per_position": 0.01308139534883721,
+      "unnecessary_hop_rate": 0.0075096899224806205,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.046875,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain256": {
+      "n": 64,
+      "accuracy": 0.03125,
+      "ce": 5.057335376739502,
+      "hops_per_position": 0.008207684824902724,
+      "unnecessary_hop_rate": 0.0054109922178988325,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.03125,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain512": {
+      "n": 64,
+      "accuracy": 0.0625,
+      "ce": 5.095879137516022,
+      "hops_per_position": 0.005604288499025341,
+      "unnecessary_hop_rate": 0.004111842105263158,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.0625,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "register_lookup": {
+      "n": 192,
+      "accuracy": 0.140625,
+      "ce": 5.049429734547933,
+      "hops_per_position": 0.0068359375,
+      "unnecessary_hop_rate": 0.0048828125,
+      "missing_hop_rate": 0.03125,
+      "kinds": {
+       "register_lookup": {
+        "accuracy": 0.140625,
+        "n": 192
+       }
+      },
+      "soft_accuracy": 0.14062628398338953,
+      "operations": {
+       "write": {
+        "oracle_positions": 32,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 192,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "delayed": {
+      "n": 128,
+      "accuracy": 0.0546875,
+      "ce": 5.054879307746887,
+      "hops_per_position": 0.2314453125,
+      "unnecessary_hop_rate": 0.12109375,
+      "missing_hop_rate": 0.03125,
+      "kinds": {
+       "delayed": {
+        "accuracy": 0.0546875,
+        "n": 128
+       }
+      },
+      "soft_accuracy": 0.0546875,
+      "operations": {
+       "write": {
+        "oracle_positions": 32,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 128,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "local": {
+      "n": 992,
+      "accuracy": 0.90625,
+      "ce": 3.6532500482374624,
+      "hops_per_position": 0.0,
+      "unnecessary_hop_rate": 0.0,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "local": {
+        "accuracy": 0.90625,
+        "n": 992
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": null
+     },
+     "lookup": {
+      "n": 796,
+      "accuracy": 0.5791457286432161,
+      "ce": 4.233194475796954,
+      "hops_per_position": 0.0,
+      "unnecessary_hop_rate": 0.0,
+      "missing_hop_rate": 0.2734375,
+      "kinds": {
+       "local": {
+        "accuracy": 0.8643410852713178,
+        "n": 516
+       },
+       "lookup1": {
+        "accuracy": 0.05357142857142857,
+        "n": 280
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": null
+     },
+     "memory_mixed": {
+      "n": 428,
+      "accuracy": 0.2383177570093458,
+      "ce": 4.8851190014420265,
+      "hops_per_position": 0.10009765625,
+      "unnecessary_hop_rate": 0.0869140625,
+      "missing_hop_rate": 0.04638671875,
+      "kinds": {
+       "local": {
+        "accuracy": 0.5813953488372093,
+        "n": 129
+       },
+       "lookup1": {
+        "accuracy": 0.041666666666666664,
+        "n": 96
+       },
+       "register": {
+        "accuracy": 0.015625,
+        "n": 64
+       },
+       "assoc": {
+        "accuracy": 0.11666666666666667,
+        "n": 60
+       },
+       "overwritten": {
+        "accuracy": 0.023809523809523808,
+        "n": 42
+       },
+       "erased": {
+        "accuracy": 0.3783783783783784,
+        "n": 37
+       }
+      },
+      "soft_accuracy": 0.23831827395430236,
+      "operations": {
+       "write": {
+        "oracle_positions": 160,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.00048828125
+       },
+       "erase": {
+        "oracle_positions": 32,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 203,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.00048828125
+       }
+      },
+      "exact_read_rate": 0.18226600985221675
+     },
+     "assoc_unseen": {
+      "n": 170,
+      "accuracy": 0.11176470588235295,
+      "ce": 5.0539617201861216,
+      "hops_per_position": 0.12434895833333333,
+      "unnecessary_hop_rate": 0.119140625,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.11176470588235295,
+        "n": 170
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 128,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.056640625
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.00390625
+       },
+       "read": {
+        "oracle_positions": 170,
+        "necessary_recall": 1.0,
+        "operand_agreement": 0.9588235294117647,
+        "unnecessary_rate": 0.06640625
+       }
+      },
+      "exact_read_rate": 0.0
+     }
+    },
+    "ablations": {
+     "memory": {
+      "assoc4": {
+       "accuracy": 0.0903954802259887,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.0903954802259887,
+         "n": 177
+        }
+       }
+      },
+      "register": {
+       "accuracy": 0.125,
+       "kinds": {
+        "register": {
+         "accuracy": 0.125,
+         "n": 192
+        }
+       }
+      },
+      "retain16": {
+       "accuracy": 0.0625,
+       "kinds": {
+        "register": {
+         "accuracy": 0.0625,
+         "n": 64
+        }
+       }
+      },
+      "register_lookup": {
+       "accuracy": 0.140625,
+       "kinds": {
+        "register_lookup": {
+         "accuracy": 0.140625,
+         "n": 192
+        }
+       }
+      },
+      "delayed": {
+       "accuracy": 0.0546875,
+       "kinds": {
+        "delayed": {
+         "accuracy": 0.0546875,
+         "n": 128
+        }
+       }
+      },
+      "memory_mixed": {
+       "accuracy": 0.2383177570093458,
+       "kinds": {
+        "local": {
+         "accuracy": 0.5813953488372093,
+         "n": 129
+        },
+        "lookup1": {
+         "accuracy": 0.041666666666666664,
+         "n": 96
+        },
+        "register": {
+         "accuracy": 0.015625,
+         "n": 64
+        },
+        "assoc": {
+         "accuracy": 0.11666666666666667,
+         "n": 60
+        },
+        "overwritten": {
+         "accuracy": 0.023809523809523808,
+         "n": 42
+        },
+        "erased": {
+         "accuracy": 0.3783783783783784,
+         "n": 37
+        }
+       }
+      },
+      "overwrite": {
+       "accuracy": 0.17687074829931973,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.20930232558139536,
+         "n": 86
+        },
+        "overwritten": {
+         "accuracy": 0.13114754098360656,
+         "n": 61
+        }
+       }
+      },
+      "local": {
+       "accuracy": 0.90625,
+       "kinds": {
+        "local": {
+         "accuracy": 0.90625,
+         "n": 992
+        }
+       }
+      },
+      "lookup": {
+       "accuracy": 0.5791457286432161,
+       "kinds": {
+        "local": {
+         "accuracy": 0.8643410852713178,
+         "n": 516
+        },
+        "lookup1": {
+         "accuracy": 0.05357142857142857,
+         "n": 280
+        }
+       }
+      }
+     },
+     "resident": {
+      "assoc4": {
+       "accuracy": 0.096045197740113,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.096045197740113,
+         "n": 177
+        }
+       }
+      },
+      "register": {
+       "accuracy": 0.125,
+       "kinds": {
+        "register": {
+         "accuracy": 0.125,
+         "n": 192
+        }
+       }
+      },
+      "retain16": {
+       "accuracy": 0.0625,
+       "kinds": {
+        "register": {
+         "accuracy": 0.0625,
+         "n": 64
+        }
+       }
+      },
+      "register_lookup": {
+       "accuracy": 0.140625,
+       "kinds": {
+        "register_lookup": {
+         "accuracy": 0.140625,
+         "n": 192
+        }
+       }
+      },
+      "delayed": {
+       "accuracy": 0.0546875,
+       "kinds": {
+        "delayed": {
+         "accuracy": 0.0546875,
+         "n": 128
+        }
+       }
+      },
+      "memory_mixed": {
+       "accuracy": 0.2383177570093458,
+       "kinds": {
+        "local": {
+         "accuracy": 0.5813953488372093,
+         "n": 129
+        },
+        "lookup1": {
+         "accuracy": 0.041666666666666664,
+         "n": 96
+        },
+        "register": {
+         "accuracy": 0.015625,
+         "n": 64
+        },
+        "assoc": {
+         "accuracy": 0.11666666666666667,
+         "n": 60
+        },
+        "overwritten": {
+         "accuracy": 0.023809523809523808,
+         "n": 42
+        },
+        "erased": {
+         "accuracy": 0.3783783783783784,
+         "n": 37
+        }
+       }
+      },
+      "overwrite": {
+       "accuracy": 0.17006802721088435,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.19767441860465115,
+         "n": 86
+        },
+        "overwritten": {
+         "accuracy": 0.13114754098360656,
+         "n": 61
+        }
+       }
+      },
+      "local": {
+       "accuracy": 0.90625,
+       "kinds": {
+        "local": {
+         "accuracy": 0.90625,
+         "n": 992
+        }
+       }
+      },
+      "lookup": {
+       "accuracy": 0.5791457286432161,
+       "kinds": {
+        "local": {
+         "accuracy": 0.8643410852713178,
+         "n": 516
+        },
+        "lookup1": {
+         "accuracy": 0.05357142857142857,
+         "n": 280
+        }
+       }
+      }
+     },
+     "ersa": {
+      "assoc4": {
+       "accuracy": 0.05084745762711865,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.05084745762711865,
+         "n": 177
+        }
+       }
+      },
+      "register": {
+       "accuracy": 0.08333333333333333,
+       "kinds": {
+        "register": {
+         "accuracy": 0.08333333333333333,
+         "n": 192
+        }
+       }
+      },
+      "retain16": {
+       "accuracy": 0.03125,
+       "kinds": {
+        "register": {
+         "accuracy": 0.03125,
+         "n": 64
+        }
+       }
+      },
+      "register_lookup": {
+       "accuracy": 0.08854166666666667,
+       "kinds": {
+        "register_lookup": {
+         "accuracy": 0.08854166666666667,
+         "n": 192
+        }
+       }
+      },
+      "delayed": {
+       "accuracy": 0.0078125,
+       "kinds": {
+        "delayed": {
+         "accuracy": 0.0078125,
+         "n": 128
+        }
+       }
+      },
+      "memory_mixed": {
+       "accuracy": 0.04439252336448598,
+       "kinds": {
+        "local": {
+         "accuracy": 0.03875968992248062,
+         "n": 129
+        },
+        "lookup1": {
+         "accuracy": 0.041666666666666664,
+         "n": 96
+        },
+        "register": {
+         "accuracy": 0.046875,
+         "n": 64
+        },
+        "assoc": {
+         "accuracy": 0.06666666666666667,
+         "n": 60
+        },
+        "overwritten": {
+         "accuracy": 0.047619047619047616,
+         "n": 42
+        },
+        "erased": {
+         "accuracy": 0.02702702702702703,
+         "n": 37
+        }
+       }
+      },
+      "overwrite": {
+       "accuracy": 0.10204081632653061,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.12790697674418605,
+         "n": 86
+        },
+        "overwritten": {
+         "accuracy": 0.06557377049180328,
+         "n": 61
+        }
+       }
+      },
+      "local": {
+       "accuracy": 0.0967741935483871,
+       "kinds": {
+        "local": {
+         "accuracy": 0.0967741935483871,
+         "n": 992
+        }
+       }
+      },
+      "lookup": {
+       "accuracy": 0.052763819095477386,
+       "kinds": {
+        "local": {
+         "accuracy": 0.0755813953488372,
+         "n": 516
+        },
+        "lookup1": {
+         "accuracy": 0.010714285714285714,
+         "n": 280
+        }
+       }
+      }
+     }
+    }
+   },
+   "seconds": 1737.7,
+   "commit": "3c8af75a91fa001226afbfcfb565d83f2ac7c3f5"
+  },
+  {
+   "config": {
+    "name": "mem_noaccess/random/seed7",
+    "label": "mem_noaccess",
+    "seed": 7,
+    "condition": "random",
+    "arm": "relational",
+    "relational": {
+     "dense_hidden": 64,
+     "relationships": [
+      "orient.route",
+      "orient.query",
+      "orient.guide",
+      "observe.evidence",
+      "decide.correct",
+      "decide.continue",
+      "decide.query",
+      "geometry.condition",
+      "temporal.condition"
+     ],
+     "memory": {
+      "read_access": false
+     }
+    },
+    "train": {
+     "families": [
+      "assoc",
+      "lookup",
+      "overwrite",
+      "local",
+      "erase",
+      "lookup",
+      "register",
+      "retain",
+      "local",
+      "lookup",
+      "register_lookup",
+      "delayed",
+      "assoc",
+      "lookup"
+     ],
+     "curriculum_families": [
+      "lookup"
+     ],
+     "cost": 0.05,
+     "steps": 4000,
+     "lr": 0.003,
+     "supervision_end": 0.75
+    },
+    "eval": {
+     "entries": [
+      "assoc1",
+      "assoc2",
+      "assoc4",
+      "assoc8",
+      "assoc16",
+      "overwrite",
+      "erase",
+      "register",
+      "retain1",
+      "retain4",
+      "retain16",
+      "retain64",
+      "retain128",
+      "retain256",
+      "retain512",
+      "register_lookup",
+      "delayed",
+      "local",
+      "lookup",
+      "memory_mixed",
+      "assoc_unseen"
+     ],
+     "ablations": [
+      "memory",
+      "resident",
+      "ersa"
+     ],
+     "ablation_entries": [
+      "assoc4",
+      "register",
+      "retain16",
+      "register_lookup",
+      "delayed",
+      "memory_mixed",
+      "overwrite",
+      "local",
+      "lookup"
+     ],
+     "soft_entries": [
+      "assoc4",
+      "register_lookup",
+      "delayed",
+      "memory_mixed"
+     ]
+    },
+    "save": "mem_noaccess-random-7.pt"
+   },
+   "parameters": {
+    "total": 918022,
+    "relational": 265050,
+    "by_part": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 37893,
+      "active_per_relationship": 20672
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 50049,
+      "active_per_relationship": 28992
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 50049,
+      "active_per_relationship": 37312
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 49856,
+      "active_per_relationship": 41472
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 24896,
+      "active_per_relationship": 20672
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 16706,
+      "active_per_relationship": 12482
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 20736,
+      "active_per_relationship": 16512
+     },
+     "memory": {
+      "interfaces": 5376,
+      "relationship_embedding": 64,
+      "output_heads": 1105,
+      "read_message": 8320,
+      "address": 0,
+      "total": 14865
+     }
+    },
+    "trainable": 265050,
+    "active_per_route": {
+     "plan0": 149892,
+     "plan1": 241606,
+     "plan2": 241606
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 400,
+      "loss": 5.4114,
+      "writes": 0.1127,
+      "erases": 0.1005,
+      "reads": 0.1323,
+      "supervision": 0.3397,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0832
+     },
+     {
+      "step": 800,
+      "loss": 4.8922,
+      "writes": 0.1002,
+      "erases": 0.0846,
+      "reads": 0.122,
+      "supervision": 0.0337,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0516
+     },
+     {
+      "step": 1200,
+      "loss": 4.8109,
+      "writes": 0.0923,
+      "erases": 0.0738,
+      "reads": 0.1157,
+      "supervision": 0.035,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0531
+     },
+     {
+      "step": 1600,
+      "loss": 4.7621,
+      "writes": 0.0826,
+      "erases": 0.0618,
+      "reads": 0.106,
+      "supervision": 0.0317,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0533
+     },
+     {
+      "step": 2000,
+      "loss": 4.7245,
+      "writes": 0.0825,
+      "erases": 0.0504,
+      "reads": 0.1079,
+      "supervision": 0.0366,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0686
+     },
+     {
+      "step": 2400,
+      "loss": 4.6936,
+      "writes": 0.0735,
+      "erases": 0.0408,
+      "reads": 0.099,
+      "supervision": 0.0351,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0662
+     },
+     {
+      "step": 2800,
+      "loss": 4.6613,
+      "writes": 0.0624,
+      "erases": 0.0287,
+      "reads": 0.0885,
+      "supervision": 0.0305,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0633
+     },
+     {
+      "step": 3200,
+      "loss": 4.6431,
+      "writes": 0.0512,
+      "erases": 0.0183,
+      "reads": 0.0786,
+      "supervision": 0.0289,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0657
+     },
+     {
+      "step": 3600,
+      "loss": 4.6198,
+      "writes": 0.0435,
+      "erases": 0.0126,
+      "reads": 0.0736,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0676
+     },
+     {
+      "step": 4000,
+      "loss": 4.6119,
+      "writes": 0.0408,
+      "erases": 0.0123,
+      "reads": 0.0262,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0675
+     }
+    ],
+    "seconds": 1800.0,
+    "spec": {
+     "steps": 4000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.05,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "assoc",
+      "lookup",
+      "overwrite",
+      "local",
+      "erase",
+      "lookup",
+      "register",
+      "retain",
+      "local",
+      "lookup",
+      "register_lookup",
+      "delayed",
+      "assoc",
+      "lookup"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0,
+      "commitment": "soft",
+      "temperature": 1.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [
+      [
+       0.0,
+       1
+      ],
+      [
+       0.15,
+       2
+      ],
+      [
+       0.3,
+       4
+      ],
+      [
+       0.45,
+       8
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "curriculum_families": [
+      "lookup"
+     ],
+     "seed": 7,
+     "stimulate_timing": "learned",
+     "stimulate_cost": 0.0,
+     "calibration": [],
+     "credit": null,
+     "credit_samples": 8,
+     "credit_gate_weight": 1.0,
+     "credit_content_weight": 0.5,
+     "content_weight": 0.5,
+     "hop2_page_weight": 0.0,
+     "stimulus_commitment": null,
+     "route_commitment": null,
+     "span_supervision": 0.0,
+     "span_anneal": false,
+     "supervision": 1.0,
+     "supervision_end": 0.75,
+     "positive_weight": 4.0,
+     "credit_write": true,
+     "credit_read": true,
+     "credit_weight": 0.5,
+     "memory_cost": 0.01,
+     "immediate_only": false,
+     "memory_explore": 0.2,
+     "memory_explore_final": 0.02,
+     "loads": [
+      [
+       0.0,
+       [
+        1
+       ]
+      ],
+      [
+       0.2,
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       0.4,
+       [
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "random_rates": []
+    }
+   },
+   "frozen": {
+    "before": "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+    "after": "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 265050
+   },
+   "evaluation": {
+    "held_out": {
+     "assoc1": {
+      "n": 32,
+      "accuracy": 0.09375,
+      "ce": 4.9449005126953125,
+      "hops_per_position": 0.07161458333333333,
+      "unnecessary_hop_rate": 0.035807291666666664,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.09375,
+        "n": 32
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 32,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 32,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "assoc2": {
+      "n": 88,
+      "accuracy": 0.07954545454545454,
+      "ce": 5.021935029463335,
+      "hops_per_position": 0.14908854166666666,
+      "unnecessary_hop_rate": 0.07486979166666667,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.07954545454545454,
+        "n": 88
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 88,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "assoc4": {
+      "n": 173,
+      "accuracy": 0.1907514450867052,
+      "ce": 4.983617970020096,
+      "hops_per_position": 0.2819010416666667,
+      "unnecessary_hop_rate": 0.14127604166666666,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.1907514450867052,
+        "n": 173
+       }
+      },
+      "soft_accuracy": 0.1907514450867052,
+      "operations": {
+       "write": {
+        "oracle_positions": 128,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0006510416666666666
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 173,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "assoc8": {
+      "n": 362,
+      "accuracy": 0.10220994475138122,
+      "ce": 5.04393098104066,
+      "hops_per_position": 0.3503289473684211,
+      "unnecessary_hop_rate": 0.17598684210526316,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.10220994475138122,
+        "n": 362
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 256,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 362,
+        "necessary_recall": 0.0027624309392265192,
+        "operand_agreement": 0.0027624309392265192,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "assoc16": {
+      "n": 732,
+      "accuracy": 0.07650273224043716,
+      "ce": 5.097889634429431,
+      "hops_per_position": 0.4109848484848485,
+      "unnecessary_hop_rate": 0.2059659090909091,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.07650273224043716,
+        "n": 732
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 512,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0004734848484848485
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.00023674242424242425
+       },
+       "read": {
+        "oracle_positions": 732,
+        "necessary_recall": 0.00273224043715847,
+        "operand_agreement": 0.00273224043715847,
+        "unnecessary_rate": 0.00023674242424242425
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "overwrite": {
+      "n": 151,
+      "accuracy": 0.2119205298013245,
+      "ce": 4.894816215464611,
+      "hops_per_position": 0.2513020833333333,
+      "unnecessary_hop_rate": 0.12630208333333334,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.23376623376623376,
+        "n": 77
+       },
+       "overwritten": {
+        "accuracy": 0.1891891891891892,
+        "n": 74
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 164,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 151,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "erase": {
+      "n": 135,
+      "accuracy": 0.35555555555555557,
+      "ce": 4.681926925094039,
+      "hops_per_position": 0.2265625,
+      "unnecessary_hop_rate": 0.11328125,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.0975609756097561,
+        "n": 82
+       },
+       "erased": {
+        "accuracy": 0.7547169811320755,
+        "n": 53
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 96,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 44,
+        "necessary_recall": 0.8636363636363636,
+        "operand_agreement": 0.8636363636363636,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 135,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0006510416666666666
+       }
+      },
+      "exact_read_rate": 0.3925925925925926
+     },
+     "register": {
+      "n": 192,
+      "accuracy": 0.11458333333333333,
+      "ce": 4.967374483744304,
+      "hops_per_position": 0.3720703125,
+      "unnecessary_hop_rate": 0.1865234375,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.11458333333333333,
+        "n": 192
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 32,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 192,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain1": {
+      "n": 64,
+      "accuracy": 0.5625,
+      "ce": 4.515718221664429,
+      "hops_per_position": 0.71875,
+      "unnecessary_hop_rate": 0.359375,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.5625,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain4": {
+      "n": 64,
+      "accuracy": 0.109375,
+      "ce": 5.004885733127594,
+      "hops_per_position": 0.40625,
+      "unnecessary_hop_rate": 0.203125,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.109375,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain16": {
+      "n": 64,
+      "accuracy": 0.109375,
+      "ce": 4.978733420372009,
+      "hops_per_position": 0.15533088235294118,
+      "unnecessary_hop_rate": 0.078125,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.109375,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain64": {
+      "n": 64,
+      "accuracy": 0.0625,
+      "ce": 5.091609477996826,
+      "hops_per_position": 0.075,
+      "unnecessary_hop_rate": 0.0375,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.0625,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain128": {
+      "n": 64,
+      "accuracy": 0.078125,
+      "ce": 5.005069255828857,
+      "hops_per_position": 0.05002422480620155,
+      "unnecessary_hop_rate": 0.02507267441860465,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.078125,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain256": {
+      "n": 64,
+      "accuracy": 0.046875,
+      "ce": 5.022705137729645,
+      "hops_per_position": 0.043895914396887156,
+      "unnecessary_hop_rate": 0.02206955252918288,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.046875,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain512": {
+      "n": 64,
+      "accuracy": 0.078125,
+      "ce": 5.042795836925507,
+      "hops_per_position": 0.03828581871345029,
+      "unnecessary_hop_rate": 0.019279970760233918,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.078125,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "register_lookup": {
+      "n": 192,
+      "accuracy": 0.046875,
+      "ce": 5.034086227416992,
+      "hops_per_position": 0.322265625,
+      "unnecessary_hop_rate": 0.162109375,
+      "missing_hop_rate": 0.0302734375,
+      "kinds": {
+       "register_lookup": {
+        "accuracy": 0.046875,
+        "n": 192
+       }
+      },
+      "soft_accuracy": 0.04684568941593437,
+      "operations": {
+       "write": {
+        "oracle_positions": 32,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 192,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "delayed": {
+      "n": 128,
+      "accuracy": 0.046875,
+      "ce": 5.0572028160095215,
+      "hops_per_position": 0.248046875,
+      "unnecessary_hop_rate": 0.1240234375,
+      "missing_hop_rate": 0.029296875,
+      "kinds": {
+       "delayed": {
+        "accuracy": 0.046875,
+        "n": 128
+       }
+      },
+      "soft_accuracy": 0.04628010652959347,
+      "operations": {
+       "write": {
+        "oracle_positions": 32,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 128,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "local": {
+      "n": 992,
+      "accuracy": 0.8397177419354839,
+      "ce": 3.7429002946422947,
+      "hops_per_position": 0.009765625,
+      "unnecessary_hop_rate": 0.0048828125,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "local": {
+        "accuracy": 0.8397177419354839,
+        "n": 992
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": null
+     },
+     "lookup": {
+      "n": 812,
+      "accuracy": 0.5738916256157636,
+      "ce": 4.236738684142164,
+      "hops_per_position": 0.009765625,
+      "unnecessary_hop_rate": 0.0048828125,
+      "missing_hop_rate": 0.2431640625,
+      "kinds": {
+       "local": {
+        "accuracy": 0.8050089445438283,
+        "n": 559
+       },
+       "lookup1": {
+        "accuracy": 0.06324110671936758,
+        "n": 253
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": null
+     },
+     "memory_mixed": {
+      "n": 435,
+      "accuracy": 0.26436781609195403,
+      "ce": 4.82435302734375,
+      "hops_per_position": 0.240234375,
+      "unnecessary_hop_rate": 0.1201171875,
+      "missing_hop_rate": 0.04638671875,
+      "kinds": {
+       "local": {
+        "accuracy": 0.5,
+        "n": 128
+       },
+       "lookup1": {
+        "accuracy": 0.0625,
+        "n": 96
+       },
+       "register": {
+        "accuracy": 0.109375,
+        "n": 64
+       },
+       "assoc": {
+        "accuracy": 0.1,
+        "n": 70
+       },
+       "overwritten": {
+        "accuracy": 0.1590909090909091,
+        "n": 44
+       },
+       "erased": {
+        "accuracy": 0.7272727272727273,
+        "n": 33
+       }
+      },
+      "soft_accuracy": 0.2643906911214193,
+      "operations": {
+       "write": {
+        "oracle_positions": 160,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 32,
+        "necessary_recall": 0.6875,
+        "operand_agreement": 0.6875,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 211,
+        "necessary_recall": 0.014218009478672985,
+        "operand_agreement": 0.014218009478672985,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.15639810426540285
+     },
+     "assoc_unseen": {
+      "n": 178,
+      "accuracy": 0.11797752808988764,
+      "ce": 5.0846694774842,
+      "hops_per_position": 0.328125,
+      "unnecessary_hop_rate": 0.16471354166666666,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.11797752808988764,
+        "n": 178
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 128,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0703125
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.009114583333333334
+       },
+       "read": {
+        "oracle_positions": 178,
+        "necessary_recall": 0.29775280898876405,
+        "operand_agreement": 0.29775280898876405,
+        "unnecessary_rate": 0.022786458333333332
+       }
+      },
+      "exact_read_rate": 0.0
+     }
+    },
+    "ablations": {
+     "memory": {
+      "assoc4": {
+       "accuracy": 0.1907514450867052,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.1907514450867052,
+         "n": 173
+        }
+       }
+      },
+      "register": {
+       "accuracy": 0.11458333333333333,
+       "kinds": {
+        "register": {
+         "accuracy": 0.11458333333333333,
+         "n": 192
+        }
+       }
+      },
+      "retain16": {
+       "accuracy": 0.109375,
+       "kinds": {
+        "register": {
+         "accuracy": 0.109375,
+         "n": 64
+        }
+       }
+      },
+      "register_lookup": {
+       "accuracy": 0.046875,
+       "kinds": {
+        "register_lookup": {
+         "accuracy": 0.046875,
+         "n": 192
+        }
+       }
+      },
+      "delayed": {
+       "accuracy": 0.046875,
+       "kinds": {
+        "delayed": {
+         "accuracy": 0.046875,
+         "n": 128
+        }
+       }
+      },
+      "memory_mixed": {
+       "accuracy": 0.26436781609195403,
+       "kinds": {
+        "local": {
+         "accuracy": 0.5,
+         "n": 128
+        },
+        "lookup1": {
+         "accuracy": 0.0625,
+         "n": 96
+        },
+        "register": {
+         "accuracy": 0.109375,
+         "n": 64
+        },
+        "assoc": {
+         "accuracy": 0.1,
+         "n": 70
+        },
+        "overwritten": {
+         "accuracy": 0.1590909090909091,
+         "n": 44
+        },
+        "erased": {
+         "accuracy": 0.7272727272727273,
+         "n": 33
+        }
+       }
+      },
+      "overwrite": {
+       "accuracy": 0.2119205298013245,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.23376623376623376,
+         "n": 77
+        },
+        "overwritten": {
+         "accuracy": 0.1891891891891892,
+         "n": 74
+        }
+       }
+      },
+      "local": {
+       "accuracy": 0.8397177419354839,
+       "kinds": {
+        "local": {
+         "accuracy": 0.8397177419354839,
+         "n": 992
+        }
+       }
+      },
+      "lookup": {
+       "accuracy": 0.5738916256157636,
+       "kinds": {
+        "local": {
+         "accuracy": 0.8050089445438283,
+         "n": 559
+        },
+        "lookup1": {
+         "accuracy": 0.06324110671936758,
+         "n": 253
+        }
+       }
+      }
+     },
+     "resident": {
+      "assoc4": {
+       "accuracy": 0.1791907514450867,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.1791907514450867,
+         "n": 173
+        }
+       }
+      },
+      "register": {
+       "accuracy": 0.11458333333333333,
+       "kinds": {
+        "register": {
+         "accuracy": 0.11458333333333333,
+         "n": 192
+        }
+       }
+      },
+      "retain16": {
+       "accuracy": 0.09375,
+       "kinds": {
+        "register": {
+         "accuracy": 0.09375,
+         "n": 64
+        }
+       }
+      },
+      "register_lookup": {
+       "accuracy": 0.052083333333333336,
+       "kinds": {
+        "register_lookup": {
+         "accuracy": 0.052083333333333336,
+         "n": 192
+        }
+       }
+      },
+      "delayed": {
+       "accuracy": 0.046875,
+       "kinds": {
+        "delayed": {
+         "accuracy": 0.046875,
+         "n": 128
+        }
+       }
+      },
+      "memory_mixed": {
+       "accuracy": 0.26436781609195403,
+       "kinds": {
+        "local": {
+         "accuracy": 0.5,
+         "n": 128
+        },
+        "lookup1": {
+         "accuracy": 0.0625,
+         "n": 96
+        },
+        "register": {
+         "accuracy": 0.109375,
+         "n": 64
+        },
+        "assoc": {
+         "accuracy": 0.1,
+         "n": 70
+        },
+        "overwritten": {
+         "accuracy": 0.13636363636363635,
+         "n": 44
+        },
+        "erased": {
+         "accuracy": 0.7575757575757576,
+         "n": 33
+        }
+       }
+      },
+      "overwrite": {
+       "accuracy": 0.2185430463576159,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.24675324675324675,
+         "n": 77
+        },
+        "overwritten": {
+         "accuracy": 0.1891891891891892,
+         "n": 74
+        }
+       }
+      },
+      "local": {
+       "accuracy": 0.8397177419354839,
+       "kinds": {
+        "local": {
+         "accuracy": 0.8397177419354839,
+         "n": 992
+        }
+       }
+      },
+      "lookup": {
+       "accuracy": 0.5738916256157636,
+       "kinds": {
+        "local": {
+         "accuracy": 0.8050089445438283,
+         "n": 559
+        },
+        "lookup1": {
+         "accuracy": 0.06324110671936758,
+         "n": 253
+        }
+       }
+      }
+     },
+     "ersa": {
+      "assoc4": {
+       "accuracy": 0.023121387283236993,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.023121387283236993,
+         "n": 173
+        }
+       }
+      },
+      "register": {
+       "accuracy": 0.08333333333333333,
+       "kinds": {
+        "register": {
+         "accuracy": 0.08333333333333333,
+         "n": 192
+        }
+       }
+      },
+      "retain16": {
+       "accuracy": 0.140625,
+       "kinds": {
+        "register": {
+         "accuracy": 0.140625,
+         "n": 64
+        }
+       }
+      },
+      "register_lookup": {
+       "accuracy": 0.020833333333333332,
+       "kinds": {
+        "register_lookup": {
+         "accuracy": 0.020833333333333332,
+         "n": 192
+        }
+       }
+      },
+      "delayed": {
+       "accuracy": 0.0078125,
+       "kinds": {
+        "delayed": {
+         "accuracy": 0.0078125,
+         "n": 128
+        }
+       }
+      },
+      "memory_mixed": {
+       "accuracy": 0.052873563218390804,
+       "kinds": {
+        "local": {
+         "accuracy": 0.0234375,
+         "n": 128
+        },
+        "lookup1": {
+         "accuracy": 0.08333333333333333,
+         "n": 96
+        },
+        "register": {
+         "accuracy": 0.078125,
+         "n": 64
+        },
+        "assoc": {
+         "accuracy": 0.014285714285714285,
+         "n": 70
+        },
+        "overwritten": {
+         "accuracy": 0.022727272727272728,
+         "n": 44
+        },
+        "erased": {
+         "accuracy": 0.15151515151515152,
+         "n": 33
+        }
+       }
+      },
+      "overwrite": {
+       "accuracy": 0.046357615894039736,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.05194805194805195,
+         "n": 77
+        },
+        "overwritten": {
+         "accuracy": 0.04054054054054054,
+         "n": 74
+        }
+       }
+      },
+      "local": {
+       "accuracy": 0.11088709677419355,
+       "kinds": {
+        "local": {
+         "accuracy": 0.11088709677419355,
+         "n": 992
+        }
+       }
+      },
+      "lookup": {
+       "accuracy": 0.05295566502463054,
+       "kinds": {
+        "local": {
+         "accuracy": 0.06976744186046512,
+         "n": 559
+        },
+        "lookup1": {
+         "accuracy": 0.015810276679841896,
+         "n": 253
+        }
+       }
+      }
+     }
+    }
+   },
+   "seconds": 1865.1,
+   "commit": "3c8af75a91fa001226afbfcfb565d83f2ac7c3f5"
+  },
+  {
+   "config": {
+    "name": "mem_noaccess/random/seed123",
+    "label": "mem_noaccess",
+    "seed": 123,
+    "condition": "random",
+    "arm": "relational",
+    "relational": {
+     "dense_hidden": 64,
+     "relationships": [
+      "orient.route",
+      "orient.query",
+      "orient.guide",
+      "observe.evidence",
+      "decide.correct",
+      "decide.continue",
+      "decide.query",
+      "geometry.condition",
+      "temporal.condition"
+     ],
+     "memory": {
+      "read_access": false
+     }
+    },
+    "train": {
+     "families": [
+      "assoc",
+      "lookup",
+      "overwrite",
+      "local",
+      "erase",
+      "lookup",
+      "register",
+      "retain",
+      "local",
+      "lookup",
+      "register_lookup",
+      "delayed",
+      "assoc",
+      "lookup"
+     ],
+     "curriculum_families": [
+      "lookup"
+     ],
+     "cost": 0.05,
+     "steps": 4000,
+     "lr": 0.003,
+     "supervision_end": 0.75
+    },
+    "eval": {
+     "entries": [
+      "assoc1",
+      "assoc2",
+      "assoc4",
+      "assoc8",
+      "assoc16",
+      "overwrite",
+      "erase",
+      "register",
+      "retain1",
+      "retain4",
+      "retain16",
+      "retain64",
+      "retain128",
+      "retain256",
+      "retain512",
+      "register_lookup",
+      "delayed",
+      "local",
+      "lookup",
+      "memory_mixed",
+      "assoc_unseen"
+     ],
+     "ablations": [
+      "memory",
+      "resident",
+      "ersa"
+     ],
+     "ablation_entries": [
+      "assoc4",
+      "register",
+      "retain16",
+      "register_lookup",
+      "delayed",
+      "memory_mixed",
+      "overwrite",
+      "local",
+      "lookup"
+     ],
+     "soft_entries": [
+      "assoc4",
+      "register_lookup",
+      "delayed",
+      "memory_mixed"
+     ]
+    },
+    "save": "mem_noaccess-random-123.pt"
+   },
+   "parameters": {
+    "total": 918022,
+    "relational": 265050,
+    "by_part": {
+     "orient": {
+      "interfaces": 8320,
+      "relationship_embeddings": 256,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 325,
+      "output_heads": 16640,
+      "total": 37893,
+      "active_per_relationship": 20672
+     },
+     "observe": {
+      "interfaces": 16640,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 65,
+      "output_heads": 20800,
+      "total": 50049,
+      "active_per_relationship": 28992
+     },
+     "decide": {
+      "interfaces": 24960,
+      "relationship_embeddings": 192,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 65,
+      "output_heads": 12480,
+      "total": 50049,
+      "active_per_relationship": 37312
+     },
+     "act": {
+      "interfaces": 29120,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 8320,
+      "total": 49856,
+      "active_per_relationship": 41472
+     },
+     "geometry": {
+      "interfaces": 8320,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 24896,
+      "active_per_relationship": 20672
+     },
+     "temporal": {
+      "interfaces": 130,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 16706,
+      "active_per_relationship": 12482
+     },
+     "state": {
+      "interfaces": 4160,
+      "relationship_embeddings": 64,
+      "block_norm": 64,
+      "dense_ffn": 12288,
+      "relational_routers": 0,
+      "output_heads": 4160,
+      "total": 20736,
+      "active_per_relationship": 16512
+     },
+     "memory": {
+      "interfaces": 5376,
+      "relationship_embedding": 64,
+      "output_heads": 1105,
+      "read_message": 8320,
+      "address": 0,
+      "total": 14865
+     }
+    },
+    "trainable": 265050,
+    "active_per_route": {
+     "plan0": 149892,
+     "plan1": 241606,
+     "plan2": 241606
+    }
+   },
+   "training": {
+    "curve": [
+     {
+      "step": 400,
+      "loss": 5.4971,
+      "writes": 0.1132,
+      "erases": 0.1009,
+      "reads": 0.132,
+      "supervision": 0.3786,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0653
+     },
+     {
+      "step": 800,
+      "loss": 4.9666,
+      "writes": 0.1019,
+      "erases": 0.0844,
+      "reads": 0.1217,
+      "supervision": 0.0377,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0255
+     },
+     {
+      "step": 1200,
+      "loss": 4.8713,
+      "writes": 0.0934,
+      "erases": 0.0722,
+      "reads": 0.1156,
+      "supervision": 0.0364,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0355
+     },
+     {
+      "step": 1600,
+      "loss": 4.8258,
+      "writes": 0.0836,
+      "erases": 0.0619,
+      "reads": 0.1054,
+      "supervision": 0.0341,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0374
+     },
+     {
+      "step": 2000,
+      "loss": 4.8082,
+      "writes": 0.0828,
+      "erases": 0.051,
+      "reads": 0.1091,
+      "supervision": 0.0392,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0518
+     },
+     {
+      "step": 2400,
+      "loss": 4.7694,
+      "writes": 0.0743,
+      "erases": 0.0412,
+      "reads": 0.0991,
+      "supervision": 0.0479,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0538
+     },
+     {
+      "step": 2800,
+      "loss": 4.7347,
+      "writes": 0.064,
+      "erases": 0.0297,
+      "reads": 0.0892,
+      "supervision": 0.0358,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0518
+     },
+     {
+      "step": 3200,
+      "loss": 4.7112,
+      "writes": 0.0521,
+      "erases": 0.0183,
+      "reads": 0.0783,
+      "supervision": 0.031,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0517
+     },
+     {
+      "step": 3600,
+      "loss": 4.6918,
+      "writes": 0.0406,
+      "erases": 0.0122,
+      "reads": 0.0737,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0456
+     },
+     {
+      "step": 4000,
+      "loss": 4.6846,
+      "writes": 0.0395,
+      "erases": 0.0123,
+      "reads": 0.0735,
+      "credit": 0.0,
+      "cf_write_useful": 0.0,
+      "p_hop1": 0.0542
+     }
+    ],
+    "seconds": 1799.8,
+    "spec": {
+     "steps": 4000,
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "grad_clip": 1.0,
+     "method": "expected",
+     "cost": 0.05,
+     "write_cost": 0.0,
+     "entropy": 0.02,
+     "explore": 0.2,
+     "explore_final": 0.02,
+     "gate_temperature": 0.1,
+     "families": [
+      "assoc",
+      "lookup",
+      "overwrite",
+      "local",
+      "erase",
+      "lookup",
+      "register",
+      "retain",
+      "local",
+      "lookup",
+      "register_lookup",
+      "delayed",
+      "assoc",
+      "lookup"
+     ],
+     "routes": {
+      "mode": "learned",
+      "hops": 0,
+      "writes": null,
+      "probabilities": [
+       0.25,
+       0.5,
+       0.05
+      ],
+      "cost": 0.0,
+      "explore": 0.0,
+      "commitment": "soft",
+      "temperature": 1.0
+     },
+     "oracle_pages": false,
+     "ablate": [],
+     "joint": false,
+     "value_weight": 1.0,
+     "curriculum": [
+      [
+       0.0,
+       1
+      ],
+      [
+       0.15,
+       2
+      ],
+      [
+       0.3,
+       4
+      ],
+      [
+       0.45,
+       8
+      ],
+      [
+       0.6,
+       16
+      ]
+     ],
+     "curriculum_families": [
+      "lookup"
+     ],
+     "seed": 123,
+     "stimulate_timing": "learned",
+     "stimulate_cost": 0.0,
+     "calibration": [],
+     "credit": null,
+     "credit_samples": 8,
+     "credit_gate_weight": 1.0,
+     "credit_content_weight": 0.5,
+     "content_weight": 0.5,
+     "hop2_page_weight": 0.0,
+     "stimulus_commitment": null,
+     "route_commitment": null,
+     "span_supervision": 0.0,
+     "span_anneal": false,
+     "supervision": 1.0,
+     "supervision_end": 0.75,
+     "positive_weight": 4.0,
+     "credit_write": true,
+     "credit_read": true,
+     "credit_weight": 0.5,
+     "memory_cost": 0.01,
+     "immediate_only": false,
+     "memory_explore": 0.2,
+     "memory_explore_final": 0.02,
+     "loads": [
+      [
+       0.0,
+       [
+        1
+       ]
+      ],
+      [
+       0.2,
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       0.4,
+       [
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "random_rates": []
+    }
+   },
+   "frozen": {
+    "before": "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+    "after": "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 265050
+   },
+   "evaluation": {
+    "held_out": {
+     "assoc1": {
+      "n": 32,
+      "accuracy": 0.09375,
+      "ce": 5.052832365036011,
+      "hops_per_position": 0.05078125,
+      "unnecessary_hop_rate": 0.025390625,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.09375,
+        "n": 32
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 32,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 32,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "assoc2": {
+      "n": 78,
+      "accuracy": 0.07692307692307693,
+      "ce": 5.084213550274189,
+      "hops_per_position": 0.11588541666666667,
+      "unnecessary_hop_rate": 0.057942708333333336,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.07692307692307693,
+        "n": 78
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 78,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "assoc4": {
+      "n": 174,
+      "accuracy": 0.10344827586206896,
+      "ce": 5.098784698837105,
+      "hops_per_position": 0.2734375,
+      "unnecessary_hop_rate": 0.13671875,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.10344827586206896,
+        "n": 174
+       }
+      },
+      "soft_accuracy": 0.1033960320483679,
+      "operations": {
+       "write": {
+        "oracle_positions": 128,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0026041666666666665
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 174,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "assoc8": {
+      "n": 352,
+      "accuracy": 0.08238636363636363,
+      "ce": 5.110797535289418,
+      "hops_per_position": 0.3305921052631579,
+      "unnecessary_hop_rate": 0.16529605263157895,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.08238636363636363,
+        "n": 352
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 256,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 352,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "assoc16": {
+      "n": 725,
+      "accuracy": 0.06896551724137931,
+      "ce": 5.128063291352371,
+      "hops_per_position": 0.3723958333333333,
+      "unnecessary_hop_rate": 0.18631628787878787,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.06896551724137931,
+        "n": 725
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 512,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.00023674242424242425
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 725,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "overwrite": {
+      "n": 145,
+      "accuracy": 0.10344827586206896,
+      "ce": 5.113546963395743,
+      "hops_per_position": 0.21809895833333334,
+      "unnecessary_hop_rate": 0.109375,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.14864864864864866,
+        "n": 74
+       },
+       "overwritten": {
+        "accuracy": 0.056338028169014086,
+        "n": 71
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 156,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 145,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "erase": {
+      "n": 139,
+      "accuracy": 0.3597122302158273,
+      "ce": 4.719077130873426,
+      "hops_per_position": 0.21354166666666666,
+      "unnecessary_hop_rate": 0.10677083333333333,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.10588235294117647,
+        "n": 85
+       },
+       "erased": {
+        "accuracy": 0.7592592592592593,
+        "n": 54
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 96,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0006510416666666666
+       },
+       "erase": {
+        "oracle_positions": 48,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 139,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.38848920863309355
+     },
+     "register": {
+      "n": 192,
+      "accuracy": 0.09375,
+      "ce": 5.047557433446248,
+      "hops_per_position": 0.318359375,
+      "unnecessary_hop_rate": 0.1591796875,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.09375,
+        "n": 192
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 32,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 192,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain1": {
+      "n": 64,
+      "accuracy": 0.265625,
+      "ce": 4.953506171703339,
+      "hops_per_position": 0.484375,
+      "unnecessary_hop_rate": 0.2421875,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.265625,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain4": {
+      "n": 64,
+      "accuracy": 0.125,
+      "ce": 5.068636894226074,
+      "hops_per_position": 0.26875,
+      "unnecessary_hop_rate": 0.134375,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.125,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain16": {
+      "n": 64,
+      "accuracy": 0.015625,
+      "ce": 5.116473317146301,
+      "hops_per_position": 0.11029411764705882,
+      "unnecessary_hop_rate": 0.05514705882352941,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.015625,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain64": {
+      "n": 64,
+      "accuracy": 0.046875,
+      "ce": 5.066726803779602,
+      "hops_per_position": 0.03413461538461538,
+      "unnecessary_hop_rate": 0.01706730769230769,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.046875,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain128": {
+      "n": 64,
+      "accuracy": 0.03125,
+      "ce": 5.082147657871246,
+      "hops_per_position": 0.026526162790697673,
+      "unnecessary_hop_rate": 0.013323643410852713,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.03125,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain256": {
+      "n": 64,
+      "accuracy": 0.046875,
+      "ce": 5.088932812213898,
+      "hops_per_position": 0.015442607003891051,
+      "unnecessary_hop_rate": 0.007721303501945526,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.046875,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "retain512": {
+      "n": 64,
+      "accuracy": 0.015625,
+      "ce": 5.089321076869965,
+      "hops_per_position": 0.01053849902534113,
+      "unnecessary_hop_rate": 0.005269249512670565,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "register": {
+        "accuracy": 0.015625,
+        "n": 64
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 64,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "register_lookup": {
+      "n": 192,
+      "accuracy": 0.03125,
+      "ce": 5.151889801025391,
+      "hops_per_position": 0.08984375,
+      "unnecessary_hop_rate": 0.044921875,
+      "missing_hop_rate": 0.03125,
+      "kinds": {
+       "register_lookup": {
+        "accuracy": 0.03125,
+        "n": 192
+       }
+      },
+      "soft_accuracy": 0.03125,
+      "operations": {
+       "write": {
+        "oracle_positions": 32,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 192,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "delayed": {
+      "n": 128,
+      "accuracy": 0.1171875,
+      "ce": 5.090347051620483,
+      "hops_per_position": 0.2578125,
+      "unnecessary_hop_rate": 0.12890625,
+      "missing_hop_rate": 0.03125,
+      "kinds": {
+       "delayed": {
+        "accuracy": 0.1171875,
+        "n": 128
+       }
+      },
+      "soft_accuracy": 0.1171875,
+      "operations": {
+       "write": {
+        "oracle_positions": 32,
+        "necessary_recall": 0.0,
+        "operand_agreement": 0.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 128,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.0
+     },
+     "local": {
+      "n": 992,
+      "accuracy": 0.8649193548387096,
+      "ce": 3.7991379768617692,
+      "hops_per_position": 0.0,
+      "unnecessary_hop_rate": 0.0,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "local": {
+        "accuracy": 0.8649193548387096,
+        "n": 992
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": null
+     },
+     "lookup": {
+      "n": 816,
+      "accuracy": 0.5747549019607843,
+      "ce": 4.277574352189606,
+      "hops_per_position": 0.013671875,
+      "unnecessary_hop_rate": 0.0068359375,
+      "missing_hop_rate": 0.236328125,
+      "kinds": {
+       "local": {
+        "accuracy": 0.800705467372134,
+        "n": 567
+       },
+       "lookup1": {
+        "accuracy": 0.060240963855421686,
+        "n": 249
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": null
+     },
+     "memory_mixed": {
+      "n": 432,
+      "accuracy": 0.2569444444444444,
+      "ce": 4.903577168782552,
+      "hops_per_position": 0.19921875,
+      "unnecessary_hop_rate": 0.099609375,
+      "missing_hop_rate": 0.044921875,
+      "kinds": {
+       "local": {
+        "accuracy": 0.5348837209302325,
+        "n": 129
+       },
+       "lookup1": {
+        "accuracy": 0.052083333333333336,
+        "n": 96
+       },
+       "register": {
+        "accuracy": 0.046875,
+        "n": 64
+       },
+       "assoc": {
+        "accuracy": 0.12307692307692308,
+        "n": 65
+       },
+       "overwritten": {
+        "accuracy": 0.04878048780487805,
+        "n": 41
+       },
+       "erased": {
+        "accuracy": 0.6486486486486487,
+        "n": 37
+       }
+      },
+      "soft_accuracy": 0.25694442678380897,
+      "operations": {
+       "write": {
+        "oracle_positions": 160,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "erase": {
+        "oracle_positions": 32,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       },
+       "read": {
+        "oracle_positions": 207,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.0
+       }
+      },
+      "exact_read_rate": 0.178743961352657
+     },
+     "assoc_unseen": {
+      "n": 175,
+      "accuracy": 0.05714285714285714,
+      "ce": 5.185818481445312,
+      "hops_per_position": 0.2584635416666667,
+      "unnecessary_hop_rate": 0.12955729166666666,
+      "missing_hop_rate": 0.0,
+      "kinds": {
+       "assoc": {
+        "accuracy": 0.05714285714285714,
+        "n": 175
+       }
+      },
+      "operations": {
+       "write": {
+        "oracle_positions": 128,
+        "necessary_recall": 1.0,
+        "operand_agreement": 1.0,
+        "unnecessary_rate": 0.061197916666666664
+       },
+       "erase": {
+        "oracle_positions": 0,
+        "necessary_recall": null,
+        "operand_agreement": null,
+        "unnecessary_rate": 0.0078125
+       },
+       "read": {
+        "oracle_positions": 175,
+        "necessary_recall": 1.0,
+        "operand_agreement": 0.9771428571428571,
+        "unnecessary_rate": 0.029296875
+       }
+      },
+      "exact_read_rate": 0.0
+     }
+    },
+    "ablations": {
+     "memory": {
+      "assoc4": {
+       "accuracy": 0.10344827586206896,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.10344827586206896,
+         "n": 174
+        }
+       }
+      },
+      "register": {
+       "accuracy": 0.09375,
+       "kinds": {
+        "register": {
+         "accuracy": 0.09375,
+         "n": 192
+        }
+       }
+      },
+      "retain16": {
+       "accuracy": 0.015625,
+       "kinds": {
+        "register": {
+         "accuracy": 0.015625,
+         "n": 64
+        }
+       }
+      },
+      "register_lookup": {
+       "accuracy": 0.03125,
+       "kinds": {
+        "register_lookup": {
+         "accuracy": 0.03125,
+         "n": 192
+        }
+       }
+      },
+      "delayed": {
+       "accuracy": 0.1171875,
+       "kinds": {
+        "delayed": {
+         "accuracy": 0.1171875,
+         "n": 128
+        }
+       }
+      },
+      "memory_mixed": {
+       "accuracy": 0.2569444444444444,
+       "kinds": {
+        "local": {
+         "accuracy": 0.5348837209302325,
+         "n": 129
+        },
+        "lookup1": {
+         "accuracy": 0.052083333333333336,
+         "n": 96
+        },
+        "register": {
+         "accuracy": 0.046875,
+         "n": 64
+        },
+        "assoc": {
+         "accuracy": 0.12307692307692308,
+         "n": 65
+        },
+        "overwritten": {
+         "accuracy": 0.04878048780487805,
+         "n": 41
+        },
+        "erased": {
+         "accuracy": 0.6486486486486487,
+         "n": 37
+        }
+       }
+      },
+      "overwrite": {
+       "accuracy": 0.10344827586206896,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.14864864864864866,
+         "n": 74
+        },
+        "overwritten": {
+         "accuracy": 0.056338028169014086,
+         "n": 71
+        }
+       }
+      },
+      "local": {
+       "accuracy": 0.8649193548387096,
+       "kinds": {
+        "local": {
+         "accuracy": 0.8649193548387096,
+         "n": 992
+        }
+       }
+      },
+      "lookup": {
+       "accuracy": 0.5747549019607843,
+       "kinds": {
+        "local": {
+         "accuracy": 0.800705467372134,
+         "n": 567
+        },
+        "lookup1": {
+         "accuracy": 0.060240963855421686,
+         "n": 249
+        }
+       }
+      }
+     },
+     "resident": {
+      "assoc4": {
+       "accuracy": 0.10344827586206896,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.10344827586206896,
+         "n": 174
+        }
+       }
+      },
+      "register": {
+       "accuracy": 0.09895833333333333,
+       "kinds": {
+        "register": {
+         "accuracy": 0.09895833333333333,
+         "n": 192
+        }
+       }
+      },
+      "retain16": {
+       "accuracy": 0.015625,
+       "kinds": {
+        "register": {
+         "accuracy": 0.015625,
+         "n": 64
+        }
+       }
+      },
+      "register_lookup": {
+       "accuracy": 0.03125,
+       "kinds": {
+        "register_lookup": {
+         "accuracy": 0.03125,
+         "n": 192
+        }
+       }
+      },
+      "delayed": {
+       "accuracy": 0.1171875,
+       "kinds": {
+        "delayed": {
+         "accuracy": 0.1171875,
+         "n": 128
+        }
+       }
+      },
+      "memory_mixed": {
+       "accuracy": 0.2569444444444444,
+       "kinds": {
+        "local": {
+         "accuracy": 0.5348837209302325,
+         "n": 129
+        },
+        "lookup1": {
+         "accuracy": 0.052083333333333336,
+         "n": 96
+        },
+        "register": {
+         "accuracy": 0.046875,
+         "n": 64
+        },
+        "assoc": {
+         "accuracy": 0.12307692307692308,
+         "n": 65
+        },
+        "overwritten": {
+         "accuracy": 0.04878048780487805,
+         "n": 41
+        },
+        "erased": {
+         "accuracy": 0.6486486486486487,
+         "n": 37
+        }
+       }
+      },
+      "overwrite": {
+       "accuracy": 0.1103448275862069,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.14864864864864866,
+         "n": 74
+        },
+        "overwritten": {
+         "accuracy": 0.07042253521126761,
+         "n": 71
+        }
+       }
+      },
+      "local": {
+       "accuracy": 0.8649193548387096,
+       "kinds": {
+        "local": {
+         "accuracy": 0.8649193548387096,
+         "n": 992
+        }
+       }
+      },
+      "lookup": {
+       "accuracy": 0.5747549019607843,
+       "kinds": {
+        "local": {
+         "accuracy": 0.800705467372134,
+         "n": 567
+        },
+        "lookup1": {
+         "accuracy": 0.060240963855421686,
+         "n": 249
+        }
+       }
+      }
+     },
+     "ersa": {
+      "assoc4": {
+       "accuracy": 0.040229885057471264,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.040229885057471264,
+         "n": 174
+        }
+       }
+      },
+      "register": {
+       "accuracy": 0.052083333333333336,
+       "kinds": {
+        "register": {
+         "accuracy": 0.052083333333333336,
+         "n": 192
+        }
+       }
+      },
+      "retain16": {
+       "accuracy": 0.03125,
+       "kinds": {
+        "register": {
+         "accuracy": 0.03125,
+         "n": 64
+        }
+       }
+      },
+      "register_lookup": {
+       "accuracy": 0.052083333333333336,
+       "kinds": {
+        "register_lookup": {
+         "accuracy": 0.052083333333333336,
+         "n": 192
+        }
+       }
+      },
+      "delayed": {
+       "accuracy": 0.03125,
+       "kinds": {
+        "delayed": {
+         "accuracy": 0.03125,
+         "n": 128
+        }
+       }
+      },
+      "memory_mixed": {
+       "accuracy": 0.04398148148148148,
+       "kinds": {
+        "local": {
+         "accuracy": 0.03875968992248062,
+         "n": 129
+        },
+        "lookup1": {
+         "accuracy": 0.041666666666666664,
+         "n": 96
+        },
+        "register": {
+         "accuracy": 0.015625,
+         "n": 64
+        },
+        "assoc": {
+         "accuracy": 0.03076923076923077,
+         "n": 65
+        },
+        "overwritten": {
+         "accuracy": 0.024390243902439025,
+         "n": 41
+        },
+        "erased": {
+         "accuracy": 0.16216216216216217,
+         "n": 37
+        }
+       }
+      },
+      "overwrite": {
+       "accuracy": 0.04827586206896552,
+       "kinds": {
+        "assoc": {
+         "accuracy": 0.08108108108108109,
+         "n": 74
+        },
+        "overwritten": {
+         "accuracy": 0.014084507042253521,
+         "n": 71
+        }
+       }
+      },
+      "local": {
+       "accuracy": 0.08568548387096774,
+       "kinds": {
+        "local": {
+         "accuracy": 0.08568548387096774,
+         "n": 992
+        }
+       }
+      },
+      "lookup": {
+       "accuracy": 0.056372549019607844,
+       "kinds": {
+        "local": {
+         "accuracy": 0.07231040564373897,
+         "n": 567
+        },
+        "lookup1": {
+         "accuracy": 0.020080321285140562,
+         "n": 249
+        }
+       }
+      }
+     }
+    }
+   },
+   "seconds": 1825.8,
+   "commit": "3c8af75a91fa001226afbfcfb565d83f2ac7c3f5"
   }
  ],
  "study": "memory",
