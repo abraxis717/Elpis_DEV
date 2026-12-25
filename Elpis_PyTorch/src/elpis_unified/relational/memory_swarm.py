@@ -94,7 +94,7 @@ class MemorySwarmRuntime(RelationalSwarmRuntime):
     def _commit(self, drone, ticket, byte):
         s = drone.session
         if self.tower.relational.config.memory.policy == 'override' or not s.can_commit(ticket, byte):
-            s.commit(ticket, torch.tensor([[byte]], dtype=torch.long))
+            s.commit(ticket, torch.tensor([[byte]], dtype=torch.long, device='cpu'))   # byte packets are host data
             drone.committed += 1
             return
         yield from super()._commit(drone, ticket, byte)

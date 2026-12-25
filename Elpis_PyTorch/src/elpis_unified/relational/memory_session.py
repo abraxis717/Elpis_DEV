@@ -52,10 +52,10 @@ class OrientationProposal:
     delta: torch.Tensor
 
 
-def exact_keys(config, window: list) -> torch.Tensor:
+def exact_keys(config, window: list, device=None) -> torch.Tensor:
     """``mf.key_table`` of the newest byte under exact addressing, written directly (one-hot cells of the bytes
     at t, t-1, t-2 that exist, then the two constant cells); inference only, equal to the table bit for bit."""
-    keys = torch.zeros(len(mf.OFFSETS) + 2, config.width())
+    keys = torch.zeros(len(mf.OFFSETS) + 2, config.width(), device=device)
     for source, back in enumerate(mf.OFFSETS):
         if len(window) > back:
             keys[source, config.constants + window[-1 - back] % config.addresses] = 1
@@ -181,9 +181,9 @@ class MemoryControl:
     def _keys(self, config, window: list, staging: _Staging, h: torch.Tensor) -> torch.Tensor:
         """``[5, E]``: the key each source gives at this position, from the bounded history."""
         if config.addressing == 'exact':
-            return exact_keys(config, window)
+            return exact_keys(config, window, h.device)
         tower = self.model
-        x = torch.tensor([window], dtype=torch.long)
+        x = torch.tensor([window], dtype=torch.long, device=h.device)
         emb = tower.core.backbone.embed(x)
         history = [torch.stack(t[-len(window):], 1) for t in staging.traces] \
             if config.temporal == 'multiscale' else None
@@ -255,10 +255,10 @@ class MemoryControl:
         if write and value is not None and bool(write_key.any()):
             cells, _ = yield from self._operate(config, cells, 'overwrite', staging, position,
                                                 write_key.expand(HEADS, e), value.reshape(HEADS, VALUE),
-                                                torch.ones(HEADS))
+                                                torch.ones(HEADS, device=cells.device))
         elif erase and bool(write_key.any()):
             cells, _ = yield from self._operate(config, cells, 'erase', staging, position,
-                                                write_key.expand(HEADS, e), None, torch.ones(HEADS))
+                                                write_key.expand(HEADS, e), None, torch.ones(HEADS, device=cells.device))
         estimate = embed.new_zeros(1, 128)
         if wanted and bool(read_key.any()) and config.read_access:
             cells, read = yield from self._operate(config, cells, 'read', staging, position,

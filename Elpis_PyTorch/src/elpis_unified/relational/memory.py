@@ -175,7 +175,7 @@ def validate(op: MemoryOp, config: MemoryConfig, current: MemoryRevisions, last_
         if not isinstance(key, torch.Tensor) or key.shape != (HEADS, config.width()) or key.dtype != torch.float32 \
                 or not bool(torch.isfinite(key).all()):
             return 'key'
-        participating = key[torch.tensor(op.heads)]
+        participating = key[torch.tensor(op.heads, device=key.device)]
         if config.addressing == 'exact':
             if not bool(((participating == 0) | (participating == 1)).all()) \
                     or not bool((participating.sum(-1) == 1).all()):
@@ -229,7 +229,7 @@ def finish(cells: torch.Tensor, op: MemoryOp, config: MemoryConfig, result: torc
     input tensor itself. Only the explicit slice of participating heads changes."""
     if op.kind == 'noop':
         return cells, None
-    mask = torch.tensor(op.heads)
+    mask = torch.tensor(op.heads, device=cells.device)
     if op.kind == 'read':
         return cells, result * mask[:, None]
     explicit = config.explicit()

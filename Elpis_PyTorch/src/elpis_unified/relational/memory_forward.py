@@ -94,9 +94,9 @@ def shift(t: torch.Tensor, k: int) -> torch.Tensor:
     return torch.cat((torch.zeros_like(t[:, :k]), t[:, :-k]), 1)
 
 
-def available(B: int, T: int, k: int, dtype) -> torch.Tensor:
+def available(B: int, T: int, k: int, dtype, device) -> torch.Tensor:
     """``[B, T]``: whether position ``t - k`` exists."""
-    return (torch.arange(T) >= k).to(dtype).expand(B, T)
+    return (torch.arange(T, device=device) >= k).to(dtype).expand(B, T)
 
 
 def traces(emb: torch.Tensor, decays: tuple) -> list:
@@ -121,9 +121,9 @@ def key_table(config: MemoryConfig, controller, x: torch.Tensor, emb: torch.Tens
     if config.addressing == 'exact':
         for k in OFFSETS:
             column = config.constants + shift(x, k).remainder(config.addresses)
-            keys.append(F.one_hot(column, E).to(emb.dtype) * available(B, T, k, emb.dtype)[..., None])
+            keys.append(F.one_hot(column, E).to(emb.dtype) * available(B, T, k, emb.dtype, emb.device)[..., None])
         for i in range(2):
-            keys.append(F.one_hot(torch.full((B, T), i), E).to(emb.dtype))
+            keys.append(F.one_hot(torch.full((B, T), i, device=emb.device), E).to(emb.dtype))
     else:
         if history is None and config.temporal == 'multiscale':
             history = traces(emb, config.traces)
@@ -141,7 +141,7 @@ def key_table(config: MemoryConfig, controller, x: torch.Tensor, emb: torch.Tens
                 if h is None:
                     raise ValueError('orientation-composed addresses need the orientation before the operand')
                 parts = [operand, shift(h, k + 1)]
-            keys.append(controller.dense_key(parts) * available(B, T, k, emb.dtype)[..., None])
+            keys.append(controller.dense_key(parts) * available(B, T, k, emb.dtype, emb.device)[..., None])
         constant = controller.constant()
         keys += [constant[i].expand(B, T, E) for i in range(2)]
     return torch.stack(keys, 2)
@@ -155,7 +155,7 @@ def value_table(tower, config: MemoryConfig, x: torch.Tensor, emb: torch.Tensor,
     if not config.value_retrieval:
         has = torch.zeros_like(has)
     values = torch.stack((emb, shift(emb, 1), value), 2) * config.value_gain
-    present = torch.stack((available(B, T, 0, emb.dtype), available(B, T, 1, emb.dtype), has), 2)
+    present = torch.stack((available(B, T, 0, emb.dtype, emb.device), available(B, T, 1, emb.dtype, emb.device), has), 2)
     return values * present[..., None], present
 
 
@@ -173,7 +173,7 @@ def retrieved_value(tower, h: torch.Tensor, pages: tuple, ablate, generator, gol
     u = h + sub.emit('orient.query', h=h) if cfg.enabled('orient.query') and 'relation:orient.query' not in ablate \
         else h
     if 'query_noise' in ablate:
-        noise = torch.randn(u.shape, generator=generator, dtype=u.dtype)
+        noise = torch.randn(u.shape, generator=generator, dtype=u.dtype, device='cpu').to(u.device)
         u = u + 0.5 * u.norm(dim=-1, keepdim=True) / u.shape[-1] ** 0.5 * noise
     s = ops.scores(tower, u, keys, mask)
     has = torch.isfinite(s).any(-1)
@@ -209,8 +209,8 @@ def proposals(config: MemoryConfig, controller, out: dict, mode: str, generator,
         return Proposals(g('write_gate'), g('erase_gate'), g('read_gate'), g('copy'), c('write_key'),
                          c('read_key'), c('write_value'), retain, protect, out)
     B, T = shape
-    dtype = out['copy'].dtype
-    zero, one = torch.zeros(B, T, dtype=dtype), torch.ones(B, T, dtype=dtype)
+    dtype, device = out['copy'].dtype, out['copy'].device
+    zero, one = torch.zeros(B, T, dtype=dtype, device=device), torch.ones(B, T, dtype=dtype, device=device)
     onehot = lambda index, n: F.one_hot(index, n).to(dtype)                        # noqa: E731
     if source == 'oracle':
         a = annotations
@@ -219,15 +219,15 @@ def proposals(config: MemoryConfig, controller, out: dict, mode: str, generator,
                          onehot(a['read_key'], len(KEY_SOURCES)), onehot(a['value'], len(VALUE_SOURCES)),
                          None, protect, out)
     if source == 'fixed':
-        back2 = torch.full((B, T), KEY_SOURCES.index('back2'))
-        prev = torch.full((B, T), KEY_SOURCES.index('prev'))
-        cur = torch.full((B, T), VALUE_SOURCES.index('cur'))
+        back2 = torch.full((B, T), KEY_SOURCES.index('back2'), device=device)
+        prev = torch.full((B, T), KEY_SOURCES.index('prev'), device=device)
+        cur = torch.full((B, T), VALUE_SOURCES.index('cur'), device=device)
         return Proposals(one, zero, one, g('copy'), onehot(back2, len(KEY_SOURCES)),
                          onehot(prev, len(KEY_SOURCES)), onehot(cur, len(VALUE_SOURCES)), None, protect, out)
     if rates is None:
         raise ValueError('random operations need their rates')
-    draw = lambda p: (torch.rand(B, T, generator=generator) < p).to(dtype)          # noqa: E731
-    pick = lambda n: onehot(torch.randint(0, n, (B, T), generator=generator), n)      # noqa: E731
+    draw = lambda p: (torch.rand(B, T, generator=generator, device='cpu') < p).to(dtype).to(device)   # noqa: E731
+    pick = lambda n: onehot(torch.randint(0, n, (B, T), generator=generator, device='cpu').to(device), n)  # noqa
     return Proposals(draw(rates[0]), draw(rates[1]), draw(rates[2]), g('copy'), pick(len(KEY_SOURCES)),
                      pick(len(KEY_SOURCES)), pick(len(VALUE_SOURCES)), None, protect, out)
 
@@ -448,8 +448,8 @@ def _value_row(config: MemoryConfig, x: torch.Tensor, emb: torch.Tensor, retriev
     B = len(x)
     previous = emb[:, t - 1:t] if t else torch.zeros_like(emb[:, :1])
     values = torch.stack((emb[:, t:t + 1], previous, value), 2) * config.value_gain
-    present = torch.stack((torch.ones(B, 1, dtype=emb.dtype),
-                           torch.full((B, 1), float(t > 0), dtype=emb.dtype), has), 2)
+    present = torch.stack((torch.ones(B, 1, dtype=emb.dtype, device=emb.device),
+                           torch.full((B, 1), float(t > 0), dtype=emb.dtype, device=emb.device), has), 2)
     return values * present[..., None], present
 
 
@@ -515,7 +515,7 @@ def _merged_replay(config: MemoryConfig, signals: tuple, chosen: dict, protect: 
     the explicit operation on the full columns): reads ``[B, T, 4, 32]``, to rounding equal to the loop."""
     query, key, value, retain, erase, write, _ = signals
     B, T = chosen['write'].shape
-    shield = torch.zeros(B, T, HEADS)                    # protect of position t-1 decides byte step t
+    shield = torch.zeros(B, T, HEADS, device=chosen['write'].device)  # protect of position t-1 decides byte step t
     if config.policy == 'override' and protect is not None:
         shield[:, 1:] = protect[:, :-1]
     r = retain + shield * (1 - retain)

@@ -84,9 +84,11 @@ def rounded(xs):
 def mechanical_gates(evidence: Path, runs: dict) -> list:
     contracts = load(evidence / 'q14_memory_contracts.json')
     events = load(evidence / 'q14_events.json')
+    device = load(evidence / 'q14_device.json')
     out = []
     for label, receipt in (('memory operator contracts (q14_memory_contracts)', contracts),
-                           ('event semantics (q14_events)', events)):
+                           ('event semantics (q14_events)', events),
+                           ('device placement, protected columns, batching on CPU (q14_device)', device)):
         ok = None if receipt is None else receipt['checks_failed'] == 0
         out.append(gate(label, ok, checks=None if receipt is None else
                         f"{receipt['checks_passed']}/{receipt['checks_total']}"))
@@ -627,17 +629,22 @@ def failure_localization(evidence: Path) -> dict | None:
     return out if out['findings'] else None
 
 
-def device_readiness() -> dict:
+def device_readiness(evidence: Path) -> dict:
     import shutil
 
     import torch
+    receipt = load(evidence / 'q14_device.json')
+    checks = None if receipt is None else {
+        'passed': receipt.get('checks_passed'), 'total': receipt.get('checks_total'),
+        'blocked': [b['gate'] for b in receipt.get('blocked', [])]}
     return {'schema': 'elpis-r14-device-readiness/1', 'torch': torch.__version__,
             'cuda_available': torch.cuda.is_available(), 'nvidia_smi': shutil.which('nvidia-smi'),
             'status': 'BLOCKED' if not torch.cuda.is_available() else 'NOT RUN',
             'target': 'NVIDIA RTX PRO 4000 Blackwell (24 GB)',
-            'entry_point': 'on the target: python -B qualification/suites/q14_memory_contracts.py and '
-                           'python -B tools/r14_profile.py (CUDA paths are not implemented in the profiler: a device '
-                           'argument must be added before any GPU claim)',
+            'entry_point': 'on the target: python -B qualification/suites/q14_device.py (placement, forward, serving '
+                           'and swarm parity, controller decisions, protected columns, batched operator calls and '
+                           'operator latency against the CPU reference; accelerator training is not covered)',
+            'cpu_receipt': 'q14_device.json', 'cpu_checks': checks,
             'not_claimed': ['CUDA execution', 'CUDA numerical parity', 'GPU latency or throughput']}
 
 
@@ -1135,7 +1142,7 @@ def main(argv=None) -> int:
              'operand_selection.json': selection, 'retrieval_generalization.json': generalization,
              'ordered_identity_qualification.json': ordered,
              'failure_localization.json': failure_localization(evidence),
-             'device_readiness.json': device_readiness(),
+             'device_readiness.json': device_readiness(evidence),
              'integrated_relational_training.json': integrated_training(evidence, integrated),
              'causal_utilization.json': causal_utilization(evidence, integrated),
              'quality_compute_pareto.json': pareto(integrated, evidence),
