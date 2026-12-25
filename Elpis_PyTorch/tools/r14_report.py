@@ -625,8 +625,15 @@ def device_readiness() -> dict:
 # ------------------------------------------------------------------ R14J: integration, causality, compute
 INTEGRATED_ARMS = ('integ_r13_selected', 'integ_indirect', 'integ_explicit', 'integ_integrated', 'integ_fixed_ops',
                    'integ_random_ops', 'integ_oracle_ops', 'integ_no_access', 'integ_lookup_diagnostic',
-                   'integ_zero_cost', 'integ_priced_retrieval', 'integ_route_retrieval')
-CANDIDATES = ('integ_integrated', 'integ_priced_retrieval', 'integ_route_retrieval')   # in selection order
+                   'integ_zero_cost', 'integ_priced_retrieval', 'integ_route_retrieval', 'integ_r13_selected_lr',
+                   'integ_integrated_lr', 'integ_no_access_lr')
+CANDIDATES = ('integ_integrated', 'integ_integrated_lr', 'integ_priced_retrieval',     # in selection order
+              'integ_route_retrieval')
+
+
+def control_of(arm: str, control: str) -> str:
+    """The control trained at the arm's learning rate (the lr assay's arms end in ``_lr``)."""
+    return f'{control}_lr' if arm.endswith('_lr') else control
 SOFT_COMPOSITIONS = ('lookup', 'chain', 'assoc4', 'register_lookup', 'delayed', 'memory_mixed', 'register_chain')
 
 
@@ -674,7 +681,7 @@ def integrated_gates(runs: dict, arm: str) -> list:
                         drop=None if drop is None else round(drop, 4)))
     for entry in ('lookup', 'chain'):
         removed = values(runs, arm, ablated('resident', entry))
-        control = values(runs, 'integ_no_access', held(entry))
+        control = values(runs, control_of(arm, 'integ_no_access'), held(entry))
         gap = None if removed is None or control is None else abs(mean(removed) - mean(control))
         intact = values(runs, arm, held(entry))
         out.append(gate(f'{arm}: resident removal within 0.10 of the no-access arm on {entry}',
@@ -716,6 +723,7 @@ def integrated_training(evidence: Path, runs: dict) -> dict | None:
     from elpis_unified.relational import fixtures14
     candidates = [r for name in ('integrated_calibration', 'integrated_steps')
                   for r in (load(evidence / 'runs' / f'{name}.json') or {'runs': []})['runs'] if not r.get('error')]
+    candidates += [r for r in (load(evidence / 'runs' / 'lr_probe.json') or {'runs': []})['runs'] if not r.get('error')]
     report = load(evidence / 'runs' / 'integrated.json')
     arms = {a: table(runs, a, list(fixtures14.INTEGRATED_EVALUATION)) for a in INTEGRATED_ARMS}
     return {'schema': 'elpis-r14-integrated-relational-training/1', 'mix': list(fixtures14.INTEGRATED_MIX),
@@ -901,14 +909,15 @@ def compare_with_r13(runs: dict, arm: str) -> dict:
     for kind, (entry, name) in kinds.items():
         recorded = [r['held_out_pooled'][kind]['accuracy'] for r in r13 if kind in r['held_out_pooled']]
         successor = kind_values(runs, arm, entry, name)
-        same_suite = kind_values(runs, 'integ_r13_selected', entry, name)
+        same_suite = kind_values(runs, control_of(arm, 'integ_r13_selected'), entry, name)
         rows[kind] = {'r13_selected_recorded': None if not recorded else round(mean(recorded), 4),
                       'r13_selected_same_suite': None if same_suite is None else round(mean(same_suite), 4),
                       'successor': None if successor is None else round(mean(successor), 4)}
     conserved = all(v['successor'] is not None and v['r13_selected_recorded'] is not None and
                     v['successor'] >= v['r13_selected_recorded'] - 0.02 for v in rows.values())
     gains = [e for e in ('assoc4', 'register', 'memory_mixed', 'register_lookup', 'delayed', 'chain')
-             if mean(values(runs, arm, held(e))) > mean(values(runs, 'integ_r13_selected', held(e))) + 0.02]
+             if mean(values(runs, arm, held(e))) >
+             mean(values(runs, control_of(arm, 'integ_r13_selected'), held(e))) + 0.02]
     soft = [mean(values(runs, arm, held(e, 'soft_accuracy'))) - mean(values(runs, arm, held(e)))
             for e in SOFT_COMPOSITIONS]
     budget = runs[(arm, SEEDS[0])]['parameters']['trainable'] <= 275203
@@ -1082,9 +1091,11 @@ def main(argv=None) -> int:
                  **study(evidence, 'selection'), **study(evidence, 'commitment'),
                  **study(evidence, 'hop2_calibration'), **study(evidence, 'integrated_calibration'),
                  **study(evidence, 'integrated_steps'), **study(evidence, 'retrieval_probe'),
-                 **study(evidence, 'retrieval_paths')}
+                 **study(evidence, 'retrieval_paths'), **study(evidence, 'lr_probe'),
+                 **study(evidence, 'integrated_lr')}
     capacity = load(evidence / 'memory_capacity.json')
     integrated = {**study(evidence, 'integrated'), **study(evidence, 'retrieval_paths'),
+                  **study(evidence, 'integrated_lr'),
                   **{k: v for k, v in followup.items() if k[0].startswith('integ_')}}
     semantics, evolution = internal_events(evidence, memory)
     addressing, budget = temporal(temporal_runs)
