@@ -98,6 +98,10 @@ class TowerConfig:
         if out["relational"] is not None:
             out["relational"]["sparse"] = list(out["relational"]["sparse"])
             out["relational"]["relationships"] = list(out["relational"]["relationships"])
+            if out["relational"].get("memory") is None:  # R13 configurations serialize unchanged
+                out["relational"].pop("memory", None)
+            else:
+                out["relational"]["memory"]["traces"] = list(out["relational"]["memory"]["traces"])
             extension = out["relational"].pop("extension")
             if extension is not None:                    # R12 configurations serialize unchanged
                 extension["relationships"] = list(extension["relationships"])

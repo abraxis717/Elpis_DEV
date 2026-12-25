@@ -74,12 +74,13 @@ class Kernels:
         return RowExact() if self.exact and rows > 1 else contextlib.nullcontext()
 
     def traceable(self) -> bool:
-        return len(self.tower.core.backbone.blocks) == 1
+        return len(self.tower.core.backbone.blocks) == 1 and not self.tower.memory_partitions_bytes()
 
     def traced(self, rows: int):
         """``(block(z, cells, tails), decide(h))`` for ``rows`` and the current generation, or None."""
         if self.graph == 'eager' or not self.traceable():
-            need(self.graph not in ('traced', 'compiled'), 'the graphs cover single-block backbones')
+            need(self.graph not in ('traced', 'compiled'),
+                 'the graphs cover the canonical single-block byte step')
             return None
         generation = self.tower.authority.generation
         if self._traced is None or self._traced[0] != generation:

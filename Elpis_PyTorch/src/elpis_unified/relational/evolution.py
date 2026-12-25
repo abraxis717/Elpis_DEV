@@ -187,6 +187,8 @@ def run(tower, ep, *, routes: forward.Routes = forward.Routes(), decisions: str 
             code = torch.zeros_like(code)
         if 'harp_permute' in ablate:
             code = code.roll(1, 0)
+        if 'resident' in ablate:
+            code, index = torch.zeros_like(code), torch.full_like(index, -1)
         return code, index
 
     def perturbed(u):

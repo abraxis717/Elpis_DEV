@@ -21,6 +21,8 @@ Interventions (``ablate``) change one faculty or relationship and nothing else:
     temporal(_permute)    publication removed / permuted
     register              nothing recalled
     relation:<name>       one relationship disabled
+    resident              every resident read returns no page: zero code and index -1 (R14)
+    memory                explicit memory reads return zero (R14, ``memory_forward``)
 """
 from __future__ import annotations
 
@@ -34,7 +36,7 @@ from . import faculties as ops
 DECISIONS = ('soft', 'hard', 'st', 'sample')
 INTERVENTIONS = ('ersa', 'ersa_recurrence', 'harp', 'harp_permute', 'evidence_substitution', 'query_noise', 'apra',
                  'apra_permute', 'apra_all', 'geometry', 'geometry_permute', 'temporal', 'temporal_permute',
-                 'register')
+                 'register', 'resident', 'memory')
 
 
 @dataclasses.dataclass(frozen=True)
@@ -97,8 +99,10 @@ def _bernoulli(p: torch.Tensor, generator) -> torch.Tensor:
 
 
 def run(tower, ep, *, routes: Routes = Routes(), decisions: str = 'soft', oracle_pages: bool = False,
-        ablate=frozenset(), generator: torch.Generator | None = None, gate_temperature: float = 1.0) -> Trace:
-    """Execute every plan of episode ``ep`` (see ``fixtures.Episode``) on ``tower``."""
+        ablate=frozenset(), generator: torch.Generator | None = None, gate_temperature: float = 1.0,
+        orientation: tuple | None = None) -> Trace:
+    """Execute every plan of episode ``ep`` (see ``fixtures.Episode``) on ``tower``. ``orientation`` is a
+    precomputed ``(h, geometry)`` (R14 memory policies); None computes it here."""
     if decisions not in DECISIONS:
         raise ValueError(f'decisions in {DECISIONS}')
     unknown = [a for a in ablate if a not in INTERVENTIONS and not a.startswith('relation:')]
@@ -130,6 +134,8 @@ def run(tower, ep, *, routes: Routes = Routes(), decisions: str = 'soft', oracle
             code = torch.zeros_like(code)
         if 'harp_permute' in ablate:
             code = code.roll(1, 0)
+        if 'resident' in ablate:
+            code, index = torch.zeros_like(code), torch.full_like(index, -1)
         return code, index
 
     def perturbed(u):
@@ -139,7 +145,9 @@ def run(tower, ep, *, routes: Routes = Routes(), decisions: str = 'soft', oracle
         return u
 
     # --------------------------------------------------------------- orientation
-    if cfg.enabled('observe.stimulate') and 'relation:observe.stimulate' not in ablate:
+    if orientation is not None:
+        h, geometry = orientation
+    elif cfg.enabled('observe.stimulate') and 'relation:observe.stimulate' not in ablate:
         if decisions not in ('soft', 'hard'):
             raise ValueError('stimulation is defined for soft and hard decisions')
         h, geometry = _stimulated(tower, ep, retrieve, perturbed, decisions, enabled)

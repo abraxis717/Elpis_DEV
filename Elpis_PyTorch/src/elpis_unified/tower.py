@@ -98,6 +98,10 @@ class UnifiedTower(OODAModel):
                 from .relational.extension import Extension
                 with seeded(config.seed, 'relational-r13'):
                     self.relational.extension = Extension(config.relational)
+            if config.relational.memory is not None:          # R14 controller, again its own stream
+                from .relational.memory_control import MemoryController
+                with seeded(config.seed, 'relational-r14'):
+                    self.relational.memory = MemoryController(config.relational.width, config.relational.memory)
         self.authority.capture()
 
     # ------------------------------------------------------------- placement
@@ -124,6 +128,15 @@ class UnifiedTower(OODAModel):
     def encode_bytes(self, x: torch.Tensor, state) -> torch.Tensor:
         """Orient: at most 64 new bytes per call, returns ``[B, T, 128]``."""
         m = self.core.backbone
+        memory = self.memory_policy()
+        if memory is not None and memory.policy != 'augment':   # R14: the byte step under the authority policy
+            need(x.ndim == 2 and 0 < x.shape[1] <= CHUNK and x.shape[0] == state.batch, 'byte geometry')
+            from .relational.memory import byte_step
+            h, cells, tails = byte_step(self, m.embed(x), state.cells[0], state.tails[0], memory,
+                                        getattr(state, 'protect', None))
+            state.cells, state.tails = [cells], [tails]
+            state.position += x.shape[1]
+            return self.expert('orient', h)
         if self.lexical is None or not self.lexical.enabled:
             z = m.encode(x, state)
             if self.lexical is not None:
@@ -145,10 +158,19 @@ class UnifiedTower(OODAModel):
 
     def encode_byte(self, x, state):
         """Traced T=1 specialization while it is exact; the tower orientation otherwise."""
-        if self.lexical is None and not self.modulated():
+        if self.lexical is None and not self.modulated() and not self.memory_partitions_bytes():
             return super().encode_byte(x, state)
         need(x.ndim == 2 and x.shape == (state.batch, 1), 'single-byte geometry')
         return self.encode(x, state)
+
+    def memory_policy(self):
+        """The R14 explicit-memory configuration, if any."""
+        return None if self.relational is None else self.relational.config.memory
+
+    def memory_partitions_bytes(self) -> bool:
+        """Whether byte steps differ from the canonical block (policies ``partition`` and ``override``)."""
+        memory = self.memory_policy()
+        return memory is not None and memory.policy != 'augment'
 
     # ------------------------------------------------------------- experts
     def expert(self, site: str, target: torch.Tensor, source: torch.Tensor | None = None) -> torch.Tensor:

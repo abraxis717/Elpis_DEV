@@ -11,6 +11,7 @@ from dataclasses import dataclass
 
 from .contracts import RELATIONSHIPS
 from .extension import ExtensionConfig
+from .memory import MemoryConfig
 
 SUBSTRATES = ('dense', 'sparse', 'hybrid')
 EXPERT_FACULTIES = ('orient', 'observe', 'decide', 'act')       # geometry and temporal stay dense
@@ -37,10 +38,13 @@ class RelationalConfig:
     namespace: str = NAMESPACE           # 8-byte cue of the resident context
     relationships: tuple = tuple(n for n in RELATIONSHIPS if n != 'observe.stimulate')
     extension: ExtensionConfig | None = None          # R13 relationships; None is exactly R12
+    memory: MemoryConfig | None = None                # R14 explicit memory control; None is exactly R13
 
     def __post_init__(self):
         if isinstance(self.extension, dict):
             object.__setattr__(self, 'extension', ExtensionConfig(**self.extension))
+        if isinstance(self.memory, dict):
+            object.__setattr__(self, 'memory', MemoryConfig(**self.memory))
         object.__setattr__(self, 'sparse', tuple(self.sparse))
         object.__setattr__(self, 'relationships', tuple(self.relationships))
         if self.substrate not in SUBSTRATES:
@@ -58,6 +62,9 @@ class RelationalConfig:
         if self.extension is not None and 'observe.stimulate' in self.relationships \
                 and {'orient.lookup', 'decide.lookup'} & set(self.extension.relationships):
             raise ValueError('evidence stimulation is defined for the learned query, not operand lookups')
+        if self.memory is not None and (self.expert_faculties() or 'observe.stimulate' in self.relationships):
+            raise ValueError('explicit memory is computed by dense faculties and not combined with evidence '
+                             'stimulation')
 
     def expert_faculties(self) -> tuple:
         if self.substrate == 'sparse':

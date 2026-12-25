@@ -174,6 +174,7 @@ class RelationalSubstrate(nn.Module):
         self.faculties = nn.ModuleDict({name: FacultySubstrate(name, inputs, heads, config, name in sparse)
                                         for name, (inputs, heads) in faculty_layout(config).items()})
         self.extension = None               # R13 relationships, attached by the tower when configured
+        self.memory = None                  # R14 memory controller, attached by the tower when configured
 
     def emit_many(self, heads: tuple, **values) -> dict:
         """Run several heads of one faculty on tensors of any leading shape."""
@@ -222,4 +223,13 @@ class RelationalSubstrate(nn.Module):
                                 'output_heads': sum(p.numel() for p in self.extension.heads.parameters()),
                                 'interfaces': sum(p.numel() for p in self.extension.inputs.parameters()),
                                 'total': self.extension.parameter_count()}
+        if self.memory is not None:
+            out['memory'] = {'interfaces': sum(p.numel() for p in self.memory.window.parameters()),
+                             'relationship_embedding': self.memory.embedding.numel(),
+                             'output_heads': sum(p.numel() for p in self.memory.head.parameters()),
+                             'read_message': sum(p.numel() for p in self.memory.message.parameters()),
+                             'address': 0 if self.memory.address is None else
+                             sum(p.numel() for p in self.memory.address.parameters())
+                             + self.memory.constant_keys.numel(),
+                             'total': self.memory.parameter_count()}
         return out
