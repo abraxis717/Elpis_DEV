@@ -361,6 +361,14 @@
    },
    "probe": "both arms on seed 1 at 4000 steps; the evaluation seeds run at the integrated settings whatever the probe shows",
    "gates": "the R14J retrieval, composition, memory, commitment and economy gates unchanged; economy counts a retrieved-value write as a retrieval; either arm is eligible for selection only under the unchanged promotion rule"
+  },
+  {
+   "date": "2026-12-25",
+   "declared_before": "any integrated evaluation-seed run finished, and any lr 0.001 integrated run",
+   "study": "R14J integration learning rate (a separately declared assay)",
+   "observation": "the integration calibration varied publications and price only; lr 0.003 came from the memory calibration, selected on memory kinds. On the seed-1 memory calibrations lr 0.001 kept route hops on lookup (0.27-0.45 per position, one-hop 0.78-0.95) while lr 0.003 mostly lost them (0.003-0.20); the seed-1 integrated candidates at lr 0.003 take no hops",
+   "added_arms": "the selected integrated candidate at lr 0.001 (4000 and 6000 steps, seed 1); if one wins the predeclared seed-1 rule over all integrated candidates, integ_r13_selected, integ_integrated and integ_no_access also run at lr 0.001 on seeds 40001, 7, 123 (labels *_lr)",
+   "rules": "the predeclared arms stand and are reported; the gates and the promotion rule are unchanged"
   }
  ]
 }

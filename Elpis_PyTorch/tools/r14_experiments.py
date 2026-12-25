@@ -360,6 +360,30 @@ def retrieval_paths_studies(settings: dict) -> list:
             for seed in SEEDS]
 
 
+INTEGRATED_LR = 0.001                  # the other learning rate of the predeclared memory grid (amendment)
+
+
+def lr_probe_studies(settings: dict) -> list:
+    """R14J integration learning rate (amendment): the selected integrated candidate at lr 0.001, seed 1."""
+    out = []
+    for steps in (4000, 6000):
+        c = integrated_candidate(settings, settings['integrated_publications'], settings['integrated_memory_cost'],
+                                 steps)
+        name = f'integrate_lr{INTEGRATED_LR:g}_steps{steps}'
+        out.append(cfg(name, CALIBRATION_SEED, c['relational'], {**c['train'], 'lr': INTEGRATED_LR}, c['eval']))
+    return out
+
+
+def integrated_lr_studies(settings: dict) -> list:
+    """The evaluation seeds at lr 0.001, only if a lr 0.001 candidate wins the seed-1 rule."""
+    if settings.get('integrated_lr') != INTEGRATED_LR:
+        return []
+    arms = integrated_arms(settings, settings['integrated_steps'])
+    return [cfg(f'{label}_lr', seed, relational, {**train, 'lr': INTEGRATED_LR}, integrated_arm_eval(label))
+            for label, (relational, train) in arms.items()
+            if label in ('integ_r13_selected', 'integ_integrated', 'integ_no_access') for seed in SEEDS]
+
+
 def second_hop_config(label: str, seed: int) -> dict:
     """R14E: a successor of the R13 selected configuration (same mix, steps and hop cost as R13)."""
     from elpis_unified.relational import fixtures
@@ -700,7 +724,7 @@ def select_integrated(runs: list) -> dict:
     best = max(done, key=score)
     return {'integrated_publications': 'orient.publish' in best['config']['relational']['relationships'],
             'integrated_memory_cost': best['config']['train'].get('memory_cost', 0.01),
-            'integrated_steps': best['training']['spec']['steps']}
+            'integrated_steps': best['training']['spec']['steps'], 'integrated_lr': best['training']['spec']['lr']}
 
 
 def integrated_studies(settings) -> list:
@@ -714,13 +738,15 @@ DEPENDS = {'hop2': {'hop2_calibration': None}, 'integrated': {'integrated_steps'
            'integrated_steps': {'integrated_calibration': None},
            'integrated_calibration': {'memory': 'mem_exact', 'hop2': None, 'selection': None},
            'followup': {'integrated_steps': None}, 'retrieval_probe': {'integrated_calibration': None},
-           'retrieval_paths': {'integrated_steps': None}}
+           'retrieval_paths': {'integrated_steps': None}, 'lr_probe': {'integrated_calibration': None},
+           'integrated_lr': {'integrated_steps': None, 'lr_probe': None}}
 STUDIES = {'calibration': calibration_studies, 'integrated_calibration': integrated_calibration_studies,
            'integrated_steps': integrated_steps_studies,
            'integrated': integrated_studies, 'selection': selection_studies, 'stimulation': stimulation_studies, 'hop2_calibration': hop2_calibration_studies, 'hop2': hop2_studies, 'memory': memory_studies, 'credit': credit_studies,
            'temporal': temporal_studies, 'frozen': frozen_studies, 'commitment': commitment_studies,
            'followup': followup_studies, 'retrieval_probe': retrieval_probe_studies,
-           'retrieval_paths': retrieval_paths_studies}
+           'retrieval_paths': retrieval_paths_studies, 'lr_probe': lr_probe_studies,
+           'integrated_lr': integrated_lr_studies}
 
 
 def launch(config: dict, cache: Path) -> dict:
@@ -772,7 +798,7 @@ def main(argv=None) -> int:
     def settings_for(name) -> dict:
         settings = {}
         integration = name in ('integrated_calibration', 'integrated_steps', 'integrated', 'followup',
-                               'retrieval_probe', 'retrieval_paths')
+                               'retrieval_probe', 'retrieval_paths', 'lr_probe', 'integrated_lr')
         if integration or name in ('memory', 'credit', 'temporal', 'frozen'):
             settings.update(select(json.loads((out / 'calibration.json').read_text()))['settings'])
         if integration:
@@ -783,7 +809,11 @@ def main(argv=None) -> int:
             settings.update(qualified)
         if name == 'integrated_steps':
             settings.update(select_integrated(reports['integrated_calibration'][1]['runs']))
-        if name == 'retrieval_probe':
+        if name == 'integrated_lr':
+            settings.update(select_integrated(reports['integrated_calibration'][1]['runs']
+                                              + reports['integrated_steps'][1]['runs']
+                                              + reports['lr_probe'][1]['runs']))
+        if name in ('retrieval_probe', 'lr_probe'):
             settings.update(select_integrated(reports['integrated_calibration'][1]['runs']))
         if name in ('integrated', 'followup', 'retrieval_paths'):
             settings.update(select_integrated(reports['integrated_calibration'][1]['runs']
