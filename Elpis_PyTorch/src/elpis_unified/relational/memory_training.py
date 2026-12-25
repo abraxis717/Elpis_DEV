@@ -36,6 +36,7 @@ class MemorySpec(TrainSpec):
     credit_weight: float = 0.5
     memory_cost: float = 0.01                # price of one write, erase or read
     immediate_only: bool = False             # supervision only: no task gradient into operation decisions
+    price_value_retrieval: bool = False      # a write of a retrieved value costs a retrieval (``cost``), like a hop
     memory_explore: float = 0.2
     memory_explore_final: float = 0.02
     loads: tuple = ((0.0, (1,)), (0.2, (1, 2)), (0.4, (2, 3, 4)))     # (fraction of steps, store loads)
@@ -225,6 +226,9 @@ class MemoryTrainer(FrozenTrainer):
         operations = (props.write + props.erase + props.read).mean()
         if learned:
             loss = loss + spec.memory_cost * operations
+            if spec.price_value_retrieval:
+                retrievals = props.write * props.write_value[..., VALUE_SOURCES.index('retrieved')]
+                loss = loss + spec.cost * retrievals.mean()
         weight = self.supervision_weight(step)
         if weight and self.memory.controller != 'oracle':
             terms = supervision_loss(record, ep, spec, self.memory.controller)

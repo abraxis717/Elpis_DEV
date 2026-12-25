@@ -106,6 +106,8 @@ class TowerConfig:
                 out["relational"].pop("memory", None)
             else:
                 out["relational"]["memory"]["traces"] = list(out["relational"]["memory"]["traces"])
+                if out["relational"]["memory"].get("value_retrieval", True):
+                    out["relational"]["memory"].pop("value_retrieval", None)
             extension = out["relational"].pop("extension")
             if extension is not None:                    # R12 configurations serialize unchanged
                 extension["relationships"] = list(extension["relationships"])

@@ -152,6 +152,8 @@ def value_table(tower, config: MemoryConfig, x: torch.Tensor, emb: torch.Tensor,
     """``([B, T, 3, 128] gain-scaled values, [B, T, 3] availability)`` for the value sources."""
     B, T = x.shape
     value, has = retrieved
+    if not config.value_retrieval:
+        has = torch.zeros_like(has)
     values = torch.stack((emb, shift(emb, 1), value), 2) * config.value_gain
     present = torch.stack((available(B, T, 0, emb.dtype), available(B, T, 1, emb.dtype), has), 2)
     return values * present[..., None], present

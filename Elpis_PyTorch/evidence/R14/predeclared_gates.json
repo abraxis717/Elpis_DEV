@@ -349,6 +349,18 @@
    "declared_before": "any R14J integrated run",
    "study": "R14J computation economy",
    "added_arm": "integ_zero_cost: the integrated principal trained with zero hop and operation price, seeds 40001, 7, 123, in the follow-up study (the matched zero-cost control the assignment names)"
+  },
+  {
+   "date": "2026-12-25",
+   "declared_before": "any retrieval-path run and any R14J integrated evaluation-seed result",
+   "study": "R14J retrieval paths (a separately declared assay)",
+   "observation": "the memory controller may write a retrieved value and read it back, a second retrieval path that is neither priced nor counted as a hop. On held-out lookup episodes mem_exact (seeds 40001, 7, 123) uses it on 90-96% of positions and takes route hops on at most 1%; blocking the retrieved source lowers lookup accuracy from 0.77-0.84 to 0.43-0.52. The integrated seed-1 candidate (publications kept, price 0.05, 4000 steps) takes no hops on lookup queries and uses the path on 15% of them: one-hop 0.20, two-hop 0.01 (value_retrieval.json)",
+   "added_arms": {
+    "integ_priced_retrieval": "integrated principal, a write of a retrieved value also costs the hop price",
+    "integ_route_retrieval": "integrated principal with the retrieved value source unavailable: lookups can only go through route hops and APRA refinement"
+   },
+   "probe": "both arms on seed 1 at 4000 steps; the evaluation seeds run at the integrated settings whatever the probe shows",
+   "gates": "the R14J retrieval, composition, memory, commitment and economy gates unchanged; economy counts a retrieved-value write as a retrieval; either arm is eligible for selection only under the unchanged promotion rule"
   }
  ]
 }

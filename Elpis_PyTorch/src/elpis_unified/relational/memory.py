@@ -47,6 +47,7 @@ class MemoryConfig:
     value_gain: float = 32.0          # stored values are gain x the frozen byte embedding, one chunk per head
     temporal: str = 'present'         # how a dense address is composed
     traces: tuple = (0.5, 0.9)        # multiscale: decay of the two exponential embedding traces
+    value_retrieval: bool = True      # False: the retrieved value source is unavailable (its writes are blocked)
 
     def __post_init__(self):
         object.__setattr__(self, 'traces', tuple(float(t) for t in self.traces))

@@ -281,6 +281,8 @@ class MemoryControl:
             return embed[window[-1]] * config.value_gain
         if source == 1:
             return embed[window[-2]] * config.value_gain if len(window) > 1 else None
+        if not config.value_retrieval:
+            return None
         cfg = self.model.relational.config
         u = h[:, 0]
         if cfg.enabled('orient.query'):

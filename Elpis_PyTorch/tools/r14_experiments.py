@@ -340,6 +340,26 @@ def followup_studies(settings: dict) -> list:
     return out
 
 
+def retrieval_path_arms(settings: dict, steps: int) -> dict:
+    """R14J retrieval paths (amendment): the integrated principal with a write of a retrieved value priced like a
+    hop, and with the retrieved value source unavailable (lookups can only go through route hops)."""
+    relational, train = integrated_arms(settings, steps)['integ_integrated']
+    return {'integ_priced_retrieval': (relational, {**train, 'price_value_retrieval': True}),
+            'integ_route_retrieval': ({**relational, 'memory': {**relational['memory'],
+                                                                'value_retrieval': False}}, train)}
+
+
+def retrieval_probe_studies(settings: dict) -> list:
+    return [cfg(f'probe_{label[6:]}', CALIBRATION_SEED, relational, train, integrated_eval())
+            for label, (relational, train) in retrieval_path_arms(settings, 4000).items()]
+
+
+def retrieval_paths_studies(settings: dict) -> list:
+    return [cfg(label, seed, relational, train, integrated_eval())
+            for label, (relational, train) in retrieval_path_arms(settings, settings['integrated_steps']).items()
+            for seed in SEEDS]
+
+
 def second_hop_config(label: str, seed: int) -> dict:
     """R14E: a successor of the R13 selected configuration (same mix, steps and hop cost as R13)."""
     from elpis_unified.relational import fixtures
@@ -693,12 +713,14 @@ def integrated_studies(settings) -> list:
 DEPENDS = {'hop2': {'hop2_calibration': None}, 'integrated': {'integrated_steps': None},
            'integrated_steps': {'integrated_calibration': None},
            'integrated_calibration': {'memory': 'mem_exact', 'hop2': None, 'selection': None},
-           'followup': {'integrated_steps': None}}
+           'followup': {'integrated_steps': None}, 'retrieval_probe': {'integrated_calibration': None},
+           'retrieval_paths': {'integrated_steps': None}}
 STUDIES = {'calibration': calibration_studies, 'integrated_calibration': integrated_calibration_studies,
            'integrated_steps': integrated_steps_studies,
            'integrated': integrated_studies, 'selection': selection_studies, 'stimulation': stimulation_studies, 'hop2_calibration': hop2_calibration_studies, 'hop2': hop2_studies, 'memory': memory_studies, 'credit': credit_studies,
            'temporal': temporal_studies, 'frozen': frozen_studies, 'commitment': commitment_studies,
-           'followup': followup_studies}
+           'followup': followup_studies, 'retrieval_probe': retrieval_probe_studies,
+           'retrieval_paths': retrieval_paths_studies}
 
 
 def launch(config: dict, cache: Path) -> dict:
@@ -749,7 +771,8 @@ def main(argv=None) -> int:
 
     def settings_for(name) -> dict:
         settings = {}
-        integration = name in ('integrated_calibration', 'integrated_steps', 'integrated', 'followup')
+        integration = name in ('integrated_calibration', 'integrated_steps', 'integrated', 'followup',
+                               'retrieval_probe', 'retrieval_paths')
         if integration or name in ('memory', 'credit', 'temporal', 'frozen'):
             settings.update(select(json.loads((out / 'calibration.json').read_text()))['settings'])
         if integration:
@@ -760,7 +783,9 @@ def main(argv=None) -> int:
             settings.update(qualified)
         if name == 'integrated_steps':
             settings.update(select_integrated(reports['integrated_calibration'][1]['runs']))
-        if name in ('integrated', 'followup'):
+        if name == 'retrieval_probe':
+            settings.update(select_integrated(reports['integrated_calibration'][1]['runs']))
+        if name in ('integrated', 'followup', 'retrieval_paths'):
             settings.update(select_integrated(reports['integrated_calibration'][1]['runs']
                                               + reports['integrated_steps'][1]['runs']))
         if name == 'hop2':
