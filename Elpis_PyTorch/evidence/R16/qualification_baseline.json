@@ -1,0 +1,316 @@
+{
+ "blocked_gates": 36,
+ "checks_passed": 984,
+ "checks_total": 986,
+ "code_commit": "7bf02a6cd39649b3554ccb8eccd1cd9a496f1e08",
+ "command": "OMP_NUM_THREADS=1 python -B qualification/run_all.py --evidence <dir>",
+ "environment": {
+  "cpu_count": 4,
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "python": "3.11.18",
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1
+ },
+ "failed_checks": [
+  {
+   "check": "delay4/seed40001: a placement contributes >= 5% held-out improvement",
+   "detail": {
+    "best": "all",
+    "gain": 0.02864427853346268
+   },
+   "suite": "q6_experts"
+  },
+  {
+   "check": "delay4/seed7: a placement contributes >= 5% held-out improvement",
+   "detail": {
+    "best": "all",
+    "gain": 0.04410727463313125
+   },
+   "suite": "q6_experts"
+  }
+ ],
+ "failed_suites": [
+  "q6_experts"
+ ],
+ "note": "Suite times include contention with R16 training and probes on the same four cores; during q11_conservation the R16 training processes were suspended so its 4-thread study could finish.",
+ "phase": "before R16 changes",
+ "suites": [
+  {
+   "blocked": 6,
+   "checks_passed": 9,
+   "checks_total": 9,
+   "seconds": 65.0,
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "suite": "predecessor"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 4,
+   "checks_total": 4,
+   "seconds": 2.0,
+   "status": "PASS",
+   "suite": "q0_conservation"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 31,
+   "checks_total": 31,
+   "seconds": 9.6,
+   "status": "PASS",
+   "suite": "q1_dependency_closure"
+  },
+  {
+   "blocked": 1,
+   "checks_passed": 47,
+   "checks_total": 47,
+   "seconds": 5.1,
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "suite": "q2_ownership"
+  },
+  {
+   "blocked": 1,
+   "checks_passed": 50,
+   "checks_total": 50,
+   "seconds": 23.3,
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "suite": "q3_execution"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 35,
+   "checks_total": 35,
+   "seconds": 19.6,
+   "status": "PASS",
+   "suite": "q4_gradients"
+  },
+  {
+   "blocked": 1,
+   "checks_passed": 71,
+   "checks_total": 71,
+   "seconds": 20.6,
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "suite": "q5_geometry_temporal"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 38,
+   "checks_total": 40,
+   "seconds": 299.1,
+   "status": "FAIL",
+   "suite": "q6_experts"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 43,
+   "checks_total": 43,
+   "seconds": 1881.6,
+   "status": "PASS",
+   "suite": "q7_training"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 47,
+   "checks_total": 47,
+   "seconds": 44.7,
+   "status": "PASS",
+   "suite": "q8_performance"
+  },
+  {
+   "blocked": 4,
+   "checks_passed": 1,
+   "checks_total": 1,
+   "seconds": 2.5,
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "suite": "q10_device"
+  },
+  {
+   "blocked": 1,
+   "checks_passed": 97,
+   "checks_total": 97,
+   "seconds": 432.8,
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "suite": "q10_swarm"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 6,
+   "checks_total": 6,
+   "seconds": 3448.1,
+   "status": "PASS",
+   "suite": "q11_conservation"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 28,
+   "checks_total": 28,
+   "seconds": 285.6,
+   "status": "PASS",
+   "suite": "q11_context"
+  },
+  {
+   "blocked": 7,
+   "checks_passed": 3,
+   "checks_total": 3,
+   "seconds": 2.6,
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "suite": "q11_device"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 16,
+   "checks_total": 16,
+   "seconds": 4.8,
+   "status": "PASS",
+   "suite": "q11_experts"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 10,
+   "checks_total": 10,
+   "seconds": 10.7,
+   "status": "PASS",
+   "suite": "q11_kernels"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 14,
+   "checks_total": 14,
+   "seconds": 13.5,
+   "status": "PASS",
+   "suite": "q11_runtime"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 13,
+   "checks_total": 13,
+   "seconds": 80.7,
+   "status": "PASS",
+   "suite": "q11_scaling"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 9,
+   "checks_total": 9,
+   "seconds": 15.9,
+   "status": "PASS",
+   "suite": "q12_compact"
+  },
+  {
+   "blocked": 7,
+   "checks_passed": 2,
+   "checks_total": 2,
+   "seconds": 4.1,
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "suite": "q12_device"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 39,
+   "checks_total": 39,
+   "seconds": 16.2,
+   "status": "PASS",
+   "suite": "q12_interfaces"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 32,
+   "checks_total": 32,
+   "seconds": 4.1,
+   "status": "PASS",
+   "suite": "q12_routers"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 14,
+   "checks_total": 14,
+   "seconds": 13.7,
+   "status": "PASS",
+   "suite": "q12_swarm"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 23,
+   "checks_total": 23,
+   "seconds": 3.6,
+   "status": "PASS",
+   "suite": "q12_topology"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 17,
+   "checks_total": 17,
+   "seconds": 15.8,
+   "status": "PASS",
+   "suite": "q12_training"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 50,
+   "checks_total": 50,
+   "seconds": 2.3,
+   "status": "PASS",
+   "suite": "q13_evidence"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 53,
+   "checks_total": 53,
+   "seconds": 149.2,
+   "status": "PASS",
+   "suite": "q13_evolution"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 45,
+   "checks_total": 45,
+   "seconds": 74.8,
+   "status": "PASS",
+   "suite": "q13_extension"
+  },
+  {
+   "blocked": 8,
+   "checks_passed": 16,
+   "checks_total": 16,
+   "seconds": 8.5,
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "suite": "q14_device"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 19,
+   "checks_total": 19,
+   "seconds": 39.2,
+   "status": "PASS",
+   "suite": "q14_events"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 63,
+   "checks_total": 63,
+   "seconds": 22.0,
+   "status": "PASS",
+   "suite": "q14_memory_contracts"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 26,
+   "checks_total": 26,
+   "seconds": 17.9,
+   "status": "PASS",
+   "suite": "q15_control"
+  },
+  {
+   "blocked": 0,
+   "checks_passed": 13,
+   "checks_total": 13,
+   "seconds": 21.3,
+   "status": "PASS",
+   "suite": "q15_diagnosis"
+  }
+ ],
+ "summary_sha256": "7350fdcf0d4e2de331b4285bd4c4130565bff3933d5b1635932b05e133e0dab4",
+ "venv": "editable install of the base commit"
+}
