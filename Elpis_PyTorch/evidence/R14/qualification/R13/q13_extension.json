@@ -1,0 +1,311 @@
+{
+ "suite": "q13_extension",
+ "phase": "R13",
+ "result": "PASS",
+ "utc": "2026-12-26T01:09:01+00:00",
+ "seed": 40001,
+ "checks_total": 45,
+ "checks_passed": 45,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {
+  "extension_parameters": {
+   "embeddings": 320,
+   "output_heads": 13130,
+   "interfaces": 41600,
+   "total": 55050
+  },
+  "frozen_conservation": {
+   "counterfactual": true,
+   "retention": true,
+   "stimulation_both": true,
+   "internal": true,
+   "operand_lookup": true
+  },
+  "serving_vs_training_largest_difference": {
+   "operand lookups": 1.1920928955078125e-06,
+   "recall and retention": 1.4454126358032227e-06,
+   "stimulation": 7.247552275657654e-06,
+   "internal transitions": 1.0728836059570312e-06
+  },
+  "long_horizon_positions": 512
+ },
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "ce0853f1ccc830b6e19dba37c7dfc604acd78d9e",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "a configuration without an extension serializes as R12 did"
+  },
+  {
+   "ok": true,
+   "check": "the extended executor without an extension equals the R12 forward bit for bit (every R12 family, soft and hard, with interventions)",
+   "detail": {
+    "differing": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "extension parameters are additive: every R12 parameter is initialized identically",
+   "detail": {
+    "moved": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "an untrained extension (lookup and retention) is neutral in hard execution",
+   "detail": {
+    "largest": 0.0,
+    "limit": 0.0
+   }
+  },
+  {
+   "ok": true,
+   "check": "an untrained extension (stimulation and internal transitions) is neutral in hard execution",
+   "detail": {
+    "largest": 7.82310962677002e-07,
+    "limit": 1e-05
+   }
+  },
+  {
+   "ok": true,
+   "check": "the gold operand selects the gold page for every familiar identity",
+   "detail": {
+    "hit": 79,
+    "total": 79,
+    "minimum_margin": 0.00136
+   }
+  },
+  {
+   "ok": true,
+   "check": "the gold operand selects the gold page for every unseen identity",
+   "detail": {
+    "hit": 79,
+    "total": 79,
+    "minimum_margin": 0.00143
+   }
+  },
+  {
+   "ok": true,
+   "check": "the operand query cache is bounded and eviction changes no query",
+   "detail": {
+    "entries": 8
+   }
+  },
+  {
+   "ok": true,
+   "check": "lookups and retention, soft: changing bytes after position 14 changes nothing at or before it (no future information)"
+  },
+  {
+   "ok": true,
+   "check": "lookups and retention, hard: changing bytes after position 14 changes nothing at or before it (no future information)"
+  },
+  {
+   "ok": true,
+   "check": "stimulation and retention, soft: changing bytes after position 14 changes nothing at or before it (no future information)"
+  },
+  {
+   "ok": true,
+   "check": "stimulation and retention, hard: changing bytes after position 14 changes nothing at or before it (no future information)"
+  },
+  {
+   "ok": true,
+   "check": "evidence stimulation with operand lookups is rejected (training and serving would differ)"
+  },
+  {
+   "ok": true,
+   "check": "register-sourced lookups feed no retention",
+   "detail": {
+    "largest": 0.0
+   }
+  },
+  {
+   "ok": true,
+   "check": "counterfactual: finite training with every frozen parameter and buffer unchanged"
+  },
+  {
+   "ok": true,
+   "check": "retention: finite training with every frozen parameter and buffer unchanged"
+  },
+  {
+   "ok": true,
+   "check": "stimulation_both: finite training with every frozen parameter and buffer unchanged"
+  },
+  {
+   "ok": true,
+   "check": "internal: finite training with every frozen parameter and buffer unchanged"
+  },
+  {
+   "ok": true,
+   "check": "operand_lookup: finite training with every frozen parameter and buffer unchanged"
+  },
+  {
+   "ok": true,
+   "check": "retention: a resumed run equals the uninterrupted run bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "internal: a resumed run equals the uninterrupted run bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "counterfactual: a resumed run equals the uninterrupted run bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "operand lookups: serving equals the training arithmetic in hard execution",
+   "detail": {
+    "largest": 1.1920928955078125e-06,
+    "mismatched": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "operand lookups: the swarm (including a fork) equals each drone alone bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "recall and retention: serving equals the training arithmetic in hard execution",
+   "detail": {
+    "largest": 1.4454126358032227e-06,
+    "mismatched": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "recall and retention: the swarm (including a fork) equals each drone alone bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "stimulation: serving equals the training arithmetic in hard execution",
+   "detail": {
+    "largest": 7.247552275657654e-06,
+    "mismatched": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "stimulation: the swarm (including a fork) equals each drone alone bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "internal transitions: serving equals the training arithmetic in hard execution",
+   "detail": {
+    "largest": 1.0728836059570312e-06,
+    "mismatched": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "internal transitions: the swarm (including a fork) equals each drone alone bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "r12 with stimulation: traced kernels equal eager ones, and a batch equals each row alone",
+   "detail": {
+    "differing": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "lookups: traced kernels equal eager ones, and a batch equals each row alone",
+   "detail": {
+    "differing": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "stimulation and internal transitions: traced kernels equal eager ones, and a batch equals each row alone",
+   "detail": {
+    "differing": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "calibrated: traced kernels equal eager ones, and a batch equals each row alone",
+   "detail": {
+    "differing": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "a specialized session (traced kernels) equals the eager session bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "a permutation of the drones leaves every trajectory bit-identical"
+  },
+  {
+   "ok": true,
+   "check": "a subset of the drones leaves every trajectory bit-identical"
+  },
+  {
+   "ok": true,
+   "check": "512 positions with internal transitions: specialized equals eager bit for bit, state finite",
+   "detail": {
+    "transitions": 115
+   }
+  },
+  {
+   "ok": true,
+   "check": "random selection cannot serve"
+  },
+  {
+   "ok": true,
+   "check": "the fixture holds more than 64 pages under one cue",
+   "detail": {
+    "count": 216
+   }
+  },
+  {
+   "ok": true,
+   "check": "216 candidates are ranked exactly (brute-force argmax, 32 queries)",
+   "detail": {
+    "ties": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "the read fails closed above its limit"
+  },
+  {
+   "ok": true,
+   "check": "the incumbent read still fails closed above 64"
+  },
+  {
+   "ok": true,
+   "check": "the segmented carrier ranks every candidate exactly",
+   "detail": {
+    "count": 216
+   }
+  },
+  {
+   "ok": true,
+   "check": "the register and the retained operand keep a fixed size through 160 positions of publications and retentions",
+   "detail": {
+    "publications": 222,
+    "retentions": 205,
+    "sizes": [
+     [
+      256,
+      16
+     ]
+    ]
+   }
+  }
+ ]
+}

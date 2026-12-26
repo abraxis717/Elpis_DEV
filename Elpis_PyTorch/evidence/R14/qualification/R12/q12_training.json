@@ -1,0 +1,159 @@
+{
+ "suite": "q12_training",
+ "phase": "R12",
+ "result": "PASS",
+ "utc": "2026-12-26T01:06:30+00:00",
+ "seed": 40001,
+ "checks_total": 17,
+ "checks_passed": 17,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {
+  "frozen_parameters": 652972,
+  "trainable_parameters": 336201,
+  "gradient_by_faculty": {
+   "orient": 0.04152922162319966,
+   "observe": 0.047213441970020364,
+   "decide": 0.033350676625455884,
+   "act": 0.19249352644312676,
+   "geometry": 0.005886971853423524,
+   "temporal": 0.006310610817250785,
+   "state": 0.007000937199309509
+  }
+ },
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "ce0853f1ccc830b6e19dba37c7dfc604acd78d9e",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "the optimizer owns exactly the relational parameters"
+  },
+  {
+   "ok": true,
+   "check": "every faculty parameter is frozen"
+  },
+  {
+   "ok": true,
+   "check": "finite training losses"
+  },
+  {
+   "ok": true,
+   "check": "frozen parameters and buffers are unchanged after training",
+   "detail": {
+    "before": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "after": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+    "unchanged": true,
+    "frozen_parameters": 652972,
+    "trainable_parameters": 336201
+   }
+  },
+  {
+   "ok": true,
+   "check": "no frozen parameter receives a gradient"
+  },
+  {
+   "ok": true,
+   "check": "nonzero finite gradients attribute to the orient, observe, decide and act interfaces",
+   "detail": {
+    "faculty": {
+     "orient": 0.04152922162319966,
+     "observe": 0.047213441970020364,
+     "decide": 0.033350676625455884,
+     "act": 0.19249352644312676,
+     "geometry": 0.005886971853423524,
+     "temporal": 0.006310610817250785,
+     "state": 0.007000937199309509
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "retrieval, evidence, continuation, query and integration interfaces receive gradients",
+   "detail": {
+    "heads": {
+     "orient_route": 0.02198203312284048,
+     "orient_query": 0.011941420919129479,
+     "orient_guide": 0.016951277444778087,
+     "orient_publish": 3.779415478461101e-05,
+     "orient_publish_gate": 0.00012514218938858277,
+     "observe_evidence": 0.042266918283014605,
+     "observe_publish": 5.2065373490460365e-05,
+     "observe_publish_gate": 0.000289329789907288,
+     "decide_correct": 0.005935298370308209,
+     "decide_continue": 0.030833261933560178,
+     "decide_query": 0.00678702280273818,
+     "act_integrate": 0.1916183595537584,
+     "geometry_condition": 0.00587938395050304,
+     "temporal_condition": 0.006302404762700652,
+     "state_recall": 0.006925199446212181
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "temporal and geometry interfaces receive gradients",
+   "detail": {
+    "heads": {
+     "temporal_condition": 0.013203309524903626,
+     "geometry_condition": 0.008891109708397191
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "the loss 8 or more positions later reaches the publication decision at position 0",
+   "detail": {
+    "gradient": 0.0008032980840653181
+   }
+  },
+  {
+   "ok": true,
+   "check": "the last orientation depends differentiably on stimulation at earlier steps (recurrent gradient)",
+   "detail": {
+    "gradient": 48899.82421875
+   }
+  },
+  {
+   "ok": true,
+   "check": "deterministic initialization"
+  },
+  {
+   "ok": true,
+   "check": "deterministic training for one configuration"
+  },
+  {
+   "ok": true,
+   "check": "expected: a resumed run equals the uninterrupted run bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "reinforce: a resumed run equals the uninterrupted run bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "a checkpoint refuses a tower with different frozen faculties"
+  },
+  {
+   "ok": true,
+   "check": "closing the trainer freezes every parameter"
+  },
+  {
+   "ok": true,
+   "check": "serving evaluation runs on the sealed tower"
+  }
+ ]
+}
