@@ -70,7 +70,8 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
   back on 90-96% of positions while the route takes hops on at most 1%; blocking the retrieved source lowers lookup
   accuracy from 0.77-0.84 to 0.43-0.52 (`value_retrieval.json`). This is direct value copying, not refinement, and
   it can carry one hop only (two-hop 0.01).
-- **Controls:** with oracle operations every memory kind is exact (1.00), composed recall included, so the learned
+- **Controls:** with oracle operations associations, registers, erasure, composed and delayed recall are exact (1.00; mixed
+  trajectories 0.74, local 0.85), so the learned
   composed-recall failure is not a capacity or readout limit. Fixed (write and read every byte), random and
   no-access arms stay near chance on associations (at most 0.43, 0.16 and 0.19); learned exact control beats fixed by
   0.24 and random by 0.33 on mixed memory. Dense addressing is not better than exact on unseen keys (0.98, 0.84,
