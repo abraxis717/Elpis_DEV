@@ -31,6 +31,9 @@ MIX = ('lookup', 'local', 'chain', 'assoc', 'register', 'chase', 'lookup', 'regi
        'relation', 'delayed', 'held', 'temporal', 'chase', 'geometric', 'erase', 'join', 'retain', 'unresolved',
        'local', 'pair', 'chain', 'redirect')
 MEMORY_FAMILIES = ('assoc', 'overwrite', 'erase', 'retain')
+# single decisions first: operand choice, one-read evidence, next address, stop-or-continue, memory timing
+STAGE_MIX = ('lookup', 'local', 'chase', 'register', 'lookup', 'overwrite', 'chain', 'assoc', 'local', 'erase',
+             'lookup', 'retain')
 
 
 @dataclasses.dataclass(frozen=True)
@@ -49,9 +52,16 @@ class Spec:
     price: float = 0.0                   # per expected resident read
     price_start: float = 0.0             # scheduled price: applied after this fraction of steps
     mix: tuple = MIX
+    balance: bool = False                # answer, source and next: a mean per decision category, then averaged
+    clip: str = 'global'                 # 'global' (memory / rest) | 'tensor' (each trainable tensor alone)
+    stage_end: float = 0.0               # fraction of steps trained on stage_mix before the full mix
+    stage_mix: tuple = STAGE_MIX
 
     def __post_init__(self):
         object.__setattr__(self, 'mix', tuple(self.mix))
+        object.__setattr__(self, 'stage_mix', tuple(self.stage_mix))
+        if self.clip not in ('global', 'tensor') or not 0 <= self.stage_end < 1:
+            raise ValueError('invalid training specification')
         if self.labels not in ('oracle', 'costtogo', 'answer') or not 1 <= self.max_depth <= 16 \
                 or not 0 < self.supervision_end <= 1 or not 0 <= self.teacher_end <= 1 or self.steps < 1:
             raise ValueError('invalid training specification')
@@ -66,7 +76,8 @@ def depth_at(spec: Spec, step: int) -> int:
 
 
 def training_episode(spec: Spec, step: int) -> data.Episode:
-    family = spec.mix[step % len(spec.mix)]
+    mix = spec.stage_mix if step < spec.stage_end * spec.steps else spec.mix
+    family = mix[step % len(mix)]
     deep = depth_at(spec, step)
     options: dict = {}
     if family == 'chase':
@@ -140,6 +151,11 @@ def set_ce(logits: torch.Tensor, allowed: torch.Tensor) -> torch.Tensor:
     """``-log sum_{allowed} p`` per row; ``allowed [N, C]`` bool."""
     logp = F.log_softmax(logits, -1)
     return -torch.logsumexp(logp.masked_fill(~allowed, float('-inf')), -1)
+
+
+def category_mean(values: torch.Tensor, groups: list) -> torch.Tensor:
+    """The mean of the per-category means over the categories present in this batch."""
+    return torch.stack([values[g].mean() for g in groups if g.any()]).mean()
 
 
 class Trainer:
@@ -271,7 +287,9 @@ class Trainer:
         query_row = (depth > 0) & ((source & (data.LOCAL | data.RECALLED)) > 0)
         start_local = (source & data.LOCAL) > 0
         if supervise:
-            losses['source'] = supervise * set_ce(oriented['source'], allowed).mean()
+            ce_source = set_ce(oriented['source'], allowed)
+            losses['source'] = supervise * (category_mean(ce_source, [query_row, ~query_row]) if spec.balance
+                                            else ce_source.mean())
             # memory operations: balanced positives and negatives; optional early caches are not supervised
             ops_ = ep.ops
             early = (x[:, :1] >= data.NODES[0]) & (x[:, :1] <= data.NODES[-1]) & ~ops_['write'].any(1)[:, None]
@@ -308,10 +326,10 @@ class Trainer:
         direct = mask & (depth == 0) & (status == 0)
         choice = torch.where((source & data.RECALL) > 0, I_RECALL, I_LOCAL)
         answer_terms = []
-        if answer_only:
+        if answer_only and (mask & (status == 0)).any():      # an all-unresolved batch has no answer to score
             answer_terms = [self._answer_only(ep, tables, table, flat_h, a_local, oriented, messages, mem_gate,
                                               mem_dir, neutral, gen, step, losses)]
-        elif direct.any():
+        elif not answer_only and direct.any():
             idx = direct.nonzero()[:, 0]
             acted = core.act(tower, neutral[idx], {k: v[idx] for k, v in messages.items()}, mem_gate[idx],
                              mem_dir[idx], core.facts(len(idx), flat_h), choice[idx])
@@ -328,12 +346,26 @@ class Trainer:
             answer_terms += self._loop(ep, rows, tables, table, flat_h, a_local, oriented, messages, mem_gate,
                                        mem_dir, start_local, allowed, supervise, p_teacher, gen, step, losses,
                                        expected_reads, metrics)
-        if answer_terms:
+        if answer_terms and not spec.balance:
             losses['answer'] = torch.cat(answer_terms).mean()
+        elif answer_terms:                   # local, memory-recall and retrieval answers weigh the same
+            recall = choice == I_RECALL
+            if answer_only:
+                at = (mask & (status == 0)).nonzero()[:, 0]
+                far = depth[at] > 0
+                losses['answer'] = category_mean(answer_terms[0], [far, ~far & ~recall[at], ~far & recall[at]])
+            else:
+                parts, rest = [], answer_terms
+                if direct.any():
+                    near, rest = recall[direct], answer_terms[1:]
+                    parts += [answer_terms[0][g].mean() for g in (~near, near) if g.any()]
+                if rest:
+                    parts.append(torch.cat(rest).mean())
+                losses['answer'] = torch.stack(parts).mean()
         price = self.price(step)
         if price:
             losses['price'] = price * torch.cat([v.reshape(-1) for v in expected_reads]).mean()
-        total = sum(v for v in losses.values() if torch.is_tensor(v))
+        total = sum((v for v in losses.values() if torch.is_tensor(v)), flat_h.new_zeros(()))
         metrics.update({k: float(v.detach()) for k, v in losses.items() if torch.is_tensor(v)})
         metrics['family'] = ep.family
         return total, metrics
@@ -389,6 +421,7 @@ class Trainer:
         n = len(rows)
         steps_taken = int(depth.max())
         addr_terms, next_terms, answers, integ_terms = [], [], [], []
+        next_labels = []
         stop_losses = torch.full((n, 17), float('nan'))
         next_logits: list = []
         first_hit = torch.zeros(n, dtype=torch.bool)
@@ -425,6 +458,7 @@ class Trainer:
                 valid = alive[active]
                 if supervise and valid.any():
                     next_terms.append(F.cross_entropy(dec['next'][valid], label[valid], reduction='none'))
+                    next_labels.append(label[valid])
             next_logits.append((active, dec['next'], label))
             need_stop = spec.labels != 'oracle'
             finish = (last & (status[active] == 0)) if not need_stop else torch.ones_like(last)
@@ -464,7 +498,9 @@ class Trainer:
         if supervise and addr_terms:
             losses['address'] = supervise * torch.cat(addr_terms).mean()
         if supervise and next_terms:
-            losses['next'] = supervise * torch.cat(next_terms).mean()
+            ce_next = torch.cat(next_terms)
+            losses['next'] = supervise * (category_mean(ce_next, [torch.cat(next_labels) == c for c in range(5)])
+                                          if spec.balance else ce_next.mean())
         if supervise and integ_terms:
             losses['integrate'] = supervise * torch.cat(integ_terms).mean()
         if spec.labels == 'costtogo':
@@ -528,14 +564,20 @@ class Trainer:
         loss, metrics = self.forward(ep, self.step_count)
         if not torch.isfinite(loss):
             raise RuntimeError('non-finite loss')
-        loss.backward()
+        if loss.requires_grad:           # false only without labels on a batch with nothing to answer
+            loss.backward()
         norms = []
         for group in (self.memory_parameters, self.other_parameters):
-            norm = torch.nn.utils.clip_grad_norm_(group, self.spec.grad_clip)
-            if not math.isfinite(float(norm)):
+            if self.spec.clip == 'global':
+                norm = float(torch.nn.utils.clip_grad_norm_(group, self.spec.grad_clip))
+            else:                        # one large tensor cannot scale down the update of every other one
+                norm = math.sqrt(sum(float(torch.nn.utils.clip_grad_norm_([p], self.spec.grad_clip)) ** 2
+                                     for p in group if p.grad is not None))
+            if not math.isfinite(norm):
                 raise RuntimeError('non-finite gradient')
-            norms.append(float(norm))
-        self.optimizer.step()
+            norms.append(norm)
+        if loss.requires_grad:
+            self.optimizer.step()
         self.step_count += 1
         metrics.update(step=self.step_count, loss=float(loss.detach()), memory_norm=norms[0], norm=norms[1])
         return metrics

@@ -31,6 +31,10 @@ ARMS = {'r15': {}, 'r15_entangled': {'transition': 'entangled'}, 'r15_copy': {'t
 CALIBRATION = {'base': {}, 'lr1e-3': {'lr': 1e-3}, 'costtogo': {'labels': 'costtogo'},
                'recursive': {'base': 'recursive'}, 'gated': {'base': 'gated'}, 'price': {'price': 0.05},
                'price_late': {'price': 0.05, 'price_start': 0.6}}
+# the dated follow-up (evidence/R15/PROTOCOL_FOLLOWUP_2026-12-26.md), declared after every run above failed
+FOLLOWUP = {'f_balanced': {'lr': 1e-3, 'balance': True}, 'f_tensor': {'lr': 1e-3, 'clip': 'tensor'},
+            'f_balanced_tensor': {'lr': 1e-3, 'balance': True, 'clip': 'tensor'},
+            'f_staged': {'lr': 1e-3, 'balance': True, 'clip': 'tensor', 'stage_end': 1 / 3}}
 CONTROL_KEYS = ('base', 'transition')
 # R14 integrated ran without the publication register (evidence/R14); the R14 arms keep that configuration
 R14_RELATIONSHIPS = ['orient.route', 'orient.query', 'orient.guide', 'observe.evidence', 'decide.correct',
@@ -130,7 +134,8 @@ def train_r14(seed: int, cache: Path, settings: dict) -> dict:
     from elpis_unified.relational import RelationalConfig, memory_training as mt
     import r14_experiments as r14
     started = time.perf_counter()
-    spec15 = train.Spec(seed=seed, steps=settings.get('steps', STEPS), max_depth=2)
+    spec15 = train.Spec(seed=seed, steps=settings.get('steps', STEPS), max_depth=2,
+                        stage_end=settings.get('stage_end', 0.0))       # the same curriculum on the same data
     mt.training_episode = lambda s, step, families, loads, steps, size=None: train.training_episode(spec15, step)
     tower = UnifiedTower(TowerConfig(seed=seed, relational=RelationalConfig(
         dense_hidden=64, memory={}, relationships=R14_RELATIONSHIPS)))
@@ -184,9 +189,38 @@ def spawn(jobs: list, parallel: int, log_dir: Path) -> None:
                 del running[label]
 
 
+# the predeclared hard floors of the selection rule: entry, kind of position, threshold
+FLOORS = {'one_read': ('lookup', 'lookup1', 0.85), 'two_read': ('chain', 'lookup2', 0.70),
+          'register': ('register', 'register', 0.95), 'chase_d4': ('chase_d4', 'chase', 0.85),
+          'redirect': ('redirect', 'redirect', 0.70)}
+
+
+def select(cache: Path, names: list) -> dict:
+    """The predeclared rule over the seed-1 dev results: floors passed, worst family, macro mean, fewer reads."""
+    runs = {}
+    for n in names:
+        path = cache / f'cal_{n}-1-dev-calibration.json'
+        entries = json.loads(path.read_text())['entries']
+        acc = {e: v['correct'] for e, v in entries.items()}
+        got = {k: entries[e]['by_kind'][kind]['correct'] for k, (e, kind, _) in FLOORS.items()}
+        trained = json.loads((cache / f'cal_{n}-1.train.json').read_text())
+        runs[n] = {'settings': CALIBRATION.get(n, FOLLOWUP.get(n)), 'floors': got,
+                   'floors_passed': [k for k, v in got.items() if v >= FLOORS[k][2]],
+                   'worst': round(min(acc.values()), 4), 'worst_family': min(acc, key=acc.get),
+                   'macro': round(sum(acc.values()) / len(acc), 4),
+                   'reads_mean': round(sum(v['reads_mean'] for v in entries.values()) / len(entries), 3),
+                   'seconds': trained['seconds'], 'checkpoint_sha256': trained['checkpoint_sha256'],
+                   'result_sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+    order = sorted(runs, key=lambda n: (-len(runs[n]['floors_passed']), -runs[n]['worst'], -runs[n]['macro'],
+                                        runs[n]['reads_mean']))
+    return {'split': 'dev', 'seed': 1, 'floors': {k: {'entry': e, 'kind': kind, 'at_least': v}
+                                                  for k, (e, kind, v) in FLOORS.items()},
+            'order': order, 'runs': runs, 'selected': order[0], 'selected_settings': runs[order[0]]['settings']}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument('command', choices=('train', 'evaluate', 'interventions', 'calibrate', 'confirm', 'pipeline'))
+    ap.add_argument('command', choices=('train', 'evaluate', 'interventions', 'calibrate', 'select', 'confirm', 'pipeline'))
     ap.add_argument('names', nargs='*')
     ap.add_argument('--cache', type=Path, required=True)
     ap.add_argument('--set', action='append', dest='sets')
@@ -195,18 +229,19 @@ def main() -> None:
     ap.add_argument('--suite', default='full')
     ap.add_argument('--arms')
     ap.add_argument('--label')
+    ap.add_argument('--out', type=Path)
     args = ap.parse_args()
     cache, extra = args.cache.resolve(), overrides(args.sets)
     if args.command == 'train':
         arm, seed = args.names[0], int(args.names[1])
-        settings = {**ARMS.get(arm, CALIBRATION.get(arm, {})), **extra}
+        settings = {**ARMS.get(arm, CALIBRATION.get(arm, FOLLOWUP.get(arm, {}))), **extra}
         report = train_run(args.label or arm, seed, cache, settings)
         print(json.dumps({k: report[k] for k in ('arm', 'seed', 'seconds', 'frozen')}, default=str))
     elif args.command == 'pipeline':
         import r15_evaluation
         arm, seed = args.names[0], int(args.names[1])
         if arm not in ('r13', 'r14') and not checkpoint(cache, arm, seed).exists():   # never retrain an arm
-            train_run(arm, seed, cache, {**ARMS[arm], **extra})
+            train_run(arm, seed, cache, {**extra, **ARMS[arm]})          # an arm's named factor wins
         r15_evaluation.run(cache, arm, seed, split='test', suite='full')
         if arm == 'r15':
             r15_evaluation.interventions(cache, seed)
@@ -224,6 +259,11 @@ def main() -> None:
         spawn(jobs, args.jobs, cache / 'logs')
         spawn([(f'eval_cal_{n}', ['evaluate', f'cal_{n}', '1', '--cache', str(cache), '--split', 'dev', '--suite',
                                   'calibration']) for n in names], args.jobs, cache / 'logs')
+    elif args.command == 'select':
+        names = args.arms.split(',') if args.arms else list(CALIBRATION)
+        report = select(cache, names)
+        save_json(args.out or ROOT / 'evidence/R15/calibration.json', report)
+        print(json.dumps({k: report[k] for k in ('order', 'selected', 'selected_settings')}))
     else:
         arms = args.arms.split(',') if args.arms else list(ARMS)
         sets = [x for pair in (args.sets or []) for x in ('--set', pair)]
