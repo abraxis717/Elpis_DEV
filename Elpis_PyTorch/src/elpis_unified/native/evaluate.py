@@ -13,7 +13,7 @@ from .tasks import FINISH, QUERY, TERMINAL, UNRESOLVED
 
 FIELDS = ('graph', 'kind', 'depth', 'answerable', 'correct', 'joint', 'byte_right', 'engaged', 'resolved', 'reads',
           'queries_needed', 'queries_right', 'operands_right', 'terminal_tp', 'terminal_fp', 'terminal_fn',
-          'first_wrong', 'premature', 'overshoot', 'ops')
+          'first_wrong', 'premature', 'overshoot', 'ops', 'revisions', 'revisions_needed', 'missed', 'needed_control', 'pred')
 
 
 def direct(tower, ep) -> torch.Tensor:
@@ -25,10 +25,15 @@ def direct(tower, ep) -> torch.Tensor:
     return torch.gather(logits, 0, plan[None, :, :, None].expand(1, *logits.shape[1:]))[0]
 
 
-def records(tower, ep, opt: engine.Options = engine.Options(), *, graph0: int = 0, base=None) -> dict:
-    """One row per scored position."""
+def records(tower, ep, opt: engine.Options = engine.Options(), *, graph0: int = 0, base=None,
+            control: bool = True) -> dict:
+    """One row per scored position; ``control=False`` scores the direct path alone (the paired reference)."""
     with torch.no_grad():
-        out = engine.run_episode(tower, ep, opt)
+        if control:
+            out = engine.run_episode(tower, ep, opt)
+        else:
+            empty = torch.zeros(ep.x.shape, dtype=torch.bool)
+            out = {'engaged': empty, 'rows': torch.zeros(0, dtype=torch.long), 'action': None}
         logits = direct(tower, ep) if base is None else base
     B, T = ep.x.shape
     rows = ep.mask.reshape(-1).nonzero()[:, 0]
@@ -53,6 +58,7 @@ def records(tower, ep, opt: engine.Options = engine.Options(), *, graph0: int = 
         v['answerable'][k] = answerable
         v['engaged'][k] = bool(engaged[k])
         v['queries_needed'][k] = len(keys)
+        v['revisions_needed'][k] = sum(int(o) == tasks.REVISE for o in goal_op[k].tolist())
         resolved, reads, made, ok_keys, pred, gold = True, 0, [], True, [], []
         if i is not None:
             resolved = int(action['status'][i]) == engine.RESOLVED
@@ -63,6 +69,7 @@ def records(tower, ep, opt: engine.Options = engine.Options(), *, graph0: int = 
             if resolved:
                 byte[k] = action['logits'][i].argmax()
             v['ops'][k] = int((action['ops'][i] >= 0).sum())
+            v['revisions'][k] = int(action['revised'][i])
         right = 0
         for j, key in enumerate(keys):
             if j < len(made) and made[j] == key:
@@ -76,6 +83,9 @@ def records(tower, ep, opt: engine.Options = engine.Options(), *, graph0: int = 
         v['resolved'][k], v['reads'][k], v['queries_right'][k] = resolved, reads, right
         v['operands_right'][k] = bool(path_ok)
         v['byte_right'][k] = bool(byte[k] == y[k])
+        v['pred'][k] = int(byte[k])
+        v['needed_control'][k] = bool(ep.engage.reshape(-1)[position])
+        v['missed'][k] = sum(g == tasks.MISSING for g in gold)
         correct = bool(byte[k] == y[k]) and resolved if answerable else not resolved
         v['correct'][k] = correct
         v['joint'][k] = correct and path_ok and (bool(engaged[k]) == bool(ep.engage.reshape(-1)[position]))
@@ -109,6 +119,9 @@ def summarize(rec: dict, *, ci: bool = True) -> dict:
             out[key], out[f'{key}_low'], out[f'{key}_high'] = interval(rec[key], rec['graph'])
         else:
             out[key] = round(float(rec[key].mean()), 4)
+    needed, made = rec['revisions_needed'] > 0, rec['revisions'] > 0
+    out['revised_when_needed'] = round(float(made[needed].mean()), 4) if needed.any() else None
+    out['revised_when_not_needed'] = round(float(made[~needed].mean()), 4) if (~needed).any() else None
     for key in ('engaged', 'resolved', 'operands_right', 'premature', 'overshoot'):
         out[key] = round(float(rec[key].mean()), 4)
     needed = rec['queries_needed'].sum()

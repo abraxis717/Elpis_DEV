@@ -147,10 +147,13 @@ class Trainer:
             if not torch.isfinite(total):
                 raise RuntimeError('non-finite loss')
             total.backward()
-            norm = 0.0
-            for _, p in self.named:
+            norm, by_owner = 0.0, {}
+            for name, p in self.named:
                 if p.grad is not None:
-                    norm += float(torch.nn.utils.clip_grad_norm_([p], self.clip)) ** 2
+                    size = float(torch.nn.utils.clip_grad_norm_([p], self.clip)) ** 2
+                    norm += size
+                    by_owner[owner_of(name)] = by_owner.get(owner_of(name), 0.0) + size
+            metrics.update({f'grad_{k}': math.sqrt(v) for k, v in by_owner.items()})
             if not math.isfinite(norm):
                 raise RuntimeError('non-finite gradient')
             metrics['norm'] = math.sqrt(norm)

@@ -173,12 +173,13 @@ def _first(ep, rows: int):
     return type(ep)(**values)
 
 
-def evaluate_entries(tower, entries: dict, seed: int, split: str, *, opt=engine.Options(), ci: bool = True) -> tuple:
+def evaluate_entries(tower, entries: dict, seed: int, split: str, *, opt=engine.Options(), ci: bool = True,
+                     control: bool = True) -> tuple:
     report, raw = {}, {}
     for name, make in entries.items():
         recs = []
         for k, ep in enumerate(make(seed, split)):
-            recs.append(evaluate.records(tower, ep, opt, graph0=100_000 * k))
+            recs.append(evaluate.records(tower, ep, opt, graph0=100_000 * k, control=control))
         rec = evaluate.merge(recs)
         report[name] = evaluate.summarize(rec, ci=ci)
         raw.update({f'{name}/{k}': v for k, v in rec.items() if isinstance(v, np.ndarray)})
@@ -191,6 +192,16 @@ def battery(tower, seed: int) -> dict:
 
 
 # ------------------------------------------------------------------ commands
+def stage_checkpoint(trainer, cache: Path, arm: str, seed: int, stage: str) -> dict:
+    """The stage's native weights, saved and read back exactly."""
+    path = cache / f'{arm}-{seed}-{stage}.pt'
+    native = {n: p.detach().clone() for n, p in trainer.named}
+    torch.save({'native': native, 'step': trainer.step_count}, path)
+    back = torch.load(path, map_location='cpu', weights_only=False)['native']
+    return {'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+            'reloads_exactly': all(torch.equal(back[n], v) for n, v in native.items())}
+
+
 def run(arm: str, seed: int, cache: Path, r13: Path, scale: float) -> dict:
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
@@ -221,6 +232,7 @@ def run(arm: str, seed: int, cache: Path, r13: Path, scale: float) -> dict:
                 for p in tower.parameters():
                     p.requires_grad_(False)
                 report['battery'][done] = battery(tower, seed)
+                report.setdefault('stage_checkpoints', {})[done] = stage_checkpoint(trainer, cache, arm, seed, done)
             report['seconds'] = round(report['seconds'] + time.perf_counter() - started, 1)
             started = time.perf_counter()
             torch.save(trainer.state_dict(), state)
@@ -250,10 +262,25 @@ def evaluate_run(arm: str, seed: int, cache: Path, r13: Path, suite: str, split:
     print(stem, out['seconds'], 's', flush=True)
 
 
+def direct_run(seed: int, cache: Path, r13: Path, suite: str, split: str) -> None:
+    """The direct path alone (R13 unchanged) on the same entries: the paired preservation reference."""
+    torch.set_num_threads(1)
+    tower, info = build(seed, NativeConfig(), r13)
+    for p in tower.parameters():
+        p.requires_grad_(False)
+    entries = full_entries() if suite == 'full' else calibration_entries()
+    report, raw = evaluate_entries(tower, {k: v for k, v in entries.items() if k.startswith('r1')}, seed, split,
+                                   control=False)
+    stem = f'direct-{seed}-{split}-{suite}'
+    (cache / f'{stem}.json').write_text(json.dumps({'seed': seed, **info, 'entries': report}, sort_keys=True))
+    np.savez_compressed(cache / f'{stem}.npz', **raw)
+    print(stem, flush=True)
+
+
 def intervention_plan() -> dict:
     """name -> (engine options, entries)."""
     o = engine.options
-    deep = ('tchain_d4', 'tchain_d8', 'chase_d4', 'chase_d8', 'walk_c4')
+    deep = ('tchain_d4', 'tchain_d8', 'tchain_d16', 'chase_d4', 'chase_d8', 'chase_d16', 'walk_c4')
     compose = ('equal', 'sum', 'shared', 'conflict', 'join')
     memory = ('r14_register_lookup', 'r14_delayed', 'live', 'snapshot', 'r14_assoc4')
     return {
@@ -271,7 +298,10 @@ def intervention_plan() -> dict:
         'oracle_keys': (o(oracle=('keys',)), deep + ('movedq',) + compose),
         'oracle_output': (o(oracle=('output',)), deep + compose),
         'oracle_status': (o(oracle=('status',)), deep + ('movedq',)),
-        'oracle_all': (o(oracle=('memory', 'ops', 'keys', 'output', 'status')), deep + compose + ('movedq',)),
+        'oracle_supported': (o(oracle=('engage', 'memory', 'ops', 'keys', 'status')),
+                             ('equal', 'sum', 'larger', 'join', 'negq', 'three', 'shared')),
+        'oracle_all': (o(oracle=('engage', 'memory', 'ops', 'keys', 'output', 'status')),
+                       deep + compose + ('movedq',)),
     }
 
 
@@ -299,6 +329,7 @@ def batch(args) -> int:
         steps = []
         for what in args.do.split(','):
             done = {'run': checkpoint(args.cache, arm, int(seed)),
+                    'direct': args.cache / f'direct-{seed}-{args.split}-{args.suite}.json',
                     'eval': args.cache / f'{arm}-{seed}-{args.split}-{args.suite}.json',
                     'interventions': args.cache / f'{arm}-{seed}-interventions.json'}[what]
             if done.exists():
@@ -341,7 +372,7 @@ def batch(args) -> int:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', choices=('run', 'eval', 'interventions', 'batch'))
+    parser.add_argument('command', choices=('run', 'eval', 'interventions', 'direct', 'batch'))
     parser.add_argument('arm', nargs='?')
     parser.add_argument('seed', nargs='?', type=int)
     parser.add_argument('--cache', type=Path, required=True)
@@ -356,7 +387,9 @@ def main(argv=None) -> int:
     args.cache.mkdir(parents=True, exist_ok=True)
     if args.command == 'batch':
         return batch(args)
-    if args.command == 'run':
+    if args.command == 'direct':
+        direct_run(args.seed, args.cache, args.r13, args.suite, args.split)
+    elif args.command == 'run':
         run(args.arm, args.seed, args.cache, args.r13, args.scale)
     elif args.command == 'eval':
         evaluate_run(args.arm, args.seed, args.cache, args.r13, args.suite, args.split)

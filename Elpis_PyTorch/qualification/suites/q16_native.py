@@ -143,6 +143,27 @@ def identity_routes(suite, torch):
     suite.check(bool(rec['operands_right'].all()), 'scoring counts every required operand')
 
 
+def feedback(suite, torch):
+    from elpis_unified.native import tasks
+    from elpis_unified.relational import faculties as ops
+    tower = make_tower(torch, seed=4)
+    module = tower.relational.native
+    emb = tower.core.backbone.embed.weight
+    ns = tower.relational.config.namespace.encode()
+    key = tasks._key((70,))
+    records = torch.tensor([list(ns) + list(key) + list(tasks._value(kind, 71))
+                            for kind in (tasks.T_REF, tasks.T_MOVED)], dtype=torch.long)
+    keys = torch.tensor([key, key])
+    one = torch.ones(2)
+    status, attr, _ = module.interpret(emb, records, keys, one, one * 0, one.bool())
+    h0 = torch.randn(1, 128).expand(2, -1)
+    z = ops.neutral(tower, h0)
+    delta = module.revise(h0, z, z - z, attr, torch.zeros(2, module.config.width), status.softmax(-1))
+    suite.check(not torch.allclose(delta[0], delta[1]),
+                'two observations at the same address can propose different revisions',
+                difference=float((delta[0] - delta[1]).abs().max()))
+
+
 def memory_bank(suite, torch):
     from elpis_unified.native import memory
     emb = make_tower(torch, seed=2, native=False).core.backbone.embed.weight
@@ -212,7 +233,7 @@ def main() -> int:
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     suite = Suite('q16_native', 'R16', seed=40001)
-    for part in (ownership_and_training, branches, identity_routes, memory_bank, sessions):
+    for part in (ownership_and_training, branches, identity_routes, feedback, memory_bank, sessions):
         part(suite, torch)
     return suite.finish()
 
