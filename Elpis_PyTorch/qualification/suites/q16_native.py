@@ -59,6 +59,11 @@ def ownership_and_training(suite, torch):
                 'training resumed from a mid-run checkpoint reproduces the uninterrupted run exactly')
     suite.check(trainer.frozen_conservation()['unchanged'],
                 'frozen faculties and the direct path are unchanged by training')
+    cf = (train.Stage('cf', 2, train.ALL_OWNERS, train.ALL_LOSSES, ('local', 'tchain'), depth=2,
+                      credit='counterfactual'),)
+    trainer_cf = train.Trainer(make_tower(torch, seed=1), cf, 1, rows=2)
+    trainer_cf.step(), trainer_cf.step()                        # 'local' has no position that needs control
+    suite.check(trainer_cf.step_count == 2, 'counterfactual credit handles batches with nothing to branch')
     # PROTOCOL_AMENDMENT_1: isolation stages, replay and loss-proportional sampling
     iso = (train.Stage('m', 2, ('memory',), ('memory_gate', 'memory_operand'), ('held', 'register_lookup'), depth=3,
                        pool=2),

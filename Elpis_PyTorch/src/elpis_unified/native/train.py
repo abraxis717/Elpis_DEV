@@ -276,6 +276,8 @@ class Trainer:
         used; the other losses are unchanged."""
         event = self.step_count % 4
         tables, batch, _, gen = engine.prepare_episode(self.tower, ep, opt, losses)
+        if not len(batch['h0']):                 # no position of this batch needs control: nothing to branch
+            return
         with torch.no_grad():
             scores, legal = [], None
             for op in range(6):
