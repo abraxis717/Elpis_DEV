@@ -1,0 +1,18 @@
+{
+ "programme": "ELPIS_NATIVE_FACULTY_CONTROL_R16",
+ "declared": "2026-12-26, before principal training; see PROTOCOL.md",
+ "seeds": {"calibration": 1, "evaluation": [40001, 7, 123]},
+ "statuses": ["PASS", "FAIL", "HOLD", "BLOCKED"],
+ "graphs_per_condition": 256,
+ "intervals": "paired 95% percentile bootstrap over graphs, 1000 draws",
+ "measure": "per seed; 'correct' is the answer (or a correct unresolved); 'joint' also requires every operand, the read count and engagement",
+ "gates": {
+  "mechanical": {"suite": "q16_native passes", "forced_branch_coverage": "every operation, training against serving, identical tensors", "frozen": "frozen faculties and R13 unchanged", "resume": "deterministic", "parity": "exact discrete single-session against packed swarm", "predecessors": "full qualification: predecessor suites unchanged"},
+  "representation": {"exact_key_retrieval": {"floor": 0.99, "how": "oracle keys on test entries: intended record returned"}, "copy_decode_all_bytes": {"floor": 0.99}, "collision_free_recall_within_capacity": {"floor": 0.98, "from": "ASSOCIATIVE_ADDRESSING slots, loads 1-16"}, "retention_512": {"floor": 0.95}, "selective_erasure": {"floor": 0.95}, "unrelated_binding_preservation": {"floor": 0.99}},
+  "faculty": {"source_selection": {"floor": 0.95, "how": "engagement equals need on every scored position"}, "operand_selection": {"floor": 0.95, "how": "fraction of required queries issued exactly, mean over test entries with queries"}, "terminal_precision": {"floor": 0.95}, "terminal_recall": {"floor": 0.95}, "two_operand_supported": {"floor": 0.95, "entries": ["equal", "sum", "larger", "join", "negq"], "how": "operands, operations and status supplied; output and computation learned"}, "causal_contribution": {"drop_min": 0.20, "lower_bound_positive": true, "cases": {"evidence": ["no_evidence", "tchain_d4"], "memory": ["no_memory", "r14_register_lookup"], "slots": ["no_slots", "equal"], "apra": ["no_apra", "accum_d3"], "feedback": ["no_feedback", "movedq"]}}},
+  "depth": {"supplied_count_16": {"floor": 0.95, "entries": ["tchain_d16", "chase_d16"], "measure": "joint"}, "autonomous": {"tchain_d4": 0.85, "tchain_d8": 0.80, "tchain_d16": 0.70, "measure": "joint"}, "extrapolation": "depth4 checkpoint at 8, 12, 16 reported separately"},
+  "composition": {"register_lookup": {"entry": "r14_register_lookup", "floor": 0.85}, "delayed": {"entry": "r14_delayed", "floor": 0.85}, "live": {"floor": 0.85}, "snapshot": {"floor": 0.85}, "heldout_register_chain": {"entry": "register_chase", "floor": 0.70, "measure": "joint"}, "multi_operand": {"entries": ["equal", "sum", "three", "shared", "join"], "floor": 0.80}, "both_correct_pairs": {"floor": 0.75, "pairs": ["tchain_relevant", "works_relevant", "lives_relevant"]}, "irrelevant_invariance": {"floor": 0.95, "pairs": ["tchain_irrelevant", "works_irrelevant", "lives_irrelevant"]}, "missing_unresolved": {"floor": 0.95, "entries": ["tchain_missing", "unresolved_missing", "works_missing"]}},
+  "preservation": {"r13_margin": 0.02, "r13_entries": ["r13_local", "r13_lookup", "r13_chain", "r13_register", "r13_register_lookup", "r13_delayed", "r13_temporal", "r13_geometric", "r13_register_chain"], "faculty_margin": 0.03, "faculty_rule": "a battery capability at >= .95 after some stage must end within .03 of that"}
+ },
+ "runtime_targets_reported": {"direct_byte_p50_ms": 1.0, "direct_byte_p99_ms": 1.5}
+}

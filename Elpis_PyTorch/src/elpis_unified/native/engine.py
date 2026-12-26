@@ -1,0 +1,502 @@
+"""The one action engine of native control. Training, evaluation, live sessions and packed batching all run these
+transitions; they differ only in batching and in who chooses: the trained heads, or (while teaching) the labelled
+program, which only ever selects a legal choice the heads could have made. Forward values are always the hard,
+executed ones (straight-through where a gradient needs a relaxation), so a taught step and a served step compute
+the same tensors for the same choice.
+
+The labelled program is read at every state as an expert: the next unmet goal, retried after a mistake, or
+'unresolved' when the operand it needs is no longer visible. It never reaches the served path.
+"""
+from __future__ import annotations
+
+import dataclasses
+
+import torch
+from torch.nn import functional as F
+
+from ..relational import faculties as ops
+from . import harp, memory as bank
+from .interfaces import WINDOW
+from .tasks import FINISH, GOALS, MISSING, QUERY, REFINE, REVISE, STORE, UNRESOLVED, page_status
+
+ANSWER_SCALE = 8.0             # training only: the frozen decode scores an exact copy at CE 3.1 unscaled
+APRA_CAP = 0.125                                   # an orientation revision moves at most this fraction of h0
+RESOLVED, UNRESOLVED_OUT, EXHAUSTED = 0, 1, 2
+KEY_CONSTS = (3, 4)                                 # key-source indices of const0 and const1
+
+
+@dataclasses.dataclass(frozen=True)
+class Options:
+    teacher: float = 0.0               # probability of executing the labelled choice (per row and decision)
+    supervise: bool = False            # collect labelled losses
+    max_reads: int = 16
+    oracle: frozenset = frozenset()    # diagnostics: engage, memory, keys, ops, output, status
+    no_memory: bool = False
+    no_slots: bool = False
+    no_feedback: bool = False
+    no_apra: bool = False
+    no_evidence: bool = False
+    verify_ties: bool = True           # break exact ranking ties by key bytes (declared; False is the control)
+    supplied_count: bool = False       # labelled control: read the labelled number of times, then finish
+    apra: str | None = None            # override the configured APRA variant
+    seed: int = 0
+    probe_event: int = -1              # counterfactual credit: the decision examined
+    force_op: int = -1                 # ... and the operation forced there (rows where it is legal)
+
+
+def options(**kw) -> Options:
+    if 'oracle' in kw:
+        kw['oracle'] = frozenset(kw['oracle'])
+    return Options(**kw)
+
+
+class Losses:
+    """Per-name lists of per-row losses with a category each, averaged per category and then over categories."""
+
+    def __init__(self):
+        self.items: dict = {}
+
+    def add(self, name: str, values: torch.Tensor, category: torch.Tensor | int = 0) -> None:
+        if values.numel():
+            cat = category if torch.is_tensor(category) else torch.full((len(values),), category)
+            self.items.setdefault(name, []).append((values, cat))
+
+    def mean(self, name: str) -> torch.Tensor | None:
+        if name not in self.items:
+            return None
+        values = torch.cat([v for v, _ in self.items[name]])
+        cats = torch.cat([c for _, c in self.items[name]])
+        return torch.stack([values[cats == c].mean() for c in cats.unique()]).mean()
+
+
+def set_ce(logits: torch.Tensor, allowed: torch.Tensor) -> torch.Tensor:
+    """``-log sum_{allowed} p`` per row (rows must allow something)."""
+    logp = F.log_softmax(logits, -1)
+    return -torch.logsumexp(logp.masked_fill(~allowed, float('-inf')), -1)
+
+
+def windows(x: torch.Tensor) -> torch.Tensor:
+    """``[B, T, WINDOW]``: bytes t-3..t (0 before the start)."""
+    padded = F.pad(x, (WINDOW - 1, 0))
+    return padded.unfold(1, WINDOW, 1)
+
+
+# ------------------------------------------------------------------ per byte: memory control and engagement
+def perceive(tower, ep, h: torch.Tensor, tables: harp.Tables, opt: Options, losses: Losses | None,
+             gen: torch.Generator) -> dict:
+    """Memory-bank operations at every byte (the recurrence is the frozen one), then the engage decision."""
+    nat = tower.relational.native
+    cfg = nat.config
+    emb = tower.core.backbone.embed.weight
+    x = ep.x
+    B, T = x.shape
+    N = B * T
+    flat_h = h.reshape(N, -1)
+    prev = F.pad(x[:, :-1], (1, 0))
+    back2 = F.pad(x[:, :-2], (2, 0))
+    x3 = torch.stack((x, prev, back2), -1)
+    logits = nat.memory_ops(emb, flat_h, x3.reshape(N, 3))
+    logits = {k: v.reshape(B, T, *v.shape[1:]) for k, v in logits.items()}
+    gold = ep.ops
+    if losses is not None:
+        care = ep.memory_care
+        for name, key in (('write', 'write'), ('erase', 'erase'), ('read', 'read')):
+            target = gold[key][care].float()
+            bce = F.binary_cross_entropy_with_logits(logits[name][care], target, reduction='none')
+            losses.add('memory_gate', bce, target.long() + 2 * ('write', 'erase', 'read').index(name))
+        for name, key, gate in (('key', 'key', 'write'), ('value', 'value', 'write'), ('read_key', 'read_key', 'read')):
+            where = gold[gate] & care
+            if where.any():
+                losses.add('memory_operand', F.cross_entropy(logits[name][where], gold[key][where],
+                                                             reduction='none'))
+    forced = (torch.rand(B, T, generator=gen) < opt.teacher) & ep.memory_care
+    if 'memory' in opt.oracle:
+        forced = torch.ones_like(forced)
+    pick = lambda name, value: torch.where(forced, gold[name], value)                      # noqa: E731
+    write = pick('write', logits['write'] > 0)
+    erase = pick('erase', logits['erase'] > 0)
+    read = pick('read', logits['read'] > 0)
+    key_src = pick('key', logits['key'].argmax(-1))
+    value_src = pick('value', logits['value'].argmax(-1))
+    read_src = pick('read_key', logits['read_key'].argmax(-1))
+    sources = torch.stack((x, prev, back2, torch.full_like(x, -1), torch.full_like(x, -1)), -1)
+    write_id = sources.gather(-1, key_src[..., None])[..., 0]
+    write_const = torch.where(key_src >= 3, key_src - 3, -1)
+    read_id = sources.gather(-1, read_src[..., None])[..., 0]
+    read_const = torch.where(read_src >= 3, read_src - 3, -1)
+    value_byte = torch.where(value_src == 1, prev, x)
+    retrieved = (value_src == 2) & write
+    if retrieved.any():                       # the retrieved value: the record of the current byte's own key
+        at = retrieved.nonzero()
+        table = tables.index[at[:, 0], at[:, 1]]
+        key = x[at[:, 0], at[:, 1]][:, None].expand(-1, 16)
+        q = harp.query_keys(tower, tower.relational.config.namespace.encode(), key)
+        page, _, _, found = harp.rank(tables, q, table, key if opt.verify_ties else None)
+        rec = harp.records(tables, table, page, found)
+        value_byte = value_byte.clone()
+        value_byte[retrieved] = rec[:, 24]
+        write = write.clone()
+        write[retrieved] = found
+    recall = torch.zeros(B, T, dtype=torch.long)
+    present = torch.zeros(B, T, dtype=torch.bool)
+    if not opt.no_memory and bool((write | erase | read).any()):
+        state = bank.Bank(B, cfg.addressing)
+        for t in range(T):
+            out = state.step(write_id[:, t], write_const[:, t], write[:, t], erase[:, t], emb[value_byte[:, t]],
+                             read_id[:, t], read_const[:, t])
+            byte, has = bank.recalled_byte(out, emb)
+            recall[:, t] = byte
+            present[:, t] = has & read[:, t]
+        recall = recall * present
+    window = windows(x)
+    engage, r = nat.request(emb, flat_h, window.reshape(N, WINDOW), recall.reshape(N), present.reshape(N))
+    if losses is not None:
+        target = ep.engage.reshape(N).float()
+        bce = F.binary_cross_entropy_with_logits(engage, target, reduction='none')
+        losses.add('engage', bce, target.long())
+    return {'window': window, 'recall': recall, 'present': present, 'engage_logit': engage.reshape(B, T),
+            'r': r.reshape(B, T, -1), 'writes': write, 'erases': erase, 'reads_mem': read}
+
+
+# ------------------------------------------------------------------ the action
+def candidates(window, recall, present, record, has, slots) -> tuple:
+    """``(content [n, C, 8], mask [n, C])``: the visible 8-byte segments a key or an answer may be copied from."""
+    n, W = window.shape
+    S = slots.shape[1]
+    zero = lambda k: torch.zeros(n, k, dtype=torch.long)                                    # noqa: E731
+    value = record[:, 24:32] * has[:, None]
+    parts = [window[:, :, None].expand(-1, -1, 8),
+             torch.cat((window[:, -2:], zero(6)), 1)[:, None],
+             torch.cat((window[:, -3:], zero(5)), 1)[:, None],
+             (recall * present)[:, None, None].expand(-1, 1, 8),
+             value[:, :, None].expand(-1, -1, 8),
+             torch.cat((value[:, 1:], zero(1)), 1)[:, None],
+             slots[:, :, :1].expand(-1, -1, 8),
+             torch.cat((slots[:, :, 1:], torch.zeros(n, S, 1, dtype=torch.long)), 2)]
+    content = torch.cat(parts, 1)
+    return content, content.any(-1)
+
+
+def segment_targets(content, mask, key: torch.Tensor) -> tuple:
+    """Valid choices per key segment over ``C`` candidates and 256 literal bytes: ``([n, 2, C+256], available)``.
+    The identity segment must be copied from something visible (an unseen identity cannot be invented); a literal
+    is also accepted for a relation segment that differs from the identity."""
+    n, C = mask.shape
+    segments = key.reshape(n, 2, 8)
+    match = (content[:, None] == segments[:, :, None]).all(-1) & mask[:, None]
+    uniform = (segments == segments[..., :1]).all(-1)
+    differs = (segments[:, 1] != segments[:, 0]).any(-1)
+    allow = torch.stack((torch.zeros(n, dtype=torch.bool), differs), 1) & uniform
+    literal = F.one_hot(segments[..., 0].clamp(0, 255), 256).bool() & allow[..., None]
+    valid = torch.cat((match, literal), -1)
+    return valid, valid.any(-1).all(-1)
+
+
+def segment_content(content, choice: torch.Tensor) -> torch.Tensor:
+    """``choice [n, 2]`` -> key bytes ``[n, 16]``."""
+    C = content.shape[1]
+    visible = content.gather(1, choice.clamp_max(C - 1)[..., None].expand(-1, -1, 8))
+    literal = (choice - C).clamp_min(0)[..., None].expand(-1, -1, 8)
+    return torch.where(choice[..., None] < C, visible, literal).reshape(len(choice), 16)
+
+
+def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | None,
+        gen: torch.Generator) -> dict:
+    """Run every row's action to completion. ``batch`` holds the per-row inputs (h0, window, recall, present,
+    table, r) and, for supervision and scoring only, the labelled program (goal_op, goal_key, y, compute,
+    status, depth) when available."""
+    nat = tower.relational.native
+    cfg = nat.config
+    rcfg = tower.relational.config
+    emb = tower.core.backbone.embed.weight
+    namespace = rcfg.namespace.encode()
+    variant = opt.apra or cfg.apra
+    h0 = batch['h0']
+    n = len(h0)
+    S = cfg.slots
+    labelled = batch.get('goal_op') is not None
+    if n == 0:
+        return {'logits': h0.new_zeros(0, 256), 'status': torch.zeros(0, dtype=torch.long)}
+    window, recall, present, table = batch['window'], batch['recall'], batch['present'], batch['table']
+    r = batch['r']
+    if opt.no_memory:
+        recall, present = recall * 0, present & False
+    neutral = ops.neutral(tower, h0)
+    z = neutral
+    d = torch.zeros_like(h0)
+    attr = h0.new_zeros(n, cfg.width)
+    status = h0.new_zeros(n, 7)
+    has = torch.zeros(n, dtype=torch.bool)
+    record = torch.zeros(n, 32, dtype=torch.long)
+    evidence = torch.zeros_like(h0)
+    reads = torch.zeros(n, dtype=torch.long)
+    refines = torch.zeros(n, dtype=torch.long)
+    revised = torch.zeros(n, dtype=torch.long)
+    slots = torch.zeros(n, S, 8, dtype=torch.long)
+    nslot = torch.zeros(n, dtype=torch.long)
+    history = torch.full((n, opt.max_reads, 16), -1, dtype=torch.long)
+    seen = torch.zeros(n, dtype=torch.bool)
+    goal = torch.zeros(n, dtype=torch.long)
+    running = torch.ones(n, dtype=torch.bool)
+    outcome = torch.full((n,), EXHAUSTED)
+    logits = h0.new_zeros(n, 256)
+    E = cfg.max_events
+    ops_log = torch.full((n, E), -1)
+    keys_log = torch.full((n, opt.max_reads, 16), -1, dtype=torch.long)
+    key_right = torch.zeros(n, opt.max_reads, dtype=torch.bool)
+    source = torch.full((n,), -1)                        # the finish choice: a candidate, or C (computed)
+    status_pred = torch.full((n, opt.max_reads), -1)
+    status_gold = torch.full((n, opt.max_reads), -1)
+    good_so_far = torch.ones(n, dtype=torch.bool)
+    programmed = (batch['goal_op'] >= 0).any(-1) if labelled else torch.zeros(n, dtype=torch.bool)
+    hot = lambda v, k: F.one_hot(v.clamp(0, k - 1), k).float()                              # noqa: E731
+    probe = {'logits': None, 'legal': torch.zeros(n, 6, dtype=torch.bool), 'rows': torch.zeros(n, dtype=torch.bool)}
+
+    def apra_update(rows, z_prev):
+        base_h = h0[rows]
+        if opt.no_apra:
+            return neutral[rows], torch.zeros_like(base_h)
+        fused, gates = nat.apra_inputs(attr[rows], z_prev, r[rows])
+        if variant == 'recursive':
+            h_in = z_prev
+        elif variant == 'successor':
+            h_in = base_h + gates[:, :1] * (z_prev - base_h)
+        else:
+            h_in = base_h
+        e_in = ops.capped(evidence[rows] + fused, h_in, rcfg.evidence_cap)
+        if variant == 'interpretation':
+            return interpretation_update(tower, z_prev, record[rows]), torch.zeros_like(base_h)
+        z_native, correction = ops.refine(tower, h_in, e_in)
+        if variant == 'gated':
+            rest = neutral[rows]
+            return rest + ops.capped((z_prev - rest) + (z_native - rest), rest, 1.0), correction
+        if variant == 'successor':
+            return z_prev + gates[:, 1:] * (z_native - z_prev), correction
+        return z_native, correction
+
+    for event in range(E):
+        rows = running.nonzero()[:, 0]
+        if not len(rows):
+            break
+        m = len(rows)
+        content, cmask = candidates(window[rows], recall[rows], present[rows], record[rows], has[rows],
+                                    slots[rows] * (0 if opt.no_slots else 1))
+        decide = nat.next_operation(r[rows], h0[rows], attr[rows], z[rows], status[rows], has[rows].float(),
+                                    hot(reads[rows], 17), hot(nslot[rows], S + 1), seen[rows].float(),
+                                    hot(revised[rows], 3), present[rows].float())
+        legal = torch.stack((reads[rows] < opt.max_reads, has[rows] & (nslot[rows] < S),
+                             has[rows] & (refines[rows] < 2), has[rows] & (revised[rows] < 2),
+                             torch.ones(m, dtype=torch.bool), torch.ones(m, dtype=torch.bool)), 1)
+        gold_op = torch.full((m,), -1)
+        gold_key = torch.zeros(m, 16, dtype=torch.long)
+        if labelled:
+            at = goal[rows].clamp_max(GOALS - 1)
+            gold_op = batch['goal_op'][rows].gather(1, at[:, None])[:, 0]
+            gold_key = batch['goal_key'][rows, at]
+            is_query = gold_op == QUERY
+            if is_query.any():
+                _, available = segment_targets(content, cmask, gold_key)
+                lost = is_query & (~available | ~legal[:, QUERY])
+                gold_op = torch.where(lost, UNRESOLVED, gold_op)
+            gold_op = torch.where(gold_op < 0, UNRESOLVED, gold_op)
+            if losses is not None:
+                ok = legal.gather(1, gold_op[:, None])[:, 0] & programmed[rows]
+                if ok.any():
+                    ce = set_ce(decide[ok].masked_fill(~legal[ok], -1e9),
+                                F.one_hot(gold_op[ok], 6).bool())
+                    losses.add('operation', ce, gold_op[ok])
+        choice = decide.masked_fill(~legal, float('-inf')).argmax(-1)
+        if event == opt.probe_event:
+            probe['logits'] = h0.new_zeros(n, 6).index_copy(0, rows, decide)
+            probe['legal'][rows], probe['rows'][rows] = legal, True
+            if opt.force_op >= 0:
+                choice = torch.where(legal[:, opt.force_op], opt.force_op, choice)
+        if labelled:
+            forced = (torch.rand(m, generator=gen) < opt.teacher) | ('ops' in opt.oracle)
+            forced &= legal.gather(1, gold_op.clamp_min(0)[:, None])[:, 0] & (gold_op >= 0) & programmed[rows]
+            choice = torch.where(forced, gold_op, choice)
+            if opt.supplied_count:
+                target = batch['depth'][rows]
+                choice = torch.where((reads[rows] < target) & legal[:, QUERY], QUERY,
+                                     torch.where(batch['status'][rows] == 0, FINISH, UNRESOLVED))
+        ops_log[rows, event] = choice
+
+        # ------------------------------------------------ query: compose, read, interpret, update
+        at = (choice == QUERY).nonzero()[:, 0]
+        if len(at):
+            q_rows = rows[at]
+            c_content, c_mask = content[at], cmask[at]
+            seg = nat.compose(emb, r[q_rows], h0[q_rows], attr[q_rows], status[q_rows],
+                              hot(nslot[q_rows], S + 1), hot(reads[q_rows], 17), c_content, c_mask)
+            picked = seg.argmax(-1)
+            if labelled:
+                valid, available = segment_targets(c_content, c_mask, gold_key[at])
+                teach = (gold_op[at] == QUERY) & available
+                if losses is not None and teach.any():
+                    ce = set_ce(seg[teach].reshape(-1, seg.shape[-1]), valid[teach].reshape(-1, seg.shape[-1]))
+                    losses.add('operand', ce, torch.arange(2).repeat(int(teach.sum())))
+                force = teach & ((torch.rand(len(at), generator=gen) < opt.teacher) | ('keys' in opt.oracle))
+                first = valid.float().argmax(-1)
+                picked = torch.where(force[:, None], first, picked)
+            key = segment_content(c_content, picked)
+            if 'keys' in opt.oracle and labelled:
+                key = torch.where((gold_op[at] == QUERY)[:, None], gold_key[at], key)
+            q = harp.query_keys(tower, namespace, key)
+            page, top, margin, found = harp.rank(tables, q, table[q_rows], key if opt.verify_ties else None)
+            rec = harp.records(tables, table[q_rows], page, found)
+            if opt.no_evidence:
+                rec, found = rec * 0, found & False
+            status_logits, attr_new, e_new = nat.interpret(emb, rec, key, top, margin, found)
+            matched = found & (rec[:, 8:24] == key).all(-1)
+            truth = torch.where(matched, page_status(rec[:, 24]), MISSING)
+            if losses is not None:
+                losses.add('status', F.cross_entropy(status_logits, truth, reduction='none'), truth)
+            probs = F.softmax(status_logits, -1)
+            if 'status' in opt.oracle:
+                probs = F.one_hot(truth, 7).float()
+            k = reads[q_rows]
+            keys_log[q_rows, k] = key
+            status_pred[q_rows, k] = status_logits.argmax(-1)
+            status_gold[q_rows, k] = truth
+            if labelled:
+                right = (gold_op[at] == QUERY) & (key == gold_key[at]).all(-1)
+                key_right[q_rows, k] = right & good_so_far[q_rows]
+                good_so_far = good_so_far.index_put((q_rows,), good_so_far[q_rows] & right)
+                goal = goal.index_put((q_rows,), goal[q_rows] + right.long())
+            seen = seen.index_put((q_rows,), (history[q_rows] == key[:, None]).all(-1).any(-1))
+            history[q_rows, k] = key
+            reads = reads.index_put((q_rows,), k + 1)
+            record = record.index_put((q_rows,), rec)
+            has = has.index_put((q_rows,), found)
+            attr = attr.index_copy(0, q_rows, attr_new)
+            status = status.index_copy(0, q_rows, probs)
+            evidence = evidence.index_copy(0, q_rows, e_new)
+            z_new, d_new = apra_update(q_rows, z[q_rows])
+            z = z.index_copy(0, q_rows, z_new)
+            d = d.index_copy(0, q_rows, d_new)
+
+        # ------------------------------------------------ store, refine, revise
+        at = (choice == STORE).nonzero()[:, 0]
+        if len(at):
+            s_rows = rows[at]
+            slots = slots.clone()
+            slots[s_rows, nslot[s_rows].clamp_max(S - 1)] = record[s_rows, 24:32]
+            nslot = nslot.index_put((s_rows,), (nslot[s_rows] + 1).clamp_max(S))
+            if labelled:
+                goal = goal.index_put((s_rows,), goal[s_rows] + (gold_op[at] == STORE).long())
+        at = (choice == REFINE).nonzero()[:, 0]
+        if len(at):
+            f_rows = rows[at]
+            z_new, d_new = apra_update(f_rows, z[f_rows])
+            z, d = z.index_copy(0, f_rows, z_new), d.index_copy(0, f_rows, d_new)
+            refines = refines.index_put((f_rows,), refines[f_rows] + 1)
+            if labelled:
+                goal = goal.index_put((f_rows,), goal[f_rows] + (gold_op[at] == REFINE).long())
+        at = (choice == REVISE).nonzero()[:, 0]
+        if len(at):
+            v_rows = rows[at]
+            delta = nat.revise(h0[v_rows], z[v_rows], d[v_rows], attr[v_rows], r[v_rows], status[v_rows])
+            if opt.no_feedback:
+                delta = delta * 0
+            revised_h = h0[v_rows] + ops.capped(delta, h0[v_rows], APRA_CAP)
+            h0 = h0.index_copy(0, v_rows, revised_h)
+            r_new = nat.request(emb, revised_h, window[v_rows], recall[v_rows], present[v_rows])[1]
+            r = r.index_copy(0, v_rows, r_new)
+            revised = revised.index_put((v_rows,), revised[v_rows] + 1)
+            if labelled:
+                goal = goal.index_put((v_rows,), goal[v_rows] + (gold_op[at] == REVISE).long())
+
+        # ------------------------------------------------ finish: copy a visible byte or decode the computed latent
+        at = (choice == FINISH).nonzero()[:, 0]
+        if len(at):
+            d_rows = rows[at]
+            c_content, c_mask = content[at], cmask[at]
+            point = nat.point(emb, r[d_rows], h0[d_rows], attr[d_rows], status[d_rows], hot(nslot[d_rows], S + 1),
+                              hot(reads[d_rows], 17), z[d_rows], c_content, c_mask)
+            computed = nat.relation(emb, r[d_rows], slots[d_rows] * (0 if opt.no_slots else 1), nslot[d_rows],
+                                    window[d_rows], attr[d_rows], z[d_rows])
+            C = c_mask.shape[1]
+            picked = point.argmax(-1)
+            if labelled:
+                y = batch['y'][d_rows]
+                must_compute = batch['compute'][d_rows]
+                match = (c_content[..., 0] == y[:, None]) & c_mask & ~must_compute[:, None]
+                valid = torch.cat((match, (must_compute | ~match.any(-1))[:, None]), 1)
+                score = (batch['status'][d_rows] == 0) & (gold_op[at] == FINISH)
+                if losses is not None and score.any():
+                    losses.add('output', set_ce(point[score], valid[score]), must_compute[score].long())
+                force = score & ((torch.rand(len(at), generator=gen) < opt.teacher) | ('output' in opt.oracle))
+                picked = torch.where(force, valid.float().argmax(-1), picked)
+            source[d_rows] = picked
+            unit = lambda v: v / v.pow(2).mean(-1, keepdim=True).clamp_min(1e-12).sqrt()     # noqa: E731
+            latents = torch.cat((unit(emb[c_content[..., 0]]), unit(computed)[:, None]), 1)
+            latent = latents.gather(1, picked[:, None, None].expand(-1, 1, latents.shape[-1]))[:, 0]
+            if losses is not None:
+                soft = torch.einsum('nc,ncd->nd', F.softmax(point, -1), latents)
+                latent = latent + (soft - soft.detach())       # forward value exactly the served one
+            out = tower.act(latent)
+            logits = logits.index_copy(0, d_rows, out)
+            if losses is not None and labelled:
+                score = (batch['status'][d_rows] == 0) & (batch['goal_op'][d_rows] >= 0).any(-1)
+                if score.any():
+                    losses.add('answer', F.cross_entropy(out[score] * ANSWER_SCALE, batch['y'][d_rows][score],
+                                                         reduction='none'),
+                               batch['compute'][d_rows][score].long())
+            running = running.index_put((d_rows,), torch.zeros(len(at), dtype=torch.bool))
+            outcome = outcome.index_put((d_rows,), torch.full((len(at),), RESOLVED))
+
+        at = (choice == UNRESOLVED).nonzero()[:, 0]
+        if len(at):
+            u_rows = rows[at]
+            running = running.index_put((u_rows,), torch.zeros(len(at), dtype=torch.bool))
+            outcome = outcome.index_put((u_rows,), torch.full((len(at),), UNRESOLVED_OUT))
+
+    return {'logits': logits, 'status': outcome, 'reads': reads, 'ops': ops_log, 'keys': keys_log,
+            'key_right': key_right, 'status_pred': status_pred, 'status_gold': status_gold, 'revised': revised,
+            'probe': probe, 'source': source, 'slots': slots, 'h0': h0, 'z': z}
+
+
+def interpretation_update(tower, z: torch.Tensor, record: torch.Tensor) -> torch.Tensor:
+    """Variant D: the conserved Interpretation hop over the one selected record block (opt-in)."""
+    module = tower.relational.native.interpretation
+    out = []
+    for i in range(len(z)):
+        tokens = F.pad(record[i], (2, 0))[None]
+        valid = F.pad(torch.ones(1, 32, dtype=torch.bool), (2, 0))
+        from elpis_tower.interfaces.candidates import Candidates
+        block = Candidates(torch.zeros(1, dtype=torch.long), tokens, valid)
+        zi = z[i][None, None]
+        out.append(module._hop(zi, module.head.coarse_query(zi), tower.core.backbone.embed, block, 32, False)[0][0, 0])
+    return torch.stack(out)
+
+
+# ------------------------------------------------------------------ an episode
+def prepare_episode(tower, ep, opt: Options = Options(), losses: Losses | None = None) -> tuple:
+    """Perceive every byte and gather the action batch of the scored positions that need control (the labelled
+    ones while teaching, the engaged ones when serving). Unengaged positions belong to the direct path."""
+    gen = torch.Generator().manual_seed(opt.seed)
+    B, T = ep.x.shape
+    N = B * T
+    with torch.no_grad():
+        h = ops.orient(tower, ep.x, ep.signal)[0]
+    tables = harp.tables_of(tower, ep.pages, ep.pages2, ep.switch, T)
+    seen = perceive(tower, ep, h, tables, opt, losses, gen)
+    engaged = seen['engage_logit'] > 0
+    if 'engage' in opt.oracle:
+        engaged = ep.engage
+    chosen = ep.mask & (ep.engage if losses is not None else engaged)
+    rows = chosen.reshape(N).nonzero()[:, 0]
+    flat = lambda t: t.reshape(N, *t.shape[2:])[rows]                                        # noqa: E731
+    batch = {'h0': flat(h), 'window': flat(seen['window']), 'recall': flat(seen['recall']),
+             'present': flat(seen['present']), 'table': flat(tables.index), 'r': flat(seen['r']),
+             'goal_op': flat(ep.goal_op), 'goal_key': flat(ep.goal_key), 'y': flat(ep.y),
+             'compute': flat(ep.compute), 'status': flat(ep.status).long(), 'depth': flat(ep.depth).clamp_max(16)}
+    info = {'rows': rows, 'engaged': engaged, 'engage_logit': seen['engage_logit'], 'recall': seen['recall'],
+            'present': seen['present'], 'writes': seen['writes'], 'erases': seen['erases'],
+            'memory_reads': seen['reads_mem']}
+    return tables, batch, info, gen
+
+
+def run_episode(tower, ep, opt: Options = Options(), losses: Losses | None = None) -> dict:
+    tables, batch, info, gen = prepare_episode(tower, ep, opt, losses)
+    return {**info, 'action': act(tower, tables, batch, opt, losses, gen)}
