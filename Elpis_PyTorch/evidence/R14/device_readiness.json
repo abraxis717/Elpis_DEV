@@ -1,0 +1,29 @@
+{
+ "schema": "elpis-r14-device-readiness/1",
+ "torch": "2.8.0+cu128",
+ "cuda_available": false,
+ "nvidia_smi": null,
+ "status": "BLOCKED",
+ "target": "NVIDIA RTX PRO 4000 Blackwell (24 GB)",
+ "entry_point": "on the target: python -B qualification/suites/q14_device.py (placement, forward, serving and swarm parity, controller decisions, protected columns, batched operator calls and operator latency against the CPU reference; accelerator training is not covered)",
+ "cpu_receipt": "q14_device.json",
+ "cpu_checks": {
+  "passed": 16,
+  "total": 16,
+  "blocked": [
+   "cuda_placement",
+   "cuda_forward_parity",
+   "cuda_serving_parity",
+   "cuda_memory_control_parity",
+   "cuda_protected_columns",
+   "cuda_batched_operator",
+   "cuda_operator_latency",
+   "blackwell_24gb_qualification"
+  ]
+ },
+ "not_claimed": [
+  "CUDA execution",
+  "CUDA numerical parity",
+  "GPU latency or throughput"
+ ]
+}

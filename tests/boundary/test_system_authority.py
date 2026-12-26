@@ -97,12 +97,30 @@ def test_forbidden_beta_structure_is_absent():
     for name in policy["forbidden_top_level_paths"]:
         assert not (REPO / name).exists(), f"beta surface resurrected: {name}"
     patterns = [re.compile(p) for p in policy["forbidden_directory_name_patterns"]]
+    exemptions = [(e["path"], e["pattern"]) for e in policy["directory_name_exemptions"]]
     forbidden_files = set(policy["forbidden_files"])
+    used = set()
     for path in repository_files():
         rel = path.relative_to(REPO)
         assert rel.name not in forbidden_files, f"beta authority file resurrected: {rel}"
-        for part in rel.parts[:-1]:
-            assert not any(p.match(part) for p in patterns), f"beta directory taxonomy resurrected: {rel}"
+        for depth, part in enumerate(rel.parts[:-1], start=1):
+            directory = "/".join(rel.parts[:depth])
+            for pattern in (p.pattern for p in patterns if p.match(part)):
+                covering = {(at, rule) for at, rule in exemptions
+                            if rule == pattern and (directory == at or directory.startswith(at + "/"))}
+                assert covering, f"beta directory taxonomy resurrected: {rel}"
+                used |= covering
+    assert used == set(exemptions), f"stale directory name exemptions: {sorted(set(exemptions) - used)}"
+
+
+def test_directory_name_exemptions_are_narrow():
+    """An exemption names one rule, one existing directory and a reason, and never reaches a canonical tree."""
+    policy = SYSTEM["boundary_policy"]
+    for entry in policy["directory_name_exemptions"]:
+        assert entry["pattern"] in policy["forbidden_directory_name_patterns"] and entry["reason"], entry
+        parts = entry["path"].split("/")
+        assert len(parts) > 1 and parts[0] not in ("src", "native") and ".." not in parts, entry
+        assert (REPO / entry["path"]).is_dir(), entry
 
 
 def test_distribution_identity_is_development_only():

@@ -1,0 +1,137 @@
+{
+ "suite": "q11_runtime",
+ "phase": "R11",
+ "result": "PASS",
+ "utc": "2026-12-26T01:04:40+00:00",
+ "seed": 40001,
+ "checks_total": 14,
+ "checks_passed": 14,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {},
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "ce0853f1ccc830b6e19dba37c7dfc604acd78d9e",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "split: every output equals the unsplit default runtime bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "deadline: every output equals the unsplit default runtime bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "budget: every output equals the unsplit default runtime bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "immediate: every output equals the unsplit default runtime bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "a tight latency budget lowers batch limits",
+   "detail": {
+    "limits": {
+     "('decide', 'one')": 3,
+     "('advance', 1)": 1,
+     "('refined',)": 1
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "direct requests overtake running recurrences"
+  },
+  {
+   "ok": true,
+   "check": "no two bulk operations run back to back while interactive work waits",
+   "detail": {
+    "violations": 0,
+    "dispatches": 39
+   }
+  },
+  {
+   "ok": true,
+   "check": "under unending interactive load recurrences finish in the order they arrived",
+   "detail": {
+    "order": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "done": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "dispatches": 100
+   }
+  },
+  {
+   "ok": true,
+   "check": "a zero deadline is counted as missed",
+   "detail": {
+    "counters": {
+     "created": 4,
+     "failed": 1,
+     "done": 1,
+     "deadline_missed": 1
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "earliest deadlines are served first"
+  },
+  {
+   "ok": true,
+   "check": "a recurrence cancelled mid-hop commits nothing and holds no ticket"
+  },
+  {
+   "ok": true,
+   "check": "the drone continues exactly as if the cancelled request had not been made"
+  },
+  {
+   "ok": true,
+   "check": "reference counting reclaims every retired session, context and evidence",
+   "detail": {
+    "alive": 0,
+    "tracked": 21
+   }
+  },
+  {
+   "ok": true,
+   "check": "and every shared block, directory, segment and posting group",
+   "detail": {
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 20,
+     "misses": 6,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    }
+   }
+  }
+ ]
+}

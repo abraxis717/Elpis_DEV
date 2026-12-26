@@ -1,0 +1,1935 @@
+{
+ "schema": "elpis-relational-architecture-comparison/1",
+ "seeds": [
+  40001,
+  7,
+  123
+ ],
+ "conditions": {
+  "random": {
+   "A": {
+    "seeds": 3,
+    "macro_accuracy": 0.0037,
+    "macro_soft_accuracy": 0.0037,
+    "macro_ce": 5.5757,
+    "accuracy": {
+     "local": {
+      "mean": 0.003,
+      "seeds": [
+       0.0023,
+       0.0038,
+       0.0028
+      ]
+     },
+     "lookup1": {
+      "mean": 0.0062,
+      "seeds": [
+       0.0082,
+       0.0026,
+       0.0077
+      ]
+     },
+     "lookup2": {
+      "mean": 0.0026,
+      "seeds": [
+       0.0079,
+       0.0,
+       0.0
+      ]
+     },
+     "register": {
+      "mean": 0.0017,
+      "seeds": [
+       0.0,
+       0.0052,
+       0.0
+      ]
+     },
+     "register_lookup": {
+      "mean": 0.0069,
+      "seeds": [
+       0.0104,
+       0.0104,
+       0.0
+      ]
+     },
+     "delayed": {
+      "mean": 0.0,
+      "seeds": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "temporal": {
+      "mean": 0.0049,
+      "seeds": [
+       0.0117,
+       0.0029,
+       0.0
+      ]
+     },
+     "geometric": {
+      "mean": 0.0039,
+      "seeds": [
+       0.0078,
+       0.0039,
+       0.0
+      ]
+     },
+     "register_chain": {
+      "mean": 0.0104,
+      "seeds": [
+       0.0052,
+       0.026,
+       0.0
+      ]
+     }
+    },
+    "kinds_meeting_threshold": [],
+    "hops_per_position": 0.0,
+    "destination_accuracy": 0.0,
+    "trainable_parameters": null,
+    "total_parameters": 652972,
+    "active_per_route": null,
+    "macs_per_position": null,
+    "train_seconds": null,
+    "frozen_unchanged": null
+   },
+   "B": {
+    "seeds": 3,
+    "macro_accuracy": 0.1979,
+    "macro_soft_accuracy": 0.1979,
+    "macro_ce": 5.1432,
+    "accuracy": {
+     "local": {
+      "mean": 0.8218,
+      "seeds": [
+       0.8707,
+       0.7847,
+       0.8099
+      ]
+     },
+     "lookup1": {
+      "mean": 0.044,
+      "seeds": [
+       0.0543,
+       0.0418,
+       0.036
+      ]
+     },
+     "lookup2": {
+      "mean": 0.0441,
+      "seeds": [
+       0.0397,
+       0.0576,
+       0.0351
+      ]
+     },
+     "register": {
+      "mean": 0.2552,
+      "seeds": [
+       0.2604,
+       0.25,
+       0.2552
+      ]
+     },
+     "register_lookup": {
+      "mean": 0.0347,
+      "seeds": [
+       0.0469,
+       0.0521,
+       0.0052
+      ]
+     },
+     "delayed": {
+      "mean": 0.0417,
+      "seeds": [
+       0.0703,
+       0.0391,
+       0.0156
+      ]
+     },
+     "temporal": {
+      "mean": 0.1709,
+      "seeds": [
+       0.1406,
+       0.1855,
+       0.1865
+      ]
+     },
+     "geometric": {
+      "mean": 0.1706,
+      "seeds": [
+       0.1436,
+       0.1904,
+       0.1777
+      ]
+     },
+     "register_chain": {
+      "mean": 0.0486,
+      "seeds": [
+       0.0469,
+       0.0625,
+       0.0365
+      ]
+     }
+    },
+    "kinds_meeting_threshold": [
+     "local"
+    ],
+    "hops_per_position": 0.0,
+    "destination_accuracy": 0.0,
+    "trainable_parameters": 198400,
+    "total_parameters": 851372,
+    "active_per_route": null,
+    "macs_per_position": null,
+    "train_seconds": 340.0667,
+    "frozen_unchanged": true
+   },
+   "C": {
+    "seeds": 3,
+    "macro_accuracy": 0.4276,
+    "macro_soft_accuracy": 0.4282,
+    "macro_ce": 4.4781,
+    "accuracy": {
+     "local": {
+      "mean": 0.9823,
+      "seeds": [
+       0.9735,
+       0.9833,
+       0.9901
+      ]
+     },
+     "lookup1": {
+      "mean": 0.921,
+      "seeds": [
+       0.9185,
+       0.9243,
+       0.9203
+      ]
+     },
+     "lookup2": {
+      "mean": 0.0653,
+      "seeds": [
+       0.0714,
+       0.0719,
+       0.0526
+      ]
+     },
+     "register": {
+      "mean": 0.1753,
+      "seeds": [
+       0.1875,
+       0.1406,
+       0.1979
+      ]
+     },
+     "register_lookup": {
+      "mean": 0.0764,
+      "seeds": [
+       0.0833,
+       0.099,
+       0.0469
+      ]
+     },
+     "delayed": {
+      "mean": 0.0912,
+      "seeds": [
+       0.0938,
+       0.0625,
+       0.1172
+      ]
+     },
+     "temporal": {
+      "mean": 0.9984,
+      "seeds": [
+       1.0,
+       0.9971,
+       0.998
+      ]
+     },
+     "geometric": {
+      "mean": 0.1107,
+      "seeds": [
+       0.1094,
+       0.0986,
+       0.124
+      ]
+     },
+     "register_chain": {
+      "mean": 0.0955,
+      "seeds": [
+       0.0833,
+       0.0781,
+       0.125
+      ]
+     }
+    },
+    "kinds_meeting_threshold": [
+     "local",
+     "lookup1",
+     "temporal"
+    ],
+    "hops_per_position": 1.9987,
+    "destination_accuracy": 0.0173,
+    "trainable_parameters": 336201,
+    "total_parameters": 989173,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 327622,
+     "plan2": 327622
+    },
+    "macs_per_position": {
+     "plan0": 545024,
+     "plan1": 1033088,
+     "plan2": 1521152,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    },
+    "train_seconds": 560.4333,
+    "frozen_unchanged": true
+   },
+   "C_small": {
+    "seeds": 3,
+    "macro_accuracy": 0.4275,
+    "macro_soft_accuracy": 0.4284,
+    "macro_ce": 4.5105,
+    "accuracy": {
+     "local": {
+      "mean": 0.9634,
+      "seeds": [
+       0.9679,
+       0.9789,
+       0.9433
+      ]
+     },
+     "lookup1": {
+      "mean": 0.9189,
+      "seeds": [
+       0.8967,
+       0.9243,
+       0.9357
+      ]
+     },
+     "lookup2": {
+      "mean": 0.0688,
+      "seeds": [
+       0.0714,
+       0.0647,
+       0.0702
+      ]
+     },
+     "register": {
+      "mean": 0.1389,
+      "seeds": [
+       0.151,
+       0.1146,
+       0.151
+      ]
+     },
+     "register_lookup": {
+      "mean": 0.0955,
+      "seeds": [
+       0.0885,
+       0.1615,
+       0.0365
+      ]
+     },
+     "delayed": {
+      "mean": 0.1224,
+      "seeds": [
+       0.1719,
+       0.0703,
+       0.125
+      ]
+     },
+     "temporal": {
+      "mean": 0.998,
+      "seeds": [
+       1.0,
+       0.9961,
+       0.998
+      ]
+     },
+     "geometric": {
+      "mean": 0.1139,
+      "seeds": [
+       0.1084,
+       0.1035,
+       0.1299
+      ]
+     },
+     "register_chain": {
+      "mean": 0.0955,
+      "seeds": [
+       0.0573,
+       0.0833,
+       0.1458
+      ]
+     }
+    },
+    "kinds_meeting_threshold": [
+     "local",
+     "lookup1",
+     "temporal"
+    ],
+    "hops_per_position": 1.9993,
+    "destination_accuracy": 0.0175,
+    "trainable_parameters": 250185,
+    "total_parameters": 903157,
+    "active_per_route": {
+     "plan0": 149892,
+     "plan1": 241606,
+     "plan2": 241606
+    },
+    "macs_per_position": {
+     "plan0": 446720,
+     "plan1": 873344,
+     "plan2": 1299968,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 184576
+    },
+    "train_seconds": 545.5,
+    "frozen_unchanged": true
+   },
+   "D": {
+    "seeds": 3,
+    "macro_accuracy": 0.4345,
+    "macro_soft_accuracy": 0.4325,
+    "macro_ce": 4.4639,
+    "accuracy": {
+     "local": {
+      "mean": 0.9597,
+      "seeds": [
+       0.9828,
+       0.945,
+       0.9513
+      ]
+     },
+     "lookup1": {
+      "mean": 0.9245,
+      "seeds": [
+       0.9266,
+       0.9138,
+       0.9332
+      ]
+     },
+     "lookup2": {
+      "mean": 0.0794,
+      "seeds": [
+       0.0873,
+       0.0719,
+       0.0789
+      ]
+     },
+     "register": {
+      "mean": 0.2205,
+      "seeds": [
+       0.1771,
+       0.2135,
+       0.2708
+      ]
+     },
+     "register_lookup": {
+      "mean": 0.0851,
+      "seeds": [
+       0.1042,
+       0.099,
+       0.0521
+      ]
+     },
+     "delayed": {
+      "mean": 0.0964,
+      "seeds": [
+       0.1016,
+       0.0703,
+       0.1172
+      ]
+     },
+     "temporal": {
+      "mean": 0.9977,
+      "seeds": [
+       1.0,
+       0.9951,
+       0.998
+      ]
+     },
+     "geometric": {
+      "mean": 0.1126,
+      "seeds": [
+       0.1094,
+       0.0996,
+       0.1289
+      ]
+     },
+     "register_chain": {
+      "mean": 0.0972,
+      "seeds": [
+       0.0885,
+       0.0938,
+       0.1094
+      ]
+     }
+    },
+    "kinds_meeting_threshold": [
+     "local",
+     "lookup1",
+     "temporal"
+    ],
+    "hops_per_position": 1.9919,
+    "destination_accuracy": 0.0201,
+    "trainable_parameters": 337269,
+    "total_parameters": 990241,
+    "active_per_route": {
+     "plan0": 224900,
+     "plan1": 354758,
+     "plan2": 354758
+    },
+    "macs_per_position": {
+     "plan0": 484864,
+     "plan1": 912768,
+     "plan2": 1340672,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 222720
+    },
+    "train_seconds": 712.4333,
+    "frozen_unchanged": true
+   },
+   "E": {
+    "seeds": 3,
+    "macro_accuracy": 0.4338,
+    "macro_soft_accuracy": 0.4342,
+    "macro_ce": 4.4665,
+    "accuracy": {
+     "local": {
+      "mean": 0.9763,
+      "seeds": [
+       0.9935,
+       0.9823,
+       0.9532
+      ]
+     },
+     "lookup1": {
+      "mean": 0.9377,
+      "seeds": [
+       0.9375,
+       0.9269,
+       0.9486
+      ]
+     },
+     "lookup2": {
+      "mean": 0.0777,
+      "seeds": [
+       0.1111,
+       0.0432,
+       0.0789
+      ]
+     },
+     "register": {
+      "mean": 0.1892,
+      "seeds": [
+       0.1615,
+       0.1458,
+       0.2604
+      ]
+     },
+     "register_lookup": {
+      "mean": 0.0764,
+      "seeds": [
+       0.0938,
+       0.0938,
+       0.0417
+      ]
+     },
+     "delayed": {
+      "mean": 0.1042,
+      "seeds": [
+       0.1484,
+       0.0703,
+       0.0938
+      ]
+     },
+     "temporal": {
+      "mean": 0.9977,
+      "seeds": [
+       1.0,
+       0.9971,
+       0.9961
+      ]
+     },
+     "geometric": {
+      "mean": 0.111,
+      "seeds": [
+       0.1074,
+       0.0977,
+       0.1279
+      ]
+     },
+     "register_chain": {
+      "mean": 0.0764,
+      "seeds": [
+       0.0885,
+       0.0469,
+       0.0938
+      ]
+     }
+    },
+    "kinds_meeting_threshold": [
+     "local",
+     "lookup1",
+     "temporal"
+    ],
+    "hops_per_position": 1.9984,
+    "destination_accuracy": 0.0179,
+    "trainable_parameters": 336469,
+    "total_parameters": 989441,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 340678,
+     "plan2": 340678
+    },
+    "macs_per_position": {
+     "plan0": 545024,
+     "plan1": 996992,
+     "plan2": 1448960,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    },
+    "train_seconds": 1256.2667,
+    "frozen_unchanged": true
+   },
+   "F": {
+    "seeds": 3,
+    "macro_accuracy": 0.6158,
+    "macro_soft_accuracy": 0.6212,
+    "macro_ce": 1.154,
+    "accuracy": {
+     "local": {
+      "mean": 1.0,
+      "seeds": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "lookup1": {
+      "mean": 0.3758,
+      "seeds": [
+       0.2201,
+       0.8225,
+       0.0848
+      ]
+     },
+     "lookup2": {
+      "mean": 0.0838,
+      "seeds": [
+       0.1429,
+       0.0647,
+       0.0439
+      ]
+     },
+     "register": {
+      "mean": 0.9583,
+      "seeds": [
+       0.9062,
+       0.9688,
+       1.0
+      ]
+     },
+     "register_lookup": {
+      "mean": 0.4271,
+      "seeds": [
+       0.2812,
+       0.9375,
+       0.0625
+      ]
+     },
+     "delayed": {
+      "mean": 0.3958,
+      "seeds": [
+       0.1562,
+       1.0,
+       0.0312
+      ]
+     },
+     "temporal": {
+      "mean": 0.8398,
+      "seeds": [
+       1.0,
+       0.5195,
+       1.0
+      ]
+     },
+     "geometric": {
+      "mean": 0.8454,
+      "seeds": [
+       1.0,
+       0.5361,
+       1.0
+      ]
+     },
+     "register_chain": {
+      "mean": 0.0938,
+      "seeds": [
+       0.125,
+       0.0625,
+       0.0938
+      ]
+     }
+    },
+    "kinds_meeting_threshold": [
+     "local",
+     "register",
+     "temporal",
+     "geometric"
+    ],
+    "hops_per_position": 0.904,
+    "destination_accuracy": 0.3892,
+    "trainable_parameters": 989173,
+    "total_parameters": 989173,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 327622,
+     "plan2": 327622
+    },
+    "macs_per_position": {
+     "plan0": 545024,
+     "plan1": 1033088,
+     "plan2": 1521152,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    },
+    "train_seconds": 860.6,
+    "frozen_unchanged": null
+   },
+   "G": {
+    "seeds": 3,
+    "macro_accuracy": 0.1766,
+    "macro_soft_accuracy": 0.1766,
+    "macro_ce": 4.7852,
+    "accuracy": {
+     "local": {
+      "mean": 0.1182,
+      "seeds": [
+       0.1023,
+       0.155,
+       0.0974
+      ]
+     },
+     "lookup1": {
+      "mean": 0.0766,
+      "seeds": [
+       0.0978,
+       0.0653,
+       0.0668
+      ]
+     },
+     "lookup2": {
+      "mean": 0.0685,
+      "seeds": [
+       0.0476,
+       0.0791,
+       0.0789
+      ]
+     },
+     "register": {
+      "mean": 0.0399,
+      "seeds": [
+       0.0625,
+       0.0312,
+       0.026
+      ]
+     },
+     "register_lookup": {
+      "mean": 0.0625,
+      "seeds": [
+       0.0938,
+       0.0938,
+       0.0
+      ]
+     },
+     "delayed": {
+      "mean": 0.0834,
+      "seeds": [
+       0.0938,
+       0.0625,
+       0.0938
+      ]
+     },
+     "temporal": {
+      "mean": 0.4837,
+      "seeds": [
+       0.4707,
+       0.4619,
+       0.5186
+      ]
+     },
+     "geometric": {
+      "mean": 0.4802,
+      "seeds": [
+       0.4971,
+       0.4385,
+       0.5049
+      ]
+     },
+     "register_chain": {
+      "mean": 0.0834,
+      "seeds": [
+       0.0938,
+       0.0625,
+       0.0938
+      ]
+     }
+    },
+    "kinds_meeting_threshold": [],
+    "hops_per_position": 0.5761,
+    "destination_accuracy": 0.4302,
+    "trainable_parameters": 336201,
+    "total_parameters": 989173,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 327622,
+     "plan2": 327622
+    },
+    "macs_per_position": {
+     "plan0": 545024,
+     "plan1": 1033088,
+     "plan2": 1521152,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    },
+    "train_seconds": 569.0,
+    "frozen_unchanged": true
+   }
+  },
+  "pretrained": {
+   "A": {
+    "seeds": 3,
+    "macro_accuracy": 0.1708,
+    "macro_soft_accuracy": 0.1708,
+    "macro_ce": 10.1676,
+    "accuracy": {
+     "local": {
+      "mean": 0.0,
+      "seeds": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "lookup1": {
+      "mean": 0.1639,
+      "seeds": [
+       0.1576,
+       0.1567,
+       0.1774
+      ]
+     },
+     "lookup2": {
+      "mean": 0.107,
+      "seeds": [
+       0.119,
+       0.0791,
+       0.1228
+      ]
+     },
+     "register": {
+      "mean": 1.0,
+      "seeds": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "register_lookup": {
+      "mean": 0.0121,
+      "seeds": [
+       0.0,
+       0.0104,
+       0.026
+      ]
+     },
+     "delayed": {
+      "mean": 0.0833,
+      "seeds": [
+       0.0703,
+       0.1016,
+       0.0781
+      ]
+     },
+     "temporal": {
+      "mean": 0.0,
+      "seeds": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "geometric": {
+      "mean": 0.0,
+      "seeds": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "register_chain": {
+      "mean": 0.0087,
+      "seeds": [
+       0.0,
+       0.0,
+       0.026
+      ]
+     }
+    },
+    "kinds_meeting_threshold": [
+     "register"
+    ],
+    "hops_per_position": 0.0,
+    "destination_accuracy": 0.0,
+    "trainable_parameters": null,
+    "total_parameters": 652972,
+    "active_per_route": null,
+    "macs_per_position": null,
+    "train_seconds": null,
+    "frozen_unchanged": null
+   },
+   "B": {
+    "seeds": 3,
+    "macro_accuracy": 0.1819,
+    "macro_soft_accuracy": 0.1819,
+    "macro_ce": 5.0625,
+    "accuracy": {
+     "local": {
+      "mean": 0.001,
+      "seeds": [
+       0.0005,
+       0.0024,
+       0.0
+      ]
+     },
+     "lookup1": {
+      "mean": 0.1625,
+      "seeds": [
+       0.1848,
+       0.1201,
+       0.1825
+      ]
+     },
+     "lookup2": {
+      "mean": 0.1066,
+      "seeds": [
+       0.1905,
+       0.0504,
+       0.0789
+      ]
+     },
+     "register": {
+      "mean": 1.0,
+      "seeds": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "register_lookup": {
+      "mean": 0.0504,
+      "seeds": [
+       0.0469,
+       0.0677,
+       0.0365
+      ]
+     },
+     "delayed": {
+      "mean": 0.1302,
+      "seeds": [
+       0.0938,
+       0.1172,
+       0.1797
+      ]
+     },
+     "temporal": {
+      "mean": 0.0023,
+      "seeds": [
+       0.0,
+       0.0068,
+       0.0
+      ]
+     },
+     "geometric": {
+      "mean": 0.002,
+      "seeds": [
+       0.0,
+       0.0059,
+       0.0
+      ]
+     },
+     "register_chain": {
+      "mean": 0.0504,
+      "seeds": [
+       0.0521,
+       0.0417,
+       0.0573
+      ]
+     }
+    },
+    "kinds_meeting_threshold": [
+     "register"
+    ],
+    "hops_per_position": 0.0,
+    "destination_accuracy": 0.0,
+    "trainable_parameters": 198400,
+    "total_parameters": 851372,
+    "active_per_route": null,
+    "macs_per_position": null,
+    "train_seconds": 337.5333,
+    "frozen_unchanged": true
+   },
+   "C": {
+    "seeds": 3,
+    "macro_accuracy": 0.318,
+    "macro_soft_accuracy": 0.3205,
+    "macro_ce": 3.2765,
+    "accuracy": {
+     "local": {
+      "mean": 0.1083,
+      "seeds": [
+       0.0284,
+       0.2871,
+       0.0095
+      ]
+     },
+     "lookup1": {
+      "mean": 0.3093,
+      "seeds": [
+       0.2418,
+       0.4856,
+       0.2005
+      ]
+     },
+     "lookup2": {
+      "mean": 0.0672,
+      "seeds": [
+       0.0556,
+       0.0935,
+       0.0526
+      ]
+     },
+     "register": {
+      "mean": 1.0,
+      "seeds": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "register_lookup": {
+      "mean": 0.0851,
+      "seeds": [
+       0.0885,
+       0.099,
+       0.0677
+      ]
+     },
+     "delayed": {
+      "mean": 0.0859,
+      "seeds": [
+       0.0625,
+       0.0703,
+       0.125
+      ]
+     },
+     "temporal": {
+      "mean": 0.443,
+      "seeds": [
+       0.2705,
+       0.8799,
+       0.1787
+      ]
+     },
+     "geometric": {
+      "mean": 0.4456,
+      "seeds": [
+       0.2725,
+       0.8906,
+       0.1738
+      ]
+     },
+     "register_chain": {
+      "mean": 0.0972,
+      "seeds": [
+       0.0417,
+       0.1458,
+       0.1042
+      ]
+     }
+    },
+    "kinds_meeting_threshold": [
+     "register"
+    ],
+    "hops_per_position": 1.8446,
+    "destination_accuracy": 0.0456,
+    "trainable_parameters": 336201,
+    "total_parameters": 989173,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 327622,
+     "plan2": 327622
+    },
+    "macs_per_position": {
+     "plan0": 545024,
+     "plan1": 1033088,
+     "plan2": 1521152,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    },
+    "train_seconds": 556.5333,
+    "frozen_unchanged": true
+   },
+   "C_small": {
+    "seeds": 3,
+    "macro_accuracy": 0.304,
+    "macro_soft_accuracy": 0.3148,
+    "macro_ce": 3.3348,
+    "accuracy": {
+     "local": {
+      "mean": 0.0942,
+      "seeds": [
+       0.054,
+       0.1928,
+       0.0359
+      ]
+     },
+     "lookup1": {
+      "mean": 0.33,
+      "seeds": [
+       0.2554,
+       0.4648,
+       0.2699
+      ]
+     },
+     "lookup2": {
+      "mean": 0.055,
+      "seeds": [
+       0.0794,
+       0.0504,
+       0.0351
+      ]
+     },
+     "register": {
+      "mean": 1.0,
+      "seeds": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "register_lookup": {
+      "mean": 0.0712,
+      "seeds": [
+       0.0573,
+       0.0729,
+       0.0833
+      ]
+     },
+     "delayed": {
+      "mean": 0.0964,
+      "seeds": [
+       0.0781,
+       0.1172,
+       0.0938
+      ]
+     },
+     "temporal": {
+      "mean": 0.3903,
+      "seeds": [
+       0.1758,
+       0.8438,
+       0.1514
+      ]
+     },
+     "geometric": {
+      "mean": 0.3949,
+      "seeds": [
+       0.1816,
+       0.8477,
+       0.1553
+      ]
+     },
+     "register_chain": {
+      "mean": 0.0677,
+      "seeds": [
+       0.0417,
+       0.1042,
+       0.0573
+      ]
+     }
+    },
+    "kinds_meeting_threshold": [
+     "register"
+    ],
+    "hops_per_position": 1.7823,
+    "destination_accuracy": 0.0375,
+    "trainable_parameters": 250185,
+    "total_parameters": 903157,
+    "active_per_route": {
+     "plan0": 149892,
+     "plan1": 241606,
+     "plan2": 241606
+    },
+    "macs_per_position": {
+     "plan0": 446720,
+     "plan1": 873344,
+     "plan2": 1299968,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 184576
+    },
+    "train_seconds": 538.7,
+    "frozen_unchanged": true
+   },
+   "D": {
+    "seeds": 3,
+    "macro_accuracy": 0.3139,
+    "macro_soft_accuracy": 0.3153,
+    "macro_ce": 3.2748,
+    "accuracy": {
+     "local": {
+      "mean": 0.0888,
+      "seeds": [
+       0.0195,
+       0.2139,
+       0.0331
+      ]
+     },
+     "lookup1": {
+      "mean": 0.3002,
+      "seeds": [
+       0.2799,
+       0.4151,
+       0.2057
+      ]
+     },
+     "lookup2": {
+      "mean": 0.0679,
+      "seeds": [
+       0.127,
+       0.0504,
+       0.0263
+      ]
+     },
+     "register": {
+      "mean": 1.0,
+      "seeds": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "register_lookup": {
+      "mean": 0.0695,
+      "seeds": [
+       0.0469,
+       0.1042,
+       0.0573
+      ]
+     },
+     "delayed": {
+      "mean": 0.1042,
+      "seeds": [
+       0.0938,
+       0.1016,
+       0.1172
+      ]
+     },
+     "temporal": {
+      "mean": 0.4375,
+      "seeds": [
+       0.2207,
+       0.8711,
+       0.2207
+      ]
+     },
+     "geometric": {
+      "mean": 0.4431,
+      "seeds": [
+       0.2305,
+       0.876,
+       0.2227
+      ]
+     },
+     "register_chain": {
+      "mean": 0.0955,
+      "seeds": [
+       0.0938,
+       0.125,
+       0.0677
+      ]
+     }
+    },
+    "kinds_meeting_threshold": [
+     "register"
+    ],
+    "hops_per_position": 1.6393,
+    "destination_accuracy": 0.0642,
+    "trainable_parameters": 337269,
+    "total_parameters": 990241,
+    "active_per_route": {
+     "plan0": 224900,
+     "plan1": 354758,
+     "plan2": 354758
+    },
+    "macs_per_position": {
+     "plan0": 484864,
+     "plan1": 912768,
+     "plan2": 1340672,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 222720
+    },
+    "train_seconds": 672.2,
+    "frozen_unchanged": true
+   },
+   "E": {
+    "seeds": 3,
+    "macro_accuracy": 0.3017,
+    "macro_soft_accuracy": 0.3048,
+    "macro_ce": 3.3132,
+    "accuracy": {
+     "local": {
+      "mean": 0.1324,
+      "seeds": [
+       0.0451,
+       0.3148,
+       0.0374
+      ]
+     },
+     "lookup1": {
+      "mean": 0.2523,
+      "seeds": [
+       0.1087,
+       0.5144,
+       0.1337
+      ]
+     },
+     "lookup2": {
+      "mean": 0.0555,
+      "seeds": [
+       0.0794,
+       0.0432,
+       0.0439
+      ]
+     },
+     "register": {
+      "mean": 1.0,
+      "seeds": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "register_lookup": {
+      "mean": 0.059,
+      "seeds": [
+       0.0312,
+       0.0729,
+       0.0729
+      ]
+     },
+     "delayed": {
+      "mean": 0.0859,
+      "seeds": [
+       0.0312,
+       0.0703,
+       0.1562
+      ]
+     },
+     "temporal": {
+      "mean": 0.4092,
+      "seeds": [
+       0.207,
+       0.8818,
+       0.1387
+      ]
+     },
+     "geometric": {
+      "mean": 0.419,
+      "seeds": [
+       0.2227,
+       0.8994,
+       0.1348
+      ]
+     },
+     "register_chain": {
+      "mean": 0.1007,
+      "seeds": [
+       0.0677,
+       0.1458,
+       0.0885
+      ]
+     }
+    },
+    "kinds_meeting_threshold": [
+     "register"
+    ],
+    "hops_per_position": 1.5457,
+    "destination_accuracy": 0.1932,
+    "trainable_parameters": 336469,
+    "total_parameters": 989441,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 340678,
+     "plan2": 340678
+    },
+    "macs_per_position": {
+     "plan0": 545024,
+     "plan1": 996992,
+     "plan2": 1448960,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    },
+    "train_seconds": 870.0667,
+    "frozen_unchanged": true
+   },
+   "F": {
+    "seeds": 3,
+    "macro_accuracy": 0.5765,
+    "macro_soft_accuracy": 0.5929,
+    "macro_ce": 1.3427,
+    "accuracy": {
+     "local": {
+      "mean": 1.0,
+      "seeds": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "lookup1": {
+      "mean": 0.3889,
+      "seeds": [
+       0.0978,
+       0.1358,
+       0.9332
+      ]
+     },
+     "lookup2": {
+      "mean": 0.1211,
+      "seeds": [
+       0.1667,
+       0.1439,
+       0.0526
+      ]
+     },
+     "register": {
+      "mean": 0.9687,
+      "seeds": [
+       1.0,
+       0.9062,
+       1.0
+      ]
+     },
+     "register_lookup": {
+      "mean": 0.0677,
+      "seeds": [
+       0.0625,
+       0.0938,
+       0.0469
+      ]
+     },
+     "delayed": {
+      "mean": 0.0755,
+      "seeds": [
+       0.125,
+       0.0312,
+       0.0703
+      ]
+     },
+     "temporal": {
+      "mean": 0.9958,
+      "seeds": [
+       0.9873,
+       1.0,
+       1.0
+      ]
+     },
+     "geometric": {
+      "mean": 0.9945,
+      "seeds": [
+       0.9834,
+       1.0,
+       1.0
+      ]
+     },
+     "register_chain": {
+      "mean": 0.1007,
+      "seeds": [
+       0.0833,
+       0.125,
+       0.0938
+      ]
+     }
+    },
+    "kinds_meeting_threshold": [
+     "local",
+     "register",
+     "temporal",
+     "geometric"
+    ],
+    "hops_per_position": 1.0059,
+    "destination_accuracy": 0.2131,
+    "trainable_parameters": 989173,
+    "total_parameters": 989173,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 327622,
+     "plan2": 327622
+    },
+    "macs_per_position": {
+     "plan0": 545024,
+     "plan1": 1033088,
+     "plan2": 1521152,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    },
+    "train_seconds": 758.7667,
+    "frozen_unchanged": null
+   },
+   "G": {
+    "seeds": 3,
+    "macro_accuracy": 0.1946,
+    "macro_soft_accuracy": 0.1946,
+    "macro_ce": 3.3294,
+    "accuracy": {
+     "local": {
+      "mean": 0.1039,
+      "seeds": [
+       0.0986,
+       0.1148,
+       0.0983
+      ]
+     },
+     "lookup1": {
+      "mean": 0.0526,
+      "seeds": [
+       0.0462,
+       0.0627,
+       0.0488
+      ]
+     },
+     "lookup2": {
+      "mean": 0.0447,
+      "seeds": [
+       0.0397,
+       0.0504,
+       0.0439
+      ]
+     },
+     "register": {
+      "mean": 0.0521,
+      "seeds": [
+       0.0625,
+       0.0312,
+       0.0625
+      ]
+     },
+     "register_lookup": {
+      "mean": 0.0416,
+      "seeds": [
+       0.0625,
+       0.0312,
+       0.0312
+      ]
+     },
+     "delayed": {
+      "mean": 0.0938,
+      "seeds": [
+       0.125,
+       0.0625,
+       0.0938
+      ]
+     },
+     "temporal": {
+      "mean": 0.5768,
+      "seeds": [
+       0.5898,
+       1.0,
+       0.1406
+      ]
+     },
+     "geometric": {
+      "mean": 0.5911,
+      "seeds": [
+       0.6074,
+       1.0,
+       0.166
+      ]
+     },
+     "register_chain": {
+      "mean": 0.0625,
+      "seeds": [
+       0.0625,
+       0.125,
+       0.0
+      ]
+     }
+    },
+    "kinds_meeting_threshold": [],
+    "hops_per_position": 0.5424,
+    "destination_accuracy": 0.4447,
+    "trainable_parameters": 336201,
+    "total_parameters": 989173,
+    "active_per_route": {
+     "plan0": 211332,
+     "plan1": 327622,
+     "plan2": 327622
+    },
+    "macs_per_position": {
+     "plan0": 545024,
+     "plan1": 1033088,
+     "plan2": 1521152,
+     "frozen": {
+      "retrieval": 4608,
+      "refinement": 294912,
+      "neutral": 131072,
+      "decode": 131072
+     },
+     "relational_always": 282880
+    },
+    "train_seconds": 519.9,
+    "frozen_unchanged": true
+   }
+  }
+ },
+ "sparse_site_probes": {
+  "orient": {
+   "macro_accuracy": 0.433,
+   "dense_macro_accuracy": 0.4276,
+   "kinds": {
+    "local": {
+     "mean": 0.9795,
+     "seeds": [
+      0.9795
+     ]
+    },
+    "lookup1": {
+     "mean": 0.9076,
+     "seeds": [
+      0.9076
+     ]
+    },
+    "lookup2": {
+     "mean": 0.0873,
+     "seeds": [
+      0.0873
+     ]
+    },
+    "register": {
+     "mean": 0.1458,
+     "seeds": [
+      0.1458
+     ]
+    },
+    "register_lookup": {
+     "mean": 0.099,
+     "seeds": [
+      0.099
+     ]
+    },
+    "delayed": {
+     "mean": 0.1406,
+     "seeds": [
+      0.1406
+     ]
+    },
+    "temporal": {
+     "mean": 1.0,
+     "seeds": [
+      1.0
+     ]
+    },
+    "geometric": {
+     "mean": 0.1045,
+     "seeds": [
+      0.1045
+     ]
+    },
+    "register_chain": {
+     "mean": 0.0938,
+     "seeds": [
+      0.0938
+     ]
+    }
+   }
+  },
+  "observe": {
+   "macro_accuracy": 0.4305,
+   "dense_macro_accuracy": 0.4276,
+   "kinds": {
+    "local": {
+     "mean": 0.9865,
+     "seeds": [
+      0.9865
+     ]
+    },
+    "lookup1": {
+     "mean": 0.9049,
+     "seeds": [
+      0.9049
+     ]
+    },
+    "lookup2": {
+     "mean": 0.0397,
+     "seeds": [
+      0.0397
+     ]
+    },
+    "register": {
+     "mean": 0.1615,
+     "seeds": [
+      0.1615
+     ]
+    },
+    "register_lookup": {
+     "mean": 0.1042,
+     "seeds": [
+      0.1042
+     ]
+    },
+    "delayed": {
+     "mean": 0.1406,
+     "seeds": [
+      0.1406
+     ]
+    },
+    "temporal": {
+     "mean": 0.999,
+     "seeds": [
+      0.999
+     ]
+    },
+    "geometric": {
+     "mean": 0.1074,
+     "seeds": [
+      0.1074
+     ]
+    },
+    "register_chain": {
+     "mean": 0.1042,
+     "seeds": [
+      0.1042
+     ]
+    }
+   }
+  },
+  "decide": {
+   "macro_accuracy": 0.4441,
+   "dense_macro_accuracy": 0.4276,
+   "kinds": {
+    "local": {
+     "mean": 0.9935,
+     "seeds": [
+      0.9935
+     ]
+    },
+    "lookup1": {
+     "mean": 0.9375,
+     "seeds": [
+      0.9375
+     ]
+    },
+    "lookup2": {
+     "mean": 0.1111,
+     "seeds": [
+      0.1111
+     ]
+    },
+    "register": {
+     "mean": 0.1615,
+     "seeds": [
+      0.1615
+     ]
+    },
+    "register_lookup": {
+     "mean": 0.0938,
+     "seeds": [
+      0.0938
+     ]
+    },
+    "delayed": {
+     "mean": 0.1484,
+     "seeds": [
+      0.1484
+     ]
+    },
+    "temporal": {
+     "mean": 1.0,
+     "seeds": [
+      1.0
+     ]
+    },
+    "geometric": {
+     "mean": 0.1074,
+     "seeds": [
+      0.1074
+     ]
+    },
+    "register_chain": {
+     "mean": 0.0885,
+     "seeds": [
+      0.0885
+     ]
+    }
+   }
+  },
+  "act": {
+   "macro_accuracy": 0.4189,
+   "dense_macro_accuracy": 0.4276,
+   "kinds": {
+    "local": {
+     "mean": 0.9567,
+     "seeds": [
+      0.9567
+     ]
+    },
+    "lookup1": {
+     "mean": 0.875,
+     "seeds": [
+      0.875
+     ]
+    },
+    "lookup2": {
+     "mean": 0.0714,
+     "seeds": [
+      0.0714
+     ]
+    },
+    "register": {
+     "mean": 0.1354,
+     "seeds": [
+      0.1354
+     ]
+    },
+    "register_lookup": {
+     "mean": 0.1094,
+     "seeds": [
+      0.1094
+     ]
+    },
+    "delayed": {
+     "mean": 0.0938,
+     "seeds": [
+      0.0938
+     ]
+    },
+    "temporal": {
+     "mean": 1.0,
+     "seeds": [
+      1.0
+     ]
+    },
+    "geometric": {
+     "mean": 0.1094,
+     "seeds": [
+      0.1094
+     ]
+    },
+    "register_chain": {
+     "mean": 0.1042,
+     "seeds": [
+      0.1042
+     ]
+    }
+   }
+  }
+ },
+ "matched_groups": {
+  "trainable_parameters": "C (dense, 128), D (sparse) and E (hybrid) within 0.3%",
+  "executed_macs": "C_small (dense, 64) and D (sparse) within 9% at one hop",
+  "optimizer_budget": "all trained arms: the same steps, episodes and optimizer",
+  "not_matched": "B (shared residual MoE, the conserved R11 bank) has 59% of C's trainable parameters and uses the predecessor forward (soft 16-page retrieval); F trains the whole tower"
+ },
+ "selection": {
+  "random": {
+   "arm": "C_small",
+   "label": "dense_small",
+   "macro_accuracy": 0.4275,
+   "gates_met": 3,
+   "best_macro_accuracy": 0.4345,
+   "pool": [
+    "C",
+    "C_small",
+    "D",
+    "E"
+   ]
+  },
+  "pretrained": {
+   "arm": "C_small",
+   "label": "dense_small",
+   "macro_accuracy": 0.304,
+   "gates_met": 1,
+   "best_macro_accuracy": 0.318,
+   "pool": [
+    "C",
+    "C_small",
+    "D",
+    "E"
+   ]
+  }
+ },
+ "errors": []
+}

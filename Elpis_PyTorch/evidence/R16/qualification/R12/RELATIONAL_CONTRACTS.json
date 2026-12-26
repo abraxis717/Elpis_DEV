@@ -1,0 +1,189 @@
+{
+ "schema": "elpis-relational-contracts/1",
+ "relationships": {
+  "orient.route": {
+   "source": "orient",
+   "destination": "observe",
+   "purpose": "propose whether this position needs resident evidence",
+   "payload": "one logit from the orientation h",
+   "ownership": "none (router)",
+   "differentiable": "relaxed",
+   "validity": "retrieve iff logit > 0 (serving); context present; budget left",
+   "cost": "1 router pass",
+   "test": "retrieval frequency on positions that need it against positions that do not"
+  },
+  "orient.query": {
+   "source": "orient",
+   "destination": "observe",
+   "purpose": "construct the retrieval query from the orientation (implicit guidance of observation)",
+   "payload": "u = h + head(h), 128-d, ranked by the frozen query projection among cue matches",
+   "ownership": "resident context: the drone",
+   "differentiable": "relaxed",
+   "validity": "cue candidates 1..64; context revision and address epoch current; u finite",
+   "cost": "1 cue lookup and ranking",
+   "test": "gold-page selection accuracy of the constructed query"
+  },
+  "orient.guide": {
+   "source": "orient",
+   "destination": "act",
+   "purpose": "implicit guidance of action from the orientation, without retrieval",
+   "payload": "message (width w)",
+   "ownership": "none",
+   "differentiable": "continuous",
+   "validity": "orientation present",
+   "cost": "1 message",
+   "test": "direct-position accuracy"
+  },
+  "orient.publish": {
+   "source": "orient",
+   "destination": "state",
+   "purpose": "publish an orientation-derived result for later use",
+   "payload": "value (register width) and write gate",
+   "ownership": "register: the drone",
+   "differentiable": "relaxed",
+   "validity": "write iff logit > 0; tagged with revisions",
+   "cost": "1 write",
+   "test": "delayed-recall accuracy"
+  },
+  "observe.evidence": {
+   "source": "observe",
+   "destination": "decide",
+   "purpose": "interpret the retrieved byte code into the evidence APRA refines with",
+   "payload": "e, 128-d",
+   "ownership": "evidence: the hypothesis",
+   "differentiable": "continuous",
+   "validity": "evidence from the current context revision",
+   "cost": "1 anchored refinement",
+   "test": "evidence-conditioned correction changes the answer"
+  },
+  "observe.publish": {
+   "source": "observe",
+   "destination": "state",
+   "purpose": "publish a retrieved result so it can be used at a later position",
+   "payload": "value (register width) and write gate",
+   "ownership": "register: the drone",
+   "differentiable": "relaxed",
+   "validity": "write iff a retrieval ran and logit > 0; tagged with revisions",
+   "cost": "1 write",
+   "test": "delayed-utility accuracy"
+  },
+  "observe.stimulate": {
+   "source": "observe",
+   "destination": "orient",
+   "purpose": "evidence-conditioned orientation: stimulate the next recurrent step",
+   "payload": "s, 128-d, added to the next input embedding",
+   "ownership": "ERSA state: the drone",
+   "differentiable": "continuous",
+   "validity": "applied at the next boundary; protected columns unchanged",
+   "cost": "1 stimulated step",
+   "test": "gradient through the frozen recurrence; orientation carries evidence"
+  },
+  "decide.correct": {
+   "source": "decide",
+   "destination": "act",
+   "purpose": "interpret the refinement correction",
+   "payload": "message (width w) from the correction d and hypothesis z",
+   "ownership": "hypothesis",
+   "differentiable": "continuous",
+   "validity": "a refinement ran",
+   "cost": "1 message",
+   "test": "answers depend on the correction"
+  },
+  "decide.continue": {
+   "source": "decide",
+   "destination": "decide",
+   "purpose": "propose another refinement hop",
+   "payload": "one logit from the correction and orientation",
+   "ownership": "none (router)",
+   "differentiable": "relaxed",
+   "validity": "continue iff logit > 0 and hops < max_hops",
+   "cost": "1 router pass",
+   "test": "second hops on pointer queries only"
+  },
+  "decide.query": {
+   "source": "decide",
+   "destination": "observe",
+   "purpose": "hypothesis-driven additional evidence: query from the current hypothesis",
+   "payload": "u2 = h + head(d, h), 128-d",
+   "ownership": "resident context: the drone",
+   "differentiable": "relaxed",
+   "validity": "as orient.query; only after a continuation",
+   "cost": "1 cue lookup and ranking",
+   "test": "second-hop gold-page accuracy"
+  },
+  "geometry.condition": {
+   "source": "geometry",
+   "destination": "act",
+   "purpose": "interpret the conditioned geometric state",
+   "payload": "message from the addressed column S k at the conditioning boundary",
+   "ownership": "ERSA state: the drone (read only)",
+   "differentiable": "continuous",
+   "validity": "read only; protected columns never written",
+   "cost": "1 message",
+   "test": "accuracy depends on the conditioned state"
+  },
+  "temporal.condition": {
+   "source": "temporal",
+   "destination": "act",
+   "purpose": "interpret the latest temporal publication",
+   "payload": "message from the published signal",
+   "ownership": "publication: temporal lane",
+   "differentiable": "continuous",
+   "validity": "latest consumed publication; never waits",
+   "cost": "1 message",
+   "test": "accuracy depends on the publication"
+  },
+  "state.recall": {
+   "source": "state",
+   "destination": "act",
+   "purpose": "use results published earlier in this drone's trajectory",
+   "payload": "message from the register",
+   "ownership": "register: the drone",
+   "differentiable": "continuous",
+   "validity": "register tags match the current revisions, else empty",
+   "cost": "1 message",
+   "test": "delayed answers need the register"
+  }
+ },
+ "proposal": {
+  "fields": [
+   "relation",
+   "source",
+   "destination",
+   "payload",
+   "revisions",
+   "hop",
+   "cue"
+  ],
+  "revisions": [
+   "position",
+   "context_revision",
+   "address_epoch",
+   "weight_generation"
+  ],
+  "validation": "contracts.validate: known and enabled relationship, declared endpoints, current revisions, hop budget, query geometry and finiteness, cue geometry",
+  "omitted_fields": "utility and priority are not used: routing is a thresholded logit and the runtime schedules by readiness; resource budget is max_hops"
+ },
+ "executor_guarantees": [
+  "address validity and cue filtering stay in the carrier",
+  "protected state is read only",
+  "sessions own their register and ticket",
+  "at most max_hops retrievals",
+  "commitment only through the single-use ticket"
+ ],
+ "relationship_effects_when_interfaces_nonzero": {
+  "orient.route": 1.338804006576538,
+  "orient.query": 1.212748408317566,
+  "orient.guide": 0.34659045934677124,
+  "orient.publish": 0.4106314182281494,
+  "observe.evidence": 0.4004002511501312,
+  "observe.publish": 0.54874587059021,
+  "observe.stimulate": 1.2877109050750732,
+  "decide.correct": 0.36566027998924255,
+  "decide.continue": 0.40687859058380127,
+  "decide.query": 0.3660370111465454,
+  "geometry.condition": 0.30364304780960083,
+  "temporal.condition": 0.2918238341808319,
+  "state.recall": 0.3273880183696747
+ }
+}

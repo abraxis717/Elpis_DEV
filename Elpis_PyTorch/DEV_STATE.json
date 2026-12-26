@@ -1,0 +1,313 @@
+{
+ "schema": "elpis-pytorch-dev-state/1",
+ "programme": "ELPIS_PYTORCH_TOWER_DEV",
+ "branch": "pytorch/claude-dev",
+ "baseline": {
+  "branch": "pytorch-dev",
+  "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
+ },
+ "active_phase": "R16 delivered: PARTIAL (gates fail, R13 stays selected); next boundary in CONTINUATION.md",
+ "completed_phases": [
+  "R0",
+  "R1",
+  "R2",
+  "R3",
+  "R4",
+  "R5",
+  "R6",
+  "R7",
+  "R8",
+  "R9",
+  "R10",
+  "R11",
+  "R12",
+  "R13",
+  "R14",
+  "R15",
+  "R16"
+ ],
+ "phase_status": {
+  "R0": "PASS",
+  "R1": "PASS",
+  "R2": "PASS",
+  "R3": "PASS",
+  "R4": "PASS",
+  "R5": "PASS",
+  "R6": "HOLD",
+  "R7": "PASS",
+  "R8": "PASS",
+  "R9": "PASS",
+  "R10": "PARTIAL",
+  "R11": "PARTIAL",
+  "R12": "PARTIAL",
+  "R13": "PARTIAL",
+  "R14": "PARTIAL",
+  "R15": "PARTIAL",
+  "R16": "PARTIAL"
+ },
+ "latest_implementation_commit": "c73f7b64c2a5c65353b3ad23623b245ecc87eeaf",
+ "components": {
+  "HARP": "SESSION_PASS_SWARM_SEAL_CORRECTED_16_KEY_RETRIEVAL_AT_CHANCE",
+  "ERSA": "GRADIENT_PASS",
+  "APRA": "PASS_REFINEMENT_LEARNED_1_OF_2_SEEDS",
+  "DECODE": "SESSION_PASS",
+  "OODA": "PASS",
+  "SOPHONTIC": "SUCCESSOR_PASS",
+  "TBCC": "GEOMETRY_COUPLING_PASS",
+  "TEMP": "SUCCESSOR_PASS_WITH_NATIVE_DIFF",
+  "CHRONOS": "BLOCKED_FORECAST_SLOT_PASS",
+  "EXPERT_BANK": "SHARED_SUBSTRATE_PASS",
+  "MOE": "HOLD_CONTRIBUTION_GATE_UNMET",
+  "TRAINING": "FROZEN_FACULTY_TRAINER_PASS",
+  "PERFORMANCE": "CPU_SWARM_MEASURED_TARGETS_PARTLY_UNMET_NO_HARDWARE_QUALIFICATION",
+  "SWARM_RUNTIME": "CPU_QUALIFIED_EXACT_CONSERVATION_SEGMENTED_CONTEXT",
+  "RELATIONAL": "R12_COMPACT_HOP_COST_0.05_SELECTED;TWO_HOP_PER_SEED_AND_COMPOSED_CHAINS_UNMET",
+  "R13_EXTENSION": "MECHANICALLY_QUALIFIED;LEARNED_PARTIAL;NONE_PROMOTED"
+ },
+ "predecessor_baseline": {
+  "note": "UCB suites run unmodified on the untouched baseline with torch 2.8.0+cu128 / Python 3.11 (CPU)",
+  "pass": [
+   "SOPHONTIC_OPS_QUAL",
+   "TYPED_STATE_QUAL",
+   "SOPHONTIC_RETENTION_QUAL",
+   "INTERFACE_QUAL",
+   "EXPERT_BANK_QUAL",
+   "DEPENDENCE_QUAL",
+   "BOUNDED_TRAINING_QUAL"
+  ],
+  "blocked": [
+   "DEPENDENCY_CLOSURE_QUAL",
+   "TEMP_DIFF_QUAL",
+   "TEMP_EXT_DIFF_QUAL",
+   "W5C4D4_R1",
+   "W5C4D4_R2",
+   "BACKBONE_QUAL",
+   "ARMS_QUAL",
+   "CHRONOS_QUAL"
+  ]
+ },
+ "outstanding_dependencies": [
+  "OODA R4A/R4C weights, HARP prefix8 weights, SciFact corpus, Chronos3 model/config/source, Sophontic authority source, historical TEMP binding fixture (pins in elpis_unified.assets)"
+ ],
+ "unexecuted_tests": [
+  "any GPU execution or Blackwell hardware qualification",
+  "historical checkpoint parity (weights unpublished)",
+  "W5C4D4 historical counts (scifact corpus, prefix8 weights unpublished)",
+  "live Chronos serving",
+  "UCB suites DEPENDENCY_CLOSURE, W5C4D4_R1, W5C4D4_R2, BACKBONE, ARMS, CHRONOS (unpublished assets or sealed paths)",
+  "q10_device and q11_device CUDA gates, device_entry CUDA entries (no CUDA device)",
+  "q12_device CUDA gates (no CUDA device)",
+  "q14_device CUDA gates (no CUDA device)",
+  "R14 accelerator training (not adapted)"
+ ],
+ "limitations": {
+  "numerical": [
+   "byte indices (lexical base, trigram index, resident carrier) are CPU-only by contract; CUDA path unexercised",
+   "temporal conditioning addressed columns bounded at max(current, 4.0); long-horizon off-subspace float32 drift 2.7e-6 over 2000 steps",
+   "conditioning effects measured on untrained weights only (causal coupling, not usefulness)",
+   "Expert contribution on a frozen base is below the predeclared 5% in 3 of 4 synthetic cells; it grows with the residual cap and step budget (evidence/R6).",
+   "On near-constant inputs the observe expert site routes every row to the same experts.",
+   "Batched page encoding and opt-in batched admission match the per-item paths to float32 rounding; training trajectories differ accordingly.",
+   "Mixed-run model comparisons use one seed and reverse under rounding-level perturbation.",
+   "HARP product of cosine softmaxes puts at most about 0.5 weight on one page; 16-key retrieval stays at chance.",
+   "The evidence read collapses onto its null slot when a distractor page is present.",
+   "segmented bank products and cached encodings are bit-exact only where calibrated per thread count; the encoding cache is off at 4 threads on this host",
+   "pages whose first 24 bytes agree have equal keys: the selected page depends on admission history (inherited from the predecessor)",
+   "R12 cpu only: no GPU execution of the relational substrate",
+   "R12: register writes and recall through the learned register are not learned in any gated arm (oracle routes reach 1.00)",
+   "R12: relational retrieval fails closed when more than 64 resident pages share one cue (cue configured)",
+   "R12: geometry carries no signal with random frozen faculties (zero temporal code)",
+   "R12: pretrained-condition outcomes depend on the frozen weights (temporal/geometric learned on one seed of three)",
+   "R12: synthetic fixtures only; no claim about a pretrained Tower",
+   "R12 serving kept the relational register and pending stimulation across reset_active (fixed in R13)",
+   "R13: a second hop's content is not reliably used (two-hop and the never-trained chain fail even with oracle routes, writes and pages)",
+   "R13: composed recall and update serve about 0.23 below their soft-decision accuracy (retention gates or source choice)",
+   "R13: the harp ablation zeroes retrieved codes only; retention reads value bytes by page index, so causality claims need resident-read removal",
+   "R13: operand lookups fail beyond 64 same-cue candidates because the learned source choice queries partial identities",
+   "R13: read_bounded ranks every same-cue candidate up to its configured limit; the incumbent read still fails closed above 64",
+   "R13: byte-free learned state evolution and publication timing are not learned"
+  ],
+  "performance": [
+   "CPU only; no GPU measurement, no hardware qualification",
+   "evidence recurrence about 1.7x R10 at 128 pages and 1 thread, about 0.9x at 32768 pages (2x target unmet)",
+   "full-Tower direct byte about 1.2 ms (1 ms stretch unmet); core byte about 0.7-0.8 ms p50 depending on host state",
+   "homogeneous open-loop p99 at half sustainable capacity: 4.4 ms median (6.4 ms with settle), not reliably under 5 ms",
+   "expert overhead 44% lower than R10 (50% target unmet); synchronous accounting 94% lower",
+   "shared virtual machine with two speed states: run-to-run latency varies up to about 2x",
+   "R12 relational action, 1 thread, p50: act-only 3.5 ms, one hop 5.6 ms, two hops 7.6 ms; core direct byte 1.4 ms",
+   "R13: traced relational direct 2.2 ms and adaptive 2.3 ms p50 at one thread (1 ms targets unmet); the container changes virtual CPU between runs, so compare only within a run",
+   "R13: adaptive compact swarm peaks at 2,775 actions/s at 256 active drones (4 threads, 1,024 resident)"
+  ]
+ },
+ "last_full_qualification": {
+  "commit": "c73f7b64c2a5c65353b3ad23623b245ecc87eeaf",
+  "dirty": false,
+  "checks_passed": 1010,
+  "checks_total": 1012,
+  "blocked_gates": 36,
+  "failed_suites": [
+   "q6_experts"
+  ],
+  "receipts": "evidence/R16/qualification"
+ },
+ "continuation": "CONTINUATION.md",
+ "swarm_runtime_r10": {
+  "programme": "ELPIS_SWARM_RUNTIME_R10",
+  "start_commit": "38aa74fc399a035d94e846ad63a8065db4c0f578",
+  "phase_status": {
+   "R10A": "PASS",
+   "R10B": "PASS",
+   "R10C": "PASS",
+   "R10D": "PASS",
+   "R10E": "PASS",
+   "R10F": "PASS",
+   "R10G": "PASS",
+   "R10H": "PARTIAL",
+   "R10I": "PASS",
+   "R10J": "PASS",
+   "R10K": "PASS",
+   "R10L": "PARTIAL_CUDA_BLOCKED",
+   "R10M": "PASS_EXCEPT_PRIOR_Q6_GATE",
+   "R10N": "PASS"
+  },
+  "entry_point": "elpis_unified.swarm.SwarmRuntime (SWARM.md)",
+  "results": "evidence/R10/RESULTS.md",
+  "receipt": "evidence/R10/SEND_BACK_R10.md",
+  "reported_defects": [
+   "predecessor carrier seal() corrupts resident reads (evidence/R10/seal_defect.json)"
+  ]
+ },
+ "swarm_runtime_r11": {
+  "programme": "ELPIS_SWARM_RUNTIME_R11",
+  "start_commit": "66e0c0494eff996288e8efd54ef2c8f36092d9c1",
+  "phase_status": {
+   "R11A": "PASS",
+   "R11B": "PARTIAL",
+   "R11C": "PASS",
+   "R11D": "PARTIAL",
+   "R11E": "PARTIAL",
+   "R11F": "PARTIAL",
+   "R11G": "PASS",
+   "R11H": "PARTIAL",
+   "R11I": "PASS",
+   "R11J": "PASS",
+   "R11K": "PARTIAL_CUDA_BLOCKED",
+   "R11L": "PASS_EXCEPT_PRIOR_Q6_GATE"
+  },
+  "entry_point": "elpis_unified.swarm.SwarmRuntime (SWARM.md, CONTEXT_STORAGE.md)",
+  "results": "evidence/R11/RESULTS.md",
+  "receipt": "evidence/R11/SEND_BACK_R11.md",
+  "authorized_divergence": "resident reads after seal() follow the corrected carrier (evidence/R11/seal_correction.json)",
+  "unmet_targets": [
+   "evidence recurrence >= 2x R10 (1.72x at 128 pages)",
+   "expert overhead >= 50% lower (44%)",
+   "full-Tower direct byte < 1 ms (1.22 ms)",
+   "open-loop p99 < 5 ms at 50% load (not reliably)",
+   "95% divergence saving for 4-16 KiB appends on short prefixes"
+  ]
+ },
+ "relational_r13": {
+  "programme": "ELPIS_RELATIONAL_STATE_EVOLUTION_R13",
+  "start_commit": "fe770884442f8413d845a5699c556172ac77f73f",
+  "phase_status": {
+   "R13A": "PASS",
+   "R13B": "PARTIAL",
+   "R13C": "PARTIAL",
+   "R13D": "PARTIAL",
+   "R13E": "PARTIAL",
+   "R13F": "PARTIAL",
+   "R13G": "PARTIAL",
+   "R13H": "PASS",
+   "R13I": "PARTIAL",
+   "R13J": "PASS",
+   "R13K": "PASS"
+  },
+  "selected": "R12 compact relational substrate trained at hop cost 0.05 (evidence/R13/ARCHITECTURAL_DISPOSITION.json)",
+  "entry_point": "RELATIONAL.md",
+  "results": "evidence/R13/RESULTS.md",
+  "unmet_targets": [
+   "two-hop on every seed at the selected cost (0.68 on seed 7)",
+   "held-out composed chain and two-hop composition",
+   "core direct p50 < 750 us and p99 < 1 ms (1.17 / 2.13 ms)",
+   "relational direct p50 < 1 ms and p99 < 1.5 ms (2.22 / 2.65 ms)",
+   "complete relational byte < 1 ms (2.32 ms p50)"
+  ]
+ },
+ "relational_r14": {
+  "programme": "ELPIS_EXPLICIT_MEMORY_CONTROL_R14",
+  "start_commit": "e7d439d84a1470b568c47435d5cdf08dcd6ea48a",
+  "phase_status": {
+   "R14A": "PASS",
+   "R14B": "PASS",
+   "R14C": "PARTIAL",
+   "R14D": "PARTIAL",
+   "R14E": "PARTIAL",
+   "R14F": "PARTIAL",
+   "R14G": "PASS",
+   "R14H": "PARTIAL",
+   "R14I": "PARTIAL",
+   "R14J": "PARTIAL",
+   "R14K": "PARTIAL_CUDA_BLOCKED",
+   "R14L": "PASS_EXCEPT_PRIOR_Q6_GATE"
+  },
+  "selected": "the R13 configuration, unchanged (evidence/R14/ARCHITECTURAL_DISPOSITION.json)",
+  "entry_point": "MEMORY_CONTROL.md; RELATIONAL.md (R14)",
+  "results": "evidence/R14/RESULTS.md",
+  "unmet_targets": [
+   "integrated retrieval (one-hop 0.85, two-hop 0.70)",
+   "composed recall and selective erasure",
+   "second-hop successor two-hop on every seed",
+   "autonomous operand selection",
+   "core direct p50 < 0.75 ms and relational direct p50 < 1 ms",
+   "internal memory write 2x faster than the latent transition",
+   "CUDA qualification"
+  ]
+ },
+ "recurrent_control_r15": {
+  "programme": "ELPIS_RECURRENT_OODA_CONTROL_R15",
+  "start_commit": "36b1e68d3f9762d00e6274bc49e558535e04d083",
+  "gates": {
+   "1_mechanics": "PASS",
+   "2_preservation": "FAIL",
+   "3_depth": "FAIL",
+   "4_composition": "FAIL",
+   "5_causality": "FAIL",
+   "6_selection": "FAIL"
+  },
+  "selected": "the R13 configuration, unchanged; R15 is opt-in",
+  "entry_point": "RECURRENT_CONTROL.md",
+  "results": "evidence/R15/RESULTS.md",
+  "unmet_targets": [
+   "preservation of R13 local and one-read accuracy",
+   "autonomous depth 4/8/16 and supplied-count 16-read traversal",
+   "held-out composition and unresolved status on missing support",
+   "a used revision path",
+   "CUDA qualification"
+  ]
+ },
+ "native_control_r16": {
+  "programme": "ELPIS_NATIVE_FACULTY_CONTROL_R16",
+  "start_commit": "7bf02a6cd39649b3554ccb8eccd1cd9a496f1e08",
+  "gates": {
+   "mechanical": "PASS",
+   "representation": "PASS",
+   "faculty": "FAIL",
+   "depth": "FAIL",
+   "composition": "FAIL",
+   "preservation": "PASS on 40001, FAIL on 7 and 123",
+   "selection": "FAIL"
+  },
+  "selected": "the R13 configuration, unchanged; R16 native control is opt-in",
+  "entry_point": "NATIVE_CONTROL.md",
+  "results": "evidence/R16/FINDINGS.md",
+  "unmet_targets": [
+   "operand selection 0.95",
+   "autonomous 16-read traversal",
+   "held-out register chain",
+   "works and lives counterfactuals",
+   "a causally used revision path",
+   "capability retention across training stages",
+   "CUDA qualification"
+  ]
+ }
+}

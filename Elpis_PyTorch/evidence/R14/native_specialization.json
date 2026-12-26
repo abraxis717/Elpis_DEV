@@ -1,0 +1,124 @@
+{
+ "schema": "elpis-r14-native-specialization/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "58eaa87a5ab6c9c8ae156aeeb68a202c025a42bb",
+  "dirty": false
+ },
+ "load_average_at_start": 0.71923828125,
+ "weights": {
+  "r13_compact": "0f498c1e64abf2495c6ea565dabfafee38774f753071d023d6eddd6002157321",
+  "memory_principal": "12131fd2772c69e43d4468ef2d59cd3bcf2aee416a3b8b5d335d055af719f517"
+ },
+ "byte_steps": {
+  "canonical_eager": {
+   "n": 300,
+   "p50_us": 984.4,
+   "p95_us": 1166.8,
+   "p99_us": 1650.9,
+   "max_us": 2149.1,
+   "mean_us": 1029.0
+  },
+  "canonical_traced": {
+   "n": 300,
+   "p50_us": 312.1,
+   "p95_us": 439.9,
+   "p99_us": 706.2,
+   "max_us": 930.9,
+   "mean_us": 327.9
+  },
+  "partition_eager": {
+   "n": 300,
+   "p50_us": 1002.8,
+   "p95_us": 1184.8,
+   "p99_us": 1283.2,
+   "max_us": 1471.9,
+   "mean_us": 1017.0
+  },
+  "partition_traced": {
+   "n": 300,
+   "p50_us": 645.3,
+   "p95_us": 795.9,
+   "p99_us": 1046.6,
+   "max_us": 1327.2,
+   "mean_us": 658.5
+  },
+  "partition_traced_equals_eager": true
+ },
+ "specializations": {
+  "exact_keys_from_table": {
+   "n": 300,
+   "p50_us": 105.2,
+   "p95_us": 158.6,
+   "p99_us": 166.1,
+   "max_us": 169.8,
+   "mean_us": 114.5
+  },
+  "exact_keys_direct": {
+   "n": 300,
+   "p50_us": 15.6,
+   "p95_us": 19.9,
+   "p99_us": 38.6,
+   "max_us": 46.1,
+   "mean_us": 16.4
+  },
+  "apply_16_one_call_each": {
+   "n": 300,
+   "p50_us": 717.4,
+   "p95_us": 768.9,
+   "p99_us": 792.0,
+   "max_us": 885.6,
+   "mean_us": 715.9
+  },
+  "apply_16_batched": {
+   "n": 300,
+   "p50_us": 162.9,
+   "p95_us": 259.2,
+   "p99_us": 276.1,
+   "max_us": 320.0,
+   "mean_us": 184.5
+  },
+  "apply_64_one_call_each": {
+   "n": 300,
+   "p50_us": 3004.2,
+   "p95_us": 3417.4,
+   "p99_us": 4937.4,
+   "max_us": 5396.1,
+   "mean_us": 3086.5
+  },
+  "apply_64_batched": {
+   "n": 300,
+   "p50_us": 1270.9,
+   "p95_us": 1822.8,
+   "p99_us": 1918.4,
+   "max_us": 1961.2,
+   "mean_us": 1338.6
+  },
+  "apply_256_one_call_each": {
+   "n": 300,
+   "p50_us": 12681.3,
+   "p95_us": 13546.2,
+   "p99_us": 14738.1,
+   "max_us": 16819.9,
+   "mean_us": 12523.5
+  },
+  "apply_256_batched": {
+   "n": 300,
+   "p50_us": 4592.5,
+   "p95_us": 4852.2,
+   "p99_us": 4971.4,
+   "max_us": 5401.9,
+   "mean_us": 4605.5
+  }
+ },
+ "note": "the traced partition step is installed with the inference plan and invalidated with it; direct exact keys equal the key table bit for bit and batched operator calls equal single calls (q14_memory_contracts, q14_device); no numerical contract changes; the differentiable path is unchanged and no native (non-traceable) inference path was added"
+}

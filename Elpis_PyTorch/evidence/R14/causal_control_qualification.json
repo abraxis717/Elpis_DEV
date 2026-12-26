@@ -1,0 +1,173 @@
+{
+ "schema": "elpis-r14-causal-control-qualification/1",
+ "checks": [
+  {
+   "check": "distinct interventions for resident access, HARP, APRA, ERSA state, registers and each relationship",
+   "ok": true,
+   "interventions": [
+    "apra",
+    "ersa",
+    "ersa_recurrence",
+    "harp",
+    "memory",
+    "register",
+    "relation:decide.lookup",
+    "relation:decide.query",
+    "relation:observe.retain",
+    "relation:orient.lookup",
+    "relation:orient.query",
+    "relation:orient.stimulate",
+    "relation:state.copy",
+    "relation:state.operand",
+    "relation:state.recall",
+    "resident"
+   ]
+  },
+  {
+   "check": "every intervention runs on the unablated run's held-out episodes (same generator seeds)",
+   "ok": true
+  },
+  {
+   "check": "selected: removing all resident access leaves lookup1 at chance (<= 0.2)",
+   "ok": true,
+   "values": [
+    0.0773,
+    0.0698,
+    0.0811
+   ]
+  },
+  {
+   "check": "selected: removing all resident access leaves lookup2 at chance (<= 0.2)",
+   "ok": true,
+   "values": [
+    0.0476,
+    0.0504,
+    0.0175
+   ]
+  },
+  {
+   "check": "composition: removing all resident access leaves recall_lookup at chance (<= 0.2)",
+   "ok": true,
+   "values": [
+    0.0625,
+    0.0156,
+    0.0703
+   ]
+  },
+  {
+   "check": "composition: removing all resident access leaves update at chance (<= 0.2)",
+   "ok": true,
+   "values": [
+    0.0312,
+    0.0391,
+    0.0781
+   ]
+  }
+ ],
+ "retrained_no_access_controls": {
+  "mem_noaccess": {
+   "assoc4": {
+    "mean": 0.1282,
+    "per_seed": [
+     0.0904,
+     0.1908,
+     0.1034
+    ]
+   },
+   "register": {
+    "mean": 0.1111,
+    "per_seed": [
+     0.125,
+     0.1146,
+     0.0938
+    ]
+   },
+   "register_lookup": {
+    "mean": 0.0729,
+    "per_seed": [
+     0.1406,
+     0.0469,
+     0.0312
+    ]
+   },
+   "delayed": {
+    "mean": 0.0729,
+    "per_seed": [
+     0.0547,
+     0.0469,
+     0.1172
+    ]
+   },
+   "memory_mixed": {
+    "mean": 0.2532,
+    "per_seed": [
+     0.2383,
+     0.2644,
+     0.2569
+    ]
+   },
+   "local": {
+    "mean": 0.8703,
+    "per_seed": [
+     0.9062,
+     0.8397,
+     0.8649
+    ]
+   }
+  },
+  "integ_no_access": {
+   "lookup": {
+    "mean": 0.6876,
+    "per_seed": [
+     0.6696,
+     0.6884,
+     0.7047
+    ]
+   },
+   "chain": {
+    "mean": 0.6869,
+    "per_seed": [
+     0.6667,
+     0.6936,
+     0.7004
+    ]
+   },
+   "assoc4": {
+    "mean": 0.084,
+    "per_seed": [
+     0.0904,
+     0.1214,
+     0.0402
+    ]
+   },
+   "register": {
+    "mean": 0.1319,
+    "per_seed": [
+     0.1823,
+     0.099,
+     0.1146
+    ]
+   },
+   "memory_mixed": {
+    "mean": 0.3072,
+    "per_seed": [
+     0.2757,
+     0.308,
+     0.338
+    ]
+   },
+   "local": {
+    "mean": 0.994,
+    "per_seed": [
+     0.9889,
+     0.996,
+     0.997
+    ]
+   }
+  }
+ },
+ "limits": [
+  "HARP and APRA ablations leave page-index paths (page bytes used as operands and memory values); only complete resident removal severs them",
+  "the R13 retrained composition control removed HARP, APRA and the recurrence but kept resident reads, so it is not a resident no-access control; the R14 controls remove the reads themselves"
+ ]
+}

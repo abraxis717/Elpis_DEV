@@ -1,0 +1,150 @@
+{
+ "schema": "elpis-r14-internal-event-semantics/1",
+ "quantities": {
+  "external_position": "advances only when a byte is admitted or committed",
+  "internal_sequence": "identity of every executed or proposed operation; never reused",
+  "memory_revision": "committed explicit transitions (and revisions) of the drone",
+  "conv_history": "changed only by the frozen byte or latent block",
+  "orientation_revision": "a published orientation changed",
+  "context_revision": "resident context published or changed"
+ },
+ "measured": {
+  "A_latent_transition": {
+   "external_position": 0,
+   "commits": 0,
+   "internal_sequence": 0,
+   "memory_revision": 0,
+   "orientation_revision": 0,
+   "context_revision": 0,
+   "block_runs": 1,
+   "conv_history_changed": true,
+   "recent_bytes_changed": false,
+   "columns_changed": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  "B_write": {
+   "accepted": true,
+   "external_position": 0,
+   "commits": 0,
+   "internal_sequence": 1,
+   "memory_revision": 1,
+   "orientation_revision": 0,
+   "context_revision": 0,
+   "block_runs": 0,
+   "conv_history_changed": false,
+   "recent_bytes_changed": false,
+   "columns_changed": [
+    21
+   ]
+  },
+  "B_read": {
+   "accepted": true,
+   "external_position": 0,
+   "commits": 0,
+   "internal_sequence": 1,
+   "memory_revision": 0,
+   "orientation_revision": 0,
+   "context_revision": 0,
+   "block_runs": 0,
+   "conv_history_changed": false,
+   "recent_bytes_changed": false,
+   "columns_changed": []
+  },
+  "B_retain_half": {
+   "accepted": true,
+   "external_position": 0,
+   "commits": 0,
+   "internal_sequence": 1,
+   "memory_revision": 1,
+   "orientation_revision": 0,
+   "context_revision": 0,
+   "block_runs": 0,
+   "conv_history_changed": false,
+   "recent_bytes_changed": false,
+   "columns_changed": [
+    14,
+    21,
+    26,
+    31
+   ]
+  },
+  "B_erase": {
+   "accepted": true,
+   "external_position": 0,
+   "commits": 0,
+   "internal_sequence": 1,
+   "memory_revision": 1,
+   "orientation_revision": 0,
+   "context_revision": 0,
+   "block_runs": 0,
+   "conv_history_changed": false,
+   "recent_bytes_changed": false,
+   "columns_changed": [
+    21
+   ]
+  },
+  "B_noop": {
+   "accepted": true,
+   "external_position": 0,
+   "commits": 0,
+   "internal_sequence": 1,
+   "memory_revision": 0,
+   "orientation_revision": 0,
+   "context_revision": 0,
+   "block_runs": 0,
+   "conv_history_changed": false,
+   "recent_bytes_changed": false,
+   "columns_changed": []
+  },
+  "C_read_then_revision": {
+   "accepted": true,
+   "external_position": 0,
+   "commits": 0,
+   "internal_sequence": 2,
+   "memory_revision": 1,
+   "orientation_revision": 1,
+   "context_revision": 0,
+   "block_runs": 0,
+   "conv_history_changed": false,
+   "recent_bytes_changed": false,
+   "columns_changed": []
+  },
+  "revision_relative_size": 0.03635307773947716,
+  "internal_write_observe_revise_commit": {
+   "value_preserved": true,
+   "revision_applied": true,
+   "positions_advanced": 2,
+   "commits": 1,
+   "controller_mutations": 0
+  }
+ }
+}

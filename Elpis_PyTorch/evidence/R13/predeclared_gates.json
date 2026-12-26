@@ -1,0 +1,300 @@
+{
+ "schema": "elpis-r13-predeclared-gates/1",
+ "rule": "each section is committed before the principal (held-out) runs of its phase; thresholds are not changed after results",
+ "measurement": {
+  "quality": "held-out accuracy with hard (serving) decisions per scored kind; held-out seeds are never used in training",
+  "aggregation": "mean over training seeds 40001, 7 and 123 unless a gate names every seed; per-seed values are reported",
+  "calibration": "seed 1 only; it is never an evaluation seed"
+ },
+ "meaningful_accuracy": {
+  "rule": "chance + 0.5 * (1 - chance), as R12",
+  "local": 0.55,
+  "lookup1": 0.531,
+  "lookup2": 0.531,
+  "register": 0.531,
+  "register_lookup": 0.531,
+  "delayed": 0.531,
+  "temporal": 0.75,
+  "geometric": 0.75,
+  "register_chain": 0.531
+ },
+ "B_compact_economy": {
+  "reference": "compact dense (dense_hidden 64, R12 arm C_small) at hop cost 0, random faculties",
+  "cost_definition": "a price per executed hop (retrieval plus refinement) added to the expected training loss; publication and stimulation costs are zero in this phase",
+  "calibration": {
+   "seed": 1,
+   "costs": [
+    0.0,
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.1
+   ],
+   "rule": "among costs whose seed-1 local hops per position are at most 0.10 and two-hop accuracy at least 0.70, the highest macro accuracy; if none qualifies, the highest two-hop accuracy among costs with local hops at most 0.10; ties go to the smaller cost"
+  },
+  "final_arms": [
+   "compact cost 0",
+   "compact cost 0.03",
+   "compact selected cost (if not 0.03)",
+   "dense cost 0",
+   "dense cost 0.03",
+   "fixed direct (compact)",
+   "fixed one hop (compact)",
+   "fixed two hops (compact)",
+   "random routing (compact)",
+   "oracle routing (compact, diagnostic only)"
+  ],
+  "gates": {
+   "one_hop_preserved": {
+    "arm": "compact selected cost",
+    "kind": "lookup1",
+    "at_least_reference_minus": 0.02
+   },
+   "two_hop_every_seed": {
+    "arm": "compact selected cost",
+    "kind": "lookup2",
+    "min_each_seed": 0.7
+   },
+   "local_hops": {
+    "arm": "compact selected cost",
+    "max_hops_per_position_on_local": 0.1
+   },
+   "executed_mac_reduction": {
+    "arm": "compact selected cost",
+    "min_fraction_of_reference": 0.4
+   },
+   "no_utilization_regression": "local and temporal accuracy at least reference minus 0.02; the one-hop HARP and APRA interventions and the temporal intervention still drop accuracy by at least 0.25"
+  }
+ },
+ "C_ersa_stimulation": {
+  "base": "compact dense with the hop cost selected in B; observe.stimulate keeps its R12 semantics, orient.stimulate is a new gated feedback of the orientation into the next recurrent input",
+  "task_mix": "fixtures.TRAIN_MIX plus mixed trajectories (local, retrieval, recall positions in one row), three of fifteen; register_chain held out",
+  "arms_trained": [
+   "no stimulation",
+   "evidence stimulation (observe.stimulate)",
+   "feedback stimulation (orient.stimulate)",
+   "both learned",
+   "fixed stimulation (frozen random projection of the orientation, every position)",
+   "random stimulation (random vector every position)",
+   "oracle timing (learned content at oracle publication positions)",
+   "both learned, trained without ERSA recurrence",
+   "both learned, applied as internal byte-free transitions (orient.evolve; also R13F)"
+  ],
+  "evaluation_interventions": [
+   "ersa_recurrence",
+   "ersa",
+   "register",
+   "harp",
+   "relation:observe.stimulate",
+   "relation:orient.stimulate",
+   "apra+register (every direct path from retrieved evidence to the readout removed)"
+  ],
+  "stimulated_configuration_under_test": "both learned",
+  "gates": {
+   "recall_every_seed": {
+    "kinds": [
+     "register"
+    ],
+    "min_each_seed": 0.531
+   },
+   "recall_mean": {
+    "kinds": [
+     "register_lookup",
+     "delayed"
+    ],
+    "min_mean": 0.531
+   },
+   "matched_control_gap": {
+    "kind": "register",
+    "min_gap_over_no_stimulation": 0.25
+   },
+   "recurrence_causal": {
+    "kind": "register",
+    "min_drop_under_ersa_recurrence": 0.25
+   },
+   "register_not_the_carrier": {
+    "kind": "register",
+    "max_change_under_register_neutralization": 0.1
+   },
+   "local_regression": {
+    "kind": "local",
+    "at_least_no_stimulation_minus": 0.02
+   },
+   "protected_columns": "cells[..., :3] bit-identical through every stimulated step"
+  },
+  "retention": {
+   "horizons": [
+    1,
+    4,
+    16,
+    64,
+    128
+   ],
+   "fixture": "one letter at position 0 asked at position H exactly; training positions stay below 32, so 64 and 128 are extrapolation",
+   "qualified_horizon": "the largest H at which every seed reaches the register threshold"
+  },
+  "seeds": "principal arms on 40001, 7 and 123; the fixed, random and oracle-timing diagnostics on 40001 only"
+ },
+ "D_temporal_credit": {
+  "base": "compact dense with the hop cost selected in B, the R12 task mix; the R12 relaxed publication learning is the baseline (the B runs)",
+  "arms": [
+   "baseline (learned relaxed publications)",
+   "oracle write timing, learned content (diagnostic)",
+   "fixed publication (evidence on every retrieval, orientation at position 0)",
+   "random publication (p=0.05)",
+   "counterfactual credit",
+   "operand retention and copy (orient/observe.retain, state.operand, state.copy), learned timing"
+  ],
+  "mechanism_selection": "the arm among counterfactual credit and operand retention with the higher mean over register, register_lookup and delayed (seeds mean)",
+  "gates": {
+   "recall_kinds": {
+    "kinds": [
+     "register",
+     "register_lookup",
+     "delayed"
+    ],
+    "min_mean": 0.531
+   },
+   "better_than_fixed_and_random": {
+    "measure": "mean of the three recall kinds",
+    "min_gain_over_each": 0.1
+   },
+   "held_out_retention": {
+    "horizons": [
+     64,
+     128
+    ],
+    "kind": "register",
+    "min_mean": 0.531
+   },
+   "causal_retention": {
+    "intervention": "register (and, for operand retention, relation:state.copy)",
+    "min_drop_recall_mean": 0.25
+   },
+   "no_future_information": "serving decisions are unchanged when later bytes change (tested)",
+   "bounded_state": "register and operand state have fixed size independent of length",
+   "local_regression": {
+    "kind": "local",
+    "at_least_baseline_minus": 0.02
+   }
+  },
+  "counterfactual_definition": "the register recomputed with the publication at a sampled position forced on and forced off, all other publications unchanged; the difference in later scored losses supervises the gate and the value"
+ },
+ "E_generalizable_retrieval": {
+  "fixtures": "operand page schema (fixtures13): identities of 1..3 letters, disjoint familiar and unseen pools, lowercase values; training on familiar identities only",
+  "arms": [
+   "R12 learned query (baseline)",
+   "operand lookups (orient.lookup, decide.lookup)",
+   "gold pages (diagnostic, one seed)"
+  ],
+  "gates": {
+   "unseen_one_hop_every_seed": {
+    "kind": "operand1",
+    "variant": "unseen",
+    "min_each_seed": 0.531
+   },
+   "unseen_two_hop_mean": {
+    "kind": "operand2",
+    "variant": "unseen",
+    "min_mean": 0.531
+   },
+   "familiarity_gap": "unseen one-hop at least familiar one-hop minus 0.10",
+   "distractor_robustness": {
+    "variant": "unseen with 32 more same-cue pages and prefix distractors",
+    "kind": "operand1",
+    "min_mean": 0.531
+   },
+   "causal_harp": {
+    "intervention": "harp",
+    "variant": "unseen",
+    "min_drop": 0.25
+   },
+   "beyond_candidate_cap": "the successor read ranks all same-cue candidates exactly (80 and 256) with the batched argmax; accuracy within 0.05 of the unseen result"
+  },
+  "diagnostics": [
+   "learned-query unseen accuracy",
+   "key collision rate of anagram identities",
+   "correct-page rank",
+   "query/key margin"
+  ]
+ },
+ "G_compositional": {
+  "training_mix": "operand_lookup (with pointers), recall_lookup, update, local, register, temporal, mixed; recall_chain and register_chain are never trained; identities from the familiar pool",
+  "arms": [
+   "learned relationship selection (operand lookups, retention and copy; feedback stimulation only if R13C qualifies it; evidence stimulation is not combined with operand lookups because training and serving would differ)",
+   "R12 predefined plans (no operand relationships)",
+   "fixed relationship sequence",
+   "random relationship selection",
+   "oracle selection (oracle routes, writes and pages)",
+   "substrate without useful faculty access (parameter matched)"
+  ],
+  "gates": {
+   "held_out_composition_mean": {
+    "kinds": [
+     "recall_chain"
+    ],
+    "min_mean": 0.531
+   },
+   "trained_compositions_mean": {
+    "kinds": [
+     "recall_lookup",
+     "update",
+     "operand2"
+    ],
+    "min_mean": 0.531
+   },
+   "better_than_predefined_and_random": {
+    "measure": "mean over composition kinds",
+    "min_gain_over_predefined": 0.1,
+    "min_gain_over_random": 0.25
+   },
+   "faculty_causality": {
+    "interventions": [
+     "harp",
+     "apra"
+    ],
+    "min_drop_on_composition_kinds": 0.25
+   },
+   "unseen_identities": {
+    "kinds": [
+     "recall_lookup",
+     "update"
+    ],
+    "variant": "unseen",
+    "min_mean": 0.531
+   }
+  }
+ },
+ "H_frozen_compatibility": {
+  "diagnostic_only": "no pass/fail gate; a failure mechanism is named only with a measurement that separates it from the alternatives",
+  "geometry_fixture": "random frozen tower with a deterministic nonzero temporal code, labelled synthetic; compact dense on temporal and geometric tasks",
+  "diagnostics": "representation norms, effective rank and offset, ERSA gate saturation, linear probes, capped oracle interface through the frozen readout, key separation, conditioning signals",
+  "correction_tested": {
+   "what": "fixed input calibration (whitening of h and z at the relational interfaces, statistics of the frozen faculties over unlabeled bytes of the training input distribution)",
+   "arms": [
+    "pretrained plain",
+    "pretrained calibrated",
+    "random calibrated (one seed, no-harm check)"
+   ],
+   "supported_if": "calibrated pretrained macro exceeds plain pretrained macro by at least 0.05 (mean of seeds) and the random calibrated macro is within 0.02 of the plain random arm of the same seed"
+  }
+ },
+ "F_independent_evolution": {
+  "mechanical": "every check of q13_evolution passes (independent observation, revision, latent evolution, implicit guidance, multiple ready, joins, revisions, no barrier, no byte dependency, no commitment, nonblocking temporal)",
+  "learned_arm": "stim_internal (R13C): the policy stimulation applied as internal transitions",
+  "learned_gates": {
+   "register_every_seed": {
+    "kind": "register",
+    "min_each_seed": 0.531
+   },
+   "transition_causal": {
+    "kind": "register",
+    "intervention": "relation:orient.evolve",
+    "min_drop": 0.25
+   }
+  },
+  "classification": "mechanical and learned qualification are reported separately; reflection rounds are mechanical only"
+ }
+}

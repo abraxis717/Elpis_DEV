@@ -1,0 +1,336 @@
+{
+ "schema": "elpis-r14-memory-temporal-credit/1",
+ "arms": {
+  "credit_immediate": {
+   "assoc4": {
+    "mean": 1.0,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "overwrite": {
+    "mean": 1.0,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "erase": {
+    "mean": 0.9976,
+    "per_seed": [
+     0.9929,
+     1.0,
+     1.0
+    ]
+   },
+   "register": {
+    "mean": 1.0,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "register_lookup": {
+    "mean": 0.4896,
+    "per_seed": [
+     0.7812,
+     0.3646,
+     0.3229
+    ]
+   },
+   "delayed": {
+    "mean": 0.1016,
+    "per_seed": [
+     0.1484,
+     0.0625,
+     0.0938
+    ]
+   },
+   "memory_mixed": {
+    "mean": 0.6713,
+    "per_seed": [
+     0.7313,
+     0.6345,
+     0.6481
+    ]
+   },
+   "local": {
+    "mean": 0.8233,
+    "per_seed": [
+     0.8558,
+     0.7964,
+     0.8175
+    ]
+   }
+  },
+  "credit_delayed": {
+   "assoc4": {
+    "mean": 0.1222,
+    "per_seed": [
+     0.1299,
+     0.1618,
+     0.0747
+    ]
+   },
+   "overwrite": {
+    "mean": 0.1505,
+    "per_seed": [
+     0.1633,
+     0.1987,
+     0.0897
+    ]
+   },
+   "erase": {
+    "mean": 0.3521,
+    "per_seed": [
+     0.3404,
+     0.3778,
+     0.3381
+    ]
+   },
+   "register": {
+    "mean": 0.1163,
+    "per_seed": [
+     0.1562,
+     0.1198,
+     0.0729
+    ]
+   },
+   "register_lookup": {
+    "mean": 0.0608,
+    "per_seed": [
+     0.1042,
+     0.0417,
+     0.0365
+    ]
+   },
+   "delayed": {
+    "mean": 0.0781,
+    "per_seed": [
+     0.0781,
+     0.0469,
+     0.1094
+    ]
+   },
+   "memory_mixed": {
+    "mean": 0.2966,
+    "per_seed": [
+     0.3154,
+     0.2805,
+     0.294
+    ]
+   },
+   "local": {
+    "mean": 0.9059,
+    "per_seed": [
+     0.9778,
+     0.871,
+     0.869
+    ]
+   }
+  },
+  "credit_cfwrite": {
+   "assoc4": {
+    "mean": 0.1374,
+    "per_seed": [
+     0.1469,
+     0.1792,
+     0.0862
+    ]
+   },
+   "overwrite": {
+    "mean": 0.1596,
+    "per_seed": [
+     0.1565,
+     0.2119,
+     0.1103
+    ]
+   },
+   "erase": {
+    "mean": 0.3399,
+    "per_seed": [
+     0.3262,
+     0.3481,
+     0.3453
+    ]
+   },
+   "register": {
+    "mean": 0.1094,
+    "per_seed": [
+     0.1354,
+     0.1042,
+     0.0885
+    ]
+   },
+   "register_lookup": {
+    "mean": 0.0642,
+    "per_seed": [
+     0.1042,
+     0.0417,
+     0.0469
+    ]
+   },
+   "delayed": {
+    "mean": 0.0807,
+    "per_seed": [
+     0.0703,
+     0.0625,
+     0.1094
+    ]
+   },
+   "memory_mixed": {
+    "mean": 0.3697,
+    "per_seed": [
+     0.3364,
+     0.4023,
+     0.3704
+    ]
+   },
+   "local": {
+    "mean": 0.9973,
+    "per_seed": [
+     0.998,
+     0.999,
+     0.995
+    ]
+   }
+  },
+  "credit_cfread": {
+   "assoc4": {
+    "mean": 0.1048,
+    "per_seed": [
+     0.1186,
+     0.0694,
+     0.1264
+    ]
+   },
+   "overwrite": {
+    "mean": 0.1221,
+    "per_seed": [
+     0.1701,
+     0.0927,
+     0.1034
+    ]
+   },
+   "erase": {
+    "mean": 0.2509,
+    "per_seed": [
+     0.3404,
+     0.0815,
+     0.3309
+    ]
+   },
+   "register": {
+    "mean": 0.1215,
+    "per_seed": [
+     0.1458,
+     0.099,
+     0.1198
+    ]
+   },
+   "register_lookup": {
+    "mean": 0.0694,
+    "per_seed": [
+     0.1406,
+     0.0365,
+     0.0312
+    ]
+   },
+   "delayed": {
+    "mean": 0.0781,
+    "per_seed": [
+     0.0625,
+     0.0703,
+     0.1016
+    ]
+   },
+   "memory_mixed": {
+    "mean": 0.2343,
+    "per_seed": [
+     0.2313,
+     0.1011,
+     0.3704
+    ]
+   },
+   "local": {
+    "mean": 0.7406,
+    "per_seed": [
+     0.8639,
+     0.3599,
+     0.998
+    ]
+   }
+  },
+  "combined": {
+   "assoc4": {
+    "mean": 1.0,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "overwrite": {
+    "mean": 1.0,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "erase": {
+    "mean": 0.6947,
+    "per_seed": [
+     0.8794,
+     0.6074,
+     0.5971
+    ]
+   },
+   "register": {
+    "mean": 0.9896,
+    "per_seed": [
+     1.0,
+     1.0,
+     0.9688
+    ]
+   },
+   "register_lookup": {
+    "mean": 0.4514,
+    "per_seed": [
+     0.1302,
+     1.0,
+     0.224
+    ]
+   },
+   "delayed": {
+    "mean": 0.1432,
+    "per_seed": [
+     0.1719,
+     0.1953,
+     0.0625
+    ]
+   },
+   "memory_mixed": {
+    "mean": 0.581,
+    "per_seed": [
+     0.6612,
+     0.5701,
+     0.5116
+    ]
+   },
+   "local": {
+    "mean": 0.8337,
+    "per_seed": [
+     0.877,
+     0.8105,
+     0.8135
+    ]
+   }
+  }
+ },
+ "note": "supervision is training-only; credit sources per arm as predeclared"
+}

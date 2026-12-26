@@ -1,0 +1,167 @@
+{
+ "admission_s": 3.01,
+ "batched_compute_s": 2.79,
+ "batches": {
+  "advance": {
+   "count": 86,
+   "max": 182,
+   "mean": 35.71
+  },
+  "control_act": {
+   "count": 86,
+   "max": 182,
+   "mean": 35.71
+  },
+  "control_decide": {
+   "count": 91,
+   "max": 128,
+   "mean": 26.3
+  },
+  "control_evidence": {
+   "count": 91,
+   "max": 128,
+   "mean": 26.3
+  },
+  "control_initial": {
+   "count": 32,
+   "max": 128,
+   "mean": 38.03
+  },
+  "control_neutral": {
+   "count": 13,
+   "max": 182,
+   "mean": 148.69
+  },
+  "control_orient": {
+   "count": 35,
+   "max": 256,
+   "mean": 90.0
+  },
+  "control_publish": {
+   "count": 86,
+   "max": 182,
+   "mean": 35.71
+  },
+  "control_query": {
+   "count": 94,
+   "max": 128,
+   "mean": 25.46
+  },
+  "control_revision": {
+   "count": 20,
+   "max": 12,
+   "mean": 3.95
+  },
+  "memory": {
+   "count": 86,
+   "max": 182,
+   "mean": 35.71
+  },
+  "memory_apply": {
+   "count": 33,
+   "max": 12,
+   "mean": 2.24
+  },
+  "memory_read": {
+   "count": 30,
+   "max": 24,
+   "mean": 9.67
+  }
+ },
+ "bytes": 3071,
+ "bytes_per_s": 448.7,
+ "cancelled": 12,
+ "counters": {
+  "cancelled": 37,
+  "created": 281,
+  "done": 3071,
+  "forked": 12,
+  "retired": 25
+ },
+ "cpu_s": 6.84,
+ "exact": true,
+ "failed": 0,
+ "latency": {
+  "max_ms": 832.586,
+  "mean_ms": 366.074,
+  "n": 3071,
+  "over_1s": 0,
+  "p50_ms": 299.327,
+  "p95_ms": 711.004,
+  "p99_ms": 824.164
+ },
+ "latency_after_two_ticks": {
+  "max_ms": 765.918,
+  "mean_ms": 326.965,
+  "n": 2559,
+  "over_1s": 0,
+  "p50_ms": 276.325,
+  "p95_ms": 588.85,
+  "p99_ms": 714.438
+ },
+ "latency_by_kind": {
+  "chase": {
+   "max_ms": 832.586,
+   "mean_ms": 387.178,
+   "n": 1224,
+   "over_1s": 0,
+   "p50_ms": 342.534,
+   "p95_ms": 702.614,
+   "p99_ms": 829.91
+  },
+  "local": {
+   "max_ms": 711.033,
+   "mean_ms": 304.747,
+   "n": 625,
+   "over_1s": 0,
+   "p50_ms": 246.541,
+   "p95_ms": 672.224,
+   "p99_ms": 703.839
+  },
+  "redirect": {
+   "max_ms": 826.389,
+   "mean_ms": 372.766,
+   "n": 611,
+   "over_1s": 0,
+   "p50_ms": 332.252,
+   "p95_ms": 805.248,
+   "p99_ms": 822.678
+  },
+  "register_lookup": {
+   "max_ms": 828.859,
+   "mean_ms": 379.837,
+   "n": 611,
+   "over_1s": 0,
+   "p50_ms": 333.957,
+   "p95_ms": 810.305,
+   "p99_ms": 824.03
+  }
+ },
+ "peak_rss_mb": 613.3,
+ "python_overhead_fraction": 0.593,
+ "queue_wait_mean_ms": 182.443,
+ "rss_before_drones_mb": 498.6,
+ "size": 256,
+ "state": {
+  "drones": 256,
+  "state_bytes_per_drone": 19712.0,
+  "state_bytes_total": 5046272
+ },
+ "threads": 1,
+ "tick_max_ms": [
+  828.9,
+  832.6,
+  516.2,
+  508.8,
+  765.9,
+  501.0,
+  406.5,
+  509.6,
+  413.0,
+  575.4,
+  434.4,
+  528.2
+ ],
+ "ticks": 12,
+ "wall_s": 6.84
+}

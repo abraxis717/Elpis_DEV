@@ -1,0 +1,569 @@
+{
+ "schema": "elpis-r14-memory-interference/1",
+ "stored_associations": {
+  "40001": {
+   "exact_wide": {
+    "1": 1.0,
+    "2": 1.0,
+    "4": 1.0,
+    "8": 1.0,
+    "16": 1.0,
+    "29": 1.0,
+    "32": 0.90625,
+    "58": 0.568965494632721,
+    "64": 0.46875,
+    "116": 0.2586206793785095,
+    "128": 0.2421875,
+    "256": 0.1640625
+   },
+   "exact_narrow": {
+    "1": 1.0,
+    "2": 1.0,
+    "4": 1.0,
+    "8": 1.0,
+    "16": 1.0,
+    "29": 1.0,
+    "32": 1.0,
+    "58": 1.0,
+    "64": 1.0,
+    "116": 1.0,
+    "128": 0.90625,
+    "256": 0.5
+   },
+   "dense_random": {
+    "1": 1.0,
+    "2": 1.0,
+    "4": 1.0,
+    "8": 1.0,
+    "16": 1.0,
+    "29": 0.6551724076271057,
+    "32": 0.65625,
+    "58": 0.5862069129943848,
+    "64": 0.4375,
+    "116": 0.37931033968925476,
+    "128": 0.265625,
+    "256": 0.1875
+   },
+   "dense_orthogonal": {
+    "1": 1.0,
+    "2": 1.0,
+    "4": 1.0,
+    "8": 1.0,
+    "16": 1.0,
+    "29": 1.0,
+    "32": 1.0,
+    "58": 0.517241358757019,
+    "64": 0.578125,
+    "116": 0.2844827473163605,
+    "128": 0.34375,
+    "256": 0.15625
+   }
+  },
+  "7": {
+   "exact_wide": {
+    "1": 1.0,
+    "2": 1.0,
+    "4": 1.0,
+    "8": 1.0,
+    "16": 1.0,
+    "29": 1.0,
+    "32": 0.90625,
+    "58": 0.5517241358757019,
+    "64": 0.484375,
+    "116": 0.2931034564971924,
+    "128": 0.28125,
+    "256": 0.15234375
+   },
+   "exact_narrow": {
+    "1": 1.0,
+    "2": 1.0,
+    "4": 1.0,
+    "8": 1.0,
+    "16": 1.0,
+    "29": 1.0,
+    "32": 1.0,
+    "58": 1.0,
+    "64": 1.0,
+    "116": 1.0,
+    "128": 0.921875,
+    "256": 0.4921875
+   },
+   "dense_random": {
+    "1": 1.0,
+    "2": 1.0,
+    "4": 1.0,
+    "8": 1.0,
+    "16": 1.0,
+    "29": 0.8965517282485962,
+    "32": 0.71875,
+    "58": 0.4482758641242981,
+    "64": 0.46875,
+    "116": 0.3103448152542114,
+    "128": 0.2734375,
+    "256": 0.16796875
+   },
+   "dense_orthogonal": {
+    "1": 1.0,
+    "2": 1.0,
+    "4": 1.0,
+    "8": 1.0,
+    "16": 1.0,
+    "29": 1.0,
+    "32": 1.0,
+    "58": 0.5517241358757019,
+    "64": 0.5625,
+    "116": 0.3017241358757019,
+    "128": 0.296875,
+    "256": 0.1640625
+   }
+  },
+  "123": {
+   "exact_wide": {
+    "1": 1.0,
+    "2": 1.0,
+    "4": 1.0,
+    "8": 1.0,
+    "16": 1.0,
+    "29": 1.0,
+    "32": 0.90625,
+    "58": 0.517241358757019,
+    "64": 0.484375,
+    "116": 0.3103448152542114,
+    "128": 0.2734375,
+    "256": 0.17578125
+   },
+   "exact_narrow": {
+    "1": 1.0,
+    "2": 1.0,
+    "4": 1.0,
+    "8": 1.0,
+    "16": 1.0,
+    "29": 1.0,
+    "32": 1.0,
+    "58": 1.0,
+    "64": 1.0,
+    "116": 1.0,
+    "128": 0.90625,
+    "256": 0.4921875
+   },
+   "dense_random": {
+    "1": 1.0,
+    "2": 1.0,
+    "4": 1.0,
+    "8": 1.0,
+    "16": 0.9375,
+    "29": 0.7931034564971924,
+    "32": 0.78125,
+    "58": 0.4655172526836395,
+    "64": 0.46875,
+    "116": 0.3103448152542114,
+    "128": 0.2265625,
+    "256": 0.171875
+   },
+   "dense_orthogonal": {
+    "1": 1.0,
+    "2": 1.0,
+    "4": 1.0,
+    "8": 1.0,
+    "16": 1.0,
+    "29": 1.0,
+    "32": 1.0,
+    "58": 0.517241358757019,
+    "64": 0.578125,
+    "116": 0.27586206793785095,
+    "128": 0.296875,
+    "256": 0.16796875
+   }
+  }
+ },
+ "byte_updates": "memory_authority_comparison.json (recall after t frozen byte steps per policy)",
+ "harp_retrieval_and_apra": {
+  "40001": {
+   "harp_retrieval_and_apra_change_recurrent_state": false
+  },
+  "7": {
+   "harp_retrieval_and_apra_change_recurrent_state": false
+  },
+  "123": {
+   "harp_retrieval_and_apra_change_recurrent_state": false
+  }
+ },
+ "learned_unnecessary_operations": {
+  "mem_exact": {
+   "local": [
+    {
+     "write": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.99609375
+     },
+     "erase": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.0
+     },
+     "read": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.9248046875
+     }
+    },
+    {
+     "write": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.9853515625
+     },
+     "erase": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.0
+     },
+     "read": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.91796875
+     }
+    },
+    {
+     "write": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.96875
+     },
+     "erase": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.0
+     },
+     "read": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.8642578125
+     }
+    }
+   ],
+   "lookup": [
+    {
+     "write": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.9873046875
+     },
+     "erase": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.0
+     },
+     "read": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.9580078125
+     }
+    },
+    {
+     "write": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.9765625
+     },
+     "erase": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.0
+     },
+     "read": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.9404296875
+     }
+    },
+    {
+     "write": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.9580078125
+     },
+     "erase": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.0
+     },
+     "read": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.896484375
+     }
+    }
+   ],
+   "memory_mixed": [
+    {
+     "write": {
+      "oracle_positions": 160,
+      "necessary_recall": 1.0,
+      "operand_agreement": 1.0,
+      "unnecessary_rate": 0.4140625
+     },
+     "erase": {
+      "oracle_positions": 32,
+      "necessary_recall": 0.09375,
+      "operand_agreement": 0.09375,
+      "unnecessary_rate": 0.0
+     },
+     "read": {
+      "oracle_positions": 203,
+      "necessary_recall": 1.0,
+      "operand_agreement": 1.0,
+      "unnecessary_rate": 0.2978515625
+     }
+    },
+    {
+     "write": {
+      "oracle_positions": 160,
+      "necessary_recall": 1.0,
+      "operand_agreement": 1.0,
+      "unnecessary_rate": 0.275390625
+     },
+     "erase": {
+      "oracle_positions": 32,
+      "necessary_recall": 0.0,
+      "operand_agreement": 0.0,
+      "unnecessary_rate": 0.0
+     },
+     "read": {
+      "oracle_positions": 211,
+      "necessary_recall": 1.0,
+      "operand_agreement": 0.995260663507109,
+      "unnecessary_rate": 0.40478515625
+     }
+    },
+    {
+     "write": {
+      "oracle_positions": 160,
+      "necessary_recall": 1.0,
+      "operand_agreement": 1.0,
+      "unnecessary_rate": 0.2978515625
+     },
+     "erase": {
+      "oracle_positions": 32,
+      "necessary_recall": 0.0,
+      "operand_agreement": 0.0,
+      "unnecessary_rate": 0.0
+     },
+     "read": {
+      "oracle_positions": 207,
+      "necessary_recall": 1.0,
+      "operand_agreement": 1.0,
+      "unnecessary_rate": 0.37158203125
+     }
+    }
+   ]
+  },
+  "mem_dense": {
+   "local": [
+    {
+     "write": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.9111328125
+     },
+     "erase": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.0029296875
+     },
+     "read": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.8662109375
+     }
+    },
+    {
+     "write": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.802734375
+     },
+     "erase": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.0
+     },
+     "read": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.740234375
+     }
+    },
+    {
+     "write": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.9072265625
+     },
+     "erase": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.0029296875
+     },
+     "read": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.748046875
+     }
+    }
+   ],
+   "lookup": [
+    {
+     "write": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.90625
+     },
+     "erase": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.001953125
+     },
+     "read": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.84375
+     }
+    },
+    {
+     "write": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.8388671875
+     },
+     "erase": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.0
+     },
+     "read": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.7470703125
+     }
+    },
+    {
+     "write": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.8544921875
+     },
+     "erase": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.001953125
+     },
+     "read": {
+      "oracle_positions": 0,
+      "necessary_recall": null,
+      "operand_agreement": null,
+      "unnecessary_rate": 0.6826171875
+     }
+    }
+   ],
+   "memory_mixed": [
+    {
+     "write": {
+      "oracle_positions": 160,
+      "necessary_recall": 1.0,
+      "operand_agreement": 1.0,
+      "unnecessary_rate": 0.24169921875
+     },
+     "erase": {
+      "oracle_positions": 32,
+      "necessary_recall": 0.0,
+      "operand_agreement": 0.0,
+      "unnecessary_rate": 0.0
+     },
+     "read": {
+      "oracle_positions": 203,
+      "necessary_recall": 1.0,
+      "operand_agreement": 0.9852216748768473,
+      "unnecessary_rate": 0.27392578125
+     }
+    },
+    {
+     "write": {
+      "oracle_positions": 160,
+      "necessary_recall": 1.0,
+      "operand_agreement": 1.0,
+      "unnecessary_rate": 0.2578125
+     },
+     "erase": {
+      "oracle_positions": 32,
+      "necessary_recall": 0.0,
+      "operand_agreement": 0.0,
+      "unnecessary_rate": 0.00048828125
+     },
+     "read": {
+      "oracle_positions": 211,
+      "necessary_recall": 1.0,
+      "operand_agreement": 1.0,
+      "unnecessary_rate": 0.27783203125
+     }
+    },
+    {
+     "write": {
+      "oracle_positions": 160,
+      "necessary_recall": 1.0,
+      "operand_agreement": 1.0,
+      "unnecessary_rate": 0.16015625
+     },
+     "erase": {
+      "oracle_positions": 32,
+      "necessary_recall": 0.0,
+      "operand_agreement": 0.0,
+      "unnecessary_rate": 0.00146484375
+     },
+     "read": {
+      "oracle_positions": 207,
+      "necessary_recall": 0.9806763285024155,
+      "operand_agreement": 0.9758454106280193,
+      "unnecessary_rate": 0.19091796875
+     }
+    }
+   ]
+  }
+ }
+}

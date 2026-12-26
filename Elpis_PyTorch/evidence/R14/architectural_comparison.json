@@ -1,0 +1,185 @@
+{
+ "schema": "elpis-r14-architectural-comparison/1",
+ "candidates": {
+  "integ_integrated": {
+   "kinds": {
+    "local": {
+     "r13_selected_recorded": 0.9822,
+     "r13_selected_same_suite": 0.994,
+     "successor": 0.9446
+    },
+    "lookup1": {
+     "r13_selected_recorded": 0.9022,
+     "r13_selected_same_suite": 0.0583,
+     "successor": 0.1371
+    },
+    "lookup2": {
+     "r13_selected_recorded": 0.7885,
+     "r13_selected_same_suite": 0.0423,
+     "successor": 0.0583
+    },
+    "register": {
+     "r13_selected_recorded": 0.1771,
+     "r13_selected_same_suite": 0.1302,
+     "successor": 0.9913
+    },
+    "register_lookup": {
+     "r13_selected_recorded": 0.0868,
+     "r13_selected_same_suite": 0.0851,
+     "successor": 0.0868
+    },
+    "delayed": {
+     "r13_selected_recorded": 0.0755,
+     "r13_selected_same_suite": 0.0469,
+     "successor": 0.0885
+    },
+    "temporal": {
+     "r13_selected_recorded": 0.998,
+     "r13_selected_same_suite": 0.9974,
+     "successor": 0.9932
+    },
+    "geometric": {
+     "r13_selected_recorded": 0.1117,
+     "r13_selected_same_suite": 0.1188,
+     "successor": 0.1237
+    },
+    "register_chain": {
+     "r13_selected_recorded": 0.099,
+     "r13_selected_same_suite": 0.099,
+     "successor": 0.0764
+    }
+   },
+   "conserved_on_every_r13_kind_within_0.02": false,
+   "improved_entries": [
+    "assoc4",
+    "register",
+    "memory_mixed",
+    "delayed"
+   ],
+   "commitment_gap_max": 0.0139,
+   "budget_matched": true,
+   "meets_rule": false
+  },
+  "integ_priced_retrieval": {
+   "kinds": {
+    "local": {
+     "r13_selected_recorded": 0.9822,
+     "r13_selected_same_suite": 0.994,
+     "successor": 0.998
+    },
+    "lookup1": {
+     "r13_selected_recorded": 0.9022,
+     "r13_selected_same_suite": 0.0583,
+     "successor": 0.503
+    },
+    "lookup2": {
+     "r13_selected_recorded": 0.7885,
+     "r13_selected_same_suite": 0.0423,
+     "successor": 0.0266
+    },
+    "register": {
+     "r13_selected_recorded": 0.1771,
+     "r13_selected_same_suite": 0.1302,
+     "successor": 1.0
+    },
+    "register_lookup": {
+     "r13_selected_recorded": 0.0868,
+     "r13_selected_same_suite": 0.0851,
+     "successor": 0.3403
+    },
+    "delayed": {
+     "r13_selected_recorded": 0.0755,
+     "r13_selected_same_suite": 0.0469,
+     "successor": 0.3099
+    },
+    "temporal": {
+     "r13_selected_recorded": 0.998,
+     "r13_selected_same_suite": 0.9974,
+     "successor": 0.9964
+    },
+    "geometric": {
+     "r13_selected_recorded": 0.1117,
+     "r13_selected_same_suite": 0.1188,
+     "successor": 0.1185
+    },
+    "register_chain": {
+     "r13_selected_recorded": 0.099,
+     "r13_selected_same_suite": 0.099,
+     "successor": 0.0573
+    }
+   },
+   "conserved_on_every_r13_kind_within_0.02": false,
+   "improved_entries": [
+    "assoc4",
+    "register",
+    "memory_mixed",
+    "register_lookup",
+    "delayed",
+    "chain"
+   ],
+   "commitment_gap_max": 0.0512,
+   "budget_matched": true,
+   "meets_rule": false
+  },
+  "integ_route_retrieval": {
+   "kinds": {
+    "local": {
+     "r13_selected_recorded": 0.9822,
+     "r13_selected_same_suite": 0.994,
+     "successor": 0.9963
+    },
+    "lookup1": {
+     "r13_selected_recorded": 0.9022,
+     "r13_selected_same_suite": 0.0583,
+     "successor": 0.2994
+    },
+    "lookup2": {
+     "r13_selected_recorded": 0.7885,
+     "r13_selected_same_suite": 0.0423,
+     "successor": 0.0504
+    },
+    "register": {
+     "r13_selected_recorded": 0.1771,
+     "r13_selected_same_suite": 0.1302,
+     "successor": 1.0
+    },
+    "register_lookup": {
+     "r13_selected_recorded": 0.0868,
+     "r13_selected_same_suite": 0.0851,
+     "successor": 0.0903
+    },
+    "delayed": {
+     "r13_selected_recorded": 0.0755,
+     "r13_selected_same_suite": 0.0469,
+     "successor": 0.0495
+    },
+    "temporal": {
+     "r13_selected_recorded": 0.998,
+     "r13_selected_same_suite": 0.9974,
+     "successor": 0.9958
+    },
+    "geometric": {
+     "r13_selected_recorded": 0.1117,
+     "r13_selected_same_suite": 0.1188,
+     "successor": 0.1178
+    },
+    "register_chain": {
+     "r13_selected_recorded": 0.099,
+     "r13_selected_same_suite": 0.099,
+     "successor": 0.0816
+    }
+   },
+   "conserved_on_every_r13_kind_within_0.02": false,
+   "improved_entries": [
+    "assoc4",
+    "register",
+    "memory_mixed",
+    "chain"
+   ],
+   "commitment_gap_max": 0.0015,
+   "budget_matched": true,
+   "meets_rule": false
+  }
+ },
+ "decision": "keep R13 selected"
+}

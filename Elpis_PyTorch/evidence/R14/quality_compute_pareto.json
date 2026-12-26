@@ -1,0 +1,367 @@
+{
+ "schema": "elpis-r14-quality-compute-pareto/1",
+ "arms": {
+  "integ_r13_selected": {
+   "mean_accuracy": 0.2457,
+   "trainable": 250185,
+   "hops_per_position": 0.0898,
+   "retrieval_path": null,
+   "value_retrievals_measured": true,
+   "memory_operations_per_position": null,
+   "expected_macs_per_position": 485022,
+   "macs_detail": {
+    "plan0": 446720,
+    "hop": 426624,
+    "memory_controller": 0,
+    "operator_read": 2304,
+    "operator_write": 6912,
+    "value_retrieval": 33280
+   },
+   "within_parameter_budget": true
+  },
+  "integ_indirect": {
+   "mean_accuracy": 0.4551,
+   "trainable": 258634,
+   "hops_per_position": 0.0369,
+   "retrieval_path": null,
+   "value_retrievals_measured": true,
+   "memory_operations_per_position": null,
+   "expected_macs_per_position": 491215,
+   "macs_detail": {
+    "plan0": 475456,
+    "hop": 426624,
+    "memory_controller": 0,
+    "operator_read": 2304,
+    "operator_write": 6912,
+    "value_retrieval": 33280
+   },
+   "within_parameter_budget": true
+  },
+  "integ_explicit": {
+   "mean_accuracy": 0.7583,
+   "trainable": 265050,
+   "hops_per_position": 0.079,
+   "retrieval_path": {
+    "entries": [
+     "chain",
+     "delayed",
+     "local",
+     "lookup",
+     "lookup_64",
+     "memory_mixed",
+     "register_lookup"
+    ],
+    "seeds": [
+     7,
+     123,
+     40001
+    ],
+    "route_hops_per_position": 0.0405,
+    "retrieved_value_writes_per_position": 0.4723,
+    "retrievals_per_position": 0.5127
+   },
+   "value_retrievals_measured": true,
+   "memory_operations_per_position": {
+    "read": 0.4888,
+    "write_or_erase": 0.3929
+   },
+   "expected_macs_per_position": 496628,
+   "macs_detail": {
+    "plan0": 409792,
+    "hop": 410176,
+    "memory_controller": 34880,
+    "operator_read": 2304,
+    "operator_write": 6912,
+    "value_retrieval": 33280
+   },
+   "within_parameter_budget": true
+  },
+  "integ_integrated": {
+   "mean_accuracy": 0.6844,
+   "trainable": 265050,
+   "hops_per_position": 0.0797,
+   "retrieval_path": {
+    "entries": [
+     "chain",
+     "delayed",
+     "local",
+     "lookup",
+     "lookup_64",
+     "memory_mixed",
+     "register_lookup"
+    ],
+    "seeds": [
+     7,
+     123,
+     40001
+    ],
+    "route_hops_per_position": 0.019,
+    "retrieved_value_writes_per_position": 0.0326,
+    "retrievals_per_position": 0.0516
+   },
+   "value_retrievals_measured": true,
+   "memory_operations_per_position": {
+    "read": 0.109,
+    "write_or_erase": 0.0915
+   },
+   "expected_macs_per_position": 517568,
+   "macs_detail": {
+    "plan0": 446720,
+    "hop": 426624,
+    "memory_controller": 34880,
+    "operator_read": 2304,
+    "operator_write": 6912,
+    "value_retrieval": 33280
+   },
+   "within_parameter_budget": true
+  },
+  "integ_fixed_ops": {
+   "mean_accuracy": 0.3324,
+   "trainable": 265050,
+   "hops_per_position": 0.2031,
+   "retrieval_path": {
+    "entries": [
+     "chain",
+     "delayed",
+     "local",
+     "lookup",
+     "lookup_64",
+     "memory_mixed",
+     "register_lookup"
+    ],
+    "seeds": [
+     7,
+     123,
+     40001
+    ],
+    "route_hops_per_position": 0.2072,
+    "retrieved_value_writes_per_position": 0.0,
+    "retrievals_per_position": 0.2072
+   },
+   "value_retrievals_measured": true,
+   "memory_operations_per_position": {
+    "read": 1.0,
+    "write_or_erase": 1.0
+   },
+   "expected_macs_per_position": 577480,
+   "macs_detail": {
+    "plan0": 446720,
+    "hop": 426624,
+    "memory_controller": 34880,
+    "operator_read": 2304,
+    "operator_write": 6912,
+    "value_retrieval": 33280
+   },
+   "within_parameter_budget": true
+  },
+  "integ_random_ops": {
+   "mean_accuracy": 0.2432,
+   "trainable": 265050,
+   "hops_per_position": 0.1416,
+   "retrieval_path": null,
+   "value_retrievals_measured": false,
+   "memory_operations_per_position": {
+    "read": 0.044,
+    "write_or_erase": 0.0158
+   },
+   "expected_macs_per_position": 542236,
+   "macs_detail": {
+    "plan0": 446720,
+    "hop": 426624,
+    "memory_controller": 34880,
+    "operator_read": 2304,
+    "operator_write": 6912,
+    "value_retrieval": 33280
+   },
+   "within_parameter_budget": true
+  },
+  "integ_oracle_ops": {
+   "mean_accuracy": 0.8455,
+   "trainable": 265050,
+   "hops_per_position": 0.1642,
+   "retrieval_path": null,
+   "value_retrievals_measured": false,
+   "memory_operations_per_position": {
+    "read": 0.0797,
+    "write_or_erase": 0.0569
+   },
+   "expected_macs_per_position": 552231,
+   "macs_detail": {
+    "plan0": 446720,
+    "hop": 426624,
+    "memory_controller": 34880,
+    "operator_read": 2304,
+    "operator_write": 6912,
+    "value_retrieval": 33280
+   },
+   "within_parameter_budget": true
+  },
+  "integ_no_access": {
+   "mean_accuracy": 0.2493,
+   "trainable": 265050,
+   "hops_per_position": 0.1674,
+   "retrieval_path": null,
+   "value_retrievals_measured": false,
+   "memory_operations_per_position": {
+    "read": 0.0007,
+    "write_or_erase": 0.0006
+   },
+   "expected_macs_per_position": 553022,
+   "macs_detail": {
+    "plan0": 446720,
+    "hop": 426624,
+    "memory_controller": 34880,
+    "operator_read": 2304,
+    "operator_write": 6912,
+    "value_retrieval": 33280
+   },
+   "within_parameter_budget": true
+  },
+  "integ_lookup_diagnostic": {
+   "mean_accuracy": 0.7851,
+   "trainable": 299563,
+   "hops_per_position": 0.0974,
+   "retrieval_path": null,
+   "value_retrievals_measured": false,
+   "memory_operations_per_position": {
+    "read": 0.1064,
+    "write_or_erase": 0.0891
+   },
+   "expected_macs_per_position": 581411,
+   "macs_detail": {
+    "plan0": 500480,
+    "hop": 464064,
+    "memory_controller": 34880,
+    "operator_read": 2304,
+    "operator_write": 6912,
+    "value_retrieval": 33280
+   },
+   "within_parameter_budget": false
+  },
+  "integ_zero_cost": {
+   "mean_accuracy": 0.7938,
+   "trainable": 265050,
+   "hops_per_position": 1.9994,
+   "retrieval_path": {
+    "entries": [
+     "chain",
+     "delayed",
+     "local",
+     "lookup",
+     "lookup_64",
+     "memory_mixed",
+     "register_lookup"
+    ],
+    "seeds": [
+     7,
+     123,
+     40001
+    ],
+    "route_hops_per_position": 1.9995,
+    "retrieved_value_writes_per_position": 0.1247,
+    "retrievals_per_position": 2.1242
+   },
+   "value_retrievals_measured": true,
+   "memory_operations_per_position": {
+    "read": 0.2016,
+    "write_or_erase": 0.1568
+   },
+   "expected_macs_per_position": 1340269,
+   "macs_detail": {
+    "plan0": 446720,
+    "hop": 426624,
+    "memory_controller": 34880,
+    "operator_read": 2304,
+    "operator_write": 6912,
+    "value_retrieval": 33280
+   },
+   "within_parameter_budget": true
+  },
+  "integ_priced_retrieval": {
+   "mean_accuracy": 0.7763,
+   "trainable": 265050,
+   "hops_per_position": 0.104,
+   "retrieval_path": {
+    "entries": [
+     "chain",
+     "delayed",
+     "local",
+     "lookup",
+     "lookup_64",
+     "memory_mixed",
+     "register_lookup"
+    ],
+    "seeds": [
+     7,
+     123,
+     40001
+    ],
+    "route_hops_per_position": 0.1078,
+    "retrieved_value_writes_per_position": 0.0646,
+    "retrievals_per_position": 0.1724
+   },
+   "value_retrievals_measured": true,
+   "memory_operations_per_position": {
+    "read": 0.1486,
+    "write_or_erase": 0.1233
+   },
+   "expected_macs_per_position": 529332,
+   "macs_detail": {
+    "plan0": 446720,
+    "hop": 426624,
+    "memory_controller": 34880,
+    "operator_read": 2304,
+    "operator_write": 6912,
+    "value_retrieval": 33280
+   },
+   "within_parameter_budget": true
+  },
+  "integ_route_retrieval": {
+   "mean_accuracy": 0.7628,
+   "trainable": 265050,
+   "hops_per_position": 0.1321,
+   "retrieval_path": {
+    "entries": [
+     "chain",
+     "delayed",
+     "local",
+     "lookup",
+     "lookup_64",
+     "memory_mixed",
+     "register_lookup"
+    ],
+    "seeds": [
+     7,
+     123,
+     40001
+    ],
+    "route_hops_per_position": 0.0992,
+    "retrieved_value_writes_per_position": 0.0,
+    "retrievals_per_position": 0.0992
+   },
+   "value_retrievals_measured": true,
+   "memory_operations_per_position": {
+    "read": 0.0808,
+    "write_or_erase": 0.0594
+   },
+   "expected_macs_per_position": 538570,
+   "macs_detail": {
+    "plan0": 446720,
+    "hop": 426624,
+    "memory_controller": 34880,
+    "operator_read": 2304,
+    "operator_write": 6912,
+    "value_retrieval": 33280
+   },
+   "within_parameter_budget": true
+  }
+ },
+ "pareto_front": [
+  "integ_r13_selected",
+  "integ_indirect",
+  "integ_explicit",
+  "integ_oracle_ops",
+  "integ_priced_retrieval"
+ ],
+ "note": "MACs count matrix products only and leave the frozen recurrence of the byte step out of every arm alike; latency is in runtime_performance.json"
+}

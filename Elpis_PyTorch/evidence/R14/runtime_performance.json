@@ -1,0 +1,615 @@
+{
+ "schema": "elpis-r14-runtime-performance/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "58eaa87a5ab6c9c8ae156aeeb68a202c025a42bb",
+  "dirty": false
+ },
+ "load_average_at_start": 0.71923828125,
+ "weights": {
+  "r13_compact": "0f498c1e64abf2495c6ea565dabfafee38774f753071d023d6eddd6002157321",
+  "memory_principal": "12131fd2772c69e43d4468ef2d59cd3bcf2aee416a3b8b5d335d055af719f517"
+ },
+ "targets_us": {
+  "core_direct_p50": 750,
+  "core_direct_p99": 1000,
+  "relational_direct_p50": 1000,
+  "relational_direct_p99": 1500,
+  "adaptive_byte_p50": 1000,
+  "internal_speedup": 2.0
+ },
+ "complete_actions": {
+  "1_threads": {
+   "core_direct": {
+    "eager": {
+     "n": 300,
+     "p50_us": 1651.8,
+     "p95_us": 1928.9,
+     "p99_us": 2529.1,
+     "max_us": 3954.9,
+     "mean_us": 1693.7
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 891.3,
+     "p95_us": 998.2,
+     "p99_us": 1075.1,
+     "max_us": 1223.1,
+     "mean_us": 904.1
+    }
+   },
+   "relational_direct": {
+    "eager": {
+     "n": 300,
+     "p50_us": 4080.5,
+     "p95_us": 4602.5,
+     "p99_us": 5045.5,
+     "max_us": 5805.2,
+     "mean_us": 4146.1,
+     "hops_per_action": 0.0
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 1700.9,
+     "p95_us": 2670.1,
+     "p99_us": 3436.1,
+     "max_us": 5062.4,
+     "mean_us": 1877.2,
+     "hops_per_action": 0.0
+    }
+   },
+   "memory_direct": {
+    "eager": {
+     "n": 300,
+     "p50_us": 5824.2,
+     "p95_us": 8880.5,
+     "p99_us": 9588.6,
+     "max_us": 10766.4,
+     "mean_us": 6221.7,
+     "hops_per_action": 0.0
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 4126.7,
+     "p95_us": 6803.1,
+     "p99_us": 7011.0,
+     "max_us": 7956.9,
+     "mean_us": 5079.8,
+     "hops_per_action": 0.0
+    }
+   },
+   "relational_one_hop": {
+    "eager": {
+     "n": 300,
+     "p50_us": 11394.8,
+     "p95_us": 13303.6,
+     "p99_us": 15187.9,
+     "max_us": 18956.3,
+     "mean_us": 10085.2,
+     "hops_per_action": 1.0
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 2520.3,
+     "p95_us": 2839.2,
+     "p99_us": 3394.7,
+     "max_us": 4603.4,
+     "mean_us": 2559.0,
+     "hops_per_action": 1.0
+    }
+   },
+   "memory_one_hop": {
+    "eager": {
+     "n": 300,
+     "p50_us": 8178.3,
+     "p95_us": 13034.0,
+     "p99_us": 15409.7,
+     "max_us": 44075.3,
+     "mean_us": 8724.3,
+     "hops_per_action": 1.0
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 4882.9,
+     "p95_us": 7874.3,
+     "p99_us": 9229.8,
+     "max_us": 11119.8,
+     "mean_us": 5124.6,
+     "hops_per_action": 1.0
+    }
+   },
+   "relational_two_hop": {
+    "eager": {
+     "n": 300,
+     "p50_us": 9526.5,
+     "p95_us": 17107.4,
+     "p99_us": 17517.1,
+     "max_us": 17844.4,
+     "mean_us": 10377.9,
+     "hops_per_action": 2.0
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 3839.1,
+     "p95_us": 5839.3,
+     "p99_us": 6281.0,
+     "max_us": 7318.7,
+     "mean_us": 4100.6,
+     "hops_per_action": 2.0
+    }
+   },
+   "memory_two_hop": {
+    "eager": {
+     "n": 300,
+     "p50_us": 11155.3,
+     "p95_us": 13354.9,
+     "p99_us": 15431.3,
+     "max_us": 22291.7,
+     "mean_us": 11462.6,
+     "hops_per_action": 2.0
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 5866.6,
+     "p95_us": 7663.6,
+     "p99_us": 8916.1,
+     "max_us": 10578.8,
+     "mean_us": 6068.6,
+     "hops_per_action": 2.0
+    }
+   },
+   "relational_adaptive": {
+    "eager": {
+     "n": 300,
+     "p50_us": 4266.6,
+     "p95_us": 9362.4,
+     "p99_us": 10663.3,
+     "max_us": 12024.5,
+     "mean_us": 5243.2,
+     "hops_per_action": 0.363
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 1821.6,
+     "p95_us": 3883.7,
+     "p99_us": 4318.3,
+     "max_us": 5627.4,
+     "mean_us": 2252.4,
+     "hops_per_action": 0.363
+    }
+   },
+   "memory_adaptive": {
+    "eager": {
+     "n": 300,
+     "p50_us": 8494.7,
+     "p95_us": 8812.9,
+     "p99_us": 9009.6,
+     "max_us": 10949.5,
+     "mean_us": 8358.4,
+     "hops_per_action": 0.0
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 5274.9,
+     "p95_us": 5599.6,
+     "p99_us": 5711.4,
+     "max_us": 6155.5,
+     "mean_us": 5265.2,
+     "hops_per_action": 0.0
+    }
+   }
+  },
+  "4_threads": {
+   "core_direct": {
+    "eager": {
+     "n": 300,
+     "p50_us": 1729.4,
+     "p95_us": 1998.0,
+     "p99_us": 2375.8,
+     "max_us": 4129.6,
+     "mean_us": 1769.3
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 946.0,
+     "p95_us": 1458.2,
+     "p99_us": 2760.4,
+     "max_us": 3549.7,
+     "mean_us": 1044.0
+    }
+   },
+   "relational_direct": {
+    "eager": {
+     "n": 300,
+     "p50_us": 4085.3,
+     "p95_us": 6753.1,
+     "p99_us": 9395.0,
+     "max_us": 108230.1,
+     "mean_us": 5221.2,
+     "hops_per_action": 0.0
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 1636.7,
+     "p95_us": 2000.9,
+     "p99_us": 2996.1,
+     "max_us": 3687.0,
+     "mean_us": 1690.6,
+     "hops_per_action": 0.0
+    }
+   },
+   "memory_direct": {
+    "eager": {
+     "n": 300,
+     "p50_us": 8460.1,
+     "p95_us": 10889.5,
+     "p99_us": 11417.5,
+     "max_us": 73380.5,
+     "mean_us": 8362.9,
+     "hops_per_action": 0.0
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 5660.0,
+     "p95_us": 6131.3,
+     "p99_us": 7707.1,
+     "max_us": 9301.9,
+     "mean_us": 5667.3,
+     "hops_per_action": 0.0
+    }
+   },
+   "relational_one_hop": {
+    "eager": {
+     "n": 300,
+     "p50_us": 7133.8,
+     "p95_us": 13686.1,
+     "p99_us": 17923.6,
+     "max_us": 93839.4,
+     "mean_us": 8616.2,
+     "hops_per_action": 1.0
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 3217.3,
+     "p95_us": 5529.9,
+     "p99_us": 8289.4,
+     "max_us": 41128.4,
+     "mean_us": 4013.6,
+     "hops_per_action": 1.0
+    }
+   },
+   "memory_one_hop": {
+    "eager": {
+     "n": 300,
+     "p50_us": 17100.1,
+     "p95_us": 20198.0,
+     "p99_us": 26367.5,
+     "max_us": 42208.8,
+     "mean_us": 16495.8,
+     "hops_per_action": 1.0
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 4898.5,
+     "p95_us": 8356.4,
+     "p99_us": 9461.4,
+     "max_us": 11571.3,
+     "mean_us": 5259.2,
+     "hops_per_action": 1.0
+    }
+   },
+   "relational_two_hop": {
+    "eager": {
+     "n": 300,
+     "p50_us": 9149.5,
+     "p95_us": 13069.6,
+     "p99_us": 17026.4,
+     "max_us": 19274.1,
+     "mean_us": 9678.0,
+     "hops_per_action": 2.0
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 3555.3,
+     "p95_us": 4346.1,
+     "p99_us": 7718.9,
+     "max_us": 102438.6,
+     "mean_us": 4141.8,
+     "hops_per_action": 2.0
+    }
+   },
+   "memory_two_hop": {
+    "eager": {
+     "n": 300,
+     "p50_us": 11055.4,
+     "p95_us": 18247.3,
+     "p99_us": 33845.4,
+     "max_us": 109503.8,
+     "mean_us": 12444.5,
+     "hops_per_action": 2.0
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 7385.7,
+     "p95_us": 10991.9,
+     "p99_us": 37869.7,
+     "max_us": 121572.3,
+     "mean_us": 8239.4,
+     "hops_per_action": 2.0
+    }
+   },
+   "relational_adaptive": {
+    "eager": {
+     "n": 300,
+     "p50_us": 4242.6,
+     "p95_us": 9417.5,
+     "p99_us": 13368.8,
+     "max_us": 48541.7,
+     "mean_us": 5408.7,
+     "hops_per_action": 0.363
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 1721.1,
+     "p95_us": 3840.9,
+     "p99_us": 4103.7,
+     "max_us": 73608.2,
+     "mean_us": 2554.6,
+     "hops_per_action": 0.363
+    }
+   },
+   "memory_adaptive": {
+    "eager": {
+     "n": 300,
+     "p50_us": 6791.1,
+     "p95_us": 7069.2,
+     "p99_us": 7352.3,
+     "max_us": 8015.3,
+     "mean_us": 6623.4,
+     "hops_per_action": 0.0
+    },
+    "traced": {
+     "n": 300,
+     "p50_us": 3889.1,
+     "p95_us": 4578.1,
+     "p99_us": 5563.4,
+     "max_us": 6310.6,
+     "mean_us": 3964.5,
+     "hops_per_action": 0.0
+    }
+   }
+  }
+ },
+ "components_memory_one_hop": {
+  "kernel_orient": {
+   "n": 300,
+   "p50_us": 1000.2,
+   "p95_us": 1101.3,
+   "p99_us": 1306.9,
+   "max_us": 1480.1,
+   "mean_us": 1014.5
+  },
+  "resident_read": {
+   "n": 300,
+   "p50_us": 184.2,
+   "p95_us": 245.3,
+   "p99_us": 283.2,
+   "max_us": 299.6,
+   "mean_us": 196.1
+  },
+  "apra_refinement": {
+   "n": 300,
+   "p50_us": 623.3,
+   "p95_us": 722.8,
+   "p99_us": 795.1,
+   "max_us": 960.8,
+   "mean_us": 628.1
+  },
+  "kernel_hop": {
+   "n": 300,
+   "p50_us": 2107.5,
+   "p95_us": 2243.3,
+   "p99_us": 2543.4,
+   "max_us": 2881.7,
+   "mean_us": 2126.3
+  },
+  "read_out": {
+   "n": 300,
+   "p50_us": 121.1,
+   "p95_us": 177.5,
+   "p99_us": 200.0,
+   "max_us": 253.4,
+   "mean_us": 130.5
+  },
+  "decode": {
+   "n": 300,
+   "p50_us": 217.2,
+   "p95_us": 276.3,
+   "p99_us": 296.0,
+   "max_us": 311.7,
+   "mean_us": 227.3
+  },
+  "kernel_act": {
+   "n": 300,
+   "p50_us": 1554.0,
+   "p95_us": 1650.8,
+   "p99_us": 1724.8,
+   "max_us": 2328.6,
+   "mean_us": 1560.7
+  },
+  "controller": {
+   "n": 300,
+   "p50_us": 243.7,
+   "p95_us": 304.2,
+   "p99_us": 322.5,
+   "max_us": 356.7,
+   "mean_us": 253.3
+  },
+  "address_construction": {
+   "n": 300,
+   "p50_us": 31.3,
+   "p95_us": 51.3,
+   "p99_us": 83.5,
+   "max_us": 92.7,
+   "mean_us": 34.3
+  },
+  "value_construction": {
+   "n": 300,
+   "p50_us": 573.7,
+   "p95_us": 636.5,
+   "p99_us": 662.5,
+   "max_us": 712.0,
+   "mean_us": 562.5
+  },
+  "validation": {
+   "n": 300,
+   "p50_us": 121.7,
+   "p95_us": 187.9,
+   "p99_us": 206.4,
+   "max_us": 230.9,
+   "mean_us": 107.5
+  },
+  "operation_prepare": {
+   "n": 300,
+   "p50_us": 22.4,
+   "p95_us": 32.1,
+   "p99_us": 72.1,
+   "max_us": 91.5,
+   "mean_us": 17.7
+  },
+  "operator_apply": {
+   "n": 300,
+   "p50_us": 89.4,
+   "p95_us": 139.4,
+   "p99_us": 149.8,
+   "max_us": 175.8,
+   "mean_us": 96.7
+  },
+  "operation_commit": {
+   "n": 300,
+   "p50_us": 66.2,
+   "p95_us": 113.7,
+   "p99_us": 128.7,
+   "max_us": 148.6,
+   "mean_us": 49.5
+  },
+  "operator_read": {
+   "n": 295,
+   "p50_us": 19.7,
+   "p95_us": 25.9,
+   "p99_us": 66.5,
+   "max_us": 112.0,
+   "mean_us": 20.5
+  },
+  "memory_step": {
+   "n": 300,
+   "p50_us": 1626.4,
+   "p95_us": 1754.5,
+   "p99_us": 1872.9,
+   "max_us": 2299.7,
+   "mean_us": 1604.8
+  },
+  "byte_boundary": {
+   "n": 300,
+   "p50_us": 2796.6,
+   "p95_us": 2952.8,
+   "p99_us": 3076.4,
+   "max_us": 3465.6,
+   "mean_us": 2773.3
+  },
+  "operator_micro": {
+   "delta_overwrite": {
+    "n": 300,
+    "p50_us": 48.0,
+    "p95_us": 72.0,
+    "p99_us": 84.2,
+    "max_us": 107.4,
+    "mean_us": 51.5
+   },
+   "delta_erase": {
+    "n": 300,
+    "p50_us": 47.6,
+    "p95_us": 77.0,
+    "p99_us": 86.0,
+    "max_us": 95.0,
+    "mean_us": 51.3
+   },
+   "delta_retain": {
+    "n": 300,
+    "p50_us": 48.5,
+    "p95_us": 71.6,
+    "p99_us": 86.5,
+    "max_us": 90.0,
+    "mean_us": 52.0
+   },
+   "delta_read": {
+    "n": 300,
+    "p50_us": 8.8,
+    "p95_us": 9.1,
+    "p99_us": 22.9,
+    "max_us": 35.6,
+    "mean_us": 9.3
+   }
+  }
+ },
+ "byte_free_evolution": {
+  "r13_latent_transition_eager": {
+   "n": 300,
+   "p50_us": 1456.8,
+   "p95_us": 1558.4,
+   "p99_us": 1998.8,
+   "max_us": 2295.6,
+   "mean_us": 1470.7
+  },
+  "r13_latent_transition_traced": {
+   "n": 300,
+   "p50_us": 761.5,
+   "p95_us": 1160.3,
+   "p99_us": 1252.3,
+   "max_us": 1330.0,
+   "mean_us": 841.1
+  },
+  "r14_direct_overwrite": {
+   "n": 300,
+   "p50_us": 590.6,
+   "p95_us": 684.2,
+   "p99_us": 741.0,
+   "max_us": 1037.1,
+   "mean_us": 589.4
+  },
+  "r14_direct_read": {
+   "n": 300,
+   "p50_us": 214.4,
+   "p95_us": 315.2,
+   "p99_us": 355.3,
+   "max_us": 483.2,
+   "mean_us": 228.4
+  },
+  "r14_direct_erase": {
+   "n": 300,
+   "p50_us": 505.4,
+   "p95_us": 596.0,
+   "p99_us": 638.0,
+   "max_us": 685.3,
+   "mean_us": 505.4
+  },
+  "speedup_direct_write_p50": 1.29
+ },
+ "temporary_allocation": {
+  "relational": {
+   "bytes_allocated_per_action": 299202
+  },
+  "memory": {
+   "bytes_allocated_per_action": 418061
+  }
+ }
+}

@@ -438,6 +438,7 @@
     "CMakeLists.txt": "native build",
     "DEV": "historical DEV research protocols and reports (RESEARCH_ONLY, NO_RUNTIME_AUTHORITY): the HCA R0-R19 record migrated by PR #51, byte-pinned by DEV/ecsc_hca/MIGRATION_PROVENANCE.md; never packaged, never imported by src",
     "docs": "documentation",
+    "Elpis_PyTorch": "PyTorch Tower development line (RESEARCH_ONLY, NO_RUNTIME_AUTHORITY): the unified trainable Tower with its own conserved Tower, OODA and UCB trees, experiments and evidence; not packaged, never imported by src",
     "ELPIS_SYSTEM.json": "system authority",
     "LICENSE": "license",
     "LICENSES": "license",
@@ -573,6 +574,28 @@
     "forbidden_directory_name_patterns": [
       "^R[0-9]+[A-Z]*$",
       "^components$"
+    ],
+    "directory_name_exemptions": [
+      {
+        "path": "Elpis_PyTorch/Tower/src/elpis_tower/components",
+        "pattern": "^components$",
+        "reason": "the Tower package's own components subpackage, a conserved tree that is not renamed"
+      },
+      {
+        "path": "Elpis_PyTorch/UCB/dependencies/Elpis_PyTorch/Tower/src/elpis_tower/components",
+        "pattern": "^components$",
+        "reason": "UCB's pinned dependency copy of the same package"
+      },
+      {
+        "path": "research/pytorch/src/elpis_tower/components",
+        "pattern": "^components$",
+        "reason": "the published research copy of the same package"
+      },
+      {
+        "path": "Elpis_PyTorch/evidence",
+        "pattern": "^R[0-9]+[A-Z]*$",
+        "reason": "evidence is filed per development phase as evidence/R<n>"
+      }
     ],
     "forbidden_python_imports": [
       "torch",

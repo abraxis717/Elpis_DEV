@@ -1,0 +1,86 @@
+{
+  "objective": "component inventory of the consolidated Elpis PyTorch cognitive backbone (HOLIDAY_DEV_FREEZE sections 2 and 6)",
+  "generated_utc": "2026-12-21T03:30:00Z",
+  "workspace": "/mnt/primesauce/Elpis_PyTorch/UCB_OVERNIGHT_20261220",
+  "authority_resolution": "every external authority resolves through roots.py (ELPIS_ROOT first, workspace dependencies/ mirror fallback, fail-closed)",
+  "components": {
+    "OODA": {
+      "implementation": ["external: OODA/Hermes/src/ooda_dev (qualified OODASession/OODAModel/InferencePlan/Scheduler/ResidentCarrier)", "external: OODA/src/elpis_ooda (native reference + checkpoint authority)", "successor integration: src/backbone/backbone.py delegates the 14 R3 section-2 interface methods to OODASession"],
+      "authorities": {"ooda_root": "Elpis_PyTorch/OODA", "core_checkpoint": "checkpoints/r4a_unified.pt", "core_checkpoint_sha256": "6f59e37af82657f8d59410b38f1558a8120fea251fd14c8c2078771b57508482"},
+      "status": "QUALIFIED",
+      "evidence": ["reports/OODA_BASELINE_SEAL.json (13 ooda_dev modules hash-sealed, MECHANICALLY_CLOSED)", "reports/W5C4D4_R1_receipt.json (accounting conservation, sealed)", "reports/W5C4D4_R2_receipt.json (execution-fault injection, 128/128 decisions/commits, D4 live transfer 128/128)", "reports/INTERFACE_RECEIPT.json (36 checks)", "reports/BACKBONE_RECEIPT.json (18 checks)"],
+      "boundaries": "model frozen for inference (requires_grad_(False)); no autonomous weight mutation; plan-dispatch only for profile 'one' with installed plan"
+    },
+    "HARP": {
+      "implementation": ["external: ooda_dev harp module (Observe/encode, chunked <=64)", "weights: ELPIS_AAC_DEV/research/HARP_R8B_QUERY_ALIGNED_HIERARCHY_20261216T141704Z.ha6p0ca3/prefix8.pt"],
+      "authorities": {"prefix8_sha256": "534a91836b1bf2afd2106947f0fa689e2df6a8e873ecde01894ef02b3d020457", "pin_verified_by": "ooda_dev.checkpoint.load_harp (PREFIX8_SHA256)"},
+      "status": "QUALIFIED (frozen weights + encoder)",
+      "evidence": ["pin verification inside BACKBONE_QUAL/W5C4D4_R2/W5C4D4_R1 model construction", "reports/P1_COVERAGE_MATRIX.md (R8B hierarchy lineage)"],
+      "boundaries": "no repeated HARP context encoding during cognition (R3 section 3 directive honored by the backbone design)"
+    },
+    "ERSA_APRA_Decode": {
+      "implementation": ["external: ooda_dev core (decision/read/resident carrier/decode)", "successor: src/backbone/backbone.py observe_and_decide drives the real core"],
+      "status": "QUALIFIED (frozen inference)",
+      "evidence": ["reports/W5C4D4_R2_receipt.json (comparison dispatch, exactly-once commitment)", "reports/BACKBONE_RECEIPT.json", "reports/ARMS_RECEIPT.json (32 structural checks)"],
+      "boundaries": "decision profiles 'one' and 'fixed' only; ActionTicket single-use; rejected commit leaves pending bound (engine invariant, exercised by W5C4D4_R2 F5)"
+    },
+    "TBCC": {
+      "implementation": ["external native authority: Elpis_Experiments/TBCC/research/TBCC_R10B_20261214T135923Z.cqYPSR (tbcc.c/.h, session.c, spine.c, stream.c, scheduler_*)", "successor characterization: reports/TBCC_STAGE_A_CHARACTERIZATION.md"],
+      "status": "QUALIFIED as native authority; integrated through TEMP differential qualification",
+      "evidence": ["reports/TEMP_EXT_RECEIPT.json (1599 checks over 120 ticks)", "reports/TEMP_DIFF_QUAL results (24 ticks, pred <= 3.5e-9)"],
+      "boundaries": "R10B is the sole native temporal admission authority (SOPHONTIC_AUTHORITY_RECOVERY.md section 3); no duplicate clock/spine in the successor"
+    },
+    "TEMP": {
+      "implementation": ["successor PyTorch re-expression: src/temporal/temp_policy.py (TempPolicy — semantic owner)", "native differential authority: R10B binding_fixture.so (tp_* via ctypes)", "extended differential qualification: tests/TEMP_EXT_DIFF_QUAL.py", "profiling: tests/TEMP_PERF_QUAL.py, benchmarks/TEMP_PERF.py"],
+      "status": "QUALIFIED differential (PyTorch faithful to native mechanics); performance disparity profiled, specialization NOT implemented",
+      "evidence": ["reports/TEMP_EXT_RECEIPT.json (120 ticks, 1599 checks, max_pred 3.694e-09, max_loss 2.688e-08, fail-closed rejections survive python -O)", "reports/TEMP_PERF_RECEIPT.json (PyTorch p50 218.66 us vs native 2.87 us; lag_search_full 66.35 us dominant)", "reports/TEMP_PERF.json"],
+      "boundaries": "PyTorch semantic ownership preserved; ~76x native/PyTorch disparity remains an open optimization objective (CONTINUATION_PLAN.md)"
+    },
+    "CHX": {
+      "implementation": ["research seam only: R10B chx.c/chx.h (recovered into dependencies/ mirror)", "no qualified successor Python implementation exists"],
+      "status": "RESEARCH CANDIDATE (not integrated)",
+      "evidence": ["reports/P1_COVERAGE_MATRIX.md (CHX recorded as research-candidate seam)", "SOPHONTIC_AUTHORITY_RECOVERY.md section 4 (missing TEMP/CHX typed mapping is a known integration blocker)"],
+      "boundaries": "do not conflate CHX Boolean relations with typed carrier semantics or the 768 neural coordinates"
+    },
+    "Chronos_integration": {
+      "implementation": ["tests/CHRONOS_QUAL.py (freshness / consumption-time accuracy / utility vs persistence)", "benchmarks/CHRONOS_BENCH.py", "model architecture source: models/Chronos3/research/TEMP_R2A_20261212T144126Z.3XyDvz/elpis_temporal_native", "checkpoint: models/Chronos3/chronos-3-tiny (SHA-pinned)"],
+      "authorities": {"model_safetensors_sha256": "cb2bcc4c3fdd82bf1a76c19f1265c2eea42eb0639f010239e5f35bd9417ed582", "config_sha256": "987951c221b210544209b1a5bf35dd7406f5eb5923d92a796c1667fcd9e383d5", "tensors": 144},
+      "status": "QUALIFIED (under CPY runtime); mixed predictive utility recorded honestly",
+      "evidence": ["reports/CHRONOS_QUAL_RECEIPT.json (interval coverage 0.891, max age 1; periodic +0.606, modulated +1.144 beat persistence; AR -0.119, regime-shift -0.097 lose)", "reports/CHRONOS_BENCH.json"],
+      "boundaries": "PY runtime cannot load elpis_temporal_native (einops absent) — runtime difference recorded, not faked; active learned forecasting remains conditional on demonstrated utility and freshness (R2 constraint)"
+    },
+    "Sophontic_geometry": {
+      "implementation": ["successor faithful re-expression: src/geometry/sophontic_ops.py (address_key, project, protected_replace)", "recovered authority: models/Sophontic_AI/DEV/SOPHONTIC_P2C3E_20261214T141257Z.czqnu3c3 (semantic_train.py operators, APRA contract)", "typed-state interface: src/backbone/typed_state.py", "integration: src/backbone/backbone.py condition_from_temporal + constrained_proposal"],
+      "authorities": {"authority_dir": "SOPHONTIC_P2C3E_20261214T141257Z.czqnu3c3", "qualification": "PASS_VERSIONED_TYPED_CARRIER_REENTRY_SAMPLE", "upstream_checkpoint": "Geometric-Reasoner-124M .../sophontic-reasoner-phase4b-step1000.safetensors (SHA 07ec2e44..., provenance only — successor does NOT load upstream weights)"},
+      "status": "QUALIFIED operators (orthogonal projection + protected replacement + typed carrier); wholesale shared cognitive geometry remains HOLD (unqualified hypothesis)",
+      "evidence": ["reports/P1_QUAL_REVERIFY.json (SOPHONTIC_OPS_QUAL 67 checks, count_consistent true)", "reports/SOPHONTIC_RETENTION_RECEIPT.json (33 checks, protected-coordinate retention over 24 recurrent transitions incl. nonlinear ops, worst orthogonal-component error 8.85e-06)", "reports/TYPED_STATE_RECEIPT.json (37 checks)", "SOPHONTIC_AUTHORITY_RECOVERY.md (mathematical authority recovered: YES; faithful representation: PARTIAL)"],
+      "boundaries": "no invented geodesics/hyperbolic embeddings; causal modulation of core logits by geometric conditioning is recorded as an unverified hypothesis (UNRESOLVED_BLOCKERS.md)"
+    },
+    "learning_substrate_P3": {
+      "implementation": ["src/learning/expert_bank.py (R3 section 7 candidates: L0 control, L1 shared dense SwiGLU, L2 four-expert top-1 MoE, L3 eight-expert top-1 MoE, L4 structured hybrid SwiGLU+dense top-2)", "src/learning/dependence.py (cognitive-dependence measurement + causal interventions + negative ledger)", "src/learning/bounded_training.py (RandomizedFactTask, FactProbeHead, train_candidate, intervention_ablation)"],
+      "status": "QUALIFIED substrate; expert causal contribution real but marginal and seed-sensitive (honest negative results recorded)",
+      "evidence": ["reports/EXPERT_BANK_RECEIPT.json (52 checks)", "reports/DEPENDENCE_RECEIPT.json (18 checks; L0 dependence exactly 0.000000, L1 0.452612, L2 0.458281, L3 0.461550, L4 0.467494)", "reports/BOUNDED_TRAINING_RECEIPT.json (21 checks; negative ledger: L1 first 1.5549 -> last 1.6391, L2 first 1.4040 -> last 1.4980 under seed 1 / 80 steps)"],
+      "boundaries": "no literal dynamic LoRA, no autonomous weight mutation, no unrestricted language pretraining; bounded task generation seed 1234; residual proposal h = cue + bank(cue) bounds expert updates"
+    },
+    "unified_backbone_P2": {
+      "implementation": ["src/backbone/backbone.py (CognitiveBackbone + build_backbone)", "src/backbone/typed_state.py (TemporalState/GeometricState/ForecastState/CognitiveState)", "src/backbone/arms.py (matched arms A-I)", "tools/launch_backbone.py (standalone launcher)"],
+      "status": "QUALIFIED integrated model (structural); exposes all 14 R3 section-2 interface methods via lazy OODASession delegation",
+      "evidence": ["reports/BACKBONE_RECEIPT.json (18 checks; protected coords 1.19e-06 over 12 proposals)", "reports/INTERFACE_RECEIPT.json (36 checks)", "reports/ARMS_RECEIPT.json (32 structural checks)", "tools/launch_backbone.py end-to-end verification (core=True, temporal=True, 14 capability groups audited)"],
+      "boundaries": "forecast slot is bounded and nonblocking (status recorded, never gates cognition); committed-byte latency metrics deferred to a quiet measurement window (machine contended); contentionsensitive latency honestly deferred, not fabricated"
+    }
+  },
+  "cross_component_contracts": {
+    "dispatch_rule": "plan-dispatched only for ('one', None) with installed plan; core.decision accepts 'one' and 'fixed' only",
+    "pending_invariants": "prepare() requires _pending is None; commit/discard set _pending = None; a REJECTED commit leaves _pending bound (exercised deliberately by W5C4D4_R2 F5)",
+    "action_ticket_slots": ["serial", "decision_revision", "weight_generation", "context_revision", "address_epoch", "evidence_bound", "used", "_raw"],
+    "temp_policy_state": "buffers x[512] f32, loss[5] f64, q[16] f64, scale scalar f64; pending[6] slots (target, rev, p, mask); start/complete/predict/finalize state machine with history-shift invariant",
+    "geometric_conditioning": "condition_from_temporal increments epoch and transition_count; forecast publication keeps present=True with expired=True after expiry",
+    "frozen_model": "OODAModel trainable_parameters() empty by design; P3 selects the trainable subset from the parameter inventory"
+  },
+  "notes": [
+    "src/ooda/ remains an empty historical build target; the qualified OODA integration lives in src/backbone/ delegating to the external ooda_dev authority",
+    "tests/W5C4D4_R1.py is preserved SEALED with hardcoded roots by directive (accounting-conservation diagnostic); its successor W5C4D4_R2.py is fully relocatable",
+    "the dependencies/ mirror (251 files, 70,896,504 bytes) is inventoried file-by-file in PORTABLE_DEPENDENCIES.json; runtimes are environment dependencies and are deliberately not duplicated",
+    "this inventory distinguishes integration PASS (backbone/interface/arms) from independently functioning component PASS (operator qualifications); it does NOT claim complete cognitive qualification"
+  ]
+}

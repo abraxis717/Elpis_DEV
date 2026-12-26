@@ -1,0 +1,20 @@
+{
+ "schema": "elpis-r13-authorized-maintenance/1",
+ "commit": "635796795a5c446b04075ce2dff64043151c95e6",
+ "date": "2026-12-24T00:37:57+00:00",
+ "subject": "Boundary: classify Elpis_PyTorch; narrow directory-name exemptions",
+ "authorized_by": "the user (R12 CI maintenance, restated in the R13 assignment)",
+ "files": {
+  "ELPIS_SYSTEM.json": {
+   "sha256": "1f3d44b94eac7587667c172f1a60d94c11942d652b4e7c4a198a0f7bd4c1a292",
+   "change": "repository_surfaces classifies Elpis_PyTorch/ and directory_name_exemptions lists its four directories that reuse reserved names"
+  },
+  "tests/boundary/test_system_authority.py": {
+   "sha256": "4fffb3f7c182caec595136c5526f1c19efa69b24d521519c1ea192b05ede9fd3",
+   "change": "the boundary test honors the declared exemptions, fails on stale ones, and has a test that they stay narrow"
+  }
+ },
+ "why": "two boundary tests of the repository CI failed on the branch because of the Elpis_PyTorch tree",
+ "ci_after": "run 51474805505 on bf74d71 passed 16/16 (recorded in R12)",
+ "scope": "no other file outside Elpis_PyTorch/ changed"
+}

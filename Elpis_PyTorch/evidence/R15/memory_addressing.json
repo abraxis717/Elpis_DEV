@@ -1,0 +1,32 @@
+{
+  "addresses": 16,
+  "addressing": "exact byte cells: column = constants + byte % addresses",
+  "constants": 2,
+  "explicit_width": 18,
+  "random_keys_probability_of_any_alias": {
+    "16": 1.0,
+    "17": 1.0,
+    "2": 0.0588,
+    "4": 0.3176,
+    "8": 0.8651
+  },
+  "read_at_a_write_position_returns": "new value",
+  "training_keys": {
+    "aliasing_pairs": 0,
+    "bytes": [
+      65,
+      80
+    ],
+    "count": 16
+  },
+  "unseen_keys": {
+    "aliasing_pairs_among_themselves": 0,
+    "aliasing_pairs_with_training_keys": 8,
+    "bytes": [
+      81,
+      88
+    ]
+  },
+  "write_to_aliasing_column_replaces_binding": true,
+  "write_to_other_column_keeps_binding": true
+}

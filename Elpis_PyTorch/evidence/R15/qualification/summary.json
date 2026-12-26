@@ -1,0 +1,398 @@
+{
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "a505e6d11f10cb81490624b7322dd7555db93b58",
+  "dirty": false
+ },
+ "suites": [
+  {
+   "suite": "predecessor",
+   "phase": "predecessor",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "returncode": 0,
+   "checks_total": 9,
+   "checks_passed": 9,
+   "blocked": 6,
+   "seconds": 24.5,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/predecessor/predecessor_regression.json"
+  },
+  {
+   "suite": "q0_conservation",
+   "phase": "R0",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 4,
+   "checks_passed": 4,
+   "blocked": 0,
+   "seconds": 1.5,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R0/q0_conservation.json"
+  },
+  {
+   "suite": "q1_dependency_closure",
+   "phase": "R1",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 31,
+   "checks_passed": 31,
+   "blocked": 0,
+   "seconds": 7.7,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R1/q1_dependency_closure.json"
+  },
+  {
+   "suite": "q2_ownership",
+   "phase": "R2",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "returncode": 0,
+   "checks_total": 47,
+   "checks_passed": 47,
+   "blocked": 1,
+   "seconds": 3.1,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R2/q2_ownership.json"
+  },
+  {
+   "suite": "q3_execution",
+   "phase": "R3",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "returncode": 0,
+   "checks_total": 50,
+   "checks_passed": 50,
+   "blocked": 1,
+   "seconds": 20.9,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R3/q3_execution.json"
+  },
+  {
+   "suite": "q4_gradients",
+   "phase": "R4",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 35,
+   "checks_passed": 35,
+   "blocked": 0,
+   "seconds": 18.1,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R4/q4_gradients.json"
+  },
+  {
+   "suite": "q5_geometry_temporal",
+   "phase": "R5",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "returncode": 0,
+   "checks_total": 71,
+   "checks_passed": 71,
+   "blocked": 1,
+   "seconds": 18.3,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R5/q5_geometry_temporal.json"
+  },
+  {
+   "suite": "q6_experts",
+   "phase": "R6",
+   "status": "FAIL",
+   "returncode": 1,
+   "checks_total": 40,
+   "checks_passed": 38,
+   "blocked": 0,
+   "seconds": 236.7,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R6/q6_experts.json"
+  },
+  {
+   "suite": "q7_training",
+   "phase": "R7",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 43,
+   "checks_passed": 43,
+   "blocked": 0,
+   "seconds": 2043.9,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R7/q7_training.json"
+  },
+  {
+   "suite": "q8_performance",
+   "phase": "R8",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 47,
+   "checks_passed": 47,
+   "blocked": 0,
+   "seconds": 39.9,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R8/q8_performance.json"
+  },
+  {
+   "suite": "q10_device",
+   "phase": "R10",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "returncode": 0,
+   "checks_total": 1,
+   "checks_passed": 1,
+   "blocked": 4,
+   "seconds": 2.2,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R10/q10_device.json"
+  },
+  {
+   "suite": "q10_swarm",
+   "phase": "R10",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "returncode": 0,
+   "checks_total": 97,
+   "checks_passed": 97,
+   "blocked": 1,
+   "seconds": 310.4,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R10/q10_swarm.json"
+  },
+  {
+   "suite": "q11_conservation",
+   "phase": "R11",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 6,
+   "checks_passed": 6,
+   "blocked": 0,
+   "seconds": 116.2,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R11/q11_conservation.json"
+  },
+  {
+   "suite": "q11_context",
+   "phase": "R11",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 28,
+   "checks_passed": 28,
+   "blocked": 0,
+   "seconds": 282.8,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R11/q11_context.json"
+  },
+  {
+   "suite": "q11_device",
+   "phase": "R11",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "returncode": 0,
+   "checks_total": 3,
+   "checks_passed": 3,
+   "blocked": 7,
+   "seconds": 2.2,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R11/q11_device.json"
+  },
+  {
+   "suite": "q11_experts",
+   "phase": "R11",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 16,
+   "checks_passed": 16,
+   "blocked": 0,
+   "seconds": 4.3,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R11/q11_experts.json"
+  },
+  {
+   "suite": "q11_kernels",
+   "phase": "R11",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 10,
+   "checks_passed": 10,
+   "blocked": 0,
+   "seconds": 8.5,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R11/q11_kernels.json"
+  },
+  {
+   "suite": "q11_runtime",
+   "phase": "R11",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 14,
+   "checks_passed": 14,
+   "blocked": 0,
+   "seconds": 10.7,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R11/q11_runtime.json"
+  },
+  {
+   "suite": "q11_scaling",
+   "phase": "R11",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 13,
+   "checks_passed": 13,
+   "blocked": 0,
+   "seconds": 65.7,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R11/q11_scaling.json"
+  },
+  {
+   "suite": "q12_compact",
+   "phase": "R12",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 9,
+   "checks_passed": 9,
+   "blocked": 0,
+   "seconds": 12.5,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R12/q12_compact.json"
+  },
+  {
+   "suite": "q12_device",
+   "phase": "R12",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "returncode": 0,
+   "checks_total": 2,
+   "checks_passed": 2,
+   "blocked": 7,
+   "seconds": 3.5,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R12/q12_device.json"
+  },
+  {
+   "suite": "q12_interfaces",
+   "phase": "R12",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 39,
+   "checks_passed": 39,
+   "blocked": 0,
+   "seconds": 21.7,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R12/q12_interfaces.json"
+  },
+  {
+   "suite": "q12_routers",
+   "phase": "R12",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 32,
+   "checks_passed": 32,
+   "blocked": 0,
+   "seconds": 3.4,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R12/q12_routers.json"
+  },
+  {
+   "suite": "q12_swarm",
+   "phase": "R12",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 14,
+   "checks_passed": 14,
+   "blocked": 0,
+   "seconds": 11.2,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R12/q12_swarm.json"
+  },
+  {
+   "suite": "q12_topology",
+   "phase": "R12",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 23,
+   "checks_passed": 23,
+   "blocked": 0,
+   "seconds": 2.9,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R12/q12_topology.json"
+  },
+  {
+   "suite": "q12_training",
+   "phase": "R12",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 17,
+   "checks_passed": 17,
+   "blocked": 0,
+   "seconds": 13.5,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R12/q12_training.json"
+  },
+  {
+   "suite": "q13_evidence",
+   "phase": "R13",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 50,
+   "checks_passed": 50,
+   "blocked": 0,
+   "seconds": 1.9,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R13/q13_evidence.json"
+  },
+  {
+   "suite": "q13_evolution",
+   "phase": "R13",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 53,
+   "checks_passed": 53,
+   "blocked": 0,
+   "seconds": 110.8,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R13/q13_evolution.json"
+  },
+  {
+   "suite": "q13_extension",
+   "phase": "R13",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 45,
+   "checks_passed": 45,
+   "blocked": 0,
+   "seconds": 67.3,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R13/q13_extension.json"
+  },
+  {
+   "suite": "q14_device",
+   "phase": "R14",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "returncode": 0,
+   "checks_total": 16,
+   "checks_passed": 16,
+   "blocked": 8,
+   "seconds": 7.7,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R14/q14_device.json"
+  },
+  {
+   "suite": "q14_events",
+   "phase": "R14",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 19,
+   "checks_passed": 19,
+   "blocked": 0,
+   "seconds": 35.9,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R14/q14_events.json"
+  },
+  {
+   "suite": "q14_memory_contracts",
+   "phase": "R14",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 63,
+   "checks_passed": 63,
+   "blocked": 0,
+   "seconds": 18.8,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R14/q14_memory_contracts.json"
+  },
+  {
+   "suite": "q15_control",
+   "phase": "R15",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 26,
+   "checks_passed": 26,
+   "blocked": 0,
+   "seconds": 14.4,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R15/q15_control.json"
+  },
+  {
+   "suite": "q15_diagnosis",
+   "phase": "R15",
+   "status": "PASS",
+   "returncode": 0,
+   "checks_total": 13,
+   "checks_passed": 13,
+   "blocked": 0,
+   "seconds": 22.5,
+   "receipt": "/tmp/claude-0/s/358095483480/scratchpad/r15/qual_final/R15/q15_diagnosis.json"
+  }
+ ],
+ "failed": [
+  "q6_experts"
+ ],
+ "checks_total": 986,
+ "checks_passed": 984,
+ "blocked_gates": 36
+}

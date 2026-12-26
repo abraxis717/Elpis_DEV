@@ -1,0 +1,67 @@
+{
+ "schema": "elpis-device-readiness/1",
+ "result": "PASS_WITH_BLOCKED_GATES",
+ "checks": [
+  {
+   "ok": true,
+   "check": "cpu: dense relational outputs and register placed with the tower",
+   "detail": {
+    "placement": {
+     "logits": "cpu",
+     "serving": "cpu",
+     "register": "cpu"
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "cpu: sparse relational outputs and register placed with the tower",
+   "detail": {
+    "placement": {
+     "logits": "cpu",
+     "serving": "cpu",
+     "register": "cpu"
+    }
+   }
+  }
+ ],
+ "blocked": [
+  {
+   "gate": "cuda_relational_forward_parity",
+   "status": "BLOCKED",
+   "reason": "no CUDA device on this host (target: RTX PRO 4000 Blackwell 24 GB)"
+  },
+  {
+   "gate": "cuda_relational_serving_parity",
+   "status": "BLOCKED",
+   "reason": "no CUDA device on this host (target: RTX PRO 4000 Blackwell 24 GB)"
+  },
+  {
+   "gate": "cuda_sparse_expert_batching",
+   "status": "BLOCKED",
+   "reason": "no CUDA device on this host (target: RTX PRO 4000 Blackwell 24 GB)"
+  },
+  {
+   "gate": "cuda_frozen_training_step",
+   "status": "BLOCKED",
+   "reason": "no CUDA device on this host (target: RTX PRO 4000 Blackwell 24 GB)"
+  },
+  {
+   "gate": "cuda_kernel_latency",
+   "status": "BLOCKED",
+   "reason": "no CUDA device on this host (target: RTX PRO 4000 Blackwell 24 GB)"
+  },
+  {
+   "gate": "cuda_memory",
+   "status": "BLOCKED",
+   "reason": "no CUDA device on this host (target: RTX PRO 4000 Blackwell 24 GB)"
+  },
+  {
+   "gate": "blackwell_24gb_qualification",
+   "status": "BLOCKED",
+   "reason": "no CUDA device on this host (target: RTX PRO 4000 Blackwell 24 GB)"
+  }
+ ],
+ "target": "NVIDIA RTX PRO 4000 Blackwell 24 GB",
+ "gpu_execution": false
+}

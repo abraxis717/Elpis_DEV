@@ -1,0 +1,554 @@
+{
+ "schema": "elpis-expert-runtime/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "b0f9856ccf8820020950e80c8e191aa908438896",
+  "dirty": false
+ },
+ "r10_commit": "66e0c0494eff996288e8efd54ef2c8f36092d9c1",
+ "r10_overhead_us": 1426.0,
+ "r10_accounting_us": 679.5,
+ "r11_overhead_us": 800.6,
+ "r11_accounting_us": 42.1,
+ "bytes": {
+  "r10/core": {
+   "p50_us": 818.2,
+   "runs": [
+    {
+     "config": {
+      "config": "core"
+     },
+     "p50_us": 798.6,
+     "mean_us": 858.1
+    },
+    {
+     "config": {
+      "config": "core"
+     },
+     "p50_us": 778.0,
+     "mean_us": 850.8
+    },
+    {
+     "config": {
+      "config": "core"
+     },
+     "p50_us": 821.4,
+     "mean_us": 895.7
+    },
+    {
+     "config": {
+      "config": "core"
+     },
+     "p50_us": 818.2,
+     "mean_us": 871.9
+    },
+    {
+     "config": {
+      "config": "core"
+     },
+     "p50_us": 1189.7,
+     "mean_us": 1190.7
+    }
+   ]
+  },
+  "r10/experts": {
+   "p50_us": 2244.2,
+   "runs": [
+    {
+     "config": {
+      "config": "experts"
+     },
+     "p50_us": 2256.6,
+     "mean_us": 2642.0,
+     "calls_per_byte": 4.3,
+     "calls_by_site": {
+      "observe": 0,
+      "orient": 1364,
+      "decide": 1300,
+      "cross": 1300,
+      "geometry": 325,
+      "decode": 1300
+     }
+    },
+    {
+     "config": {
+      "config": "experts"
+     },
+     "p50_us": 2188.4,
+     "mean_us": 2376.8,
+     "calls_per_byte": 4.3,
+     "calls_by_site": {
+      "observe": 0,
+      "orient": 1364,
+      "decide": 1300,
+      "cross": 1300,
+      "geometry": 325,
+      "decode": 1300
+     }
+    },
+    {
+     "config": {
+      "config": "experts"
+     },
+     "p50_us": 2151.8,
+     "mean_us": 2307.9,
+     "calls_per_byte": 4.3,
+     "calls_by_site": {
+      "observe": 0,
+      "orient": 1364,
+      "decide": 1300,
+      "cross": 1300,
+      "geometry": 325,
+      "decode": 1300
+     }
+    },
+    {
+     "config": {
+      "config": "experts"
+     },
+     "p50_us": 2244.2,
+     "mean_us": 2453.1,
+     "calls_per_byte": 4.3,
+     "calls_by_site": {
+      "observe": 0,
+      "orient": 1364,
+      "decide": 1300,
+      "cross": 1300,
+      "geometry": 325,
+      "decode": 1300
+     }
+    },
+    {
+     "config": {
+      "config": "experts"
+     },
+     "p50_us": 3230.4,
+     "mean_us": 3054.3,
+     "calls_per_byte": 4.3,
+     "calls_by_site": {
+      "observe": 0,
+      "orient": 1364,
+      "decide": 1300,
+      "cross": 1300,
+      "geometry": 325,
+      "decode": 1300
+     }
+    }
+   ]
+  },
+  "r10/experts_unaccounted": {
+   "p50_us": 1564.7,
+   "runs": [
+    {
+     "config": {
+      "config": "experts",
+      "instrument": false
+     },
+     "p50_us": 1550.2,
+     "mean_us": 1679.6
+    },
+    {
+     "config": {
+      "config": "experts",
+      "instrument": false
+     },
+     "p50_us": 1566.5,
+     "mean_us": 1733.8
+    },
+    {
+     "config": {
+      "config": "experts",
+      "instrument": false
+     },
+     "p50_us": 1867.4,
+     "mean_us": 1931.7
+    },
+    {
+     "config": {
+      "config": "experts",
+      "instrument": false
+     },
+     "p50_us": 1564.7,
+     "mean_us": 1677.8
+    },
+    {
+     "config": {
+      "config": "experts",
+      "instrument": false
+     },
+     "p50_us": 1528.0,
+     "mean_us": 1635.0
+    }
+   ]
+  },
+  "r11/core": {
+   "p50_us": 779.4,
+   "runs": [
+    {
+     "config": {
+      "config": "core"
+     },
+     "p50_us": 825.2,
+     "mean_us": 921.9
+    },
+    {
+     "config": {
+      "config": "core"
+     },
+     "p50_us": 779.4,
+     "mean_us": 840.2
+    },
+    {
+     "config": {
+      "config": "core"
+     },
+     "p50_us": 836.3,
+     "mean_us": 901.7
+    },
+    {
+     "config": {
+      "config": "core"
+     },
+     "p50_us": 772.0,
+     "mean_us": 825.0
+    },
+    {
+     "config": {
+      "config": "core"
+     },
+     "p50_us": 764.0,
+     "mean_us": 816.7
+    }
+   ]
+  },
+  "r11/experts": {
+   "p50_us": 1580.0,
+   "runs": [
+    {
+     "config": {
+      "config": "experts"
+     },
+     "p50_us": 1603.6,
+     "mean_us": 1784.5,
+     "calls_per_byte": 4.3,
+     "calls_by_site": {
+      "observe": 0,
+      "orient": 1364,
+      "decide": 1300,
+      "cross": 1300,
+      "geometry": 325,
+      "decode": 1300
+     },
+     "flush_us_per_record": 52.88,
+     "records_per_byte": 4.3
+    },
+    {
+     "config": {
+      "config": "experts"
+     },
+     "p50_us": 1515.4,
+     "mean_us": 1675.7,
+     "calls_per_byte": 4.3,
+     "calls_by_site": {
+      "observe": 0,
+      "orient": 1364,
+      "decide": 1300,
+      "cross": 1300,
+      "geometry": 325,
+      "decode": 1300
+     },
+     "flush_us_per_record": 50.66,
+     "records_per_byte": 4.3
+    },
+    {
+     "config": {
+      "config": "experts"
+     },
+     "p50_us": 1557.7,
+     "mean_us": 1718.5,
+     "calls_per_byte": 4.3,
+     "calls_by_site": {
+      "observe": 0,
+      "orient": 1364,
+      "decide": 1300,
+      "cross": 1300,
+      "geometry": 325,
+      "decode": 1300
+     },
+     "flush_us_per_record": 51.32,
+     "records_per_byte": 4.3
+    },
+    {
+     "config": {
+      "config": "experts"
+     },
+     "p50_us": 1580.0,
+     "mean_us": 1828.3,
+     "calls_per_byte": 4.3,
+     "calls_by_site": {
+      "observe": 0,
+      "orient": 1364,
+      "decide": 1300,
+      "cross": 1300,
+      "geometry": 325,
+      "decode": 1300
+     },
+     "flush_us_per_record": 57.99,
+     "records_per_byte": 4.3
+    },
+    {
+     "config": {
+      "config": "experts"
+     },
+     "p50_us": 1603.6,
+     "mean_us": 1788.4,
+     "calls_per_byte": 4.3,
+     "calls_by_site": {
+      "observe": 0,
+      "orient": 1364,
+      "decide": 1300,
+      "cross": 1300,
+      "geometry": 325,
+      "decode": 1300
+     },
+     "flush_us_per_record": 52.24,
+     "records_per_byte": 4.3
+    }
+   ]
+  },
+  "r11/experts_unaccounted": {
+   "p50_us": 1537.9,
+   "runs": [
+    {
+     "config": {
+      "config": "experts",
+      "instrument": false
+     },
+     "p50_us": 2312.1,
+     "mean_us": 2451.5,
+     "flush_us_per_record": 139.4,
+     "records_per_byte": 0.0
+    },
+    {
+     "config": {
+      "config": "experts",
+      "instrument": false
+     },
+     "p50_us": 1537.9,
+     "mean_us": 1742.4,
+     "flush_us_per_record": 113.82,
+     "records_per_byte": 0.0
+    },
+    {
+     "config": {
+      "config": "experts",
+      "instrument": false
+     },
+     "p50_us": 1537.8,
+     "mean_us": 1762.7,
+     "flush_us_per_record": 110.51,
+     "records_per_byte": 0.0
+    },
+    {
+     "config": {
+      "config": "experts",
+      "instrument": false
+     },
+     "p50_us": 1932.3,
+     "mean_us": 1935.6,
+     "flush_us_per_record": 150.69,
+     "records_per_byte": 0.0
+    },
+    {
+     "config": {
+      "config": "experts",
+      "instrument": false
+     },
+     "p50_us": 1522.0,
+     "mean_us": 1655.2,
+     "flush_us_per_record": 112.58,
+     "records_per_byte": 0.0
+    }
+   ]
+  },
+  "r11/experts_immediate": {
+   "p50_us": 1898.0,
+   "runs": [
+    {
+     "config": {
+      "config": "experts",
+      "deferred": false
+     },
+     "p50_us": 1928.5,
+     "mean_us": 2120.6,
+     "calls_per_byte": 4.3,
+     "calls_by_site": {
+      "observe": 0,
+      "orient": 1364,
+      "decide": 1300,
+      "cross": 1300,
+      "geometry": 325,
+      "decode": 1300
+     },
+     "flush_us_per_record": 93.89,
+     "records_per_byte": 0.0
+    },
+    {
+     "config": {
+      "config": "experts",
+      "deferred": false
+     },
+     "p50_us": 1865.5,
+     "mean_us": 2082.1,
+     "calls_per_byte": 4.3,
+     "calls_by_site": {
+      "observe": 0,
+      "orient": 1364,
+      "decide": 1300,
+      "cross": 1300,
+      "geometry": 325,
+      "decode": 1300
+     },
+     "flush_us_per_record": 90.45,
+     "records_per_byte": 0.0
+    },
+    {
+     "config": {
+      "config": "experts",
+      "deferred": false
+     },
+     "p50_us": 2641.7,
+     "mean_us": 2817.8,
+     "calls_per_byte": 4.3,
+     "calls_by_site": {
+      "observe": 0,
+      "orient": 1364,
+      "decide": 1300,
+      "cross": 1300,
+      "geometry": 325,
+      "decode": 1300
+     },
+     "flush_us_per_record": 153.82,
+     "records_per_byte": 0.0
+    },
+    {
+     "config": {
+      "config": "experts",
+      "deferred": false
+     },
+     "p50_us": 1898.0,
+     "mean_us": 2201.9,
+     "calls_per_byte": 4.3,
+     "calls_by_site": {
+      "observe": 0,
+      "orient": 1364,
+      "decide": 1300,
+      "cross": 1300,
+      "geometry": 325,
+      "decode": 1300
+     },
+     "flush_us_per_record": 89.42,
+     "records_per_byte": 0.0
+    },
+    {
+     "config": {
+      "config": "experts",
+      "deferred": false
+     },
+     "p50_us": 1868.5,
+     "mean_us": 2006.8,
+     "calls_per_byte": 4.3,
+     "calls_by_site": {
+      "observe": 0,
+      "orient": 1364,
+      "decide": 1300,
+      "cross": 1300,
+      "geometry": 325,
+      "decode": 1300
+     },
+     "flush_us_per_record": 85.14,
+     "records_per_byte": 0.0
+    }
+   ]
+  }
+ },
+ "overhead_reduction": 0.439,
+ "synchronous_accounting_reduction": 0.938,
+ "swarm": [
+  {
+   "tree": "r10",
+   "config": {
+    "n": 16,
+    "config": "core"
+   },
+   "bytes_per_second": 6636.8
+  },
+  {
+   "tree": "r11",
+   "config": {
+    "n": 16,
+    "config": "core"
+   },
+   "bytes_per_second": 6968.6
+  },
+  {
+   "tree": "r10",
+   "config": {
+    "n": 16,
+    "config": "experts"
+   },
+   "bytes_per_second": 2213.8
+  },
+  {
+   "tree": "r11",
+   "config": {
+    "n": 16,
+    "config": "experts"
+   },
+   "bytes_per_second": 2603.7,
+   "final_flush_ms": 106.72
+  },
+  {
+   "tree": "r10",
+   "config": {
+    "n": 64,
+    "config": "core"
+   },
+   "bytes_per_second": 8699.2
+  },
+  {
+   "tree": "r11",
+   "config": {
+    "n": 64,
+    "config": "core"
+   },
+   "bytes_per_second": 9312.0
+  },
+  {
+   "tree": "r10",
+   "config": {
+    "n": 64,
+    "config": "experts"
+   },
+   "bytes_per_second": 5003.9
+  },
+  {
+   "tree": "r11",
+   "config": {
+    "n": 64,
+    "config": "experts"
+   },
+   "bytes_per_second": 5965.1,
+   "final_flush_ms": 92.95
+  }
+ ]
+}

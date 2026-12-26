@@ -1,0 +1,7 @@
+{
+ "schema": "elpis-r12-site-screening-rule/1",
+ "declared": "before the hybrid_sites runs; adds to predeclared_gates.json without changing it",
+ "screening": "one seed (40001), random condition: substrate with a sparse bank at one of orient, observe, decide or act, dense elsewhere",
+ "rule": "a site gets a sparse bank in the hybrid (arm E) when its screening run's macro accuracy over the trained kinds is at least 0.02 above the dense arm's at the same seed",
+ "if_no_site_qualifies": "the hybrid is trained with the sparse bank at decide, as a representative configuration, and the comparison reports that no site justified sparse experts"
+}

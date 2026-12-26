@@ -1,0 +1,82 @@
+{
+ "schema": "elpis-native-execution/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "d4178e013cdf3e0aad3fd376de67b37c85c5e2aa",
+  "dirty": false
+ },
+ "device": "cpu",
+ "dtype": "float32",
+ "weights": "41a7d42f8e976b962153794320db1e6a350d53b54dbc56dbb52802fbfd50fa0d",
+ "note": "shared virtual machine; plans are forced through the route heads (weights zeroed, bias set) so each path is measured",
+ "two_hop_action_profile": {
+  "actions_profiled": 32,
+  "operator_self_us_per_action": 4832.5,
+  "wall_us_per_action_unprofiled": 8047.8,
+  "top_operators": [
+   {
+    "op": "aten::bmm",
+    "self_us_per_action": 424.7,
+    "calls_per_action": 97.0
+   },
+   {
+    "op": "aten::mul",
+    "self_us_per_action": 242.7,
+    "calls_per_action": 166.0
+   },
+   {
+    "op": "aten::view",
+    "self_us_per_action": 234.0,
+    "calls_per_action": 319.0
+   },
+   {
+    "op": "aten::rms_norm",
+    "self_us_per_action": 227.0,
+    "calls_per_action": 53.0
+   },
+   {
+    "op": "aten::reshape",
+    "self_us_per_action": 201.9,
+    "calls_per_action": 311.0
+   },
+   {
+    "op": "aten::baddbmm",
+    "self_us_per_action": 194.4,
+    "calls_per_action": 30.0
+   },
+   {
+    "op": "aten::div_",
+    "self_us_per_action": 185.7,
+    "calls_per_action": 64.0
+   },
+   {
+    "op": "aten::as_strided",
+    "self_us_per_action": 175.1,
+    "calls_per_action": 558.0
+   },
+   {
+    "op": "aten::_to_copy",
+    "self_us_per_action": 172.9,
+    "calls_per_action": 162.0
+   },
+   {
+    "op": "aten::expand",
+    "self_us_per_action": 164.6,
+    "calls_per_action": 174.0
+   }
+  ]
+ },
+ "native_operators": [],
+ "decision": "no new native operator: the relational path is a handful of dense matrix products and one resident read per hop; no measured hot loop is left in Python that a native operator would remove, and the frozen kernels already run as the qualified PyTorch code",
+ "retained_python_reference": true,
+ "autograd": "training uses the PyTorch reference path only"
+}

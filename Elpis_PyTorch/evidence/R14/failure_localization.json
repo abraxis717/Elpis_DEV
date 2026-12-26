@@ -1,0 +1,851 @@
+{
+ "schema": "elpis-r14-failure-localization/1",
+ "findings": [
+  {
+   "failure": "second hop",
+   "evidence": "second_hop_localization.json",
+   "measured": {
+    "selected_compact": {
+     "40001": {
+      "learned_two_hop": 0.8008130192756653,
+      "learned_page2_top1": 0.8495935201644897,
+      "learned_plan2_used": 0.8048780560493469,
+      "oracle_pages_two_hop": 1.0,
+      "oracle_value_decodable_from_latent": 0.6829268336296082,
+      "oracle_integration_accuracy": 1.0,
+      "two_hop_among_48_distractors": 0.7936508059501648,
+      "contradiction": {
+       "positions": 134,
+       "original": 0.35074626865671643,
+       "contradicting": 0.48507462686567165,
+       "neither": 0.16417910447761194
+      }
+     },
+     "7": {
+      "learned_two_hop": 0.6776556968688965,
+      "learned_page2_top1": 0.7106227278709412,
+      "learned_plan2_used": 0.8241758346557617,
+      "oracle_pages_two_hop": 1.0,
+      "oracle_value_decodable_from_latent": 0.7069597244262695,
+      "oracle_integration_accuracy": 1.0,
+      "two_hop_among_48_distractors": 0.7711864113807678,
+      "contradiction": {
+       "positions": 138,
+       "original": 0.38405797101449274,
+       "contradicting": 0.2898550724637681,
+       "neither": 0.32608695652173914
+      }
+     },
+     "123": {
+      "learned_two_hop": 0.8816326260566711,
+      "learned_page2_top1": 0.8979591727256775,
+      "learned_plan2_used": 0.9142857193946838,
+      "oracle_pages_two_hop": 1.0,
+      "oracle_value_decodable_from_latent": 0.6448979377746582,
+      "oracle_integration_accuracy": 1.0,
+      "two_hop_among_48_distractors": 0.8583333492279053,
+      "contradiction": {
+       "positions": 130,
+       "original": 0.5538461538461539,
+       "contradicting": 0.3076923076923077,
+       "neither": 0.13846153846153847
+      }
+     }
+    },
+    "composition_learned": {
+     "40001": {
+      "learned_two_hop": 0.08437500149011612,
+      "learned_page2_top1": 0.05624999850988388,
+      "learned_plan2_used": 0.0,
+      "oracle_pages_two_hop": 0.07500000298023224,
+      "oracle_value_decodable_from_latent": 0.987500011920929,
+      "oracle_integration_accuracy": 1.0,
+      "two_hop_among_48_distractors": 0.10000000149011612,
+      "contradiction": {
+       "positions": 181,
+       "original": 0.03314917127071823,
+       "contradicting": 0.055248618784530384,
+       "neither": 0.9116022099447514
+      }
+     },
+     "7": {
+      "learned_two_hop": 0.05345911905169487,
+      "learned_page2_top1": 0.32389935851097107,
+      "learned_plan2_used": 0.0,
+      "oracle_pages_two_hop": 0.05345911905169487,
+      "oracle_value_decodable_from_latent": 0.7389937043190002,
+      "oracle_integration_accuracy": 1.0,
+      "two_hop_among_48_distractors": 0.0628930851817131,
+      "contradiction": {
+       "positions": 176,
+       "original": 0.03409090909090909,
+       "contradicting": 0.10227272727272728,
+       "neither": 0.8636363636363636
+      }
+     },
+     "123": {
+      "learned_two_hop": 0.7241379022598267,
+      "learned_page2_top1": 0.6332288384437561,
+      "learned_plan2_used": 0.0626959279179573,
+      "oracle_pages_two_hop": 0.9905956387519836,
+      "oracle_value_decodable_from_latent": 1.0,
+      "oracle_integration_accuracy": 1.0,
+      "two_hop_among_48_distractors": 0.625,
+      "contradiction": {
+       "positions": 174,
+       "original": 0.29310344827586204,
+       "contradicting": 0.4367816091954023,
+       "neither": 0.27011494252873564
+      }
+     }
+    },
+    "successor_content": {
+     "40001": {
+      "learned_two_hop": 0.642276406288147,
+      "learned_page2_top1": 0.9756097793579102,
+      "learned_plan2_used": 0.6341463327407837,
+      "oracle_pages_two_hop": 1.0,
+      "oracle_value_decodable_from_latent": 0.6341463327407837,
+      "oracle_integration_accuracy": 1.0,
+      "two_hop_among_48_distractors": 0.4841269850730896,
+      "contradiction": {
+       "positions": 134,
+       "original": 0.22388059701492538,
+       "contradicting": 0.3582089552238806,
+       "neither": 0.417910447761194
+      }
+     },
+     "7": {
+      "learned_two_hop": 0.8278388381004333,
+      "learned_page2_top1": 0.9523809552192688,
+      "learned_plan2_used": 0.8205128312110901,
+      "oracle_pages_two_hop": 1.0,
+      "oracle_value_decodable_from_latent": 0.6813187003135681,
+      "oracle_integration_accuracy": 1.0,
+      "two_hop_among_48_distractors": 0.805084764957428,
+      "contradiction": {
+       "positions": 138,
+       "original": 0.463768115942029,
+       "contradicting": 0.36231884057971014,
+       "neither": 0.17391304347826086
+      }
+     },
+     "123": {
+      "learned_two_hop": 0.7795918583869934,
+      "learned_page2_top1": 0.9755101799964905,
+      "learned_plan2_used": 0.7673469185829163,
+      "oracle_pages_two_hop": 1.0,
+      "oracle_value_decodable_from_latent": 0.5714285969734192,
+      "oracle_integration_accuracy": 1.0,
+      "two_hop_among_48_distractors": 0.699999988079071,
+      "contradiction": {
+       "positions": 130,
+       "original": 0.4846153846153846,
+       "contradicting": 0.26153846153846155,
+       "neither": 0.25384615384615383
+      }
+     }
+    }
+   },
+   "boundary": "selected compact: the second query (learned accuracy follows page 2 top-1; with gold pages it is exact); composition: the route never takes two hops on two seeds, so integration of a second hypothesis is untrained"
+  },
+  {
+   "failure": "soft-to-hard composition gap",
+   "evidence": "hard_commitment.json",
+   "measured": {
+    "40001": {
+     "recall_lookup": {
+      "hard": 0.84375,
+      "relax_route": 0.96875,
+      "soft": 0.96875,
+      "soft_except_route": 0.84375
+     },
+     "update": {
+      "hard": 0.9609375,
+      "relax_route": 0.9765625,
+      "soft": 0.9765625,
+      "soft_except_route": 0.9765625
+     },
+     "operand_lookup": {
+      "hard": 0.5625,
+      "relax_route": 0.5815351009368896,
+      "soft": 0.5815402030944824,
+      "soft_except_route": 0.5625
+     }
+    },
+    "7": {
+     "recall_lookup": {
+      "hard": 0.7578125,
+      "relax_route": 0.9375,
+      "soft": 0.9375,
+      "soft_except_route": 0.7578125
+     },
+     "update": {
+      "hard": 0.46875,
+      "relax_route": 0.890625,
+      "soft": 0.890625,
+      "soft_except_route": 0.46875
+     },
+     "operand_lookup": {
+      "hard": 0.12025316455696203,
+      "relax_route": 0.37341772151898733,
+      "soft": 0.37341772151898733,
+      "soft_except_route": 0.12025316455696203
+     }
+    },
+    "123": {
+     "recall_lookup": {
+      "hard": 0.6015625,
+      "relax_route": 0.96875,
+      "soft": 0.96875,
+      "soft_except_route": 0.6015625
+     },
+     "update": {
+      "hard": 0.7109375,
+      "relax_route": 0.984375,
+      "soft": 0.984375,
+      "soft_except_route": 0.7109375
+     },
+     "operand_lookup": {
+      "hard": 0.9056603773584906,
+      "relax_route": 0.9056609531618515,
+      "soft": 0.9056609531618515,
+      "soft_except_route": 0.9056603773584906
+     }
+    }
+   },
+   "boundary": "retrieval-route commitment alone (relaxing routes reproduces soft)"
+  },
+  {
+   "failure": "evidence stimulation under a hop cost",
+   "evidence": "stimulation_weighting.json",
+   "measured": {
+    "40001": {
+     "conserved": {
+      "local": 0.19657258064516128,
+      "lookup": 0.16125150421179302
+     },
+     "continuous": {
+      "local": 1.0,
+      "lookup": 0.7364620938628159
+     },
+     "removed": {
+      "local": 0.9969758064516129,
+      "lookup": 0.9566787003610109
+     }
+    },
+    "7": {
+     "conserved": {
+      "local": 0.22681451612903225,
+      "lookup": 0.2702702702702703
+     },
+     "continuous": {
+      "local": 1.0,
+      "lookup": 0.9778869778869779
+     },
+     "removed": {
+      "local": 0.7368951612903226,
+      "lookup": 0.8071253071253072
+     }
+    },
+    "123": {
+     "conserved": {
+      "local": 0.13407258064516128,
+      "lookup": 0.11648079306071871
+     },
+     "continuous": {
+      "local": 1.0,
+      "lookup": 0.6976456009913259
+     },
+     "removed": {
+      "local": 0.9848790322580645,
+      "lookup": 0.9628252788104089
+     }
+    }
+   },
+   "boundary": "training weights the stimulus by the route probability and compensates with its size; serving thresholds the route"
+  },
+  {
+   "failure": "retention through the frozen orientation readout",
+   "evidence": "readout_expressibility.json",
+   "measured": {
+    "40001": {
+     "random": {
+      "rank_and_offset": {
+       "h": {
+        "participation_ratio": 49.5999100980617,
+        "condition_top32": 1.9642423087577139,
+        "constant_offset_share": 0.0579485148191452
+       },
+       "z_refined": {
+        "participation_ratio": 21.358901564121915,
+        "condition_top32": 4.003505537076728,
+        "constant_offset_share": 0.2139025777578354
+       },
+       "d_correction": {
+        "participation_ratio": 22.067285161656393,
+        "condition_top32": 3.8508695211173016,
+        "constant_offset_share": 0.13123682141304016
+       }
+      },
+      "retention_probe_from_orientation": {
+       "0": 1.0,
+       "1": 0.6000000238418579,
+       "4": 0.28999999165534973,
+       "16": 0.07999999821186066,
+       "64": 0.07000000029802322
+      },
+      "copy_path_readout": {
+       "copy_gate_0.5": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       },
+       "copy_gate_1.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       },
+       "copy_gate_2.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       },
+       "copy_gate_4.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       }
+      },
+      "bounded_correction_reach": {
+       "cap_1.0": 1.0,
+       "cap_2.0": 1.0
+      }
+     },
+     "pretrained": {
+      "weights_sha256": "19003675d4105a00b9d93d65468e08211c2b7050efdd16fa9095929d0ba34022",
+      "rank_and_offset": {
+       "h": {
+        "participation_ratio": 6.966686371927348,
+        "condition_top32": 19.678802052484546,
+        "constant_offset_share": 0.34326034784317017
+       },
+       "z_refined": {
+        "participation_ratio": 4.832900839488261,
+        "condition_top32": 102.38916622408287,
+        "constant_offset_share": 0.7084698677062988
+       },
+       "d_correction": {
+        "participation_ratio": 4.489945623734114,
+        "condition_top32": 147.04910511217346,
+        "constant_offset_share": 0.3649066388607025
+       }
+      },
+      "retention_probe_from_orientation": {
+       "0": 1.0,
+       "1": 1.0,
+       "4": 0.9900000095367432,
+       "16": 0.9900000095367432,
+       "64": 1.0
+      },
+      "copy_path_readout": {
+       "copy_gate_0.5": {
+        "decode_accuracy_256": 0.265625,
+        "decode_accuracy_16": 0.3125
+       },
+       "copy_gate_1.0": {
+        "decode_accuracy_256": 0.96875,
+        "decode_accuracy_16": 0.96875
+       },
+       "copy_gate_2.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       },
+       "copy_gate_4.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       }
+      },
+      "bounded_correction_reach": {
+       "cap_1.0": 0.578125,
+       "cap_2.0": 0.578125
+      }
+     },
+     "pretrained_calibrated": {
+      "weights_sha256": "19003675d4105a00b9d93d65468e08211c2b7050efdd16fa9095929d0ba34022",
+      "calibration": {
+       "h": {
+        "positions": 896,
+        "floor": 0.01
+       },
+       "z": {
+        "positions": 896,
+        "floor": 0.01
+       }
+      },
+      "rank_and_offset": {
+       "h": {
+        "participation_ratio": 6.966686371927348,
+        "condition_top32": 19.678802052484546,
+        "constant_offset_share": 0.34326034784317017
+       },
+       "z_refined": {
+        "participation_ratio": 4.832900839488261,
+        "condition_top32": 102.38916622408287,
+        "constant_offset_share": 0.7084698677062988
+       },
+       "d_correction": {
+        "participation_ratio": 4.489945623734114,
+        "condition_top32": 147.04910511217346,
+        "constant_offset_share": 0.3649066388607025
+       },
+       "h_at_interface": {
+        "participation_ratio": 27.17433755328155,
+        "condition_top32": 4.105795195299696,
+        "constant_offset_share": 0.20270465314388275
+       }
+      },
+      "retention_probe_from_orientation": {
+       "0": 1.0,
+       "1": 1.0,
+       "4": 0.9900000095367432,
+       "16": 0.9900000095367432,
+       "64": 1.0
+      },
+      "copy_path_readout": {
+       "copy_gate_0.5": {
+        "decode_accuracy_256": 0.265625,
+        "decode_accuracy_16": 0.3125
+       },
+       "copy_gate_1.0": {
+        "decode_accuracy_256": 0.96875,
+        "decode_accuracy_16": 0.96875
+       },
+       "copy_gate_2.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       },
+       "copy_gate_4.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       }
+      },
+      "bounded_correction_reach": {
+       "cap_1.0": 0.578125,
+       "cap_2.0": 0.578125
+      }
+     }
+    },
+    "7": {
+     "random": {
+      "rank_and_offset": {
+       "h": {
+        "participation_ratio": 48.316818510518054,
+        "condition_top32": 2.0839907224158387,
+        "constant_offset_share": 0.07977735996246338
+       },
+       "z_refined": {
+        "participation_ratio": 21.520891055921293,
+        "condition_top32": 4.194948559395993,
+        "constant_offset_share": 0.19849008321762085
+       },
+       "d_correction": {
+        "participation_ratio": 23.29612641628901,
+        "condition_top32": 3.700200179398033,
+        "constant_offset_share": 0.13271468877792358
+       }
+      },
+      "retention_probe_from_orientation": {
+       "0": 1.0,
+       "1": 0.47999998927116394,
+       "4": 0.20999999344348907,
+       "16": 0.09000000357627869,
+       "64": 0.07000000029802322
+      },
+      "copy_path_readout": {
+       "copy_gate_0.5": {
+        "decode_accuracy_256": 0.984375,
+        "decode_accuracy_16": 1.0
+       },
+       "copy_gate_1.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       },
+       "copy_gate_2.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       },
+       "copy_gate_4.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       }
+      },
+      "bounded_correction_reach": {
+       "cap_1.0": 1.0,
+       "cap_2.0": 1.0
+      }
+     },
+     "pretrained": {
+      "weights_sha256": "7c71827f1315559c10a5007db748b463ef8c07688d98c05a3cd08ca5c3a2b122",
+      "rank_and_offset": {
+       "h": {
+        "participation_ratio": 5.115616619390824,
+        "condition_top32": 25.71922797535743,
+        "constant_offset_share": 0.5325772166252136
+       },
+       "z_refined": {
+        "participation_ratio": 5.912086179123824,
+        "condition_top32": 97.24933860221734,
+        "constant_offset_share": 0.45497506856918335
+       },
+       "d_correction": {
+        "participation_ratio": 5.19190281529688,
+        "condition_top32": 196.0961191256446,
+        "constant_offset_share": 0.26600033044815063
+       }
+      },
+      "retention_probe_from_orientation": {
+       "0": 0.9900000095367432,
+       "1": 0.9700000286102295,
+       "4": 0.75,
+       "16": 0.8299999833106995,
+       "64": 0.6499999761581421
+      },
+      "copy_path_readout": {
+       "copy_gate_0.5": {
+        "decode_accuracy_256": 0.328125,
+        "decode_accuracy_16": 0.625
+       },
+       "copy_gate_1.0": {
+        "decode_accuracy_256": 0.921875,
+        "decode_accuracy_16": 1.0
+       },
+       "copy_gate_2.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       },
+       "copy_gate_4.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       }
+      },
+      "bounded_correction_reach": {
+       "cap_1.0": 0.78125,
+       "cap_2.0": 0.78125
+      }
+     },
+     "pretrained_calibrated": {
+      "weights_sha256": "7c71827f1315559c10a5007db748b463ef8c07688d98c05a3cd08ca5c3a2b122",
+      "calibration": {
+       "h": {
+        "positions": 896,
+        "floor": 0.01
+       },
+       "z": {
+        "positions": 896,
+        "floor": 0.01
+       }
+      },
+      "rank_and_offset": {
+       "h": {
+        "participation_ratio": 5.115616619390824,
+        "condition_top32": 25.71922797535743,
+        "constant_offset_share": 0.5325772166252136
+       },
+       "z_refined": {
+        "participation_ratio": 5.912086179123824,
+        "condition_top32": 97.24933860221734,
+        "constant_offset_share": 0.45497506856918335
+       },
+       "d_correction": {
+        "participation_ratio": 5.19190281529688,
+        "condition_top32": 196.0961191256446,
+        "constant_offset_share": 0.26600033044815063
+       },
+       "h_at_interface": {
+        "participation_ratio": 33.67638464974783,
+        "condition_top32": 3.1273000179780563,
+        "constant_offset_share": 0.20532934367656708
+       }
+      },
+      "retention_probe_from_orientation": {
+       "0": 0.9900000095367432,
+       "1": 0.9700000286102295,
+       "4": 0.75,
+       "16": 0.8299999833106995,
+       "64": 0.6499999761581421
+      },
+      "copy_path_readout": {
+       "copy_gate_0.5": {
+        "decode_accuracy_256": 0.328125,
+        "decode_accuracy_16": 0.625
+       },
+       "copy_gate_1.0": {
+        "decode_accuracy_256": 0.921875,
+        "decode_accuracy_16": 1.0
+       },
+       "copy_gate_2.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       },
+       "copy_gate_4.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       }
+      },
+      "bounded_correction_reach": {
+       "cap_1.0": 0.78125,
+       "cap_2.0": 0.78125
+      }
+     }
+    },
+    "123": {
+     "random": {
+      "rank_and_offset": {
+       "h": {
+        "participation_ratio": 50.19172741316045,
+        "condition_top32": 1.8775355494973411,
+        "constant_offset_share": 0.054414957761764526
+       },
+       "z_refined": {
+        "participation_ratio": 23.43090662444157,
+        "condition_top32": 3.589965974794669,
+        "constant_offset_share": 0.1731828898191452
+       },
+       "d_correction": {
+        "participation_ratio": 22.06876675484909,
+        "condition_top32": 4.035350782046865,
+        "constant_offset_share": 0.16397687792778015
+       }
+      },
+      "retention_probe_from_orientation": {
+       "0": 1.0,
+       "1": 0.3499999940395355,
+       "4": 0.12999999523162842,
+       "16": 0.05999999865889549,
+       "64": 0.12999999523162842
+      },
+      "copy_path_readout": {
+       "copy_gate_0.5": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       },
+       "copy_gate_1.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       },
+       "copy_gate_2.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       },
+       "copy_gate_4.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       }
+      },
+      "bounded_correction_reach": {
+       "cap_1.0": 1.0,
+       "cap_2.0": 1.0
+      }
+     },
+     "pretrained": {
+      "weights_sha256": "916df024e8acb5b2bebd8ac732a20343bc9101ad565c53e1f4f0b1ab4c0a9be6",
+      "rank_and_offset": {
+       "h": {
+        "participation_ratio": 10.887920266137709,
+        "condition_top32": 11.085735890731877,
+        "constant_offset_share": 0.4218859076499939
+       },
+       "z_refined": {
+        "participation_ratio": 4.7369194207447745,
+        "condition_top32": 119.36370188941295,
+        "constant_offset_share": 0.48753857612609863
+       },
+       "d_correction": {
+        "participation_ratio": 4.951386299378752,
+        "condition_top32": 189.31483195150108,
+        "constant_offset_share": 0.3194577693939209
+       }
+      },
+      "retention_probe_from_orientation": {
+       "0": 0.9900000095367432,
+       "1": 0.9599999785423279,
+       "4": 0.9100000262260437,
+       "16": 0.8700000047683716,
+       "64": 0.8199999928474426
+      },
+      "copy_path_readout": {
+       "copy_gate_0.5": {
+        "decode_accuracy_256": 0.390625,
+        "decode_accuracy_16": 0.5
+       },
+       "copy_gate_1.0": {
+        "decode_accuracy_256": 0.953125,
+        "decode_accuracy_16": 0.96875
+       },
+       "copy_gate_2.0": {
+        "decode_accuracy_256": 0.984375,
+        "decode_accuracy_16": 0.984375
+       },
+       "copy_gate_4.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       }
+      },
+      "bounded_correction_reach": {
+       "cap_1.0": 0.90625,
+       "cap_2.0": 0.90625
+      }
+     },
+     "pretrained_calibrated": {
+      "weights_sha256": "916df024e8acb5b2bebd8ac732a20343bc9101ad565c53e1f4f0b1ab4c0a9be6",
+      "calibration": {
+       "h": {
+        "positions": 896,
+        "floor": 0.01
+       },
+       "z": {
+        "positions": 896,
+        "floor": 0.01
+       }
+      },
+      "rank_and_offset": {
+       "h": {
+        "participation_ratio": 10.887920266137709,
+        "condition_top32": 11.085735890731877,
+        "constant_offset_share": 0.4218859076499939
+       },
+       "z_refined": {
+        "participation_ratio": 4.7369194207447745,
+        "condition_top32": 119.36370188941295,
+        "constant_offset_share": 0.48753857612609863
+       },
+       "d_correction": {
+        "participation_ratio": 4.951386299378752,
+        "condition_top32": 189.31483195150108,
+        "constant_offset_share": 0.3194577693939209
+       },
+       "h_at_interface": {
+        "participation_ratio": 23.182037418573856,
+        "condition_top32": 4.226199089494793,
+        "constant_offset_share": 0.18594211339950562
+       }
+      },
+      "retention_probe_from_orientation": {
+       "0": 0.9900000095367432,
+       "1": 0.9599999785423279,
+       "4": 0.9100000262260437,
+       "16": 0.8700000047683716,
+       "64": 0.8199999928474426
+      },
+      "copy_path_readout": {
+       "copy_gate_0.5": {
+        "decode_accuracy_256": 0.390625,
+        "decode_accuracy_16": 0.5
+       },
+       "copy_gate_1.0": {
+        "decode_accuracy_256": 0.953125,
+        "decode_accuracy_16": 0.96875
+       },
+       "copy_gate_2.0": {
+        "decode_accuracy_256": 0.984375,
+        "decode_accuracy_16": 0.984375
+       },
+       "copy_gate_4.0": {
+        "decode_accuracy_256": 1.0,
+        "decode_accuracy_16": 1.0
+       }
+      },
+      "bounded_correction_reach": {
+       "cap_1.0": 0.90625,
+       "cap_2.0": 0.90625
+      }
+     }
+    }
+   },
+   "boundary": "see the probes: information kept in state is read out through a low-rank orientation"
+  },
+  {
+   "failure": "held-value recall of the explicit-memory principal (register-lookup, delayed)",
+   "evidence": "held_value_diagnostic.json",
+   "measured": {
+    "40001": {
+     "register_lookup": {
+      "page_top1_at_key": 1.0,
+      "accuracy": 0.13020833333333334,
+      "accuracy_oracle_pages": 0.9166666666666666,
+      "later_writes_into_held_cell_per_row": 14.25,
+      "positions_written": 0.4765625
+     },
+     "delayed": {
+      "page_top1_at_key": 0.8125,
+      "accuracy": 0.171875,
+      "accuracy_oracle_pages": 0.5703125,
+      "later_writes_into_held_cell_per_row": 8.375,
+      "positions_written": 0.3017578125
+     }
+    },
+    "7": {
+     "register_lookup": {
+      "page_top1_at_key": 1.0,
+      "accuracy": 1.0,
+      "accuracy_oracle_pages": 1.0,
+      "later_writes_into_held_cell_per_row": 0.0,
+      "positions_written": 0.037109375
+     },
+     "delayed": {
+      "page_top1_at_key": 0.90625,
+      "accuracy": 0.1953125,
+      "accuracy_oracle_pages": 0.96875,
+      "later_writes_into_held_cell_per_row": 3.21875,
+      "positions_written": 0.1337890625
+     }
+    },
+    "123": {
+     "register_lookup": {
+      "page_top1_at_key": 0.90625,
+      "accuracy": 0.22395833333333334,
+      "accuracy_oracle_pages": 0.53125,
+      "later_writes_into_held_cell_per_row": 4.15625,
+      "positions_written": 0.2412109375
+     },
+     "delayed": {
+      "page_top1_at_key": 0.6875,
+      "accuracy": 0.0625,
+      "accuracy_oracle_pages": 0.3671875,
+      "later_writes_into_held_cell_per_row": 3.0625,
+      "positions_written": 0.12109375
+     }
+    }
+   },
+   "boundary": "write discipline: later writes into the held constant cell (accuracy returns when oracle pages make those writes empty), and for delayed also the page selected at the key position"
+  },
+  {
+   "failure": "indirect memory control",
+   "evidence": "ERSA_MEMORY_AUTHORITY.json",
+   "measured": {
+    "digits": {
+     "retain_mean": 0.8719,
+     "write_mean": 0.4821,
+     "erase_mean": 0.4821,
+     "value_norm_mean": 3.8013
+    },
+    "letters": {
+     "retain_mean": 0.8499,
+     "write_mean": 0.4977,
+     "erase_mean": 0.4977,
+     "value_norm_mean": 3.7072
+    },
+    "symbols": {
+     "retain_mean": 0.8092,
+     "write_mean": 0.4806,
+     "erase_mean": 0.4806,
+     "value_norm_mean": 3.8914
+    },
+    "values": {
+     "retain_mean": 0.8446,
+     "write_mean": 0.5266,
+     "erase_mean": 0.5266,
+     "value_norm_mean": 3.7371
+    }
+   },
+   "boundary": "the frozen controller retains about 0.85 of the state per byte and writes about half of its own value along its own dense key on every byte, so content written by any other authority into columns it addresses decays within tens of bytes"
+  }
+ ]
+}

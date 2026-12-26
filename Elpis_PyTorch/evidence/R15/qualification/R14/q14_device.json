@@ -1,0 +1,220 @@
+{
+ "suite": "q14_device",
+ "phase": "R14",
+ "result": "PASS_WITH_BLOCKED_GATES",
+ "utc": "2026-12-26T10:35:53+00:00",
+ "seed": 40001,
+ "checks_total": 16,
+ "checks_passed": 16,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [
+  {
+   "gate": "cuda_placement",
+   "status": "BLOCKED",
+   "reason": "no CUDA device on this host (target: RTX PRO 4000 Blackwell 24 GB)"
+  },
+  {
+   "gate": "cuda_forward_parity",
+   "status": "BLOCKED",
+   "reason": "no CUDA device on this host (target: RTX PRO 4000 Blackwell 24 GB)"
+  },
+  {
+   "gate": "cuda_serving_parity",
+   "status": "BLOCKED",
+   "reason": "no CUDA device on this host (target: RTX PRO 4000 Blackwell 24 GB)"
+  },
+  {
+   "gate": "cuda_memory_control_parity",
+   "status": "BLOCKED",
+   "reason": "no CUDA device on this host (target: RTX PRO 4000 Blackwell 24 GB)"
+  },
+  {
+   "gate": "cuda_protected_columns",
+   "status": "BLOCKED",
+   "reason": "no CUDA device on this host (target: RTX PRO 4000 Blackwell 24 GB)"
+  },
+  {
+   "gate": "cuda_batched_operator",
+   "status": "BLOCKED",
+   "reason": "no CUDA device on this host (target: RTX PRO 4000 Blackwell 24 GB)"
+  },
+  {
+   "gate": "cuda_operator_latency",
+   "status": "BLOCKED",
+   "reason": "no CUDA device on this host (target: RTX PRO 4000 Blackwell 24 GB)"
+  },
+  {
+   "gate": "blackwell_24gb_qualification",
+   "status": "BLOCKED",
+   "reason": "no CUDA device on this host (target: RTX PRO 4000 Blackwell 24 GB)"
+  }
+ ],
+ "metrics": {
+  "cpu_operator_median_microseconds_partition": {
+   "overwrite": 211.0,
+   "erase": 208.9,
+   "read": 46.6
+  },
+  "cpu_operator_median_microseconds_augment": {
+   "overwrite": 215.0,
+   "erase": 213.1,
+   "read": 47.1
+  },
+  "cpu_operator_median_microseconds_override": {
+   "overwrite": 218.5,
+   "erase": 216.0,
+   "read": 47.8
+  },
+  "cpu_operator_median_microseconds_dense": {
+   "overwrite": 203.5,
+   "erase": 201.2,
+   "read": 46.1
+  }
+ },
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "a505e6d11f10cb81490624b7322dd7555db93b58",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "partition: every tensor the relational code creates during serving, swarm serving and hard forward names its device",
+   "detail": {
+    "factory_calls": 556,
+    "without_device": {},
+    "operations": {
+     "read": 24,
+     "erase": 15,
+     "value_retrievals": 5,
+     "overwrite": 11
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "partition: outputs and state are finite and on the tower device"
+  },
+  {
+   "ok": true,
+   "check": "partition: no operation changes a column outside the explicit region",
+   "detail": {
+    "changed": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "partition: batched operator calls equal single calls bit for bit",
+   "detail": {
+    "worst": 0.0
+   }
+  },
+  {
+   "ok": true,
+   "check": "augment: every tensor the relational code creates during serving, swarm serving and hard forward names its device",
+   "detail": {
+    "factory_calls": 630,
+    "without_device": {},
+    "operations": {
+     "value_retrievals": 11,
+     "overwrite": 20,
+     "read": 20,
+     "erase": 10
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "augment: outputs and state are finite and on the tower device"
+  },
+  {
+   "ok": true,
+   "check": "augment: no operation changes a column outside the explicit region",
+   "detail": {
+    "changed": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "augment: batched operator calls equal single calls bit for bit",
+   "detail": {
+    "worst": 0.0
+   }
+  },
+  {
+   "ok": true,
+   "check": "override: every tensor the relational code creates during serving, swarm serving and hard forward names its device",
+   "detail": {
+    "factory_calls": 652,
+    "without_device": {},
+    "operations": {
+     "value_retrievals": 6,
+     "overwrite": 14,
+     "read": 21,
+     "erase": 11
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "override: outputs and state are finite and on the tower device"
+  },
+  {
+   "ok": true,
+   "check": "override: no operation changes a column outside the explicit region",
+   "detail": {
+    "changed": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "override: batched operator calls equal single calls bit for bit",
+   "detail": {
+    "worst": 0.0
+   }
+  },
+  {
+   "ok": true,
+   "check": "dense: every tensor the relational code creates during serving, swarm serving and hard forward names its device",
+   "detail": {
+    "factory_calls": 854,
+    "without_device": {},
+    "operations": {
+     "read": 24,
+     "erase": 15,
+     "value_retrievals": 5,
+     "overwrite": 11
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "dense: outputs and state are finite and on the tower device"
+  },
+  {
+   "ok": true,
+   "check": "dense: no operation changes a column outside the explicit region",
+   "detail": {
+    "changed": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "dense: batched operator calls equal single calls bit for bit",
+   "detail": {
+    "worst": 0.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,286 @@
+{
+ "suite": "q15_control",
+ "phase": "R15",
+ "result": "PASS",
+ "utc": "2026-12-26T04:07:17+00:00",
+ "seed": 40001,
+ "checks_total": 25,
+ "checks_passed": 25,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {
+  "parity_coverage": {
+   "ops": [
+    "finish",
+    "next",
+    "refine_local",
+    "revise",
+    "unresolved"
+   ],
+   "sources": [
+    "direct",
+    "local_query",
+    "recall",
+    "recalled_query"
+   ],
+   "reads": 170,
+   "revisions": 25,
+   "switched": 2,
+   "memory_reads": 76
+  }
+ },
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "e97708c0b1a0e3cb7dc3b9218cd772d97532c75a",
+  "dirty": true
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "attaching control adds only its adapters; every predecessor tensor is unchanged",
+   "detail": {
+    "extra": 14
+   }
+  },
+  {
+   "ok": true,
+   "check": "parameter ownership and ceiling",
+   "detail": {
+    "frozen": 652972,
+    "trainable": 273896,
+    "adapter": 8846
+   }
+  },
+  {
+   "ok": true,
+   "check": "training resumed from a mid-run checkpoint reproduces the uninterrupted run exactly"
+  },
+  {
+   "ok": true,
+   "check": "frozen faculties are unchanged by training",
+   "detail": {
+    "digest": {
+     "before": "2a2c1502b9df1cf5651fd7c8db419ab6cbe3e9e8a63cf772dd920f9b829810e9",
+     "after": "2a2c1502b9df1cf5651fd7c8db419ab6cbe3e9e8a63cf772dd920f9b829810e9",
+     "unchanged": true,
+     "frozen_parameters": 652972,
+     "trainable_parameters": 273896
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "a current proposal is accepted once"
+  },
+  {
+   "ok": true,
+   "check": "stale, foreign, repeated, nonfinite, exhausted and unknown proposals are rejected without effect",
+   "detail": {
+    "got": {
+     "repeated proposal": "repeated proposal",
+     "foreign session": "foreign session",
+     "stale revisions": "stale revisions",
+     "nonfinite payload": "nonfinite payload",
+     "exhausted budget": "exhausted budget",
+     "unknown operation": "unknown operation"
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "a fanned-out result has one origin; the cache hit is a charged logical request",
+   "detail": {
+    "counters": {
+     "logical": 2,
+     "logical_memory": 1,
+     "physical": 1,
+     "ranked_pages": 24,
+     "logical_query": 1,
+     "cache_hits": 1
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "stale, zero and nonfinite addresses are rejected without a read",
+   "detail": {
+    "counters": {
+     "logical": 2,
+     "logical_memory": 1,
+     "physical": 1,
+     "ranked_pages": 24,
+     "logical_query": 1,
+     "cache_hits": 1,
+     "rejected_stale": 1,
+     "rejected_zero_address": 1,
+     "rejected_malformed": 1
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "a context change invalidates the cache",
+   "detail": {
+    "counters": {
+     "logical": 3,
+     "logical_memory": 1,
+     "physical": 2,
+     "ranked_pages": 47,
+     "logical_query": 2,
+     "cache_hits": 1,
+     "rejected_stale": 1,
+     "rejected_zero_address": 1,
+     "rejected_malformed": 1
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "sixteen addressed reads and fifteen address advances in one action, revisits included (scripted)",
+   "detail": {
+    "reads": 16,
+    "pages": [
+     25,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "physical": 2,
+    "cache_hits": 14
+   }
+  },
+  {
+   "ok": true,
+   "check": "one committed byte and one position increment for sixteen internal reads"
+  },
+  {
+   "ok": true,
+   "check": "reads stop at sixteen; a query past the cap is exhausted, never success",
+   "detail": {
+    "report": {
+     "reads": 16,
+     "local_refinements": 2,
+     "revisions": 1,
+     "events": 18,
+     "status": "exhausted"
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "revision and refinement caps bind; an explicit unresolved outcome",
+   "detail": {
+    "report": {
+     "reads": 16,
+     "local_refinements": 2,
+     "revisions": 2,
+     "events": 18,
+     "status": "unresolved"
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "a direct action performs no resident request"
+  },
+  {
+   "ok": true,
+   "check": "discard restores the orientation and publishes nothing",
+   "detail": {
+    "revisions": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "a retried action repeats no earlier effect"
+  },
+  {
+   "ok": true,
+   "check": "snapshot and restore reproduce the continuation bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "a ticket commits once"
+  },
+  {
+   "ok": true,
+   "check": "an internal cycle revises the orientation and changes the next query without a byte",
+   "detail": {
+    "revisions": 2,
+    "shift": 0.11307277530431747
+   }
+  },
+  {
+   "ok": true,
+   "check": "replacing the proposed delta with zero leaves the query unchanged (intervention)"
+  },
+  {
+   "ok": true,
+   "check": "forked drones keep separate ledgers, read services, counters and state"
+  },
+  {
+   "ok": true,
+   "check": "parity episodes exercise queries, revisions, refinements, context edits and memory",
+   "detail": {
+    "ops": [
+     "finish",
+     "next",
+     "refine_local",
+     "revise",
+     "unresolved"
+    ],
+    "sources": [
+     "direct",
+     "local_query",
+     "recall",
+     "recalled_query"
+    ],
+    "revisions": 25
+   }
+  },
+  {
+   "ok": true,
+   "check": "batched hard replay equals the live session: sources, ops, pages, reads, bytes",
+   "detail": {
+    "first": "[]"
+   }
+  },
+  {
+   "ok": true,
+   "check": "batched and live logits agree within 1e-5",
+   "detail": {
+    "worst": 4.366040229797363e-06
+   }
+  },
+  {
+   "ok": true,
+   "check": "exact swarm equals single sessions bit for bit (logits, reports, state)",
+   "detail": {
+    "first": "[]"
+   }
+  }
+ ]
+}

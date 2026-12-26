@@ -1,0 +1,1169 @@
+{
+ "suite": "q7_training",
+ "phase": "R7",
+ "result": "PASS",
+ "utc": "2026-12-26T10:17:34+00:00",
+ "seed": 40001,
+ "checks_total": 43,
+ "checks_passed": 43,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {
+  "utilization": {
+   "local/seed40001": {
+    "component": "apra",
+    "before": {
+     "accuracy": 0.00390625,
+     "ce": 5.564039905865987
+    },
+    "with": {
+     "accuracy": 0.24544270833333334,
+     "ce": 1.4871030549208324
+    },
+    "ablated": {
+     "accuracy": 0.22135416666666666,
+     "ce": 1.9666188855965931
+    },
+    "trained_without": {
+     "accuracy": 1.0,
+     "ce": 0.0005454473697075931
+    },
+    "classification": "unused",
+    "run": {
+     "steps": 400,
+     "seconds": 19.9,
+     "finite": true,
+     "rss_growth_bytes": 0,
+     "peak_rss_bytes": 705507328,
+     "last_train_loss": 1.521544635295868
+    },
+    "run_without": {
+     "steps": 400,
+     "seconds": 20.1,
+     "finite": true,
+     "rss_growth_bytes": 0,
+     "peak_rss_bytes": 706932736,
+     "last_train_loss": 0.00058707308198791
+    }
+   },
+   "local/seed7": {
+    "component": "apra",
+    "before": {
+     "accuracy": 0.004557291666666667,
+     "ce": 5.548409581184387
+    },
+    "with": {
+     "accuracy": 1.0,
+     "ce": 0.0005180972948437557
+    },
+    "ablated": {
+     "accuracy": 1.0,
+     "ce": 0.0006615141367850205
+    },
+    "trained_without": {
+     "accuracy": 1.0,
+     "ce": 0.0006803789874538779
+    },
+    "classification": "unused",
+    "run": {
+     "steps": 400,
+     "seconds": 27.6,
+     "finite": true,
+     "rss_growth_bytes": -602112,
+     "peak_rss_bytes": 718237696,
+     "last_train_loss": 0.0005112184007884935
+    },
+    "run_without": {
+     "steps": 400,
+     "seconds": 24.0,
+     "finite": true,
+     "rss_growth_bytes": -65536,
+     "peak_rss_bytes": 721956864,
+     "last_train_loss": 0.0006913268880452961
+    }
+   },
+   "retrieval/seed40001": {
+    "component": "retrieval",
+    "before": {
+     "accuracy": 0.0006510416666666666,
+     "ce": 5.576865355173747
+    },
+    "with": {
+     "accuracy": 1.0,
+     "ce": 0.003775088426967462
+    },
+    "ablated": {
+     "accuracy": 0.033203125,
+     "ce": 8.72362987200419
+    },
+    "trained_without": {
+     "accuracy": 0.051432291666666664,
+     "ce": 2.818812092145284
+    },
+    "classification": "used",
+    "run": {
+     "steps": 400,
+     "seconds": 54.8,
+     "finite": true,
+     "rss_growth_bytes": 393216,
+     "peak_rss_bytes": 733884416,
+     "last_train_loss": 0.011775757884606719
+    },
+    "run_without": {
+     "steps": 400,
+     "seconds": 26.4,
+     "finite": true,
+     "rss_growth_bytes": -65536,
+     "peak_rss_bytes": 733884416,
+     "last_train_loss": 2.778077244758606
+    }
+   },
+   "retrieval/seed7": {
+    "component": "retrieval",
+    "before": {
+     "accuracy": 0.0,
+     "ce": 5.596831838289897
+    },
+    "with": {
+     "accuracy": 0.9947916666666666,
+     "ce": 0.02563724443704511
+    },
+    "ablated": {
+     "accuracy": 0.040364583333333336,
+     "ce": 7.537197629610698
+    },
+    "trained_without": {
+     "accuracy": 0.0390625,
+     "ce": 2.819519599278768
+    },
+    "classification": "used",
+    "run": {
+     "steps": 400,
+     "seconds": 47.9,
+     "finite": true,
+     "rss_growth_bytes": 65536,
+     "peak_rss_bytes": 747925504,
+     "last_train_loss": 0.019521867856383324
+    },
+    "run_without": {
+     "steps": 400,
+     "seconds": 29.7,
+     "finite": true,
+     "rss_growth_bytes": 1638400,
+     "peak_rss_bytes": 747925504,
+     "last_train_loss": 2.7692397832870483
+    }
+   },
+   "retention/seed40001": {
+    "component": "retention",
+    "before": {
+     "accuracy": 0.0078125,
+     "ce": 5.574420303106308,
+     "early_accuracy": 0.0078125
+    },
+    "with": {
+     "accuracy": 1.0,
+     "ce": 0.000584639888984384,
+     "early_accuracy": 1.0
+    },
+    "ablated": {
+     "accuracy": 0.03125,
+     "ce": 5.672836422920227,
+     "early_accuracy": 1.0
+    },
+    "trained_without": {
+     "accuracy": 0.03125,
+     "ce": 2.8171537071466446,
+     "early_accuracy": 0.90625
+    },
+    "classification": "used",
+    "run": {
+     "steps": 400,
+     "seconds": 35.2,
+     "finite": true,
+     "rss_growth_bytes": 65536,
+     "peak_rss_bytes": 748220416,
+     "last_train_loss": 0.0005839666482643224
+    },
+    "run_without": {
+     "steps": 400,
+     "seconds": 28.2,
+     "finite": true,
+     "rss_growth_bytes": -126976,
+     "peak_rss_bytes": 754352128,
+     "last_train_loss": 1.3756200429052114
+    }
+   },
+   "retention/seed7": {
+    "component": "retention",
+    "before": {
+     "accuracy": 0.015625,
+     "ce": 5.496834963560104,
+     "early_accuracy": 0.0
+    },
+    "with": {
+     "accuracy": 1.0,
+     "ce": 0.0013702559444936924,
+     "early_accuracy": 1.0
+    },
+    "ablated": {
+     "accuracy": 0.03125,
+     "ce": 8.2332723736763,
+     "early_accuracy": 1.0
+    },
+    "trained_without": {
+     "accuracy": 0.15625,
+     "ce": 2.6963419765233994,
+     "early_accuracy": 1.0
+    },
+    "classification": "used",
+    "run": {
+     "steps": 400,
+     "seconds": 27.0,
+     "finite": true,
+     "rss_growth_bytes": -1900544,
+     "peak_rss_bytes": 760852480,
+     "last_train_loss": 0.0013913985167164356
+    },
+    "run_without": {
+     "steps": 400,
+     "seconds": 28.2,
+     "finite": true,
+     "rss_growth_bytes": -524288,
+     "peak_rss_bytes": 767930368,
+     "last_train_loss": 1.5393357439897954
+    }
+   },
+   "temporal/seed40001": {
+    "component": "temporal",
+    "before": {
+     "accuracy": 0.0013020833333333333,
+     "ce": 5.567982912063599
+    },
+    "with": {
+     "accuracy": 1.0,
+     "ce": 0.000550813822580191
+    },
+    "ablated": {
+     "accuracy": 0.4856770833333333,
+     "ce": 1.8131133913993835
+    },
+    "trained_without": {
+     "accuracy": 0.4973958333333333,
+     "ce": 0.7222359478473663
+    },
+    "classification": "used",
+    "run": {
+     "steps": 400,
+     "seconds": 33.7,
+     "finite": true,
+     "rss_growth_bytes": -65536,
+     "peak_rss_bytes": 768290816,
+     "last_train_loss": 0.0005465039721457288
+    },
+    "run_without": {
+     "steps": 400,
+     "seconds": 25.5,
+     "finite": true,
+     "rss_growth_bytes": 0,
+     "peak_rss_bytes": 768290816,
+     "last_train_loss": 0.7169817984104156
+    }
+   },
+   "temporal/seed7": {
+    "component": "temporal",
+    "before": {
+     "accuracy": 0.0032552083333333335,
+     "ce": 5.567111571629842
+    },
+    "with": {
+     "accuracy": 1.0,
+     "ce": 0.0005141605361131951
+    },
+    "ablated": {
+     "accuracy": 0.5234375,
+     "ce": 2.0699227849642434
+    },
+    "trained_without": {
+     "accuracy": 0.4954427083333333,
+     "ce": 0.7091880341370901
+    },
+    "classification": "used",
+    "run": {
+     "steps": 400,
+     "seconds": 20.7,
+     "finite": true,
+     "rss_growth_bytes": 0,
+     "peak_rss_bytes": 768290816,
+     "last_train_loss": 0.0005179992149351165
+    },
+    "run_without": {
+     "steps": 400,
+     "seconds": 19.1,
+     "finite": true,
+     "rss_growth_bytes": 0,
+     "peak_rss_bytes": 768290816,
+     "last_train_loss": 0.7004612982273102
+    }
+   },
+   "evidence/seed40001": {
+    "component": "refinement",
+    "before": {
+     "accuracy": 0.03125,
+     "ce": 5.488411948084831,
+     "path_recall": 1.0
+    },
+    "with": {
+     "accuracy": 0.6875,
+     "ce": 2.566265841946006,
+     "path_recall": 1.0
+    },
+    "ablated": {
+     "accuracy": 0.0,
+     "ce": 12.244403600692749,
+     "path_recall": null
+    },
+    "trained_without": {
+     "accuracy": 0.09375,
+     "ce": 2.8398089855909348,
+     "path_recall": null
+    },
+    "classification": "used",
+    "run": {
+     "steps": 400,
+     "seconds": 79.1,
+     "finite": true,
+     "rss_growth_bytes": 0,
+     "peak_rss_bytes": 768290816,
+     "last_train_loss": 1.4779975501533045
+    },
+    "run_without": {
+     "steps": 400,
+     "seconds": 36.6,
+     "finite": true,
+     "rss_growth_bytes": 0,
+     "peak_rss_bytes": 768290816,
+     "last_train_loss": 2.7719011775334366
+    }
+   },
+   "evidence/seed7": {
+    "component": "refinement",
+    "before": {
+     "accuracy": 0.0,
+     "ce": 5.540493533015251,
+     "path_recall": 1.0
+    },
+    "with": {
+     "accuracy": 0.09375,
+     "ce": 2.7887330278754234,
+     "path_recall": 1.0
+    },
+    "ablated": {
+     "accuracy": 0.09375,
+     "ce": 2.789518766105175,
+     "path_recall": null
+    },
+    "trained_without": {
+     "accuracy": 0.09375,
+     "ce": 2.782214567065239,
+     "path_recall": null
+    },
+    "classification": "unused",
+    "run": {
+     "steps": 400,
+     "seconds": 110.5,
+     "finite": true,
+     "rss_growth_bytes": -2613248,
+     "peak_rss_bytes": 768290816,
+     "last_train_loss": 2.7823681228328496
+    },
+    "run_without": {
+     "steps": 400,
+     "seconds": 37.1,
+     "finite": true,
+     "rss_growth_bytes": 0,
+     "peak_rss_bytes": 768290816,
+     "last_train_loss": 2.795633329413249
+    }
+   }
+  },
+  "harder_variants": {
+   "retrieval16": {
+    "accuracy": 0.09244791666666667,
+    "ce": 2.66223935286204,
+    "run": {
+     "steps": 400,
+     "seconds": 51.3,
+     "finite": true,
+     "rss_growth_bytes": 0,
+     "peak_rss_bytes": 768290816,
+     "last_train_loss": 2.6111727952957153
+    }
+   },
+   "evidence2": {
+    "accuracy": 0.03125,
+    "ce": 2.8633805215358734,
+    "path_recall": 1.0,
+    "run": {
+     "steps": 400,
+     "seconds": 106.9,
+     "finite": true,
+     "rss_growth_bytes": 0,
+     "peak_rss_bytes": 768290816,
+     "last_train_loss": 3.1785543101577787
+    }
+   },
+   "evidence8": {
+    "accuracy": 0.03125,
+    "ce": 2.8431195616722107,
+    "path_recall": 1.0,
+    "run": {
+     "steps": 400,
+     "seconds": 263.1,
+     "finite": true,
+     "rss_growth_bytes": 4096,
+     "peak_rss_bytes": 771690496,
+     "last_train_loss": 3.0860078100813553
+    }
+   }
+  },
+  "integrated_expert_usage": {
+   "observe": {
+    "calls": 12,
+    "rows": 1536,
+    "selections": [
+     569,
+     146,
+     952,
+     454,
+     156,
+     78,
+     308,
+     409
+    ],
+    "utilization": 1.0,
+    "load_entropy": 0.8879231789525017,
+    "routing_entropy": 0.200069670243702,
+    "contribution_rms_ratio": 0.125,
+    "capped_fraction": 1.0,
+    "zero_target_fraction": 0.0
+   },
+   "orient": {
+    "calls": 72,
+    "rows": 9216,
+    "selections": [
+     2457,
+     2628,
+     1796,
+     464,
+     264,
+     524,
+     7906,
+     2393
+    ],
+    "utilization": 1.0,
+    "load_entropy": 0.7964038290163438,
+    "routing_entropy": 0.321826106157103,
+    "contribution_rms_ratio": 0.05671518298590349,
+    "capped_fraction": 0.24251302083333334,
+    "zero_target_fraction": 0.0
+   },
+   "decide": {
+    "calls": 92,
+    "rows": 7712,
+    "selections": [
+     1898,
+     1900,
+     1451,
+     532,
+     208,
+     196,
+     6821,
+     2418
+    ],
+    "utilization": 1.0,
+    "load_entropy": 0.7786367784031932,
+    "routing_entropy": 0.26623595574642517,
+    "contribution_rms_ratio": 0.019219831856261336,
+    "capped_fraction": 0.040845435684647304,
+    "zero_target_fraction": 0.0
+   },
+   "cross": {
+    "calls": 92,
+    "rows": 7712,
+    "selections": [
+     1916,
+     2147,
+     1446,
+     277,
+     178,
+     283,
+     7011,
+     2166
+    ],
+    "utilization": 1.0,
+    "load_entropy": 0.7629865119555929,
+    "routing_entropy": 0.3195386204737091,
+    "contribution_rms_ratio": 0.040094558822587174,
+    "capped_fraction": 0.08169087136929461,
+    "zero_target_fraction": 0.0
+   },
+   "geometry": {
+    "calls": 12,
+    "rows": 96,
+    "selections": [
+     20,
+     34,
+     21,
+     5,
+     19,
+     47,
+     42,
+     4
+    ],
+    "utilization": 1.0,
+    "load_entropy": 0.8972197304590754,
+    "routing_entropy": 0.8605242943406712,
+    "contribution_rms_ratio": 0.125,
+    "capped_fraction": 1.0,
+    "zero_target_fraction": 0.3333333333333333
+   },
+   "decode": {
+    "calls": 92,
+    "rows": 7712,
+    "selections": [
+     2263,
+     1905,
+     1363,
+     356,
+     202,
+     164,
+     6879,
+     2292
+    ],
+    "utilization": 1.0,
+    "load_entropy": 0.7645346426215432,
+    "routing_entropy": 0.24181659208415027,
+    "contribution_rms_ratio": 0.01618701617496235,
+    "capped_fraction": 0.022562240663900415,
+    "zero_target_fraction": 0.0
+   }
+  },
+  "mixed_configurations": {
+   "integrated": {
+    "tasks": {
+     "local": {
+      "accuracy": 0.8235677083333334,
+      "ce": 0.7348516583442688
+     },
+     "retrieval": {
+      "accuracy": 0.9908854166666666,
+      "ce": 0.02285777583407859
+     },
+     "retention": {
+      "accuracy": 1.0,
+      "ce": 0.0005825055450259242,
+      "early_accuracy": 1.0
+     },
+     "temporal": {
+      "accuracy": 0.140625,
+      "ce": 1.3893208801746368
+     },
+     "evidence": {
+      "accuracy": 0.0625,
+      "ce": 2.826390154659748,
+      "path_recall": 1.0
+     }
+    },
+    "run": {
+     "steps": 2000,
+     "seconds": 467.2,
+     "finite": true,
+     "rss_growth_bytes": 0,
+     "peak_rss_bytes": 810016768,
+     "last_train_loss": 2.932914703997085
+    },
+    "parameters": 1288123,
+    "trainable": 1121844
+   },
+   "without_experts": {
+    "tasks": {
+     "local": {
+      "accuracy": 0.83203125,
+      "ce": 0.7352335005998611
+     },
+     "retrieval": {
+      "accuracy": 1.0,
+      "ce": 0.010238144546747208
+     },
+     "retention": {
+      "accuracy": 1.0,
+      "ce": 0.0006470517146226484,
+      "early_accuracy": 1.0
+     },
+     "temporal": {
+      "accuracy": 0.12890625,
+      "ce": 1.4088362952073414
+     },
+     "evidence": {
+      "accuracy": 0.0625,
+      "ce": 2.8354059532284737,
+      "path_recall": 1.0
+     }
+    },
+    "run": {
+     "steps": 2000,
+     "seconds": 256.6,
+     "finite": true,
+     "rss_growth_bytes": 0,
+     "peak_rss_bytes": 810016768,
+     "last_train_loss": 2.9228572953215917
+    },
+    "parameters": 1089723,
+    "trainable": 923444
+   },
+   "neutral": {
+    "tasks": {
+     "local": {
+      "accuracy": 0.8248697916666666,
+      "ce": 0.7285293837388357
+     },
+     "retrieval": {
+      "accuracy": 0.049479166666666664,
+      "ce": 2.814999600251516
+     },
+     "retention": {
+      "accuracy": 1.0,
+      "ce": 0.0023508256126660854,
+      "early_accuracy": 1.0
+     },
+     "temporal": {
+      "accuracy": 0.13216145833333334,
+      "ce": 1.4131083289782207
+     },
+     "evidence": {
+      "accuracy": 0.0625,
+      "ce": 2.8391027599573135,
+      "path_recall": null
+     }
+    },
+    "run": {
+     "steps": 2000,
+     "seconds": 133.8,
+     "finite": true,
+     "rss_growth_bytes": 0,
+     "peak_rss_bytes": 810016768,
+     "last_train_loss": 2.9377142484918295
+    },
+    "parameters": 1089723,
+    "trainable": 923444
+   }
+  },
+  "integrated_ablations": {
+   "experts": {
+    "local": {
+     "accuracy": 0.8287760416666666,
+     "ce": 0.7332268456617991
+    },
+    "retrieval": {
+     "accuracy": 0.9908854166666666,
+     "ce": 0.02643996026987831
+    },
+    "retention": {
+     "accuracy": 1.0,
+     "ce": 0.010219867384876125,
+     "early_accuracy": 1.0
+    },
+    "temporal": {
+     "accuracy": 0.13671875,
+     "ce": 1.4010323484738667
+    },
+    "evidence": {
+     "accuracy": 0.0625,
+     "ce": 2.82540512830019,
+     "path_recall": 1.0
+    }
+   },
+   "retrieval": {
+    "local": {
+     "accuracy": 0.8235677083333334,
+     "ce": 0.7348516583442688
+    },
+    "retrieval": {
+     "accuracy": 0.06380208333333333,
+     "ce": 8.209615667661032
+    },
+    "retention": {
+     "accuracy": 1.0,
+     "ce": 0.0005825055450259242,
+     "early_accuracy": 1.0
+    },
+    "temporal": {
+     "accuracy": 0.140625,
+     "ce": 1.3893208801746368
+    },
+    "evidence": {
+     "accuracy": 0.0625,
+     "ce": 2.826390154659748,
+     "path_recall": 1.0
+    }
+   },
+   "temporal": {
+    "local": {
+     "accuracy": 0.8235677083333334,
+     "ce": 0.7348516583442688
+    },
+    "retrieval": {
+     "accuracy": 0.9908854166666666,
+     "ce": 0.02285777583407859
+    },
+    "retention": {
+     "accuracy": 1.0,
+     "ce": 0.0005825055450259242,
+     "early_accuracy": 1.0
+    },
+    "temporal": {
+     "accuracy": 0.134765625,
+     "ce": 1.401414930820465
+    },
+    "evidence": {
+     "accuracy": 0.0625,
+     "ce": 2.826390154659748,
+     "path_recall": 1.0
+    }
+   },
+   "geometry_code": {
+    "local": {
+     "accuracy": 0.8235677083333334,
+     "ce": 0.7348516583442688
+    },
+    "retrieval": {
+     "accuracy": 0.9908854166666666,
+     "ce": 0.02285777583407859
+    },
+    "retention": {
+     "accuracy": 1.0,
+     "ce": 0.0005825055450259242,
+     "early_accuracy": 1.0
+    },
+    "temporal": {
+     "accuracy": 0.134765625,
+     "ce": 1.401315967241923
+    },
+    "evidence": {
+     "accuracy": 0.0625,
+     "ce": 2.826390154659748,
+     "path_recall": 1.0
+    }
+   },
+   "retention": {
+    "local": {
+     "accuracy": 0.7916666666666666,
+     "ce": 0.9854930887619654
+    },
+    "retrieval": {
+     "accuracy": 0.9908854166666666,
+     "ce": 0.023844030200658988
+    },
+    "retention": {
+     "accuracy": 0.0078125,
+     "ce": 9.245837032794952,
+     "early_accuracy": 1.0
+    },
+    "temporal": {
+     "accuracy": 0.14388020833333334,
+     "ce": 1.3837277591228485
+    },
+    "evidence": {
+     "accuracy": 0.0625,
+     "ce": 2.826400190591812,
+     "path_recall": 1.0
+    }
+   },
+   "refinement": {
+    "local": {
+     "accuracy": 0.8235677083333334,
+     "ce": 0.7348516583442688
+    },
+    "retrieval": {
+     "accuracy": 0.9908854166666666,
+     "ce": 0.02285777583407859
+    },
+    "retention": {
+     "accuracy": 1.0,
+     "ce": 0.0005825055450259242,
+     "early_accuracy": 1.0
+    },
+    "temporal": {
+     "accuracy": 0.140625,
+     "ce": 1.3893208801746368
+    },
+    "evidence": {
+     "accuracy": 0.0,
+     "ce": 11.416814386844635,
+     "path_recall": null
+    }
+   },
+   "apra": {
+    "local": {
+     "accuracy": 0.7981770833333334,
+     "ce": 0.7452533394098282
+    },
+    "retrieval": {
+     "accuracy": 0.01953125,
+     "ce": 6.089292327562968
+    },
+    "retention": {
+     "accuracy": 1.0,
+     "ce": 0.0010489334854355548,
+     "early_accuracy": 1.0
+    },
+    "temporal": {
+     "accuracy": 0.15299479166666666,
+     "ce": 1.4188934763272603
+    },
+    "evidence": {
+     "accuracy": 0.0625,
+     "ce": 2.826390154659748,
+     "path_recall": 1.0
+    }
+   }
+  },
+  "integrated_ablation_accuracy_cost": {
+   "experts": {
+    "local": -0.005208333333333259,
+    "retrieval": 0.0,
+    "retention": 0.0,
+    "temporal": 0.00390625,
+    "evidence": 0.0
+   },
+   "retrieval": {
+    "local": 0.0,
+    "retrieval": 0.9270833333333333,
+    "retention": 0.0,
+    "temporal": 0.0,
+    "evidence": 0.0
+   },
+   "temporal": {
+    "local": 0.0,
+    "retrieval": 0.0,
+    "retention": 0.0,
+    "temporal": 0.005859375,
+    "evidence": 0.0
+   },
+   "geometry_code": {
+    "local": 0.0,
+    "retrieval": 0.0,
+    "retention": 0.0,
+    "temporal": 0.005859375,
+    "evidence": 0.0
+   },
+   "retention": {
+    "local": 0.03190104166666674,
+    "retrieval": 0.0,
+    "retention": 0.9921875,
+    "temporal": -0.0032552083333333426,
+    "evidence": 0.0
+   },
+   "refinement": {
+    "local": 0.0,
+    "retrieval": 0.0,
+    "retention": 0.0,
+    "temporal": 0.0,
+    "evidence": 0.0625
+   },
+   "apra": {
+    "local": 0.025390625,
+    "retrieval": 0.9713541666666666,
+    "retention": 0.0,
+    "temporal": -0.012369791666666657,
+    "evidence": 0.0
+   }
+  },
+  "integrated_components_used": [
+   "apra",
+   "retention",
+   "retrieval"
+  ],
+  "negative_results": [
+   "evidence/seed7: refinement unused",
+   "evidence2: accuracy 0.031",
+   "evidence8: accuracy 0.031",
+   "local/seed40001: apra unused",
+   "local/seed7: apra unused",
+   "retrieval16: accuracy 0.092"
+  ]
+ },
+ "notes": [
+  "Synthetic fixtures only: these results show component use under training, not generalization.",
+  "retrieval16, evidence2 and evidence8 are the harder variants; earlier probes showed them not learning, with the evidence read collapsing onto its null slot when a distractor page is present."
+ ],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "a505e6d11f10cb81490624b7322dd7555db93b58",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "the runner writes its configuration, per-step losses, evaluations and a checkpoint"
+  },
+  {
+   "ok": true,
+   "check": "the same seed and schedule give bit-identical weights"
+  },
+  {
+   "ok": true,
+   "check": "a run resumed from its checkpoint is bit-identical to the uninterrupted run"
+  },
+  {
+   "ok": true,
+   "check": "the loss history is identical too"
+  },
+  {
+   "ok": true,
+   "check": "accumulating two identical micro-batches equals the single-batch gradient",
+   "detail": {
+    "max_error": 2.384185791015625e-07
+   }
+  },
+  {
+   "ok": true,
+   "check": "local: ablated evaluation leaves no trace"
+  },
+  {
+   "ok": true,
+   "check": "local: disabling experts is a no-op for a model without experts"
+  },
+  {
+   "ok": true,
+   "check": "local/seed40001: finite training and held-out CE below initialization",
+   "detail": {
+    "before": 5.564039905865987,
+    "after": 1.4871030549208324
+   }
+  },
+  {
+   "ok": true,
+   "check": "local/seed7: finite training and held-out CE below initialization",
+   "detail": {
+    "before": 5.548409581184387,
+    "after": 0.0005180972948437557
+   }
+  },
+  {
+   "ok": true,
+   "check": "retrieval: ablated evaluation leaves no trace"
+  },
+  {
+   "ok": true,
+   "check": "retrieval: disabling experts is a no-op for a model without experts"
+  },
+  {
+   "ok": true,
+   "check": "retrieval/seed40001: finite training and held-out CE below initialization",
+   "detail": {
+    "before": 5.576865355173747,
+    "after": 0.003775088426967462
+   }
+  },
+  {
+   "ok": true,
+   "check": "retrieval/seed40001: the fixture cannot be solved without retrieval",
+   "detail": {
+    "without": 0.051432291666666664,
+    "bound": 0.1625
+   }
+  },
+  {
+   "ok": true,
+   "check": "retrieval/seed7: finite training and held-out CE below initialization",
+   "detail": {
+    "before": 5.596831838289897,
+    "after": 0.02563724443704511
+   }
+  },
+  {
+   "ok": true,
+   "check": "retrieval/seed7: the fixture cannot be solved without retrieval",
+   "detail": {
+    "without": 0.0390625,
+    "bound": 0.1625
+   }
+  },
+  {
+   "ok": true,
+   "check": "retention: ablated evaluation leaves no trace"
+  },
+  {
+   "ok": true,
+   "check": "retention: disabling experts is a no-op for a model without experts"
+  },
+  {
+   "ok": true,
+   "check": "retention/seed40001: finite training and held-out CE below initialization",
+   "detail": {
+    "before": 5.574420303106308,
+    "after": 0.000584639888984384
+   }
+  },
+  {
+   "ok": true,
+   "check": "retention/seed40001: the fixture cannot be solved without retention",
+   "detail": {
+    "without": 0.03125,
+    "bound": 0.1625
+   }
+  },
+  {
+   "ok": true,
+   "check": "retention/seed7: finite training and held-out CE below initialization",
+   "detail": {
+    "before": 5.496834963560104,
+    "after": 0.0013702559444936924
+   }
+  },
+  {
+   "ok": true,
+   "check": "retention/seed7: the fixture cannot be solved without retention",
+   "detail": {
+    "without": 0.15625,
+    "bound": 0.1625
+   }
+  },
+  {
+   "ok": true,
+   "check": "temporal: ablated evaluation leaves no trace"
+  },
+  {
+   "ok": true,
+   "check": "temporal: disabling experts is a no-op for a model without experts"
+  },
+  {
+   "ok": true,
+   "check": "temporal/seed40001: finite training and held-out CE below initialization",
+   "detail": {
+    "before": 5.567982912063599,
+    "after": 0.000550813822580191
+   }
+  },
+  {
+   "ok": true,
+   "check": "temporal/seed40001: the fixture cannot be solved without temporal",
+   "detail": {
+    "without": 0.4973958333333333,
+    "bound": 0.6
+   }
+  },
+  {
+   "ok": true,
+   "check": "temporal/seed7: finite training and held-out CE below initialization",
+   "detail": {
+    "before": 5.567111571629842,
+    "after": 0.0005141605361131951
+   }
+  },
+  {
+   "ok": true,
+   "check": "temporal/seed7: the fixture cannot be solved without temporal",
+   "detail": {
+    "without": 0.4954427083333333,
+    "bound": 0.6
+   }
+  },
+  {
+   "ok": true,
+   "check": "evidence: ablated evaluation leaves no trace"
+  },
+  {
+   "ok": true,
+   "check": "evidence: disabling experts is a no-op for a model without experts"
+  },
+  {
+   "ok": true,
+   "check": "evidence/seed40001: finite training and held-out CE below initialization",
+   "detail": {
+    "before": 5.488411948084831,
+    "after": 2.566265841946006
+   }
+  },
+  {
+   "ok": true,
+   "check": "evidence/seed40001: the fixture cannot be solved without refinement",
+   "detail": {
+    "without": 0.09375,
+    "bound": 0.1625
+   }
+  },
+  {
+   "ok": true,
+   "check": "evidence/seed7: finite training and held-out CE below initialization",
+   "detail": {
+    "before": 5.540493533015251,
+    "after": 2.7887330278754234
+   }
+  },
+  {
+   "ok": true,
+   "check": "evidence/seed7: the fixture cannot be solved without refinement",
+   "detail": {
+    "without": 0.09375,
+    "bound": 0.1625
+   }
+  },
+  {
+   "ok": true,
+   "check": "retrieval16: finite training"
+  },
+  {
+   "ok": true,
+   "check": "evidence2: finite training"
+  },
+  {
+   "ok": true,
+   "check": "evidence8: finite training"
+  },
+  {
+   "ok": true,
+   "check": "mixed/integrated: finite training"
+  },
+  {
+   "ok": true,
+   "check": "mixed/integrated: summed held-out CE decreases"
+  },
+  {
+   "ok": true,
+   "check": "mixed/without_experts: finite training"
+  },
+  {
+   "ok": true,
+   "check": "mixed/without_experts: summed held-out CE decreases"
+  },
+  {
+   "ok": true,
+   "check": "mixed/neutral: finite training"
+  },
+  {
+   "ok": true,
+   "check": "mixed/neutral: summed held-out CE decreases"
+  },
+  {
+   "ok": true,
+   "check": "resident set growth over the second half of every run is bounded",
+   "detail": {
+    "max_growth_bytes": 1638400,
+    "limit": 104857600
+   }
+  }
+ ]
+}

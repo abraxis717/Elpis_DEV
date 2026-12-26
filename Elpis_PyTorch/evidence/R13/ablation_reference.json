@@ -1,0 +1,120 @@
+{
+ "schema": "elpis-r13-ablation-reference/1",
+ "what": "ablations ran on the first two held-out batches; the unablated reference must use the same two",
+ "gates": {
+  "B:no_utilization_regression": "PASS",
+  "C:recurrence_causal": "FAIL",
+  "C:register_not_the_carrier": "PASS",
+  "D:causal_retention": "PASS",
+  "F:transition_causal": "FAIL",
+  "G:causal_harp": "FAIL",
+  "G:causal_apra": "FAIL"
+ },
+ "comparison": [
+  {
+   "phase": "B compact economy",
+   "gate": "no_utilization_regression",
+   "same_episodes": {
+    "value": {
+     "harp:lookup1": 0.837,
+     "apra:lookup1": 0.8415,
+     "temporal:temporal": 0.8867
+    },
+    "verdict": "PASS"
+   },
+   "full_held_out": {
+    "value": {
+     "harp:lookup1": 0.8306,
+     "apra:lookup1": 0.8351,
+     "temporal:temporal": 0.8854
+    },
+    "verdict": "PASS"
+   },
+   "verdict_changed": false
+  },
+  {
+   "phase": "C ERSA stimulation",
+   "gate": "recurrence_causal",
+   "same_episodes": {
+    "value": 0.1771,
+    "verdict": "FAIL"
+   },
+   "full_held_out": {
+    "value": 0.175,
+    "verdict": "FAIL"
+   },
+   "verdict_changed": false
+  },
+  {
+   "phase": "C ERSA stimulation",
+   "gate": "register_not_the_carrier",
+   "same_episodes": {
+    "value": 0.0521,
+    "verdict": "PASS"
+   },
+   "full_held_out": {
+    "value": 0.05,
+    "verdict": "PASS"
+   },
+   "verdict_changed": false
+  },
+  {
+   "phase": "D temporal credit",
+   "gate": "causal_retention",
+   "same_episodes": {
+    "value": {
+     "register": 0.4879,
+     "relation:state.copy": 0.0139
+    },
+    "verdict": "PASS"
+   },
+   "full_held_out": {
+    "value": {
+     "register": 0.4418,
+     "relation:state.copy": -0.0321
+    },
+    "verdict": "PASS"
+   },
+   "verdict_changed": false
+  },
+  {
+   "phase": "F independent evolution",
+   "gate": "transition_causal",
+   "same_episodes": {
+    "value": 0.1458,
+    "verdict": "FAIL"
+   },
+   "full_held_out": {
+    "value": 0.1479,
+    "verdict": "FAIL"
+   },
+   "verdict_changed": false
+  },
+  {
+   "phase": "G compositional reasoning",
+   "gate": "causal_harp",
+   "same_episodes": {
+    "value": 0.0625,
+    "verdict": "FAIL"
+   },
+   "full_held_out": {
+    "value": 0.0517,
+    "verdict": "FAIL"
+   },
+   "verdict_changed": false
+  },
+  {
+   "phase": "G compositional reasoning",
+   "gate": "causal_apra",
+   "same_episodes": {
+    "value": 0.0625,
+    "verdict": "FAIL"
+   },
+   "full_held_out": {
+    "value": 0.0517,
+    "verdict": "FAIL"
+   },
+   "verdict_changed": false
+  }
+ ]
+}

@@ -1,0 +1,5388 @@
+{
+ "models": {
+  "selected": {
+   "spec": {
+    "source": [
+     "r13",
+     "economy_selected",
+     "compact_cost_0.05"
+    ],
+    "weights": "compact_cost_0.05-{seed}.pt",
+    "families": [
+     "local",
+     "lookup",
+     "chain",
+     "register",
+     "register_lookup",
+     "delayed",
+     "temporal"
+    ]
+   },
+   "seeds": {
+    "40001": {
+     "intact": {
+      "local": {
+       "local": 0.9969758064516129
+      },
+      "lookup": {
+       "local": 0.9832775919732442,
+       "lookup1": 0.9227467811158798
+      },
+      "chain": {
+       "local": 0.9875,
+       "lookup1": 0.9555555555555556,
+       "lookup2": 0.7857142857142857
+      },
+      "register": {
+       "register": 0.18229166666666666
+      },
+      "register_lookup": {
+       "register_lookup": 0.09375
+      },
+      "delayed": {
+       "delayed": 0.078125
+      },
+      "temporal": {
+       "temporal": 1.0
+      }
+     },
+     "interventions": {
+      "resident": {
+       "local": {
+        "local": 0.998991935483871
+       },
+       "lookup": {
+        "local": 0.9849498327759197,
+        "lookup1": 0.07725321888412018
+       },
+       "chain": {
+        "local": 0.9892857142857143,
+        "lookup1": 0.044444444444444446,
+        "lookup2": 0.047619047619047616
+       },
+       "register": {
+        "register": 0.1875
+       },
+       "register_lookup": {
+        "register_lookup": 0.109375
+       },
+       "delayed": {
+        "delayed": 0.09375
+       },
+       "temporal": {
+        "temporal": 1.0
+       }
+      },
+      "harp": {
+       "local": {
+        "local": 0.998991935483871
+       },
+       "lookup": {
+        "local": 0.9849498327759197,
+        "lookup1": 0.07725321888412018
+       },
+       "chain": {
+        "local": 0.9892857142857143,
+        "lookup1": 0.044444444444444446,
+        "lookup2": 0.047619047619047616
+       },
+       "register": {
+        "register": 0.1875
+       },
+       "register_lookup": {
+        "register_lookup": 0.109375
+       },
+       "delayed": {
+        "delayed": 0.09375
+       },
+       "temporal": {
+        "temporal": 1.0
+       }
+      },
+      "apra": {
+       "local": {
+        "local": 0.9979838709677419
+       },
+       "lookup": {
+        "local": 0.9849498327759197,
+        "lookup1": 0.05150214592274678
+       },
+       "chain": {
+        "local": 0.9892857142857143,
+        "lookup1": 0.037037037037037035,
+        "lookup2": 0.031746031746031744
+       },
+       "register": {
+        "register": 0.1875
+       },
+       "register_lookup": {
+        "register_lookup": 0.09895833333333333
+       },
+       "delayed": {
+        "delayed": 0.09375
+       },
+       "temporal": {
+        "temporal": 1.0
+       }
+      },
+      "register": {
+       "local": {
+        "local": 0.13911290322580644
+       },
+       "lookup": {
+        "local": 0.1454849498327759,
+        "lookup1": 0.9227467811158798
+       },
+       "chain": {
+        "local": 0.15357142857142858,
+        "lookup1": 0.9629629629629629,
+        "lookup2": 0.7857142857142857
+       },
+       "register": {
+        "register": 0.19270833333333334
+       },
+       "register_lookup": {
+        "register_lookup": 0.09895833333333333
+       },
+       "delayed": {
+        "delayed": 0.078125
+       },
+       "temporal": {
+        "temporal": 1.0
+       }
+      },
+      "ersa": {
+       "local": {
+        "local": 0.1028225806451613
+       },
+       "lookup": {
+        "local": 0.08862876254180602,
+        "lookup1": 0.012875536480686695
+       },
+       "chain": {
+        "local": 0.08392857142857142,
+        "lookup1": 0.05925925925925926,
+        "lookup2": 0.031746031746031744
+       },
+       "register": {
+        "register": 0.015625
+       },
+       "register_lookup": {
+        "register_lookup": 0.078125
+       },
+       "delayed": {
+        "delayed": 0.0625
+       },
+       "temporal": {
+        "temporal": 0.087890625
+       }
+      },
+      "ersa_recurrence": {
+       "local": {
+        "local": 1.0
+       },
+       "lookup": {
+        "local": 1.0,
+        "lookup1": 1.0
+       },
+       "chain": {
+        "local": 1.0,
+        "lookup1": 1.0,
+        "lookup2": 0.8492063492063492
+       },
+       "register": {
+        "register": 0.09375
+       },
+       "register_lookup": {
+        "register_lookup": 0.09375
+       },
+       "delayed": {
+        "delayed": 0.09375
+       },
+       "temporal": {
+        "temporal": 1.0
+       }
+      },
+      "relation:orient.query": {
+       "local": {
+        "local": 0.9969758064516129
+       },
+       "lookup": {
+        "local": 0.9832775919732442,
+        "lookup1": 0.11158798283261803
+       },
+       "chain": {
+        "local": 0.9875,
+        "lookup1": 0.23703703703703705,
+        "lookup2": 0.19047619047619047
+       },
+       "register": {
+        "register": 0.1875
+       },
+       "register_lookup": {
+        "register_lookup": 0.13020833333333334
+       },
+       "delayed": {
+        "delayed": 0.1015625
+       },
+       "temporal": {
+        "temporal": 0.9990234375
+       }
+      },
+      "relation:decide.query": {
+       "local": {
+        "local": 0.9969758064516129
+       },
+       "lookup": {
+        "local": 0.9832775919732442,
+        "lookup1": 0.9227467811158798
+       },
+       "chain": {
+        "local": 0.9857142857142858,
+        "lookup1": 0.9555555555555556,
+        "lookup2": 0.1111111111111111
+       },
+       "register": {
+        "register": 0.18229166666666666
+       },
+       "register_lookup": {
+        "register_lookup": 0.09375
+       },
+       "delayed": {
+        "delayed": 0.078125
+       },
+       "temporal": {
+        "temporal": 1.0
+       }
+      },
+      "relation:state.recall": {
+       "local": {
+        "local": 0.3245967741935484
+       },
+       "lookup": {
+        "local": 0.30267558528428096,
+        "lookup1": 0.9227467811158798
+       },
+       "chain": {
+        "local": 0.26964285714285713,
+        "lookup1": 0.9629629629629629,
+        "lookup2": 0.7857142857142857
+       },
+       "register": {
+        "register": 0.18229166666666666
+       },
+       "register_lookup": {
+        "register_lookup": 0.109375
+       },
+       "delayed": {
+        "delayed": 0.0703125
+       },
+       "temporal": {
+        "temporal": 1.0
+       }
+      }
+     }
+    },
+    "7": {
+     "intact": {
+      "local": {
+       "local": 0.9868951612903226
+      },
+      "lookup": {
+       "local": 0.9586330935251799,
+       "lookup1": 0.8604651162790697
+      },
+      "chain": {
+       "local": 0.966789667896679,
+       "lookup1": 0.888,
+       "lookup2": 0.6762589928057554
+      },
+      "register": {
+       "register": 0.14583333333333334
+      },
+      "register_lookup": {
+       "register_lookup": 0.140625
+      },
+      "delayed": {
+       "delayed": 0.0546875
+      },
+      "temporal": {
+       "temporal": 0.99609375
+      }
+     },
+     "interventions": {
+      "resident": {
+       "local": {
+        "local": 0.9889112903225806
+       },
+       "lookup": {
+        "local": 0.9694244604316546,
+        "lookup1": 0.06976744186046512
+       },
+       "chain": {
+        "local": 0.9760147601476015,
+        "lookup1": 0.056,
+        "lookup2": 0.050359712230215826
+       },
+       "register": {
+        "register": 0.14583333333333334
+       },
+       "register_lookup": {
+        "register_lookup": 0.11979166666666667
+       },
+       "delayed": {
+        "delayed": 0.0625
+       },
+       "temporal": {
+        "temporal": 0.998046875
+       }
+      },
+      "harp": {
+       "local": {
+        "local": 0.9889112903225806
+       },
+       "lookup": {
+        "local": 0.9694244604316546,
+        "lookup1": 0.06976744186046512
+       },
+       "chain": {
+        "local": 0.9760147601476015,
+        "lookup1": 0.056,
+        "lookup2": 0.050359712230215826
+       },
+       "register": {
+        "register": 0.14583333333333334
+       },
+       "register_lookup": {
+        "register_lookup": 0.11979166666666667
+       },
+       "delayed": {
+        "delayed": 0.0625
+       },
+       "temporal": {
+        "temporal": 0.998046875
+       }
+      },
+      "apra": {
+       "local": {
+        "local": 0.9879032258064516
+       },
+       "lookup": {
+        "local": 0.9658273381294964,
+        "lookup1": 0.09689922480620156
+       },
+       "chain": {
+        "local": 0.9704797047970479,
+        "lookup1": 0.056,
+        "lookup2": 0.07913669064748201
+       },
+       "register": {
+        "register": 0.13541666666666666
+       },
+       "register_lookup": {
+        "register_lookup": 0.10416666666666667
+       },
+       "delayed": {
+        "delayed": 0.0625
+       },
+       "temporal": {
+        "temporal": 0.9970703125
+       }
+      },
+      "register": {
+       "local": {
+        "local": 0.16330645161290322
+       },
+       "lookup": {
+        "local": 0.1672661870503597,
+        "lookup1": 0.8604651162790697
+       },
+       "chain": {
+        "local": 0.16420664206642066,
+        "lookup1": 0.888,
+        "lookup2": 0.6690647482014388
+       },
+       "register": {
+        "register": 0.140625
+       },
+       "register_lookup": {
+        "register_lookup": 0.11458333333333333
+       },
+       "delayed": {
+        "delayed": 0.0546875
+       },
+       "temporal": {
+        "temporal": 0.9921875
+       }
+      },
+      "ersa": {
+       "local": {
+        "local": 0.11794354838709678
+       },
+       "lookup": {
+        "local": 0.08273381294964029,
+        "lookup1": 0.011627906976744186
+       },
+       "chain": {
+        "local": 0.08118081180811808,
+        "lookup1": 0.024,
+        "lookup2": 0.03597122302158273
+       },
+       "register": {
+        "register": 0.03125
+       },
+       "register_lookup": {
+        "register_lookup": 0.078125
+       },
+       "delayed": {
+        "delayed": 0.046875
+       },
+       "temporal": {
+        "temporal": 0.1201171875
+       }
+      },
+      "ersa_recurrence": {
+       "local": {
+        "local": 0.9858870967741935
+       },
+       "lookup": {
+        "local": 0.9946043165467626,
+        "lookup1": 0.9922480620155039
+       },
+       "chain": {
+        "local": 0.9833948339483395,
+        "lookup1": 1.0,
+        "lookup2": 0.7697841726618705
+       },
+       "register": {
+        "register": 0.057291666666666664
+       },
+       "register_lookup": {
+        "register_lookup": 0.09895833333333333
+       },
+       "delayed": {
+        "delayed": 0.0625
+       },
+       "temporal": {
+        "temporal": 1.0
+       }
+      },
+      "relation:orient.query": {
+       "local": {
+        "local": 0.9868951612903226
+       },
+       "lookup": {
+        "local": 0.960431654676259,
+        "lookup1": 0.13565891472868216
+       },
+       "chain": {
+        "local": 0.9649446494464945,
+        "lookup1": 0.192,
+        "lookup2": 0.1223021582733813
+       },
+       "register": {
+        "register": 0.15104166666666666
+       },
+       "register_lookup": {
+        "register_lookup": 0.078125
+       },
+       "delayed": {
+        "delayed": 0.078125
+       },
+       "temporal": {
+        "temporal": 0.9951171875
+       }
+      },
+      "relation:decide.query": {
+       "local": {
+        "local": 0.9868951612903226
+       },
+       "lookup": {
+        "local": 0.9586330935251799,
+        "lookup1": 0.8217054263565892
+       },
+       "chain": {
+        "local": 0.966789667896679,
+        "lookup1": 0.832,
+        "lookup2": 0.11510791366906475
+       },
+       "register": {
+        "register": 0.14583333333333334
+       },
+       "register_lookup": {
+        "register_lookup": 0.140625
+       },
+       "delayed": {
+        "delayed": 0.0546875
+       },
+       "temporal": {
+        "temporal": 0.99609375
+       }
+      },
+      "relation:state.recall": {
+       "local": {
+        "local": 0.5120967741935484
+       },
+       "lookup": {
+        "local": 0.44964028776978415,
+        "lookup1": 0.8604651162790697
+       },
+       "chain": {
+        "local": 0.43357933579335795,
+        "lookup1": 0.888,
+        "lookup2": 0.6690647482014388
+       },
+       "register": {
+        "register": 0.13541666666666666
+       },
+       "register_lookup": {
+        "register_lookup": 0.125
+       },
+       "delayed": {
+        "delayed": 0.0546875
+       },
+       "temporal": {
+        "temporal": 0.9931640625
+       }
+      }
+     }
+    },
+    "123": {
+     "intact": {
+      "local": {
+       "local": 0.9889112903225806
+      },
+      "lookup": {
+       "local": 0.9781021897810219,
+       "lookup1": 0.8996138996138996
+      },
+      "chain": {
+       "local": 0.9721739130434782,
+       "lookup1": 0.9076923076923077,
+       "lookup2": 0.9035087719298246
+      },
+      "register": {
+       "register": 0.203125
+      },
+      "register_lookup": {
+       "register_lookup": 0.026041666666666668
+      },
+      "delayed": {
+       "delayed": 0.09375
+      },
+      "temporal": {
+       "temporal": 0.998046875
+      }
+     },
+     "interventions": {
+      "resident": {
+       "local": {
+        "local": 0.9939516129032258
+       },
+       "lookup": {
+        "local": 0.9908759124087592,
+        "lookup1": 0.08108108108108109
+       },
+       "chain": {
+        "local": 0.991304347826087,
+        "lookup1": 0.06923076923076923,
+        "lookup2": 0.017543859649122806
+       },
+       "register": {
+        "register": 0.20833333333333334
+       },
+       "register_lookup": {
+        "register_lookup": 0.005208333333333333
+       },
+       "delayed": {
+        "delayed": 0.0234375
+       },
+       "temporal": {
+        "temporal": 0.998046875
+       }
+      },
+      "harp": {
+       "local": {
+        "local": 0.9939516129032258
+       },
+       "lookup": {
+        "local": 0.9908759124087592,
+        "lookup1": 0.08108108108108109
+       },
+       "chain": {
+        "local": 0.991304347826087,
+        "lookup1": 0.06923076923076923,
+        "lookup2": 0.017543859649122806
+       },
+       "register": {
+        "register": 0.20833333333333334
+       },
+       "register_lookup": {
+        "register_lookup": 0.005208333333333333
+       },
+       "delayed": {
+        "delayed": 0.0234375
+       },
+       "temporal": {
+        "temporal": 0.998046875
+       }
+      },
+      "apra": {
+       "local": {
+        "local": 0.9868951612903226
+       },
+       "lookup": {
+        "local": 0.9799270072992701,
+        "lookup1": 0.05405405405405406
+       },
+       "chain": {
+        "local": 0.9773913043478261,
+        "lookup1": 0.09230769230769231,
+        "lookup2": 0.03508771929824561
+       },
+       "register": {
+        "register": 0.234375
+       },
+       "register_lookup": {
+        "register_lookup": 0.005208333333333333
+       },
+       "delayed": {
+        "delayed": 0.0703125
+       },
+       "temporal": {
+        "temporal": 0.9970703125
+       }
+      },
+      "register": {
+       "local": {
+        "local": 0.08770161290322581
+       },
+       "lookup": {
+        "local": 0.13686131386861314,
+        "lookup1": 0.9034749034749034
+       },
+       "chain": {
+        "local": 0.11304347826086956,
+        "lookup1": 0.9076923076923077,
+        "lookup2": 0.9035087719298246
+       },
+       "register": {
+        "register": 0.22395833333333334
+       },
+       "register_lookup": {
+        "register_lookup": 0.052083333333333336
+       },
+       "delayed": {
+        "delayed": 0.09375
+       },
+       "temporal": {
+        "temporal": 0.9970703125
+       }
+      },
+      "ersa": {
+       "local": {
+        "local": 0.09879032258064516
+       },
+       "lookup": {
+        "local": 0.051094890510948905,
+        "lookup1": 0.03474903474903475
+       },
+       "chain": {
+        "local": 0.09217391304347826,
+        "lookup1": 0.046153846153846156,
+        "lookup2": 0.03508771929824561
+       },
+       "register": {
+        "register": 0.06770833333333333
+       },
+       "register_lookup": {
+        "register_lookup": 0.03125
+       },
+       "delayed": {
+        "delayed": 0.0078125
+       },
+       "temporal": {
+        "temporal": 0.099609375
+       }
+      },
+      "ersa_recurrence": {
+       "local": {
+        "local": 1.0
+       },
+       "lookup": {
+        "local": 1.0,
+        "lookup1": 0.9498069498069498
+       },
+       "chain": {
+        "local": 1.0,
+        "lookup1": 0.9615384615384616,
+        "lookup2": 0.9736842105263158
+       },
+       "register": {
+        "register": 0.07291666666666667
+       },
+       "register_lookup": {
+        "register_lookup": 0.020833333333333332
+       },
+       "delayed": {
+        "delayed": 0.09375
+       },
+       "temporal": {
+        "temporal": 1.0
+       }
+      },
+      "relation:orient.query": {
+       "local": {
+        "local": 0.9828629032258065
+       },
+       "lookup": {
+        "local": 0.9744525547445255,
+        "lookup1": 0.10038610038610038
+       },
+       "chain": {
+        "local": 0.9773913043478261,
+        "lookup1": 0.2230769230769231,
+        "lookup2": 0.2894736842105263
+       },
+       "register": {
+        "register": 0.19791666666666666
+       },
+       "register_lookup": {
+        "register_lookup": 0.036458333333333336
+       },
+       "delayed": {
+        "delayed": 0.046875
+       },
+       "temporal": {
+        "temporal": 0.99609375
+       }
+      },
+      "relation:decide.query": {
+       "local": {
+        "local": 0.9889112903225806
+       },
+       "lookup": {
+        "local": 0.9781021897810219,
+        "lookup1": 0.888030888030888
+       },
+       "chain": {
+        "local": 0.9756521739130435,
+        "lookup1": 0.9076923076923077,
+        "lookup2": 0.16666666666666666
+       },
+       "register": {
+        "register": 0.203125
+       },
+       "register_lookup": {
+        "register_lookup": 0.020833333333333332
+       },
+       "delayed": {
+        "delayed": 0.09375
+       },
+       "temporal": {
+        "temporal": 0.998046875
+       }
+      },
+      "relation:state.recall": {
+       "local": {
+        "local": 0.21169354838709678
+       },
+       "lookup": {
+        "local": 0.25,
+        "lookup1": 0.9034749034749034
+       },
+       "chain": {
+        "local": 0.23130434782608697,
+        "lookup1": 0.9076923076923077,
+        "lookup2": 0.9035087719298246
+       },
+       "register": {
+        "register": 0.21354166666666666
+       },
+       "register_lookup": {
+        "register_lookup": 0.036458333333333336
+       },
+       "delayed": {
+        "delayed": 0.09375
+       },
+       "temporal": {
+        "temporal": 0.998046875
+       }
+      }
+     }
+    }
+   }
+  },
+  "composition": {
+   "spec": {
+    "source": [
+     "r13",
+     "composition",
+     "compose_learned"
+    ],
+    "weights": "compose_learned-{seed}.pt",
+    "families": [
+     "recall_lookup",
+     "update",
+     "operand_lookup",
+     "local",
+     "register"
+    ]
+   },
+   "seeds": {
+    "40001": {
+     "intact": {
+      "recall_lookup": {
+       "recall_lookup": 0.84375
+      },
+      "update": {
+       "update": 0.9609375
+      },
+      "operand_lookup": {
+       "operand1": 0.8877551020408163,
+       "operand2": 0.04838709677419355
+      },
+      "local": {
+       "local": 0.9949596774193549
+      },
+      "register": {
+       "register": 0.90625
+      }
+     },
+     "interventions": {
+      "resident": {
+       "recall_lookup": {
+        "recall_lookup": 0.0625
+       },
+       "update": {
+        "update": 0.03125
+       },
+       "operand_lookup": {
+        "operand1": 0.10204081632653061,
+        "operand2": 0.016129032258064516
+       },
+       "local": {
+        "local": 0.9949596774193549
+       },
+       "register": {
+        "register": 0.90625
+       }
+      },
+      "harp": {
+       "recall_lookup": {
+        "recall_lookup": 0.84375
+       },
+       "update": {
+        "update": 0.9609375
+       },
+       "operand_lookup": {
+        "operand1": 0.8877551020408163,
+        "operand2": 0.03225806451612903
+       },
+       "local": {
+        "local": 0.9949596774193549
+       },
+       "register": {
+        "register": 0.90625
+       }
+      },
+      "apra": {
+       "recall_lookup": {
+        "recall_lookup": 0.84375
+       },
+       "update": {
+        "update": 0.9609375
+       },
+       "operand_lookup": {
+        "operand1": 0.8877551020408163,
+        "operand2": 0.03225806451612903
+       },
+       "local": {
+        "local": 0.9949596774193549
+       },
+       "register": {
+        "register": 0.90625
+       }
+      },
+      "register": {
+       "recall_lookup": {
+        "recall_lookup": 0.140625
+       },
+       "update": {
+        "update": 0.0234375
+       },
+       "operand_lookup": {
+        "operand1": 0.10204081632653061,
+        "operand2": 0.016129032258064516
+       },
+       "local": {
+        "local": 0.9717741935483871
+       },
+       "register": {
+        "register": 0.06770833333333333
+       }
+      },
+      "ersa": {
+       "recall_lookup": {
+        "recall_lookup": 0.6171875
+       },
+       "update": {
+        "update": 0.40625
+       },
+       "operand_lookup": {
+        "operand1": 0.40816326530612246,
+        "operand2": 0.03225806451612903
+       },
+       "local": {
+        "local": 0.1028225806451613
+       },
+       "register": {
+        "register": 0.5208333333333334
+       }
+      },
+      "ersa_recurrence": {
+       "recall_lookup": {
+        "recall_lookup": 0.9375
+       },
+       "update": {
+        "update": 0.890625
+       },
+       "operand_lookup": {
+        "operand1": 0.2653061224489796,
+        "operand2": 0.016129032258064516
+       },
+       "local": {
+        "local": 0.1219758064516129
+       },
+       "register": {
+        "register": 0.9010416666666666
+       }
+      },
+      "relation:orient.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.84375
+       },
+       "update": {
+        "update": 0.9609375
+       },
+       "operand_lookup": {
+        "operand1": 0.8877551020408163,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.9949596774193549
+       },
+       "register": {
+        "register": 0.90625
+       }
+      },
+      "relation:decide.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.84375
+       },
+       "update": {
+        "update": 0.9609375
+       },
+       "operand_lookup": {
+        "operand1": 0.8877551020408163,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.9949596774193549
+       },
+       "register": {
+        "register": 0.90625
+       }
+      },
+      "relation:state.recall": {
+       "recall_lookup": {
+        "recall_lookup": 0.84375
+       },
+       "update": {
+        "update": 0.9609375
+       },
+       "operand_lookup": {
+        "operand1": 0.8877551020408163,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.9868951612903226
+       },
+       "register": {
+        "register": 0.90625
+       }
+      },
+      "relation:orient.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.09375
+       },
+       "update": {
+        "update": 0.0625
+       },
+       "operand_lookup": {
+        "operand1": 0.14285714285714285,
+        "operand2": 0.12903225806451613
+       },
+       "local": {
+        "local": 0.9949596774193549
+       },
+       "register": {
+        "register": 0.2708333333333333
+       }
+      },
+      "relation:decide.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.84375
+       },
+       "update": {
+        "update": 0.9609375
+       },
+       "operand_lookup": {
+        "operand1": 0.8877551020408163,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.9949596774193549
+       },
+       "register": {
+        "register": 0.90625
+       }
+      },
+      "relation:observe.retain": {
+       "recall_lookup": {
+        "recall_lookup": 0.0625
+       },
+       "update": {
+        "update": 0.03125
+       },
+       "operand_lookup": {
+        "operand1": 0.30612244897959184,
+        "operand2": 0.03225806451612903
+       },
+       "local": {
+        "local": 0.9949596774193549
+       },
+       "register": {
+        "register": 0.90625
+       }
+      },
+      "relation:state.operand": {
+       "recall_lookup": {
+        "recall_lookup": 0.84375
+       },
+       "update": {
+        "update": 0.9609375
+       },
+       "operand_lookup": {
+        "operand1": 0.8877551020408163,
+        "operand2": 0.016129032258064516
+       },
+       "local": {
+        "local": 0.9949596774193549
+       },
+       "register": {
+        "register": 0.90625
+       }
+      },
+      "relation:state.copy": {
+       "recall_lookup": {
+        "recall_lookup": 0.2734375
+       },
+       "update": {
+        "update": 0.0703125
+       },
+       "operand_lookup": {
+        "operand1": 0.22448979591836735,
+        "operand2": 0.0967741935483871
+       },
+       "local": {
+        "local": 0.9949596774193549
+       },
+       "register": {
+        "register": 0.09375
+       }
+      },
+      "relation:orient.stimulate": {
+       "recall_lookup": {
+        "recall_lookup": 0.1328125
+       },
+       "update": {
+        "update": 0.2109375
+       },
+       "operand_lookup": {
+        "operand1": 0.2653061224489796,
+        "operand2": 0.03225806451612903
+       },
+       "local": {
+        "local": 0.17036290322580644
+       },
+       "register": {
+        "register": 0.8645833333333334
+       }
+      }
+     }
+    },
+    "7": {
+     "intact": {
+      "recall_lookup": {
+       "recall_lookup": 0.7578125
+      },
+      "update": {
+       "update": 0.46875
+      },
+      "operand_lookup": {
+       "operand1": 0.12790697674418605,
+       "operand2": 0.1111111111111111
+      },
+      "local": {
+       "local": 1.0
+      },
+      "register": {
+       "register": 1.0
+      }
+     },
+     "interventions": {
+      "resident": {
+       "recall_lookup": {
+        "recall_lookup": 0.015625
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.12790697674418605,
+        "operand2": 0.1111111111111111
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 1.0
+       }
+      },
+      "harp": {
+       "recall_lookup": {
+        "recall_lookup": 0.7578125
+       },
+       "update": {
+        "update": 0.46875
+       },
+       "operand_lookup": {
+        "operand1": 0.12790697674418605,
+        "operand2": 0.1111111111111111
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 1.0
+       }
+      },
+      "apra": {
+       "recall_lookup": {
+        "recall_lookup": 0.7578125
+       },
+       "update": {
+        "update": 0.46875
+       },
+       "operand_lookup": {
+        "operand1": 0.12790697674418605,
+        "operand2": 0.1111111111111111
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 1.0
+       }
+      },
+      "register": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.046511627906976744,
+        "operand2": 0.041666666666666664
+       },
+       "local": {
+        "local": 0.7520161290322581
+       },
+       "register": {
+        "register": 0.026041666666666668
+       }
+      },
+      "ersa": {
+       "recall_lookup": {
+        "recall_lookup": 0.5390625
+       },
+       "update": {
+        "update": 0.3828125
+       },
+       "operand_lookup": {
+        "operand1": 0.05813953488372093,
+        "operand2": 0.08333333333333333
+       },
+       "local": {
+        "local": 0.11895161290322581
+       },
+       "register": {
+        "register": 0.96875
+       }
+      },
+      "ersa_recurrence": {
+       "recall_lookup": {
+        "recall_lookup": 0.09375
+       },
+       "update": {
+        "update": 0.1484375
+       },
+       "operand_lookup": {
+        "operand1": 0.06976744186046512,
+        "operand2": 0.0
+       },
+       "local": {
+        "local": 0.0907258064516129
+       },
+       "register": {
+        "register": 0.546875
+       }
+      },
+      "relation:orient.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.7578125
+       },
+       "update": {
+        "update": 0.46875
+       },
+       "operand_lookup": {
+        "operand1": 0.12790697674418605,
+        "operand2": 0.1111111111111111
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 1.0
+       }
+      },
+      "relation:decide.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.7578125
+       },
+       "update": {
+        "update": 0.46875
+       },
+       "operand_lookup": {
+        "operand1": 0.12790697674418605,
+        "operand2": 0.1111111111111111
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 1.0
+       }
+      },
+      "relation:state.recall": {
+       "recall_lookup": {
+        "recall_lookup": 0.75
+       },
+       "update": {
+        "update": 0.46875
+       },
+       "operand_lookup": {
+        "operand1": 0.10465116279069768,
+        "operand2": 0.1111111111111111
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 1.0
+       }
+      },
+      "relation:orient.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.1015625
+       },
+       "update": {
+        "update": 0.046875
+       },
+       "operand_lookup": {
+        "operand1": 0.12790697674418605,
+        "operand2": 0.1111111111111111
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 1.0
+       }
+      },
+      "relation:decide.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.7578125
+       },
+       "update": {
+        "update": 0.46875
+       },
+       "operand_lookup": {
+        "operand1": 0.12790697674418605,
+        "operand2": 0.1111111111111111
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 1.0
+       }
+      },
+      "relation:observe.retain": {
+       "recall_lookup": {
+        "recall_lookup": 0.015625
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.12790697674418605,
+        "operand2": 0.1111111111111111
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 1.0
+       }
+      },
+      "relation:state.operand": {
+       "recall_lookup": {
+        "recall_lookup": 0.765625
+       },
+       "update": {
+        "update": 0.4765625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.08333333333333333
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 1.0
+       }
+      },
+      "relation:state.copy": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0234375
+       },
+       "operand_lookup": {
+        "operand1": 0.12790697674418605,
+        "operand2": 0.1111111111111111
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 0.0625
+       }
+      },
+      "relation:orient.stimulate": {
+       "recall_lookup": {
+        "recall_lookup": 0.0703125
+       },
+       "update": {
+        "update": 0.0859375
+       },
+       "operand_lookup": {
+        "operand1": 0.12790697674418605,
+        "operand2": 0.05555555555555555
+       },
+       "local": {
+        "local": 0.1310483870967742
+       },
+       "register": {
+        "register": 0.5989583333333334
+       }
+      }
+     }
+    },
+    "123": {
+     "intact": {
+      "recall_lookup": {
+       "recall_lookup": 0.6015625
+      },
+      "update": {
+       "update": 0.7109375
+      },
+      "operand_lookup": {
+       "operand1": 0.9583333333333334,
+       "operand2": 0.8253968253968254
+      },
+      "local": {
+       "local": 1.0
+      },
+      "register": {
+       "register": 0.7864583333333334
+      }
+     },
+     "interventions": {
+      "resident": {
+       "recall_lookup": {
+        "recall_lookup": 0.0703125
+       },
+       "update": {
+        "update": 0.078125
+       },
+       "operand_lookup": {
+        "operand1": 0.09375,
+        "operand2": 0.0
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 0.7864583333333334
+       }
+      },
+      "harp": {
+       "recall_lookup": {
+        "recall_lookup": 0.6015625
+       },
+       "update": {
+        "update": 0.7109375
+       },
+       "operand_lookup": {
+        "operand1": 0.9583333333333334,
+        "operand2": 0.12698412698412698
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 0.7864583333333334
+       }
+      },
+      "apra": {
+       "recall_lookup": {
+        "recall_lookup": 0.6015625
+       },
+       "update": {
+        "update": 0.7109375
+       },
+       "operand_lookup": {
+        "operand1": 0.96875,
+        "operand2": 0.07936507936507936
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 0.7864583333333334
+       }
+      },
+      "register": {
+       "recall_lookup": {
+        "recall_lookup": 0.0703125
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.11458333333333333,
+        "operand2": 0.0
+       },
+       "local": {
+        "local": 0.9526209677419355
+       },
+       "register": {
+        "register": 0.010416666666666666
+       }
+      },
+      "ersa": {
+       "recall_lookup": {
+        "recall_lookup": 0.640625
+       },
+       "update": {
+        "update": 0.5
+       },
+       "operand_lookup": {
+        "operand1": 0.8125,
+        "operand2": 0.4126984126984127
+       },
+       "local": {
+        "local": 0.09778225806451613
+       },
+       "register": {
+        "register": 0.7708333333333334
+       }
+      },
+      "ersa_recurrence": {
+       "recall_lookup": {
+        "recall_lookup": 0.90625
+       },
+       "update": {
+        "update": 0.9296875
+       },
+       "operand_lookup": {
+        "operand1": 0.4375,
+        "operand2": 0.23809523809523808
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.7239583333333334
+       }
+      },
+      "relation:orient.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.6015625
+       },
+       "update": {
+        "update": 0.7109375
+       },
+       "operand_lookup": {
+        "operand1": 0.9583333333333334,
+        "operand2": 0.8253968253968254
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 0.7864583333333334
+       }
+      },
+      "relation:decide.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.6015625
+       },
+       "update": {
+        "update": 0.7109375
+       },
+       "operand_lookup": {
+        "operand1": 0.9583333333333334,
+        "operand2": 0.8253968253968254
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 0.7864583333333334
+       }
+      },
+      "relation:state.recall": {
+       "recall_lookup": {
+        "recall_lookup": 0.609375
+       },
+       "update": {
+        "update": 0.7109375
+       },
+       "operand_lookup": {
+        "operand1": 0.9583333333333334,
+        "operand2": 0.8253968253968254
+       },
+       "local": {
+        "local": 0.9838709677419355
+       },
+       "register": {
+        "register": 0.765625
+       }
+      },
+      "relation:orient.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.1640625
+       },
+       "update": {
+        "update": 0.1484375
+       },
+       "operand_lookup": {
+        "operand1": 0.125,
+        "operand2": 0.12698412698412698
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 0.296875
+       }
+      },
+      "relation:decide.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.6015625
+       },
+       "update": {
+        "update": 0.7109375
+       },
+       "operand_lookup": {
+        "operand1": 0.9583333333333334,
+        "operand2": 0.7619047619047619
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 0.7864583333333334
+       }
+      },
+      "relation:observe.retain": {
+       "recall_lookup": {
+        "recall_lookup": 0.0703125
+       },
+       "update": {
+        "update": 0.078125
+       },
+       "operand_lookup": {
+        "operand1": 0.10416666666666667,
+        "operand2": 0.0
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 0.7864583333333334
+       }
+      },
+      "relation:state.operand": {
+       "recall_lookup": {
+        "recall_lookup": 0.59375
+       },
+       "update": {
+        "update": 0.6953125
+       },
+       "operand_lookup": {
+        "operand1": 0.9583333333333334,
+        "operand2": 0.6825396825396826
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 0.78125
+       }
+      },
+      "relation:state.copy": {
+       "recall_lookup": {
+        "recall_lookup": 0.2734375
+       },
+       "update": {
+        "update": 0.34375
+       },
+       "operand_lookup": {
+        "operand1": 0.14583333333333334,
+        "operand2": 0.9523809523809523
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 0.09895833333333333
+       }
+      },
+      "relation:orient.stimulate": {
+       "recall_lookup": {
+        "recall_lookup": 0.5390625
+       },
+       "update": {
+        "update": 0.5625
+       },
+       "operand_lookup": {
+        "operand1": 0.4375,
+        "operand2": 0.1111111111111111
+       },
+       "local": {
+        "local": 0.10887096774193548
+       },
+       "register": {
+        "register": 0.6927083333333334
+       }
+      }
+     }
+    }
+   }
+  },
+  "composition_retrained_no_access": {
+   "spec": {
+    "source": [
+     "r13",
+     "composition",
+     "compose_learned"
+    ],
+    "weights": "compose_no_resident_evidence-{seed}.pt",
+    "families": [
+     "recall_lookup",
+     "update",
+     "operand_lookup",
+     "local",
+     "register"
+    ],
+    "always": [
+     "resident"
+    ]
+   },
+   "seeds": {
+    "40001": {
+     "intact": {
+      "recall_lookup": {
+       "recall_lookup": 0.0234375
+      },
+      "update": {
+       "update": 0.0390625
+      },
+      "operand_lookup": {
+       "operand1": 0.02040816326530612,
+       "operand2": 0.04838709677419355
+      },
+      "local": {
+       "local": 0.10181451612903226
+      },
+      "register": {
+       "register": 0.057291666666666664
+      }
+     },
+     "interventions": {
+      "resident": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "harp": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "apra": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "register": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.03125
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.055443548387096774
+       },
+       "register": {
+        "register": 0.026041666666666668
+       }
+      },
+      "ersa": {
+       "recall_lookup": {
+        "recall_lookup": 0.0546875
+       },
+       "update": {
+        "update": 0.0078125
+       },
+       "operand_lookup": {
+        "operand1": 0.04081632653061224,
+        "operand2": 0.03225806451612903
+       },
+       "local": {
+        "local": 0.0655241935483871
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "ersa_recurrence": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.09183673469387756,
+        "operand2": 0.016129032258064516
+       },
+       "local": {
+        "local": 0.22983870967741934
+       },
+       "register": {
+        "register": 0.08854166666666667
+       }
+      },
+      "relation:orient.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "relation:decide.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "relation:state.recall": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.046875
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.08064516129032258
+       },
+       "register": {
+        "register": 0.0625
+       }
+      },
+      "relation:orient.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "relation:decide.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "relation:observe.retain": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      },
+      "relation:state.operand": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.03125
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.06451612903225806
+       },
+       "local": {
+        "local": 0.09778225806451613
+       },
+       "register": {
+        "register": 0.052083333333333336
+       }
+      },
+      "relation:state.copy": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10080645161290322
+       },
+       "register": {
+        "register": 0.03125
+       }
+      },
+      "relation:orient.stimulate": {
+       "recall_lookup": {
+        "recall_lookup": 0.0234375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.02040816326530612,
+        "operand2": 0.04838709677419355
+       },
+       "local": {
+        "local": 0.10181451612903226
+       },
+       "register": {
+        "register": 0.057291666666666664
+       }
+      }
+     }
+    },
+    "7": {
+     "intact": {
+      "recall_lookup": {
+       "recall_lookup": 0.0390625
+      },
+      "update": {
+       "update": 0.015625
+      },
+      "operand_lookup": {
+       "operand1": 0.08139534883720931,
+       "operand2": 0.125
+      },
+      "local": {
+       "local": 0.13004032258064516
+      },
+      "register": {
+       "register": 0.18229166666666666
+      }
+     },
+     "interventions": {
+      "resident": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "harp": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "apra": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "register": {
+       "recall_lookup": {
+        "recall_lookup": 0.046875
+       },
+       "update": {
+        "update": 0.0078125
+       },
+       "operand_lookup": {
+        "operand1": 0.03488372093023256,
+        "operand2": 0.1527777777777778
+       },
+       "local": {
+        "local": 0.05241935483870968
+       },
+       "register": {
+        "register": 0.026041666666666668
+       }
+      },
+      "ersa": {
+       "recall_lookup": {
+        "recall_lookup": 0.0546875
+       },
+       "update": {
+        "update": 0.0234375
+       },
+       "operand_lookup": {
+        "operand1": 0.03488372093023256,
+        "operand2": 0.08333333333333333
+       },
+       "local": {
+        "local": 0.06149193548387097
+       },
+       "register": {
+        "register": 0.125
+       }
+      },
+      "ersa_recurrence": {
+       "recall_lookup": {
+        "recall_lookup": 0.15625
+       },
+       "update": {
+        "update": 0.03125
+       },
+       "operand_lookup": {
+        "operand1": 0.10465116279069768,
+        "operand2": 0.1111111111111111
+       },
+       "local": {
+        "local": 1.0
+       },
+       "register": {
+        "register": 0.6875
+       }
+      },
+      "relation:orient.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "relation:decide.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "relation:state.recall": {
+       "recall_lookup": {
+        "recall_lookup": 0.046875
+       },
+       "update": {
+        "update": 0.0078125
+       },
+       "operand_lookup": {
+        "operand1": 0.05813953488372093,
+        "operand2": 0.1388888888888889
+       },
+       "local": {
+        "local": 0.06754032258064516
+       },
+       "register": {
+        "register": 0.16145833333333334
+       }
+      },
+      "relation:orient.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "relation:decide.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "relation:observe.retain": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "relation:state.operand": {
+       "recall_lookup": {
+        "recall_lookup": 0.046875
+       },
+       "update": {
+        "update": 0.0078125
+       },
+       "operand_lookup": {
+        "operand1": 0.03488372093023256,
+        "operand2": 0.1388888888888889
+       },
+       "local": {
+        "local": 0.1310483870967742
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      },
+      "relation:state.copy": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.020833333333333332
+       }
+      },
+      "relation:orient.stimulate": {
+       "recall_lookup": {
+        "recall_lookup": 0.0390625
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.08139534883720931,
+        "operand2": 0.125
+       },
+       "local": {
+        "local": 0.13004032258064516
+       },
+       "register": {
+        "register": 0.18229166666666666
+       }
+      }
+     }
+    },
+    "123": {
+     "intact": {
+      "recall_lookup": {
+       "recall_lookup": 0.03125
+      },
+      "update": {
+       "update": 0.0
+      },
+      "operand_lookup": {
+       "operand1": 0.03125,
+       "operand2": 0.06349206349206349
+      },
+      "local": {
+       "local": 0.03528225806451613
+      },
+      "register": {
+       "register": 0.5052083333333334
+      }
+     },
+     "interventions": {
+      "resident": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "harp": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "apra": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "register": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.020833333333333332,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03225806451612903
+       },
+       "register": {
+        "register": 0.020833333333333332
+       }
+      },
+      "ersa": {
+       "recall_lookup": {
+        "recall_lookup": 0.015625
+       },
+       "update": {
+        "update": 0.0078125
+       },
+       "operand_lookup": {
+        "operand1": 0.020833333333333332,
+        "operand2": 0.047619047619047616
+       },
+       "local": {
+        "local": 0.04435483870967742
+       },
+       "register": {
+        "register": 0.234375
+       }
+      },
+      "ersa_recurrence": {
+       "recall_lookup": {
+        "recall_lookup": 0.09375
+       },
+       "update": {
+        "update": 0.0390625
+       },
+       "operand_lookup": {
+        "operand1": 0.052083333333333336,
+        "operand2": 0.07936507936507936
+       },
+       "local": {
+        "local": 0.08064516129032258
+       },
+       "register": {
+        "register": 0.9375
+       }
+      },
+      "relation:orient.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "relation:decide.query": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "relation:state.recall": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.020833333333333332,
+        "operand2": 0.047619047619047616
+       },
+       "local": {
+        "local": 0.034274193548387094
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "relation:orient.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "relation:decide.lookup": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "relation:observe.retain": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "relation:state.operand": {
+       "recall_lookup": {
+        "recall_lookup": 0.046875
+       },
+       "update": {
+        "update": 0.015625
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.036290322580645164
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      },
+      "relation:state.copy": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.010416666666666666
+       }
+      },
+      "relation:orient.stimulate": {
+       "recall_lookup": {
+        "recall_lookup": 0.03125
+       },
+       "update": {
+        "update": 0.0
+       },
+       "operand_lookup": {
+        "operand1": 0.03125,
+        "operand2": 0.06349206349206349
+       },
+       "local": {
+        "local": 0.03528225806451613
+       },
+       "register": {
+        "register": 0.5052083333333334
+       }
+      }
+     }
+    }
+   }
+  },
+  "explicit_memory": {
+   "spec": {
+    "source": [
+     "r14",
+     "memory",
+     "mem_exact"
+    ],
+    "weights": "mem_exact-random-{seed}.pt",
+    "families": [
+     "assoc4",
+     "register",
+     "register_lookup",
+     "delayed",
+     "memory_mixed",
+     "local",
+     "lookup"
+    ]
+   },
+   "seeds": {
+    "40001": {
+     "intact": {
+      "assoc4": {
+       "assoc": 1.0
+      },
+      "register": {
+       "register": 1.0
+      },
+      "register_lookup": {
+       "register_lookup": 0.13020833333333334
+      },
+      "delayed": {
+       "delayed": 0.171875
+      },
+      "memory_mixed": {
+       "local": 0.4883720930232558,
+       "lookup1": 0.3854166666666667,
+       "register": 0.8125,
+       "assoc": 1.0,
+       "overwritten": 1.0,
+       "erased": 0.7837837837837838
+      },
+      "local": {
+       "local": 0.8770161290322581
+      },
+      "lookup": {
+       "local": 0.8158914728682171,
+       "lookup1": 0.875
+      }
+     },
+     "interventions": {
+      "resident": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.09375
+       },
+       "delayed": {
+        "delayed": 0.0703125
+       },
+       "memory_mixed": {
+        "local": 0.46511627906976744,
+        "lookup1": 0.041666666666666664,
+        "register": 0.90625,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 0.7837837837837838
+       },
+       "local": {
+        "local": 0.8235887096774194
+       },
+       "lookup": {
+        "local": 0.7848837209302325,
+        "lookup1": 0.025
+       }
+      },
+      "harp": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.13541666666666666
+       },
+       "delayed": {
+        "delayed": 0.171875
+       },
+       "memory_mixed": {
+        "local": 0.4883720930232558,
+        "lookup1": 0.3854166666666667,
+        "register": 0.8125,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 0.7837837837837838
+       },
+       "local": {
+        "local": 0.8770161290322581
+       },
+       "lookup": {
+        "local": 0.8158914728682171,
+        "lookup1": 0.875
+       }
+      },
+      "apra": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.13020833333333334
+       },
+       "delayed": {
+        "delayed": 0.171875
+       },
+       "memory_mixed": {
+        "local": 0.4883720930232558,
+        "lookup1": 0.3854166666666667,
+        "register": 0.8125,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 0.7837837837837838
+       },
+       "local": {
+        "local": 0.8770161290322581
+       },
+       "lookup": {
+        "local": 0.8158914728682171,
+        "lookup1": 0.875
+       }
+      },
+      "register": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.13020833333333334
+       },
+       "delayed": {
+        "delayed": 0.171875
+       },
+       "memory_mixed": {
+        "local": 0.4883720930232558,
+        "lookup1": 0.3854166666666667,
+        "register": 0.8125,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 0.7837837837837838
+       },
+       "local": {
+        "local": 0.8770161290322581
+       },
+       "lookup": {
+        "local": 0.8158914728682171,
+        "lookup1": 0.875
+       }
+      },
+      "ersa": {
+       "assoc4": {
+        "assoc": 0.9943502824858758
+       },
+       "register": {
+        "register": 0.96875
+       },
+       "register_lookup": {
+        "register_lookup": 0.11979166666666667
+       },
+       "delayed": {
+        "delayed": 0.0625
+       },
+       "memory_mixed": {
+        "local": 0.023255813953488372,
+        "lookup1": 0.052083333333333336,
+        "register": 0.71875,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 0.32432432432432434
+       },
+       "local": {
+        "local": 0.10483870967741936
+       },
+       "lookup": {
+        "local": 0.09689922480620156,
+        "lookup1": 0.09285714285714286
+       }
+      },
+      "memory": {
+       "assoc4": {
+        "assoc": 0.005649717514124294
+       },
+       "register": {
+        "register": 0.057291666666666664
+       },
+       "register_lookup": {
+        "register_lookup": 0.09375
+       },
+       "delayed": {
+        "delayed": 0.0703125
+       },
+       "memory_mixed": {
+        "local": 0.4263565891472868,
+        "lookup1": 0.052083333333333336,
+        "register": 0.0625,
+        "assoc": 0.0,
+        "overwritten": 0.0,
+        "erased": 0.972972972972973
+       },
+       "local": {
+        "local": 0.7691532258064516
+       },
+       "lookup": {
+        "local": 0.7596899224806202,
+        "lookup1": 0.04642857142857143
+       }
+      },
+      "relation:orient.query": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.0625
+       },
+       "delayed": {
+        "delayed": 0.078125
+       },
+       "memory_mixed": {
+        "local": 0.4806201550387597,
+        "lookup1": 0.15625,
+        "register": 0.8125,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 0.7837837837837838
+       },
+       "local": {
+        "local": 0.876008064516129
+       },
+       "lookup": {
+        "local": 0.8236434108527132,
+        "lookup1": 0.20357142857142857
+       }
+      },
+      "relation:decide.query": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.13020833333333334
+       },
+       "delayed": {
+        "delayed": 0.171875
+       },
+       "memory_mixed": {
+        "local": 0.4883720930232558,
+        "lookup1": 0.3854166666666667,
+        "register": 0.8125,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 0.7837837837837838
+       },
+       "local": {
+        "local": 0.8770161290322581
+       },
+       "lookup": {
+        "local": 0.8158914728682171,
+        "lookup1": 0.875
+       }
+      }
+     }
+    },
+    "7": {
+     "intact": {
+      "assoc4": {
+       "assoc": 1.0
+      },
+      "register": {
+       "register": 1.0
+      },
+      "register_lookup": {
+       "register_lookup": 1.0
+      },
+      "delayed": {
+       "delayed": 0.1953125
+      },
+      "memory_mixed": {
+       "local": 0.5,
+       "lookup1": 0.4270833333333333,
+       "register": 0.453125,
+       "assoc": 1.0,
+       "overwritten": 1.0,
+       "erased": 0.0
+      },
+      "local": {
+       "local": 0.8104838709677419
+      },
+      "lookup": {
+       "local": 0.7853309481216458,
+       "lookup1": 0.7944664031620553
+      }
+     },
+     "interventions": {
+      "resident": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.057291666666666664
+       },
+       "delayed": {
+        "delayed": 0.03125
+       },
+       "memory_mixed": {
+        "local": 0.3984375,
+        "lookup1": 0.03125,
+        "register": 0.84375,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 0.0
+       },
+       "local": {
+        "local": 0.71875
+       },
+       "lookup": {
+        "local": 0.6583184257602862,
+        "lookup1": 0.03162055335968379
+       }
+      },
+      "harp": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 1.0
+       },
+       "delayed": {
+        "delayed": 0.1953125
+       },
+       "memory_mixed": {
+        "local": 0.5,
+        "lookup1": 0.4270833333333333,
+        "register": 0.453125,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 0.0
+       },
+       "local": {
+        "local": 0.8104838709677419
+       },
+       "lookup": {
+        "local": 0.7853309481216458,
+        "lookup1": 0.7944664031620553
+       }
+      },
+      "apra": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 1.0
+       },
+       "delayed": {
+        "delayed": 0.1953125
+       },
+       "memory_mixed": {
+        "local": 0.5,
+        "lookup1": 0.4270833333333333,
+        "register": 0.453125,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 0.0
+       },
+       "local": {
+        "local": 0.8104838709677419
+       },
+       "lookup": {
+        "local": 0.7853309481216458,
+        "lookup1": 0.7944664031620553
+       }
+      },
+      "register": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 1.0
+       },
+       "delayed": {
+        "delayed": 0.1953125
+       },
+       "memory_mixed": {
+        "local": 0.5,
+        "lookup1": 0.4270833333333333,
+        "register": 0.453125,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 0.0
+       },
+       "local": {
+        "local": 0.8104838709677419
+       },
+       "lookup": {
+        "local": 0.7853309481216458,
+        "lookup1": 0.7944664031620553
+       }
+      },
+      "ersa": {
+       "assoc4": {
+        "assoc": 0.9710982658959537
+       },
+       "register": {
+        "register": 0.96875
+       },
+       "register_lookup": {
+        "register_lookup": 0.03125
+       },
+       "delayed": {
+        "delayed": 0.0859375
+       },
+       "memory_mixed": {
+        "local": 0.03125,
+        "lookup1": 0.07291666666666667,
+        "register": 0.40625,
+        "assoc": 0.9714285714285714,
+        "overwritten": 1.0,
+        "erased": 0.0
+       },
+       "local": {
+        "local": 0.11391129032258064
+       },
+       "lookup": {
+        "local": 0.06440071556350627,
+        "lookup1": 0.09881422924901186
+       }
+      },
+      "memory": {
+       "assoc4": {
+        "assoc": 0.05202312138728324
+       },
+       "register": {
+        "register": 0.052083333333333336
+       },
+       "register_lookup": {
+        "register_lookup": 0.057291666666666664
+       },
+       "delayed": {
+        "delayed": 0.03125
+       },
+       "memory_mixed": {
+        "local": 0.3828125,
+        "lookup1": 0.041666666666666664,
+        "register": 0.140625,
+        "assoc": 0.05714285714285714,
+        "overwritten": 0.06818181818181818,
+        "erased": 0.8181818181818182
+       },
+       "local": {
+        "local": 0.6522177419354839
+       },
+       "lookup": {
+        "local": 0.6100178890876565,
+        "lookup1": 0.05928853754940711
+       }
+      },
+      "relation:orient.query": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.15625
+       },
+       "delayed": {
+        "delayed": 0.1640625
+       },
+       "memory_mixed": {
+        "local": 0.5,
+        "lookup1": 0.125,
+        "register": 0.515625,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 0.0
+       },
+       "local": {
+        "local": 0.8155241935483871
+       },
+       "lookup": {
+        "local": 0.776386404293381,
+        "lookup1": 0.11067193675889328
+       }
+      },
+      "relation:decide.query": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 1.0
+       },
+       "delayed": {
+        "delayed": 0.1953125
+       },
+       "memory_mixed": {
+        "local": 0.5,
+        "lookup1": 0.4270833333333333,
+        "register": 0.453125,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 0.0
+       },
+       "local": {
+        "local": 0.8104838709677419
+       },
+       "lookup": {
+        "local": 0.7853309481216458,
+        "lookup1": 0.7944664031620553
+       }
+      }
+     }
+    },
+    "123": {
+     "intact": {
+      "assoc4": {
+       "assoc": 1.0
+      },
+      "register": {
+       "register": 0.96875
+      },
+      "register_lookup": {
+       "register_lookup": 0.22395833333333334
+      },
+      "delayed": {
+       "delayed": 0.0625
+      },
+      "memory_mixed": {
+       "local": 0.5038759689922481,
+       "lookup1": 0.34375,
+       "register": 0.328125,
+       "assoc": 1.0,
+       "overwritten": 0.8780487804878049,
+       "erased": 0.02702702702702703
+      },
+      "local": {
+       "local": 0.813508064516129
+      },
+      "lookup": {
+       "local": 0.7777777777777778,
+       "lookup1": 0.7429718875502008
+      }
+     },
+     "interventions": {
+      "resident": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 0.96875
+       },
+       "register_lookup": {
+        "register_lookup": 0.036458333333333336
+       },
+       "delayed": {
+        "delayed": 0.09375
+       },
+       "memory_mixed": {
+        "local": 0.3488372093023256,
+        "lookup1": 0.020833333333333332,
+        "register": 0.328125,
+        "assoc": 1.0,
+        "overwritten": 0.8536585365853658,
+        "erased": 0.02702702702702703
+       },
+       "local": {
+        "local": 0.6875
+       },
+       "lookup": {
+        "local": 0.6014109347442681,
+        "lookup1": 0.05220883534136546
+       }
+      },
+      "harp": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 0.96875
+       },
+       "register_lookup": {
+        "register_lookup": 0.22395833333333334
+       },
+       "delayed": {
+        "delayed": 0.0625
+       },
+       "memory_mixed": {
+        "local": 0.5038759689922481,
+        "lookup1": 0.34375,
+        "register": 0.328125,
+        "assoc": 1.0,
+        "overwritten": 0.8536585365853658,
+        "erased": 0.02702702702702703
+       },
+       "local": {
+        "local": 0.813508064516129
+       },
+       "lookup": {
+        "local": 0.7777777777777778,
+        "lookup1": 0.7429718875502008
+       }
+      },
+      "apra": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 0.96875
+       },
+       "register_lookup": {
+        "register_lookup": 0.22395833333333334
+       },
+       "delayed": {
+        "delayed": 0.0625
+       },
+       "memory_mixed": {
+        "local": 0.5038759689922481,
+        "lookup1": 0.34375,
+        "register": 0.328125,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 0.0
+       },
+       "local": {
+        "local": 0.813508064516129
+       },
+       "lookup": {
+        "local": 0.7777777777777778,
+        "lookup1": 0.7429718875502008
+       }
+      },
+      "register": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 0.96875
+       },
+       "register_lookup": {
+        "register_lookup": 0.22395833333333334
+       },
+       "delayed": {
+        "delayed": 0.0625
+       },
+       "memory_mixed": {
+        "local": 0.5038759689922481,
+        "lookup1": 0.34375,
+        "register": 0.328125,
+        "assoc": 1.0,
+        "overwritten": 0.8780487804878049,
+        "erased": 0.02702702702702703
+       },
+       "local": {
+        "local": 0.813508064516129
+       },
+       "lookup": {
+        "local": 0.7777777777777778,
+        "lookup1": 0.7429718875502008
+       }
+      },
+      "ersa": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 0.9270833333333334
+       },
+       "register_lookup": {
+        "register_lookup": 0.13020833333333334
+       },
+       "delayed": {
+        "delayed": 0.03125
+       },
+       "memory_mixed": {
+        "local": 0.031007751937984496,
+        "lookup1": 0.052083333333333336,
+        "register": 0.359375,
+        "assoc": 1.0,
+        "overwritten": 0.975609756097561,
+        "erased": 0.0
+       },
+       "local": {
+        "local": 0.0967741935483871
+       },
+       "lookup": {
+        "local": 0.08641975308641975,
+        "lookup1": 0.0321285140562249
+       }
+      },
+      "memory": {
+       "assoc4": {
+        "assoc": 0.05747126436781609
+       },
+       "register": {
+        "register": 0.057291666666666664
+       },
+       "register_lookup": {
+        "register_lookup": 0.036458333333333336
+       },
+       "delayed": {
+        "delayed": 0.109375
+       },
+       "memory_mixed": {
+        "local": 0.3875968992248062,
+        "lookup1": 0.020833333333333332,
+        "register": 0.046875,
+        "assoc": 0.046153846153846156,
+        "overwritten": 0.024390243902439025,
+        "erased": 0.5945945945945946
+       },
+       "local": {
+        "local": 0.6481854838709677
+       },
+       "lookup": {
+        "local": 0.6014109347442681,
+        "lookup1": 0.060240963855421686
+       }
+      },
+      "relation:orient.query": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 0.96875
+       },
+       "register_lookup": {
+        "register_lookup": 0.07291666666666667
+       },
+       "delayed": {
+        "delayed": 0.1328125
+       },
+       "memory_mixed": {
+        "local": 0.5116279069767442,
+        "lookup1": 0.08333333333333333,
+        "register": 0.328125,
+        "assoc": 1.0,
+        "overwritten": 0.9024390243902439,
+        "erased": 0.02702702702702703
+       },
+       "local": {
+        "local": 0.8094758064516129
+       },
+       "lookup": {
+        "local": 0.7760141093474426,
+        "lookup1": 0.12048192771084337
+       }
+      },
+      "relation:decide.query": {
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register": {
+        "register": 0.96875
+       },
+       "register_lookup": {
+        "register_lookup": 0.22395833333333334
+       },
+       "delayed": {
+        "delayed": 0.0625
+       },
+       "memory_mixed": {
+        "local": 0.5038759689922481,
+        "lookup1": 0.34375,
+        "register": 0.328125,
+        "assoc": 1.0,
+        "overwritten": 0.8780487804878049,
+        "erased": 0.02702702702702703
+       },
+       "local": {
+        "local": 0.813508064516129
+       },
+       "lookup": {
+        "local": 0.7777777777777778,
+        "lookup1": 0.7429718875502008
+       }
+      }
+     }
+    }
+   }
+  },
+  "integrated": {
+   "spec": {
+    "source": [
+     "r14",
+     "integrated",
+     "integ_integrated"
+    ],
+    "suite": "integrated",
+    "weights": "integ_integrated-random-{seed}.pt",
+    "families": [
+     "lookup",
+     "chain",
+     "register_chain",
+     "assoc4",
+     "register_lookup",
+     "memory_mixed",
+     "local"
+    ]
+   },
+   "seeds": {
+    "40001": {
+     "intact": {
+      "lookup": {
+       "local": 0.8178294573643411,
+       "lookup1": 0.060714285714285714
+      },
+      "chain": {
+       "local": 0.8428030303030303,
+       "lookup1": 0.0547945205479452,
+       "lookup2": 0.05511811023622047
+      },
+      "register_chain": {
+       "register_chain": 0.08854166666666667
+      },
+      "assoc4": {
+       "assoc": 0.3728813559322034
+      },
+      "register_lookup": {
+       "register_lookup": 0.140625
+      },
+      "memory_mixed": {
+       "local": 0.4883720930232558,
+       "lookup1": 0.052083333333333336,
+       "register": 0.125,
+       "assoc": 0.35,
+       "overwritten": 0.3333333333333333,
+       "erased": 0.6486486486486487
+      },
+      "local": {
+       "local": 0.8397177419354839
+      }
+     },
+     "interventions": {
+      "resident": {
+       "lookup": {
+        "local": 0.8178294573643411,
+        "lookup1": 0.060714285714285714
+       },
+       "chain": {
+        "local": 0.8428030303030303,
+        "lookup1": 0.0547945205479452,
+        "lookup2": 0.05511811023622047
+       },
+       "register_chain": {
+        "register_chain": 0.08854166666666667
+       },
+       "assoc4": {
+        "assoc": 0.3728813559322034
+       },
+       "register_lookup": {
+        "register_lookup": 0.140625
+       },
+       "memory_mixed": {
+        "local": 0.4883720930232558,
+        "lookup1": 0.052083333333333336,
+        "register": 0.125,
+        "assoc": 0.35,
+        "overwritten": 0.3333333333333333,
+        "erased": 0.6486486486486487
+       },
+       "local": {
+        "local": 0.8397177419354839
+       }
+      },
+      "harp": {
+       "lookup": {
+        "local": 0.8178294573643411,
+        "lookup1": 0.060714285714285714
+       },
+       "chain": {
+        "local": 0.8428030303030303,
+        "lookup1": 0.0547945205479452,
+        "lookup2": 0.05511811023622047
+       },
+       "register_chain": {
+        "register_chain": 0.08854166666666667
+       },
+       "assoc4": {
+        "assoc": 0.3728813559322034
+       },
+       "register_lookup": {
+        "register_lookup": 0.140625
+       },
+       "memory_mixed": {
+        "local": 0.4883720930232558,
+        "lookup1": 0.052083333333333336,
+        "register": 0.125,
+        "assoc": 0.35,
+        "overwritten": 0.3333333333333333,
+        "erased": 0.6486486486486487
+       },
+       "local": {
+        "local": 0.8397177419354839
+       }
+      },
+      "apra": {
+       "lookup": {
+        "local": 0.8178294573643411,
+        "lookup1": 0.060714285714285714
+       },
+       "chain": {
+        "local": 0.8428030303030303,
+        "lookup1": 0.0547945205479452,
+        "lookup2": 0.05511811023622047
+       },
+       "register_chain": {
+        "register_chain": 0.08854166666666667
+       },
+       "assoc4": {
+        "assoc": 0.3728813559322034
+       },
+       "register_lookup": {
+        "register_lookup": 0.140625
+       },
+       "memory_mixed": {
+        "local": 0.4883720930232558,
+        "lookup1": 0.052083333333333336,
+        "register": 0.125,
+        "assoc": 0.35,
+        "overwritten": 0.3333333333333333,
+        "erased": 0.6486486486486487
+       },
+       "local": {
+        "local": 0.8397177419354839
+       }
+      },
+      "register": {
+       "lookup": {
+        "local": 0.8178294573643411,
+        "lookup1": 0.060714285714285714
+       },
+       "chain": {
+        "local": 0.8428030303030303,
+        "lookup1": 0.0547945205479452,
+        "lookup2": 0.05511811023622047
+       },
+       "register_chain": {
+        "register_chain": 0.08854166666666667
+       },
+       "assoc4": {
+        "assoc": 0.3728813559322034
+       },
+       "register_lookup": {
+        "register_lookup": 0.140625
+       },
+       "memory_mixed": {
+        "local": 0.4883720930232558,
+        "lookup1": 0.052083333333333336,
+        "register": 0.125,
+        "assoc": 0.35,
+        "overwritten": 0.3333333333333333,
+        "erased": 0.6486486486486487
+       },
+       "local": {
+        "local": 0.8366935483870968
+       }
+      },
+      "ersa": {
+       "lookup": {
+        "local": 0.08333333333333333,
+        "lookup1": 0.017857142857142856
+       },
+       "chain": {
+        "local": 0.08333333333333333,
+        "lookup1": 0.0136986301369863,
+        "lookup2": 0.015748031496062992
+       },
+       "register_chain": {
+        "register_chain": 0.078125
+       },
+       "assoc4": {
+        "assoc": 0.3502824858757062
+       },
+       "register_lookup": {
+        "register_lookup": 0.109375
+       },
+       "memory_mixed": {
+        "local": 0.046511627906976744,
+        "lookup1": 0.052083333333333336,
+        "register": 0.125,
+        "assoc": 0.3,
+        "overwritten": 0.3333333333333333,
+        "erased": 0.4594594594594595
+       },
+       "local": {
+        "local": 0.09475806451612903
+       }
+      },
+      "memory": {
+       "lookup": {
+        "local": 0.8178294573643411,
+        "lookup1": 0.060714285714285714
+       },
+       "chain": {
+        "local": 0.8428030303030303,
+        "lookup1": 0.0547945205479452,
+        "lookup2": 0.05511811023622047
+       },
+       "register_chain": {
+        "register_chain": 0.08854166666666667
+       },
+       "assoc4": {
+        "assoc": 0.05084745762711865
+       },
+       "register_lookup": {
+        "register_lookup": 0.140625
+       },
+       "memory_mixed": {
+        "local": 0.4883720930232558,
+        "lookup1": 0.07291666666666667,
+        "register": 0.046875,
+        "assoc": 0.06666666666666667,
+        "overwritten": 0.07142857142857142,
+        "erased": 0.24324324324324326
+       },
+       "local": {
+        "local": 0.8397177419354839
+       }
+      },
+      "relation:orient.query": {
+       "lookup": {
+        "local": 0.8178294573643411,
+        "lookup1": 0.060714285714285714
+       },
+       "chain": {
+        "local": 0.8428030303030303,
+        "lookup1": 0.0547945205479452,
+        "lookup2": 0.05511811023622047
+       },
+       "register_chain": {
+        "register_chain": 0.08854166666666667
+       },
+       "assoc4": {
+        "assoc": 0.3728813559322034
+       },
+       "register_lookup": {
+        "register_lookup": 0.140625
+       },
+       "memory_mixed": {
+        "local": 0.4883720930232558,
+        "lookup1": 0.052083333333333336,
+        "register": 0.125,
+        "assoc": 0.35,
+        "overwritten": 0.3333333333333333,
+        "erased": 0.6486486486486487
+       },
+       "local": {
+        "local": 0.8397177419354839
+       }
+      },
+      "relation:decide.query": {
+       "lookup": {
+        "local": 0.8178294573643411,
+        "lookup1": 0.060714285714285714
+       },
+       "chain": {
+        "local": 0.8428030303030303,
+        "lookup1": 0.0547945205479452,
+        "lookup2": 0.05511811023622047
+       },
+       "register_chain": {
+        "register_chain": 0.08854166666666667
+       },
+       "assoc4": {
+        "assoc": 0.3728813559322034
+       },
+       "register_lookup": {
+        "register_lookup": 0.140625
+       },
+       "memory_mixed": {
+        "local": 0.4883720930232558,
+        "lookup1": 0.052083333333333336,
+        "register": 0.125,
+        "assoc": 0.35,
+        "overwritten": 0.3333333333333333,
+        "erased": 0.6486486486486487
+       },
+       "local": {
+        "local": 0.8397177419354839
+       }
+      },
+      "relation:state.recall": {
+       "lookup": {
+        "local": 0.8236434108527132,
+        "lookup1": 0.060714285714285714
+       },
+       "chain": {
+        "local": 0.8409090909090909,
+        "lookup1": 0.0547945205479452,
+        "lookup2": 0.05511811023622047
+       },
+       "register_chain": {
+        "register_chain": 0.08333333333333333
+       },
+       "assoc4": {
+        "assoc": 0.3728813559322034
+       },
+       "register_lookup": {
+        "register_lookup": 0.140625
+       },
+       "memory_mixed": {
+        "local": 0.4883720930232558,
+        "lookup1": 0.052083333333333336,
+        "register": 0.125,
+        "assoc": 0.35,
+        "overwritten": 0.3333333333333333,
+        "erased": 0.6486486486486487
+       },
+       "local": {
+        "local": 0.8417338709677419
+       }
+      }
+     }
+    },
+    "7": {
+     "intact": {
+      "lookup": {
+       "local": 0.9767441860465116,
+       "lookup1": 0.16996047430830039
+      },
+      "chain": {
+       "local": 0.9875222816399287,
+       "lookup1": 0.125,
+       "lookup2": 0.07086614173228346
+      },
+      "register_chain": {
+       "register_chain": 0.046875
+      },
+      "assoc4": {
+       "assoc": 1.0
+      },
+      "register_lookup": {
+       "register_lookup": 0.0625
+      },
+      "memory_mixed": {
+       "local": 0.5234375,
+       "lookup1": 0.11458333333333333,
+       "register": 0.984375,
+       "assoc": 1.0,
+       "overwritten": 1.0,
+       "erased": 1.0
+      },
+      "local": {
+       "local": 0.9959677419354839
+      }
+     },
+     "interventions": {
+      "resident": {
+       "lookup": {
+        "local": 0.9767441860465116,
+        "lookup1": 0.05138339920948617
+       },
+       "chain": {
+        "local": 0.9875222816399287,
+        "lookup1": 0.0390625,
+        "lookup2": 0.06299212598425197
+       },
+       "register_chain": {
+        "register_chain": 0.046875
+       },
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.0625
+       },
+       "memory_mixed": {
+        "local": 0.5234375,
+        "lookup1": 0.052083333333333336,
+        "register": 0.984375,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 1.0
+       },
+       "local": {
+        "local": 0.9959677419354839
+       }
+      },
+      "harp": {
+       "lookup": {
+        "local": 0.9767441860465116,
+        "lookup1": 0.16996047430830039
+       },
+       "chain": {
+        "local": 0.9875222816399287,
+        "lookup1": 0.125,
+        "lookup2": 0.07086614173228346
+       },
+       "register_chain": {
+        "register_chain": 0.046875
+       },
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.0625
+       },
+       "memory_mixed": {
+        "local": 0.5234375,
+        "lookup1": 0.11458333333333333,
+        "register": 0.984375,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 1.0
+       },
+       "local": {
+        "local": 0.9959677419354839
+       }
+      },
+      "apra": {
+       "lookup": {
+        "local": 0.9767441860465116,
+        "lookup1": 0.16996047430830039
+       },
+       "chain": {
+        "local": 0.9875222816399287,
+        "lookup1": 0.125,
+        "lookup2": 0.07086614173228346
+       },
+       "register_chain": {
+        "register_chain": 0.046875
+       },
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.0625
+       },
+       "memory_mixed": {
+        "local": 0.5234375,
+        "lookup1": 0.11458333333333333,
+        "register": 0.984375,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 1.0
+       },
+       "local": {
+        "local": 0.9959677419354839
+       }
+      },
+      "register": {
+       "lookup": {
+        "local": 0.12701252236135957,
+        "lookup1": 0.17786561264822134
+       },
+       "chain": {
+        "local": 0.10873440285204991,
+        "lookup1": 0.125,
+        "lookup2": 0.06299212598425197
+       },
+       "register_chain": {
+        "register_chain": 0.036458333333333336
+       },
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.0625
+       },
+       "memory_mixed": {
+        "local": 0.0625,
+        "lookup1": 0.125,
+        "register": 0.984375,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 1.0
+       },
+       "local": {
+        "local": 0.12399193548387097
+       }
+      },
+      "ersa": {
+       "lookup": {
+        "local": 0.07692307692307693,
+        "lookup1": 0.05533596837944664
+       },
+       "chain": {
+        "local": 0.0570409982174688,
+        "lookup1": 0.046875,
+        "lookup2": 0.023622047244094488
+       },
+       "register_chain": {
+        "register_chain": 0.09895833333333333
+       },
+       "assoc4": {
+        "assoc": 0.9942196531791907
+       },
+       "register_lookup": {
+        "register_lookup": 0.03125
+       },
+       "memory_mixed": {
+        "local": 0.0234375,
+        "lookup1": 0.0625,
+        "register": 0.78125,
+        "assoc": 0.9571428571428572,
+        "overwritten": 0.9545454545454546,
+        "erased": 0.8787878787878788
+       },
+       "local": {
+        "local": 0.10887096774193548
+       }
+      },
+      "memory": {
+       "lookup": {
+        "local": 0.9767441860465116,
+        "lookup1": 0.05138339920948617
+       },
+       "chain": {
+        "local": 0.9875222816399287,
+        "lookup1": 0.0390625,
+        "lookup2": 0.06299212598425197
+       },
+       "register_chain": {
+        "register_chain": 0.046875
+       },
+       "assoc4": {
+        "assoc": 0.06936416184971098
+       },
+       "register_lookup": {
+        "register_lookup": 0.0625
+       },
+       "memory_mixed": {
+        "local": 0.5234375,
+        "lookup1": 0.052083333333333336,
+        "register": 0.09375,
+        "assoc": 0.05714285714285714,
+        "overwritten": 0.045454545454545456,
+        "erased": 0.24242424242424243
+       },
+       "local": {
+        "local": 0.9959677419354839
+       }
+      },
+      "relation:orient.query": {
+       "lookup": {
+        "local": 0.9767441860465116,
+        "lookup1": 0.04743083003952569
+       },
+       "chain": {
+        "local": 0.9875222816399287,
+        "lookup1": 0.0546875,
+        "lookup2": 0.07086614173228346
+       },
+       "register_chain": {
+        "register_chain": 0.046875
+       },
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.0625
+       },
+       "memory_mixed": {
+        "local": 0.5234375,
+        "lookup1": 0.03125,
+        "register": 0.984375,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 1.0
+       },
+       "local": {
+        "local": 0.9959677419354839
+       }
+      },
+      "relation:decide.query": {
+       "lookup": {
+        "local": 0.9767441860465116,
+        "lookup1": 0.16996047430830039
+       },
+       "chain": {
+        "local": 0.9875222816399287,
+        "lookup1": 0.125,
+        "lookup2": 0.07086614173228346
+       },
+       "register_chain": {
+        "register_chain": 0.046875
+       },
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.0625
+       },
+       "memory_mixed": {
+        "local": 0.515625,
+        "lookup1": 0.11458333333333333,
+        "register": 0.984375,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 1.0
+       },
+       "local": {
+        "local": 0.9959677419354839
+       }
+      },
+      "relation:state.recall": {
+       "lookup": {
+        "local": 0.1967799642218247,
+        "lookup1": 0.17391304347826086
+       },
+       "chain": {
+        "local": 0.1711229946524064,
+        "lookup1": 0.125,
+        "lookup2": 0.07086614173228346
+       },
+       "register_chain": {
+        "register_chain": 0.052083333333333336
+       },
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.0625
+       },
+       "memory_mixed": {
+        "local": 0.109375,
+        "lookup1": 0.11458333333333333,
+        "register": 0.984375,
+        "assoc": 1.0,
+        "overwritten": 1.0,
+        "erased": 1.0
+       },
+       "local": {
+        "local": 0.17036290322580644
+       }
+      }
+     }
+    },
+    "123": {
+     "intact": {
+      "lookup": {
+       "local": 0.9788359788359788,
+       "lookup1": 0.18072289156626506
+      },
+      "chain": {
+       "local": 0.9892086330935251,
+       "lookup1": 0.16666666666666666,
+       "lookup2": 0.04878048780487805
+      },
+      "register_chain": {
+       "register_chain": 0.09375
+      },
+      "assoc4": {
+       "assoc": 1.0
+      },
+      "register_lookup": {
+       "register_lookup": 0.057291666666666664
+      },
+      "memory_mixed": {
+       "local": 0.751937984496124,
+       "lookup1": 0.11458333333333333,
+       "register": 0.9375,
+       "assoc": 0.9846153846153847,
+       "overwritten": 0.926829268292683,
+       "erased": 0.0
+      },
+      "local": {
+       "local": 0.9979838709677419
+      }
+     },
+     "interventions": {
+      "resident": {
+       "lookup": {
+        "local": 0.9788359788359788,
+        "lookup1": 0.06827309236947791
+       },
+       "chain": {
+        "local": 0.9892086330935251,
+        "lookup1": 0.06818181818181818,
+        "lookup2": 0.04065040650406504
+       },
+       "register_chain": {
+        "register_chain": 0.057291666666666664
+       },
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.0625
+       },
+       "memory_mixed": {
+        "local": 0.751937984496124,
+        "lookup1": 0.041666666666666664,
+        "register": 0.96875,
+        "assoc": 0.9846153846153847,
+        "overwritten": 0.926829268292683,
+        "erased": 0.0
+       },
+       "local": {
+        "local": 0.9979838709677419
+       }
+      },
+      "harp": {
+       "lookup": {
+        "local": 0.9788359788359788,
+        "lookup1": 0.18072289156626506
+       },
+       "chain": {
+        "local": 0.9892086330935251,
+        "lookup1": 0.16666666666666666,
+        "lookup2": 0.04878048780487805
+       },
+       "register_chain": {
+        "register_chain": 0.09375
+       },
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.057291666666666664
+       },
+       "memory_mixed": {
+        "local": 0.751937984496124,
+        "lookup1": 0.11458333333333333,
+        "register": 0.9375,
+        "assoc": 0.9846153846153847,
+        "overwritten": 0.926829268292683,
+        "erased": 0.0
+       },
+       "local": {
+        "local": 0.9979838709677419
+       }
+      },
+      "apra": {
+       "lookup": {
+        "local": 0.9788359788359788,
+        "lookup1": 0.18072289156626506
+       },
+       "chain": {
+        "local": 0.9892086330935251,
+        "lookup1": 0.16666666666666666,
+        "lookup2": 0.04878048780487805
+       },
+       "register_chain": {
+        "register_chain": 0.09375
+       },
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.057291666666666664
+       },
+       "memory_mixed": {
+        "local": 0.751937984496124,
+        "lookup1": 0.11458333333333333,
+        "register": 0.9375,
+        "assoc": 0.9846153846153847,
+        "overwritten": 1.0,
+        "erased": 0.0
+       },
+       "local": {
+        "local": 0.9979838709677419
+       }
+      },
+      "register": {
+       "lookup": {
+        "local": 0.08289241622574955,
+        "lookup1": 0.18072289156626506
+       },
+       "chain": {
+        "local": 0.11151079136690648,
+        "lookup1": 0.17424242424242425,
+        "lookup2": 0.07317073170731707
+       },
+       "register_chain": {
+        "register_chain": 0.09895833333333333
+       },
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.057291666666666664
+       },
+       "memory_mixed": {
+        "local": 0.07751937984496124,
+        "lookup1": 0.125,
+        "register": 0.9375,
+        "assoc": 0.9846153846153847,
+        "overwritten": 0.9024390243902439,
+        "erased": 0.0
+       },
+       "local": {
+        "local": 0.10383064516129033
+       }
+      },
+      "ersa": {
+       "lookup": {
+        "local": 0.07583774250440917,
+        "lookup1": 0.05622489959839357
+       },
+       "chain": {
+        "local": 0.09532374100719425,
+        "lookup1": 0.03787878787878788,
+        "lookup2": 0.008130081300813009
+       },
+       "register_chain": {
+        "register_chain": 0.09895833333333333
+       },
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.109375
+       },
+       "memory_mixed": {
+        "local": 0.015503875968992248,
+        "lookup1": 0.11458333333333333,
+        "register": 0.984375,
+        "assoc": 0.9846153846153847,
+        "overwritten": 1.0,
+        "erased": 0.0
+       },
+       "local": {
+        "local": 0.08770161290322581
+       }
+      },
+      "memory": {
+       "lookup": {
+        "local": 0.9788359788359788,
+        "lookup1": 0.06827309236947791
+       },
+       "chain": {
+        "local": 0.9892086330935251,
+        "lookup1": 0.06818181818181818,
+        "lookup2": 0.04065040650406504
+       },
+       "register_chain": {
+        "register_chain": 0.057291666666666664
+       },
+       "assoc4": {
+        "assoc": 0.05747126436781609
+       },
+       "register_lookup": {
+        "register_lookup": 0.0625
+       },
+       "memory_mixed": {
+        "local": 0.751937984496124,
+        "lookup1": 0.041666666666666664,
+        "register": 0.0,
+        "assoc": 0.06153846153846154,
+        "overwritten": 0.024390243902439025,
+        "erased": 0.6216216216216216
+       },
+       "local": {
+        "local": 0.9979838709677419
+       }
+      },
+      "relation:orient.query": {
+       "lookup": {
+        "local": 0.9788359788359788,
+        "lookup1": 0.08032128514056225
+       },
+       "chain": {
+        "local": 0.9892086330935251,
+        "lookup1": 0.06818181818181818,
+        "lookup2": 0.04878048780487805
+       },
+       "register_chain": {
+        "register_chain": 0.078125
+       },
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.10416666666666667
+       },
+       "memory_mixed": {
+        "local": 0.751937984496124,
+        "lookup1": 0.052083333333333336,
+        "register": 0.9375,
+        "assoc": 0.9846153846153847,
+        "overwritten": 0.926829268292683,
+        "erased": 0.0
+       },
+       "local": {
+        "local": 0.9979838709677419
+       }
+      },
+      "relation:decide.query": {
+       "lookup": {
+        "local": 0.9788359788359788,
+        "lookup1": 0.18072289156626506
+       },
+       "chain": {
+        "local": 0.9892086330935251,
+        "lookup1": 0.16666666666666666,
+        "lookup2": 0.04878048780487805
+       },
+       "register_chain": {
+        "register_chain": 0.09375
+       },
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.057291666666666664
+       },
+       "memory_mixed": {
+        "local": 0.751937984496124,
+        "lookup1": 0.11458333333333333,
+        "register": 0.9375,
+        "assoc": 0.9846153846153847,
+        "overwritten": 0.926829268292683,
+        "erased": 0.0
+       },
+       "local": {
+        "local": 0.9979838709677419
+       }
+      },
+      "relation:state.recall": {
+       "lookup": {
+        "local": 0.20634920634920634,
+        "lookup1": 0.1646586345381526
+       },
+       "chain": {
+        "local": 0.22482014388489208,
+        "lookup1": 0.17424242424242425,
+        "lookup2": 0.056910569105691054
+       },
+       "register_chain": {
+        "register_chain": 0.09375
+       },
+       "assoc4": {
+        "assoc": 1.0
+       },
+       "register_lookup": {
+        "register_lookup": 0.057291666666666664
+       },
+       "memory_mixed": {
+        "local": 0.15503875968992248,
+        "lookup1": 0.11458333333333333,
+        "register": 0.9375,
+        "assoc": 0.9846153846153847,
+        "overwritten": 0.926829268292683,
+        "erased": 0.0
+       },
+       "local": {
+        "local": 0.20665322580645162
+       }
+      }
+     }
+    }
+   }
+  },
+  "integrated_no_access": {
+   "spec": {
+    "source": [
+     "r14",
+     "integrated",
+     "integ_no_access"
+    ],
+    "suite": "integrated",
+    "weights": "integ_no_access-random-{seed}.pt",
+    "always": [
+     "resident"
+    ],
+    "families": [
+     "lookup",
+     "chain",
+     "register_chain",
+     "assoc4",
+     "memory_mixed",
+     "local"
+    ]
+   },
+   "seeds": {
+    "40001": {
+     "intact": {
+      "lookup": {
+       "local": 0.9922480620155039,
+       "lookup1": 0.075
+      },
+      "chain": {
+       "local": 0.9772727272727273,
+       "lookup1": 0.0684931506849315,
+       "lookup2": 0.06299212598425197
+      },
+      "register_chain": {
+       "register_chain": 0.09375
+      },
+      "assoc4": {
+       "assoc": 0.0903954802259887
+      },
+      "memory_mixed": {
+       "local": 0.6744186046511628,
+       "lookup1": 0.08333333333333333,
+       "register": 0.046875,
+       "assoc": 0.11666666666666667,
+       "overwritten": 0.023809523809523808,
+       "erased": 0.32432432432432434
+      },
+      "local": {
+       "local": 0.9889112903225806
+      }
+     },
+     "interventions": {
+      "resident": {
+       "lookup": {
+        "local": 0.9922480620155039,
+        "lookup1": 0.075
+       },
+       "chain": {
+        "local": 0.9772727272727273,
+        "lookup1": 0.0684931506849315,
+        "lookup2": 0.06299212598425197
+       },
+       "register_chain": {
+        "register_chain": 0.09375
+       },
+       "assoc4": {
+        "assoc": 0.0903954802259887
+       },
+       "memory_mixed": {
+        "local": 0.6744186046511628,
+        "lookup1": 0.08333333333333333,
+        "register": 0.046875,
+        "assoc": 0.11666666666666667,
+        "overwritten": 0.023809523809523808,
+        "erased": 0.32432432432432434
+       },
+       "local": {
+        "local": 0.9889112903225806
+       }
+      },
+      "harp": {
+       "lookup": {
+        "local": 0.9922480620155039,
+        "lookup1": 0.075
+       },
+       "chain": {
+        "local": 0.9772727272727273,
+        "lookup1": 0.0684931506849315,
+        "lookup2": 0.06299212598425197
+       },
+       "register_chain": {
+        "register_chain": 0.09375
+       },
+       "assoc4": {
+        "assoc": 0.0903954802259887
+       },
+       "memory_mixed": {
+        "local": 0.6744186046511628,
+        "lookup1": 0.08333333333333333,
+        "register": 0.046875,
+        "assoc": 0.11666666666666667,
+        "overwritten": 0.023809523809523808,
+        "erased": 0.32432432432432434
+       },
+       "local": {
+        "local": 0.9889112903225806
+       }
+      },
+      "apra": {
+       "lookup": {
+        "local": 0.9922480620155039,
+        "lookup1": 0.075
+       },
+       "chain": {
+        "local": 0.9772727272727273,
+        "lookup1": 0.0684931506849315,
+        "lookup2": 0.06299212598425197
+       },
+       "register_chain": {
+        "register_chain": 0.10416666666666667
+       },
+       "assoc4": {
+        "assoc": 0.0847457627118644
+       },
+       "memory_mixed": {
+        "local": 0.6744186046511628,
+        "lookup1": 0.08333333333333333,
+        "register": 0.03125,
+        "assoc": 0.08333333333333333,
+        "overwritten": 0.047619047619047616,
+        "erased": 0.21621621621621623
+       },
+       "local": {
+        "local": 0.9889112903225806
+       }
+      },
+      "register": {
+       "lookup": {
+        "local": 0.14147286821705427,
+        "lookup1": 0.07142857142857142
+       },
+       "chain": {
+        "local": 0.1571969696969697,
+        "lookup1": 0.0547945205479452,
+        "lookup2": 0.08661417322834646
+       },
+       "register_chain": {
+        "register_chain": 0.08854166666666667
+       },
+       "assoc4": {
+        "assoc": 0.07909604519774012
+       },
+       "memory_mixed": {
+        "local": 0.17054263565891473,
+        "lookup1": 0.08333333333333333,
+        "register": 0.046875,
+        "assoc": 0.13333333333333333,
+        "overwritten": 0.023809523809523808,
+        "erased": 0.3783783783783784
+       },
+       "local": {
+        "local": 0.14818548387096775
+       }
+      },
+      "ersa": {
+       "lookup": {
+        "local": 0.08333333333333333,
+        "lookup1": 0.03571428571428571
+       },
+       "chain": {
+        "local": 0.07765151515151515,
+        "lookup1": 0.0273972602739726,
+        "lookup2": 0.015748031496062992
+       },
+       "register_chain": {
+        "register_chain": 0.08333333333333333
+       },
+       "assoc4": {
+        "assoc": 0.062146892655367235
+       },
+       "memory_mixed": {
+        "local": 0.007751937984496124,
+        "lookup1": 0.03125,
+        "register": 0.046875,
+        "assoc": 0.08333333333333333,
+        "overwritten": 0.047619047619047616,
+        "erased": 0.08108108108108109
+       },
+       "local": {
+        "local": 0.09778225806451613
+       }
+      },
+      "memory": {
+       "lookup": {
+        "local": 0.9922480620155039,
+        "lookup1": 0.075
+       },
+       "chain": {
+        "local": 0.9772727272727273,
+        "lookup1": 0.0684931506849315,
+        "lookup2": 0.06299212598425197
+       },
+       "register_chain": {
+        "register_chain": 0.09375
+       },
+       "assoc4": {
+        "assoc": 0.0903954802259887
+       },
+       "memory_mixed": {
+        "local": 0.6744186046511628,
+        "lookup1": 0.08333333333333333,
+        "register": 0.046875,
+        "assoc": 0.11666666666666667,
+        "overwritten": 0.023809523809523808,
+        "erased": 0.32432432432432434
+       },
+       "local": {
+        "local": 0.9889112903225806
+       }
+      },
+      "relation:orient.query": {
+       "lookup": {
+        "local": 0.9922480620155039,
+        "lookup1": 0.075
+       },
+       "chain": {
+        "local": 0.9772727272727273,
+        "lookup1": 0.0684931506849315,
+        "lookup2": 0.06299212598425197
+       },
+       "register_chain": {
+        "register_chain": 0.09375
+       },
+       "assoc4": {
+        "assoc": 0.0903954802259887
+       },
+       "memory_mixed": {
+        "local": 0.6744186046511628,
+        "lookup1": 0.08333333333333333,
+        "register": 0.046875,
+        "assoc": 0.11666666666666667,
+        "overwritten": 0.023809523809523808,
+        "erased": 0.32432432432432434
+       },
+       "local": {
+        "local": 0.9889112903225806
+       }
+      },
+      "relation:decide.query": {
+       "lookup": {
+        "local": 0.9922480620155039,
+        "lookup1": 0.075
+       },
+       "chain": {
+        "local": 0.9772727272727273,
+        "lookup1": 0.0684931506849315,
+        "lookup2": 0.06299212598425197
+       },
+       "register_chain": {
+        "register_chain": 0.09375
+       },
+       "assoc4": {
+        "assoc": 0.0903954802259887
+       },
+       "memory_mixed": {
+        "local": 0.6744186046511628,
+        "lookup1": 0.08333333333333333,
+        "register": 0.046875,
+        "assoc": 0.11666666666666667,
+        "overwritten": 0.023809523809523808,
+        "erased": 0.32432432432432434
+       },
+       "local": {
+        "local": 0.9889112903225806
+       }
+      },
+      "relation:state.recall": {
+       "lookup": {
+        "local": 0.5038759689922481,
+        "lookup1": 0.07142857142857142
+       },
+       "chain": {
+        "local": 0.5018939393939394,
+        "lookup1": 0.06164383561643835,
+        "lookup2": 0.06299212598425197
+       },
+       "register_chain": {
+        "register_chain": 0.09375
+       },
+       "assoc4": {
+        "assoc": 0.096045197740113
+       },
+       "memory_mixed": {
+        "local": 0.2868217054263566,
+        "lookup1": 0.08333333333333333,
+        "register": 0.046875,
+        "assoc": 0.13333333333333333,
+        "overwritten": 0.023809523809523808,
+        "erased": 0.2972972972972973
+       },
+       "local": {
+        "local": 0.5201612903225806
+       }
+      }
+     }
+    },
+    "7": {
+     "intact": {
+      "lookup": {
+       "local": 0.9749552772808586,
+       "lookup1": 0.05533596837944664
+      },
+      "chain": {
+       "local": 0.983957219251337,
+       "lookup1": 0.0546875,
+       "lookup2": 0.05511811023622047
+      },
+      "register_chain": {
+       "register_chain": 0.07291666666666667
+      },
+      "assoc4": {
+       "assoc": 0.12138728323699421
+      },
+      "memory_mixed": {
+       "local": 0.6484375,
+       "lookup1": 0.041666666666666664,
+       "register": 0.09375,
+       "assoc": 0.08571428571428572,
+       "overwritten": 0.11363636363636363,
+       "erased": 0.9090909090909091
+      },
+      "local": {
+       "local": 0.9959677419354839
+      }
+     },
+     "interventions": {
+      "resident": {
+       "lookup": {
+        "local": 0.9749552772808586,
+        "lookup1": 0.05533596837944664
+       },
+       "chain": {
+        "local": 0.983957219251337,
+        "lookup1": 0.0546875,
+        "lookup2": 0.05511811023622047
+       },
+       "register_chain": {
+        "register_chain": 0.07291666666666667
+       },
+       "assoc4": {
+        "assoc": 0.12138728323699421
+       },
+       "memory_mixed": {
+        "local": 0.6484375,
+        "lookup1": 0.041666666666666664,
+        "register": 0.09375,
+        "assoc": 0.08571428571428572,
+        "overwritten": 0.11363636363636363,
+        "erased": 0.9090909090909091
+       },
+       "local": {
+        "local": 0.9959677419354839
+       }
+      },
+      "harp": {
+       "lookup": {
+        "local": 0.9749552772808586,
+        "lookup1": 0.05533596837944664
+       },
+       "chain": {
+        "local": 0.983957219251337,
+        "lookup1": 0.0546875,
+        "lookup2": 0.05511811023622047
+       },
+       "register_chain": {
+        "register_chain": 0.07291666666666667
+       },
+       "assoc4": {
+        "assoc": 0.12138728323699421
+       },
+       "memory_mixed": {
+        "local": 0.6484375,
+        "lookup1": 0.041666666666666664,
+        "register": 0.09375,
+        "assoc": 0.08571428571428572,
+        "overwritten": 0.11363636363636363,
+        "erased": 0.9090909090909091
+       },
+       "local": {
+        "local": 0.9959677419354839
+       }
+      },
+      "apra": {
+       "lookup": {
+        "local": 0.9749552772808586,
+        "lookup1": 0.05533596837944664
+       },
+       "chain": {
+        "local": 0.983957219251337,
+        "lookup1": 0.0546875,
+        "lookup2": 0.05511811023622047
+       },
+       "register_chain": {
+        "register_chain": 0.07291666666666667
+       },
+       "assoc4": {
+        "assoc": 0.08670520231213873
+       },
+       "memory_mixed": {
+        "local": 0.6484375,
+        "lookup1": 0.041666666666666664,
+        "register": 0.125,
+        "assoc": 0.08571428571428572,
+        "overwritten": 0.09090909090909091,
+        "erased": 0.7575757575757576
+       },
+       "local": {
+        "local": 0.9959677419354839
+       }
+      },
+      "register": {
+       "lookup": {
+        "local": 0.13416815742397137,
+        "lookup1": 0.05928853754940711
+       },
+       "chain": {
+        "local": 0.1354723707664884,
+        "lookup1": 0.0625,
+        "lookup2": 0.05511811023622047
+       },
+       "register_chain": {
+        "register_chain": 0.036458333333333336
+       },
+       "assoc4": {
+        "assoc": 0.1329479768786127
+       },
+       "memory_mixed": {
+        "local": 0.09375,
+        "lookup1": 0.041666666666666664,
+        "register": 0.09375,
+        "assoc": 0.1,
+        "overwritten": 0.13636363636363635,
+        "erased": 0.8787878787878788
+       },
+       "local": {
+        "local": 0.1310483870967742
+       }
+      },
+      "ersa": {
+       "lookup": {
+        "local": 0.06440071556350627,
+        "lookup1": 0.019762845849802372
+       },
+       "chain": {
+        "local": 0.0748663101604278,
+        "lookup1": 0.0,
+        "lookup2": 0.023622047244094488
+       },
+       "register_chain": {
+        "register_chain": 0.078125
+       },
+       "assoc4": {
+        "assoc": 0.06936416184971098
+       },
+       "memory_mixed": {
+        "local": 0.03125,
+        "lookup1": 0.07291666666666667,
+        "register": 0.109375,
+        "assoc": 0.04285714285714286,
+        "overwritten": 0.022727272727272728,
+        "erased": 0.15151515151515152
+       },
+       "local": {
+        "local": 0.10987903225806452
+       }
+      },
+      "memory": {
+       "lookup": {
+        "local": 0.9749552772808586,
+        "lookup1": 0.05533596837944664
+       },
+       "chain": {
+        "local": 0.983957219251337,
+        "lookup1": 0.0546875,
+        "lookup2": 0.05511811023622047
+       },
+       "register_chain": {
+        "register_chain": 0.07291666666666667
+       },
+       "assoc4": {
+        "assoc": 0.12138728323699421
+       },
+       "memory_mixed": {
+        "local": 0.6484375,
+        "lookup1": 0.041666666666666664,
+        "register": 0.09375,
+        "assoc": 0.08571428571428572,
+        "overwritten": 0.11363636363636363,
+        "erased": 0.9090909090909091
+       },
+       "local": {
+        "local": 0.9959677419354839
+       }
+      },
+      "relation:orient.query": {
+       "lookup": {
+        "local": 0.9749552772808586,
+        "lookup1": 0.05533596837944664
+       },
+       "chain": {
+        "local": 0.983957219251337,
+        "lookup1": 0.0546875,
+        "lookup2": 0.05511811023622047
+       },
+       "register_chain": {
+        "register_chain": 0.07291666666666667
+       },
+       "assoc4": {
+        "assoc": 0.12138728323699421
+       },
+       "memory_mixed": {
+        "local": 0.6484375,
+        "lookup1": 0.041666666666666664,
+        "register": 0.09375,
+        "assoc": 0.08571428571428572,
+        "overwritten": 0.11363636363636363,
+        "erased": 0.9090909090909091
+       },
+       "local": {
+        "local": 0.9959677419354839
+       }
+      },
+      "relation:decide.query": {
+       "lookup": {
+        "local": 0.9749552772808586,
+        "lookup1": 0.05533596837944664
+       },
+       "chain": {
+        "local": 0.983957219251337,
+        "lookup1": 0.0546875,
+        "lookup2": 0.05511811023622047
+       },
+       "register_chain": {
+        "register_chain": 0.07291666666666667
+       },
+       "assoc4": {
+        "assoc": 0.12138728323699421
+       },
+       "memory_mixed": {
+        "local": 0.6484375,
+        "lookup1": 0.041666666666666664,
+        "register": 0.09375,
+        "assoc": 0.08571428571428572,
+        "overwritten": 0.11363636363636363,
+        "erased": 0.9090909090909091
+       },
+       "local": {
+        "local": 0.9959677419354839
+       }
+      },
+      "relation:state.recall": {
+       "lookup": {
+        "local": 0.1520572450805009,
+        "lookup1": 0.05533596837944664
+       },
+       "chain": {
+        "local": 0.16042780748663102,
+        "lookup1": 0.0625,
+        "lookup2": 0.05511811023622047
+       },
+       "register_chain": {
+        "register_chain": 0.052083333333333336
+       },
+       "assoc4": {
+        "assoc": 0.13872832369942195
+       },
+       "memory_mixed": {
+        "local": 0.1484375,
+        "lookup1": 0.052083333333333336,
+        "register": 0.09375,
+        "assoc": 0.1,
+        "overwritten": 0.11363636363636363,
+        "erased": 0.8484848484848485
+       },
+       "local": {
+        "local": 0.18649193548387097
+       }
+      }
+     }
+    },
+    "123": {
+     "intact": {
+      "lookup": {
+       "local": 0.9876543209876543,
+       "lookup1": 0.060240963855421686
+      },
+      "chain": {
+       "local": 0.9892086330935251,
+       "lookup1": 0.09848484848484848,
+       "lookup2": 0.04065040650406504
+      },
+      "register_chain": {
+       "register_chain": 0.06770833333333333
+      },
+      "assoc4": {
+       "assoc": 0.040229885057471264
+      },
+      "memory_mixed": {
+       "local": 0.8217054263565892,
+       "lookup1": 0.020833333333333332,
+       "register": 0.03125,
+       "assoc": 0.09230769230769231,
+       "overwritten": 0.04878048780487805,
+       "erased": 0.7567567567567568
+      },
+      "local": {
+       "local": 0.9969758064516129
+      }
+     },
+     "interventions": {
+      "resident": {
+       "lookup": {
+        "local": 0.9876543209876543,
+        "lookup1": 0.060240963855421686
+       },
+       "chain": {
+        "local": 0.9892086330935251,
+        "lookup1": 0.09848484848484848,
+        "lookup2": 0.04065040650406504
+       },
+       "register_chain": {
+        "register_chain": 0.06770833333333333
+       },
+       "assoc4": {
+        "assoc": 0.040229885057471264
+       },
+       "memory_mixed": {
+        "local": 0.8217054263565892,
+        "lookup1": 0.020833333333333332,
+        "register": 0.03125,
+        "assoc": 0.09230769230769231,
+        "overwritten": 0.04878048780487805,
+        "erased": 0.7567567567567568
+       },
+       "local": {
+        "local": 0.9969758064516129
+       }
+      },
+      "harp": {
+       "lookup": {
+        "local": 0.9876543209876543,
+        "lookup1": 0.060240963855421686
+       },
+       "chain": {
+        "local": 0.9892086330935251,
+        "lookup1": 0.09848484848484848,
+        "lookup2": 0.04065040650406504
+       },
+       "register_chain": {
+        "register_chain": 0.06770833333333333
+       },
+       "assoc4": {
+        "assoc": 0.040229885057471264
+       },
+       "memory_mixed": {
+        "local": 0.8217054263565892,
+        "lookup1": 0.020833333333333332,
+        "register": 0.03125,
+        "assoc": 0.09230769230769231,
+        "overwritten": 0.04878048780487805,
+        "erased": 0.7567567567567568
+       },
+       "local": {
+        "local": 0.9969758064516129
+       }
+      },
+      "apra": {
+       "lookup": {
+        "local": 0.9876543209876543,
+        "lookup1": 0.060240963855421686
+       },
+       "chain": {
+        "local": 0.9892086330935251,
+        "lookup1": 0.09848484848484848,
+        "lookup2": 0.04065040650406504
+       },
+       "register_chain": {
+        "register_chain": 0.06770833333333333
+       },
+       "assoc4": {
+        "assoc": 0.028735632183908046
+       },
+       "memory_mixed": {
+        "local": 0.8217054263565892,
+        "lookup1": 0.020833333333333332,
+        "register": 0.03125,
+        "assoc": 0.06153846153846154,
+        "overwritten": 0.024390243902439025,
+        "erased": 0.6756756756756757
+       },
+       "local": {
+        "local": 0.9969758064516129
+       }
+      },
+      "register": {
+       "lookup": {
+        "local": 0.14109347442680775,
+        "lookup1": 0.04417670682730924
+       },
+       "chain": {
+        "local": 0.18165467625899281,
+        "lookup1": 0.09090909090909091,
+        "lookup2": 0.04878048780487805
+       },
+       "register_chain": {
+        "register_chain": 0.07291666666666667
+       },
+       "assoc4": {
+        "assoc": 0.034482758620689655
+       },
+       "memory_mixed": {
+        "local": 0.13178294573643412,
+        "lookup1": 0.03125,
+        "register": 0.0,
+        "assoc": 0.09230769230769231,
+        "overwritten": 0.07317073170731707,
+        "erased": 0.7567567567567568
+       },
+       "local": {
+        "local": 0.16431451612903225
+       }
+      },
+      "ersa": {
+       "lookup": {
+        "local": 0.07936507936507936,
+        "lookup1": 0.012048192771084338
+       },
+       "chain": {
+        "local": 0.09352517985611511,
+        "lookup1": 0.007575757575757576,
+        "lookup2": 0.008130081300813009
+       },
+       "register_chain": {
+        "register_chain": 0.08333333333333333
+       },
+       "assoc4": {
+        "assoc": 0.06321839080459771
+       },
+       "memory_mixed": {
+        "local": 0.015503875968992248,
+        "lookup1": 0.052083333333333336,
+        "register": 0.015625,
+        "assoc": 0.015384615384615385,
+        "overwritten": 0.0,
+        "erased": 0.1891891891891892
+       },
+       "local": {
+        "local": 0.08770161290322581
+       }
+      },
+      "memory": {
+       "lookup": {
+        "local": 0.9876543209876543,
+        "lookup1": 0.060240963855421686
+       },
+       "chain": {
+        "local": 0.9892086330935251,
+        "lookup1": 0.09848484848484848,
+        "lookup2": 0.04065040650406504
+       },
+       "register_chain": {
+        "register_chain": 0.06770833333333333
+       },
+       "assoc4": {
+        "assoc": 0.040229885057471264
+       },
+       "memory_mixed": {
+        "local": 0.8217054263565892,
+        "lookup1": 0.020833333333333332,
+        "register": 0.03125,
+        "assoc": 0.09230769230769231,
+        "overwritten": 0.04878048780487805,
+        "erased": 0.7567567567567568
+       },
+       "local": {
+        "local": 0.9969758064516129
+       }
+      },
+      "relation:orient.query": {
+       "lookup": {
+        "local": 0.9876543209876543,
+        "lookup1": 0.060240963855421686
+       },
+       "chain": {
+        "local": 0.9892086330935251,
+        "lookup1": 0.09848484848484848,
+        "lookup2": 0.04065040650406504
+       },
+       "register_chain": {
+        "register_chain": 0.06770833333333333
+       },
+       "assoc4": {
+        "assoc": 0.040229885057471264
+       },
+       "memory_mixed": {
+        "local": 0.8217054263565892,
+        "lookup1": 0.020833333333333332,
+        "register": 0.03125,
+        "assoc": 0.09230769230769231,
+        "overwritten": 0.04878048780487805,
+        "erased": 0.7567567567567568
+       },
+       "local": {
+        "local": 0.9969758064516129
+       }
+      },
+      "relation:decide.query": {
+       "lookup": {
+        "local": 0.9876543209876543,
+        "lookup1": 0.060240963855421686
+       },
+       "chain": {
+        "local": 0.9892086330935251,
+        "lookup1": 0.09848484848484848,
+        "lookup2": 0.04065040650406504
+       },
+       "register_chain": {
+        "register_chain": 0.06770833333333333
+       },
+       "assoc4": {
+        "assoc": 0.040229885057471264
+       },
+       "memory_mixed": {
+        "local": 0.8217054263565892,
+        "lookup1": 0.020833333333333332,
+        "register": 0.03125,
+        "assoc": 0.09230769230769231,
+        "overwritten": 0.04878048780487805,
+        "erased": 0.7567567567567568
+       },
+       "local": {
+        "local": 0.9969758064516129
+       }
+      },
+      "relation:state.recall": {
+       "lookup": {
+        "local": 0.2768959435626102,
+        "lookup1": 0.07630522088353414
+       },
+       "chain": {
+        "local": 0.2643884892086331,
+        "lookup1": 0.10606060606060606,
+        "lookup2": 0.04065040650406504
+       },
+       "register_chain": {
+        "register_chain": 0.06770833333333333
+       },
+       "assoc4": {
+        "assoc": 0.04597701149425287
+       },
+       "memory_mixed": {
+        "local": 0.21705426356589147,
+        "lookup1": 0.020833333333333332,
+        "register": 0.03125,
+        "assoc": 0.09230769230769231,
+        "overwritten": 0.04878048780487805,
+        "erased": 0.7297297297297297
+       },
+       "local": {
+        "local": 0.24193548387096775
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "schema": "elpis-r14-causal-access/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "0c2fb7f75d1aed47fb888bac2ac3724db4d3eb97",
+  "dirty": false
+ },
+ "paths": [
+  {
+   "path": "retrieved HARP code (query -> page -> byte-table code)",
+   "consumers": [
+    "observe.evidence -> APRA",
+    "observe.publish",
+    "observe.stimulate",
+    "orient.query (extension lookup sources)"
+   ],
+   "severed_by": [
+    "resident",
+    "harp"
+   ]
+  },
+  {
+   "path": "selected page index",
+   "consumers": [
+    "operand value bytes (observe.retain, decide.lookup value source)",
+    "R14 memory value source \"retrieved\""
+   ],
+   "severed_by": [
+    "resident"
+   ],
+   "survives": [
+    "harp",
+    "apra"
+   ]
+  },
+  {
+   "path": "page bytes by index (value operand, retrieved memory value)",
+   "consumers": [
+    "state.copy",
+    "state.operand",
+    "explicit memory writes"
+   ],
+   "severed_by": [
+    "resident",
+    "relation:observe.retain",
+    "relation:state.copy",
+    "memory"
+   ]
+  },
+  {
+   "path": "operand lookups (R13 extension)",
+   "consumers": [
+    "orient.lookup",
+    "decide.lookup"
+   ],
+   "severed_by": [
+    "resident",
+    "relation:orient.lookup",
+    "relation:decide.lookup"
+   ]
+  },
+  {
+   "path": "published register and retained operand",
+   "consumers": [
+    "state.recall",
+    "state.operand",
+    "state.copy"
+   ],
+   "severed_by": [
+    "register"
+   ]
+  },
+  {
+   "path": "APRA refinement of the evidence",
+   "consumers": [
+    "decide.correct message",
+    "decide.query (second hop)",
+    "the latent"
+   ],
+   "severed_by": [
+    "apra"
+   ]
+  },
+  {
+   "path": "ERSA recurrence (orientation across bytes)",
+   "consumers": [
+    "every head"
+   ],
+   "severed_by": [
+    "ersa_recurrence",
+    "ersa"
+   ]
+  },
+  {
+   "path": "ERSA stimulation (input of the next byte step)",
+   "consumers": [
+    "orientation"
+   ],
+   "severed_by": [
+    "relation:observe.stimulate",
+    "relation:orient.stimulate"
+   ]
+  },
+  {
+   "path": "explicit ERSA memory (R14 operations)",
+   "consumers": [
+    "read message",
+    "copy into the latent"
+   ],
+   "severed_by": [
+    "memory"
+   ]
+  }
+ ]
+}

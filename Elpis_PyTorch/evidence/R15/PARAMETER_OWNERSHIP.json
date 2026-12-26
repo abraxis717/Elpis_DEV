@@ -1,0 +1,3286 @@
+{
+ "arm": "r15",
+ "buffers": {
+  "core.backbone.walsh": [
+   6,
+   128
+  ],
+  "geometry.key": [
+   4,
+   32
+  ]
+ },
+ "checkpoint_sha256": "47d8f2d382edd1a50e73a8e7434ff135f216f740e4df6f9d22d66eae412a1dbe",
+ "frozen": 652972,
+ "frozen_digest": {
+  "after": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+  "before": "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+  "frozen_parameters": 652972,
+  "trainable_parameters": 273896,
+  "unchanged": true
+ },
+ "linear_macs_per_row": {
+  "act": 189184,
+  "decide": 56384,
+  "evidence": 36864,
+  "orient_decide": 44864,
+  "query": 2048,
+  "refine": 425984
+ },
+ "owners": {
+  "control/bridge": {
+   "parameters": 256,
+   "tensors": 1,
+   "updated": 256,
+   "with_gradient": 256
+  },
+  "control/encode": {
+   "parameters": 3072,
+   "tensors": 3,
+   "updated": 3072,
+   "with_gradient": 3072
+  },
+  "control/facts": {
+   "parameters": 512,
+   "tensors": 1,
+   "updated": 512,
+   "with_gradient": 512
+  },
+  "control/head": {
+   "parameters": 910,
+   "tensors": 6,
+   "updated": 910,
+   "with_gradient": 910
+  },
+  "control/inject": {
+   "parameters": 2048,
+   "tensors": 2,
+   "updated": 2048,
+   "with_gradient": 2048
+  },
+  "control/to_query": {
+   "parameters": 2048,
+   "tensors": 1,
+   "updated": 2048,
+   "with_gradient": 2048
+  },
+  "faculty/act": {
+   "parameters": 49856,
+   "tensors": 19,
+   "updated": 49856,
+   "with_gradient": 49856
+  },
+  "faculty/decide": {
+   "parameters": 50049,
+   "tensors": 17,
+   "updated": 41664,
+   "with_gradient": 41664
+  },
+  "faculty/geometry": {
+   "parameters": 24896,
+   "tensors": 9,
+   "updated": 16576,
+   "with_gradient": 16576
+  },
+  "faculty/observe": {
+   "parameters": 50049,
+   "tensors": 17,
+   "updated": 41729,
+   "with_gradient": 41729
+  },
+  "faculty/orient": {
+   "parameters": 37893,
+   "tensors": 19,
+   "updated": 37633,
+   "with_gradient": 37633
+  },
+  "faculty/state": {
+   "parameters": 20736,
+   "tensors": 9,
+   "updated": 20736,
+   "with_gradient": 20736
+  },
+  "faculty/temporal": {
+   "parameters": 16706,
+   "tensors": 9,
+   "updated": 16706,
+   "with_gradient": 16706
+  },
+  "memory": {
+   "parameters": 14865,
+   "tensors": 8,
+   "updated": 14865,
+   "with_gradient": 14865
+  }
+ },
+ "seed": 40001,
+ "tensors": [
+  {
+   "count": 256,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.01913551799952984,
+   "name": "relational.faculties.orient.relation",
+   "owner": "faculty/orient",
+   "shape": [
+    4,
+    64
+   ],
+   "update_rms": 0.37125420570373535
+  },
+  {
+   "count": 128,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.orient.inputs.h.0.weight",
+   "owner": "faculty/orient",
+   "shape": [
+    128
+   ],
+   "update_rms": 0.15573818981647491
+  },
+  {
+   "count": 8192,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.05057419091463089,
+   "name": "relational.faculties.orient.inputs.h.1.weight",
+   "owner": "faculty/orient",
+   "shape": [
+    64,
+    128
+   ],
+   "update_rms": 0.11787307262420654
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.orient.norm.weight",
+   "owner": "faculty/orient",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.2843889594078064
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07171965390443802,
+   "name": "relational.faculties.orient.block.gate.weight",
+   "owner": "faculty/orient",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.13695745170116425
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0722503662109375,
+   "name": "relational.faculties.orient.block.up.weight",
+   "owner": "faculty/orient",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.13746638596057892
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07228926569223404,
+   "name": "relational.faculties.orient.block.out.weight",
+   "owner": "faculty/orient",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.11732432246208191
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.orient.heads.orient_route.weight",
+   "owner": "faculty/orient",
+   "shape": [
+    1,
+    64
+   ],
+   "update_rms": 0.0
+  },
+  {
+   "count": 1,
+   "families_with_gradient": [],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.orient.heads.orient_route.bias",
+   "owner": "faculty/orient",
+   "shape": [
+    1
+   ],
+   "update_rms": 0.0
+  },
+  {
+   "count": 192,
+   "families_with_gradient": [],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.orient.heads.orient_route_value.weight",
+   "owner": "faculty/orient",
+   "shape": [
+    3,
+    64
+   ],
+   "update_rms": 0.0
+  },
+  {
+   "count": 3,
+   "families_with_gradient": [],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.orient.heads.orient_route_value.bias",
+   "owner": "faculty/orient",
+   "shape": [
+    3
+   ],
+   "update_rms": 0.0
+  },
+  {
+   "count": 8192,
+   "families_with_gradient": [
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.orient.heads.orient_query.weight",
+   "owner": "faculty/orient",
+   "shape": [
+    128,
+    64
+   ],
+   "update_rms": 0.02031833864748478
+  },
+  {
+   "count": 128,
+   "families_with_gradient": [
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.orient.heads.orient_query.bias",
+   "owner": "faculty/orient",
+   "shape": [
+    128
+   ],
+   "update_rms": 0.019012948498129845
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.orient.heads.orient_guide.weight",
+   "owner": "faculty/orient",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.09319911152124405
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.orient.heads.orient_guide.bias",
+   "owner": "faculty/orient",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.1310093104839325
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "assoc",
+    "chase",
+    "overwrite",
+    "erase"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.orient.heads.orient_publish.weight",
+   "owner": "faculty/orient",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.08350933343172073
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "assoc",
+    "chase",
+    "overwrite",
+    "erase"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.orient.heads.orient_publish.bias",
+   "owner": "faculty/orient",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.06680158525705338
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.orient.heads.orient_publish_gate.weight",
+   "owner": "faculty/orient",
+   "shape": [
+    1,
+    64
+   ],
+   "update_rms": 0.006055365316569805
+  },
+  {
+   "count": 1,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 3.0,
+   "name": "relational.faculties.orient.heads.orient_publish_gate.bias",
+   "owner": "faculty/orient",
+   "shape": [
+    1
+   ],
+   "update_rms": 0.5416080951690674
+  },
+  {
+   "count": 192,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.019741488620638847,
+   "name": "relational.faculties.observe.relation",
+   "owner": "faculty/observe",
+   "shape": [
+    3,
+    64
+   ],
+   "update_rms": 0.27499088644981384
+  },
+  {
+   "count": 128,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.observe.inputs.code.0.weight",
+   "owner": "faculty/observe",
+   "shape": [
+    128
+   ],
+   "update_rms": 0.16390275955200195
+  },
+  {
+   "count": 8192,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.05105612426996231,
+   "name": "relational.faculties.observe.inputs.code.1.weight",
+   "owner": "faculty/observe",
+   "shape": [
+    64,
+    128
+   ],
+   "update_rms": 0.11676382273435593
+  },
+  {
+   "count": 128,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.observe.inputs.h.0.weight",
+   "owner": "faculty/observe",
+   "shape": [
+    128
+   ],
+   "update_rms": 0.15459254384040833
+  },
+  {
+   "count": 8192,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.05103830620646477,
+   "name": "relational.faculties.observe.inputs.h.1.weight",
+   "owner": "faculty/observe",
+   "shape": [
+    64,
+    128
+   ],
+   "update_rms": 0.10796228796243668
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.observe.norm.weight",
+   "owner": "faculty/observe",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.11832410097122192
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07223004847764969,
+   "name": "relational.faculties.observe.block.gate.weight",
+   "owner": "faculty/observe",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.09309658408164978
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07266101986169815,
+   "name": "relational.faculties.observe.block.up.weight",
+   "owner": "faculty/observe",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.09879114478826523
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07205377519130707,
+   "name": "relational.faculties.observe.block.out.weight",
+   "owner": "faculty/observe",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.08864220976829529
+  },
+  {
+   "count": 8192,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.observe.heads.observe_evidence.weight",
+   "owner": "faculty/observe",
+   "shape": [
+    128,
+    64
+   ],
+   "update_rms": 0.07909296452999115
+  },
+  {
+   "count": 128,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.observe.heads.observe_evidence.bias",
+   "owner": "faculty/observe",
+   "shape": [
+    128
+   ],
+   "update_rms": 0.05847607180476189
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.observe.heads.observe_publish.weight",
+   "owner": "faculty/observe",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.08900526911020279
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.observe.heads.observe_publish.bias",
+   "owner": "faculty/observe",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.0332498624920845
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.observe.heads.observe_publish_gate.weight",
+   "owner": "faculty/observe",
+   "shape": [
+    1,
+    64
+   ],
+   "update_rms": 0.01054286863654852
+  },
+  {
+   "count": 1,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 3.0,
+   "name": "relational.faculties.observe.heads.observe_publish_gate.bias",
+   "owner": "faculty/observe",
+   "shape": [
+    1
+   ],
+   "update_rms": 0.5499281883239746
+  },
+  {
+   "count": 8192,
+   "families_with_gradient": [],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.observe.heads.observe_stimulate.weight",
+   "owner": "faculty/observe",
+   "shape": [
+    128,
+    64
+   ],
+   "update_rms": 0.0
+  },
+  {
+   "count": 128,
+   "families_with_gradient": [],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.observe.heads.observe_stimulate.bias",
+   "owner": "faculty/observe",
+   "shape": [
+    128
+   ],
+   "update_rms": 0.0
+  },
+  {
+   "count": 192,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0185963436961174,
+   "name": "relational.faculties.decide.relation",
+   "owner": "faculty/decide",
+   "shape": [
+    3,
+    64
+   ],
+   "update_rms": 0.14255309104919434
+  },
+  {
+   "count": 128,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.decide.inputs.d.0.weight",
+   "owner": "faculty/decide",
+   "shape": [
+    128
+   ],
+   "update_rms": 0.2862582802772522
+  },
+  {
+   "count": 8192,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.05103763937950134,
+   "name": "relational.faculties.decide.inputs.d.1.weight",
+   "owner": "faculty/decide",
+   "shape": [
+    64,
+    128
+   ],
+   "update_rms": 0.06806813925504684
+  },
+  {
+   "count": 128,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.decide.inputs.z.0.weight",
+   "owner": "faculty/decide",
+   "shape": [
+    128
+   ],
+   "update_rms": 0.21936972439289093
+  },
+  {
+   "count": 8192,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.05086270347237587,
+   "name": "relational.faculties.decide.inputs.z.1.weight",
+   "owner": "faculty/decide",
+   "shape": [
+    64,
+    128
+   ],
+   "update_rms": 0.056668221950531006
+  },
+  {
+   "count": 128,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.decide.inputs.h.0.weight",
+   "owner": "faculty/decide",
+   "shape": [
+    128
+   ],
+   "update_rms": 0.2123812735080719
+  },
+  {
+   "count": 8192,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.050960034132003784,
+   "name": "relational.faculties.decide.inputs.h.1.weight",
+   "owner": "faculty/decide",
+   "shape": [
+    64,
+    128
+   ],
+   "update_rms": 0.05701866000890732
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.decide.norm.weight",
+   "owner": "faculty/decide",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.12496540695428848
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07198121398687363,
+   "name": "relational.faculties.decide.block.gate.weight",
+   "owner": "faculty/decide",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.08868826180696487
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07246599346399307,
+   "name": "relational.faculties.decide.block.up.weight",
+   "owner": "faculty/decide",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.08648942410945892
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07234233617782593,
+   "name": "relational.faculties.decide.block.out.weight",
+   "owner": "faculty/decide",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.09192560613155365
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "walk",
+    "relation",
+    "held",
+    "join",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.decide.heads.decide_correct.weight",
+   "owner": "faculty/decide",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.06345126777887344
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "walk",
+    "relation",
+    "held",
+    "join",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.decide.heads.decide_correct.bias",
+   "owner": "faculty/decide",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.3163090646266937
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.decide.heads.decide_continue.weight",
+   "owner": "faculty/decide",
+   "shape": [
+    1,
+    64
+   ],
+   "update_rms": 0.0
+  },
+  {
+   "count": 1,
+   "families_with_gradient": [],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.decide.heads.decide_continue.bias",
+   "owner": "faculty/decide",
+   "shape": [
+    1
+   ],
+   "update_rms": 0.0
+  },
+  {
+   "count": 8192,
+   "families_with_gradient": [],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.decide.heads.decide_query.weight",
+   "owner": "faculty/decide",
+   "shape": [
+    128,
+    64
+   ],
+   "update_rms": 0.0
+  },
+  {
+   "count": 128,
+   "families_with_gradient": [],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.decide.heads.decide_query.bias",
+   "owner": "faculty/decide",
+   "shape": [
+    128
+   ],
+   "update_rms": 0.0
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.017422784119844437,
+   "name": "relational.faculties.act.relation",
+   "owner": "faculty/act",
+   "shape": [
+    1,
+    64
+   ],
+   "update_rms": 0.09375215321779251
+  },
+  {
+   "count": 128,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.act.inputs.z.0.weight",
+   "owner": "faculty/act",
+   "shape": [
+    128
+   ],
+   "update_rms": 0.23228582739830017
+  },
+  {
+   "count": 8192,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.05086151510477066,
+   "name": "relational.faculties.act.inputs.z.1.weight",
+   "owner": "faculty/act",
+   "shape": [
+    64,
+    128
+   ],
+   "update_rms": 0.133433535695076
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.act.inputs.guide.0.weight",
+   "owner": "faculty/act",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.4609696567058563
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07237721979618073,
+   "name": "relational.faculties.act.inputs.guide.1.weight",
+   "owner": "faculty/act",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.057251326739788055
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "walk",
+    "relation",
+    "held",
+    "join",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.act.inputs.correct.0.weight",
+   "owner": "faculty/act",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.3449910879135132
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "walk",
+    "relation",
+    "held",
+    "join",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07218819111585617,
+   "name": "relational.faculties.act.inputs.correct.1.weight",
+   "owner": "faculty/act",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.14860472083091736
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.act.inputs.geometry.0.weight",
+   "owner": "faculty/act",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.5372750163078308
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07205141335725784,
+   "name": "relational.faculties.act.inputs.geometry.1.weight",
+   "owner": "faculty/act",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.05027829483151436
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.act.inputs.temporal.0.weight",
+   "owner": "faculty/act",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.4135802090167999
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07258179038763046,
+   "name": "relational.faculties.act.inputs.temporal.1.weight",
+   "owner": "faculty/act",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.06582696735858917
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.act.inputs.recall.0.weight",
+   "owner": "faculty/act",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.23280057311058044
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07263603806495667,
+   "name": "relational.faculties.act.inputs.recall.1.weight",
+   "owner": "faculty/act",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.11042417585849762
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.act.norm.weight",
+   "owner": "faculty/act",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.25892823934555054
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07234098762273788,
+   "name": "relational.faculties.act.block.gate.weight",
+   "owner": "faculty/act",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.1567116230726242
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07183130830526352,
+   "name": "relational.faculties.act.block.up.weight",
+   "owner": "faculty/act",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.15290237963199615
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07129160314798355,
+   "name": "relational.faculties.act.block.out.weight",
+   "owner": "faculty/act",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.16192716360092163
+  },
+  {
+   "count": 8192,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.act.heads.act_integrate.weight",
+   "owner": "faculty/act",
+   "shape": [
+    128,
+    64
+   ],
+   "update_rms": 0.09859862178564072
+  },
+  {
+   "count": 128,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.act.heads.act_integrate.bias",
+   "owner": "faculty/act",
+   "shape": [
+    128
+   ],
+   "update_rms": 0.24358631670475006
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.022101683542132378,
+   "name": "relational.faculties.geometry.relation",
+   "owner": "faculty/geometry",
+   "shape": [
+    1,
+    64
+   ],
+   "update_rms": 0.031599994748830795
+  },
+  {
+   "count": 128,
+   "families_with_gradient": [],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.geometry.inputs.a.0.weight",
+   "owner": "faculty/geometry",
+   "shape": [
+    128
+   ],
+   "update_rms": 0.0
+  },
+  {
+   "count": 8192,
+   "families_with_gradient": [],
+   "initial_rms": 0.05140575394034386,
+   "name": "relational.faculties.geometry.inputs.a.1.weight",
+   "owner": "faculty/geometry",
+   "shape": [
+    64,
+    128
+   ],
+   "update_rms": 0.0
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.geometry.norm.weight",
+   "owner": "faculty/geometry",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.06695422530174255
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07277531921863556,
+   "name": "relational.faculties.geometry.block.gate.weight",
+   "owner": "faculty/geometry",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.04479463770985603
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0727301687002182,
+   "name": "relational.faculties.geometry.block.up.weight",
+   "owner": "faculty/geometry",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.0429043173789978
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0724802315235138,
+   "name": "relational.faculties.geometry.block.out.weight",
+   "owner": "faculty/geometry",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.06029748544096947
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.geometry.heads.geometry_condition.weight",
+   "owner": "faculty/geometry",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.06404627114534378
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.geometry.heads.geometry_condition.bias",
+   "owner": "faculty/geometry",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.027262261137366295
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.017581602558493614,
+   "name": "relational.faculties.temporal.relation",
+   "owner": "faculty/temporal",
+   "shape": [
+    1,
+    64
+   ],
+   "update_rms": 0.05269911512732506
+  },
+  {
+   "count": 2,
+   "families_with_gradient": [
+    "temporal"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.temporal.inputs.s.0.weight",
+   "owner": "faculty/temporal",
+   "shape": [
+    2
+   ],
+   "update_rms": 0.08681904524564743
+  },
+  {
+   "count": 128,
+   "families_with_gradient": [
+    "temporal"
+   ],
+   "initial_rms": 0.42559319734573364,
+   "name": "relational.faculties.temporal.inputs.s.1.weight",
+   "owner": "faculty/temporal",
+   "shape": [
+    64,
+    2
+   ],
+   "update_rms": 0.0725659653544426
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.temporal.norm.weight",
+   "owner": "faculty/temporal",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.08760888874530792
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07194855809211731,
+   "name": "relational.faculties.temporal.block.gate.weight",
+   "owner": "faculty/temporal",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.06978725641965866
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07229546457529068,
+   "name": "relational.faculties.temporal.block.up.weight",
+   "owner": "faculty/temporal",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.059635911136865616
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07286147028207779,
+   "name": "relational.faculties.temporal.block.out.weight",
+   "owner": "faculty/temporal",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.0754338726401329
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.temporal.heads.temporal_condition.weight",
+   "owner": "faculty/temporal",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.06697998940944672
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.temporal.heads.temporal_condition.bias",
+   "owner": "faculty/temporal",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.03252963721752167
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.017370663583278656,
+   "name": "relational.faculties.state.relation",
+   "owner": "faculty/state",
+   "shape": [
+    1,
+    64
+   ],
+   "update_rms": 0.10289397835731506
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "assoc",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "erase",
+    "join",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.state.inputs.r.0.weight",
+   "owner": "faculty/state",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.18112730979919434
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "assoc",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "erase",
+    "join",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07217656075954437,
+   "name": "relational.faculties.state.inputs.r.1.weight",
+   "owner": "faculty/state",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.05705903843045235
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.faculties.state.norm.weight",
+   "owner": "faculty/state",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.17036095261573792
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07305063307285309,
+   "name": "relational.faculties.state.block.gate.weight",
+   "owner": "faculty/state",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.07186077535152435
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07201232761144638,
+   "name": "relational.faculties.state.block.up.weight",
+   "owner": "faculty/state",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.06443861871957779
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07205749303102493,
+   "name": "relational.faculties.state.block.out.weight",
+   "owner": "faculty/state",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.06037571281194687
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.state.heads.state_recall.weight",
+   "owner": "faculty/state",
+   "shape": [
+    64,
+    64
+   ],
+   "update_rms": 0.06335897743701935
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.faculties.state.heads.state_recall.bias",
+   "owner": "faculty/state",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.11784577369689941
+  },
+  {
+   "count": 64,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.02029167301952839,
+   "name": "relational.memory.embedding",
+   "owner": "memory",
+   "shape": [
+    64
+   ],
+   "update_rms": 0.9673404693603516
+  },
+  {
+   "count": 256,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.memory.window.0.weight",
+   "owner": "memory",
+   "shape": [
+    256
+   ],
+   "update_rms": 0.5843255519866943
+  },
+  {
+   "count": 4096,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.03653194382786751,
+   "name": "relational.memory.window.1.weight",
+   "owner": "memory",
+   "shape": [
+    16,
+    256
+   ],
+   "update_rms": 0.18592536449432373
+  },
+  {
+   "count": 1024,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.14575372636318207,
+   "name": "relational.memory.window.2.weight",
+   "owner": "memory",
+   "shape": [
+    64,
+    16
+   ],
+   "update_rms": 0.25129297375679016
+  },
+  {
+   "count": 1088,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.memory.head.weight",
+   "owner": "memory",
+   "shape": [
+    17,
+    64
+   ],
+   "update_rms": 0.13144855201244354
+  },
+  {
+   "count": 17,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 1.2602521181106567,
+   "name": "relational.memory.head.bias",
+   "owner": "memory",
+   "shape": [
+    17
+   ],
+   "update_rms": 1.0394395589828491
+  },
+  {
+   "count": 128,
+   "families_with_gradient": [
+    "assoc",
+    "register",
+    "register_lookup",
+    "overwrite",
+    "held",
+    "erase",
+    "join",
+    "retain",
+    "pair"
+   ],
+   "initial_rms": 1.0,
+   "name": "relational.memory.message.0.weight",
+   "owner": "memory",
+   "shape": [
+    128
+   ],
+   "update_rms": 0.14760775864124298
+  },
+  {
+   "count": 8192,
+   "families_with_gradient": [
+    "assoc",
+    "register",
+    "register_lookup",
+    "overwrite",
+    "held",
+    "erase",
+    "join",
+    "retain",
+    "pair"
+   ],
+   "initial_rms": 0.05126410722732544,
+   "name": "relational.memory.message.1.weight",
+   "owner": "memory",
+   "shape": [
+    64,
+    128
+   ],
+   "update_rms": 0.12390518188476562
+  },
+  {
+   "count": 1024,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.07068844884634018,
+   "name": "relational.control.encode.local.weight",
+   "owner": "control/encode",
+   "shape": [
+    16,
+    64
+   ],
+   "update_rms": 0.1029091626405716
+  },
+  {
+   "count": 1024,
+   "families_with_gradient": [
+    "assoc",
+    "register",
+    "register_lookup",
+    "overwrite",
+    "held",
+    "erase",
+    "join",
+    "retain",
+    "pair"
+   ],
+   "initial_rms": 0.07105258852243423,
+   "name": "relational.control.encode.memory.weight",
+   "owner": "control/encode",
+   "shape": [
+    16,
+    64
+   ],
+   "update_rms": 0.12097591906785965
+  },
+  {
+   "count": 1024,
+   "families_with_gradient": [
+    "chain",
+    "chase",
+    "walk",
+    "relation",
+    "unresolved",
+    "redirect"
+   ],
+   "initial_rms": 0.07166443020105362,
+   "name": "relational.control.encode.decision.weight",
+   "owner": "control/encode",
+   "shape": [
+    16,
+    64
+   ],
+   "update_rms": 0.055371977388858795
+  },
+  {
+   "count": 256,
+   "families_with_gradient": [
+    "chain",
+    "chase",
+    "walk",
+    "relation",
+    "unresolved",
+    "redirect"
+   ],
+   "initial_rms": 0.25,
+   "name": "relational.control.bridge.weight",
+   "owner": "control/bridge",
+   "shape": [
+    16,
+    16
+   ],
+   "update_rms": 0.04658611863851547
+  },
+  {
+   "count": 2048,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.1423260122537613,
+   "name": "relational.control.to_query.weight",
+   "owner": "control/to_query",
+   "shape": [
+    128,
+    16
+   ],
+   "update_rms": 0.10068973153829575
+  },
+  {
+   "count": 1024,
+   "families_with_gradient": [
+    "assoc",
+    "register",
+    "register_lookup",
+    "overwrite",
+    "held",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.control.inject.orient.weight",
+   "owner": "control/inject",
+   "shape": [
+    64,
+    16
+   ],
+   "update_rms": 0.48502853512763977
+  },
+  {
+   "count": 1024,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.control.inject.decide.weight",
+   "owner": "control/inject",
+   "shape": [
+    64,
+    16
+   ],
+   "update_rms": 0.1961509883403778
+  },
+  {
+   "count": 512,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.control.facts.weight",
+   "owner": "control/facts",
+   "shape": [
+    64,
+    8
+   ],
+   "update_rms": 0.40000292658805847
+  },
+  {
+   "count": 320,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.control.head.orient.weight",
+   "owner": "control/head",
+   "shape": [
+    5,
+    64
+   ],
+   "update_rms": 0.20645466446876526
+  },
+  {
+   "count": 5,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.control.head.orient.bias",
+   "owner": "control/head",
+   "shape": [
+    5
+   ],
+   "update_rms": 0.8856240510940552
+  },
+  {
+   "count": 320,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.control.head.decide.weight",
+   "owner": "control/head",
+   "shape": [
+    5,
+    64
+   ],
+   "update_rms": 0.19078503549098969
+  },
+  {
+   "count": 5,
+   "families_with_gradient": [
+    "lookup",
+    "chain",
+    "chase",
+    "register_lookup",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "join",
+    "unresolved",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.control.head.decide.bias",
+   "owner": "control/head",
+   "shape": [
+    5
+   ],
+   "update_rms": 0.471341609954834
+  },
+  {
+   "count": 256,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.control.head.act.weight",
+   "owner": "control/head",
+   "shape": [
+    4,
+    64
+   ],
+   "update_rms": 0.1569172739982605
+  },
+  {
+   "count": 4,
+   "families_with_gradient": [
+    "lookup",
+    "local",
+    "chain",
+    "assoc",
+    "register",
+    "chase",
+    "register_lookup",
+    "overwrite",
+    "walk",
+    "relation",
+    "delayed",
+    "held",
+    "temporal",
+    "geometric",
+    "erase",
+    "join",
+    "retain",
+    "pair",
+    "redirect"
+   ],
+   "initial_rms": 0.0,
+   "name": "relational.control.head.act.bias",
+   "owner": "control/head",
+   "shape": [
+    4
+   ],
+   "update_rms": 0.17697811126708984
+  }
+ ],
+ "trainable": 273896,
+ "trainable_with_gradient": 248611
+}

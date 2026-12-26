@@ -1,0 +1,574 @@
+{
+ "schema": "elpis-component-sharing/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "901631d74b45ccea1137b19efaa3c2fed2cc19f7",
+  "dirty": false
+ },
+ "items": 16,
+ "threads": 4,
+ "intra_op_threads": 4,
+ "components": {
+  "HARP page encoding": {
+   "modes": {
+    "independent": {
+     "exact": true,
+     "us_per_item": 420.2
+    },
+    "serial": {
+     "exact": true,
+     "us_per_item": 368.2
+    },
+    "interleaved": {
+     "exact": true,
+     "us_per_item": 376.2
+    },
+    "batched": {
+     "exact": true,
+     "us_per_item": 122.6
+    },
+    "concurrent": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 1386.1
+    },
+    "concurrent_one_intraop_thread": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 1320.3
+    }
+   },
+   "verdict": "shared_batched_and_concurrent",
+   "mutable_attributes": [],
+   "note": "pages of different drones are independent rows of one encoder call"
+  },
+  "HARP query projection": {
+   "modes": {
+    "independent": {
+     "exact": true,
+     "us_per_item": 29.8
+    },
+    "serial": {
+     "exact": true,
+     "us_per_item": 21.7
+    },
+    "interleaved": {
+     "exact": true,
+     "us_per_item": 20.9
+    },
+    "batched": {
+     "exact": true,
+     "us_per_item": 29.2
+    },
+    "concurrent": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 80.6
+    },
+    "concurrent_one_intraop_thread": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 217.1
+    }
+   },
+   "verdict": "shared_batched_and_concurrent",
+   "mutable_attributes": [],
+   "note": ""
+  },
+  "HARP resident retrieval": {
+   "modes": {
+    "independent": {
+     "exact": true,
+     "us_per_item": 119.8
+    },
+    "serial": {
+     "exact": true,
+     "us_per_item": 103.9
+    },
+    "interleaved": {
+     "exact": true,
+     "us_per_item": 92.3
+    },
+    "batched": {
+     "exact": null,
+     "reason": "no batched kernel"
+    },
+    "concurrent": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 942.1
+    },
+    "concurrent_one_intraop_thread": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 796.7
+    }
+   },
+   "verdict": "shared_concurrent",
+   "mutable_attributes": [],
+   "note": "per-drone carrier over shared content; candidate sets are per drone (not batched)"
+  },
+  "HARP resident retrieval (segmented)": {
+   "modes": {
+    "independent": {
+     "exact": true,
+     "us_per_item": 91.0
+    },
+    "serial": {
+     "exact": true,
+     "us_per_item": 72.2
+    },
+    "interleaved": {
+     "exact": true,
+     "us_per_item": 77.5
+    },
+    "batched": {
+     "exact": null,
+     "reason": "no batched kernel"
+    },
+    "concurrent": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 596.4
+    },
+    "concurrent_one_intraop_thread": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 538.2
+    }
+   },
+   "verdict": "shared_concurrent",
+   "mutable_attributes": [],
+   "note": "per-drone chain over content-addressed blocks and directories"
+  },
+  "ERSA recurrent transition": {
+   "modes": {
+    "independent": {
+     "exact": true,
+     "us_per_item": 1780.6
+    },
+    "serial": {
+     "exact": true,
+     "us_per_item": 1641.8
+    },
+    "interleaved": {
+     "exact": true,
+     "us_per_item": 1610.0
+    },
+    "batched": {
+     "exact": true,
+     "us_per_item": 444.8
+    },
+    "concurrent": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 8337.9
+    },
+    "concurrent_one_intraop_thread": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 9000.2
+    }
+   },
+   "verdict": "shared_batched_and_concurrent",
+   "mutable_attributes": [],
+   "note": ""
+  },
+  "APRA decision latent": {
+   "modes": {
+    "independent": {
+     "exact": true,
+     "us_per_item": 405.0
+    },
+    "serial": {
+     "exact": true,
+     "us_per_item": 363.1
+    },
+    "interleaved": {
+     "exact": true,
+     "us_per_item": 568.9
+    },
+    "batched": {
+     "exact": true,
+     "us_per_item": 184.9
+    },
+    "concurrent": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 3355.5
+    },
+    "concurrent_one_intraop_thread": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 3572.9
+    }
+   },
+   "verdict": "shared_batched_and_concurrent",
+   "mutable_attributes": [],
+   "note": ""
+  },
+  "APRA anchored refinement": {
+   "modes": {
+    "independent": {
+     "exact": true,
+     "us_per_item": 1367.4
+    },
+    "serial": {
+     "exact": true,
+     "us_per_item": 1541.6
+    },
+    "interleaved": {
+     "exact": true,
+     "us_per_item": 1518.3
+    },
+    "batched": {
+     "exact": true,
+     "us_per_item": 601.3
+    },
+    "concurrent": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 7742.3
+    },
+    "concurrent_one_intraop_thread": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 7737.8
+    }
+   },
+   "verdict": "shared_batched_and_concurrent",
+   "mutable_attributes": [],
+   "note": ""
+  },
+  "Decode readout": {
+   "modes": {
+    "independent": {
+     "exact": true,
+     "us_per_item": 279.0
+    },
+    "serial": {
+     "exact": true,
+     "us_per_item": 291.3
+    },
+    "interleaved": {
+     "exact": true,
+     "us_per_item": 282.1
+    },
+    "batched": {
+     "exact": true,
+     "us_per_item": 107.8
+    },
+    "concurrent": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 1725.9
+    },
+    "concurrent_one_intraop_thread": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 1862.9
+    }
+   },
+   "verdict": "shared_batched_and_concurrent",
+   "mutable_attributes": [],
+   "note": ""
+  },
+  "APRA evidence recurrence": {
+   "modes": {
+    "independent": {
+     "exact": true,
+     "us_per_item": 17123.3
+    },
+    "serial": {
+     "exact": true,
+     "us_per_item": 12436.5
+    },
+    "interleaved": {
+     "exact": true,
+     "us_per_item": 12364.3
+    },
+    "batched": {
+     "exact": null,
+     "reason": "no batched kernel"
+    },
+    "concurrent": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 47500.7
+    },
+    "concurrent_one_intraop_thread": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 46097.1
+    }
+   },
+   "verdict": "shared_concurrent",
+   "mutable_attributes": [
+    "EvidenceRefiner.interpretation.hop_transform (was assigned per call; now a context variable)"
+   ],
+   "note": "interleaved per hop in the runtime; the block encoder is not batched across drones (measured 1.15-1.25x)"
+  },
+  "Sophontic conditioning / TBCC coupling": {
+   "modes": {
+    "independent": {
+     "exact": true,
+     "us_per_item": 484.1
+    },
+    "serial": {
+     "exact": true,
+     "us_per_item": 476.4
+    },
+    "interleaved": {
+     "exact": true,
+     "us_per_item": 542.6
+    },
+    "batched": {
+     "exact": true,
+     "us_per_item": 179.4
+    },
+    "concurrent": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 2880.6
+    },
+    "concurrent_one_intraop_thread": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 2951.2
+    }
+   },
+   "verdict": "shared_batched_and_concurrent",
+   "mutable_attributes": [],
+   "note": ""
+  },
+  "expert substrate": {
+   "modes": {
+    "independent": {
+     "exact": true,
+     "us_per_item": 189.0
+    },
+    "serial": {
+     "exact": true,
+     "us_per_item": 139.1
+    },
+    "interleaved": {
+     "exact": true,
+     "us_per_item": 134.8
+    },
+    "batched": {
+     "exact": true,
+     "us_per_item": 85.9
+    },
+    "concurrent": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 845.0
+    },
+    "concurrent_one_intraop_thread": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 943.6
+    }
+   },
+   "verdict": "shared_batched_and_concurrent",
+   "mutable_attributes": [
+    "ExpertSubstrate.usage_by_site (global tallies)",
+    "ExpertSubstrate.disabled (configuration)"
+   ],
+   "note": "outputs are exact in every mode; usage tallies counted 848 of 848 rows (R11 defers tallies; appends to the queue are atomic)"
+  },
+  "per-call hop transforms (evidence recurrence)": {
+   "modes": {
+    "independent": {
+     "exact": true,
+     "us_per_item": 11961.0
+    },
+    "serial": {
+     "exact": true,
+     "us_per_item": 11199.8
+    },
+    "interleaved": {
+     "exact": true,
+     "us_per_item": 11086.7
+    },
+    "batched": {
+     "exact": null,
+     "reason": "no batched kernel"
+    },
+    "concurrent": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 39094.1
+    },
+    "concurrent_one_intraop_thread": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 29359.4
+    }
+   },
+   "verdict": "shared_concurrent",
+   "mutable_attributes": [],
+   "note": "each worker passes a different transform; a module-level assignment would leak between threads"
+  },
+  "TEMP policy updates": {
+   "modes": {
+    "independent": {
+     "exact": true,
+     "us_per_item": 80349.1
+    },
+    "serial": {
+     "exact": true,
+     "us_per_item": 80498.7
+    },
+    "interleaved": {
+     "exact": true,
+     "us_per_item": 79986.8
+    },
+    "batched": {
+     "exact": null,
+     "reason": "no batched kernel"
+    },
+    "concurrent": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 8948.3
+    },
+    "concurrent_one_intraop_thread": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 8017.1
+    }
+   },
+   "verdict": "shared_concurrent",
+   "mutable_attributes": [],
+   "note": "state is per channel; one shared executor processes all channels in order"
+  },
+  "forecasting interface (stand-in forecaster)": {
+   "modes": {
+    "independent": {
+     "exact": true,
+     "us_per_item": 84324.3
+    },
+    "serial": {
+     "exact": true,
+     "us_per_item": 81996.4
+    },
+    "interleaved": {
+     "exact": true,
+     "us_per_item": 80744.2
+    },
+    "batched": {
+     "exact": null,
+     "reason": "no batched kernel"
+    },
+    "concurrent": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 10982.4
+    },
+    "concurrent_one_intraop_thread": {
+     "exact": true,
+     "mismatches": 0,
+     "calls": 400,
+     "errors": [],
+     "us_per_item": 7598.2
+    }
+   },
+   "verdict": "shared_concurrent",
+   "mutable_attributes": [],
+   "note": "Chronos weights are unavailable; only the publication interface is measured"
+  },
+  "OODA sessions and scheduling": {
+   "modes": {
+    "independent": {
+     "exact": true,
+     "evidence": "evidence/R10/q10_swarm.json"
+    },
+    "interleaved": {
+     "exact": true,
+     "evidence": "evidence/R10/q10_swarm.json"
+    },
+    "batched": {
+     "exact": true,
+     "evidence": "evidence/R10/q10_swarm.json"
+    },
+    "concurrent": {
+     "exact": null,
+     "reason": "one executor thread per runtime by design"
+    }
+   },
+   "verdict": "shared_batched",
+   "mutable_attributes": [
+    "harp.resident (per-context state on the model; each drone has its own carrier)"
+   ],
+   "note": "each drone keeps its own session state"
+  }
+ },
+ "module_attributes_changed_by_execution": [
+  "lexical.ple.last_gate",
+  "lexical.ple.report"
+ ]
+}

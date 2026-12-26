@@ -1,0 +1,105 @@
+{
+ "rounds": {
+  "n1": {
+   "rounds": 2560,
+   "round_ms": 0.95,
+   "batches_per_round": 2.0,
+   "formation_us_p50": 1.92,
+   "formation_us_p99": 3.81,
+   "formation_share": 0.0046,
+   "kernel_share": 0.882,
+   "apply_share": 0.064,
+   "other_us_per_byte": 47.7,
+   "minor_faults_per_round": 0.1
+  },
+  "n16": {
+   "rounds": 160,
+   "round_ms": 2.416,
+   "batches_per_round": 2.0,
+   "formation_us_p50": 2.61,
+   "formation_us_p99": 3.22,
+   "formation_share": 0.0022,
+   "kernel_share": 0.823,
+   "apply_share": 0.107,
+   "other_us_per_byte": 10.3,
+   "minor_faults_per_round": 0.3
+  },
+  "n64": {
+   "rounds": 40,
+   "round_ms": 6.962,
+   "batches_per_round": 2.0,
+   "formation_us_p50": 2.69,
+   "formation_us_p99": 3.35,
+   "formation_share": 0.0008,
+   "kernel_share": 0.818,
+   "apply_share": 0.113,
+   "other_us_per_byte": 7.4,
+   "minor_faults_per_round": 1398.8
+  },
+  "n256": {
+   "rounds": 10,
+   "round_ms": 24.533,
+   "batches_per_round": 2.0,
+   "formation_us_p50": 5.44,
+   "formation_us_p99": 41.35,
+   "formation_share": 0.0006,
+   "kernel_share": 0.762,
+   "apply_share": 0.141,
+   "other_us_per_byte": 9.2,
+   "minor_faults_per_round": 6071.2
+  }
+ },
+ "python_heap_bytes_per_drone": 10200,
+ "allocator": {
+  "environment_variable": "GLIBC_TUNABLES=glibc.malloc.trim_threshold=536870912:glibc.malloc.mmap_threshold=536870912",
+  "drones": 256,
+  "default": [
+   {
+    "round_p50_ms": 23.787,
+    "minor_faults_per_round": 5672,
+    "rss": 555839488
+   },
+   {
+    "round_p50_ms": 27.209,
+    "minor_faults_per_round": 5128,
+    "rss": 560693248
+   },
+   {
+    "round_p50_ms": 23.514,
+    "minor_faults_per_round": 5105,
+    "rss": 556318720
+   }
+  ],
+  "tuned": [
+   {
+    "round_p50_ms": 24.579,
+    "minor_faults_per_round": 3,
+    "rss": 579297280
+   },
+   {
+    "round_p50_ms": 17.282,
+    "minor_faults_per_round": 0,
+    "rss": 583720960
+   },
+   {
+    "round_p50_ms": 19.223,
+    "minor_faults_per_round": 0,
+    "rss": 587878400
+   }
+  ]
+ },
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "3918411e1f1df12f1fcc52752e46774f08a23885",
+  "dirty": false
+ }
+}

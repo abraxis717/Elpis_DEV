@@ -1,0 +1,314 @@
+{
+ "schema": "elpis-r14-ersa-memory-authority/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "ffef9e3ced3de4a87f1caffca8ba03ef4cea598a",
+  "dirty": false
+ },
+ "operator": {
+  "update": "S' = retain*S - retain*erase*(S k) k^T + write * v k^T",
+  "read": "o = S q",
+  "kernel": "elpis_tower.components.ersa.kernel.delta_step / read_cells",
+  "tie_erase": true,
+  "key_norm": true,
+  "read_norm": true
+ },
+ "geometry": {
+  "layers": 1,
+  "heads": 4,
+  "key_width": 32,
+  "value_width": 32,
+  "protected_key_columns_per_head": 3,
+  "dtype": "float32"
+ },
+ "inventory": [
+  {
+   "item": "1 memory operator",
+   "class": "mathematics (delta_step, read_cells)",
+   "detail": "no parameters; conserved"
+  },
+  {
+   "item": "2 frozen byte-driven memory controller",
+   "class": "parameter (frozen)",
+   "detail": "block norm, conv, q, k, v, gates, og, out"
+  },
+  {
+   "item": "3 learned stimulation controller",
+   "class": "parameter (trainable)",
+   "detail": "tower.relational heads; indirect"
+  },
+  {
+   "item": "4 associative matrix state",
+   "class": "mutable runtime state",
+   "detail": "State.cells[0], per drone"
+  },
+  {
+   "item": "5 convolution history",
+   "class": "mutable runtime state",
+   "detail": "State.tails[0], per drone"
+  },
+  {
+   "item": "6 current orientation",
+   "class": "mutable runtime state",
+   "detail": "session _h, per drone"
+  },
+  {
+   "item": "7 external byte position",
+   "class": "mutable runtime state",
+   "detail": "State.position"
+  },
+  {
+   "item": "8 internal event progression",
+   "class": "mutable runtime state",
+   "detail": "R13: pending latent and latent_position; R14 adds a memory revision"
+  },
+  {
+   "item": "9 geometry-protected coordinates",
+   "class": "mutable runtime state with an immutable layout",
+   "detail": "columns 0..2 of every head"
+  },
+  {
+   "item": "10 session, context and address revisions",
+   "class": "mutable runtime state",
+   "detail": "resident_context_revision, address epoch, weight generation, decision and orientation revisions"
+  }
+ ],
+ "frozen_parameters": {
+  "core.backbone.blocks.0.norm.weight": {
+   "shape": [
+    128
+   ],
+   "bytes": 512,
+   "owner": "frozen"
+  },
+  "core.backbone.blocks.0.ersa.conv.weight": {
+   "shape": [
+    128,
+    1,
+    4
+   ],
+   "bytes": 2048,
+   "owner": "frozen"
+  },
+  "core.backbone.blocks.0.ersa.q.weight": {
+   "shape": [
+    128,
+    128
+   ],
+   "bytes": 65536,
+   "owner": "frozen"
+  },
+  "core.backbone.blocks.0.ersa.k.weight": {
+   "shape": [
+    128,
+    128
+   ],
+   "bytes": 65536,
+   "owner": "frozen"
+  },
+  "core.backbone.blocks.0.ersa.v.weight": {
+   "shape": [
+    128,
+    128
+   ],
+   "bytes": 65536,
+   "owner": "frozen"
+  },
+  "core.backbone.blocks.0.ersa.gates.weight": {
+   "shape": [
+    8,
+    128
+   ],
+   "bytes": 4096,
+   "owner": "frozen"
+  },
+  "core.backbone.blocks.0.ersa.gates.bias": {
+   "shape": [
+    8
+   ],
+   "bytes": 32,
+   "owner": "frozen"
+  },
+  "core.backbone.blocks.0.ersa.og.weight": {
+   "shape": [
+    4,
+    128
+   ],
+   "bytes": 2048,
+   "owner": "frozen"
+  },
+  "core.backbone.blocks.0.ersa.og.bias": {
+   "shape": [
+    4
+   ],
+   "bytes": 16,
+   "owner": "frozen"
+  },
+  "core.backbone.blocks.0.ersa.out.weight": {
+   "shape": [
+    128,
+    128
+   ],
+   "bytes": 65536,
+   "owner": "frozen"
+  },
+  "core.backbone.blocks.0.channel_norm.weight": {
+   "shape": [
+    128
+   ],
+   "bytes": 512,
+   "owner": "frozen"
+  },
+  "core.backbone.blocks.0.channel.up.weight": {
+   "shape": [
+    512,
+    128
+   ],
+   "bytes": 262144,
+   "owner": "frozen"
+  },
+  "core.backbone.blocks.0.channel.down.weight": {
+   "shape": [
+    128,
+    256
+   ],
+   "bytes": 131072,
+   "owner": "frozen"
+  },
+  "core.backbone.embed.weight": {
+   "shape": [
+    256,
+    128
+   ],
+   "bytes": 131072,
+   "owner": "frozen"
+  }
+ },
+ "buffers": [
+  "core.backbone.walsh",
+  "geometry.key"
+ ],
+ "runtime_state_per_drone": {
+  "associative_matrices": {
+   "shape": [
+    1,
+    4,
+    32,
+    32
+   ],
+   "bytes": 16384,
+   "unprotected_columns_per_head": 29,
+   "protected_columns_per_head": 3
+  },
+  "convolution_tail": {
+   "shape": [
+    1,
+    3,
+    128
+   ],
+   "bytes": 1536
+  },
+  "orientation": {
+   "shape": [
+    1,
+    128
+   ],
+   "bytes": 512
+  }
+ },
+ "complete_recurrent_and_orientation_bytes": 18432,
+ "mutation_paths": [
+  {
+   "path": "byte encoding (initial prefix admission, commit, observe_external)",
+   "writes": [
+    "associative matrices columns 3..31",
+    "convolution tail",
+    "external byte position",
+    "orientation"
+   ],
+   "decided_by": "frozen byte-driven controller (q, k, v, gates of the frozen block) from the embedded byte"
+  },
+  {
+   "path": "geometric conditioning (Tower.condition, at byte boundaries)",
+   "writes": [
+    "protected columns 0..2"
+   ],
+   "decided_by": "frozen geometry operator and the temporal publication"
+  },
+  {
+   "path": "ingress code (Session.admit with a code)",
+   "writes": [
+    "protected column 0"
+   ],
+   "decided_by": "the caller (external)"
+  },
+  {
+   "path": "Core.backbone.put",
+   "writes": [
+    "one protected column"
+   ],
+   "decided_by": "the caller (external)"
+  },
+  {
+   "path": "reset_active (new request boundary)",
+   "writes": [
+    "columns 3..31 zeroed",
+    "convolution tail zeroed",
+    "external byte position reset"
+   ],
+   "decided_by": "the caller (external)"
+  },
+  {
+   "path": "observe.stimulate / orient.stimulate (R12/R13)",
+   "writes": [
+    "nothing directly: a capped payload added to the next byte embedding"
+   ],
+   "decided_by": "learned relational controller, acting only through the frozen projections (indirect control)"
+  },
+  {
+   "path": "orient.evolve (R13)",
+   "writes": [
+    "associative matrices columns 3..31",
+    "convolution tail",
+    "no external byte position"
+   ],
+   "decided_by": "learned payload through the frozen projections (indirect)"
+  }
+ ],
+ "frozen_controller_statistics": {
+  "digits": {
+   "retain_mean": 0.8719,
+   "write_mean": 0.4821,
+   "erase_mean": 0.4821,
+   "value_norm_mean": 3.8013
+  },
+  "letters": {
+   "retain_mean": 0.8499,
+   "write_mean": 0.4977,
+   "erase_mean": 0.4977,
+   "value_norm_mean": 3.7072
+  },
+  "symbols": {
+   "retain_mean": 0.8092,
+   "write_mean": 0.4806,
+   "erase_mean": 0.4806,
+   "value_norm_mean": 3.8914
+  },
+  "values": {
+   "retain_mean": 0.8446,
+   "write_mean": 0.5266,
+   "erase_mean": 0.5266,
+   "value_norm_mean": 3.7371
+  }
+ },
+ "consequence": "the frozen controller retains about 0.85 of the state per byte and writes about half of its own value along its own dense key on every byte, so content written by any other authority into columns it addresses decays within tens of bytes"
+}

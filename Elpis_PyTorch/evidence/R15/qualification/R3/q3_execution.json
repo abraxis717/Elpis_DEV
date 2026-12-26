@@ -1,0 +1,463 @@
+{
+ "suite": "q3_execution",
+ "phase": "R3",
+ "result": "PASS_WITH_BLOCKED_GATES",
+ "utc": "2026-12-26T09:38:57+00:00",
+ "seed": 40001,
+ "checks_total": 50,
+ "checks_passed": 50,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [
+  {
+   "gate": "w5c4d4_historical_inputs",
+   "status": "BLOCKED",
+   "reason": "scifact corpus and prefix8 HARP weights are not published; successor uses fresh weights and a synthetic corpus, so historical counts are not reproduced"
+  }
+ ],
+ "metrics": {
+  "session_counters_full_config": {
+   "weight_generation": 0,
+   "orientation_revision": 59,
+   "decision_revision": 34,
+   "action_revision": 34,
+   "resident_context_revision": 4,
+   "address_epoch": 1,
+   "position": 358,
+   "admissions": 25,
+   "commits": 34,
+   "discards": 0,
+   "observes": 8,
+   "refined_preparations": 7,
+   "full_context_admissions": 1,
+   "incremental_observations": 1,
+   "incremental_pages": 9,
+   "resident_retrievals": 8,
+   "recurrent_preparations": 6,
+   "evidence_bank_retrievals": 24,
+   "evidence_pages_encoded": 73,
+   "absent_cues": 0,
+   "rejections": 0,
+   "temporal_conditionings": 0,
+   "carrier_publications": 1,
+   "carrier_appends": 1
+  },
+  "predecessor_stale_ticket_rejects_commit_and_discard": true,
+  "dependency_traces": {
+   "direct": [
+    "orientation",
+    "decide"
+   ],
+   "refined": [
+    "orientation",
+    "resident",
+    "decide"
+   ],
+   "adaptive": [
+    "orientation",
+    "assess",
+    "resident",
+    "decide"
+   ],
+   "recurrent": [
+    "orientation",
+    "decide"
+   ]
+  },
+  "default_session_vs_forward_max_abs": 5.066394805908203e-07,
+  "full_session_vs_forward_max_abs": 5.662441253662109e-07,
+  "specialized_vs_canonical_max_abs": 0.0,
+  "w5c4d4_r1_clean_counts": {
+   "L": 512,
+   "E": 256,
+   "T": 0,
+   "R": 256,
+   "C": 512,
+   "EP": 0,
+   "DP": 512,
+   "O": 256,
+   "CA": 512,
+   "DA": 0
+  },
+  "w5c4d4_r2_fault_anomalies": {
+   "clean": [],
+   "missing_decision": [
+    "F1_missing_decision: byte 64 has no decision",
+    "F1_missing_decision: byte 64 has no commit"
+   ],
+   "duplicated_decision": [
+    "F2_duplicated_decision: 129 decisions vs 128 commits (extra decision hypothesis)",
+    "F2_duplicated_decision: byte 64 has 2 decisions"
+   ],
+   "wrong_comparison": [
+    "F3_wrong_comparison: byte 64 comparison profile='fixed' code_is_none=True"
+   ],
+   "optimized_dispatch_bypass": [
+    "F4_optimized_dispatch_bypass: 128 canonical comparisons expected on-plan but plan.decision ran 127 times"
+   ],
+   "invalid_commitment": [
+    "F5_invalid_commitment: engine rejected a commit: invalid_commitment byte 64: ticket already used"
+   ]
+  }
+ },
+ "notes": [
+  "predecessor OODASession rejects commit and discard of a stale evidence-bound ticket, leaving the session blocked; TowerSession permits discard (never publishes)"
+ ],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "a505e6d11f10cb81490624b7322dd7555db93b58",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "initial admission encodes every page once per page encoder",
+   "detail": {
+    "rows": [
+     64,
+     64
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "direct actions never query resident memory"
+  },
+  {
+   "ok": true,
+   "check": "no page is re-encoded during 32 predictions of any policy",
+   "detail": {
+    "rows": [
+     64,
+     64
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "resident context is preserved across repeated predictions"
+  },
+  {
+   "ok": true,
+   "check": "refined and recurrent actions retrieve from the resident context"
+  },
+  {
+   "ok": true,
+   "check": "incremental observation encodes only the new pages (both encoders, at the boundary)",
+   "detail": {
+    "added": 9,
+    "rows": [
+     73,
+     73
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "the following action encodes no further pages",
+   "detail": {
+    "rows": [
+     73,
+     73
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "eviction reuses the retained page encodings",
+   "detail": {
+    "rows": [
+     73,
+     73
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "admission, observation and commitment counters",
+   "detail": {
+    "report": {
+     "weight_generation": 0,
+     "orientation_revision": 59,
+     "decision_revision": 34,
+     "action_revision": 34,
+     "resident_context_revision": 4,
+     "address_epoch": 1,
+     "position": 358,
+     "admissions": 25,
+     "commits": 34,
+     "discards": 0,
+     "observes": 8,
+     "refined_preparations": 7,
+     "full_context_admissions": 1,
+     "incremental_observations": 1,
+     "incremental_pages": 9,
+     "resident_retrievals": 8,
+     "recurrent_preparations": 6,
+     "evidence_bank_retrievals": 24,
+     "evidence_pages_encoded": 73,
+     "absent_cues": 0,
+     "rejections": 0,
+     "temporal_conditionings": 0,
+     "carrier_publications": 1,
+     "carrier_appends": 1
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "retired session rejects preparation"
+  },
+  {
+   "ok": true,
+   "check": "second preparation while pending rejected"
+  },
+  {
+   "ok": true,
+   "check": "foreign ticket rejected"
+  },
+  {
+   "ok": true,
+   "check": "raw object is not a ticket"
+  },
+  {
+   "ok": true,
+   "check": "repeated commit rejected"
+  },
+  {
+   "ok": true,
+   "check": "discard after commit rejected"
+  },
+  {
+   "ok": true,
+   "check": "discarded ticket cannot commit"
+  },
+  {
+   "ok": true,
+   "check": "superseded ticket cannot commit"
+  },
+  {
+   "ok": true,
+   "check": "reset refused while an action is pending"
+  },
+  {
+   "ok": true,
+   "check": "exactly two commitments; every stale or repeated operation counted",
+   "detail": {
+    "commits": 2,
+    "rejections": 8
+   }
+  },
+  {
+   "ok": true,
+   "check": "evidence-bound ticket rejected after the resident context changed"
+  },
+  {
+   "ok": true,
+   "check": "a stale evidence-bound ticket can be discarded"
+  },
+  {
+   "ok": true,
+   "check": "a direct ticket is independent of resident appends and commits"
+  },
+  {
+   "ok": true,
+   "check": "stale evidence rejected"
+  },
+  {
+   "ok": true,
+   "check": "evidence from an old address epoch rejected"
+  },
+  {
+   "ok": true,
+   "check": "reset zeroes active state and keeps protected storage"
+  },
+  {
+   "ok": true,
+   "check": "no action before new admission after reset"
+  },
+  {
+   "ok": true,
+   "check": "ticket rejected after a weight-generation change"
+  },
+  {
+   "ok": true,
+   "check": "resident reads rejected after a weight-generation change"
+  },
+  {
+   "ok": true,
+   "check": "resident appends rejected after a weight-generation change"
+  },
+  {
+   "ok": true,
+   "check": "each policy schedules only the products it consumes (no global OODA barrier)"
+  },
+  {
+   "ok": true,
+   "check": "the decision publishes while independent work is still pending",
+   "detail": {
+    "published": [
+     [
+      "orientation",
+      2
+     ],
+     [
+      "decide",
+      1
+     ],
+     [
+      "background",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "reversing the order of independent jobs does not change the decision"
+  },
+  {
+   "ok": true,
+   "check": "a job that changes a decision input invalidates the graph (reverse=False)"
+  },
+  {
+   "ok": true,
+   "check": "no ticket is left pending after invalidation (reverse=False)"
+  },
+  {
+   "ok": true,
+   "check": "a job that changes a decision input invalidates the graph (reverse=True)"
+  },
+  {
+   "ok": true,
+   "check": "no ticket is left pending after invalidation (reverse=True)"
+  },
+  {
+   "ok": true,
+   "check": "the session continues after an invalidated graph"
+  },
+  {
+   "ok": true,
+   "check": "default: replay of a scripted mixed-policy session is bit-exact"
+  },
+  {
+   "ok": true,
+   "check": "default: scheduling order does not change any logit or committed byte"
+  },
+  {
+   "ok": true,
+   "check": "full: replay of a scripted mixed-policy session is bit-exact"
+  },
+  {
+   "ok": true,
+   "check": "full: scheduling order does not change any logit or committed byte"
+  },
+  {
+   "ok": true,
+   "check": "default: session logits match the training forward path",
+   "detail": {
+    "error": 5.066394805908203e-07
+   }
+  },
+  {
+   "ok": true,
+   "check": "full: session logits match the training forward path",
+   "detail": {
+    "error": 5.662441253662109e-07
+   }
+  },
+  {
+   "ok": true,
+   "check": "traced specialization matches canonical decisions",
+   "detail": {
+    "error": 0.0,
+    "plan_uses": 72
+   }
+  },
+  {
+   "ok": true,
+   "check": "W5C4D4-R1 successor: clean dispatch conserves accounting",
+   "detail": {
+    "counts": {
+     "L": 512,
+     "E": 256,
+     "T": 0,
+     "R": 256,
+     "C": 512,
+     "EP": 0,
+     "DP": 512,
+     "O": 256,
+     "CA": 512,
+     "DA": 0
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "W5C4D4-R1 successor: all six accounting faults detected"
+  },
+  {
+   "ok": true,
+   "check": "W5C4D4-R1 accounting of TowerSession equals that of the conserved session",
+   "detail": {
+    "successor": {
+     "L": 512,
+     "E": 256,
+     "T": 0,
+     "R": 256,
+     "C": 512,
+     "EP": 0,
+     "DP": 512,
+     "O": 256,
+     "CA": 512,
+     "DA": 0
+    },
+    "predecessor": {
+     "L": 512,
+     "E": 256,
+     "T": 0,
+     "R": 256,
+     "C": 512,
+     "EP": 0,
+     "DP": 512,
+     "O": 256,
+     "CA": 512,
+     "DA": 0
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "W5C4D4-R2 successor: independent auditor passes the clean dispatch",
+   "detail": {
+    "anomalies": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "W5C4D4-R2 successor: all five execution faults detected",
+   "detail": {
+    "detected": {
+     "missing_decision": true,
+     "duplicated_decision": true,
+     "wrong_comparison": true,
+     "optimized_dispatch_bypass": true,
+     "invalid_commitment": true
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "W5C4D4-R2 successor: held-out commitments complete (mechanical, not utility)"
+  }
+ ]
+}

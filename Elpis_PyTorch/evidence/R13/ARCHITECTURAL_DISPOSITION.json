@@ -1,0 +1,102 @@
+{
+ "schema": "elpis-r13-architectural-disposition/1",
+ "programme": "ELPIS_RELATIONAL_STATE_EVOLUTION_R13",
+ "written": "by hand from the committed evidence; each number is in the named evidence file",
+ "status": "PARTIAL",
+ "production_qualified": false,
+ "selected_successor": {
+  "name": "R12 compact relational substrate (dense_hidden=64), trained with a retrieval hop cost of 0.05",
+  "configuration": "RelationalConfig(dense_hidden=64), no extension; TrainSpec(cost=0.05)",
+  "parameters": {
+   "trainable": 250185,
+   "frozen": 652972,
+   "total": 903157
+  },
+  "change_from_r12": "training objective only; interfaces, serialization, serving and swarm paths are R12's",
+  "evidence": "compact_computational_economy.json: macro 0.515 against 0.427 at zero cost, two-hop 0.788 against 0.069, one-hop 0.902 against 0.919, local 0.982 against 0.963, executed MACs -59%, local hops 0.012",
+  "not_qualified": "the every-seed two-hop gate fails (0.79, 0.68, 0.90 against 0.70); delayed recall stays near chance (0.08 against 0.12)"
+ },
+ "frozen_faculty_configuration": "ERSA orientation recurrence, HARP page encoder with resident context and address banks, APRA anchored refinement, tied Decode; deterministically initialized synthetic faculties (R12 condition 1). No pretrained Elpis assets are available",
+ "faculty_interfaces": "R12 faculty-specific dense interfaces (orient, observe, decide, act, temporal and geometry conditioning); no sparse expert banks; CGC not integrated",
+ "relational_routing": "learned orient.route and decide.continue, expected-plan training with hop price 0.05, hard decisions in serving",
+ "credit_assignment": "R12 expected-plan credit for the selected configuration",
+ "stimulation": "none in the selected configuration",
+ "retention": "R12 publication register; recall read at every position (recall timing not learned)",
+ "publication": "R12 orient.publish and observe.publish into the per-drone register; publication timing not learned (temporal_credit_assignment.json)",
+ "internal_state_evolution": "contract: orient.evolve applies a pending stimulation as a byte-free frozen ERSA transition, at most once per position, dropped on stale context, address epoch or weights; reflection without commit. Mechanically qualified (q13_evolution); learned use fails (R13F); not part of the selected configuration",
+ "computation_cost_objective": "0.05 per executed retrieval and refinement plan step; publications and stimulation unpriced",
+ "serving_path": "RelationalSession with traced kernels (specialized=True): adaptive action p50 2.32 ms, p99 5.15 ms at one thread; the core and relational latency targets are not met (runtime_performance.json)",
+ "swarm_path": "RelationalSwarmRuntime: one frozen tower and one relational substrate shared, per-drone recurrent and relational state; 1,024 resident drones, adaptive policy peaks at 2,775 actions/s at 256 active (relational_swarm_qualification.json)",
+ "mechanisms_available_not_promoted": [
+  {
+   "mechanism": "operand lookups (orient.lookup, decide.lookup)",
+   "status": "R13E 5/6 gates: unseen one-hop 0.906 (never-seen bytes 0.93) against 0.68 (0.12) for the learned query",
+   "why_not_promoted": "fails beyond the 64-candidate bound (0.77 at 256 pages); two-hop fails on one seed; trained only on restricted task mixes"
+  },
+  {
+   "mechanism": "operand retention (orient.retain, observe.retain, state.operand, state.copy)",
+   "status": "R13D: register recall 0.93, held to 128 bytes 0.92, beats fixed and random publication, causal",
+   "why_not_promoted": "register-then-lookup 0.39 and delayed 0.24 fail; temporal falls from 1.00 to 0.92; +46,601 parameters; routes local prediction through the retained operand"
+  },
+  {
+   "mechanism": "composition of operand lookups, retention and feedback stimulation",
+   "status": "R13G: recall-then-lookup 0.73 and update 0.71 pass; unseen identities pass",
+   "why_not_promoted": "two-hop 0.33 and held-out chain 0.06 fail; served accuracy is about 0.23 below soft-decision accuracy; HARP/APRA causal gate fails"
+  },
+  {
+   "mechanism": "feedback stimulation (orient.stimulate)",
+   "status": "R13C follow-on arm: register family 1.00, retention to 128 bytes",
+   "why_not_promoted": "not the configuration under test; lowers two-hop"
+  },
+  {
+   "mechanism": "evidence stimulation (observe.stimulate)",
+   "status": "fails under a hop cost: training and serving diverge",
+   "why_not_promoted": "do not combine with a hop cost until the route weighting is changed"
+  },
+  {
+   "mechanism": "counterfactual publication credit",
+   "status": "R13D: at chance",
+   "why_not_promoted": "did not learn publication timing"
+  },
+  {
+   "mechanism": "input calibration for pretrained faculties",
+   "status": "R13H: +0.14 macro on synthetically pretrained faculties",
+   "why_not_promoted": "moved the random control by +0.026, outside the predeclared 0.02"
+  }
+ ],
+ "predecessor_preserved": "R12's arithmetic, parameters and training are unchanged without the extension (q13_extension, reference_reproduction.json); one session behaviour changed: reset_active() now discards the register and pending state between requests",
+ "rejected": [
+  "sparse expert banks (no measured need)",
+  "CGC integration (not authorized)",
+  "scale increases"
+ ],
+ "unresolved": [
+  "content of a second hop is not reliably used (two-hop and held-out chain fail even with oracle routes, writes and pages)",
+  "retention gates and source choice do not commit cleanly to hard decisions",
+  "the harp ablation does not cover value bytes read by page index; resident-evidence removal must be used for causality claims about retention",
+  "publication timing and recall timing are not learned without byte retention",
+  "learned byte-free state evolution fails",
+  "pretrained frozen faculties: temporal targets not expressible on two seeds",
+  "no CUDA execution"
+ ],
+ "next_implementation_boundary": [
+  "straight-through or annealed commitment for retention gates and source choice, judged on served accuracy",
+  "second-hop integration: supervise the content of the second retrieved page into the decision",
+  "a predeclared access ablation (no resident read) for any configuration that uses retention",
+  "operand source choice beyond the 64-candidate bound",
+  "pretrained faculty assets when available; GPU qualification"
+ ],
+ "evidence_files": [
+  "compact_computational_economy.json",
+  "ersa_relational_stimulation.json",
+  "temporal_credit_assignment.json",
+  "generalizable_retrieval.json",
+  "independent_state_evolution.json",
+  "compositional_relational_reasoning.json",
+  "frozen_faculty_compatibility.json",
+  "runtime_performance.json",
+  "relational_swarm_qualification.json",
+  "ablation_reference.json",
+  "RESULTS.md"
+ ]
+}

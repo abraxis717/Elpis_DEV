@@ -1,0 +1,162 @@
+{
+ "admission_s": 0.08,
+ "batched_compute_s": 1.02,
+ "batches": {
+  "advance": {
+   "count": 26,
+   "max": 3,
+   "mean": 1.88
+  },
+  "control_act": {
+   "count": 26,
+   "max": 3,
+   "mean": 1.88
+  },
+  "control_decide": {
+   "count": 22,
+   "max": 3,
+   "mean": 1.5
+  },
+  "control_evidence": {
+   "count": 22,
+   "max": 3,
+   "mean": 1.5
+  },
+  "control_initial": {
+   "count": 12,
+   "max": 3,
+   "mean": 1.92
+  },
+  "control_neutral": {
+   "count": 12,
+   "max": 3,
+   "mean": 2.17
+  },
+  "control_orient": {
+   "count": 12,
+   "max": 5,
+   "mean": 4.08
+  },
+  "control_publish": {
+   "count": 26,
+   "max": 3,
+   "mean": 1.88
+  },
+  "control_query": {
+   "count": 22,
+   "max": 3,
+   "mean": 1.5
+  },
+  "memory": {
+   "count": 26,
+   "max": 3,
+   "mean": 1.88
+  },
+  "memory_apply": {
+   "count": 1,
+   "max": 2,
+   "mean": 2.0
+  },
+  "memory_read": {
+   "count": 6,
+   "max": 1,
+   "mean": 1.0
+  }
+ },
+ "bytes": 49,
+ "bytes_per_s": 44.0,
+ "cancelled": 1,
+ "counters": {
+  "cancelled": 2,
+  "created": 5,
+  "done": 49,
+  "forked": 1,
+  "retired": 1
+ },
+ "cpu_s": 2.96,
+ "exact": true,
+ "failed": 0,
+ "latency": {
+  "max_ms": 621.759,
+  "mean_ms": 71.704,
+  "n": 49,
+  "over_1s": 0,
+  "p50_ms": 17.417,
+  "p95_ms": 417.206,
+  "p99_ms": 523.787
+ },
+ "latency_after_two_ticks": {
+  "max_ms": 127.16,
+  "mean_ms": 28.593,
+  "n": 41,
+  "over_1s": 0,
+  "p50_ms": 15.821,
+  "p95_ms": 121.095,
+  "p99_ms": 127.033
+ },
+ "latency_by_kind": {
+  "chase": {
+   "max_ms": 417.649,
+   "mean_ms": 65.632,
+   "n": 26,
+   "over_1s": 0,
+   "p50_ms": 17.11,
+   "p95_ms": 350.193,
+   "p99_ms": 417.575
+  },
+  "local": {
+   "max_ms": 416.986,
+   "mean_ms": 160.472,
+   "n": 4,
+   "over_1s": 0,
+   "p50_ms": 107.474,
+   "p95_ms": 372.556,
+   "p99_ms": 408.1
+  },
+  "redirect": {
+   "max_ms": 17.841,
+   "mean_ms": 15.623,
+   "n": 7,
+   "over_1s": 0,
+   "p50_ms": 17.417,
+   "p95_ms": 17.756,
+   "p99_ms": 17.824
+  },
+  "register_lookup": {
+   "max_ms": 621.759,
+   "mean_ms": 87.985,
+   "n": 12,
+   "over_1s": 0,
+   "p50_ms": 17.361,
+   "p95_ms": 351.31,
+   "p99_ms": 567.67
+  }
+ },
+ "peak_rss_mb": 565.9,
+ "python_overhead_fraction": 0.08,
+ "queue_wait_mean_ms": 24.775,
+ "rss_before_drones_mb": 498.9,
+ "size": 4,
+ "state": {
+  "drones": 4,
+  "state_bytes_per_drone": 19712.0,
+  "state_bytes_total": 78848
+ },
+ "threads": 4,
+ "tick_max_ms": [
+  621.8,
+  148.7,
+  127.2,
+  15.0,
+  63.9,
+  17.8,
+  13.9,
+  31.2,
+  15.8,
+  20.7,
+  17.7,
+  17.6
+ ],
+ "ticks": 12,
+ "wall_s": 1.11
+}

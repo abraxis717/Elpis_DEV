@@ -1,0 +1,1341 @@
+{
+ "schema": "elpis-allocation/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "901631d74b45ccea1137b19efaa3c2fed2cc19f7",
+  "dirty": false
+ },
+ "r10_commit": "66e0c0494eff996288e8efd54ef2c8f36092d9c1",
+ "footprint": {
+  "r10": {
+   "cells": {
+    "1": {
+     "config": {
+      "n": 1
+     },
+     "runtime_rss": 537436160,
+     "idle_rss": 537792512,
+     "active_rss": 537858048,
+     "peak_rss": 537493504
+    },
+    "16": {
+     "config": {
+      "n": 16
+     },
+     "runtime_rss": 537432064,
+     "idle_rss": 537931776,
+     "active_rss": 544399360,
+     "peak_rss": 543850496
+    },
+    "64": {
+     "config": {
+      "n": 64
+     },
+     "runtime_rss": 537374720,
+     "idle_rss": 539799552,
+     "active_rss": 546549760,
+     "peak_rss": 551215104
+    },
+    "128": {
+     "config": {
+      "n": 128
+     },
+     "runtime_rss": 537448448,
+     "idle_rss": 542343168,
+     "active_rss": 549203968,
+     "peak_rss": 555253760
+    },
+    "256": {
+     "config": {
+      "n": 256
+     },
+     "runtime_rss": 537329664,
+     "idle_rss": 544460800,
+     "active_rss": 560693248,
+     "peak_rss": 569315328
+    }
+   },
+   "marginal_idle_rss_bytes": 26150,
+   "marginal_active_peak_bytes": 124791
+  },
+  "r11": {
+   "cells": {
+    "1": {
+     "config": {
+      "n": 1
+     },
+     "runtime_rss": 538316800,
+     "idle_rss": 538677248,
+     "active_rss": 538677248,
+     "peak_rss": 538382336
+    },
+    "16": {
+     "config": {
+      "n": 16
+     },
+     "runtime_rss": 538390528,
+     "idle_rss": 538865664,
+     "active_rss": 545570816,
+     "peak_rss": 545173504
+    },
+    "64": {
+     "config": {
+      "n": 64
+     },
+     "runtime_rss": 538382336,
+     "idle_rss": 540647424,
+     "active_rss": 547454976,
+     "peak_rss": 552132608
+    },
+    "128": {
+     "config": {
+      "n": 128
+     },
+     "runtime_rss": 538320896,
+     "idle_rss": 543088640,
+     "active_rss": 549990400,
+     "peak_rss": 558845952
+    },
+    "256": {
+     "config": {
+      "n": 256
+     },
+     "runtime_rss": 538308608,
+     "idle_rss": 545234944,
+     "active_rss": 561606656,
+     "peak_rss": 569966592
+    }
+   },
+   "marginal_idle_rss_bytes": 25716,
+   "marginal_active_peak_bytes": 123860
+  }
+ },
+ "allocations": {
+  "r10": {
+   "config": {},
+   "direct": {
+    "container_objects_per_byte": 3.2,
+    "live_block_growth_per_100_bytes": 1141,
+    "tensor_allocations_per_byte": 311.0,
+    "tensor_bytes_allocated_per_byte": 172801
+   },
+   "recurrent": {
+    "container_objects_per_byte": 11.9,
+    "live_block_growth_per_100_bytes": 3691,
+    "tensor_allocations_per_byte": 1529.0,
+    "tensor_bytes_allocated_per_byte": 31803321
+   }
+  },
+  "r11": {
+   "config": {},
+   "direct": {
+    "container_objects_per_byte": 3.2,
+    "live_block_growth_per_100_bytes": 1087,
+    "tensor_allocations_per_byte": 301.0,
+    "tensor_bytes_allocated_per_byte": 166369
+   },
+   "recurrent": {
+    "container_objects_per_byte": 16.2,
+    "live_block_growth_per_100_bytes": 5433,
+    "tensor_allocations_per_byte": 1140.0,
+    "tensor_bytes_allocated_per_byte": 1834117
+   }
+  }
+ },
+ "lifecycle": {
+  "r10": {
+   "config": {},
+   "operations": 10000,
+   "counts": {
+    "create": 1243,
+    "retire": 1221,
+    "direct": 4937,
+    "recurrent": 233,
+    "observe": 1204,
+    "evict": 263,
+    "fork": 0,
+    "cancel": 899
+   },
+   "samples": [
+    {
+     "operations": 500,
+     "rss": 556470272,
+     "objects": 158015,
+     "frozen": 0,
+     "drones": 7,
+     "pool": {
+      "contexts": 4,
+      "address_banks": 4,
+      "chunks": 4,
+      "hits": 98,
+      "misses": 183
+     }
+    },
+    {
+     "operations": 1000,
+     "rss": 557006848,
+     "objects": 158691,
+     "frozen": 0,
+     "drones": 24,
+     "pool": {
+      "contexts": 11,
+      "address_banks": 11,
+      "chunks": 18,
+      "hits": 210,
+      "misses": 358
+     }
+    },
+    {
+     "operations": 1500,
+     "rss": 557629440,
+     "objects": 159378,
+     "frozen": 0,
+     "drones": 28,
+     "pool": {
+      "contexts": 9,
+      "address_banks": 9,
+      "chunks": 14,
+      "hits": 297,
+      "misses": 495
+     }
+    },
+    {
+     "operations": 2000,
+     "rss": 557629440,
+     "objects": 158957,
+     "frozen": 0,
+     "drones": 19,
+     "pool": {
+      "contexts": 10,
+      "address_banks": 9,
+      "chunks": 16,
+      "hits": 382,
+      "misses": 717
+     }
+    },
+    {
+     "operations": 2500,
+     "rss": 557010944,
+     "objects": 158290,
+     "frozen": 0,
+     "drones": 13,
+     "pool": {
+      "contexts": 7,
+      "address_banks": 6,
+      "chunks": 10,
+      "hits": 457,
+      "misses": 914
+     }
+    },
+    {
+     "operations": 3000,
+     "rss": 557629440,
+     "objects": 158713,
+     "frozen": 0,
+     "drones": 18,
+     "pool": {
+      "contexts": 15,
+      "address_banks": 15,
+      "chunks": 26,
+      "hits": 538,
+      "misses": 1148
+     }
+    },
+    {
+     "operations": 3500,
+     "rss": 557756416,
+     "objects": 158965,
+     "frozen": 0,
+     "drones": 21,
+     "pool": {
+      "contexts": 9,
+      "address_banks": 8,
+      "chunks": 14,
+      "hits": 628,
+      "misses": 1303
+     }
+    },
+    {
+     "operations": 4000,
+     "rss": 558878720,
+     "objects": 159307,
+     "frozen": 0,
+     "drones": 27,
+     "pool": {
+      "contexts": 11,
+      "address_banks": 11,
+      "chunks": 18,
+      "hits": 714,
+      "misses": 1507
+     }
+    },
+    {
+     "operations": 4500,
+     "rss": 557436928,
+     "objects": 158816,
+     "frozen": 0,
+     "drones": 25,
+     "pool": {
+      "contexts": 11,
+      "address_banks": 10,
+      "chunks": 18,
+      "hits": 801,
+      "misses": 1697
+     }
+    },
+    {
+     "operations": 5000,
+     "rss": 558899200,
+     "objects": 159287,
+     "frozen": 0,
+     "drones": 28,
+     "pool": {
+      "contexts": 16,
+      "address_banks": 16,
+      "chunks": 28,
+      "hits": 900,
+      "misses": 1894
+     }
+    },
+    {
+     "operations": 5500,
+     "rss": 558845952,
+     "objects": 158597,
+     "frozen": 0,
+     "drones": 19,
+     "pool": {
+      "contexts": 9,
+      "address_banks": 9,
+      "chunks": 14,
+      "hits": 988,
+      "misses": 2110
+     }
+    },
+    {
+     "operations": 6000,
+     "rss": 558370816,
+     "objects": 159069,
+     "frozen": 0,
+     "drones": 25,
+     "pool": {
+      "contexts": 12,
+      "address_banks": 12,
+      "chunks": 20,
+      "hits": 1084,
+      "misses": 2267
+     }
+    },
+    {
+     "operations": 6500,
+     "rss": 558432256,
+     "objects": 159231,
+     "frozen": 0,
+     "drones": 13,
+     "pool": {
+      "contexts": 7,
+      "address_banks": 6,
+      "chunks": 10,
+      "hits": 1168,
+      "misses": 2413
+     }
+    },
+    {
+     "operations": 7000,
+     "rss": 557621248,
+     "objects": 158930,
+     "frozen": 0,
+     "drones": 16,
+     "pool": {
+      "contexts": 10,
+      "address_banks": 8,
+      "chunks": 16,
+      "hits": 1244,
+      "misses": 2666
+     }
+    },
+    {
+     "operations": 7500,
+     "rss": 558620672,
+     "objects": 159309,
+     "frozen": 0,
+     "drones": 24,
+     "pool": {
+      "contexts": 4,
+      "address_banks": 4,
+      "chunks": 4,
+      "hits": 1326,
+      "misses": 2838
+     }
+    },
+    {
+     "operations": 8000,
+     "rss": 557395968,
+     "objects": 158746,
+     "frozen": 0,
+     "drones": 19,
+     "pool": {
+      "contexts": 13,
+      "address_banks": 13,
+      "chunks": 22,
+      "hits": 1425,
+      "misses": 3017
+     }
+    },
+    {
+     "operations": 8500,
+     "rss": 560603136,
+     "objects": 159295,
+     "frozen": 0,
+     "drones": 14,
+     "pool": {
+      "contexts": 5,
+      "address_banks": 4,
+      "chunks": 6,
+      "hits": 1499,
+      "misses": 3215
+     }
+    },
+    {
+     "operations": 9000,
+     "rss": 559661056,
+     "objects": 158510,
+     "frozen": 0,
+     "drones": 14,
+     "pool": {
+      "contexts": 8,
+      "address_banks": 7,
+      "chunks": 12,
+      "hits": 1590,
+      "misses": 3397
+     }
+    },
+    {
+     "operations": 9500,
+     "rss": 558567424,
+     "objects": 158722,
+     "frozen": 0,
+     "drones": 9,
+     "pool": {
+      "contexts": 5,
+      "address_banks": 4,
+      "chunks": 6,
+      "hits": 1668,
+      "misses": 3610
+     }
+    },
+    {
+     "operations": 10000,
+     "rss": 559153152,
+     "objects": 158695,
+     "frozen": 0,
+     "drones": 22,
+     "pool": {
+      "contexts": 6,
+      "address_banks": 6,
+      "chunks": 8,
+      "hits": 1769,
+      "misses": 3810
+     }
+    }
+   ],
+   "reclaimed_by_reference_counting": [
+    24,
+    24
+   ],
+   "after_all_retired": {
+    "rss": 559153152,
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 1785,
+     "misses": 3810
+    },
+    "drones": 0
+   }
+  },
+  "r11": {
+   "config": {},
+   "operations": 10000,
+   "counts": {
+    "create": 1051,
+    "retire": 1350,
+    "direct": 4966,
+    "recurrent": 272,
+    "observe": 1226,
+    "evict": 282,
+    "fork": 328,
+    "cancel": 465
+   },
+   "samples": [
+    {
+     "operations": 500,
+     "rss": 557256704,
+     "objects": 159373,
+     "frozen": 0,
+     "drones": 30,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 188,
+      "misses": 70,
+      "blocks": 14,
+      "directories": 2,
+      "evidence_segments": 14,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 1000,
+     "rss": 557563904,
+     "objects": 159391,
+     "frozen": 0,
+     "drones": 21,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 352,
+      "misses": 126,
+      "blocks": 9,
+      "directories": 2,
+      "evidence_segments": 9,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 1500,
+     "rss": 557563904,
+     "objects": 159532,
+     "frozen": 0,
+     "drones": 31,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 548,
+      "misses": 178,
+      "blocks": 17,
+      "directories": 2,
+      "evidence_segments": 17,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 2000,
+     "rss": 557563904,
+     "objects": 160063,
+     "frozen": 0,
+     "drones": 32,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 710,
+      "misses": 256,
+      "blocks": 19,
+      "directories": 2,
+      "evidence_segments": 19,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 2500,
+     "rss": 557568000,
+     "objects": 159440,
+     "frozen": 0,
+     "drones": 29,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 898,
+      "misses": 312,
+      "blocks": 13,
+      "directories": 2,
+      "evidence_segments": 13,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 3000,
+     "rss": 557568000,
+     "objects": 159750,
+     "frozen": 0,
+     "drones": 32,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 1072,
+      "misses": 378,
+      "blocks": 18,
+      "directories": 2,
+      "evidence_segments": 18,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 3500,
+     "rss": 557674496,
+     "objects": 159414,
+     "frozen": 0,
+     "drones": 30,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 1224,
+      "misses": 436,
+      "blocks": 14,
+      "directories": 2,
+      "evidence_segments": 14,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 4000,
+     "rss": 557850624,
+     "objects": 160032,
+     "frozen": 0,
+     "drones": 29,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 1382,
+      "misses": 506,
+      "blocks": 15,
+      "directories": 2,
+      "evidence_segments": 15,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 4500,
+     "rss": 557998080,
+     "objects": 159829,
+     "frozen": 0,
+     "drones": 26,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 1536,
+      "misses": 572,
+      "blocks": 13,
+      "directories": 2,
+      "evidence_segments": 13,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 5000,
+     "rss": 558178304,
+     "objects": 159751,
+     "frozen": 0,
+     "drones": 30,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 1736,
+      "misses": 642,
+      "blocks": 18,
+      "directories": 2,
+      "evidence_segments": 18,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 5500,
+     "rss": 558325760,
+     "objects": 159927,
+     "frozen": 0,
+     "drones": 31,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 1920,
+      "misses": 706,
+      "blocks": 14,
+      "directories": 2,
+      "evidence_segments": 14,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 6000,
+     "rss": 558407680,
+     "objects": 160214,
+     "frozen": 0,
+     "drones": 27,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 2086,
+      "misses": 760,
+      "blocks": 15,
+      "directories": 2,
+      "evidence_segments": 15,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 6500,
+     "rss": 558407680,
+     "objects": 161076,
+     "frozen": 0,
+     "drones": 30,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 2246,
+      "misses": 808,
+      "blocks": 15,
+      "directories": 2,
+      "evidence_segments": 15,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 7000,
+     "rss": 558465024,
+     "objects": 160243,
+     "frozen": 0,
+     "drones": 30,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 2422,
+      "misses": 868,
+      "blocks": 21,
+      "directories": 2,
+      "evidence_segments": 21,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 7500,
+     "rss": 558481408,
+     "objects": 160654,
+     "frozen": 0,
+     "drones": 29,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 2568,
+      "misses": 916,
+      "blocks": 12,
+      "directories": 2,
+      "evidence_segments": 12,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 8000,
+     "rss": 558481408,
+     "objects": 161230,
+     "frozen": 0,
+     "drones": 25,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 2744,
+      "misses": 976,
+      "blocks": 12,
+      "directories": 2,
+      "evidence_segments": 12,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 8500,
+     "rss": 558514176,
+     "objects": 160079,
+     "frozen": 0,
+     "drones": 30,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 2922,
+      "misses": 1038,
+      "blocks": 14,
+      "directories": 2,
+      "evidence_segments": 14,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 9000,
+     "rss": 558514176,
+     "objects": 159896,
+     "frozen": 0,
+     "drones": 32,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 3076,
+      "misses": 1090,
+      "blocks": 15,
+      "directories": 2,
+      "evidence_segments": 15,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 9500,
+     "rss": 558530560,
+     "objects": 160486,
+     "frozen": 0,
+     "drones": 32,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 3284,
+      "misses": 1142,
+      "blocks": 10,
+      "directories": 2,
+      "evidence_segments": 10,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 10000,
+     "rss": 558563328,
+     "objects": 159559,
+     "frozen": 0,
+     "drones": 29,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 3436,
+      "misses": 1214,
+      "blocks": 17,
+      "directories": 2,
+      "evidence_segments": 17,
+      "posting_groups": 2
+     }
+    }
+   ],
+   "reclaimed_by_reference_counting": [
+    24,
+    24
+   ],
+   "after_all_retired": {
+    "rss": 558563328,
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 3468,
+     "misses": 1214,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "drones": 0
+   }
+  },
+  "r11_settle": {
+   "config": {
+    "settle": true
+   },
+   "operations": 10000,
+   "counts": {
+    "create": 1051,
+    "retire": 1350,
+    "direct": 4966,
+    "recurrent": 272,
+    "observe": 1226,
+    "evict": 282,
+    "fork": 328,
+    "cancel": 465
+   },
+   "samples": [
+    {
+     "operations": 500,
+     "rss": 558067712,
+     "objects": 2923,
+     "frozen": 156445,
+     "drones": 30,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 188,
+      "misses": 70,
+      "blocks": 14,
+      "directories": 2,
+      "evidence_segments": 14,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 1000,
+     "rss": 558067712,
+     "objects": 2941,
+     "frozen": 156445,
+     "drones": 21,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 352,
+      "misses": 126,
+      "blocks": 9,
+      "directories": 2,
+      "evidence_segments": 9,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 1500,
+     "rss": 558067712,
+     "objects": 3082,
+     "frozen": 156445,
+     "drones": 31,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 548,
+      "misses": 178,
+      "blocks": 17,
+      "directories": 2,
+      "evidence_segments": 17,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 2000,
+     "rss": 558067712,
+     "objects": 3613,
+     "frozen": 156445,
+     "drones": 32,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 710,
+      "misses": 256,
+      "blocks": 19,
+      "directories": 2,
+      "evidence_segments": 19,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 2500,
+     "rss": 558067712,
+     "objects": 2990,
+     "frozen": 156445,
+     "drones": 29,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 898,
+      "misses": 312,
+      "blocks": 13,
+      "directories": 2,
+      "evidence_segments": 13,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 3000,
+     "rss": 558100480,
+     "objects": 3300,
+     "frozen": 156445,
+     "drones": 32,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 1072,
+      "misses": 378,
+      "blocks": 18,
+      "directories": 2,
+      "evidence_segments": 18,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 3500,
+     "rss": 558206976,
+     "objects": 2964,
+     "frozen": 156445,
+     "drones": 30,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 1224,
+      "misses": 436,
+      "blocks": 14,
+      "directories": 2,
+      "evidence_segments": 14,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 4000,
+     "rss": 558383104,
+     "objects": 3582,
+     "frozen": 156445,
+     "drones": 29,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 1382,
+      "misses": 506,
+      "blocks": 15,
+      "directories": 2,
+      "evidence_segments": 15,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 4500,
+     "rss": 558530560,
+     "objects": 3379,
+     "frozen": 156445,
+     "drones": 26,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 1536,
+      "misses": 572,
+      "blocks": 13,
+      "directories": 2,
+      "evidence_segments": 13,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 5000,
+     "rss": 558694400,
+     "objects": 3301,
+     "frozen": 156445,
+     "drones": 30,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 1736,
+      "misses": 642,
+      "blocks": 18,
+      "directories": 2,
+      "evidence_segments": 18,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 5500,
+     "rss": 558858240,
+     "objects": 3477,
+     "frozen": 156445,
+     "drones": 31,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 1920,
+      "misses": 706,
+      "blocks": 14,
+      "directories": 2,
+      "evidence_segments": 14,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 6000,
+     "rss": 558923776,
+     "objects": 3764,
+     "frozen": 156445,
+     "drones": 27,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 2086,
+      "misses": 760,
+      "blocks": 15,
+      "directories": 2,
+      "evidence_segments": 15,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 6500,
+     "rss": 558923776,
+     "objects": 4626,
+     "frozen": 156445,
+     "drones": 30,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 2246,
+      "misses": 808,
+      "blocks": 15,
+      "directories": 2,
+      "evidence_segments": 15,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 7000,
+     "rss": 558989312,
+     "objects": 3793,
+     "frozen": 156445,
+     "drones": 30,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 2422,
+      "misses": 868,
+      "blocks": 21,
+      "directories": 2,
+      "evidence_segments": 21,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 7500,
+     "rss": 558989312,
+     "objects": 4204,
+     "frozen": 156445,
+     "drones": 29,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 2568,
+      "misses": 916,
+      "blocks": 12,
+      "directories": 2,
+      "evidence_segments": 12,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 8000,
+     "rss": 558989312,
+     "objects": 4780,
+     "frozen": 156445,
+     "drones": 25,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 2744,
+      "misses": 976,
+      "blocks": 12,
+      "directories": 2,
+      "evidence_segments": 12,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 8500,
+     "rss": 559005696,
+     "objects": 3629,
+     "frozen": 156445,
+     "drones": 30,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 2922,
+      "misses": 1038,
+      "blocks": 14,
+      "directories": 2,
+      "evidence_segments": 14,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 9000,
+     "rss": 559005696,
+     "objects": 3446,
+     "frozen": 156445,
+     "drones": 32,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 3076,
+      "misses": 1090,
+      "blocks": 15,
+      "directories": 2,
+      "evidence_segments": 15,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 9500,
+     "rss": 559038464,
+     "objects": 4036,
+     "frozen": 156445,
+     "drones": 32,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 3284,
+      "misses": 1142,
+      "blocks": 10,
+      "directories": 2,
+      "evidence_segments": 10,
+      "posting_groups": 2
+     }
+    },
+    {
+     "operations": 10000,
+     "rss": 559071232,
+     "objects": 3125,
+     "frozen": 156445,
+     "drones": 29,
+     "pool": {
+      "contexts": 0,
+      "address_banks": 0,
+      "chunks": 0,
+      "hits": 3436,
+      "misses": 1214,
+      "blocks": 17,
+      "directories": 2,
+      "evidence_segments": 17,
+      "posting_groups": 2
+     }
+    }
+   ],
+   "reclaimed_by_reference_counting": [
+    24,
+    24
+   ],
+   "after_all_retired": {
+    "rss": 559071232,
+    "pool": {
+     "contexts": 0,
+     "address_banks": 0,
+     "chunks": 0,
+     "hits": 3468,
+     "misses": 1214,
+     "blocks": 0,
+     "directories": 0,
+     "evidence_segments": 0,
+     "posting_groups": 0
+    },
+    "drones": 0
+   }
+  }
+ },
+ "long": {
+  "r10": {
+   "config": {},
+   "latency": {
+    "n": 20000,
+    "p50_ms": 0.737,
+    "p95_ms": 0.843,
+    "p99_ms": 1.1,
+    "max_ms": 3.605,
+    "mean_ms": 0.749
+   },
+   "over_5ms": 0,
+   "over_20ms": 0,
+   "collections": {
+    "0": {
+     "count": 11,
+     "total_ms": 0.9,
+     "max_ms": 0.12
+    },
+    "1": {
+     "count": 1,
+     "total_ms": 0.9,
+     "max_ms": 0.87
+    }
+   },
+   "mean_us": 749.0
+  },
+  "r11": {
+   "config": {},
+   "latency": {
+    "n": 20000,
+    "p50_ms": 0.708,
+    "p95_ms": 0.786,
+    "p99_ms": 0.855,
+    "max_ms": 2.426,
+    "mean_ms": 0.712
+   },
+   "over_5ms": 0,
+   "over_20ms": 0,
+   "collections": {
+    "0": {
+     "count": 11,
+     "total_ms": 1.0,
+     "max_ms": 0.17
+    },
+    "1": {
+     "count": 1,
+     "total_ms": 0.3,
+     "max_ms": 0.27
+    }
+   },
+   "mean_us": 711.5
+  },
+  "r11_settle": {
+   "config": {
+    "settle": true
+   },
+   "latency": {
+    "n": 20000,
+    "p50_ms": 0.708,
+    "p95_ms": 0.799,
+    "p99_ms": 0.905,
+    "max_ms": 2.618,
+    "mean_ms": 0.714
+   },
+   "over_5ms": 0,
+   "over_20ms": 0,
+   "collections": {
+    "0": {
+     "count": 11,
+     "total_ms": 0.7,
+     "max_ms": 0.1
+    },
+    "1": {
+     "count": 1,
+     "total_ms": 0.1,
+     "max_ms": 0.1
+    }
+   },
+   "mean_us": 714.4
+  }
+ }
+}

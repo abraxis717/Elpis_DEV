@@ -1,0 +1,1087 @@
+{
+ "schema": "elpis-r14-retirement-memory/1",
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "54d95b5dca58d815e4b84f7b9cda7049aff0b412",
+  "dirty": false
+ },
+ "runs": [
+  {
+   "config": {
+    "model": "memory",
+    "drones": 64,
+    "cycles": 30,
+    "malloc_arena_max": null
+   },
+   "baseline": {
+    "rss": 531386368,
+    "count": 799,
+    "storage_bytes": 3800664,
+    "python_bytes": 174689
+   },
+   "cycles": [
+    {
+     "cycle": 0,
+     "rss": 564232192,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1271968,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 1,
+     "rss": 564731904,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1299691,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 2,
+     "rss": 565194752,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1326367,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 3,
+     "rss": 565145600,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1347792,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 4,
+     "rss": 565161984,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1369816,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 5,
+     "rss": 565161984,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1390337,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 6,
+     "rss": 565194752,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1409397,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 7,
+     "rss": 565194752,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1428708,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 8,
+     "rss": 565211136,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1446258,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 9,
+     "rss": 565227520,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1465343,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 10,
+     "rss": 565227520,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1484621,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 11,
+     "rss": 565243904,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1502843,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 12,
+     "rss": 565260288,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1520217,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 13,
+     "rss": 565342208,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1535210,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 14,
+     "rss": 565293056,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1555043,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 15,
+     "rss": 565407744,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1571866,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 16,
+     "rss": 565604352,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1590656,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 17,
+     "rss": 565919744,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1607450,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 18,
+     "rss": 565555200,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1626082,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 19,
+     "rss": 565673984,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1641478,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 20,
+     "rss": 565768192,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1658128,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 21,
+     "rss": 565854208,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1677996,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 22,
+     "rss": 565936128,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1694600,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 23,
+     "rss": 565948416,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1710819,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 24,
+     "rss": 566099968,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1730006,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 25,
+     "rss": 566202368,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1745000,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 26,
+     "rss": 566165504,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1762401,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 27,
+     "rss": 566431744,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1781909,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 28,
+     "rss": 566317056,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1797796,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 29,
+     "rss": 566489088,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1813692,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    }
+   ],
+   "rss_before_trim": 567296000,
+   "rss_after_trim": 561553408,
+   "rss_after_close": 561553408,
+   "analysis": {
+    "late_rss_growth_per_cycle_bytes": 77239,
+    "late_tensor_growth_per_cycle_bytes": 0,
+    "retired_objects_alive": 0,
+    "tensor_bytes_over_baseline": 132096,
+    "returned_by_trim_bytes": 5742592
+   }
+  },
+  {
+   "config": {
+    "model": "memory",
+    "drones": 64,
+    "cycles": 30,
+    "malloc_arena_max": "2"
+   },
+   "baseline": {
+    "rss": 531234816,
+    "count": 799,
+    "storage_bytes": 3800664,
+    "python_bytes": 174015
+   },
+   "cycles": [
+    {
+     "cycle": 0,
+     "rss": 564199424,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1273519,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 1,
+     "rss": 564596736,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1301004,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 2,
+     "rss": 564678656,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1322323,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 3,
+     "rss": 564826112,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1345452,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 4,
+     "rss": 564711424,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1368729,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 5,
+     "rss": 565006336,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1388897,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 6,
+     "rss": 565039104,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1409279,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 7,
+     "rss": 564989952,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1426414,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 8,
+     "rss": 565055488,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1444176,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 9,
+     "rss": 564957184,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1463252,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 10,
+     "rss": 565071872,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1482352,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 11,
+     "rss": 565301248,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1500047,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 12,
+     "rss": 565252096,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1517976,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 13,
+     "rss": 565399552,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1535506,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 14,
+     "rss": 565448704,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1554336,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 15,
+     "rss": 565547008,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1570642,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 16,
+     "rss": 565448704,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1590245,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 17,
+     "rss": 565501952,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1605117,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 18,
+     "rss": 565661696,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1624786,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 19,
+     "rss": 565800960,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1642064,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 20,
+     "rss": 565587968,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1658638,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 21,
+     "rss": 565723136,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1676444,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 22,
+     "rss": 565989376,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1692274,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 23,
+     "rss": 566120448,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1708971,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 24,
+     "rss": 566194176,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1729044,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 25,
+     "rss": 566145024,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1744522,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 26,
+     "rss": 566218752,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1761312,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 27,
+     "rss": 566304768,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1780694,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 28,
+     "rss": 566292480,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1796462,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    },
+    {
+     "cycle": 29,
+     "rss": 566378496,
+     "count": 801,
+     "storage_bytes": 3932760,
+     "python_bytes": 1812716,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 0,
+     "drones": 0
+    }
+   ],
+   "rss_before_trim": 567406592,
+   "rss_after_trim": 561528832,
+   "rss_after_close": 561528832,
+   "analysis": {
+    "late_rss_growth_per_cycle_bytes": 59392,
+    "late_tensor_growth_per_cycle_bytes": 0,
+    "retired_objects_alive": 0,
+    "tensor_bytes_over_baseline": 132096,
+    "returned_by_trim_bytes": 5877760
+   }
+  },
+  {
+   "config": {
+    "model": "r13",
+    "drones": 64,
+    "cycles": 30,
+    "malloc_arena_max": null
+   },
+   "baseline": {
+    "rss": 531062784,
+    "count": 791,
+    "storage_bytes": 3741204,
+    "python_bytes": 172515
+   },
+   "cycles": [
+    {
+     "cycle": 0,
+     "rss": 564432896,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1257311,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 1,
+     "rss": 564219904,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1281617,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 2,
+     "rss": 564400128,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1303671,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 3,
+     "rss": 564416512,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1322509,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 4,
+     "rss": 565383168,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1340824,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 5,
+     "rss": 564482048,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1358651,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 6,
+     "rss": 565432320,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1374462,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 7,
+     "rss": 564563968,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1391012,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 8,
+     "rss": 564682752,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1405976,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 9,
+     "rss": 565497856,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1421969,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 10,
+     "rss": 565645312,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1438325,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 11,
+     "rss": 565612544,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1452418,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 12,
+     "rss": 564715520,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1468603,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 13,
+     "rss": 564781056,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1483711,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 14,
+     "rss": 564912128,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1499906,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 15,
+     "rss": 565829632,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1513353,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 16,
+     "rss": 565780480,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1529438,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 17,
+     "rss": 564977664,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1543681,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 18,
+     "rss": 566026240,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1560324,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 19,
+     "rss": 566157312,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1573976,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 20,
+     "rss": 565813248,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1587096,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 21,
+     "rss": 566206464,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1603796,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 22,
+     "rss": 565911552,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1617416,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 23,
+     "rss": 565977088,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1630501,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 24,
+     "rss": 566272000,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1647921,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 25,
+     "rss": 566370304,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1661266,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 26,
+     "rss": 566108160,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1674025,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 27,
+     "rss": 566403072,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1691242,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 28,
+     "rss": 566501376,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1704410,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    },
+    {
+     "cycle": 29,
+     "rss": 566894592,
+     "count": 862,
+     "storage_bytes": 4297236,
+     "python_bytes": 1717951,
+     "live_sessions_and_carriers": 0,
+     "pool_blocks": 0,
+     "prefix_cache_entries": 23,
+     "drones": 0
+    }
+   ],
+   "rss_before_trim": 566894592,
+   "rss_after_trim": 561393664,
+   "rss_after_close": 561393664,
+   "analysis": {
+    "late_rss_growth_per_cycle_bytes": 76069,
+    "late_tensor_growth_per_cycle_bytes": 0,
+    "retired_objects_alive": 0,
+    "tensor_bytes_over_baseline": 556032,
+    "returned_by_trim_bytes": 5500928
+   }
+  }
+ ]
+}

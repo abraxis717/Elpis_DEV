@@ -1,0 +1,112 @@
+{
+ "schema": "elpis-computational-economy/1",
+ "condition": "random",
+ "surrogate": "expected hops under the plan distribution, price per hop in cross-entropy units",
+ "rows": [
+  {
+   "hop_cost": 0.0,
+   "macro_accuracy": 0.4276,
+   "micro_accuracy": 0.6794,
+   "hops_per_position": 1.9987,
+   "unnecessary_hop_rate": 0.9827,
+   "missing_hop_rate": 0.0,
+   "publications_per_position": 1.4965,
+   "hops_by_family": {
+    "local": 2.0,
+    "lookup": 2.0,
+    "chain": 2.0,
+    "temporal": 2.0,
+    "register": 2.0
+   },
+   "executed_macs_per_position": 1520516.5,
+   "macs_per_correct": 2238028,
+   "local_unnecessary_hop_rate": null
+  },
+  {
+   "hop_cost": 0.03,
+   "macro_accuracy": 0.5169,
+   "micro_accuracy": 0.6872,
+   "hops_per_position": 0.2274,
+   "unnecessary_hop_rate": 0.118,
+   "missing_hop_rate": 0.0045,
+   "publications_per_position": 0.93,
+   "hops_by_family": {
+    "local": 0.016,
+    "lookup": 0.9797,
+    "chain": 1.8177,
+    "temporal": 0.0127,
+    "register": 1.2727
+   },
+   "executed_macs_per_position": 655989.3611,
+   "macs_per_correct": 954583,
+   "local_unnecessary_hop_rate": 0.0156
+  },
+  {
+   "hop_cost": 0.1,
+   "macro_accuracy": 0.4812,
+   "micro_accuracy": 0.6683,
+   "hops_per_position": 0.1351,
+   "unnecessary_hop_rate": 0.0582,
+   "missing_hop_rate": 0.0113,
+   "publications_per_position": 0.6877,
+   "hops_by_family": {
+    "local": 0.0223,
+    "lookup": 0.925,
+    "chain": 1.492,
+    "temporal": 0.0307,
+    "register": 0.0347
+   },
+   "executed_macs_per_position": 610957.125,
+   "macs_per_correct": 914196,
+   "local_unnecessary_hop_rate": 0.0195
+  },
+  {
+   "hop_cost": 0.3,
+   "macro_accuracy": 0.3206,
+   "micro_accuracy": 0.6231,
+   "hops_per_position": 0.0027,
+   "unnecessary_hop_rate": 0.0002,
+   "missing_hop_rate": 0.0637,
+   "publications_per_position": 0.9061,
+   "hops_by_family": {
+    "local": 0.0003,
+    "lookup": 0.038,
+    "chain": 0.0647,
+    "temporal": 0.0,
+    "register": 0.0
+   },
+   "executed_macs_per_position": 546330.3056,
+   "macs_per_correct": 876794,
+   "local_unnecessary_hop_rate": 0.0003
+  },
+  {
+   "hop_cost": 1.0,
+   "macro_accuracy": 0.3274,
+   "micro_accuracy": 0.6284,
+   "hops_per_position": 0.0024,
+   "unnecessary_hop_rate": 0.0009,
+   "missing_hop_rate": 0.0633,
+   "publications_per_position": 0.9983,
+   "hops_by_family": {
+    "local": 0.0,
+    "lookup": 0.013,
+    "chain": 0.056,
+    "temporal": 0.0,
+    "register": 0.0
+   },
+   "executed_macs_per_position": 546189.0833,
+   "macs_per_correct": 869174,
+   "local_unnecessary_hop_rate": 0.0
+  }
+ ],
+ "pareto": [
+  0.03,
+  0.1,
+  1.0
+ ],
+ "gates": {
+  "local_unnecessary_at_cost_0.1": "PASS",
+  "quality_within_tolerance_at_cost_0.1": "PASS",
+  "adaptivity_at_cost_0.1": "PASS"
+ }
+}

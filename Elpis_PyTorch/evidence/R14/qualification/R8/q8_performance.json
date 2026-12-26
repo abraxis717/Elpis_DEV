@@ -1,0 +1,312 @@
+{
+ "suite": "q8_performance",
+ "phase": "R8",
+ "result": "PASS",
+ "utc": "2026-12-26T00:56:36+00:00",
+ "seed": 40001,
+ "checks_total": 47,
+ "checks_passed": 47,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {
+  "before_after_p50_speedup": {
+   "retrieve_sequence": 4.63,
+   "training_step_retrieval": 2.09,
+   "direct_byte_traced_over_canonical": 2.05,
+   "initial_admission_batched": 4.69,
+   "expert_instrumentation_deferred": 0.99,
+   "expert_dispatch_grouped": 1.01
+  },
+  "development_targets_cpu": {
+   "sub_second_observe_publication": true,
+   "sub_millisecond_complete_byte_p50": {
+    "core_canonical/direct": false,
+    "core_specialized/direct": true,
+    "full_canonical/direct": false,
+    "experts_all_sites/direct": false
+   },
+   "sub_millisecond_complete_byte_p99": {
+    "core_canonical/direct": false,
+    "core_specialized/direct": true,
+    "full_canonical/direct": false,
+    "experts_all_sites/direct": false
+   }
+  },
+  "profile_sha256": "0b34b244d016324f1bcdb1ca1774e2e7defcfe83992e327bae55ebff57028116"
+ },
+ "notes": [
+  "Targets are development objectives measured on this CPU host, not hardware qualification: {'sub_second_observe_publication': True, 'sub_millisecond_complete_byte_p50': {'core_canonical/direct': False, 'core_specialized/direct': True, 'full_canonical/direct': False, 'experts_all_sites/direct': False}, 'sub_millisecond_complete_byte_p99': {'core_canonical/direct': False, 'core_specialized/direct': True, 'full_canonical/direct': False, 'experts_all_sites/direct': False}}"
+ ],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 4,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "ce0853f1ccc830b6e19dba37c7dfc604acd78d9e",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "measured admission/core/pages128"
+  },
+  {
+   "ok": true,
+   "check": "measured admission/with_evidence/pages512"
+  },
+  {
+   "ok": true,
+   "check": "measured admission/core/pages128/batched"
+  },
+  {
+   "ok": true,
+   "check": "measured admission/with_evidence/pages512/batched"
+  },
+  {
+   "ok": true,
+   "check": "measured byte_actions/core_canonical/direct"
+  },
+  {
+   "ok": true,
+   "check": "measured byte_actions/core_specialized/direct"
+  },
+  {
+   "ok": true,
+   "check": "measured byte_actions/full_canonical/direct"
+  },
+  {
+   "ok": true,
+   "check": "measured byte_actions/experts_all_sites/direct"
+  },
+  {
+   "ok": true,
+   "check": "measured byte_actions/evidence/refined"
+  },
+  {
+   "ok": true,
+   "check": "measured byte_actions/evidence/recurrent"
+  },
+  {
+   "ok": true,
+   "check": "measured byte_actions/commitment_only"
+  },
+  {
+   "ok": true,
+   "check": "measured byte_actions/observe_resident_retrieval"
+  },
+  {
+   "ok": true,
+   "check": "measured byte_actions/observe_external_64_bytes"
+  },
+  {
+   "ok": true,
+   "check": "measured components/ersa_eager_byte"
+  },
+  {
+   "ok": true,
+   "check": "measured components/ersa_traced_byte"
+  },
+  {
+   "ok": true,
+   "check": "measured components/apra_latent"
+  },
+  {
+   "ok": true,
+   "check": "measured components/decode_eager"
+  },
+  {
+   "ok": true,
+   "check": "measured components/geometric_conditioning"
+  },
+  {
+   "ok": true,
+   "check": "measured components/expert_routing"
+  },
+  {
+   "ok": true,
+   "check": "measured components/expert_routing_instrumented"
+  },
+  {
+   "ok": true,
+   "check": "measured components/expert_routing_instrumented/before"
+  },
+  {
+   "ok": true,
+   "check": "measured components/expert_dispatch_128_rows/per_expert"
+  },
+  {
+   "ok": true,
+   "check": "measured components/expert_dispatch_128_rows/grouped"
+  },
+  {
+   "ok": true,
+   "check": "measured components/temporal_update_sync"
+  },
+  {
+   "ok": true,
+   "check": "measured components/temporal_submit_nonblocking"
+  },
+  {
+   "ok": true,
+   "check": "measured training/local/forward"
+  },
+  {
+   "ok": true,
+   "check": "measured training/local/forward_backward"
+  },
+  {
+   "ok": true,
+   "check": "measured training/evidence/step"
+  },
+  {
+   "ok": true,
+   "check": "measured retrieval_optimization/retrieve_sequence/before"
+  },
+  {
+   "ok": true,
+   "check": "measured retrieval_optimization/retrieve_sequence/after"
+  },
+  {
+   "ok": true,
+   "check": "measured retrieval_optimization/training_step_retrieval/before"
+  },
+  {
+   "ok": true,
+   "check": "measured retrieval_optimization/training_step_retrieval/after"
+  },
+  {
+   "ok": true,
+   "check": "batched page encoding reproduces the per-row outputs",
+   "detail": {
+    "float32": {
+     "gradients_compared": 13,
+     "max_abs_output_difference": 0.0,
+     "max_relative_gradient_difference": 4.50454081146745e-06
+    },
+    "float64": {
+     "gradients_compared": 13,
+     "max_abs_output_difference": 0.0,
+     "max_relative_gradient_difference": 8.248149532759804e-15
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "its gradients match to rounding (float64 1e-12, float32 1e-5 relative)",
+   "detail": {
+    "float32": 4.50454081146745e-06,
+    "float64": 8.248149532759804e-15
+   }
+  },
+  {
+   "ok": true,
+   "check": "peak, serving, optimizer and resident memory recorded"
+  },
+  {
+   "ok": true,
+   "check": "dominant costs recorded"
+  },
+  {
+   "ok": true,
+   "check": "full context admitted once over 64 bytes (specialized=False)"
+  },
+  {
+   "ok": true,
+   "check": "full context admitted once over 64 bytes (specialized=True)"
+  },
+  {
+   "ok": true,
+   "check": "the traced specialization serves exactly the canonical logits over 64 committed bytes"
+  },
+  {
+   "ok": true,
+   "check": "core: batched admission keeps the canonical revisions and per-byte accounting"
+  },
+  {
+   "ok": true,
+   "check": "core: the publication is consumed once"
+  },
+  {
+   "ok": true,
+   "check": "core: batched admission state and 16 committed actions agree to float32 rounding",
+   "detail": {
+    "state": 8.344650268554688e-07,
+    "logits": 3.5762786865234375e-07
+   }
+  },
+  {
+   "ok": true,
+   "check": "full: batched admission keeps the canonical revisions and per-byte accounting"
+  },
+  {
+   "ok": true,
+   "check": "full: the publication is consumed once"
+  },
+  {
+   "ok": true,
+   "check": "full: batched admission state and 16 committed actions agree to float32 rounding",
+   "detail": {
+    "state": 8.940696716308594e-07,
+    "logits": 4.023313522338867e-07
+   }
+  },
+  {
+   "ok": true,
+   "check": "deferred expert accounting reports the reference statistics",
+   "detail": {
+    "got": {
+     "calls": 24,
+     "rows": 476,
+     "selections": [
+      120,
+      109,
+      112,
+      129,
+      100,
+      151,
+      125,
+      106
+     ],
+     "utilization": 1.0,
+     "load_entropy": 0.996207332700765,
+     "routing_entropy": 0.9899934101965973,
+     "contribution_rms_ratio": 0.1001828733799804,
+     "capped_fraction": 0.45726495726495725,
+     "zero_target_fraction": 0.01680672268907563
+    },
+    "expected": {
+     "calls": 24,
+     "rows": 476,
+     "selections": [
+      120,
+      109,
+      112,
+      129,
+      100,
+      151,
+      125,
+      106
+     ],
+     "contribution_rms_ratio": 0.100182872870539,
+     "capped_fraction": 0.45726495726495725,
+     "zero_target_fraction": 0.01680672268907563,
+     "routing_entropy": 0.9899934101965973
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "grouped expert dispatch equals per-expert dispatch",
+   "detail": {
+    "relative": 0.0
+   }
+  }
+ ]
+}

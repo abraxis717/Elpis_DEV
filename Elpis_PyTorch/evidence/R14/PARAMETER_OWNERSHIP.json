@@ -1,0 +1,1814 @@
+{
+ "schema": "elpis-r14-parameter-ownership/1",
+ "budget": {
+  "r13_trainable": 250185,
+  "maximum": 275203
+ },
+ "optimizer": "AdamW over the relational substrate only; frozen faculties (and their buffers) receive no gradient and are excluded (q14_memory_contracts)",
+ "arms": {
+  "mem_exact": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "mem_cost05": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "mem_oracle": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "mem_fixed": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "mem_random": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "mem_noaccess": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "mem_dense": {
+   "total": 920362,
+   "trainable": 267390,
+   "relational": 267390,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 17205
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "mem_reference": {
+   "total": 903157,
+   "trainable": 250185,
+   "relational": 250185,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "mem_indirect": {
+   "total": 911606,
+   "trainable": 258634,
+   "relational": 258634,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "extension": 8449
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "mem_internal": {
+   "total": 911606,
+   "trainable": 258634,
+   "relational": 258634,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "extension": 8449
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "mem_augment": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "mem_override": {
+   "total": 918282,
+   "trainable": 265310,
+   "relational": 265310,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 15125
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "mem_curriculum": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "credit_immediate": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "credit_delayed": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "credit_cfwrite": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "credit_cfread": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "frozen_pretrained": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "48bb27ba00de793ea6fd3752853607c227974619c4d51e5a6e79d410b3b582c1",
+     "48bb27ba00de793ea6fd3752853607c227974619c4d51e5a6e79d410b3b582c1"
+    ],
+    [
+     "a34e6a28537ea01082913af7f92ed4ce594ce06533c101db1f124945b54f97c8",
+     "a34e6a28537ea01082913af7f92ed4ce594ce06533c101db1f124945b54f97c8"
+    ],
+    [
+     "d497bf613291026320bbd938838366b9feeb2906c2ff004611c45ee12c7fc919",
+     "d497bf613291026320bbd938838366b9feeb2906c2ff004611c45ee12c7fc919"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "frozen_calibrated": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "48bb27ba00de793ea6fd3752853607c227974619c4d51e5a6e79d410b3b582c1",
+     "48bb27ba00de793ea6fd3752853607c227974619c4d51e5a6e79d410b3b582c1"
+    ],
+    [
+     "a34e6a28537ea01082913af7f92ed4ce594ce06533c101db1f124945b54f97c8",
+     "a34e6a28537ea01082913af7f92ed4ce594ce06533c101db1f124945b54f97c8"
+    ],
+    [
+     "d497bf613291026320bbd938838366b9feeb2906c2ff004611c45ee12c7fc919",
+     "d497bf613291026320bbd938838366b9feeb2906c2ff004611c45ee12c7fc919"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "frozen_learned": {
+   "total": 920842,
+   "trainable": 267870,
+   "relational": 267870,
+   "active_per_route": {
+    "plan0": 151432,
+    "plan1": 244426,
+    "plan2": 244426
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 38149,
+    "observe": 50561,
+    "decide": 50817,
+    "act": 50752,
+    "geometry": 25152,
+    "temporal": 16710,
+    "state": 20864,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "48bb27ba00de793ea6fd3752853607c227974619c4d51e5a6e79d410b3b582c1",
+     "48bb27ba00de793ea6fd3752853607c227974619c4d51e5a6e79d410b3b582c1"
+    ],
+    [
+     "a34e6a28537ea01082913af7f92ed4ce594ce06533c101db1f124945b54f97c8",
+     "a34e6a28537ea01082913af7f92ed4ce594ce06533c101db1f124945b54f97c8"
+    ],
+    [
+     "d497bf613291026320bbd938838366b9feeb2906c2ff004611c45ee12c7fc919",
+     "d497bf613291026320bbd938838366b9feeb2906c2ff004611c45ee12c7fc919"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "temporal_present": {
+   "total": 920362,
+   "trainable": 267390,
+   "relational": 267390,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 17205
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "temporal_displaced": {
+   "total": 922666,
+   "trainable": 269694,
+   "relational": 269694,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 19509
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "temporal_multiscale": {
+   "total": 927274,
+   "trainable": 274302,
+   "relational": 274302,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 24117
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "temporal_subspaces": {
+   "total": 920622,
+   "trainable": 267650,
+   "relational": 267650,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 17465
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "temporal_history_control": {
+   "total": 927274,
+   "trainable": 274302,
+   "relational": 274302,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 24117
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "temporal_orientation": {
+   "total": 922666,
+   "trainable": 269694,
+   "relational": 269694,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 19509
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "integ_r13_selected": {
+   "total": 903157,
+   "trainable": 250185,
+   "relational": 250185,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "integ_explicit": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "integ_indirect": {
+   "total": 911606,
+   "trainable": 258634,
+   "relational": 258634,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "extension": 8449
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "integ_integrated": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "integ_fixed_ops": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "integ_oracle_ops": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "integ_random_ops": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "integ_no_access": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "integ_lookup_diagnostic": {
+   "total": 952535,
+   "trainable": 299563,
+   "relational": 299563,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "extension": 34513,
+    "memory": 14865
+   },
+   "within_budget": false,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "hop2_content": {
+   "total": 919669,
+   "trainable": 266697,
+   "relational": 266697,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "second_hop": 16512
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "stim_annealed": {
+   "total": 903157,
+   "trainable": 250185,
+   "relational": 250185,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "stim_hard_bounded": {
+   "total": 903157,
+   "trainable": 250185,
+   "relational": 250185,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "selection_autonomous": {
+   "total": 937670,
+   "trainable": 284698,
+   "relational": 284698,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "extension": 34513
+   },
+   "within_budget": false,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "selection_supervised": {
+   "total": 937670,
+   "trainable": 284698,
+   "relational": 284698,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "extension": 34513
+   },
+   "within_budget": false,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "selection_curriculum": {
+   "total": 937670,
+   "trainable": 284698,
+   "relational": 284698,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "extension": 34513
+   },
+   "within_budget": false,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "commit_expected": {
+   "total": 959440,
+   "trainable": 306468,
+   "relational": 306468,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "extension": 56283
+   },
+   "within_budget": false,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "commit_st": {
+   "total": 959440,
+   "trainable": 306468,
+   "relational": 306468,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "extension": 56283
+   },
+   "within_budget": false,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "commit_annealed": {
+   "total": 959440,
+   "trainable": 306468,
+   "relational": 306468,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "extension": 56283
+   },
+   "within_budget": false,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "hop2_message": {
+   "total": 911477,
+   "trainable": 258505,
+   "relational": 258505,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "second_hop": 8320
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "2a2c1502b9df1cf5651fd7c8db419ab6cbe3e9e8a63cf772dd920f9b829810e9",
+     "2a2c1502b9df1cf5651fd7c8db419ab6cbe3e9e8a63cf772dd920f9b829810e9"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "hop2_from_neutral": {
+   "total": 903157,
+   "trainable": 250185,
+   "relational": 250185,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "2a2c1502b9df1cf5651fd7c8db419ab6cbe3e9e8a63cf772dd920f9b829810e9",
+     "2a2c1502b9df1cf5651fd7c8db419ab6cbe3e9e8a63cf772dd920f9b829810e9"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "hop2_page": {
+   "total": 903157,
+   "trainable": 250185,
+   "relational": 250185,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "2a2c1502b9df1cf5651fd7c8db419ab6cbe3e9e8a63cf772dd920f9b829810e9",
+     "2a2c1502b9df1cf5651fd7c8db419ab6cbe3e9e8a63cf772dd920f9b829810e9"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "integ_priced_retrieval": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  },
+  "integ_route_retrieval": {
+   "total": 918022,
+   "trainable": 265050,
+   "relational": 265050,
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "frozen": 652972,
+   "by_part": {
+    "orient": 37893,
+    "observe": 50049,
+    "decide": 50049,
+    "act": 49856,
+    "geometry": 24896,
+    "temporal": 16706,
+    "state": 20736,
+    "memory": 14865
+   },
+   "within_budget": true,
+   "frozen_hash_before_and_after": [
+    [
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff",
+     "664c99ae3e5ca1b0286afb515998b67d40e0cfb0b08fdffeda11831d70081cff"
+    ],
+    [
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445",
+     "91c60100aaa0144d355d7d77d06b1e99a3c6b073edca8b1e0dd49659ad1f2445"
+    ],
+    [
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364",
+     "d288c98c444b9288d588b5ec811fd74d92793fcf4209d08a3bae37a7bd6e0364"
+    ]
+   ],
+   "frozen_unchanged_every_run": true
+  }
+ },
+ "private_state": {
+  "augment": {
+   "explicit_columns": 29,
+   "explicit_state_bytes": 14848,
+   "additional_private_bytes": 0,
+   "complete_recurrent_and_orientation_bytes": 18432
+  },
+  "override": {
+   "explicit_columns": 29,
+   "explicit_state_bytes": 14848,
+   "additional_private_bytes": 4,
+   "complete_recurrent_and_orientation_bytes": 18432
+  },
+  "partition": {
+   "explicit_columns": 18,
+   "explicit_state_bytes": 9216,
+   "additional_private_bytes": 0,
+   "complete_recurrent_and_orientation_bytes": 18432
+  }
+ }
+}

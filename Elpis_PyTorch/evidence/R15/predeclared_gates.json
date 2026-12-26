@@ -1,0 +1,59 @@
+{
+  "programme": "ELPIS_RECURRENT_OODA_CONTROL_R15",
+  "declared": "2026-12-26, before any principal training; evidence/R15/PROTOCOL.md defines arms, splits and measures",
+  "seeds": {"calibration": 1, "evaluation": [40001, 7, 123]},
+  "statuses": ["PASS", "FAIL", "HOLD", "BLOCKED"],
+  "claims_kept_separate": ["trained", "supervised", "supplied_count", "autonomous", "extrapolation"],
+  "graphs_per_depth_and_seed": 256,
+  "intervals": "paired 95% percentile bootstrap, 1000 draws, resampling graphs (episode rows)",
+  "gates": {
+    "1_mechanics": {
+      "disabled_parity": "a tower without control behaves exactly as R14 (same parameters, state and outputs)",
+      "frozen": "frozen parameter and buffer digest unchanged; 652972 frozen parameters",
+      "accounting": "every resident read passes one counted service; no hidden reads, duplicate storage, foreign or stale effects, fake bytes or extra commits",
+      "resume": "training resumed from a mid-run checkpoint reproduces the uninterrupted parameters exactly",
+      "parity": {"compared": "training hard replay, live single session, exact swarm",
+                 "exact": ["operations", "revisions", "accepted pages", "read counts", "bytes", "recurrent state"],
+                 "logits_max_abs": 1e-05},
+      "witness_16": "one committed action with 16 real addressed reads and 15 address advances, including legal revisits; scripted and learned witnesses reported separately"
+    },
+    "2_preservation": {
+      "r13_noninferiority": {"margin": 0.02, "kinds": ["local", "hop1", "hop2", "register", "register_lookup", "delayed", "temporal", "geometric"], "per_seed": true},
+      "integrated_floors": {"one_read": 0.85, "two_read": 0.70, "route_recall": 0.90, "unnecessary_direct_max": 0.10,
+                            "assoc_load4": 0.95, "register": 0.95, "retention_128": 0.95,
+                            "register_lookup": 0.85, "delayed": 0.85, "erase": 0.85, "overwrite": 0.85,
+                            "live": 0.85, "snapshot": 0.85, "hard_soft_gap_max": 0.05},
+      "reported_only": ["assoc_load16", "retention_512"]
+    },
+    "3_depth": {
+      "supplied_count_with_start_joint_16": {"floor": 0.95, "tasks": ["cyclic_walk_16", "distinct_chase_16"]},
+      "autonomous_joint_variable_depth": {"4": 0.85, "8": 0.80, "16": 0.70},
+      "transfer_regimes_reported_separately": ["trained_to_2", "trained_to_4", "trained_to_16"]
+    },
+    "4_composition": {
+      "heldout_register_chain_joint": 0.70,
+      "heldout_semantic_joint": 0.70,
+      "heldout_tasks": ["register_chain", "register_chase", "relation_reversed", "chase_unseen_nodes", "walk_unseen_cycle"],
+      "both_correct_change_pairs": 0.75,
+      "irrelevant_edit_invariance": 0.95,
+      "unresolved_on_missing_support": 0.95,
+      "multi_byte_exact": "measured",
+      "note": "no credit for a right answer reached by a wrong chain"
+    },
+    "5_causality": {
+      "drop_min": 0.20,
+      "lower_bound_positive": true,
+      "pathways": {"apra_transition": ["chase_depth_4", ["no_apra", "permuted_bridge"]],
+                   "resident_access": ["lookup", ["no_resident"]],
+                   "explicit_memory": ["register_lookup", ["no_memory"]],
+                   "revision_feedback": ["redirect_marked", ["no_feedback"]]},
+      "also": "answer-only drop and counterfactual propagation; direct-only tasks within 0.02",
+      "architecture_claim": "positive paired lower bound against balanced R14 on the matched two-read composition tasks (chain hop2, register_chain); a tied smaller solution is preferred"
+    },
+    "6_selection": {
+      "rule": "every floor on every evaluation seed; one budget-compliant checkpoint per seed chosen before evaluation; failed gates leave R13 selected; no default switch or merge",
+      "parameter_ceiling": 275203
+    }
+  },
+  "runtime_targets_reported": {"direct_byte_p50_ms": 1.0, "direct_byte_p99_ms": 1.5, "adaptive_against_ms": 1.0, "flag_step_over_s": 1.0}
+}

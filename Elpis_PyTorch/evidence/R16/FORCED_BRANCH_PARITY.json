@@ -1,0 +1,67 @@
+{
+ "checkpoint": "r15-40001.pt",
+ "operations": {
+  "finish": {
+   "labelled": true,
+   "serving": true,
+   "training_executes": true
+  },
+  "next": {
+   "labelled": true,
+   "serving": true,
+   "training_executes": "only along the annotated path, never chosen"
+  },
+  "note": "training never acts on unresolved rows and has no local-refinement path",
+  "refine_local": {
+   "labelled": false,
+   "serving": true,
+   "training_executes": false
+  },
+  "revise": {
+   "identical_inputs": false,
+   "labelled": true,
+   "serving": true,
+   "training_executes": true
+  },
+  "unresolved": {
+   "labelled": true,
+   "serving": true,
+   "training_executes": false
+  }
+ },
+ "publication": {
+  "chase": {
+   "positions_with_a_read": 84,
+   "published_observation_differs_fraction": 0.0595
+  },
+  "register_chase": {
+   "positions_with_a_read": 16,
+   "published_observation_differs_fraction": 0.9375
+  },
+  "serving": "the first read of the actual query",
+  "training": "the local-address read at every position"
+ },
+ "revision": {
+  "address_cosine_mean": -0.0733,
+  "address_supplied_to_revision": {
+   "serving_and_evaluator": "current address",
+   "training": "a_next (after the advance)"
+  },
+  "identical_address_fraction": 0.0,
+  "matched_revisions": 26,
+  "next_query_page_differs_fraction": 0.1154,
+  "revision_delta_difference_over_serving_delta": 0.3792,
+  "session": {
+   "ops": [
+    "revise",
+    "orient:local_query",
+    "revise",
+    "orient:local_query",
+    "finish"
+   ],
+   "revision_receives_current_address": true,
+   "revision_receives_next_address": false
+  }
+ },
+ "sha256": "47d8f2d382edd1a50e73a8e7434ff135f216f740e4df6f9d22d66eae412a1dbe"
+}

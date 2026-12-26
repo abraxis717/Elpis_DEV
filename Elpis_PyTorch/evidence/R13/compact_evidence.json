@@ -1,0 +1,198 @@
+{
+ "schema": "elpis-r13-compact-evidence/1",
+ "bounded_read": [
+  {
+   "candidates": 16,
+   "read": {
+    "n": 200,
+    "p50_us": 227.9,
+    "p99_us": 373.8,
+    "mean_us": 245.9,
+    "max_us": 504.1
+   },
+   "allocated_bytes_per_read": 3064,
+   "resident_bytes": 2816,
+   "raw_bytes": 512,
+   "derived_bytes_per_raw_byte": 4.5
+  },
+  {
+   "candidates": 64,
+   "read": {
+    "n": 200,
+    "p50_us": 246.1,
+    "p99_us": 436.7,
+    "mean_us": 261.5,
+    "max_us": 649.1
+   },
+   "allocated_bytes_per_read": 9400,
+   "resident_bytes": 11264,
+   "raw_bytes": 2048,
+   "derived_bytes_per_raw_byte": 4.5
+  },
+  {
+   "candidates": 256,
+   "read": {
+    "n": 200,
+    "p50_us": 261.2,
+    "p99_us": 418.0,
+    "mean_us": 275.5,
+    "max_us": 548.6
+   },
+   "allocated_bytes_per_read": 34744,
+   "resident_bytes": 45056,
+   "raw_bytes": 8192,
+   "derived_bytes_per_raw_byte": 4.5
+  },
+  {
+   "candidates": 1024,
+   "read": {
+    "n": 200,
+    "p50_us": 337.8,
+    "p99_us": 480.2,
+    "mean_us": 352.4,
+    "max_us": 666.4
+   },
+   "allocated_bytes_per_read": 136120,
+   "resident_bytes": 180224,
+   "raw_bytes": 32768,
+   "derived_bytes_per_raw_byte": 4.5
+  }
+ ],
+ "r12_compact_evidence": {
+  "schema": "elpis-compact-evidence/1",
+  "context": "1024 resident pages, two drones over one admission",
+  "inventory_per_appended_byte": {
+   "raw_page_bytes": 1.0,
+   "page_keys": 4.0,
+   "cues": 0.25,
+   "trigram_postings_wide": 8.0,
+   "address_bank": 32.0,
+   "total_wide": 45.25,
+   "irreducible": "raw bytes; the address bank (four 64-wide float32 anchors per 32-byte page) is computed by the learned page encoder and its last bits depend on the encoding batch, so any recomputed or narrowed copy differs from the reference",
+   "reconstructible_but_costly": "page keys and bank rows would have to be re-encoded at every read or recurrence (recurring compute over the whole context)"
+  },
+  "divergent_append": [
+   {
+    "appended_bytes": 64,
+    "wide": {
+     "private_increment": 2896,
+     "per_appended_byte": 45.25,
+     "by_kind_private": {
+      "pages_and_keys": 672,
+      "cue_directory": 0,
+      "address_bank": 4096,
+      "lexical_index": 1024,
+      "recurrent_state": 36864,
+      "recent_bytes": 128
+     },
+     "shared_lexical_bytes": 262128
+    },
+    "compact": {
+     "private_increment": 2640,
+     "per_appended_byte": 41.25,
+     "by_kind_private": {
+      "pages_and_keys": 672,
+      "cue_directory": 0,
+      "address_bank": 4096,
+      "lexical_index": 512,
+      "recurrent_state": 36864,
+      "recent_bytes": 128
+     },
+     "shared_lexical_bytes": 196596
+    }
+   },
+   {
+    "appended_bytes": 1024,
+    "wide": {
+     "private_increment": 46336,
+     "per_appended_byte": 45.25,
+     "by_kind_private": {
+      "pages_and_keys": 10752,
+      "cue_directory": 0,
+      "address_bank": 65536,
+      "lexical_index": 16384,
+      "recurrent_state": 36864,
+      "recent_bytes": 128
+     },
+     "shared_lexical_bytes": 262128
+    },
+    "compact": {
+     "private_increment": 42240,
+     "per_appended_byte": 41.25,
+     "by_kind_private": {
+      "pages_and_keys": 10752,
+      "cue_directory": 0,
+      "address_bank": 65536,
+      "lexical_index": 8192,
+      "recurrent_state": 36864,
+      "recent_bytes": 128
+     },
+     "shared_lexical_bytes": 196596
+    }
+   },
+   {
+    "appended_bytes": 4096,
+    "wide": {
+     "private_increment": 185340,
+     "per_appended_byte": 45.25,
+     "by_kind_private": {
+      "pages_and_keys": 43008,
+      "cue_directory": 0,
+      "address_bank": 262144,
+      "lexical_index": 65528,
+      "recurrent_state": 36864,
+      "recent_bytes": 128
+     },
+     "shared_lexical_bytes": 262128
+    },
+    "compact": {
+     "private_increment": 168958,
+     "per_appended_byte": 41.25,
+     "by_kind_private": {
+      "pages_and_keys": 43008,
+      "cue_directory": 0,
+      "address_bank": 262144,
+      "lexical_index": 32764,
+      "recurrent_state": 36864,
+      "recent_bytes": 128
+     },
+     "shared_lexical_bytes": 196596
+    }
+   },
+   {
+    "appended_bytes": 16384,
+    "wide": {
+     "private_increment": 741376,
+     "per_appended_byte": 45.25,
+     "by_kind_private": {
+      "pages_and_keys": 172032,
+      "cue_directory": 0,
+      "address_bank": 1048576,
+      "lexical_index": 262144,
+      "recurrent_state": 36864,
+      "recent_bytes": 128
+     },
+     "shared_lexical_bytes": 262128
+    },
+    "compact": {
+     "private_increment": 708608,
+     "per_appended_byte": 43.25,
+     "by_kind_private": {
+      "pages_and_keys": 172032,
+      "cue_directory": 0,
+      "address_bank": 1048576,
+      "lexical_index": 196608,
+      "recurrent_state": 36864,
+      "recent_bytes": 128
+     },
+     "shared_lexical_bytes": 196596
+    }
+   }
+  ],
+  "target_2x_reachable_exactly": false,
+  "why": "the bank alone is 32 of 45.25 bytes per byte, so even removing everything else leaves 1.41x",
+  "r11_reference_per_byte": 45.25,
+  "compact_per_byte_best": 41.25
+ },
+ "note": "R13 adds no derived evidence structure; the bounded read ranks the existing keys"
+}
