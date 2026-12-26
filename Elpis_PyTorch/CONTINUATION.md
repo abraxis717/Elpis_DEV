@@ -171,6 +171,25 @@ Next boundary, in order:
 5. **Revision and early recall** are unused: give them tasks that need them, or remove them.
 6. **Join.** Combining two observations fails under every oracle.
 
+## Native faculty control (R16)
+
+Start with `NATIVE_CONTROL.md`, then `evidence/R16/FINDINGS.md` and `evidence/R16/REMAINING_BLOCKERS.json`.
+Requalify with `qualification/run_all.py` (`q16_native`); reproduce with `evidence/R16/REPRODUCTION_COMMANDS.md`.
+R16 is opt-in; R13's selected configuration stays selected.
+
+Next boundary, in order:
+
+1. **Keep what a stage learned.** Later stages overwrite the interfaces the query composer and the operation
+   router depend on. Freezing `orient` and `observe` alone does not stop it (`PROTOCOL_AMENDMENT_5.md`): the loss
+   then comes through `decide`. Replay covering every family in every later stage, or preservation losses on
+   each interface, is the next thing to try.
+2. **Stopping at depth.** Autonomous 16-read chains fail on the continue-or-stop decision alone; supplying it
+   restores 1.00.
+3. **Query construction on relational entries** (`works`, `lives`, `owned`, `owner`).
+4. **Revision** has no causal effect: give it a task the other interfaces cannot solve, or remove it.
+5. **Sparse experts.** Cross-family gradient agreement is near zero on most interfaces; untested.
+6. **Scale.** The 1M, 11M and 49M arms were under-trained; nothing is known about 0.2B and above.
+
 ## Boundaries to keep
 
 - New behavior goes in `src/elpis_unified/`; conserved trees stay byte-identical.

@@ -35,36 +35,50 @@ python -B tools/r16_experiments.py batch --jobs 1 --do run,eval --cache $C --r13
 python -B tools/r16_calibration.py --cache $C --out $E/CALIBRATION.json
 ```
 
-## Confirmation (seeds 40001, 7, 123, test graphs, once)
+## Confirmation (seeds 40001, 7, 123; test graphs, once)
 
-Runs from the commits named in `PROTOCOL_AMENDMENT_4.md`: `c_all2 c2_joint c2_depth4` from `34f3e2c`, the
-secondary `c_all3` from `658966e`.
+`c_all2` (selected), `c2_joint` and `c2_depth4` were run from `34f3e2c`, the secondary `c_all3`
+from `658966e` (`PROTOCOL_AMENDMENT_4.md`).
 
 ```bash
 python -B tools/r16_experiments.py batch --jobs 4 --do run,eval --cache $C --r13 $R13 \
-  --runs ARM:40001,ARM:7,ARM:123,joint:40001,joint:7,joint:123,depth4:40001,depth4:7,depth4:123
+  --runs c_all2:40001,c_all2:7,c_all2:123,c2_joint:40001,c2_joint:7,c2_joint:123
+python -B tools/r16_experiments.py batch --jobs 3 --do run,eval --cache $C --r13 $R13 \
+  --runs c2_depth4:40001,c2_depth4:7,c2_depth4:123
+python -B tools/r16_experiments.py batch --jobs 3 --do run,eval --cache $C --r13 $R13 \
+  --runs c_all3:40001,c_all3:7,c_all3:123
 for s in 40001 7 123; do
-  python -B tools/r16_experiments.py direct ARM $s --cache $C --r13 $R13
-  python -B tools/r16_experiments.py interventions ARM $s --cache $C --r13 $R13
+  python -B tools/r16_experiments.py direct c_all2 $s --cache $C --r13 $R13
+  python -B tools/r16_experiments.py interventions c_all2 $s --cache $C --r13 $R13
 done
-python -B tools/r16_gates.py --cache $C --r13 $R13 --evidence $E --arm ARM
-python -B tools/r16_analysis.py --cache $C --r13 $R13 --evidence $E --arm ARM
-python -B tools/r16_binding.py --cache $C --r13 $R13 --arm ARM --evidence $E       # after the gates
-python -B tools/r16_memory.py --controller $C --r13 $R13 --arm ARM --out $E/MEMORY_CONTROLLER.json
-for s in 40001 7 123; do python -B tools/r16_experiments.py interventions c_all3 $s --cache $C --r13 $R13; done
-python -B tools/r16_gates.py --cache $C --r13 $R13 --evidence $E --out $E/secondary_c_all3 --arm c_all3 \
-  --joint c3_joint --depth4 c3_depth4
-python -B tools/r16_report.py --evidence $E
+python -B tools/r16_gates.py --cache $C --r13 $R13 --evidence $E --arm c_all2 --joint c2_joint --depth4 c2_depth4
+python -B tools/r16_binding.py --cache $C --r13 $R13 --arm c_all2 --evidence $E       # after the gates
+python -B tools/r16_analysis.py --cache $C --r13 $R13 --evidence $E --arm c_all2
+python -B tools/r16_memory.py --controller $C --r13 $R13 --arm c_all2 --out $E/MEMORY_CONTROLLER.json
+python -B tools/r16_compare.py --cache $C --arm c_all3 --base c_all2 --split test --out $E/COMPARISON_c_all3_test.json
+```
+
+## Preservation arm (sealed graphs; `PROTOCOL_AMENDMENT_5.md`)
+
+Run from `2294343`.
+
+```bash
+python -B tools/r16_experiments.py batch --jobs 3 --do run,eval --split sealed --cache $C --r13 $R13 \
+  --runs c_preserve:40001,c_preserve:7,c_preserve:123
+python -B tools/r16_experiments.py batch --jobs 3 --do eval --split sealed --cache $C --r13 $R13 \
+  --runs c_all2:40001,c_all2:7,c_all2:123
+python -B tools/r16_compare.py --cache $C --arm c_preserve --base c_all2 --split sealed --criterion \
+  --out $E/PRESERVATION_STUDY.json
 ```
 
 ## Runtime (idle machine)
 
 ```bash
-python -B tools/r16_profile.py single --cache $C --r13 $R13 --arm ARM --out $E/latency_single.json
+python -B tools/r16_profile.py single --cache $C --r13 $R13 --arm c_all2 --out $E/latency_single.json
 for t in 4 1; do for n in 1 4 16 64 256 1024; do python -B tools/r16_profile.py swarm --cache $C --r13 $R13 \
-  --arm ARM --size $n --threads $t --out $E/swarm_${n}_t$t.json; done; done
+  --arm c_all2 --size $n --threads $t --out $E/swarm_${n}_t$t.json; done; done
 python -B tools/r16_report.py --evidence $E
 ```
 
-`ARM` is the calibration selection (`CALIBRATION.json`). For a corrective arm use `c_joint` and `c_depth4` in place
-of `joint` and `depth4`, and pass `--joint c_joint --depth4 c_depth4` to the gates (`PROTOCOL_AMENDMENT_1.md`).
+Then `python -B tools/r16_report.py --evidence $E` writes the runtime, disposition, blocker and
+hash files.

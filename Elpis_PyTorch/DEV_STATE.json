@@ -6,7 +6,7 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "R15 delivered: PARTIAL (gates fail, R13 stays selected); next boundary in CONTINUATION.md",
+ "active_phase": "R16 delivered: PARTIAL (gates fail, R13 stays selected); next boundary in CONTINUATION.md",
  "completed_phases": [
   "R0",
   "R1",
@@ -23,7 +23,8 @@
   "R12",
   "R13",
   "R14",
-  "R15"
+  "R15",
+  "R16"
  ],
  "phase_status": {
   "R0": "PASS",
@@ -41,7 +42,8 @@
   "R12": "PARTIAL",
   "R13": "PARTIAL",
   "R14": "PARTIAL",
-  "R15": "PARTIAL"
+  "R15": "PARTIAL",
+  "R16": "PARTIAL"
  },
  "latest_implementation_commit": "a505e6d11f10cb81490624b7322dd7555db93b58",
  "components": {
@@ -280,6 +282,31 @@
    "autonomous depth 4/8/16 and supplied-count 16-read traversal",
    "held-out composition and unresolved status on missing support",
    "a used revision path",
+   "CUDA qualification"
+  ]
+ },
+ "native_control_r16": {
+  "programme": "ELPIS_NATIVE_FACULTY_CONTROL_R16",
+  "start_commit": "7bf02a6cd39649b3554ccb8eccd1cd9a496f1e08",
+  "gates": {
+   "mechanical": "PASS",
+   "representation": "PASS",
+   "faculty": "FAIL",
+   "depth": "FAIL",
+   "composition": "FAIL",
+   "preservation": "PASS on 40001, FAIL on 7 and 123",
+   "selection": "FAIL"
+  },
+  "selected": "the R13 configuration, unchanged; R16 native control is opt-in",
+  "entry_point": "NATIVE_CONTROL.md",
+  "results": "evidence/R16/FINDINGS.md",
+  "unmet_targets": [
+   "operand selection 0.95",
+   "autonomous 16-read traversal",
+   "held-out register chain",
+   "works and lives counterfactuals",
+   "a causally used revision path",
+   "capability retention across training stages",
    "CUDA qualification"
   ]
  }
