@@ -59,6 +59,34 @@ def ownership_and_training(suite, torch):
                 'training resumed from a mid-run checkpoint reproduces the uninterrupted run exactly')
     suite.check(trainer.frozen_conservation()['unchanged'],
                 'frozen faculties and the direct path are unchanged by training')
+    # PROTOCOL_AMENDMENT_1: isolation stages, replay and loss-proportional sampling
+    iso = (train.Stage('m', 2, ('memory',), ('memory_gate', 'memory_operand'), ('held', 'register_lookup'), depth=3,
+                       pool=2),
+           train.Stage('c', 3, ('compute',), ('compute',), ('sum', 'equal'), depth=3, pool=2),
+           train.Stage('s', 4, train.ALL_OWNERS, train.ALL_LOSSES + ('compute',), ('tchain', 'sum', 'held'),
+                       teacher=(1.0, 0.0), depth=3, adaptive=True, replay=3))
+    trainer = train.Trainer(make_tower(torch, seed=1), iso, 1, rows=2)
+    before = {n: p.detach().clone() for n, p in trainer.named}
+    changed = lambda since: {train.owner_of(n) for n, p in trainer.named if not torch.equal(since[n], p)}   # noqa
+    trainer.step(), trainer.step()
+    memory_only = changed(before)
+    mid = {n: p.detach().clone() for n, p in trainer.named}
+    trainer.step()
+    compute_only = changed(mid)
+    state = trainer.state_dict()
+    while trainer.step_count < trainer.total:
+        trainer.step()
+    other = train.Trainer(make_tower(torch, seed=1), iso, 1, rows=2)
+    other.load_state_dict(state)
+    while other.step_count < other.total:
+        other.step()
+    suite.check(memory_only == {'memory'} and compute_only == {'compute'},
+                'an isolation stage updates only its interface', memory=sorted(memory_only),
+                compute=sorted(compute_only))
+    suite.check(all(torch.equal(dict(trainer.named)[n], p) for n, p in other.named)
+                and trainer.priority == other.priority and len(trainer.priority) > 0,
+                'resuming inside an isolation stage reproduces pools, sampling and weights exactly',
+                priorities=len(trainer.priority))
 
 
 def program_with_every_operation(torch):

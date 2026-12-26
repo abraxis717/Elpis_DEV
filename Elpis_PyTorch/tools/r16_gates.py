@@ -218,6 +218,8 @@ def main() -> None:
     parser.add_argument('--r13', type=Path, required=True)
     parser.add_argument('--evidence', type=Path, required=True)
     parser.add_argument('--arm', default='native')
+    parser.add_argument('--joint', default='joint')
+    parser.add_argument('--depth4', default='depth4')
     args = parser.parse_args()
     torch.set_num_threads(1)
     runs = Runs(args.cache, args.evidence)
@@ -240,7 +242,7 @@ def main() -> None:
                         else 'R13 compact stays selected'}
     (args.evidence / 'gates.json').write_text(json.dumps(out, indent=1, sort_keys=True) + '\n')
     results = {}
-    for arm in (args.arm, 'joint', 'depth4', 'direct'):
+    for arm in (args.arm, args.joint, args.depth4, 'direct'):
         for seed in SEEDS:
             report = runs.report(f'{arm}-{seed}-test-full')
             if report:
@@ -248,13 +250,13 @@ def main() -> None:
                     k: {x: v for x, v in e.items() if x not in ('correct_low', 'correct_high')}
                     for k, e in report['entries'].items()}
     (args.evidence / 'results.json').write_text(json.dumps(results, sort_keys=True, separators=(',', ':')) + '\n')
-    topics(runs, args.arm, out, args.evidence)
+    topics(runs, args.arm, out, args.evidence, args.depth4)
     print(json.dumps({'mechanical': out['mechanical']['status'], 'representation': out['representation']['status'],
                       **{n: {s: out[n][s]['status'] for s in out[n]} for n in per_seed},
                       'selection': out['selection']['status']}))
 
 
-def topics(runs: Runs, arm: str, out: dict, evidence: Path) -> None:
+def topics(runs: Runs, arm: str, out: dict, evidence: Path, shallow: str = 'depth4') -> None:
     """The per-topic summaries of R16O, all derived from the same records."""
     def table(entries, keys=('correct', 'joint', 'operands_right', 'reads_mean', 'premature', 'overshoot')):
         values = {}
@@ -282,7 +284,7 @@ def topics(runs: Runs, arm: str, out: dict, evidence: Path) -> None:
         *[('walk', f'c{d}') for d in (1, 2, 4, 8, 16)])] + ['tchain_long', 'tchain_missing', 'tchain_loop', 'long17']
     depth4 = {}
     for seed in SEEDS:
-        report = runs.report(f'depth4-{seed}-test-full')
+        report = runs.report(f'{shallow}-{seed}-test-full')
         if report:
             depth4[str(seed)] = {e: report['entries'][e].get('joint') for e in depth_entries if e in report['entries']}
     write = lambda name, value: (evidence / name).write_text(json.dumps(value, indent=1, sort_keys=True) + '\n')  # noqa

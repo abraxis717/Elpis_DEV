@@ -29,6 +29,8 @@ python -B tools/r16_experiments.py batch --jobs 4 --do run,eval --cache $C --r13
 compact:1,expanded:1,slots2:1,slots8:1,modulo:1,joint_forced:1,joint_self:1,joint_answer:1,joint_cf:1,large:1
 python -B tools/r16_experiments.py batch --jobs 1 --do run,eval --cache $C --r13 $R13 --scale 0.1 \
   --suite calibration --split dev --runs xl:1
+python -B tools/r16_experiments.py batch --jobs 1 --do run,eval --cache $C --r13 $R13 --scale 0.5 \
+  --suite calibration --split dev --runs c_all:1,c_compute:1,c_memory:1,c_sampling:1   # PROTOCOL_AMENDMENT_1
 python -B tools/r16_calibration.py --cache $C --out $E/CALIBRATION.json
 ```
 
@@ -55,4 +57,5 @@ for t in 4 1; do for n in 1 4 16 64 256 1024; do python -B tools/r16_profile.py 
 python -B tools/r16_report.py --evidence $E
 ```
 
-`ARM` is the calibration selection (`CALIBRATION.json`).
+`ARM` is the calibration selection (`CALIBRATION.json`). For a corrective arm use `c_joint` and `c_depth4` in place
+of `joint` and `depth4`, and pass `--joint c_joint --depth4 c_depth4` to the gates (`PROTOCOL_AMENDMENT_1.md`).

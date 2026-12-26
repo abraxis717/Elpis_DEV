@@ -12,7 +12,9 @@ import dataclasses
 import math
 
 import torch
+from torch.nn import functional as F
 
+from ..relational import faculties as ops
 from ..relational.training import frozen_digest
 from . import engine, tasks
 
@@ -38,6 +40,9 @@ class Stage:
     depth: int = 16                      # longest trained chain
     credit: str = 'program'              # operation labels: the program, or counterfactual outcomes
     lr_end: float = 1.0                  # learning rate at the end of the stage, as a fraction (linear)
+    pool: int = 0                        # isolation: episodes harvested once, then minibatches of the owner's inputs
+    replay: int = 0                      # every ``replay``-th step draws from all families
+    adaptive: bool = False               # draw families in proportion to their recent loss
 
 
 def plan(scale: float = 1.0) -> tuple:
@@ -69,6 +74,32 @@ def joint_plan(scale: float = 1.0) -> tuple:
     return (Stage('joint_anneal', int(total * 0.6), ALL_OWNERS, ALL_LOSSES, ALL, teacher=(1.0, 0.0)),
             Stage('joint_auto', total - int(total * 0.6), ALL_OWNERS, ALL_LOSSES, ALL, teacher=(0.0, 0.0),
                   lr_end=0.1))
+
+
+FIXES = ('compute', 'memory', 'replay', 'adaptive')
+POOL_BASE = 400_000                      # pool episodes use training seeds no update step reaches
+
+
+def corrective_plan(scale: float = 1.0, fixes: tuple = FIXES) -> tuple:
+    """PROTOCOL_AMENDMENT_1: ``plan`` with isolation of the compute and memory interfaces on their own inputs, the
+    compute head's own loss, replay in the narrow stages and loss-proportional sampling in composition."""
+    s = lambda n: max(1, int(n * scale))                                                   # noqa: E731
+    stages = []
+    for stage in plan(scale):
+        if 'compute' in fixes and 'compute' in stage.owners and 'answer' in stage.losses:
+            stage = dataclasses.replace(stage, losses=stage.losses + ('compute',))
+        if 'replay' in fixes and stage.name.startswith(('s2_', 's3_')):
+            stage = dataclasses.replace(stage, replay=3)
+        if 'adaptive' in fixes and stage.name.startswith(('s4_', 's5_', 's6_')):
+            stage = dataclasses.replace(stage, adaptive=True)
+        stages.append(stage)
+        if stage.name == 's2_route' and 'memory' in fixes:
+            stages.append(Stage('s2_memory', s(3000), ('memory',), ('memory_gate', 'memory_operand'),
+                                MEMORY + ('local', 'tchain', 'equal'), depth=4, pool=400))
+        if stage.name == 's2_bind' and 'compute' in fixes:
+            stages.append(Stage('s2_compute', s(4000), ('compute',), ('compute',),
+                                tuple(f for f in COMPUTE if f != 'larger') + ('accum',), depth=4, pool=600))
+    return tuple(stages)
 
 
 def episode(family: str, seed: int, rows: int, depth: int, step: int):
@@ -111,6 +142,8 @@ class Trainer:
         self.digest_before = frozen_digest(tower, self.frozen_names)
         self.optimizer = torch.optim.AdamW([p for _, p in self.named], lr=lr, weight_decay=0.0)
         self.step_count = 0
+        self.priority: dict = {}                 # family -> recent loss, for loss-proportional sampling
+        self._pool: tuple | None = None
 
     @property
     def total(self) -> int:
@@ -123,26 +156,44 @@ class Trainer:
             step -= stage.steps
         raise ValueError('training is complete')
 
+    def family_at(self, stage) -> str:
+        step = self.step_count
+        if stage.replay and step % stage.replay == stage.replay - 1:
+            return ALL[(step // stage.replay) % len(ALL)]
+        if stage.adaptive:
+            names = tuple(dict.fromkeys(stage.mix))
+            top = max(self.priority.values(), default=1.0) or 1.0
+            weight = torch.tensor([0.1 + self.priority.get(n, top) / top for n in names])
+            g = torch.Generator().manual_seed(self.seed * 999_983 + step)
+            return names[int(torch.multinomial(weight, 1, generator=g))]
+        return stage.mix[step % len(stage.mix)]
+
     def step(self) -> dict:
         index, stage, inside = self.stage_at(self.step_count)
-        family = stage.mix[self.step_count % len(stage.mix)]
-        ep = episode(family, self.seed, self.rows, stage.depth, self.step_count)
         for name, p in self.named:
             p.requires_grad_(owner_of(name) in stage.owners)
-        teacher = stage.teacher[0] + (stage.teacher[1] - stage.teacher[0]) * inside / max(1, stage.steps - 1)
-        opt = engine.Options(teacher=teacher, supervise=True, seed=self.seed * 1_000_003 + self.step_count)
         for group in self.optimizer.param_groups:
             group['lr'] = self.lr * (1.0 + (stage.lr_end - 1.0) * inside / max(1, stage.steps - 1))
-        losses = engine.Losses()
         self.optimizer.zero_grad(set_to_none=True)
-        if stage.credit == 'counterfactual':
-            self._counterfactual(ep, opt, losses)
+        losses = engine.Losses()
+        if stage.pool:
+            family, teacher = self._isolated(index, stage, losses), 1.0
         else:
-            engine.run_episode(self.tower, ep, opt, losses)
+            family = self.family_at(stage)
+            ep = episode(family, self.seed, self.rows, stage.depth, self.step_count)
+            teacher = stage.teacher[0] + (stage.teacher[1] - stage.teacher[0]) * inside / max(1, stage.steps - 1)
+            opt = engine.Options(teacher=teacher, supervise=True, seed=self.seed * 1_000_003 + self.step_count)
+            if stage.credit == 'counterfactual':
+                self._counterfactual(ep, opt, losses)
+            else:
+                engine.run_episode(self.tower, ep, opt, losses)
         parts = {k: losses.mean(k) for k in stage.losses if k in losses.items}
         metrics = {'stage': stage.name, 'family': family, 'teacher': round(teacher, 3),
                    **{k: float(v.detach()) for k, v in parts.items()}}
         total = sum(parts.values()) if parts else None
+        if parts and not stage.pool:
+            value = float(sum(v.detach() for v in parts.values()))
+            self.priority[family] = 0.7 * self.priority.get(family, value) + 0.3 * value
         if total is not None and total.requires_grad:
             if not torch.isfinite(total):
                 raise RuntimeError('non-finite loss')
@@ -160,6 +211,48 @@ class Trainer:
             self.optimizer.step()
         self.step_count += 1
         return metrics
+
+    def _harvest(self, index: int, stage) -> tuple:
+        """The owner's inputs and targets under supplied operands (compute) or from the frozen orientation
+        (memory). Nothing upstream of the trained owner changes within the stage, so a resume rebuilds it exactly."""
+        collected: list = []
+        for i in range(stage.pool):
+            family = stage.mix[i % len(stage.mix)]
+            ep = episode(family, self.seed, 16, stage.depth, POOL_BASE + 1000 * index + i)
+            with torch.no_grad():
+                if 'compute' in stage.owners:
+                    caught: list = []
+                    engine.run_episode(self.tower, ep, engine.options(
+                        oracle=('engage', 'memory', 'ops', 'keys', 'status'), collect=caught))
+                    collected += caught
+                else:
+                    h = ops.orient(self.tower, ep.x, ep.signal)[0]
+                    x = ep.x
+                    x3 = torch.stack((x, F.pad(x[:, :-1], (1, 0)), F.pad(x[:, :-2], (2, 0))), -1)
+                    gold = [ep.ops[k] for k in ('write', 'erase', 'read', 'key', 'value', 'read_key')]
+                    collected.append(tuple(v.flatten(0, 1) for v in (h, x3, ep.memory_care, *gold)))
+        return tuple(torch.cat([c[k] for c in collected]) for k in range(len(collected[0])))
+
+    def _isolated(self, index: int, stage, losses) -> str:
+        if self._pool is None or self._pool[0] != index:
+            self._pool = (index, self._harvest(index, stage))
+        data = self._pool[1]
+        g = torch.Generator().manual_seed(self.seed * 1_000_003 + self.step_count)
+        module = self.tower.relational.native
+        emb = self.tower.core.backbone.embed.weight
+        if 'compute' in stage.owners:
+            pick = torch.randint(len(data[0]), (256,), generator=g)
+            r, slots, nslot, window, attr, z, y = (v[pick] for v in data)
+            out = module.relation(emb, r, slots, nslot, window, attr, z)
+            out = out / out.pow(2).mean(-1, keepdim=True).clamp_min(1e-12).sqrt()
+            losses.add('compute', F.cross_entropy(self.tower.act(out) * engine.ANSWER_SCALE, y, reduction='none'))
+        else:
+            pick = torch.randint(len(data[0]), (1024,), generator=g)
+            h, x3, care, *gold = (v[pick] for v in data)
+            logits = module.memory_ops(emb, h, x3)
+            engine.memory_supervision(logits, dict(zip(('write', 'erase', 'read', 'key', 'value', 'read_key'), gold)),
+                                      care, losses)
+        return f'pool:{stage.name}'
 
     def _counterfactual(self, ep, opt, losses) -> None:
         """Operation credit from outcomes: at one decision, force each legal operation from the same state, let
@@ -213,7 +306,7 @@ class Trainer:
         return {'config': self.tower.relational.native.config.to_dict(), 'seed': self.seed,
                 'step': self.step_count, 'frozen_digest': self.digest_before,
                 'native': {n: p.detach().clone() for n, p in self.named},
-                'optimizer': copy.deepcopy(self.optimizer.state_dict())}
+                'optimizer': copy.deepcopy(self.optimizer.state_dict()), 'priority': dict(self.priority)}
 
     def load_state_dict(self, payload: dict) -> None:
         if payload['frozen_digest'] != self.digest_before:
@@ -223,3 +316,4 @@ class Trainer:
                 p.copy_(payload['native'][name])
         self.optimizer.load_state_dict(payload['optimizer'])
         self.step_count = payload['step']
+        self.priority = dict(payload.get('priority', {}))

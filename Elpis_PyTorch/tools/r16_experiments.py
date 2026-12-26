@@ -48,6 +48,12 @@ ARMS = {
     'joint_self': {'plan': 'joint', 'teacher': (0.0, 0.0)},
     'joint_answer': {'plan': 'joint', 'losses': ('answer', 'engage')},
     'joint_cf': {'plan': 'joint', 'credit': 'counterfactual'},
+    'c_all': {'plan': 'corrective'},                                  # PROTOCOL_AMENDMENT_1
+    'c_compute': {'plan': 'corrective', 'fixes': ('compute',)},
+    'c_memory': {'plan': 'corrective', 'fixes': ('memory',)},
+    'c_sampling': {'plan': 'corrective', 'fixes': ('replay', 'adaptive')},
+    'c_depth4': {'plan': 'corrective', 'depth': 4},
+    'c_joint': {'plan': 'joint', 'matched': 'c_all'},
 }
 
 
@@ -62,7 +68,17 @@ def build(seed: int, config: NativeConfig, r13: Path):
 
 def stages_of(arm: str, scale: float) -> tuple:
     spec = ARMS[arm]
-    stages = train.joint_plan(scale) if spec.get('plan') == 'joint' else train.plan(scale)
+    if spec.get('plan') == 'corrective':
+        stages = train.corrective_plan(scale, spec.get('fixes', train.FIXES))
+    elif spec.get('plan') == 'joint':
+        stages = train.joint_plan(scale)
+    else:
+        stages = train.plan(scale)
+    if 'matched' in spec:            # joint from scratch with the corrective updates, loss and sampling
+        total = sum(st.steps for st in train.corrective_plan(scale))
+        half = dict(owners=train.ALL_OWNERS, losses=train.ALL_LOSSES + ('compute',), mix=train.ALL, adaptive=True)
+        stages = (train.Stage('joint_anneal', int(total * 0.6), teacher=(1.0, 0.0), **half),
+                  train.Stage('joint_auto', total - int(total * 0.6), teacher=(0.0, 0.0), lr_end=0.1, **half))
     if 'depth' in spec:
         stages = tuple(dataclasses.replace(s, depth=min(s.depth, spec['depth'])) for s in stages)
     if 'teacher' in spec:

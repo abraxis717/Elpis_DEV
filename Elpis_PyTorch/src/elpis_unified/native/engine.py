@@ -42,6 +42,7 @@ class Options:
     seed: int = 0
     probe_event: int = -1              # counterfactual credit: the decision examined
     force_op: int = -1                 # ... and the operation forced there (rows where it is legal)
+    collect: list | None = None        # labelled inputs of computed answers, for the isolation stage
 
 
 def options(**kw) -> Options:
@@ -82,6 +83,18 @@ def windows(x: torch.Tensor) -> torch.Tensor:
 
 
 # ------------------------------------------------------------------ per byte: memory control and engagement
+def memory_supervision(logits: dict, gold: dict, care: torch.Tensor, losses: Losses) -> None:
+    """The memory controller's labelled losses, shared by episodes and the isolation stage."""
+    for name in ('write', 'erase', 'read'):
+        target = gold[name][care].float()
+        bce = F.binary_cross_entropy_with_logits(logits[name][care], target, reduction='none')
+        losses.add('memory_gate', bce, target.long() + 2 * ('write', 'erase', 'read').index(name))
+    for name, gate in (('key', 'write'), ('value', 'write'), ('read_key', 'read')):
+        where = gold[gate] & care
+        if where.any():
+            losses.add('memory_operand', F.cross_entropy(logits[name][where], gold[name][where], reduction='none'))
+
+
 def perceive(tower, ep, h: torch.Tensor, tables: harp.Tables, opt: Options, losses: Losses | None,
              gen: torch.Generator) -> dict:
     """Memory-bank operations at every byte (the recurrence is the frozen one), then the engage decision."""
@@ -99,16 +112,7 @@ def perceive(tower, ep, h: torch.Tensor, tables: harp.Tables, opt: Options, loss
     logits = {k: v.reshape(B, T, *v.shape[1:]) for k, v in logits.items()}
     gold = ep.ops
     if losses is not None:
-        care = ep.memory_care
-        for name, key in (('write', 'write'), ('erase', 'erase'), ('read', 'read')):
-            target = gold[key][care].float()
-            bce = F.binary_cross_entropy_with_logits(logits[name][care], target, reduction='none')
-            losses.add('memory_gate', bce, target.long() + 2 * ('write', 'erase', 'read').index(name))
-        for name, key, gate in (('key', 'key', 'write'), ('value', 'value', 'write'), ('read_key', 'read_key', 'read')):
-            where = gold[gate] & care
-            if where.any():
-                losses.add('memory_operand', F.cross_entropy(logits[name][where], gold[key][where],
-                                                             reduction='none'))
+        memory_supervision(logits, gold, ep.memory_care, losses)
     forced = (torch.rand(B, T, generator=gen) < opt.teacher) & ep.memory_care
     if 'memory' in opt.oracle:
         forced = torch.ones_like(forced)
@@ -417,6 +421,7 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
                                     window[d_rows], attr[d_rows], z[d_rows])
             C = c_mask.shape[1]
             picked = point.argmax(-1)
+            own = None                                     # rows whose answer only the computation can give
             if labelled:
                 y = batch['y'][d_rows]
                 must_compute = batch['compute'][d_rows]
@@ -425,11 +430,20 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
                 score = (batch['status'][d_rows] == 0) & (gold_op[at] == FINISH)
                 if losses is not None and score.any():
                     losses.add('output', set_ce(point[score], valid[score]), must_compute[score].long())
+                own = score & must_compute
                 force = score & ((torch.rand(len(at), generator=gen) < opt.teacher) | ('output' in opt.oracle))
                 picked = torch.where(force, valid.float().argmax(-1), picked)
             source[d_rows] = picked
             unit = lambda v: v / v.pow(2).mean(-1, keepdim=True).clamp_min(1e-12).sqrt()     # noqa: E731
             latents = torch.cat((unit(emb[c_content[..., 0]]), unit(computed)[:, None]), 1)
+            if own is not None and own.any():
+                if opt.collect is not None:
+                    used = slots[d_rows] * (0 if opt.no_slots else 1)
+                    opt.collect.append(tuple(v[own].detach() for v in (
+                        r[d_rows], used, nslot[d_rows], window[d_rows], attr[d_rows], z[d_rows], y)))
+                if losses is not None:                     # the compute head's own signal, whatever the router picks
+                    losses.add('compute', F.cross_entropy(tower.act(unit(computed[own])) * ANSWER_SCALE, y[own],
+                                                          reduction='none'))
             latent = latents.gather(1, picked[:, None, None].expand(-1, 1, latents.shape[-1]))[:, 0]
             if losses is not None:
                 soft = torch.einsum('nc,ncd->nd', F.softmax(point, -1), latents)
