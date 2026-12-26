@@ -212,7 +212,12 @@ def intervention_plan() -> dict:
         'oracle_pages': (o(oracle=('source', 'pages')), ('chase_d4', 'works', 'redirect', 'live', 'join')),
         'oracle_stop': (o(oracle=('source', 'pages', 'stop')), ('chase_d4', 'works', 'redirect', 'live', 'join')),
         'oracle_memory': (o(oracle=('source', 'pages', 'stop', 'memory')), ('chase_d4', 'works', 'redirect', 'live',
-                                                                            'join', 'r14_register_lookup'))}
+                                                                            'join', 'r14_register_lookup')),
+        # each oracle alone (PROTOCOL_ADDENDUM_2026-12-26); source alone and start alone are listed above
+        'oracle_only_pages': (o(oracle=('pages',)), ('chase_d4', 'works', 'redirect', 'live', 'join')),
+        'oracle_only_stop': (o(oracle=('stop',)), ('chase_d4', 'works', 'redirect', 'live', 'join')),
+        'oracle_only_memory': (o(oracle=('memory',)), ('chase_d4', 'works', 'redirect', 'live', 'join',
+                                                       'r14_register_lookup'))}
 
 
 def interventions(cache: Path, seed: int, *, arm: str = 'r15') -> dict:

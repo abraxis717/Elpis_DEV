@@ -93,6 +93,12 @@ The seven predeclared settings without the last two points failed four of five f
 `+ 1` orient `+ reads x (rank candidates x 32 + evidence + APRA + decide) + local refinements x (APRA + decide)`
 `+ revisions x (revision + orient)` `+ 1` act + decode. A direct action performs no resident work.
 
+## Measured status (R15)
+
+Mechanics pass; preservation, depth, composition and causality fail on all three evaluation seeds, so R13 stays
+selected. Trained weights stop too early, often answer without querying, and choose later pages exactly as plain
+field copying would. Details, numbers and the next boundary: `evidence/R15/FINDINGS.md` and `RESULTS.md`.
+
 ## Use and reproduce
 
 `examples/control_demo.py`; commands in `evidence/R15/REPRODUCTION_COMMANDS.md`.

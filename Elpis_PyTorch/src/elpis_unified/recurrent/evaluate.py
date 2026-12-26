@@ -60,7 +60,10 @@ def _gold_props(ep, like: torch.Tensor) -> mf.Proposals:
     a = ep.ops
     one = lambda i, n: torch.nn.functional.one_hot(i, n).to(like.dtype)          # noqa: E731
     read = a['read'].to(like.dtype)
-    return mf.Proposals(a['write'].to(like.dtype), a['erase'].to(like.dtype), read, read,
+    # A recalled value is copied out only where the position may be answered from it; a value recalled to form a
+    # query is not the answer. The same rule supervises the copy gate in training.
+    copy = (a['read'] & ((ep.source & data.RECALL) > 0)).to(like.dtype)
+    return mf.Proposals(a['write'].to(like.dtype), a['erase'].to(like.dtype), read, copy,
                         one(a['key'], len(KEY_SOURCES)), one(a['read_key'], len(KEY_SOURCES)),
                         one(a['value'], len(VALUE_SOURCES)), None, None, {})
 

@@ -155,6 +155,22 @@ Next boundary, in order:
 6. **Runtime.** The byte targets are unmet. Compute the retrieved value only when a write can use it, and do not
    clone the whole session in `apply_memory`.
 
+## Recurrent OODA control (R15)
+
+Start with `RECURRENT_CONTROL.md`, then `evidence/R15/FINDINGS.md` and `RESULTS.md`; `REMAINING_BLOCKERS.json`
+lists what is open. Requalify with `qualification/run_all.py` (`q15_*`); reproduce with
+`evidence/R15/REPRODUCTION_COMMANDS.md`. R15 is opt-in; R13's selected configuration stays selected.
+
+Next boundary, in order:
+
+1. **Stopping.** With gold source, pages and stop, depth-4 traversal reaches .97; with its own stop .49.
+2. **Source choice.** Questions that need a read are often answered without one.
+3. **Keep local prediction.** R15 loses .2 of R13's local accuracy; positions that request nothing should not pay.
+4. **Transition.** The learned next hop equals plain field copying; serve copying, or build tasks copying cannot
+   solve before claiming learned composition.
+5. **Revision and early recall** are unused: give them tasks that need them, or remove them.
+6. **Join.** Combining two observations fails under every oracle.
+
 ## Boundaries to keep
 
 - New behavior goes in `src/elpis_unified/`; conserved trees stay byte-identical.

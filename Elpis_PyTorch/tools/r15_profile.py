@@ -76,6 +76,7 @@ def workload(seed: int) -> dict:
            'memory_recall': [data.make('register_lookup', 50_001 + seed, 1, length=64)],
            'mixed': [data.make(f, 50_002 + seed + i, 1, length=64) for i, f in
                      enumerate(('lookup', 'chain', 'register_lookup', 'redirect', 'relation'))]}
+    out['long17'] = [data.make('unresolved', 50_200 + seed, 1, length=64, variant='long')]   # reaches the cap
     for d in (1, 2, 4, 8, 16):
         out[f'depth_{d}'] = [data.make('chase', 50_100 + seed + d, 1, length=64, depths=(d,), ask_rate=1.0,
                                        symbols=False)]
@@ -120,7 +121,8 @@ def single(args) -> dict:
                 for _ in range(args.repeats):
                     for ep in episodes:
                         timed_run(tower, ep, record, cold, label == 'direct')
-                table[name][label] = {'warm': stats([r[0] for r in record]),
+                by_reads = {str(k): stats([r[0] for r in record if r[2] == k]) for k in sorted({r[2] for r in record})}
+                table[name][label] = {'warm': stats([r[0] for r in record]), 'by_logical_reads': by_reads,
                                       'cold_first_byte': stats([c[0] for c in cold]),
                                       'cpu_ms_mean': round(1000 * sum(r[1] for r in record) / max(1, len(record)), 3),
                                       'logical_reads_mean': round(sum(r[2] for r in record) / max(1, len(record)), 3),
@@ -186,6 +188,7 @@ def swarm(args) -> dict:
     admission = time.perf_counter() - started
     state = persistent_bytes(runtime)
     latencies, waits, by_kind, cancelled, errors = [], [], {}, 0, 0
+    warm, tick_max = [], []
     next_seed = size
     cpu0, wall0 = time.process_time(), time.perf_counter()
     for tick in range(ticks):
@@ -206,15 +209,20 @@ def swarm(args) -> dict:
             for d in list(requests)[: max(1, size // 20)]:
                 cancelled += int(runtime.cancel(requests[d]))
         runtime.run([r for r in requests.values()])
+        this = []
         for d, request in requests.items():
             if request.state != 'done':
                 errors += request.state == 'failed'
                 continue
             latencies.append(request.latency)
+            this.append(request.latency)
             waits.append(request.waited)
             kind = episodes[d].family
             by_kind.setdefault(kind, []).append(request.latency)
             position[d] += 1
+        tick_max.append(round(1000 * max(this, default=0.0), 1))
+        if tick >= 2:                       # the first two ticks carry one-time start-up work
+            warm.extend(this)
         if tick == 2 * ticks // 3 and size >= 4:                               # forks diverge
             for d in list(episodes)[: max(1, size // 20)]:
                 if len(runtime.drones) >= runtime.config.capacity:
@@ -232,7 +240,8 @@ def swarm(args) -> dict:
             'bytes_per_s': round(len(latencies) / wall, 1), 'wall_s': round(wall, 2),
             'cpu_s': round(time.process_time() - cpu0, 2), 'batched_compute_s': round(compute, 2),
             'python_overhead_fraction': round(max(0.0, 1 - compute / wall), 3),
-            'latency': stats(latencies), 'queue_wait_mean_ms': round(1000 * sum(waits) / max(1, len(waits)), 3),
+            'latency': stats(latencies), 'latency_after_two_ticks': stats(warm), 'tick_max_ms': tick_max,
+            'queue_wait_mean_ms': round(1000 * sum(waits) / max(1, len(waits)), 3),
             'latency_by_kind': {k: stats(v) for k, v in by_kind.items()},
             'batches': {k: {'count': len(v), 'mean': round(sum(v) / len(v), 2), 'max': max(v)}
                         for k, v in batches.items()},

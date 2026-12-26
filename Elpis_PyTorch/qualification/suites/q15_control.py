@@ -381,12 +381,27 @@ def ownership_and_training(suite, torch):
     suite.check(digest['unchanged'], 'frozen faculties are unchanged by training', digest=digest)
 
 
+def oracle_diagnostics(suite, torch):
+    """The labelled memory oracle must copy under the rule that supervises training (it once copied every read,
+    which answered a recall-then-query question with the recalled key)."""
+    from elpis_unified.recurrent import data, evaluate
+    seen = {}
+    for role in ('live', 'snapshot'):
+        ep = data.make('held', 5, 8, length=24, role=role)
+        props = evaluate._gold_props(ep, torch.zeros(1))
+        seen[role] = (props.read[ep.mask].tolist(), props.copy[ep.mask].tolist())
+    ok = all(reads and all(r == 1 for r in reads) for reads, _ in seen.values()) \
+        and all(c == 0 for c in seen['live'][1]) and all(c == 1 for c in seen['snapshot'][1])
+    suite.check(ok, 'the memory oracle copies a recalled value only where it may be the answer')
+
+
 def main() -> int:
     import torch
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     suite = Suite('q15_control', 'R15', seed=40001)
-    for part in (ownership_and_training, ledger_and_service, budgets_and_witness, persistence, forks, parity):
+    for part in (ownership_and_training, ledger_and_service, budgets_and_witness, persistence, forks, parity,
+                 oracle_diagnostics):
         part(suite, torch)
     return suite.finish()
 

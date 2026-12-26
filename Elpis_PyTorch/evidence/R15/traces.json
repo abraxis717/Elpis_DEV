@@ -1,0 +1,885 @@
+{
+ "cases": {
+  "changed_binding": {
+   "family": "held",
+   "options": {
+    "edit": "relevant",
+    "role": "live"
+   },
+   "shows": "the current value after an edit",
+   "trace": [
+    {
+     "byte": 104,
+     "events": {
+      "events": 1,
+      "integrate": "integrated",
+      "local_refinements": 0,
+      "ops": [
+       "finish"
+      ],
+      "pages": [
+       7
+      ],
+      "read_ids": [
+       2
+      ],
+      "reads": 1,
+      "revisions": 0,
+      "source": "local_query",
+      "status": "resolved",
+      "transitions": 0
+     },
+     "gold_reads": 1,
+     "kind": "live",
+     "ledger": [
+      [
+       36,
+       "act",
+       "local_message",
+       null
+      ],
+      [
+       37,
+       "orient",
+       "direct",
+       null
+      ],
+      [
+       38,
+       "act",
+       "local_message",
+       null
+      ],
+      [
+       39,
+       "orient",
+       "direct",
+       null
+      ],
+      [
+       40,
+       "act",
+       "local_message",
+       null
+      ],
+      [
+       41,
+       "orient",
+       "local_query",
+       null
+      ],
+      [
+       42,
+       "decide",
+       "finish",
+       null
+      ],
+      [
+       43,
+       "act",
+       "integrated",
+       null
+      ]
+     ],
+     "position": 20,
+     "read_counters": {
+      "logical": 2,
+      "logical_memory": 1,
+      "logical_query": 1,
+      "physical": 2,
+      "ranked_pages": 32
+     },
+     "target": 97
+    }
+   ]
+  },
+  "direct": {
+   "family": "local",
+   "options": {},
+   "shows": "an action without a resident request",
+   "trace": [
+    {
+     "byte": 113,
+     "events": {
+      "events": 0,
+      "integrate": "local_message",
+      "local_refinements": 0,
+      "ops": [],
+      "pages": [],
+      "read_ids": [],
+      "reads": 0,
+      "revisions": 0,
+      "source": "direct",
+      "status": "resolved",
+      "transitions": 0
+     },
+     "gold_reads": 0,
+     "kind": "local",
+     "ledger": [
+      [
+       57,
+       "orient",
+       "direct",
+       null
+      ],
+      [
+       58,
+       "act",
+       "local_message",
+       null
+      ],
+      [
+       59,
+       "orient",
+       "direct",
+       null
+      ],
+      [
+       60,
+       "act",
+       "local_message",
+       null
+      ],
+      [
+       61,
+       "orient",
+       "direct",
+       null
+      ],
+      [
+       62,
+       "act",
+       "local_message",
+       null
+      ],
+      [
+       63,
+       "orient",
+       "direct",
+       null
+      ],
+      [
+       64,
+       "act",
+       "local_message",
+       null
+      ]
+     ],
+     "position": 31,
+     "read_counters": {},
+     "target": 115
+    }
+   ]
+  },
+  "missing_support": {
+   "family": "unresolved",
+   "options": {
+    "questions": 1,
+    "variant": "missing"
+   },
+   "shows": "a missing page",
+   "trace": [
+    {
+     "byte": 107,
+     "events": {
+      "events": 3,
+      "integrate": "integrated",
+      "local_refinements": 0,
+      "ops": [
+       "revise",
+       "orient:local_query",
+       "next",
+       "finish"
+      ],
+      "pages": [
+       1,
+       14,
+       9
+      ],
+      "read_ids": [
+       3,
+       4,
+       5
+      ],
+      "reads": 3,
+      "revisions": 1,
+      "source": "local_query",
+      "status": "resolved",
+      "transitions": 1
+     },
+     "gold_reads": 2,
+     "kind": "unresolved",
+     "ledger": [
+      [
+       55,
+       "orient",
+       "direct",
+       null
+      ],
+      [
+       56,
+       "act",
+       "local_message",
+       null
+      ],
+      [
+       57,
+       "orient",
+       "local_query",
+       null
+      ],
+      [
+       58,
+       "decide",
+       "revise",
+       null
+      ],
+      [
+       59,
+       "orient",
+       "local_query",
+       null
+      ],
+      [
+       60,
+       "decide",
+       "next",
+       null
+      ],
+      [
+       61,
+       "decide",
+       "finish",
+       null
+      ],
+      [
+       62,
+       "act",
+       "integrated",
+       null
+      ]
+     ],
+     "position": 27,
+     "read_counters": {
+      "logical": 5,
+      "logical_query": 5,
+      "physical": 5,
+      "ranked_pages": 115
+     },
+     "target": 97
+    }
+   ]
+  },
+  "recall_then_query": {
+   "family": "register_chase",
+   "options": {
+    "depths": [
+     2
+    ]
+   },
+   "shows": "a stored node recalled, then followed",
+   "trace": [
+    {
+     "byte": 111,
+     "events": {
+      "events": 1,
+      "integrate": "integrated",
+      "local_refinements": 0,
+      "ops": [
+       "finish"
+      ],
+      "pages": [
+       17
+      ],
+      "read_ids": [
+       8
+      ],
+      "reads": 1,
+      "revisions": 0,
+      "source": "local_query",
+      "status": "resolved",
+      "transitions": 0
+     },
+     "gold_reads": 2,
+     "kind": "chase",
+     "ledger": [
+      [
+       56,
+       "act",
+       "local_message",
+       null
+      ],
+      [
+       57,
+       "orient",
+       "direct",
+       null
+      ],
+      [
+       58,
+       "act",
+       "recall_message",
+       null
+      ],
+      [
+       59,
+       "orient",
+       "direct",
+       null
+      ],
+      [
+       60,
+       "act",
+       "local_message",
+       null
+      ],
+      [
+       61,
+       "orient",
+       "local_query",
+       null
+      ],
+      [
+       62,
+       "decide",
+       "finish",
+       null
+      ],
+      [
+       63,
+       "act",
+       "integrated",
+       null
+      ]
+     ],
+     "position": 26,
+     "read_counters": {
+      "cache_hits": 1,
+      "logical": 9,
+      "logical_memory": 1,
+      "logical_query": 8,
+      "physical": 8,
+      "ranked_pages": 192
+     },
+     "target": 109
+    }
+   ]
+  },
+  "revised_hypothesis": {
+   "family": "redirect",
+   "options": {
+    "questions": 1,
+    "share": 1.0
+   },
+   "shows": "a redirect found, the orientation revised",
+   "trace": [
+    {
+     "byte": 116,
+     "events": {
+      "events": 0,
+      "integrate": "local_message",
+      "local_refinements": 0,
+      "ops": [],
+      "pages": [],
+      "read_ids": [],
+      "reads": 0,
+      "revisions": 0,
+      "source": "direct",
+      "status": "resolved",
+      "transitions": 0
+     },
+     "gold_reads": 2,
+     "kind": "redirect",
+     "ledger": [
+      [
+       34,
+       "orient",
+       "direct",
+       null
+      ],
+      [
+       35,
+       "act",
+       "local_message",
+       null
+      ],
+      [
+       36,
+       "orient",
+       "direct",
+       null
+      ],
+      [
+       37,
+       "act",
+       "recall_message",
+       null
+      ],
+      [
+       38,
+       "orient",
+       "direct",
+       null
+      ],
+      [
+       39,
+       "act",
+       "local_message",
+       null
+      ],
+      [
+       40,
+       "orient",
+       "direct",
+       null
+      ],
+      [
+       41,
+       "act",
+       "local_message",
+       null
+      ]
+     ],
+     "position": 18,
+     "read_counters": {
+      "logical": 2,
+      "logical_query": 2,
+      "physical": 2,
+      "ranked_pages": 48
+     },
+     "target": 110
+    }
+   ]
+  },
+  "sixteen_reads_revisits": {
+   "family": "walk",
+   "options": {
+    "counts": [
+     16
+    ],
+    "cycle": 8,
+    "questions": 1
+   },
+   "shows": "sixteen reads over a cycle",
+   "trace": [
+    {
+     "byte": 77,
+     "events": {
+      "events": 4,
+      "integrate": "integrated",
+      "local_refinements": 0,
+      "ops": [
+       "next",
+       "next",
+       "next",
+       "finish"
+      ],
+      "pages": [
+       16,
+       4,
+       14,
+       22
+      ],
+      "read_ids": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "reads": 4,
+      "revisions": 0,
+      "source": "local_query",
+      "status": "resolved",
+      "transitions": 3
+     },
+     "gold_reads": 16,
+     "kind": "walk",
+     "ledger": [
+      [
+       57,
+       "orient",
+       "direct",
+       null
+      ],
+      [
+       58,
+       "act",
+       "local_message",
+       null
+      ],
+      [
+       59,
+       "orient",
+       "local_query",
+       null
+      ],
+      [
+       60,
+       "decide",
+       "next",
+       null
+      ],
+      [
+       61,
+       "decide",
+       "next",
+       null
+      ],
+      [
+       62,
+       "decide",
+       "next",
+       null
+      ],
+      [
+       63,
+       "decide",
+       "finish",
+       null
+      ],
+      [
+       64,
+       "act",
+       "integrated",
+       null
+      ]
+     ],
+     "position": 29,
+     "read_counters": {
+      "logical": 4,
+      "logical_query": 4,
+      "physical": 4,
+      "ranked_pages": 96
+     },
+     "target": 69
+    }
+   ]
+  },
+  "snapshot_binding": {
+   "family": "held",
+   "options": {
+    "edit": "relevant",
+    "role": "snapshot"
+   },
+   "shows": "the earlier value after an edit",
+   "trace": [
+    {
+     "byte": 111,
+     "events": {
+      "events": 1,
+      "integrate": "integrated",
+      "local_refinements": 0,
+      "ops": [
+       "finish"
+      ],
+      "pages": [
+       6
+      ],
+      "read_ids": [
+       3
+      ],
+      "reads": 1,
+      "revisions": 0,
+      "source": "local_query",
+      "status": "resolved",
+      "transitions": 0
+     },
+     "gold_reads": 0,
+     "kind": "snapshot",
+     "ledger": [
+      [
+       20,
+       "act",
+       "local_message",
+       null
+      ],
+      [
+       21,
+       "orient",
+       "direct",
+       null
+      ],
+      [
+       22,
+       "act",
+       "recall_message",
+       null
+      ],
+      [
+       23,
+       "orient",
+       "direct",
+       null
+      ],
+      [
+       24,
+       "act",
+       "local_message",
+       null
+      ],
+      [
+       25,
+       "orient",
+       "local_query",
+       null
+      ],
+      [
+       26,
+       "decide",
+       "finish",
+       null
+      ],
+      [
+       27,
+       "act",
+       "integrated",
+       null
+      ]
+     ],
+     "position": 11,
+     "read_counters": {
+      "cache_hits": 1,
+      "logical": 4,
+      "logical_memory": 1,
+      "logical_query": 3,
+      "physical": 3,
+      "ranked_pages": 48
+     },
+     "target": 111
+    }
+   ]
+  },
+  "unresolved_budget": {
+   "family": "unresolved",
+   "options": {
+    "questions": 1,
+    "variant": "long"
+   },
+   "shows": "seventeen reads needed, sixteen allowed",
+   "trace": [
+    {
+     "byte": 98,
+     "events": {
+      "events": 6,
+      "integrate": "integrated",
+      "local_refinements": 0,
+      "ops": [
+       "next",
+       "next",
+       "next",
+       "next",
+       "next",
+       "unresolved"
+      ],
+      "pages": [
+       23,
+       5,
+       1,
+       24,
+       21,
+       11
+      ],
+      "read_ids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "reads": 6,
+      "revisions": 0,
+      "source": "local_query",
+      "status": "unresolved",
+      "transitions": 5
+     },
+     "gold_reads": 17,
+     "kind": "unresolved",
+     "ledger": [
+      [
+       35,
+       "orient",
+       "local_query",
+       null
+      ],
+      [
+       36,
+       "decide",
+       "next",
+       null
+      ],
+      [
+       37,
+       "decide",
+       "next",
+       null
+      ],
+      [
+       38,
+       "decide",
+       "next",
+       null
+      ],
+      [
+       39,
+       "decide",
+       "next",
+       null
+      ],
+      [
+       40,
+       "decide",
+       "next",
+       null
+      ],
+      [
+       41,
+       "decide",
+       "unresolved",
+       null
+      ],
+      [
+       42,
+       "act",
+       "integrated",
+       null
+      ]
+     ],
+     "position": 17,
+     "read_counters": {
+      "logical": 6,
+      "logical_query": 6,
+      "physical": 6,
+      "ranked_pages": 144
+     },
+     "target": 97
+    }
+   ]
+  }
+ },
+ "checkpoint": "r15-40001.pt",
+ "mixed_drones": {
+  "batches": {
+   "advance": {
+    "count": 12,
+    "largest": 5
+   },
+   "relational-control_act": {
+    "count": 23,
+    "largest": 5
+   },
+   "relational-control_decide": {
+    "count": 17,
+    "largest": 2
+   },
+   "relational-control_evidence": {
+    "count": 17,
+    "largest": 2
+   },
+   "relational-control_initial": {
+    "count": 13,
+    "largest": 2
+   },
+   "relational-control_neutral": {
+    "count": 12,
+    "largest": 5
+   },
+   "relational-control_orient": {
+    "count": 17,
+    "largest": 5
+   },
+   "relational-control_publish": {
+    "count": 23,
+    "largest": 5
+   },
+   "relational-control_query": {
+    "count": 17,
+    "largest": 2
+   },
+   "relational-control_revision": {
+    "count": 5,
+    "largest": 1
+   },
+   "relational-memory": {
+    "count": 12,
+    "largest": 5
+   },
+   "relational-memory_read": {
+    "count": 3,
+    "largest": 1
+   }
+  },
+  "reads_per_action": {
+   "chase": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5
+   ],
+   "local": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "redirect": [
+    1,
+    3,
+    2,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "register_lookup": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "relation": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

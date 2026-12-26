@@ -6,7 +6,7 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "R14 delivered: PARTIAL; next boundary in CONTINUATION.md",
+ "active_phase": "R15 delivered: PARTIAL (gates fail, R13 stays selected); next boundary in CONTINUATION.md",
  "completed_phases": [
   "R0",
   "R1",
@@ -22,7 +22,8 @@
   "R11",
   "R12",
   "R13",
-  "R14"
+  "R14",
+  "R15"
  ],
  "phase_status": {
   "R0": "PASS",
@@ -39,7 +40,8 @@
   "R11": "PARTIAL",
   "R12": "PARTIAL",
   "R13": "PARTIAL",
-  "R14": "PARTIAL"
+  "R14": "PARTIAL",
+  "R15": "PARTIAL"
  },
  "latest_implementation_commit": "950b1f19a0d8c8f5eb5ea4383927efd7270cffe8",
  "components": {
@@ -256,6 +258,28 @@
    "autonomous operand selection",
    "core direct p50 < 0.75 ms and relational direct p50 < 1 ms",
    "internal memory write 2x faster than the latent transition",
+   "CUDA qualification"
+  ]
+ },
+ "recurrent_control_r15": {
+  "programme": "ELPIS_RECURRENT_OODA_CONTROL_R15",
+  "start_commit": "36b1e68d3f9762d00e6274bc49e558535e04d083",
+  "gates": {
+   "1_mechanics": "PASS",
+   "2_preservation": "FAIL",
+   "3_depth": "FAIL",
+   "4_composition": "FAIL",
+   "5_causality": "FAIL",
+   "6_selection": "FAIL"
+  },
+  "selected": "the R13 configuration, unchanged; R15 is opt-in",
+  "entry_point": "RECURRENT_CONTROL.md",
+  "results": "evidence/R15/RESULTS.md",
+  "unmet_targets": [
+   "preservation of R13 local and one-read accuracy",
+   "autonomous depth 4/8/16 and supplied-count 16-read traversal",
+   "held-out composition and unresolved status on missing support",
+   "a used revision path",
    "CUDA qualification"
   ]
  }

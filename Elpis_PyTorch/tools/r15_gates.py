@@ -273,6 +273,24 @@ def results(runs: Runs) -> dict:
     return out
 
 
+def witness_16(runs: Runs) -> dict:
+    """Learned trajectories that made all sixteen reads (the scripted witness is in q15_control)."""
+    out = {}
+    for seed in SEEDS:
+        long17, report = runs.full('r15', seed, 'long17'), runs.report(f'r15-{seed}-test-full')
+        if long17 is None or report is None:
+            continue
+        reads = [runs.full('r15', seed, name)['reads'] for name in report['entries']]
+        out[str(seed)] = {'questions': sum(len(r) for r in reads),
+                          'questions_with_16_reads': int(sum((r == 16).sum() for r in reads)),
+                          'long17_questions': len(long17['reads']),
+                          'long17_reached_16': int((long17['reads'] == 16).sum()),
+                          'long17_reached_16_and_unresolved': int(((long17['reads'] == 16)
+                                                                   & (long17['unresolved'] == 1)).sum()),
+                          'long17_unresolved': int(long17['unresolved'].sum())}
+    return out
+
+
 def comparisons(runs: Runs) -> dict:
     """R15 against the other arms on shared entries: paired answer and joint differences."""
     entries = ('r14_lookup', 'r14_chain', 'r14_register_chain', 'r14_register_lookup', 'chase_d4', 'chase_d16',
@@ -313,16 +331,19 @@ def main() -> None:
     args = ap.parse_args()
     gates = json.loads((args.evidence / 'predeclared_gates.json').read_text())['gates']
     runs = Runs(args.cache)
-    save(args.evidence / 'results.json', results(runs))
+    save(args.evidence / 'results.json', {**results(runs), 'learned_witness_16': witness_16(runs)})
     save(args.evidence / 'paired_comparisons.json', comparisons(runs))
     save(args.evidence / 'interventions.json', interventions(runs))
     out = {'2_preservation': preservation(runs, gates), '3_depth': depth_gate(runs, gates),
            '4_composition': composition(runs, gates), '5_causality': causality(runs, gates)}
     mechanics = []
     for suite in ('q15_control', 'q15_diagnosis'):
-        path = args.evidence / f'{suite}.json'
+        path = args.evidence / 'qualification' / 'R15' / f'{suite}.json'    # the full run on committed code
+        if not path.exists():
+            path = args.evidence / f'{suite}.json'
         value = json.loads(path.read_text()) if path.exists() else None
-        mechanics.append({'check': suite, 'ok': None if value is None else value['checks_failed'] == 0})
+        mechanics.append({'check': suite, 'ok': None if value is None else value['checks_failed'] == 0,
+                          'receipt': str(path.relative_to(args.evidence))})
     for seed in SEEDS:
         for arm in ('r15',):
             path = args.cache / f'{arm}-{seed}.train.json'

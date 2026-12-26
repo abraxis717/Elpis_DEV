@@ -54,12 +54,24 @@ python -B tools/r15_ownership.py --cache $R15 --seed 40001                    # 
 
 `confirm` never retrains an arm whose checkpoint exists. Each arm's named factor overrides the `--set` values.
 
+## Diagnostics and the results report
+
+```bash
+python -B tools/r15_copy_agreement.py --cache $R15 --out $RUNS/copy_agreement.json
+python -B tools/r15_estimator.py --out $RUNS/estimator_bias.json
+python -B tools/r15_memory_addressing.py --out $RUNS/memory_addressing.json
+python -B tools/r15_report.py --evidence $RUNS                                  # -> RESULTS.md
+```
+
+`r15_gates.py` reads the mechanics suites from `$RUNS/qualification/R15/` once the full run below exists:
+`python -B qualification/run_all.py --evidence $RUNS/qualification`.
+
 ## Latency and swarm (idle machine)
 
 ```bash
 python -B tools/r15_profile.py single --cache $R15 --r13-cache $R13 --r14-cache $R14 --out $RUNS/latency_single.json
-for n in 1 4 16 64 256 1024; do python -B tools/r15_profile.py swarm --cache $R15 --size $n \
-  --out $RUNS/latency_swarm_$n.json; done
+for t in 4 1; do for n in 1 4 16 64 256 1024; do python -B tools/r15_profile.py swarm --cache $R15 --size $n \
+  --threads $t --out $RUNS/swarm_${n}_t$t.json; done; done
 ```
 
 The code commit behind each result set is listed in `FINDINGS.md`.
