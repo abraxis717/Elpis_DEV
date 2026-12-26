@@ -180,9 +180,9 @@ R16 is opt-in; R13's selected configuration stays selected.
 Next boundary, in order:
 
 1. **Keep what a stage learned.** Later stages overwrite the interfaces the query composer and the operation
-   router depend on. Freezing `orient` and `observe` alone does not stop it (`PROTOCOL_AMENDMENT_5.md`): the loss
-   then comes through `decide`. Replay covering every family in every later stage, or preservation losses on
-   each interface, is the next thing to try.
+   router depend on, but freezing `orient` and `observe` is not the fix: they must keep training to learn deep
+   chains and composition (`PROTOCOL_AMENDMENT_5.md`, not supported on the sealed split). Replay covering every
+   family in every later stage, or preservation losses on each interface's outputs, is the next thing to try.
 2. **Stopping at depth.** Autonomous 16-read chains fail on the continue-or-stop decision alone; supplying it
    restores 1.00.
 3. **Query construction on relational entries** (`works`, `lives`, `owned`, `owner`).
