@@ -36,6 +36,15 @@ operand is no longer visible); forward values are always the executed hard ones.
 Stages: `train.plan` (route and memory, query and evidence, decisions, binding, revision, pairs, composition,
 self-generated trajectories, joint consolidation); `train.joint_plan` is the from-scratch comparison.
 
+`train.corrective_plan` is the regime the dated protocol amendments added after calibration: isolation stages over
+a harvested pool for memory, computation and output, a computation-head loss, replay inside the pair stages and
+loss-proportional family sampling late. `NativeConfig(counter=True)` lets the decide and output heads compare the
+read count with the window bytes (3,104 parameters). The selected arm is `c_all2` (no counter); `c_all3` (counter,
+computation isolation after APRA) is reported and cannot be promoted.
+
+Studies: `tools/r16_memory.py` (addressing; learned-controller measures), `tools/r16_evidence.py` (evidence
+representations), `tools/r16_binding.py` (operand necessity and copy baselines).
+
 ## Identity
 
 Exact operand keys score cosine one against their page. The frozen HARP page encoder weighs positions alike
