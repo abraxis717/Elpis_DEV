@@ -33,6 +33,8 @@ answer is .92-.98 while it continues only .64-.83.
   R13 does not have.
 * Against balanced R14 (R15's data, learning rate and curriculum; its own losses): two-read chain .805 against
   .302 (seed 40001 paired +0.756 [0.690, 0.825]), works and lives .48 and .50 against .04 and .06.
+* The predeclared architecture claim (a gain on both matched two-read tasks) is not established: two-read chain
+  gains +.66 to +.76 on every seed, but held-out register chain differs by +.07, +.21 and -.06.
 
 ## What it lost or did not reach
 
