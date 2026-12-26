@@ -5,6 +5,7 @@
   r15_experiments.py evaluate ARM SEED --cache DIR [--split dev|test] [--suite calibration|full]
   r15_experiments.py interventions SEED --cache DIR
   r15_experiments.py calibrate --cache DIR [--jobs 3]
+  r15_experiments.py pipeline ARM SEED --cache DIR          train (if needed), test evaluation, interventions
   r15_experiments.py confirm --cache DIR [--jobs 4] [--arms a,b] [--set key=value ...]
 """
 from __future__ import annotations
@@ -185,7 +186,7 @@ def spawn(jobs: list, parallel: int, log_dir: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument('command', choices=('train', 'evaluate', 'interventions', 'calibrate', 'confirm'))
+    ap.add_argument('command', choices=('train', 'evaluate', 'interventions', 'calibrate', 'confirm', 'pipeline'))
     ap.add_argument('names', nargs='*')
     ap.add_argument('--cache', type=Path, required=True)
     ap.add_argument('--set', action='append', dest='sets')
@@ -201,6 +202,14 @@ def main() -> None:
         settings = {**ARMS.get(arm, CALIBRATION.get(arm, {})), **extra}
         report = train_run(args.label or arm, seed, cache, settings)
         print(json.dumps({k: report[k] for k in ('arm', 'seed', 'seconds', 'frozen')}, default=str))
+    elif args.command == 'pipeline':
+        import r15_evaluation
+        arm, seed = args.names[0], int(args.names[1])
+        if arm not in ('r13', 'r14') and not checkpoint(cache, arm, seed).exists():   # never retrain an arm
+            train_run(arm, seed, cache, {**ARMS[arm], **extra})
+        r15_evaluation.run(cache, arm, seed, split='test', suite='full')
+        if arm == 'r15':
+            r15_evaluation.interventions(cache, seed)
     elif args.command == 'evaluate':
         import r15_evaluation
         arm, seed = args.names[0], int(args.names[1])
@@ -218,7 +227,7 @@ def main() -> None:
     else:
         arms = args.arms.split(',') if args.arms else list(ARMS)
         sets = [x for pair in (args.sets or []) for x in ('--set', pair)]
-        jobs = [(f'{a}_{s}', ['train', a, str(s), '--cache', str(cache), *sets]) for s in SEEDS for a in arms]
+        jobs = [(f'{a}_{s}', ['pipeline', a, str(s), '--cache', str(cache), *sets]) for a in arms for s in SEEDS]
         spawn(jobs, args.jobs, cache / 'logs')
 
 
