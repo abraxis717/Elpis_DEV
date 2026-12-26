@@ -1,0 +1,299 @@
+{
+ "code_commit": "36b1e68d3f9762d00e6274bc49e558535e04d083",
+ "phase": "before R15 changes",
+ "command": "OMP_NUM_THREADS=1 python -B qualification/run_all.py --evidence <dir>",
+ "venv": "editable install of the base commit",
+ "checks_total": 947,
+ "checks_passed": 945,
+ "blocked_gates": 36,
+ "failed_suites": [
+  "q6_experts"
+ ],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "summary_sha256": "e4ddd83c6d4630772dab402abf116aade5b87e49ace6efbe70066a09af7bd54d",
+ "suites": [
+  {
+   "suite": "predecessor",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "checks_total": 9,
+   "checks_passed": 9,
+   "blocked": 6,
+   "seconds": 58.2
+  },
+  {
+   "suite": "q0_conservation",
+   "status": "PASS",
+   "checks_total": 4,
+   "checks_passed": 4,
+   "blocked": 0,
+   "seconds": 1.5
+  },
+  {
+   "suite": "q1_dependency_closure",
+   "status": "PASS",
+   "checks_total": 31,
+   "checks_passed": 31,
+   "blocked": 0,
+   "seconds": 10.8
+  },
+  {
+   "suite": "q2_ownership",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "checks_total": 47,
+   "checks_passed": 47,
+   "blocked": 1,
+   "seconds": 4.4
+  },
+  {
+   "suite": "q3_execution",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "checks_total": 50,
+   "checks_passed": 50,
+   "blocked": 1,
+   "seconds": 18.8
+  },
+  {
+   "suite": "q4_gradients",
+   "status": "PASS",
+   "checks_total": 35,
+   "checks_passed": 35,
+   "blocked": 0,
+   "seconds": 16.2
+  },
+  {
+   "suite": "q5_geometry_temporal",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "checks_total": 71,
+   "checks_passed": 71,
+   "blocked": 1,
+   "seconds": 17.2
+  },
+  {
+   "suite": "q6_experts",
+   "status": "FAIL",
+   "checks_total": 40,
+   "checks_passed": 38,
+   "blocked": 0,
+   "seconds": 217.4
+  },
+  {
+   "suite": "q7_training",
+   "status": "PASS",
+   "checks_total": 43,
+   "checks_passed": 43,
+   "blocked": 0,
+   "seconds": 1625.4
+  },
+  {
+   "suite": "q8_performance",
+   "status": "PASS",
+   "checks_total": 47,
+   "checks_passed": 47,
+   "blocked": 0,
+   "seconds": 44.9
+  },
+  {
+   "suite": "q10_device",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "checks_total": 1,
+   "checks_passed": 1,
+   "blocked": 4,
+   "seconds": 2.4
+  },
+  {
+   "suite": "q10_swarm",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "checks_total": 97,
+   "checks_passed": 97,
+   "blocked": 1,
+   "seconds": 301.7
+  },
+  {
+   "suite": "q11_conservation",
+   "status": "PASS",
+   "checks_total": 6,
+   "checks_passed": 6,
+   "blocked": 0,
+   "seconds": 4735.1
+  },
+  {
+   "suite": "q11_context",
+   "status": "PASS",
+   "checks_total": 28,
+   "checks_passed": 28,
+   "blocked": 0,
+   "seconds": 258.3
+  },
+  {
+   "suite": "q11_device",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "checks_total": 3,
+   "checks_passed": 3,
+   "blocked": 7,
+   "seconds": 2.4
+  },
+  {
+   "suite": "q11_experts",
+   "status": "PASS",
+   "checks_total": 16,
+   "checks_passed": 16,
+   "blocked": 0,
+   "seconds": 5.3
+  },
+  {
+   "suite": "q11_kernels",
+   "status": "PASS",
+   "checks_total": 10,
+   "checks_passed": 10,
+   "blocked": 0,
+   "seconds": 33.9
+  },
+  {
+   "suite": "q11_runtime",
+   "status": "PASS",
+   "checks_total": 14,
+   "checks_passed": 14,
+   "blocked": 0,
+   "seconds": 26.9
+  },
+  {
+   "suite": "q11_scaling",
+   "status": "PASS",
+   "checks_total": 13,
+   "checks_passed": 13,
+   "blocked": 0,
+   "seconds": 97.1
+  },
+  {
+   "suite": "q12_compact",
+   "status": "PASS",
+   "checks_total": 9,
+   "checks_passed": 9,
+   "blocked": 0,
+   "seconds": 13.7
+  },
+  {
+   "suite": "q12_device",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "checks_total": 2,
+   "checks_passed": 2,
+   "blocked": 7,
+   "seconds": 3.7
+  },
+  {
+   "suite": "q12_interfaces",
+   "status": "PASS",
+   "checks_total": 39,
+   "checks_passed": 39,
+   "blocked": 0,
+   "seconds": 15.0
+  },
+  {
+   "suite": "q12_routers",
+   "status": "PASS",
+   "checks_total": 32,
+   "checks_passed": 32,
+   "blocked": 0,
+   "seconds": 3.8
+  },
+  {
+   "suite": "q12_swarm",
+   "status": "PASS",
+   "checks_total": 14,
+   "checks_passed": 14,
+   "blocked": 0,
+   "seconds": 12.5
+  },
+  {
+   "suite": "q12_topology",
+   "status": "PASS",
+   "checks_total": 23,
+   "checks_passed": 23,
+   "blocked": 0,
+   "seconds": 3.4
+  },
+  {
+   "suite": "q12_training",
+   "status": "PASS",
+   "checks_total": 17,
+   "checks_passed": 17,
+   "blocked": 0,
+   "seconds": 14.6
+  },
+  {
+   "suite": "q13_evidence",
+   "status": "PASS",
+   "checks_total": 50,
+   "checks_passed": 50,
+   "blocked": 0,
+   "seconds": 2.1
+  },
+  {
+   "suite": "q13_evolution",
+   "status": "PASS",
+   "checks_total": 53,
+   "checks_passed": 53,
+   "blocked": 0,
+   "seconds": 121.8
+  },
+  {
+   "suite": "q13_extension",
+   "status": "PASS",
+   "checks_total": 45,
+   "checks_passed": 45,
+   "blocked": 0,
+   "seconds": 73.7
+  },
+  {
+   "suite": "q14_device",
+   "status": "PASS_WITH_BLOCKED_GATES",
+   "checks_total": 16,
+   "checks_passed": 16,
+   "blocked": 8,
+   "seconds": 8.4
+  },
+  {
+   "suite": "q14_events",
+   "status": "PASS",
+   "checks_total": 19,
+   "checks_passed": 19,
+   "blocked": 0,
+   "seconds": 38.7
+  },
+  {
+   "suite": "q14_memory_contracts",
+   "status": "PASS",
+   "checks_total": 63,
+   "checks_passed": 63,
+   "blocked": 0,
+   "seconds": 19.7
+  }
+ ],
+ "failed_checks": [
+  {
+   "suite": "q6_experts",
+   "check": "delay4/seed40001: a placement contributes >= 5% held-out improvement",
+   "detail": {
+    "best": "all",
+    "gain": 0.02864427853346268
+   }
+  },
+  {
+   "suite": "q6_experts",
+   "check": "delay4/seed7: a placement contributes >= 5% held-out improvement",
+   "detail": {
+    "best": "all",
+    "gain": 0.04410727463313125
+   }
+  }
+ ]
+}
