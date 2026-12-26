@@ -9,7 +9,11 @@ E  temporal   a learned unit key composed from the displaced pair with its own c
 
 C and E are trained here on a recall objective over random identity sets (bytes 65..200; 201..255 unseen).
 
+The second mode measures a trained controller on test episodes (gate precision and recall, operand accuracy and
+whether the recalled byte is the labelled one), so controller limits are reported apart from operator limits.
+
 python -B tools/r16_memory.py --out evidence/R16/ASSOCIATIVE_ADDRESSING.json
+python -B tools/r16_memory.py --controller CACHE --r13 DIR --arm ARM --out evidence/R16/MEMORY_CONTROLLER.json
 """
 from __future__ import annotations
 
@@ -213,12 +217,63 @@ def measure(variant: str, emb: torch.Tensor, arity: int, model=None, route=None,
     return out
 
 
+FAMILIES = ('register_lookup', 'delayed', 'register', 'assoc', 'overwrite', 'erase', 'retain', 'held', 'pair')
+
+
+@torch.no_grad()
+def controller(args) -> None:
+    """The trained memory interface on test episodes of every memory family."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import r16_experiments as experiments
+    from elpis_unified.native import engine, tasks
+    from elpis_unified.relational import faculties as ops
+    report = {'arm': args.arm, 'bank_bytes_per_drone': HEADS * VALUE * WIDTH * 4, 'seeds': {}}
+    for seed in (int(x) for x in args.seeds.split(',')):
+        tower, _ = experiments.load(args.controller, args.arm, seed, args.r13)
+        nat, emb = tower.relational.native, tower.core.backbone.embed.weight
+        out: dict = {}
+        for k, family in enumerate(FAMILIES):
+            options = {'load': 4} if family in ('assoc', 'overwrite', 'erase') else {}
+            ep = tasks.make(family, tasks.episode_seed(seed, 'test', 80_000 + k), 64, **options)
+            B, T = ep.x.shape
+            h = ops.orient(tower, ep.x, ep.signal)[0].reshape(B * T, -1)
+            x3 = torch.stack((ep.x, F.pad(ep.x[:, :-1], (1, 0)), F.pad(ep.x[:, :-2], (2, 0))), -1).reshape(B * T, 3)
+            logits = {n: v.reshape(B, T, *v.shape[1:]) for n, v in nat.memory_ops(emb, h, x3).items()}
+            gold, care = ep.ops, ep.memory_care
+            entry: dict = {}
+            for gate in ('write', 'erase', 'read'):
+                want, got = gold[gate] & care, (logits[gate] > 0) & care
+                entry[gate] = {'precision': round(float((want & got).sum() / got.sum()), 4) if got.any() else None,
+                               'recall': round(float((want & got).sum() / want.sum()), 4) if want.any() else None}
+            for operand, gate in (('key', 'write'), ('value', 'write'), ('read_key', 'read')):
+                where = gold[gate] & care
+                entry[operand + '_accuracy'] = round(float((logits[operand].argmax(-1) == gold[operand])[where]
+                                                           .float().mean()), 4) if where.any() else None
+            for label, opt in (('served', engine.options()), ('labelled_controller', engine.options(oracle=('memory',)))):
+                _, batch, info, _ = engine.prepare_episode(tower, ep, opt)
+                recall = info['recall'].reshape(B, T)
+                reads = gold['read'] & care
+                entry[f'recall_is_answer_{label}'] = round(float((recall == ep.y)[reads & ep.mask].float().mean()), 4) \
+                    if (reads & ep.mask).any() else None
+            out[family] = entry
+        report['seeds'][str(seed)] = out
+        print(seed, 'controller measured', flush=True)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(report, indent=1, sort_keys=True) + '\n')
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--steps', type=int, default=1500)
+    parser.add_argument('--controller', type=Path, help='cache of trained native checkpoints')
+    parser.add_argument('--r13', type=Path)
+    parser.add_argument('--arm')
+    parser.add_argument('--seeds', default='40001,7,123')
     args = parser.parse_args()
     torch.set_num_threads(1)
+    if args.controller:
+        return controller(args)
     tower = UnifiedTower(TowerConfig(seed=1, relational=RelationalConfig(dense_hidden=64)))
     emb = tower.core.backbone.embed.weight.detach()
     route = torch.arange(256) % HEADS                                  # the relation's head (learned in training)

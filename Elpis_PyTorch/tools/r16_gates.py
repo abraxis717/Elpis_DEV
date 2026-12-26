@@ -220,6 +220,7 @@ def main() -> None:
     parser.add_argument('--arm', default='native')
     parser.add_argument('--joint', default='joint')
     parser.add_argument('--depth4', default='depth4')
+    parser.add_argument('--out', type=Path, help='where to write (default: --evidence); inputs stay in --evidence')
     args = parser.parse_args()
     torch.set_num_threads(1)
     runs = Runs(args.cache, args.evidence)
@@ -240,7 +241,9 @@ def main() -> None:
     out['selection'] = {'status': 'PASS' if all(s == 'PASS' for s in statuses) else 'FAIL',
                         'selected': 'R16 native control (opt-in candidate)' if all(s == 'PASS' for s in statuses)
                         else 'R13 compact stays selected'}
-    (args.evidence / 'gates.json').write_text(json.dumps(out, indent=1, sort_keys=True) + '\n')
+    target = args.out or args.evidence
+    target.mkdir(parents=True, exist_ok=True)
+    (target / 'gates.json').write_text(json.dumps(out, indent=1, sort_keys=True) + '\n')
     results = {}
     for arm in (args.arm, args.joint, args.depth4, 'direct'):
         for seed in SEEDS:
@@ -249,8 +252,8 @@ def main() -> None:
                 results.setdefault(arm, {})[str(seed)] = {
                     k: {x: v for x, v in e.items() if x not in ('correct_low', 'correct_high')}
                     for k, e in report['entries'].items()}
-    (args.evidence / 'results.json').write_text(json.dumps(results, sort_keys=True, separators=(',', ':')) + '\n')
-    topics(runs, args.arm, out, args.evidence, args.depth4)
+    (target / 'results.json').write_text(json.dumps(results, sort_keys=True, separators=(',', ':')) + '\n')
+    topics(runs, args.arm, out, target, args.depth4)
     print(json.dumps({'mechanical': out['mechanical']['status'], 'representation': out['representation']['status'],
                       **{n: {s: out[n][s]['status'] for s in out[n]} for n in per_seed},
                       'selection': out['selection']['status']}))

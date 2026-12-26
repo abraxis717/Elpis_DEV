@@ -17,6 +17,7 @@ R13 compact checkpoints `compact_cost_0.05-{1,40001,7,123}.pt` come from `eviden
 ```bash
 python -B tools/r16_audit.py --cache $R15 --out $E          # R15 confirmation cache (evidence/R15 commands)
 python -B tools/r16_memory.py --out $E/ASSOCIATIVE_ADDRESSING.json
+python -B tools/r16_evidence.py --out $E/EVIDENCE_REPRESENTATION.json       # R16D representation comparison
 python -B qualification/suites/q16_native.py
 python -B qualification/run_all.py                           # before and after; q6_experts fails by design
 ```
@@ -36,6 +37,9 @@ python -B tools/r16_calibration.py --cache $C --out $E/CALIBRATION.json
 
 ## Confirmation (seeds 40001, 7, 123, test graphs, once)
 
+Runs from the commits named in `PROTOCOL_AMENDMENT_4.md`: `c_all2 c2_joint c2_depth4` from `34f3e2c`, the
+secondary `c_all3` from `658966e`.
+
 ```bash
 python -B tools/r16_experiments.py batch --jobs 4 --do run,eval --cache $C --r13 $R13 \
   --runs ARM:40001,ARM:7,ARM:123,joint:40001,joint:7,joint:123,depth4:40001,depth4:7,depth4:123
@@ -45,6 +49,11 @@ for s in 40001 7 123; do
 done
 python -B tools/r16_gates.py --cache $C --r13 $R13 --evidence $E --arm ARM
 python -B tools/r16_analysis.py --cache $C --r13 $R13 --evidence $E --arm ARM
+python -B tools/r16_binding.py --cache $C --r13 $R13 --arm ARM --evidence $E       # after the gates
+python -B tools/r16_memory.py --controller $C --r13 $R13 --arm ARM --out $E/MEMORY_CONTROLLER.json
+for s in 40001 7 123; do python -B tools/r16_experiments.py interventions c_all3 $s --cache $C --r13 $R13; done
+python -B tools/r16_gates.py --cache $C --r13 $R13 --evidence $E --out $E/secondary_c_all3 --arm c_all3 \
+  --joint c3_joint --depth4 c3_depth4
 python -B tools/r16_report.py --evidence $E
 ```
 

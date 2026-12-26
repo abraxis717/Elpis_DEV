@@ -148,7 +148,14 @@ def main() -> None:
     torch.set_num_threads(1)
     write = lambda name, value: (args.evidence / name).write_text(                           # noqa: E731
         json.dumps(value, indent=1, sort_keys=True) + '\n')
-    write('NATIVE_INTERFACE_CONTRACTS.json', {k: dict(zip(FIELDS, v)) for k, v in CONTRACTS.items()})
+    cost = macs(NativeInterfaces(NativeConfig()))
+    owner = {'orient.request': 'orient', 'memory.ops': 'memory', 'composer.segments': 'composer',
+             'observe.evidence': 'observe', 'apra.update': 'apra', 'decide.operation': 'decide',
+             'revision.delta': 'revision', 'output.answer': 'output', 'compute.relation': 'compute'}
+    write('NATIVE_INTERFACE_CONTRACTS.json',
+          {k: {**dict(zip(FIELDS, v)), 'owner': owner.get(k, 'executor' if k == 'binding.slots' else 'harp (frozen)'),
+               'expense': f'{cost[owner[k]]} linear MACs per call' if k in owner else
+               'frozen retrieval' if k == 'harp.read' else 'byte copy'} for k, v in CONTRACTS.items()})
     write('PARAMETER_DISTRIBUTION.json', {'budgets': distribution(args.seed), 'frozen_core': 652972,
                                           'r13_direct_path_trainable': 250185})
     tower, info = experiments.load(args.cache, args.arm, args.seed, args.r13)
