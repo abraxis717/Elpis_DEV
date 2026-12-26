@@ -95,7 +95,7 @@ def decide(tower, h0: torch.Tensor, z: torch.Tensor, d: torch.Tensor, a: torch.T
         source = ctl.copy(value_embedding)
     else:
         source = ctl.entangled(z)
-    return {'next': nxt, 'correct': correct, 'a_next': unit(ctl.bridge(unit(source)))}
+    return {'next': nxt, 'correct': correct, 'source': source, 'a_next': unit(ctl.bridge(unit(source)))}
 
 
 def revision_delta(tower, h0: torch.Tensor, a: torch.Tensor) -> torch.Tensor:
