@@ -266,6 +266,7 @@ def relation(seed: int, rows: int = 8, length: int = 32, *, questions_=('works',
     """``marker entity``: a question over the world's facts. ``edit`` changes a relevant or irrelevant fact in
     the whole context (matched counterfactual pairs share the seed)."""
     g = fx._gen(seed)
+    edits, shuffles = fx._gen(seed + 7_000_003), fx._gen(seed + 11_000_003)     # keeps matched worlds matched
     ep = empty('relation', rows, length, FILL_SYMBOLS if symbols else FILL_DIGITS, g)
     tables = []
     for r in range(rows):
@@ -281,16 +282,16 @@ def relation(seed: int, rows: int = 8, length: int = 32, *, questions_=('works',
             q, entity = asked[0]
             relevant_person = entity if q == 'owned' else w.owner[entity]
             if edit == 'relevant':                                  # the asked person's employer and home move
-                w.employer[relevant_person] = _choice(g, [p for p in PLACES if p != w.employer[relevant_person]])
-                w.home[relevant_person] = _choice(g, [c for c in TERMINALS if c != w.home[relevant_person]])
+                w.employer[relevant_person] = _choice(edits, [p for p in PLACES if p != w.employer[relevant_person]])
+                w.home[relevant_person] = _choice(edits, [c for c in TERMINALS if c != w.home[relevant_person]])
             elif edit == 'irrelevant':
-                other = _choice(g, [p for p in PERSONS if p != relevant_person])
-                w.employer[other] = _choice(g, [p for p in PLACES if p != w.employer[other]])
-                w.home[other] = _choice(g, [c for c in TERMINALS if c != w.home[other]])
+                other = _choice(edits, [p for p in PERSONS if p != relevant_person])
+                w.employer[other] = _choice(edits, [p for p in PLACES if p != w.employer[other]])
+                w.home[other] = _choice(edits, [c for c in TERMINALS if c != w.home[other]])
             if missing:
                 names, _ = w.route(q, entity)
                 hidden = names[-1]
-        table = _Table(g, w.entries(hidden), foreign=4 + (hidden is not None))     # equal page counts
+        table = _Table(shuffles, w.entries(hidden), foreign=4 + (hidden is not None))    # equal page counts
         tables.append(table)
         for t, (q, entity) in zip(places, asked):
             names, answer = w.route(q, entity)

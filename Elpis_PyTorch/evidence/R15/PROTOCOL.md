@@ -10,6 +10,12 @@ Seed 1 only, dev split only: mechanical smoke tests; one 800-step mixed pilot (m
 about 33 steps per family); single-family checks of local (400 steps), lookup (600) and chase (1500). They
 set the step budget below. No evaluation-seed or test-split data was generated.
 
+## Configuration note (before principal training)
+
+R15 keeps the R13 publication register active (R14 integrated had disabled it), because preservation is
+measured against R13; the memory-removal interventions report which answers depend on ERSA memory rather than
+the register. `r14_principal` and `r14_balanced` use R14 integrated's exact relationship set.
+
 ## Splits (`data.episode_seed`)
 
 `seed*1_000_000 + offset + index` with offsets train 0 (index = step < 500_000), dev 600_000, test 700_000,
