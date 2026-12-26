@@ -57,4 +57,5 @@ def attach(tower, config: ControlConfig, *, seed: int | None = None) -> EdgeAdap
     with seeded(tower.config.seed if seed is None else seed, 'relational-r15'):
         adapter = EdgeAdapter(config, tower.relational.config.width)
     tower.relational.control = adapter.to(tower.device, tower.dtype)
+    tower.authority.capture()                  # the parameter set changed: a new weight authority
     return tower.relational.control

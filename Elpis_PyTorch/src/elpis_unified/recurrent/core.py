@@ -98,12 +98,17 @@ def decide(tower, h0: torch.Tensor, z: torch.Tensor, d: torch.Tensor, a: torch.T
     return {'next': nxt, 'correct': correct, 'a_next': unit(ctl.bridge(unit(source)))}
 
 
-def revise(tower, h0: torch.Tensor, a: torch.Tensor) -> torch.Tensor:
-    """A bounded orientation revision proposed from the current address (the otherwise unused query head)."""
+def revision_delta(tower, h0: torch.Tensor, a: torch.Tensor) -> torch.Tensor:
+    """The proposed orientation change from the current address (the otherwise unused query head), uncapped."""
     ctl = tower.relational.control
     f = tower.relational.faculties['orient']
     rep = f.represent('orient.query', f.project({'h': h0}) + ctl.inject['orient'](a))
-    return h0 + ops.capped(f.heads['orient_query'](rep), h0, APRA_CAP)
+    return f.heads['orient_query'](rep)
+
+
+def revise(tower, h0: torch.Tensor, a: torch.Tensor) -> torch.Tensor:
+    """The bounded revision, as ``MemorySession.apply_orientation`` applies it."""
+    return h0 + ops.capped(revision_delta(tower, h0, a), h0, APRA_CAP)
 
 
 def act(tower, z: torch.Tensor, messages: dict, mem_gate, mem_direction, obs: torch.Tensor,

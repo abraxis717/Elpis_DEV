@@ -8,6 +8,7 @@ losses of the shared prefix) or 'answer' (the exact expectation over stop depths
 """
 from __future__ import annotations
 
+import copy
 import dataclasses
 import math
 
@@ -550,7 +551,7 @@ class Trainer:
         return {'spec': self.spec.to_dict(), 'control': self.tower.relational.control.config.to_dict(),
                 'step': self.step_count, 'frozen_digest': self.digest_before,
                 'trainable': {n: p.detach().clone() for n, p in self.named},
-                'optimizer': self.optimizer.state_dict()}
+                'optimizer': copy.deepcopy(self.optimizer.state_dict())}
 
     def load_state_dict(self, payload: dict) -> None:
         if payload['frozen_digest'] != self.digest_before:
