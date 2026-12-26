@@ -71,6 +71,22 @@ and operations (annealed), `evaluate` runs it hard over every position (with lab
 `executor`/`session`/`swarm` run it live; q15 checks that hard replay, the single session and the exact swarm
 agree on operations, pages, bytes and state.
 
+## Training recipe (selected on seed-1 dev graphs, `evidence/R15/calibration_followup.json`)
+
+* 12,000 steps of AdamW, lr 1e-3, 8 rows of 32 bytes each, one task family per step in a fixed round robin.
+  The first third of the steps uses `STAGE_MIX` (single decisions), the rest the full 24-slot `MIX`.
+* Chase and walk depths are at most 2 for the first 35% of steps, at most 4 to 70%, then up to 16.
+* Gold pages replace the model's reads with a probability that anneals to zero at 60% of the steps.
+* Operation labels stay on (`r15_annealed` removes them, `r15_nolabels` never has them). Sets of equally valid
+  operations are supervised as sets; optional early caches are not supervised.
+* Answer, source and next losses are a mean per decision category (local, memory recall, retrieval; query or
+  not; each next operation), then averaged, so frequent direct positions do not drown the decisions.
+* Each trainable tensor is clipped to norm 1 on its own: publication-gate gradients through the register are
+  thousands of times larger than the rest and would otherwise scale down every update of their step.
+
+The seven predeclared settings without the last two points failed four of five floors
+(`calibration.json`, diagnosis in `calibration_diagnosis.json`).
+
 ## Cost per byte (logical)
 
 `1` ingestion step (frozen ERSA + memory controller) `+ [retrieved-value write: 1 read]`
