@@ -1,0 +1,239 @@
+{
+ "gate_checks_not_passed": [
+  {
+   "check": "both_correct_lives_relevant",
+   "gate": "composition",
+   "seeds": {
+    "123": {
+     "floor": 0.75,
+     "result": "FAIL",
+     "value": 0.043
+    },
+    "40001": {
+     "floor": 0.75,
+     "result": "FAIL",
+     "value": 0.2734
+    },
+    "7": {
+     "floor": 0.75,
+     "result": "FAIL",
+     "value": 0.0
+    }
+   }
+  },
+  {
+   "check": "both_correct_works_relevant",
+   "gate": "composition",
+   "seeds": {
+    "123": {
+     "floor": 0.75,
+     "result": "FAIL",
+     "value": 0.0039
+    },
+    "40001": {
+     "floor": 0.75,
+     "result": "FAIL",
+     "value": 0.1289
+    }
+   }
+  },
+  {
+   "check": "heldout_register_chain",
+   "gate": "composition",
+   "seeds": {
+    "123": {
+     "floor": 0.7,
+     "result": "FAIL",
+     "value": 0.6445
+    },
+    "40001": {
+     "floor": 0.7,
+     "result": "FAIL",
+     "value": 0.0781
+    }
+   }
+  },
+  {
+   "check": "unresolved_works_missing",
+   "gate": "composition",
+   "seeds": {
+    "123": {
+     "floor": 0.95,
+     "result": "FAIL",
+     "value": 0.0039
+    },
+    "7": {
+     "floor": 0.95,
+     "result": "FAIL",
+     "value": 0.8672
+    }
+   }
+  },
+  {
+   "check": "autonomous_tchain_d16",
+   "gate": "depth",
+   "seeds": {
+    "123": {
+     "floor": 0.7,
+     "result": "FAIL",
+     "value": 0.5977
+    },
+    "40001": {
+     "floor": 0.7,
+     "result": "FAIL",
+     "value": 0.0273
+    },
+    "7": {
+     "floor": 0.7,
+     "result": "FAIL",
+     "value": 0.2539
+    }
+   }
+  },
+  {
+   "check": "causal_feedback",
+   "gate": "faculty",
+   "seeds": {
+    "123": {
+     "answer_drop": {
+      "difference": 0.0039,
+      "high": 0.0117,
+      "low": 0.0,
+      "n": 256
+     },
+     "joint_drop": {
+      "difference": 0.0039,
+      "high": 0.0117,
+      "low": 0.0,
+      "n": 256
+     },
+     "result": "FAIL"
+    },
+    "40001": {
+     "answer_drop": {
+      "difference": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "n": 256
+     },
+     "joint_drop": {
+      "difference": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "n": 256
+     },
+     "result": "FAIL"
+    },
+    "7": {
+     "answer_drop": {
+      "difference": 0.0039,
+      "high": 0.0117,
+      "low": 0.0,
+      "n": 256
+     },
+     "joint_drop": {
+      "difference": 0.0039,
+      "high": 0.0117,
+      "low": 0.0,
+      "n": 256
+     },
+     "result": "FAIL"
+    }
+   }
+  },
+  {
+   "check": "operand_selection",
+   "gate": "faculty",
+   "seeds": {
+    "123": {
+     "floor": 0.95,
+     "result": "FAIL",
+     "value": 0.7531
+    },
+    "40001": {
+     "floor": 0.95,
+     "result": "FAIL",
+     "value": 0.7559
+    },
+    "7": {
+     "floor": 0.95,
+     "result": "FAIL",
+     "value": 0.8259
+    }
+   }
+  },
+  {
+   "check": "source_selection",
+   "gate": "faculty",
+   "seeds": {
+    "123": {
+     "floor": 0.95,
+     "result": "FAIL",
+     "value": 0.9333
+    }
+   }
+  },
+  {
+   "check": "qualified_faculties_retained",
+   "gate": "preservation",
+   "seeds": {
+    "123": {
+     "lost": {
+      "assoc4": {
+       "best": 1.0,
+       "final": 0.8908
+      }
+     },
+     "result": "FAIL"
+    },
+    "7": {
+     "lost": {
+      "assoc4": {
+       "best": 1.0,
+       "final": 0.9316
+      },
+      "works": {
+       "best": 0.9688,
+       "final": 0.9219
+      }
+     },
+     "result": "FAIL"
+    }
+   }
+  }
+ ],
+ "standing": [
+  {
+   "blocker": "No accelerator: CPU only, so nothing is qualified on the deployment device (RTX PRO 4000 Blackwell) and no production qualification is claimed.",
+   "kind": "hardware"
+  },
+  {
+   "blocker": "Models of 0.2B, 5B and 1B parameters cannot be trained on this host; sizes above ~1.2M are measured for parameter count and cost only, or trained at reduced scale.",
+   "kind": "hardware"
+  },
+  {
+   "blocker": "Capability is lost across training stages; freezing orient and observe (amendment 5) did not fix it.",
+   "kind": "architecture"
+  },
+  {
+   "blocker": "The revision interface has no measurable causal effect on any revision task.",
+   "kind": "architecture"
+  },
+  {
+   "blocker": "No sparse experts were built or tested, although cross-family gradient agreement is near zero on most interfaces.",
+   "kind": "architecture"
+  },
+  {
+   "blocker": "ERSA state was not evaluated as an operand store; only bounded operand slots were.",
+   "kind": "architecture"
+  },
+  {
+   "blocker": "Sessions pass no temporal signal to the geometry.",
+   "kind": "architecture"
+  },
+  {
+   "blocker": "Scheduling is row-by-row Python: tensor operators are about a fifth of wall time and the sub-millisecond byte target is not met.",
+   "kind": "runtime"
+  }
+ ]
+}

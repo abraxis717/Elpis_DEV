@@ -15,6 +15,17 @@ STANDING = [
                 'Blackwell) and no production qualification is claimed.', 'kind': 'hardware'},
     {'blocker': 'Models of 0.2B, 5B and 1B parameters cannot be trained on this host; sizes above ~1.2M are '
                 'measured for parameter count and cost only, or trained at reduced scale.', 'kind': 'hardware'},
+    {'blocker': 'Capability is lost across training stages; freezing orient and observe (amendment 5) did not '
+                'fix it.', 'kind': 'architecture'},
+    {'blocker': 'The revision interface has no measurable causal effect on any revision task.',
+     'kind': 'architecture'},
+    {'blocker': 'No sparse experts were built or tested, although cross-family gradient agreement is near zero '
+                'on most interfaces.', 'kind': 'architecture'},
+    {'blocker': 'ERSA state was not evaluated as an operand store; only bounded operand slots were.',
+     'kind': 'architecture'},
+    {'blocker': 'Sessions pass no temporal signal to the geometry.', 'kind': 'architecture'},
+    {'blocker': 'Scheduling is row-by-row Python: tensor operators are about a fifth of wall time and the '
+                'sub-millisecond byte target is not met.', 'kind': 'runtime'},
 ]
 
 

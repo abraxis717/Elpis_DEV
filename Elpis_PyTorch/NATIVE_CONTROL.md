@@ -56,6 +56,12 @@ control). ERSA cells are exact identity slots (16); the R14 modulo addressing is
 Adapters scale by width and depth only: compact 275k trainable including R13's 250,185, distributed 725k,
 expanded 1.19M, large 11.5M, xl 48.8M (`interfaces.BUDGETS`). Frozen core: 652,972.
 
+## Result
+
+Not promoted: the selected arm (`c_all2`) passes the mechanical and representation gates and fails faculty, depth
+and composition gates on all three seeds, so R13 compact stays the selected configuration. Measured results,
+failures and limits are in `evidence/R16/FINDINGS.md`; open items in `evidence/R16/REMAINING_BLOCKERS.json`.
+
 ## Reproduce
 
 `evidence/R16/REPRODUCTION_COMMANDS.md`.
