@@ -1,0 +1,775 @@
+{
+ "battery": {
+  "chase_d2": 256,
+  "r14_lookup": 198,
+  "r14_register_lookup": 48,
+  "redirect": 256
+ },
+ "checkpoint": "r15-40001.pt",
+ "gradient_but_no_measured_effect": [
+  "relational.control.encode.memory.weight",
+  "relational.control.head.act.bias",
+  "relational.faculties.geometry.heads.geometry_condition.bias",
+  "relational.faculties.observe.heads.observe_evidence.bias",
+  "relational.faculties.orient.heads.orient_guide.bias",
+  "relational.faculties.orient.heads.orient_publish.bias",
+  "relational.faculties.orient.heads.orient_publish.weight",
+  "relational.faculties.orient.heads.orient_publish_gate.weight",
+  "relational.faculties.orient.heads.orient_query.bias",
+  "relational.faculties.state.heads.state_recall.bias",
+  "relational.faculties.temporal.heads.temporal_condition.bias",
+  "relational.faculties.temporal.inputs.s.0.weight",
+  "relational.faculties.temporal.inputs.s.1.weight",
+  "relational.memory.message.0.weight",
+  "relational.memory.message.1.weight"
+ ],
+ "negligible_effect_parameters": 14214,
+ "no_gradient": [
+  "relational.faculties.decide.heads.decide_continue.bias",
+  "relational.faculties.decide.heads.decide_continue.weight",
+  "relational.faculties.decide.heads.decide_query.bias",
+  "relational.faculties.decide.heads.decide_query.weight",
+  "relational.faculties.geometry.inputs.a.0.weight",
+  "relational.faculties.geometry.inputs.a.1.weight",
+  "relational.faculties.observe.heads.observe_stimulate.bias",
+  "relational.faculties.observe.heads.observe_stimulate.weight",
+  "relational.faculties.orient.heads.orient_route.bias",
+  "relational.faculties.orient.heads.orient_route.weight",
+  "relational.faculties.orient.heads.orient_route_value.bias",
+  "relational.faculties.orient.heads.orient_route_value.weight"
+ ],
+ "no_gradient_parameters": 25285,
+ "reused_heads": {
+  "faculties.orient.heads.orient_query": "R13 query correction, reused as the R15 orientation revision",
+  "faculties.orient.represent('orient.query')": "also builds the local address"
+ },
+ "sha256": "47d8f2d382edd1a50e73a8e7434ff135f216f740e4df6f9d22d66eae412a1dbe",
+ "tensors": {
+  "relational.control.bridge.weight": {
+   "accuracy_change_when_zeroed": -0.1611,
+   "answers_changed_when_zeroed": 0.1738,
+   "gradient_norm_sum": 1.84349,
+   "parameters": 256
+  },
+  "relational.control.encode.decision.weight": {
+   "accuracy_change_when_zeroed": -0.1611,
+   "answers_changed_when_zeroed": 0.1738,
+   "gradient_norm_sum": 4.18607,
+   "parameters": 1024
+  },
+  "relational.control.encode.local.weight": {
+   "accuracy_change_when_zeroed": -0.4046,
+   "answers_changed_when_zeroed": 0.6667,
+   "gradient_norm_sum": 799.67903,
+   "parameters": 1024
+  },
+  "relational.control.encode.memory.weight": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.4235,
+   "parameters": 1024
+  },
+  "relational.control.facts.weight": {
+   "accuracy_change_when_zeroed": -0.0938,
+   "answers_changed_when_zeroed": 0.1478,
+   "gradient_norm_sum": 2.43847,
+   "parameters": 512
+  },
+  "relational.control.head.act.bias": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.03519,
+   "parameters": 4
+  },
+  "relational.control.head.act.weight": {
+   "accuracy_change_when_zeroed": -0.3516,
+   "answers_changed_when_zeroed": 0.7347,
+   "gradient_norm_sum": 0.69452,
+   "parameters": 256
+  },
+  "relational.control.head.decide.bias": {
+   "accuracy_change_when_zeroed": 0.002,
+   "answers_changed_when_zeroed": 0.0068,
+   "gradient_norm_sum": 1.02381,
+   "parameters": 5
+  },
+  "relational.control.head.decide.weight": {
+   "accuracy_change_when_zeroed": -0.1611,
+   "answers_changed_when_zeroed": 0.2363,
+   "gradient_norm_sum": 11.24484,
+   "parameters": 320
+  },
+  "relational.control.head.orient.bias": {
+   "accuracy_change_when_zeroed": 0.0271,
+   "answers_changed_when_zeroed": 0.0688,
+   "gradient_norm_sum": 3.83342,
+   "parameters": 5
+  },
+  "relational.control.head.orient.weight": {
+   "accuracy_change_when_zeroed": -0.3264,
+   "answers_changed_when_zeroed": 0.5886,
+   "gradient_norm_sum": 236.02279,
+   "parameters": 320
+  },
+  "relational.control.inject.decide.weight": {
+   "accuracy_change_when_zeroed": -0.0088,
+   "answers_changed_when_zeroed": 0.0264,
+   "gradient_norm_sum": 0.78348,
+   "parameters": 1024
+  },
+  "relational.control.inject.orient.weight": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0117,
+   "gradient_norm_sum": 0.43808,
+   "parameters": 1024
+  },
+  "relational.control.to_query.weight": {
+   "accuracy_change_when_zeroed": -0.4046,
+   "answers_changed_when_zeroed": 0.6667,
+   "gradient_norm_sum": 552.78683,
+   "parameters": 2048
+  },
+  "relational.faculties.act.block.gate.weight": {
+   "accuracy_change_when_zeroed": -0.1785,
+   "answers_changed_when_zeroed": 0.4328,
+   "gradient_norm_sum": 4.64151,
+   "parameters": 4096
+  },
+  "relational.faculties.act.block.out.weight": {
+   "accuracy_change_when_zeroed": -0.1785,
+   "answers_changed_when_zeroed": 0.4328,
+   "gradient_norm_sum": 2.94756,
+   "parameters": 4096
+  },
+  "relational.faculties.act.block.up.weight": {
+   "accuracy_change_when_zeroed": -0.1785,
+   "answers_changed_when_zeroed": 0.4328,
+   "gradient_norm_sum": 3.56124,
+   "parameters": 4096
+  },
+  "relational.faculties.act.heads.act_integrate.bias": {
+   "accuracy_change_when_zeroed": 0.0007,
+   "answers_changed_when_zeroed": 0.0142,
+   "gradient_norm_sum": 0.30155,
+   "parameters": 128
+  },
+  "relational.faculties.act.heads.act_integrate.weight": {
+   "accuracy_change_when_zeroed": -0.4568,
+   "answers_changed_when_zeroed": 0.8886,
+   "gradient_norm_sum": 7.17845,
+   "parameters": 8192
+  },
+  "relational.faculties.act.inputs.correct.0.weight": {
+   "accuracy_change_when_zeroed": -0.3157,
+   "answers_changed_when_zeroed": 0.561,
+   "gradient_norm_sum": 0.22166,
+   "parameters": 64
+  },
+  "relational.faculties.act.inputs.correct.1.weight": {
+   "accuracy_change_when_zeroed": -0.3157,
+   "answers_changed_when_zeroed": 0.561,
+   "gradient_norm_sum": 1.26951,
+   "parameters": 4096
+  },
+  "relational.faculties.act.inputs.geometry.0.weight": {
+   "accuracy_change_when_zeroed": -0.0081,
+   "answers_changed_when_zeroed": 0.0952,
+   "gradient_norm_sum": 0.72366,
+   "parameters": 64
+  },
+  "relational.faculties.act.inputs.geometry.1.weight": {
+   "accuracy_change_when_zeroed": -0.0081,
+   "answers_changed_when_zeroed": 0.0952,
+   "gradient_norm_sum": 3.11698,
+   "parameters": 4096
+  },
+  "relational.faculties.act.inputs.guide.0.weight": {
+   "accuracy_change_when_zeroed": -0.0088,
+   "answers_changed_when_zeroed": 0.0707,
+   "gradient_norm_sum": 0.26478,
+   "parameters": 64
+  },
+  "relational.faculties.act.inputs.guide.1.weight": {
+   "accuracy_change_when_zeroed": -0.0088,
+   "answers_changed_when_zeroed": 0.0707,
+   "gradient_norm_sum": 1.97307,
+   "parameters": 4096
+  },
+  "relational.faculties.act.inputs.recall.0.weight": {
+   "accuracy_change_when_zeroed": 0.0003,
+   "answers_changed_when_zeroed": 0.0849,
+   "gradient_norm_sum": 0.44104,
+   "parameters": 64
+  },
+  "relational.faculties.act.inputs.recall.1.weight": {
+   "accuracy_change_when_zeroed": 0.0003,
+   "answers_changed_when_zeroed": 0.0849,
+   "gradient_norm_sum": 2.05576,
+   "parameters": 4096
+  },
+  "relational.faculties.act.inputs.temporal.0.weight": {
+   "accuracy_change_when_zeroed": -0.0253,
+   "answers_changed_when_zeroed": 0.11,
+   "gradient_norm_sum": 0.36055,
+   "parameters": 64
+  },
+  "relational.faculties.act.inputs.temporal.1.weight": {
+   "accuracy_change_when_zeroed": -0.0253,
+   "answers_changed_when_zeroed": 0.11,
+   "gradient_norm_sum": 3.21672,
+   "parameters": 4096
+  },
+  "relational.faculties.act.inputs.z.0.weight": {
+   "accuracy_change_when_zeroed": -0.1243,
+   "answers_changed_when_zeroed": 0.3158,
+   "gradient_norm_sum": 0.80523,
+   "parameters": 128
+  },
+  "relational.faculties.act.inputs.z.1.weight": {
+   "accuracy_change_when_zeroed": -0.1243,
+   "answers_changed_when_zeroed": 0.3158,
+   "gradient_norm_sum": 6.13675,
+   "parameters": 8192
+  },
+  "relational.faculties.act.norm.weight": {
+   "accuracy_change_when_zeroed": -0.1785,
+   "answers_changed_when_zeroed": 0.4328,
+   "gradient_norm_sum": 0.75166,
+   "parameters": 64
+  },
+  "relational.faculties.act.relation": {
+   "accuracy_change_when_zeroed": -0.0038,
+   "answers_changed_when_zeroed": 0.0154,
+   "gradient_norm_sum": 0.55797,
+   "parameters": 64
+  },
+  "relational.faculties.decide.block.gate.weight": {
+   "accuracy_change_when_zeroed": -0.0514,
+   "answers_changed_when_zeroed": 0.1836,
+   "gradient_norm_sum": 6.59722,
+   "parameters": 4096
+  },
+  "relational.faculties.decide.block.out.weight": {
+   "accuracy_change_when_zeroed": -0.0514,
+   "answers_changed_when_zeroed": 0.1836,
+   "gradient_norm_sum": 6.15609,
+   "parameters": 4096
+  },
+  "relational.faculties.decide.block.up.weight": {
+   "accuracy_change_when_zeroed": -0.0514,
+   "answers_changed_when_zeroed": 0.1836,
+   "gradient_norm_sum": 8.15985,
+   "parameters": 4096
+  },
+  "relational.faculties.decide.heads.decide_continue.bias": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.0,
+   "parameters": 1
+  },
+  "relational.faculties.decide.heads.decide_continue.weight": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.0,
+   "parameters": 64
+  },
+  "relational.faculties.decide.heads.decide_correct.bias": {
+   "accuracy_change_when_zeroed": -0.0635,
+   "answers_changed_when_zeroed": 0.1397,
+   "gradient_norm_sum": 0.26305,
+   "parameters": 64
+  },
+  "relational.faculties.decide.heads.decide_correct.weight": {
+   "accuracy_change_when_zeroed": -0.3319,
+   "answers_changed_when_zeroed": 0.5785,
+   "gradient_norm_sum": 3.43758,
+   "parameters": 4096
+  },
+  "relational.faculties.decide.heads.decide_query.bias": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.0,
+   "parameters": 128
+  },
+  "relational.faculties.decide.heads.decide_query.weight": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.0,
+   "parameters": 8192
+  },
+  "relational.faculties.decide.inputs.d.0.weight": {
+   "accuracy_change_when_zeroed": -0.3106,
+   "answers_changed_when_zeroed": 0.5396,
+   "gradient_norm_sum": 1.14033,
+   "parameters": 128
+  },
+  "relational.faculties.decide.inputs.d.1.weight": {
+   "accuracy_change_when_zeroed": -0.3106,
+   "answers_changed_when_zeroed": 0.5396,
+   "gradient_norm_sum": 6.68333,
+   "parameters": 8192
+  },
+  "relational.faculties.decide.inputs.h.0.weight": {
+   "accuracy_change_when_zeroed": 0.016,
+   "answers_changed_when_zeroed": 0.0557,
+   "gradient_norm_sum": 0.74114,
+   "parameters": 128
+  },
+  "relational.faculties.decide.inputs.h.1.weight": {
+   "accuracy_change_when_zeroed": 0.016,
+   "answers_changed_when_zeroed": 0.0557,
+   "gradient_norm_sum": 7.17979,
+   "parameters": 8192
+  },
+  "relational.faculties.decide.inputs.z.0.weight": {
+   "accuracy_change_when_zeroed": 0.0127,
+   "answers_changed_when_zeroed": 0.0599,
+   "gradient_norm_sum": 0.73906,
+   "parameters": 128
+  },
+  "relational.faculties.decide.inputs.z.1.weight": {
+   "accuracy_change_when_zeroed": 0.0127,
+   "answers_changed_when_zeroed": 0.0599,
+   "gradient_norm_sum": 7.09329,
+   "parameters": 8192
+  },
+  "relational.faculties.decide.norm.weight": {
+   "accuracy_change_when_zeroed": -0.0514,
+   "answers_changed_when_zeroed": 0.1836,
+   "gradient_norm_sum": 1.23488,
+   "parameters": 64
+  },
+  "relational.faculties.decide.relation": {
+   "accuracy_change_when_zeroed": 0.0029,
+   "answers_changed_when_zeroed": 0.0306,
+   "gradient_norm_sum": 1.20235,
+   "parameters": 192
+  },
+  "relational.faculties.geometry.block.gate.weight": {
+   "accuracy_change_when_zeroed": -0.0022,
+   "answers_changed_when_zeroed": 0.0162,
+   "gradient_norm_sum": 0.00113,
+   "parameters": 4096
+  },
+  "relational.faculties.geometry.block.out.weight": {
+   "accuracy_change_when_zeroed": -0.0022,
+   "answers_changed_when_zeroed": 0.0162,
+   "gradient_norm_sum": 0.01183,
+   "parameters": 4096
+  },
+  "relational.faculties.geometry.block.up.weight": {
+   "accuracy_change_when_zeroed": -0.0022,
+   "answers_changed_when_zeroed": 0.0162,
+   "gradient_norm_sum": 0.001,
+   "parameters": 4096
+  },
+  "relational.faculties.geometry.heads.geometry_condition.bias": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.00234,
+   "parameters": 64
+  },
+  "relational.faculties.geometry.heads.geometry_condition.weight": {
+   "accuracy_change_when_zeroed": 0.0027,
+   "answers_changed_when_zeroed": 0.036,
+   "gradient_norm_sum": 0.21218,
+   "parameters": 4096
+  },
+  "relational.faculties.geometry.inputs.a.0.weight": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.0,
+   "parameters": 128
+  },
+  "relational.faculties.geometry.inputs.a.1.weight": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.0,
+   "parameters": 8192
+  },
+  "relational.faculties.geometry.norm.weight": {
+   "accuracy_change_when_zeroed": -0.0022,
+   "answers_changed_when_zeroed": 0.0162,
+   "gradient_norm_sum": 0.0001,
+   "parameters": 64
+  },
+  "relational.faculties.geometry.relation": {
+   "accuracy_change_when_zeroed": 0.0027,
+   "answers_changed_when_zeroed": 0.036,
+   "gradient_norm_sum": 0.00185,
+   "parameters": 64
+  },
+  "relational.faculties.observe.block.gate.weight": {
+   "accuracy_change_when_zeroed": 0.0127,
+   "answers_changed_when_zeroed": 0.1158,
+   "gradient_norm_sum": 667.1014,
+   "parameters": 4096
+  },
+  "relational.faculties.observe.block.out.weight": {
+   "accuracy_change_when_zeroed": 0.0127,
+   "answers_changed_when_zeroed": 0.1158,
+   "gradient_norm_sum": 825.09982,
+   "parameters": 4096
+  },
+  "relational.faculties.observe.block.up.weight": {
+   "accuracy_change_when_zeroed": 0.0127,
+   "answers_changed_when_zeroed": 0.1158,
+   "gradient_norm_sum": 490.22544,
+   "parameters": 4096
+  },
+  "relational.faculties.observe.heads.observe_evidence.bias": {
+   "accuracy_change_when_zeroed": -0.001,
+   "answers_changed_when_zeroed": 0.0029,
+   "gradient_norm_sum": 0.22045,
+   "parameters": 128
+  },
+  "relational.faculties.observe.heads.observe_evidence.weight": {
+   "accuracy_change_when_zeroed": -0.283,
+   "answers_changed_when_zeroed": 0.5254,
+   "gradient_norm_sum": 8.08507,
+   "parameters": 8192
+  },
+  "relational.faculties.observe.heads.observe_publish.bias": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0052,
+   "gradient_norm_sum": 0.00394,
+   "parameters": 64
+  },
+  "relational.faculties.observe.heads.observe_publish.weight": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.052,
+   "gradient_norm_sum": 0.25992,
+   "parameters": 4096
+  },
+  "relational.faculties.observe.heads.observe_publish_gate.bias": {
+   "accuracy_change_when_zeroed": -0.0013,
+   "answers_changed_when_zeroed": 0.0273,
+   "gradient_norm_sum": 385.83143,
+   "parameters": 1
+  },
+  "relational.faculties.observe.heads.observe_publish_gate.weight": {
+   "accuracy_change_when_zeroed": 0.0042,
+   "answers_changed_when_zeroed": 0.0468,
+   "gradient_norm_sum": 21424.88042,
+   "parameters": 64
+  },
+  "relational.faculties.observe.heads.observe_stimulate.bias": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.0,
+   "parameters": 128
+  },
+  "relational.faculties.observe.heads.observe_stimulate.weight": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.0,
+   "parameters": 8192
+  },
+  "relational.faculties.observe.inputs.code.0.weight": {
+   "accuracy_change_when_zeroed": -0.2916,
+   "answers_changed_when_zeroed": 0.5643,
+   "gradient_norm_sum": 155.39541,
+   "parameters": 128
+  },
+  "relational.faculties.observe.inputs.code.1.weight": {
+   "accuracy_change_when_zeroed": -0.2916,
+   "answers_changed_when_zeroed": 0.5643,
+   "gradient_norm_sum": 601.53717,
+   "parameters": 8192
+  },
+  "relational.faculties.observe.inputs.h.0.weight": {
+   "accuracy_change_when_zeroed": -0.0039,
+   "answers_changed_when_zeroed": 0.0752,
+   "gradient_norm_sum": 135.42768,
+   "parameters": 128
+  },
+  "relational.faculties.observe.inputs.h.1.weight": {
+   "accuracy_change_when_zeroed": -0.0039,
+   "answers_changed_when_zeroed": 0.0752,
+   "gradient_norm_sum": 553.41368,
+   "parameters": 8192
+  },
+  "relational.faculties.observe.norm.weight": {
+   "accuracy_change_when_zeroed": 0.0127,
+   "answers_changed_when_zeroed": 0.1158,
+   "gradient_norm_sum": 273.9581,
+   "parameters": 64
+  },
+  "relational.faculties.observe.relation": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.014,
+   "gradient_norm_sum": 52.39086,
+   "parameters": 192
+  },
+  "relational.faculties.orient.block.gate.weight": {
+   "accuracy_change_when_zeroed": -0.2591,
+   "answers_changed_when_zeroed": 0.6732,
+   "gradient_norm_sum": 1481.45268,
+   "parameters": 4096
+  },
+  "relational.faculties.orient.block.out.weight": {
+   "accuracy_change_when_zeroed": -0.2591,
+   "answers_changed_when_zeroed": 0.6732,
+   "gradient_norm_sum": 3559.95663,
+   "parameters": 4096
+  },
+  "relational.faculties.orient.block.up.weight": {
+   "accuracy_change_when_zeroed": -0.2591,
+   "answers_changed_when_zeroed": 0.6732,
+   "gradient_norm_sum": 1242.14133,
+   "parameters": 4096
+  },
+  "relational.faculties.orient.heads.orient_guide.bias": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0049,
+   "gradient_norm_sum": 0.05062,
+   "parameters": 64
+  },
+  "relational.faculties.orient.heads.orient_guide.weight": {
+   "accuracy_change_when_zeroed": -0.017,
+   "answers_changed_when_zeroed": 0.094,
+   "gradient_norm_sum": 1.90049,
+   "parameters": 4096
+  },
+  "relational.faculties.orient.heads.orient_publish.bias": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 9e-05,
+   "parameters": 64
+  },
+  "relational.faculties.orient.heads.orient_publish.weight": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.01585,
+   "parameters": 4096
+  },
+  "relational.faculties.orient.heads.orient_publish_gate.bias": {
+   "accuracy_change_when_zeroed": -0.002,
+   "answers_changed_when_zeroed": 0.0446,
+   "gradient_norm_sum": 904.94392,
+   "parameters": 1
+  },
+  "relational.faculties.orient.heads.orient_publish_gate.weight": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 98335.17139,
+   "parameters": 64
+  },
+  "relational.faculties.orient.heads.orient_query.bias": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.002,
+   "gradient_norm_sum": 0.22447,
+   "parameters": 128
+  },
+  "relational.faculties.orient.heads.orient_query.weight": {
+   "accuracy_change_when_zeroed": -0.0029,
+   "answers_changed_when_zeroed": 0.0605,
+   "gradient_norm_sum": 7.34729,
+   "parameters": 8192
+  },
+  "relational.faculties.orient.heads.orient_route.bias": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.0,
+   "parameters": 1
+  },
+  "relational.faculties.orient.heads.orient_route.weight": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.0,
+   "parameters": 64
+  },
+  "relational.faculties.orient.heads.orient_route_value.bias": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.0,
+   "parameters": 3
+  },
+  "relational.faculties.orient.heads.orient_route_value.weight": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.0,
+   "parameters": 192
+  },
+  "relational.faculties.orient.inputs.h.0.weight": {
+   "accuracy_change_when_zeroed": -0.4887,
+   "answers_changed_when_zeroed": 0.9226,
+   "gradient_norm_sum": 371.33563,
+   "parameters": 128
+  },
+  "relational.faculties.orient.inputs.h.1.weight": {
+   "accuracy_change_when_zeroed": -0.4887,
+   "answers_changed_when_zeroed": 0.9226,
+   "gradient_norm_sum": 2070.96986,
+   "parameters": 8192
+  },
+  "relational.faculties.orient.norm.weight": {
+   "accuracy_change_when_zeroed": -0.2591,
+   "answers_changed_when_zeroed": 0.6732,
+   "gradient_norm_sum": 369.77717,
+   "parameters": 64
+  },
+  "relational.faculties.orient.relation": {
+   "accuracy_change_when_zeroed": -0.023,
+   "answers_changed_when_zeroed": 0.216,
+   "gradient_norm_sum": 265.37181,
+   "parameters": 256
+  },
+  "relational.faculties.state.block.gate.weight": {
+   "accuracy_change_when_zeroed": -0.0114,
+   "answers_changed_when_zeroed": 0.0397,
+   "gradient_norm_sum": 0.27699,
+   "parameters": 4096
+  },
+  "relational.faculties.state.block.out.weight": {
+   "accuracy_change_when_zeroed": -0.0114,
+   "answers_changed_when_zeroed": 0.0397,
+   "gradient_norm_sum": 0.29371,
+   "parameters": 4096
+  },
+  "relational.faculties.state.block.up.weight": {
+   "accuracy_change_when_zeroed": -0.0114,
+   "answers_changed_when_zeroed": 0.0397,
+   "gradient_norm_sum": 0.28286,
+   "parameters": 4096
+  },
+  "relational.faculties.state.heads.state_recall.bias": {
+   "accuracy_change_when_zeroed": 0.002,
+   "answers_changed_when_zeroed": 0.0049,
+   "gradient_norm_sum": 0.23858,
+   "parameters": 64
+  },
+  "relational.faculties.state.heads.state_recall.weight": {
+   "accuracy_change_when_zeroed": 0.0026,
+   "answers_changed_when_zeroed": 0.0934,
+   "gradient_norm_sum": 1.43161,
+   "parameters": 4096
+  },
+  "relational.faculties.state.inputs.r.0.weight": {
+   "accuracy_change_when_zeroed": 0.0042,
+   "answers_changed_when_zeroed": 0.0468,
+   "gradient_norm_sum": 0.04968,
+   "parameters": 64
+  },
+  "relational.faculties.state.inputs.r.1.weight": {
+   "accuracy_change_when_zeroed": 0.0042,
+   "answers_changed_when_zeroed": 0.0468,
+   "gradient_norm_sum": 0.31926,
+   "parameters": 4096
+  },
+  "relational.faculties.state.norm.weight": {
+   "accuracy_change_when_zeroed": -0.0114,
+   "answers_changed_when_zeroed": 0.0397,
+   "gradient_norm_sum": 0.0572,
+   "parameters": 64
+  },
+  "relational.faculties.state.relation": {
+   "accuracy_change_when_zeroed": -0.0049,
+   "answers_changed_when_zeroed": 0.0218,
+   "gradient_norm_sum": 0.19225,
+   "parameters": 64
+  },
+  "relational.faculties.temporal.block.gate.weight": {
+   "accuracy_change_when_zeroed": -0.0378,
+   "answers_changed_when_zeroed": 0.1596,
+   "gradient_norm_sum": 0.00373,
+   "parameters": 4096
+  },
+  "relational.faculties.temporal.block.out.weight": {
+   "accuracy_change_when_zeroed": -0.0378,
+   "answers_changed_when_zeroed": 0.1596,
+   "gradient_norm_sum": 0.39251,
+   "parameters": 4096
+  },
+  "relational.faculties.temporal.block.up.weight": {
+   "accuracy_change_when_zeroed": -0.0378,
+   "answers_changed_when_zeroed": 0.1596,
+   "gradient_norm_sum": 0.00571,
+   "parameters": 4096
+  },
+  "relational.faculties.temporal.heads.temporal_condition.bias": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.00335,
+   "parameters": 64
+  },
+  "relational.faculties.temporal.heads.temporal_condition.weight": {
+   "accuracy_change_when_zeroed": -0.0415,
+   "answers_changed_when_zeroed": 0.1502,
+   "gradient_norm_sum": 0.8418,
+   "parameters": 4096
+  },
+  "relational.faculties.temporal.inputs.s.0.weight": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.00023,
+   "parameters": 2
+  },
+  "relational.faculties.temporal.inputs.s.1.weight": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.00022,
+   "parameters": 128
+  },
+  "relational.faculties.temporal.norm.weight": {
+   "accuracy_change_when_zeroed": -0.0378,
+   "answers_changed_when_zeroed": 0.1596,
+   "gradient_norm_sum": 0.00069,
+   "parameters": 64
+  },
+  "relational.faculties.temporal.relation": {
+   "accuracy_change_when_zeroed": -0.0415,
+   "answers_changed_when_zeroed": 0.1502,
+   "gradient_norm_sum": 0.00579,
+   "parameters": 64
+  },
+  "relational.memory.embedding": {
+   "accuracy_change_when_zeroed": -0.0781,
+   "answers_changed_when_zeroed": 0.0781,
+   "gradient_norm_sum": 4.35497,
+   "parameters": 64
+  },
+  "relational.memory.head.bias": {
+   "accuracy_change_when_zeroed": -0.0156,
+   "answers_changed_when_zeroed": 0.026,
+   "gradient_norm_sum": 3.99757,
+   "parameters": 17
+  },
+  "relational.memory.head.weight": {
+   "accuracy_change_when_zeroed": -0.0781,
+   "answers_changed_when_zeroed": 0.099,
+   "gradient_norm_sum": 189.32646,
+   "parameters": 1088
+  },
+  "relational.memory.message.0.weight": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.18117,
+   "parameters": 128
+  },
+  "relational.memory.message.1.weight": {
+   "accuracy_change_when_zeroed": 0.0,
+   "answers_changed_when_zeroed": 0.0,
+   "gradient_norm_sum": 0.47204,
+   "parameters": 8192
+  },
+  "relational.memory.window.0.weight": {
+   "accuracy_change_when_zeroed": -0.0984,
+   "answers_changed_when_zeroed": 0.1546,
+   "gradient_norm_sum": 8.68662,
+   "parameters": 256
+  },
+  "relational.memory.window.1.weight": {
+   "accuracy_change_when_zeroed": -0.0984,
+   "answers_changed_when_zeroed": 0.1546,
+   "gradient_norm_sum": 52.09554,
+   "parameters": 4096
+  },
+  "relational.memory.window.2.weight": {
+   "accuracy_change_when_zeroed": -0.0984,
+   "answers_changed_when_zeroed": 0.1546,
+   "gradient_norm_sum": 85.02713,
+   "parameters": 1024
+  }
+ }
+}

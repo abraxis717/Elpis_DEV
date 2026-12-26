@@ -1,0 +1,86 @@
+{
+ "apra_accumulation": {
+  "anchored": {
+   "earlier_observation_change_over_rms_h0": 1.3115,
+   "final_change_over_rms_h0": 0.0
+  },
+  "gated": {
+   "earlier_observation_change_over_rms_h0": 1.3115,
+   "final_change_over_rms_h0": 0.160205
+  },
+  "recursive": {
+   "earlier_observation_change_over_rms_h0": 1.3115,
+   "final_change_over_rms_h0": 0.161392
+  }
+ },
+ "checkpoint": "r15-40001.pt",
+ "evidence_representation": {
+  "also_lost": [
+   "the record identity and relation",
+   "whether the top candidate matched the key at all (found is true whenever any candidate shares the cue)"
+  ],
+  "by_varied_span": {
+   "identity_key_bytes_8_15": {
+    "indistinguishable_fraction": 1.0,
+    "pairs": 400
+   },
+   "relation_key_bytes_16_23": {
+    "indistinguishable_fraction": 1.0,
+    "pairs": 400
+   },
+   "value_byte_24": {
+    "indistinguishable_fraction": 0.0,
+    "pairs": 400
+   },
+   "value_byte_25": {
+    "indistinguishable_fraction": 0.0,
+    "pairs": 400
+   },
+   "value_bytes_26_31": {
+    "indistinguishable_fraction": 1.0,
+    "pairs": 400
+   }
+  },
+  "evidence_is": "code(byte 24) + rotate(code(byte 25)) if byte 25 differs",
+  "no_representation_of": [
+   "ordered spans beyond two bytes",
+   "negation or scope markers",
+   "conflicts"
+  ]
+ },
+ "memory_addressing": {
+  "alias_probability_two_random_bytes": 0.0588,
+  "column": "constants + byte % addresses (one operand byte)",
+  "compound_identities": "not addressable: every key is one operand byte",
+  "keys_16_apart_replace_each_other": true,
+  "writing_an_alias_erases_the_binding": true
+ },
+ "revision_information": {
+  "decide_correction_change_for_the_same_pairs": 1.681,
+  "delta_change_when_only_evidence_changes": 0.0,
+  "finding": "the revision cannot distinguish evidence: it receives only h0 and the address, through the orient_query head R13 trains for query correction",
+  "signature": [
+   "tower",
+   "h0",
+   "a"
+  ]
+ },
+ "sha256": "47d8f2d382edd1a50e73a8e7434ff135f216f740e4df6f9d22d66eae412a1dbe",
+ "training_trajectory_dependence": {
+  "execution_length_from_annotation": 1.0,
+  "mean_teacher_forced_page_probability": 0.3,
+  "off_path_rows": "receive no next, integrate or answer loss: the policy mistake is never a training opportunity",
+  "operations_executed_from_policy": 0.0,
+  "policy_would_not_continue_but_training_did_fraction": 0.3316,
+  "query_source_from_annotation": 1.0,
+  "reads_executed": 775,
+  "reads_given_by_annotated_depth": 775,
+  "revision_position_from_annotation": 1.0,
+  "rows_left_on_gold_path_by_family": [
+   0.8889,
+   0.92,
+   0.8667,
+   0.5
+  ]
+ }
+}
