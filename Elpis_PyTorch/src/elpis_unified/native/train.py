@@ -79,6 +79,7 @@ def joint_plan(scale: float = 1.0) -> tuple:
 
 FIXES = ('compute', 'memory', 'replay', 'adaptive')          # PROTOCOL_AMENDMENT_1
 ROUND2 = FIXES + ('output', 'floor')                        # PROTOCOL_AMENDMENT_2
+ROUND3 = ROUND2 + ('late',)                                  # PROTOCOL_AMENDMENT_3
 POOL_BASE = 400_000                      # pool episodes use training seeds no update step reaches
 
 
@@ -98,9 +99,12 @@ def corrective_plan(scale: float = 1.0, fixes: tuple = FIXES) -> tuple:
         if stage.name == 's2_route' and 'memory' in fixes:
             stages.append(Stage('s2_memory', s(3000), ('memory',), ('memory_gate', 'memory_operand'),
                                 MEMORY + ('local', 'tchain', 'equal'), depth=4, pool=400))
-        if stage.name == 's2_bind' and 'compute' in fixes:
-            stages.append(Stage('s2_compute', s(4000), ('compute',), ('compute',),
-                                tuple(f for f in COMPUTE if f != 'larger') + ('accum',), depth=4, pool=600))
+        isolation = Stage('s2_compute', s(4000), ('compute',), ('compute',),
+                          tuple(f for f in COMPUTE if f != 'larger') + ('accum',), depth=4, pool=600)
+        if stage.name == 's2_bind' and 'compute' in fixes and 'late' not in fixes:
+            stages.append(isolation)
+        if stage.name == 's3_apra_decode' and 'compute' in fixes and 'late' in fixes:
+            stages.append(dataclasses.replace(isolation, name='s3_compute'))    # after the hypothesis is learned
         if stage.name == 's3_apra_decode' and 'output' in fixes:
             stages.append(Stage('s3_output', s(3000), ('output',), ('output',),
                                 tuple(dict.fromkeys(f for f in ALL if f not in DIRECT)), depth=8, pool=600))
@@ -127,7 +131,7 @@ def episode(family: str, seed: int, rows: int, depth: int, step: int):
 def owner_of(name: str) -> str:
     """The faculty that owns a native parameter (projections are owned by their user)."""
     head, rest = name.split('.', 1)
-    return rest.split('.')[0] if head in ('byte', 'h') else head
+    return rest.split('.')[0] if head in ('byte', 'h', 'count') else head
 
 
 class Trainer:
@@ -249,8 +253,8 @@ class Trainer:
         emb = self.tower.core.backbone.embed.weight
         if 'output' in stage.owners:
             pick = torch.randint(len(data[0]), (512,), generator=g)
-            r, h0, attr, status, nslot, reads, z, content, mask, valid, computed = (v[pick] for v in data)
-            point = module.point(emb, r, h0, attr, status, nslot, reads, z, content, mask)
+            *inputs, valid, computed = (v[pick] for v in data)
+            point = module.point(emb, *inputs)
             losses.add('output', engine.set_ce(point, valid), computed.long())
         elif 'compute' in stage.owners:
             pick = torch.randint(len(data[0]), (256,), generator=g)

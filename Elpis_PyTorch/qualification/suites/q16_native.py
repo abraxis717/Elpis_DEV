@@ -66,7 +66,8 @@ def ownership_and_training(suite, torch):
            train.Stage('o', 2, ('output',), ('output',), ('tchain', 'equal'), depth=3, pool=2),
            train.Stage('s', 4, train.ALL_OWNERS, train.ALL_LOSSES + ('compute',), ('tchain', 'sum', 'held'),
                        teacher=(1.0, 0.0), depth=3, adaptive=True, replay=3))
-    trainer = train.Trainer(make_tower(torch, seed=1), iso, 1, rows=2)
+    counting = lambda: make_tower(torch, seed=1, config=NativeConfig(counter=True))                # noqa: E731
+    trainer = train.Trainer(counting(), iso, 1, rows=2)
     before = {n: p.detach().clone() for n, p in trainer.named}
     changed = lambda since: {train.owner_of(n) for n, p in trainer.named if not torch.equal(since[n], p)}   # noqa
     trainer.step(), trainer.step()
@@ -82,7 +83,7 @@ def ownership_and_training(suite, torch):
                 changed=sorted(changed(later)))
     while trainer.step_count < trainer.total:
         trainer.step()
-    other = train.Trainer(make_tower(torch, seed=1), iso, 1, rows=2)
+    other = train.Trainer(counting(), iso, 1, rows=2)
     other.load_state_dict(state)
     while other.step_count < other.total:
         other.step()

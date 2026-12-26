@@ -37,6 +37,7 @@ class NativeConfig:
     byte: int = 16
     slots: int = 4
     compute: int = 192
+    counter: bool = False                 # decide and output compare the read count with the window bytes
     depth: int = 0                        # residual blocks in every owner's network
     compute_depth: int = 0                # further residual blocks in the relation computation
     shared_projections: bool = False      # one byte and one orientation projection for all owners (compact arm)
@@ -102,6 +103,11 @@ class NativeInterfaces(nn.Module):
         else:
             self.byte = nn.ModuleDict({k: nn.Linear(DIM, b, bias=False) for k in byte_owners})
             self.h = nn.ModuleDict({k: nn.Linear(DIM, w) for k in h_owners})
+        extra = 0
+        if config.counter:                                  # a learned count-to-byte comparison per window place
+            self.byte['decide'] = nn.Linear(DIM, b, bias=False)
+            self.count = nn.ModuleDict({k: nn.Embedding(17, b) for k in ('decide', 'output')})
+            extra = WINDOW
         D = config.depth
         self.orient = _mlp(WINDOW * b + w + b + 1, w, w + 1, D)
         self.memory = _mlp(3 * b + w, w, 3 + 5 + 3 + 5, D)
@@ -116,11 +122,11 @@ class NativeInterfaces(nn.Module):
                                       'evidence': nn.Linear(2 * w, DIM)})
         self.apra = nn.ModuleDict({'z': nn.Linear(DIM, w, bias=False), 'fuse': nn.Linear(3 * w, DIM),
                                    'gate': nn.Linear(3 * w, 2)})
-        decide = w + w + w + w + STATUSES + 1 + 17 + (S + 1) + 1 + 3 + 1
+        decide = w + w + w + w + STATUSES + 1 + 17 + (S + 1) + 1 + 3 + 1 + extra
         self.decide = nn.ModuleDict({'z': nn.Linear(DIM, w, bias=False), 'net': _mlp(decide, w, OPERATIONS, D)})
         self.revision = nn.ModuleDict({'z': nn.Linear(DIM, w, bias=False), 'd': nn.Linear(DIM, w, bias=False),
                                        'net': _mlp(5 * w + STATUSES, w, DIM, D)})
-        output = w + w + w + w + STATUSES + (S + 1) + 17
+        output = w + w + w + w + STATUSES + (S + 1) + 17 + extra
         self.output = nn.ModuleDict({'z': nn.Linear(DIM, w, bias=False), 'state': _mlp(output, w, w + 1, D),
                                      'kind': nn.Embedding(C, w), 'content': nn.Linear(2 * b, w)})
         pairs = S * (S - 1) // 2
@@ -146,7 +152,7 @@ class NativeInterfaces(nn.Module):
         out: dict = {}
         for name, p in self.named_parameters():
             top, rest = name.split('.', 1)
-            owner = rest.split('.')[0] if top in ('byte', 'h') else top
+            owner = rest.split('.')[0] if top in ('byte', 'h', 'count') else top
             if self.config.shared_projections and top in ('byte', 'h'):
                 owner = 'shared'
             out[owner] = out.get(owner, 0) + p.numel()
@@ -197,19 +203,28 @@ class NativeInterfaces(nn.Module):
         x = torch.cat((attr, self.apra['z'](z), r), -1)
         return self.apra['fuse'](x), torch.sigmoid(self.apra['gate'](x) + x.new_tensor((0.0, 2.0)))
 
-    def next_operation(self, r, h0, attr, z, status, has, reads_hot, slots_hot, seen, revised_hot,
+    def _counted(self, owner, embedding, window, reads_hot) -> tuple:
+        """Similarity of each window byte to a learned code of the number of reads made."""
+        if not self.config.counter:
+            return ()
+        code = reads_hot @ self.count[owner].weight
+        return ((self.bytes_of(owner, embedding, window) * code[:, None]).sum(-1),)
+
+    def next_operation(self, embedding, window, r, h0, attr, z, status, has, reads_hot, slots_hot, seen, revised_hot,
                        recalled) -> torch.Tensor:
         x = torch.cat((r, self.h['decide'](h0), attr, self.decide['z'](z), status, has[:, None], reads_hot,
-                       slots_hot, seen[:, None], revised_hot, recalled[:, None]), -1)
+                       slots_hot, seen[:, None], revised_hot, recalled[:, None],
+                       *self._counted('decide', embedding, window, reads_hot)), -1)
         return self.decide['net'](x)
 
     def revise(self, h0, z, d, attr, r, status) -> torch.Tensor:
         x = torch.cat((self.h['revision'](h0), self.revision['z'](z), self.revision['d'](d), attr, r, status), -1)
         return self.revision['net'](x)
 
-    def point(self, embedding, r, h0, attr, status, slots_hot, reads_hot, z, content, mask) -> torch.Tensor:
+    def point(self, embedding, window, r, h0, attr, status, slots_hot, reads_hot, z, content, mask) -> torch.Tensor:
         """``[n, C + 1]``: copy the first byte of a visible candidate, or (last) use the computed latent."""
-        x = torch.cat((r, self.h['output'](h0), attr, self.output['z'](z), status, slots_hot, reads_hot), -1)
+        x = torch.cat((r, self.h['output'](h0), attr, self.output['z'](z), status, slots_hot, reads_hot,
+                       *self._counted('output', embedding, window, reads_hot)), -1)
         out = self.output['state'](x)
         keys = self._keys(self.output, 'output', embedding, content)
         pointer = torch.einsum('nw,ncw->nc', out[:, :-1], keys) * keys.shape[-1] ** -0.5

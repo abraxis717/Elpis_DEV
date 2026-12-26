@@ -285,7 +285,8 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
         m = len(rows)
         content, cmask = candidates(window[rows], recall[rows], present[rows], record[rows], has[rows],
                                     slots[rows] * (0 if opt.no_slots else 1))
-        decide = nat.next_operation(r[rows], h0[rows], attr[rows], z[rows], status[rows], has[rows].float(),
+        decide = nat.next_operation(emb, window[rows], r[rows], h0[rows], attr[rows], z[rows], status[rows],
+                                    has[rows].float(),
                                     hot(reads[rows], 17), hot(nslot[rows], S + 1), seen[rows].float(),
                                     hot(revised[rows], 3), present[rows].float())
         legal = torch.stack((reads[rows] < opt.max_reads, has[rows] & (nslot[rows] < S),
@@ -415,7 +416,8 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
         if len(at):
             d_rows = rows[at]
             c_content, c_mask = content[at], cmask[at]
-            point = nat.point(emb, r[d_rows], h0[d_rows], attr[d_rows], status[d_rows], hot(nslot[d_rows], S + 1),
+            point = nat.point(emb, window[d_rows], r[d_rows], h0[d_rows], attr[d_rows], status[d_rows],
+                              hot(nslot[d_rows], S + 1),
                               hot(reads[d_rows], 17), z[d_rows], c_content, c_mask)
             computed = nat.relation(emb, r[d_rows], slots[d_rows] * (0 if opt.no_slots else 1), nslot[d_rows],
                                     window[d_rows], attr[d_rows], z[d_rows])
@@ -429,12 +431,13 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
                 valid = torch.cat((match, (must_compute | ~match.any(-1))[:, None]), 1)
                 score = (batch['status'][d_rows] == 0) & (gold_op[at] == FINISH)
                 if losses is not None and score.any():
-                    losses.add('output', set_ce(point[score], valid[score]), must_compute[score].long())
+                    losses.add('output', set_ce(point[score], valid[score]), (~match.any(-1))[score].long())
                 own = score & ~match.any(-1)                # no visible byte holds it: only computation can
                 if opt.collect is not None and 'output' in opt.collect and score.any():
                     opt.collect['output'].append(tuple(v[score].detach() for v in (
-                        r[d_rows], h0[d_rows], attr[d_rows], status[d_rows], hot(nslot[d_rows], S + 1),
-                        hot(reads[d_rows], 17), z[d_rows], c_content, c_mask, valid, must_compute)))
+                        window[d_rows], r[d_rows], h0[d_rows], attr[d_rows], status[d_rows],
+                        hot(nslot[d_rows], S + 1), hot(reads[d_rows], 17), z[d_rows], c_content, c_mask, valid,
+                        ~match.any(-1))))
                 force = score & ((torch.rand(len(at), generator=gen) < opt.teacher) | ('output' in opt.oracle))
                 picked = torch.where(force, valid.float().argmax(-1), picked)
             source[d_rows] = picked

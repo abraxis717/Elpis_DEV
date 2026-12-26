@@ -57,6 +57,9 @@ ARMS = {
     'c_all2': {'plan': 'corrective', 'fixes': train.ROUND2},          # PROTOCOL_AMENDMENT_2
     'c2_depth4': {'plan': 'corrective', 'fixes': train.ROUND2, 'depth': 4},
     'c2_joint': {'plan': 'joint', 'matched': 'c_all2'},
+    'c_all3': {'plan': 'corrective', 'fixes': train.ROUND3, 'config': {'counter': True}},    # PROTOCOL_AMENDMENT_3
+    'c3_depth4': {'plan': 'corrective', 'fixes': train.ROUND3, 'config': {'counter': True}, 'depth': 4},
+    'c3_joint': {'plan': 'joint', 'matched': 'c_all3', 'config': {'counter': True}},
 }
 
 
