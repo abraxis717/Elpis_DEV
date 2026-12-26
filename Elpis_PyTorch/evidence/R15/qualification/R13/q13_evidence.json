@@ -1,0 +1,385 @@
+{
+ "suite": "q13_evidence",
+ "phase": "R13",
+ "result": "PASS",
+ "utc": "2026-12-26T10:32:46+00:00",
+ "seed": null,
+ "checks_total": 50,
+ "checks_passed": 50,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {
+  "studies": {
+   "compatibility": 13,
+   "composition": 15,
+   "credit": 15,
+   "credit_baseline": 3,
+   "economy_selected": 3,
+   "reference": 37,
+   "retrieval": 7,
+   "stimulation": 21,
+   "stimulation_followup": 3
+  }
+ },
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "a505e6d11f10cb81490624b7322dd7555db93b58",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "predeclared gates exist"
+  },
+  {
+   "ok": true,
+   "check": "predeclared gates are committed"
+  },
+  {
+   "ok": true,
+   "check": "study runs are committed"
+  },
+  {
+   "ok": true,
+   "check": "compatibility: every run completed",
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "compatibility: frozen parameters and buffers unchanged in every run",
+   "detail": {
+    "changed": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "compatibility: run from a clean tree",
+   "detail": {
+    "commit": "fe400f29226ce8785319ab581b711cf6bff4cf0e"
+   }
+  },
+  {
+   "ok": true,
+   "check": "compatibility: the gates were committed before the code commit of the study",
+   "detail": {
+    "gates": "25628d9bd3",
+    "study": "fe400f2922"
+   }
+  },
+  {
+   "ok": true,
+   "check": "composition: every run completed",
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "composition: frozen parameters and buffers unchanged in every run",
+   "detail": {
+    "changed": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "composition: run from a clean tree",
+   "detail": {
+    "commit": "0edbc9a73093ac6bac2ce20dfc717be8997f9481"
+   }
+  },
+  {
+   "ok": true,
+   "check": "composition: the gates were committed before the code commit of the study",
+   "detail": {
+    "gates": "25628d9bd3",
+    "study": "0edbc9a730"
+   }
+  },
+  {
+   "ok": true,
+   "check": "credit: every run completed",
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "credit: frozen parameters and buffers unchanged in every run",
+   "detail": {
+    "changed": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "credit: run from a clean tree",
+   "detail": {
+    "commit": "fe400f29226ce8785319ab581b711cf6bff4cf0e"
+   }
+  },
+  {
+   "ok": true,
+   "check": "credit: the gates were committed before the code commit of the study",
+   "detail": {
+    "gates": "25628d9bd3",
+    "study": "fe400f2922"
+   }
+  },
+  {
+   "ok": true,
+   "check": "credit_baseline: every run completed",
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "credit_baseline: frozen parameters and buffers unchanged in every run",
+   "detail": {
+    "changed": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "credit_baseline: run from a clean tree",
+   "detail": {
+    "commit": "fe400f29226ce8785319ab581b711cf6bff4cf0e"
+   }
+  },
+  {
+   "ok": true,
+   "check": "credit_baseline: the gates were committed before the code commit of the study",
+   "detail": {
+    "gates": "25628d9bd3",
+    "study": "fe400f2922"
+   }
+  },
+  {
+   "ok": true,
+   "check": "economy_selected: every run completed",
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "economy_selected: frozen parameters and buffers unchanged in every run",
+   "detail": {
+    "changed": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "economy_selected: run from a clean tree",
+   "detail": {
+    "commit": "fe400f29226ce8785319ab581b711cf6bff4cf0e"
+   }
+  },
+  {
+   "ok": true,
+   "check": "economy_selected: the gates were committed before the code commit of the study",
+   "detail": {
+    "gates": "25628d9bd3",
+    "study": "fe400f2922"
+   }
+  },
+  {
+   "ok": true,
+   "check": "reference: every run completed",
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "reference: frozen parameters and buffers unchanged in every run",
+   "detail": {
+    "changed": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "reference: run from a clean tree",
+   "detail": {
+    "commit": "fe770884442f8413d845a5699c556172ac77f73f"
+   }
+  },
+  {
+   "ok": true,
+   "check": "retrieval: every run completed",
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "retrieval: frozen parameters and buffers unchanged in every run",
+   "detail": {
+    "changed": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "retrieval: run from a clean tree",
+   "detail": {
+    "commit": "fe400f29226ce8785319ab581b711cf6bff4cf0e"
+   }
+  },
+  {
+   "ok": true,
+   "check": "retrieval: the gates were committed before the code commit of the study",
+   "detail": {
+    "gates": "25628d9bd3",
+    "study": "fe400f2922"
+   }
+  },
+  {
+   "ok": true,
+   "check": "stimulation: every run completed",
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "stimulation: frozen parameters and buffers unchanged in every run",
+   "detail": {
+    "changed": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "stimulation: run from a clean tree",
+   "detail": {
+    "commit": "fe400f29226ce8785319ab581b711cf6bff4cf0e"
+   }
+  },
+  {
+   "ok": true,
+   "check": "stimulation: the gates were committed before the code commit of the study",
+   "detail": {
+    "gates": "25628d9bd3",
+    "study": "fe400f2922"
+   }
+  },
+  {
+   "ok": true,
+   "check": "stimulation_followup: every run completed",
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "stimulation_followup: frozen parameters and buffers unchanged in every run",
+   "detail": {
+    "changed": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "stimulation_followup: run from a clean tree",
+   "detail": {
+    "commit": "143095c90c3135f86e534b409c4a27cd2cc28b0e"
+   }
+  },
+  {
+   "ok": true,
+   "check": "stimulation_followup: the gates were committed before the code commit of the study",
+   "detail": {
+    "gates": "25628d9bd3",
+    "study": "143095c90c"
+   }
+  },
+  {
+   "ok": true,
+   "check": "diagnostics: measured from a clean tree",
+   "detail": {
+    "commit": "fe400f29226ce8785319ab581b711cf6bff4cf0e"
+   }
+  },
+  {
+   "ok": true,
+   "check": "holdouts: measured from a clean tree",
+   "detail": {
+    "commit": "b57ab3bbc903bc9b5c8e04b7c192f27529cffdc0"
+   }
+  },
+  {
+   "ok": true,
+   "check": "holdouts: every reloaded run reproduced its stored result, frozen unchanged"
+  },
+  {
+   "ok": true,
+   "check": "intervention_baselines: measured from a clean tree",
+   "detail": {
+    "commit": "89da03abdbd204ba62f55ba432c7dd523f15ac3f"
+   }
+  },
+  {
+   "ok": true,
+   "check": "intervention_baselines: every reloaded run reproduced its stored results, frozen unchanged",
+   "detail": {
+    "failed": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "no_evidence: measured from a clean tree",
+   "detail": {
+    "commit": "638b2ea8c4ffcdecf5b8e30cd9f98d8329d8fbe1"
+   }
+  },
+  {
+   "ok": true,
+   "check": "no_evidence: every run completed, frozen unchanged, stored results reproduced",
+   "detail": {
+    "bad": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "novel_keys: measured from a clean tree",
+   "detail": {
+    "commit": "d68bbbd2172625835084c2b2087914ed0f6131c4"
+   }
+  },
+  {
+   "ok": true,
+   "check": "novel_keys: frozen parameters and buffers unchanged in every run"
+  },
+  {
+   "ok": true,
+   "check": "profile: measured from a clean tree",
+   "detail": {
+    "commit": "26587a34a527faf39453fe0e7264fe22d711ab4a"
+   }
+  },
+  {
+   "ok": true,
+   "check": "swarm: measured from a clean tree",
+   "detail": {
+    "commit": "26587a34a527faf39453fe0e7264fe22d711ab4a"
+   }
+  },
+  {
+   "ok": true,
+   "check": "no weights among the evidence",
+   "detail": {
+    "found": []
+   }
+  }
+ ]
+}

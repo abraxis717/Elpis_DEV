@@ -1,0 +1,176 @@
+{
+ "suite": "q12_topology",
+ "phase": "R12",
+ "result": "PASS",
+ "utc": "2026-12-26T10:32:32+00:00",
+ "seed": 40001,
+ "checks_total": 23,
+ "checks_passed": 23,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {},
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "a505e6d11f10cb81490624b7322dd7555db93b58",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "direct action: implicit guidance from orientation to action needs no retrieval"
+  },
+  {
+   "ok": true,
+   "check": "retrieval without action: a resident read issues no ticket and commits nothing"
+  },
+  {
+   "ok": true,
+   "check": "deliberate: retrieve, refine and publish without a next-byte request",
+   "detail": {
+    "report": {
+     "hops": 1,
+     "pages": [
+      8
+     ],
+     "published": 2
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "internal deliberation evolves published state only; the ERSA state advances by bytes alone"
+  },
+  {
+   "ok": true,
+   "check": "repeated deliberation on an unchanged orientation and context is idempotent (bounded)"
+  },
+  {
+   "ok": true,
+   "check": "independent observation publication: each admitted byte publishes, no action is prepared"
+  },
+  {
+   "ok": true,
+   "check": "deliberation and observation leave resident context bytes unchanged"
+  },
+  {
+   "ok": true,
+   "check": "hypothesis revision: a second retrieval and refinement revise the hypothesis before commitment"
+  },
+  {
+   "ok": true,
+   "check": "true dependency joins: orientation, then each retrieval-bound refinement, then integration",
+   "detail": {
+    "kinds": [
+     "orient",
+     "hop",
+     "hop",
+     "act",
+     "orient",
+     "hop",
+     "hop",
+     "act",
+     "orient",
+     "hop",
+     "hop",
+     "act"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "relational reasoning re-encodes no resident page (no hidden full-context admission)"
+  },
+  {
+   "ok": true,
+   "check": "a committed ticket is single-use"
+  },
+  {
+   "ok": true,
+   "check": "a discarded ticket cannot commit"
+  },
+  {
+   "ok": true,
+   "check": "an evidence-bound ticket is stale after a resident append"
+  },
+  {
+   "ok": true,
+   "check": "published results are invalidated when the context they were built from changes",
+   "detail": {
+    "invalidations": 1
+   }
+  },
+  {
+   "ok": true,
+   "check": "a current, well-formed proposal is accepted"
+  },
+  {
+   "ok": true,
+   "check": "stale position is rejected",
+   "detail": {
+    "reason": "stale position"
+   }
+  },
+  {
+   "ok": true,
+   "check": "stale context is rejected",
+   "detail": {
+    "reason": "stale context revision"
+   }
+  },
+  {
+   "ok": true,
+   "check": "stale address epoch is rejected",
+   "detail": {
+    "reason": "stale address epoch"
+   }
+  },
+  {
+   "ok": true,
+   "check": "stale weights is rejected",
+   "detail": {
+    "reason": "stale weight generation"
+   }
+  },
+  {
+   "ok": true,
+   "check": "the dependency executor joins the refined decision on the resident read",
+   "detail": {
+    "jobs": [
+     "orientation",
+     "resident",
+     "decide"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "a direct action completes while other drones are mid-reasoning (no phase barrier)",
+   "detail": {
+    "quick": 1,
+    "slow": 4
+   }
+  },
+  {
+   "ok": true,
+   "check": "a relational action never waits for a forecast in progress",
+   "detail": {
+    "seconds": 0.0086
+   }
+  },
+  {
+   "ok": true,
+   "check": "a publication conditions the state only at the next boundary"
+  }
+ ]
+}

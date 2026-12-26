@@ -1,0 +1,173 @@
+{
+ "schema": "elpis-faculty-interface-matrix/1",
+ "faculties": {
+  "orient": "ERSA recurrent orientation (frozen recurrence)",
+  "observe": "HARP resident retrieval (frozen page keys, query projection and byte codes)",
+  "decide": "APRA anchored refinement (frozen operator, capped displacement)",
+  "act": "Decode readout (frozen, tied)",
+  "geometry": "Sophontic protected conditioning (frozen operator)",
+  "temporal": "TEMP publication (nonblocking, read only)",
+  "state": "the drone's published intermediate results"
+ },
+ "substrates": {
+  "orient": {
+   "interfaces": {
+    "h": 128
+   },
+   "heads": {
+    "orient.route": 1,
+    "orient.route.value": 3,
+    "orient.query": 128,
+    "orient.guide": 64,
+    "orient.publish": 64,
+    "orient.publish.gate": 1
+   },
+   "relationships": [
+    "orient.guide",
+    "orient.publish",
+    "orient.query",
+    "orient.route"
+   ],
+   "destinations": [
+    "act",
+    "observe",
+    "state"
+   ],
+   "preserved_mathematics": "ERSA recurrence, tied embedding and reserved state columns unchanged; stimulation only adds to the next input embedding",
+   "differentiability": {
+    "orient.guide": "continuous",
+    "orient.publish": "relaxed",
+    "orient.query": "relaxed",
+    "orient.route": "relaxed"
+   }
+  },
+  "observe": {
+   "interfaces": {
+    "code": 128,
+    "h": 128
+   },
+   "heads": {
+    "observe.evidence": 128,
+    "observe.publish": 64,
+    "observe.publish.gate": 1,
+    "observe.stimulate": 128
+   },
+   "relationships": [
+    "observe.evidence",
+    "observe.publish",
+    "observe.stimulate"
+   ],
+   "destinations": [
+    "decide",
+    "orient",
+    "state"
+   ],
+   "preserved_mathematics": "page encoder, query projection, byte-code projection, exact cue filter, address validity and resident ownership unchanged; the substrate only constructs the query vector",
+   "differentiability": {
+    "observe.evidence": "continuous",
+    "observe.publish": "relaxed",
+    "observe.stimulate": "continuous"
+   }
+  },
+  "decide": {
+   "interfaces": {
+    "d": 128,
+    "z": 128,
+    "h": 128
+   },
+   "heads": {
+    "decide.correct": 64,
+    "decide.continue": 1,
+    "decide.query": 128
+   },
+   "relationships": [
+    "decide.continue",
+    "decide.correct",
+    "decide.query"
+   ],
+   "destinations": [
+    "act",
+    "decide",
+    "observe"
+   ],
+   "preserved_mathematics": "APRA anchored refinement, gain and displacement cap unchanged; termination bounded by max_hops",
+   "differentiability": {
+    "decide.continue": "relaxed",
+    "decide.correct": "continuous",
+    "decide.query": "relaxed"
+   }
+  },
+  "act": {
+   "interfaces": {
+    "z": 128,
+    "guide": 64,
+    "correct": 64,
+    "geometry": 64,
+    "temporal": 64,
+    "recall": 64
+   },
+   "heads": {
+    "act.integrate": 128
+   },
+   "relationships": [],
+   "destinations": [],
+   "preserved_mathematics": "tied Decode readout unchanged; commitment exactly once through the session ticket",
+   "differentiability": {}
+  },
+  "geometry": {
+   "interfaces": {
+    "a": 128
+   },
+   "heads": {
+    "geometry.condition": 64
+   },
+   "relationships": [
+    "geometry.condition"
+   ],
+   "destinations": [
+    "act"
+   ],
+   "preserved_mathematics": "protected columns, invariants and the learned code of the conditioner unchanged; read only",
+   "differentiability": {
+    "geometry.condition": "continuous"
+   }
+  },
+  "temporal": {
+   "interfaces": {
+    "s": 2
+   },
+   "heads": {
+    "temporal.condition": 64
+   },
+   "relationships": [
+    "temporal.condition"
+   ],
+   "destinations": [
+    "act"
+   ],
+   "preserved_mathematics": "TEMP policy and publication unchanged; never waited for; no parameter mutation",
+   "differentiability": {
+    "temporal.condition": "continuous"
+   }
+  },
+  "state": {
+   "interfaces": {
+    "r": 64
+   },
+   "heads": {
+    "state.recall": 64
+   },
+   "relationships": [
+    "state.recall"
+   ],
+   "destinations": [
+    "act"
+   ],
+   "preserved_mathematics": "a per-drone register, revision tagged; not a parameter",
+   "differentiability": {
+    "state.recall": "continuous"
+   }
+  }
+ },
+ "note": "shared tensor width does not imply shared meaning: every input has its own RMS-normalized projection, and every message is produced for one declared relationship"
+}

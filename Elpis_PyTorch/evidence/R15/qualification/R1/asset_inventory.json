@@ -1,0 +1,195 @@
+{
+ "assets": [
+  {
+   "key": "ooda.checkpoints_manifest",
+   "relpath": "Elpis_PyTorch/OODA/CHECKPOINTS.json",
+   "sha256": "a330c91ce9493acdbc3fd64520979cb86e00593c61d8ac1789a9251862924696",
+   "required_for": [
+    "checkpoint_reproduction"
+   ],
+   "description": "OODA checkpoint manifest (present only in the UCB mirror)",
+   "state": "PRESENT",
+   "path": "Elpis_PyTorch/UCB/dependencies/Elpis_PyTorch/OODA/CHECKPOINTS.json"
+  },
+  {
+   "key": "ooda.r4a_unified",
+   "relpath": "Elpis_PyTorch/OODA/checkpoints/r4a_unified.pt",
+   "sha256": "6f59e37af82657f8d59410b38f1558a8120fea251fd14c8c2078771b57508482",
+   "required_for": [
+    "checkpoint_reproduction",
+    "full_qualification"
+   ],
+   "description": "R4A OODA core weights",
+   "state": "MISSING"
+  },
+  {
+   "key": "ooda.r4c_one_only",
+   "relpath": "Elpis_PyTorch/OODA/checkpoints/r4c_one_only.pt",
+   "sha256": "0191d15b069916e536957c067803a397430040e76614e8cf5944419d62429ce6",
+   "required_for": [
+    "checkpoint_reproduction"
+   ],
+   "description": "R4C one-hop OODA core weights",
+   "state": "MISSING"
+  },
+  {
+   "key": "harp.prefix8",
+   "relpath": "Elpis_Experiments/ELPIS_AAC_DEV/research/HARP_R8B_QUERY_ALIGNED_HIERARCHY_20261216T141704Z.ha6p0ca3/prefix8.pt",
+   "sha256": "534a91836b1bf2afd2106947f0fa689e2df6a8e873ecde01894ef02b3d020457",
+   "required_for": [
+    "checkpoint_reproduction",
+    "full_qualification"
+   ],
+   "description": "HARP prefix8 weights",
+   "state": "MISSING"
+  },
+  {
+   "key": "corpus.scifact",
+   "relpath": "Elpis_PyTorch/DEV/asymmetric/GROUND3/datasets/scifact.zip",
+   "sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+   "required_for": [
+    "full_qualification"
+   ],
+   "description": "SciFact corpus used by W5C4D4 accounting",
+   "state": "MISSING"
+  },
+  {
+   "key": "chronos.model",
+   "relpath": "models/Chronos3/chronos-3-tiny/model.safetensors",
+   "sha256": "cb2bcc4c3fdd82bf1a76c19f1265c2eea42eb0639f010239e5f35bd9417ed582",
+   "required_for": [
+    "numerical_parity",
+    "full_qualification"
+   ],
+   "description": "Chronos3-tiny forecaster weights",
+   "state": "MISSING"
+  },
+  {
+   "key": "chronos.config",
+   "relpath": "models/Chronos3/chronos-3-tiny/config.json",
+   "sha256": "987951c221b210544209b1a5bf35dd7406f5eb5923d92a796c1667fcd9e383d5",
+   "required_for": [
+    "numerical_parity",
+    "full_qualification"
+   ],
+   "description": "Chronos3-tiny configuration",
+   "state": "MISSING"
+  },
+  {
+   "key": "chronos.native_payload",
+   "relpath": "models/Chronos3/research/TEMP_R2A_20261212T144126Z.3XyDvz/PAYLOAD_SHA256SUMS",
+   "sha256": "c4e1ee69265044580455e5dd2dbafb7b5d57f64935b2cef6d9441b3f9a45b20c",
+   "required_for": [
+    "numerical_parity",
+    "full_qualification"
+   ],
+   "description": "Chronos native model source payload manifest",
+   "state": "MISSING"
+  },
+  {
+   "key": "temp.binding_fixture",
+   "relpath": "Elpis_Experiments/TBCC/research/TBCC_R10B_20261214T135923Z.cqYPSR/binding_fixture.so",
+   "sha256": "233916289437068234125d0edb0952bcaf67a78b655fc9ac976aecd5d93641fe",
+   "required_for": [
+    "full_qualification"
+   ],
+   "description": "historical native TEMP binary (policy rebuildable from pinned source)",
+   "state": "MISSING"
+  },
+  {
+   "key": "sophontic.semantic_train",
+   "relpath": "models/Sophontic_AI/DEV/SOPHONTIC_P2C3E_20261214T141257Z.czqnu3c3/semantic_train.py",
+   "sha256": "ae282f3a9646747ba3a30b0fc7c2287b4c38419ce6a90b8166acccadc5605551",
+   "required_for": [
+    "numerical_parity",
+    "full_qualification"
+   ],
+   "description": "original Sophontic operator authority",
+   "state": "MISSING"
+  }
+ ],
+ "blocked_by_category": {
+  "package_import": [],
+  "fresh_init": [],
+  "structural_execution": [],
+  "numerical_parity": [
+   "chronos.config",
+   "chronos.model",
+   "chronos.native_payload",
+   "sophontic.semantic_train"
+  ],
+  "checkpoint_reproduction": [
+   "harp.prefix8",
+   "ooda.r4a_unified",
+   "ooda.r4c_one_only"
+  ],
+  "training": [],
+  "full_qualification": [
+   "chronos.config",
+   "chronos.model",
+   "chronos.native_payload",
+   "corpus.scifact",
+   "harp.prefix8",
+   "ooda.r4a_unified",
+   "sophontic.semantic_train",
+   "temp.binding_fixture"
+  ]
+ },
+ "portable_manifest_by_component": {
+  "HARP prefix weights": {
+   "listed": 1,
+   "present": 0,
+   "absent": 1
+  },
+  "TBCC/TEMP/CHX native authority": {
+   "listed": 132,
+   "present": 95,
+   "absent": 37
+  },
+  "W5C4D4 accounting experiments": {
+   "listed": 1,
+   "present": 0,
+   "absent": 1
+  },
+  "OODA core weights provenance": {
+   "listed": 1,
+   "present": 1,
+   "absent": 0
+  },
+  "OODA/HARP/ERSA/APRA/Decode (ooda_dev consolidated candidate)": {
+   "listed": 13,
+   "present": 13,
+   "absent": 0
+  },
+  "OODA core weights": {
+   "listed": 1,
+   "present": 0,
+   "absent": 1
+  },
+  "OODA (elpis_ooda native reference)": {
+   "listed": 4,
+   "present": 4,
+   "absent": 0
+  },
+  "Tower (elpis_tower)": {
+   "listed": 49,
+   "present": 49,
+   "absent": 0
+  },
+  "Chronos integration provenance": {
+   "listed": 4,
+   "present": 0,
+   "absent": 4
+  },
+  "Chronos integration": {
+   "listed": 21,
+   "present": 0,
+   "absent": 21
+  },
+  "Sophontic geometry authority": {
+   "listed": 24,
+   "present": 0,
+   "absent": 24
+  }
+ }
+}

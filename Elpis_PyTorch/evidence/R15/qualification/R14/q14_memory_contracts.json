@@ -1,0 +1,557 @@
+{
+ "suite": "q14_memory_contracts",
+ "phase": "R14",
+ "result": "PASS",
+ "utc": "2026-12-26T10:36:48+00:00",
+ "seed": 40001,
+ "checks_total": 63,
+ "checks_passed": 63,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {
+  "dense_operator_error": {
+   "overwrite": 1.0808644912430054e-07,
+   "erase": 9.660233857289313e-08,
+   "accumulate": 8.846544119478494e-08,
+   "retain": 0.0
+  },
+  "parameters_partition": {
+   "memory": 14865,
+   "relational": 265050
+  },
+  "parameters_augment": {
+   "memory": 14865,
+   "relational": 265050
+  },
+  "parameters_override": {
+   "memory": 15125,
+   "relational": 265310
+  },
+  "oracle_exact_reads": {
+   "assoc1": [
+    16,
+    16
+   ],
+   "assoc4": [
+    87,
+    87
+   ],
+   "assoc16": [
+    367,
+    367
+   ],
+   "overwrite": [
+    74,
+    74
+   ],
+   "erase": [
+    73,
+    73
+   ],
+   "register": [
+    96,
+    96
+   ],
+   "retain64": [
+    16,
+    16
+   ],
+   "retain512": [
+    16,
+    16
+   ],
+   "register_lookup": [
+    96,
+    96
+   ],
+   "delayed": [
+    64,
+    64
+   ],
+   "memory_mixed": [
+    98,
+    98
+   ],
+   "assoc_unseen": [
+    85,
+    85
+   ]
+  },
+  "swarm_operations_partition": {
+   "erase": 43,
+   "read": 74,
+   "overwrite": 62,
+   "value_retrievals": 22
+  },
+  "swarm_operations_augment": {
+   "erase": 40,
+   "read": 65,
+   "overwrite": 59,
+   "value_retrievals": 20
+  }
+ },
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "a505e6d11f10cb81490624b7322dd7555db93b58",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "overwrite, erase, accumulate and retention equal an independently written element-wise oracle (dense keys, random state, float32 rounding)",
+   "detail": {
+    "errors": {
+     "overwrite": 1.0808644912430054e-07,
+     "erase": 9.660233857289313e-08,
+     "accumulate": 8.846544119478494e-08,
+     "retain": 0.0
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "a read returns S q and hands back the very same state tensor (no mutation)"
+  },
+  {
+   "ok": true,
+   "check": "a no-op preserves the state exactly"
+  },
+  {
+   "ok": true,
+   "check": "200 random exact-address operations equal the ERSA exact cells bit for bit (overwrite, erase, accumulate, retention 1, 1/2 and 0)",
+   "detail": {
+    "first": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "the head mask controls which heads change"
+  },
+  {
+   "ok": true,
+   "check": "partition: protected (and byte-driven) columns are bit-identical after an operation"
+  },
+  {
+   "ok": true,
+   "check": "augment: protected (and byte-driven) columns are bit-identical after an operation"
+  },
+  {
+   "ok": true,
+   "check": "a well-formed operation validates"
+  },
+  {
+   "ok": true,
+   "check": "all 16 malformed, stale or unbounded operations are refused",
+   "detail": {
+    "accepted": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "a duplicate sequence number is refused"
+  },
+  {
+   "ok": true,
+   "check": "an exhausted budget is refused"
+  },
+  {
+   "ok": true,
+   "check": "dense keys must be normalized"
+  },
+  {
+   "ok": true,
+   "check": "a transition that would leave the state non-finite raises and changes nothing"
+  },
+  {
+   "ok": true,
+   "check": "gradients reach key, value and coefficient through the dense operation",
+   "detail": {
+    "grads": [
+     640034.125,
+     57535.54296875,
+     582371.625
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "closed straight-through write gates receive a gradient through the recurrence"
+  },
+  {
+   "ok": true,
+   "check": "exact mode: the batched recurrence equals each row alone bit for bit (reads and final state)"
+  },
+  {
+   "ok": true,
+   "check": "the chunked training form equals the serial reference to rounding",
+   "detail": {
+    "max_difference": 2.384185791015625e-07
+   }
+  },
+  {
+   "ok": true,
+   "check": "serving exact-address keys equal the differentiable key table bit for bit",
+   "detail": {
+    "windows": 600,
+    "mismatched": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "a configuration without memory serializes as R13 did"
+  },
+  {
+   "ok": true,
+   "check": "partition: the configuration round-trips"
+  },
+  {
+   "ok": true,
+   "check": "partition: every R12/R13 parameter is initialized identically",
+   "detail": {
+    "moved": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "partition: an untrained controller performs no operation"
+  },
+  {
+   "ok": true,
+   "check": "partition: with closed gates the explicit columns stay zero"
+  },
+  {
+   "ok": true,
+   "check": "augment: the configuration round-trips"
+  },
+  {
+   "ok": true,
+   "check": "augment: every R12/R13 parameter is initialized identically",
+   "detail": {
+    "moved": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "augment: an untrained controller performs no operation"
+  },
+  {
+   "ok": true,
+   "check": "augment: untrained, the logits equal the tower without memory to float32 rounding",
+   "detail": {
+    "difference": 9.834766387939453e-07
+   }
+  },
+  {
+   "ok": true,
+   "check": "override: the configuration round-trips"
+  },
+  {
+   "ok": true,
+   "check": "override: every R12/R13 parameter is initialized identically",
+   "detail": {
+    "moved": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "override: an untrained controller performs no operation"
+  },
+  {
+   "ok": true,
+   "check": "override: untrained, the logits equal the tower without memory to float32 rounding",
+   "detail": {
+    "difference": 9.834766387939453e-07
+   }
+  },
+  {
+   "ok": true,
+   "check": "exact-address oracle gates: every read of a stored, overwritten, erased, registered or retrieved value is exact (retention up to 512 bytes, unseen keys)",
+   "detail": {
+    "results": {
+     "assoc1": [
+      16,
+      16
+     ],
+     "assoc4": [
+      87,
+      87
+     ],
+     "assoc16": [
+      367,
+      367
+     ],
+     "overwrite": [
+      74,
+      74
+     ],
+     "erase": [
+      73,
+      73
+     ],
+     "register": [
+      96,
+      96
+     ],
+     "retain64": [
+      16,
+      16
+     ],
+     "retain512": [
+      16,
+      16
+     ],
+     "register_lookup": [
+      96,
+      96
+     ],
+     "delayed": [
+      64,
+      64
+     ],
+     "memory_mixed": [
+      98,
+      98
+     ],
+     "assoc_unseen": [
+      85,
+      85
+     ]
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "partition/exact: serving decides exactly as batched hard execution (logits to rounding)",
+   "detail": {
+    "agree": 32,
+    "positions": 32,
+    "worst": 5.960464477539062e-07
+   }
+  },
+  {
+   "ok": true,
+   "check": "partition/exact: operations were executed through the typed contract, none refused",
+   "detail": {
+    "counters": {
+     "read": 28,
+     "erase": 16,
+     "value_retrievals": 6,
+     "overwrite": 13
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "augment/exact: serving decides exactly as batched hard execution (logits to rounding)",
+   "detail": {
+    "agree": 32,
+    "positions": 32,
+    "worst": 5.364418029785156e-07
+   }
+  },
+  {
+   "ok": true,
+   "check": "augment/exact: operations were executed through the typed contract, none refused",
+   "detail": {
+    "counters": {
+     "value_retrievals": 11,
+     "overwrite": 22,
+     "read": 23,
+     "erase": 11
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "override/exact: serving decides exactly as batched hard execution (logits to rounding)",
+   "detail": {
+    "agree": 32,
+    "positions": 32,
+    "worst": 5.662441253662109e-07
+   }
+  },
+  {
+   "ok": true,
+   "check": "override/exact: operations were executed through the typed contract, none refused",
+   "detail": {
+    "counters": {
+     "value_retrievals": 6,
+     "overwrite": 16,
+     "read": 23,
+     "erase": 12
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "partition/displaced: serving decides exactly as batched hard execution (logits to rounding)",
+   "detail": {
+    "agree": 32,
+    "positions": 32,
+    "worst": 1.433398574590683e-05
+   }
+  },
+  {
+   "ok": true,
+   "check": "partition/displaced: operations were executed through the typed contract, none refused",
+   "detail": {
+    "counters": {
+     "read": 28,
+     "erase": 16,
+     "value_retrievals": 6,
+     "overwrite": 13
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "partition/subspaces: serving decides exactly as batched hard execution (logits to rounding)",
+   "detail": {
+    "agree": 32,
+    "positions": 32,
+    "worst": 6.4373016357421875e-06
+   }
+  },
+  {
+   "ok": true,
+   "check": "partition/subspaces: operations were executed through the typed contract, none refused",
+   "detail": {
+    "counters": {
+     "retain": 40,
+     "read": 28,
+     "erase": 16,
+     "value_retrievals": 6,
+     "overwrite": 13
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "snapshot and restore replay the continuation bit for bit (state and logits)"
+  },
+  {
+   "ok": true,
+   "check": "the replay equals an uninterrupted run"
+  },
+  {
+   "ok": true,
+   "check": "an accepted external write is read back exactly"
+  },
+  {
+   "ok": true,
+   "check": "a repeated or stale external operation is refused",
+   "detail": {
+    "reasons": [
+     "duplicate or out-of-order operation",
+     "stale revision"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "internal operations advance no external position, run no frozen block and leave the convolution history unchanged"
+  },
+  {
+   "ok": true,
+   "check": "a refused operation leaves the state bitwise unchanged"
+  },
+  {
+   "ok": true,
+   "check": "no memory operation while an action is pending"
+  },
+  {
+   "ok": true,
+   "check": "a snapshot from other weights is refused"
+  },
+  {
+   "ok": true,
+   "check": "partition: swarm drones equal their single sessions bit for bit (logits and memory state)"
+  },
+  {
+   "ok": true,
+   "check": "partition: a permutation of the drones leaves every trajectory bit-identical (isolation)"
+  },
+  {
+   "ok": true,
+   "check": "partition: the memory swarm materializes no resident bank",
+   "detail": {
+    "materializations": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "augment: swarm drones equal their single sessions bit for bit (logits and memory state)"
+  },
+  {
+   "ok": true,
+   "check": "augment: a permutation of the drones leaves every trajectory bit-identical (isolation)"
+  },
+  {
+   "ok": true,
+   "check": "augment: the memory swarm materializes no resident bank",
+   "detail": {
+    "materializations": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "zero frozen hash changes under memory training"
+  },
+  {
+   "ok": true,
+   "check": "only relational parameters change",
+   "detail": {
+    "outside": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "no frozen parameter carries a gradient"
+  },
+  {
+   "ok": true,
+   "check": "memory training resumed from a checkpoint equals the uninterrupted run bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "partition: no future bytes, targets, operation annotations or gold pages reach an earlier hard decision",
+   "detail": {
+    "positions": 32,
+    "difference": 0.0
+   }
+  },
+  {
+   "ok": true,
+   "check": "augment: no future bytes, targets, operation annotations or gold pages reach an earlier hard decision",
+   "detail": {
+    "positions": 32,
+    "difference": 0.0
+   }
+  },
+  {
+   "ok": true,
+   "check": "dense: no future bytes, targets, operation annotations or gold pages reach an earlier hard decision",
+   "detail": {
+    "positions": 32,
+    "difference": 0.0
+   }
+  }
+ ]
+}

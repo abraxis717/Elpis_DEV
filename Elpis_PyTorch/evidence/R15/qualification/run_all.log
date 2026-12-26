@@ -1,0 +1,51 @@
+[PASS_WITH_BLOCKED_GATES ] predecessor                  checks=9/9 blocked=6 24.5s
+[PASS                    ] q0_conservation              checks=4/4 blocked=0 1.5s
+[PASS                    ] q1_dependency_closure        checks=31/31 blocked=0 7.7s
+[PASS_WITH_BLOCKED_GATES ] q2_ownership                 checks=47/47 blocked=1 3.1s
+[PASS_WITH_BLOCKED_GATES ] q3_execution                 checks=50/50 blocked=1 20.9s
+[PASS                    ] q4_gradients                 checks=35/35 blocked=0 18.1s
+[PASS_WITH_BLOCKED_GATES ] q5_geometry_temporal         checks=71/71 blocked=1 18.3s
+[FAIL                    ] q6_experts                   checks=38/40 blocked=0 236.7s
+  delay4/seed7       decide         base 3.2329 -> 3.1700 (gain +1.9%), ablated 3.2329
+  delay4/seed7       cross          base 3.2329 -> 3.1700 (gain +1.9%), ablated 3.2329
+  delay4/seed7       geometry       base 3.2329 -> 3.2329 (gain +0.0%), ablated 3.2329
+  delay4/seed7       decode         base 3.2329 -> 3.1700 (gain +1.9%), ablated 3.2329
+  delay4/seed7       all            base 3.2329 -> 3.0903 (gain +4.4%), ablated 3.2329
+  delay4/seed7       orient_hybrid  base 3.2329 -> 3.1695 (gain +2.0%), ablated 3.2329
+[PASS] delay4/seed7: disabling experts restores the frozen base loss exactly
+[FAIL] delay4/seed7: a placement contributes >= 5% held-out improvement  {'best': 'all', 'gain': 0.04410727463313125}
+note: Placements with < 1% held-out gain (negative results, preserved): ['delay4/seed40001:geometry', 'delay4/seed40001:observe', 'delay4/seed7:geometry', 'delay4/seed7:observe', 'smallsum/seed40001:geometry', 'smallsum/seed40001:observe', 'smallsum/seed7:geometry', 'smallsum/seed7:observe']
+note: On these fixtures decide and decode are the same computation (both transform the one-hop APRA latent with identically initialized norms); they differ only when evidence hops run.
+note: observe and geometry receive inputs that carry no target information here (random pages, ramp signal). Their near-zero gains are not evidence about their utility.
+note: The "all" placement shares one bank but runs it once per enabled site, so it is not execution-budget matched with single sites (see expert_rows_on_held).
+note: Post-hoc diagnostic (not a gate): tools/probe_expert_budget.py.
+
+q6_experts: FAIL (38/40 checks, 0 blocked)
+[PASS                    ] q7_training                  checks=43/43 blocked=0 2043.9s
+[PASS                    ] q8_performance               checks=47/47 blocked=0 39.9s
+[PASS_WITH_BLOCKED_GATES ] q10_device                   checks=1/1 blocked=4 2.2s
+[PASS_WITH_BLOCKED_GATES ] q10_swarm                    checks=97/97 blocked=1 310.4s
+[PASS                    ] q11_conservation             checks=6/6 blocked=0 116.2s
+[PASS                    ] q11_context                  checks=28/28 blocked=0 282.8s
+[PASS_WITH_BLOCKED_GATES ] q11_device                   checks=3/3 blocked=7 2.2s
+[PASS                    ] q11_experts                  checks=16/16 blocked=0 4.3s
+[PASS                    ] q11_kernels                  checks=10/10 blocked=0 8.5s
+[PASS                    ] q11_runtime                  checks=14/14 blocked=0 10.7s
+[PASS                    ] q11_scaling                  checks=13/13 blocked=0 65.7s
+[PASS                    ] q12_compact                  checks=9/9 blocked=0 12.5s
+[PASS_WITH_BLOCKED_GATES ] q12_device                   checks=2/2 blocked=7 3.5s
+[PASS                    ] q12_interfaces               checks=39/39 blocked=0 21.7s
+[PASS                    ] q12_routers                  checks=32/32 blocked=0 3.4s
+[PASS                    ] q12_swarm                    checks=14/14 blocked=0 11.2s
+[PASS                    ] q12_topology                 checks=23/23 blocked=0 2.9s
+[PASS                    ] q12_training                 checks=17/17 blocked=0 13.5s
+[PASS                    ] q13_evidence                 checks=50/50 blocked=0 1.9s
+[PASS                    ] q13_evolution                checks=53/53 blocked=0 110.8s
+[PASS                    ] q13_extension                checks=45/45 blocked=0 67.3s
+[PASS_WITH_BLOCKED_GATES ] q14_device                   checks=16/16 blocked=8 7.7s
+[PASS                    ] q14_events                   checks=19/19 blocked=0 35.9s
+[PASS                    ] q14_memory_contracts         checks=63/63 blocked=0 18.8s
+[PASS                    ] q15_control                  checks=26/26 blocked=0 14.4s
+[PASS                    ] q15_diagnosis                checks=13/13 blocked=0 22.5s
+
+checks 984/986 passed; 36 blocked gates; failed suites: ['q6_experts']

@@ -1,0 +1,659 @@
+{
+ "modules": 157,
+ "package_edges": {
+  "elpis_unified": [
+   "elpis_ooda",
+   "elpis_tower",
+   "ooda_dev"
+  ],
+  "elpis_tower": [],
+  "elpis_ooda": [
+   "elpis_tower"
+  ],
+  "ooda_dev": [
+   "elpis_ooda",
+   "elpis_tower"
+  ],
+  "elpis_torch": []
+ },
+ "package_cycles": [],
+ "module_import_time_cycles": [],
+ "third_party": [
+  "numpy",
+  "torch"
+ ],
+ "stdlib": [
+  "bisect",
+  "collections",
+  "contextlib",
+  "contextvars",
+  "copy",
+  "ctypes",
+  "dataclasses",
+  "datetime",
+  "enum",
+  "functools",
+  "gc",
+  "hashlib",
+  "importlib",
+  "itertools",
+  "json",
+  "math",
+  "os",
+  "pathlib",
+  "queue",
+  "random",
+  "re",
+  "resource",
+  "string",
+  "threading",
+  "time",
+  "types",
+  "typing",
+  "warnings",
+  "weakref"
+ ],
+ "module_edges": {
+  "elpis_torch.accounting": [
+   "elpis_torch.cgc",
+   "elpis_torch.config",
+   "elpis_torch.training"
+  ],
+  "elpis_torch.data": [
+   "elpis_torch.tokenizer"
+  ],
+  "elpis_torch.ersa_model": [
+   "elpis_torch.cgc",
+   "elpis_torch.config",
+   "elpis_torch.ersa",
+   "elpis_torch.model",
+   "elpis_torch.scroll"
+  ],
+  "elpis_torch.examples.quickstart": [
+   "elpis_torch.config",
+   "elpis_torch.data",
+   "elpis_torch.model",
+   "elpis_torch.session",
+   "elpis_torch.tokenizer",
+   "elpis_torch.training"
+  ],
+  "elpis_torch.lastblock": [
+   "elpis_torch.cgc"
+  ],
+  "elpis_torch.model": [
+   "elpis_torch.cgc",
+   "elpis_torch.config"
+  ],
+  "elpis_torch.ralph_hermes.adapter": [
+   "elpis_torch.model"
+  ],
+  "elpis_torch.scroll": [
+   "elpis_torch.cgc",
+   "elpis_torch.config",
+   "elpis_torch.model"
+  ],
+  "elpis_torch.scroll_session": [
+   "elpis_torch.lastblock",
+   "elpis_torch.model",
+   "elpis_torch.scroll",
+   "elpis_torch.session"
+  ],
+  "elpis_torch.session": [
+   "elpis_torch.lastblock",
+   "elpis_torch.model"
+  ],
+  "elpis_torch.training": [
+   "elpis_torch.config",
+   "elpis_torch.data",
+   "elpis_torch.model"
+  ],
+  "elpis_unified.assays": [
+   "elpis_unified.training"
+  ],
+  "elpis_unified.carrier": [
+   "ooda_dev.carrier"
+  ],
+  "elpis_unified.checkpoint": [
+   "elpis_unified.config",
+   "elpis_unified.tower"
+  ],
+  "elpis_unified.config": [
+   "elpis_unified.relational.config"
+  ],
+  "elpis_unified.evidence": [
+   "elpis_tower.components.addressing",
+   "elpis_tower.components.apra",
+   "elpis_tower.components.harp",
+   "elpis_tower.components.hqr.core",
+   "elpis_tower.config",
+   "elpis_tower.interfaces.candidates",
+   "elpis_unified.config"
+  ],
+  "elpis_unified.experts": [
+   "elpis_tower.components.experts",
+   "elpis_unified.config"
+  ],
+  "elpis_unified.geometry": [
+   "elpis_unified.config"
+  ],
+  "elpis_unified.lexical": [
+   "elpis_tower.components.ngram",
+   "elpis_tower.components.ple",
+   "elpis_tower.interfaces.model_config",
+   "elpis_unified.config"
+  ],
+  "elpis_unified.recurrent.adapters": [
+   "elpis_unified.config",
+   "elpis_unified.recurrent.config",
+   "elpis_unified.tower"
+  ],
+  "elpis_unified.recurrent.core": [
+   "elpis_unified.recurrent.adapters",
+   "elpis_unified.relational.faculties"
+  ],
+  "elpis_unified.recurrent.data": [
+   "elpis_unified.relational.fixtures",
+   "elpis_unified.relational.fixtures14"
+  ],
+  "elpis_unified.recurrent.evaluate": [
+   "elpis_unified.recurrent.adapters",
+   "elpis_unified.recurrent.core",
+   "elpis_unified.recurrent.data",
+   "elpis_unified.recurrent.train",
+   "elpis_unified.relational.faculties",
+   "elpis_unified.relational.memory",
+   "elpis_unified.relational.memory_control",
+   "elpis_unified.relational.memory_forward"
+  ],
+  "elpis_unified.recurrent.events": [
+   "elpis_unified.recurrent.adapters"
+  ],
+  "elpis_unified.recurrent.executor": [
+   "elpis_unified.recurrent.adapters",
+   "elpis_unified.recurrent.core",
+   "elpis_unified.recurrent.events"
+  ],
+  "elpis_unified.recurrent.kernels": [
+   "elpis_unified.recurrent.core",
+   "elpis_unified.relational.faculties",
+   "elpis_unified.relational.kernels"
+  ],
+  "elpis_unified.recurrent.metrics": [
+   "elpis_unified.recurrent.data"
+  ],
+  "elpis_unified.recurrent.service": [
+   "ooda_dev.carrier"
+  ],
+  "elpis_unified.recurrent.session": [
+   "elpis_ooda.runtime",
+   "elpis_unified.recurrent.core",
+   "elpis_unified.recurrent.events",
+   "elpis_unified.recurrent.executor",
+   "elpis_unified.recurrent.kernels",
+   "elpis_unified.recurrent.service",
+   "elpis_unified.relational.memory_session",
+   "elpis_unified.session"
+  ],
+  "elpis_unified.recurrent.swarm": [
+   "elpis_ooda.runtime",
+   "elpis_unified.recurrent.executor",
+   "elpis_unified.recurrent.kernels",
+   "elpis_unified.recurrent.session",
+   "elpis_unified.relational.memory_swarm"
+  ],
+  "elpis_unified.recurrent.train": [
+   "elpis_unified.recurrent.adapters",
+   "elpis_unified.recurrent.core",
+   "elpis_unified.recurrent.data",
+   "elpis_unified.relational.faculties",
+   "elpis_unified.relational.memory",
+   "elpis_unified.relational.memory_forward",
+   "elpis_unified.relational.training"
+  ],
+  "elpis_unified.relational.accounting": [
+   "elpis_unified.relational.extension",
+   "elpis_unified.relational.substrate"
+  ],
+  "elpis_unified.relational.calibration": [
+   "elpis_unified.relational.faculties"
+  ],
+  "elpis_unified.relational.config": [
+   "elpis_unified.relational.contracts",
+   "elpis_unified.relational.extension",
+   "elpis_unified.relational.memory"
+  ],
+  "elpis_unified.relational.credit": [
+   "elpis_unified.relational.evolution"
+  ],
+  "elpis_unified.relational.evolution": [
+   "elpis_tower.components.ersa.kernel",
+   "elpis_unified.relational.faculties",
+   "elpis_unified.relational.forward",
+   "elpis_unified.relational.operands",
+   "ooda_dev.carrier"
+  ],
+  "elpis_unified.relational.extension": [
+   "elpis_unified.relational.contracts"
+  ],
+  "elpis_unified.relational.faculties": [
+   "elpis_unified.config",
+   "ooda_dev.apra"
+  ],
+  "elpis_unified.relational.fixtures13": [
+   "elpis_unified.relational.fixtures"
+  ],
+  "elpis_unified.relational.fixtures14": [
+   "elpis_unified.relational.fixtures",
+   "elpis_unified.relational.fixtures13",
+   "elpis_unified.relational.memory_control"
+  ],
+  "elpis_unified.relational.forward": [
+   "elpis_unified.relational.faculties"
+  ],
+  "elpis_unified.relational.kernels": [
+   "elpis_unified.relational.faculties",
+   "elpis_unified.relational.memory",
+   "elpis_unified.swarm.exact"
+  ],
+  "elpis_unified.relational.memory": [
+   "elpis_tower.components.ersa.kernel"
+  ],
+  "elpis_unified.relational.memory_control": [
+   "elpis_unified.config",
+   "elpis_unified.relational.memory",
+   "elpis_unified.relational.substrate"
+  ],
+  "elpis_unified.relational.memory_forward": [
+   "elpis_tower.components.ersa.kernel",
+   "elpis_unified.relational.evolution",
+   "elpis_unified.relational.faculties",
+   "elpis_unified.relational.forward",
+   "elpis_unified.relational.memory",
+   "elpis_unified.relational.memory_control"
+  ],
+  "elpis_unified.relational.memory_session": [
+   "elpis_ooda.runtime",
+   "elpis_unified.checkpoint",
+   "elpis_unified.relational.memory",
+   "elpis_unified.relational.memory_forward",
+   "elpis_unified.relational.session"
+  ],
+  "elpis_unified.relational.memory_swarm": [
+   "elpis_ooda.runtime",
+   "elpis_unified.relational.memory_session",
+   "elpis_unified.relational.swarm"
+  ],
+  "elpis_unified.relational.memory_training": [
+   "elpis_unified.relational.calibration",
+   "elpis_unified.relational.evolution",
+   "elpis_unified.relational.fixtures",
+   "elpis_unified.relational.fixtures14",
+   "elpis_unified.relational.forward",
+   "elpis_unified.relational.memory_control",
+   "elpis_unified.relational.memory_forward",
+   "elpis_unified.relational.training"
+  ],
+  "elpis_unified.relational.operands": [
+   "elpis_unified.relational.extension",
+   "elpis_unified.relational.faculties"
+  ],
+  "elpis_unified.relational.pretrain": [
+   "elpis_unified.assays",
+   "elpis_unified.config",
+   "elpis_unified.relational.faculties",
+   "elpis_unified.relational.fixtures",
+   "elpis_unified.tower",
+   "elpis_unified.training"
+  ],
+  "elpis_unified.relational.session": [
+   "elpis_ooda.runtime",
+   "elpis_unified.relational.contracts",
+   "elpis_unified.relational.evolution",
+   "elpis_unified.relational.faculties",
+   "elpis_unified.relational.kernels",
+   "elpis_unified.relational.operands",
+   "elpis_unified.session"
+  ],
+  "elpis_unified.relational.substrate": [
+   "elpis_unified.config",
+   "elpis_unified.relational.config"
+  ],
+  "elpis_unified.relational.swarm": [
+   "elpis_ooda.runtime",
+   "elpis_unified.relational.kernels",
+   "elpis_unified.relational.session",
+   "elpis_unified.swarm.drone",
+   "elpis_unified.swarm.runtime"
+  ],
+  "elpis_unified.relational.training": [
+   "elpis_unified.checkpoint",
+   "elpis_unified.relational.calibration",
+   "elpis_unified.relational.credit",
+   "elpis_unified.relational.evolution",
+   "elpis_unified.relational.fixtures",
+   "elpis_unified.relational.fixtures13",
+   "elpis_unified.relational.forward"
+  ],
+  "elpis_unified.session": [
+   "elpis_ooda.runtime",
+   "elpis_unified.evidence",
+   "ooda_dev.carrier",
+   "ooda_dev.decode",
+   "ooda_dev.scheduler",
+   "ooda_dev.session"
+  ],
+  "elpis_unified.swarm.context": [
+   "elpis_ooda.runtime",
+   "elpis_tower.components.exact_selection",
+   "elpis_tower.components.harp",
+   "elpis_unified.carrier",
+   "elpis_unified.evidence",
+   "ooda_dev.carrier"
+  ],
+  "elpis_unified.swarm.drone": [
+   "elpis_ooda.runtime",
+   "elpis_tower.config",
+   "elpis_tower.interfaces.candidates",
+   "elpis_unified.evidence",
+   "elpis_unified.session",
+   "ooda_dev.session"
+  ],
+  "elpis_unified.swarm.ops": [
+   "elpis_ooda.runtime",
+   "elpis_tower.components.ersa",
+   "elpis_unified.swarm.exact",
+   "ooda_dev.specialized"
+  ],
+  "elpis_unified.swarm.runtime": [
+   "elpis_ooda.runtime",
+   "elpis_unified.evidence",
+   "elpis_unified.session",
+   "elpis_unified.swarm.context",
+   "elpis_unified.swarm.drone",
+   "elpis_unified.swarm.ops",
+   "elpis_unified.swarm.segmented",
+   "ooda_dev.carrier",
+   "ooda_dev.decode"
+  ],
+  "elpis_unified.swarm.segmented": [
+   "elpis_unified.carrier",
+   "elpis_unified.swarm.context",
+   "ooda_dev.carrier"
+  ],
+  "elpis_unified.swarm.segmented_evidence": [
+   "elpis_tower.components.addressing",
+   "elpis_tower.components.exact_selection",
+   "elpis_tower.components.lexical_base",
+   "elpis_tower.config",
+   "elpis_tower.interfaces.candidates",
+   "elpis_unified.evidence",
+   "elpis_unified.swarm.context",
+   "elpis_unified.swarm.segmented"
+  ],
+  "elpis_unified.swarm.temporal": [
+   "elpis_unified.temporal"
+  ],
+  "elpis_unified.temporal": [
+   "elpis_unified.assets"
+  ],
+  "elpis_unified.tower": [
+   "elpis_ooda.runtime",
+   "elpis_unified.carrier",
+   "elpis_unified.config",
+   "elpis_unified.evidence",
+   "elpis_unified.experts",
+   "elpis_unified.geometry",
+   "elpis_unified.lexical",
+   "ooda_dev.apra",
+   "ooda_dev.harp",
+   "ooda_dev.model"
+  ],
+  "elpis_unified.training": [
+   "elpis_unified.checkpoint",
+   "elpis_unified.config"
+  ],
+  "elpis_tower.architectures.dense": [
+   "elpis_tower.architectures.language",
+   "elpis_tower.config"
+  ],
+  "elpis_tower.architectures.hybrid": [
+   "elpis_tower.architectures.hybrid.tower"
+  ],
+  "elpis_tower.architectures.hybrid.budget": [
+   "elpis_tower.components.addressing",
+   "elpis_tower.components.apra",
+   "elpis_tower.components.embeddings",
+   "elpis_tower.components.ersa",
+   "elpis_tower.config"
+  ],
+  "elpis_tower.architectures.hybrid.tower": [
+   "elpis_tower.architectures.hybrid.budget",
+   "elpis_tower.architectures.language",
+   "elpis_tower.components.addressing",
+   "elpis_tower.components.apra",
+   "elpis_tower.components.embeddings",
+   "elpis_tower.components.ersa",
+   "elpis_tower.components.exact_selection",
+   "elpis_tower.components.harp",
+   "elpis_tower.components.heads",
+   "elpis_tower.components.substrate",
+   "elpis_tower.config"
+  ],
+  "elpis_tower.architectures.language": [
+   "elpis_tower.components.embeddings",
+   "elpis_tower.components.ersa",
+   "elpis_tower.components.heads",
+   "elpis_tower.components.substrate",
+   "elpis_tower.config"
+  ],
+  "elpis_tower.architectures.moe": [
+   "elpis_tower.architectures.language",
+   "elpis_tower.config"
+  ],
+  "elpis_tower.components.addressing": [
+   "elpis_tower.components.exact_selection",
+   "elpis_tower.config",
+   "elpis_tower.interfaces.candidates"
+  ],
+  "elpis_tower.components.apra": [
+   "elpis_tower.components.evidence",
+   "elpis_tower.components.proof_kernel",
+   "elpis_tower.config",
+   "elpis_tower.interfaces.candidates",
+   "elpis_tower.interfaces.model_config"
+  ],
+  "elpis_tower.components.commitment": [
+   "elpis_tower.components.proof_kernel",
+   "elpis_tower.interfaces.role_contract",
+   "elpis_tower.interfaces.snapshot_contract"
+  ],
+  "elpis_tower.components.ersa": [
+   "elpis_tower.components.ersa.block",
+   "elpis_tower.components.ersa.kernel"
+  ],
+  "elpis_tower.components.ersa.block": [
+   "elpis_tower.components.ersa.kernel",
+   "elpis_tower.components.substrate"
+  ],
+  "elpis_tower.components.evidence": [
+   "elpis_tower.interfaces.model_config"
+  ],
+  "elpis_tower.components.exact_selection": [
+   "elpis_tower.interfaces.candidates"
+  ],
+  "elpis_tower.components.experts": [
+   "elpis_tower.components.experts.packed"
+  ],
+  "elpis_tower.components.experts.packed": [
+   "elpis_tower.config"
+  ],
+  "elpis_tower.components.harp": [
+   "elpis_tower.components.lexical_base",
+   "elpis_tower.config"
+  ],
+  "elpis_tower.components.hqr.core": [
+   "elpis_tower.components.hqr.core.attention",
+   "elpis_tower.components.hqr.core.rollout",
+   "elpis_tower.components.hqr.core.transition"
+  ],
+  "elpis_tower.components.hqr.core.transition": [
+   "elpis_tower.components.hqr.core.attention"
+  ],
+  "elpis_tower.components.lexical_base": [
+   "elpis_tower.config"
+  ],
+  "elpis_tower.components.memory": [
+   "elpis_tower.components.memory.history"
+  ],
+  "elpis_tower.components.ngram": [
+   "elpis_tower.interfaces.model_config"
+  ],
+  "elpis_tower.components.ple": [
+   "elpis_tower.components.ngram",
+   "elpis_tower.components.substrate.norm",
+   "elpis_tower.interfaces.model_config"
+  ],
+  "elpis_tower.components.reuse": [
+   "elpis_tower.interfaces.snapshot_contract"
+  ],
+  "elpis_tower.components.substrate": [
+   "elpis_tower.components.experts",
+   "elpis_tower.components.substrate.dense"
+  ],
+  "elpis_tower.components.substrate.dense": [
+   "elpis_tower.config"
+  ],
+  "elpis_tower.interfaces.snapshot_contract": [
+   "elpis_tower.components.proof_kernel"
+  ],
+  "elpis_tower.runtime.session": [
+   "elpis_tower.components.addressing",
+   "elpis_tower.components.apra",
+   "elpis_tower.components.commitment",
+   "elpis_tower.components.exact_selection",
+   "elpis_tower.components.harp",
+   "elpis_tower.components.memory.history",
+   "elpis_tower.components.reuse",
+   "elpis_tower.config",
+   "elpis_tower.runtime.revision"
+  ],
+  "elpis_tower.training.objectives": [
+   "elpis_tower.components.addressing",
+   "elpis_tower.components.exact_selection",
+   "elpis_tower.components.harp",
+   "elpis_tower.components.reuse",
+   "elpis_tower.config"
+  ],
+  "elpis_ooda": [
+   "elpis_ooda.checkpoint",
+   "elpis_ooda.runtime"
+  ],
+  "elpis_ooda.checkpoint": [
+   "elpis_ooda.runtime"
+  ],
+  "elpis_ooda.training": [
+   "elpis_ooda.checkpoint"
+  ],
+  "ooda_dev": [
+   "ooda_dev.apra",
+   "ooda_dev.authority",
+   "ooda_dev.carrier",
+   "ooda_dev.checkpoint",
+   "ooda_dev.decode",
+   "ooda_dev.diagnostics",
+   "ooda_dev.harp",
+   "ooda_dev.inference_plan",
+   "ooda_dev.model",
+   "ooda_dev.scheduler",
+   "ooda_dev.session",
+   "ooda_dev.specialized"
+  ],
+  "ooda_dev.checkpoint": [
+   "elpis_ooda.checkpoint",
+   "ooda_dev.harp"
+  ],
+  "ooda_dev.decode": [
+   "ooda_dev.apra"
+  ],
+  "ooda_dev.inference_plan": [
+   "ooda_dev.specialized"
+  ],
+  "ooda_dev.model": [
+   "ooda_dev.authority",
+   "ooda_dev.carrier",
+   "ooda_dev.inference_plan"
+  ],
+  "ooda_dev.session": [
+   "elpis_ooda.runtime"
+  ],
+  "ooda_dev.specialized": [
+   "elpis_tower.components.ersa.kernel"
+  ]
+ },
+ "lazy_module_edges": {
+  "elpis_unified.checkpoint": [
+   "elpis_ooda.checkpoint",
+   "ooda_dev.checkpoint"
+  ],
+  "elpis_unified.relational.kernels": [
+   "elpis_unified.relational.evolution"
+  ],
+  "elpis_unified.relational.memory_swarm": [
+   "elpis_unified.swarm.runtime"
+  ],
+  "elpis_unified.state": [
+   "elpis_unified.temporal"
+  ],
+  "elpis_unified.swarm.runtime": [
+   "elpis_unified.swarm.ownership",
+   "elpis_unified.tower"
+  ],
+  "elpis_unified.swarm.segmented": [
+   "elpis_unified.swarm.segmented_evidence"
+  ],
+  "elpis_unified.tower": [
+   "elpis_unified.relational.extension",
+   "elpis_unified.relational.memory",
+   "elpis_unified.relational.memory_control",
+   "elpis_unified.relational.substrate"
+  ],
+  "elpis_unified.training": [
+   "elpis_unified.tower"
+  ],
+  "elpis_tower.architectures.hybrid.tower": [
+   "elpis_tower.training.objectives"
+  ],
+  "elpis_tower.components.apra": [
+   "elpis_tower.components.hqr.core"
+  ],
+  "elpis_ooda.runtime": [
+   "elpis_tower.components.ersa",
+   "elpis_tower.components.ersa.kernel",
+   "elpis_tower.components.substrate",
+   "elpis_tower.config"
+  ],
+  "ooda_dev.checkpoint": [
+   "ooda_dev.model"
+  ],
+  "ooda_dev.session": [
+   "ooda_dev.apra"
+  ]
+ },
+ "predecessor_ucb_path_imports": {
+  "backbone.arms": [
+   "backbone.backbone"
+  ],
+  "backbone.backbone": [
+   "backbone.typed_state",
+   "geometry.sophontic_ops",
+   "ooda_dev",
+   "temporal.temp_policy"
+  ],
+  "learning.bounded_training": [
+   "learning.expert_bank"
+  ],
+  "learning.dependence": [
+   "learning.expert_bank"
+  ]
+ }
+}

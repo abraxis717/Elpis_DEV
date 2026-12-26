@@ -1,0 +1,182 @@
+{
+ "suite": "q12_routers",
+ "phase": "R12",
+ "result": "PASS",
+ "utc": "2026-12-26T10:32:18+00:00",
+ "seed": 40001,
+ "checks_total": 32,
+ "checks_passed": 32,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {},
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "a505e6d11f10cb81490624b7322dd7555db93b58",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "dense: every non-relational parameter and buffer equals the R11 reference tower"
+  },
+  {
+   "ok": true,
+   "check": "dense: configuration round-trips"
+  },
+  {
+   "ok": true,
+   "check": "dense: untrained, batched execution equals the direct reference bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "dense: untrained, relational serving equals the reference direct action bit for bit",
+   "detail": {
+    "max_error": 0.0
+   }
+  },
+  {
+   "ok": true,
+   "check": "dense: the direct policy is the R11 reference unchanged"
+  },
+  {
+   "ok": true,
+   "check": "dense: one instance of every substrate parameter"
+  },
+  {
+   "ok": true,
+   "check": "dense_small: every non-relational parameter and buffer equals the R11 reference tower"
+  },
+  {
+   "ok": true,
+   "check": "dense_small: configuration round-trips"
+  },
+  {
+   "ok": true,
+   "check": "dense_small: untrained, batched execution equals the direct reference bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "dense_small: untrained, relational serving equals the reference direct action bit for bit",
+   "detail": {
+    "max_error": 0.0
+   }
+  },
+  {
+   "ok": true,
+   "check": "dense_small: the direct policy is the R11 reference unchanged"
+  },
+  {
+   "ok": true,
+   "check": "dense_small: one instance of every substrate parameter"
+  },
+  {
+   "ok": true,
+   "check": "sparse: every non-relational parameter and buffer equals the R11 reference tower"
+  },
+  {
+   "ok": true,
+   "check": "sparse: configuration round-trips"
+  },
+  {
+   "ok": true,
+   "check": "sparse: untrained, batched execution equals the direct reference bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "sparse: untrained, relational serving equals the reference direct action bit for bit",
+   "detail": {
+    "max_error": 0.0
+   }
+  },
+  {
+   "ok": true,
+   "check": "sparse: the direct policy is the R11 reference unchanged"
+  },
+  {
+   "ok": true,
+   "check": "sparse: one instance of every substrate parameter"
+  },
+  {
+   "ok": true,
+   "check": "hybrid: every non-relational parameter and buffer equals the R11 reference tower"
+  },
+  {
+   "ok": true,
+   "check": "hybrid: configuration round-trips"
+  },
+  {
+   "ok": true,
+   "check": "hybrid: untrained, batched execution equals the direct reference bit for bit"
+  },
+  {
+   "ok": true,
+   "check": "hybrid: untrained, relational serving equals the reference direct action bit for bit",
+   "detail": {
+    "max_error": 0.0
+   }
+  },
+  {
+   "ok": true,
+   "check": "hybrid: the direct policy is the R11 reference unchanged"
+  },
+  {
+   "ok": true,
+   "check": "hybrid: one instance of every substrate parameter"
+  },
+  {
+   "ok": true,
+   "check": "orient: its own router reaches every expert, a disabled expert is never selected"
+  },
+  {
+   "ok": true,
+   "check": "observe: its own router reaches every expert, a disabled expert is never selected"
+  },
+  {
+   "ok": true,
+   "check": "decide: its own router reaches every expert, a disabled expert is never selected"
+  },
+  {
+   "ok": true,
+   "check": "act: its own router reaches every expert, a disabled expert is never selected"
+  },
+  {
+   "ok": true,
+   "check": "expert routing and destination routing are separate parameters, separately identifiable"
+  },
+  {
+   "ok": true,
+   "check": "absent evidence falls back to direct action, counted",
+   "detail": {
+    "counters": {
+     "proposals": 1,
+     "absent_cues": 1
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "more than 64 pages under one cue: retrieval is refused and the action falls back to direct (the cue is configured, not learned)",
+   "detail": {
+    "counters": {
+     "proposals": 1,
+     "absent_cues": 1
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "a relationship outside the configuration never executes, whatever its router says"
+  }
+ ]
+}

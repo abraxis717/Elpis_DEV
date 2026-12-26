@@ -1,0 +1,444 @@
+{
+ "suite": "q14_events",
+ "phase": "R14",
+ "result": "PASS",
+ "utc": "2026-12-26T10:36:29+00:00",
+ "seed": 40001,
+ "checks_total": 19,
+ "checks_passed": 19,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {
+  "internal_event_semantics": {
+   "A_latent_transition": {
+    "external_position": 0,
+    "commits": 0,
+    "internal_sequence": 0,
+    "memory_revision": 0,
+    "orientation_revision": 0,
+    "context_revision": 0,
+    "block_runs": 1,
+    "conv_history_changed": true,
+    "recent_bytes_changed": false,
+    "columns_changed": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ]
+   },
+   "B_write": {
+    "accepted": true,
+    "external_position": 0,
+    "commits": 0,
+    "internal_sequence": 1,
+    "memory_revision": 1,
+    "orientation_revision": 0,
+    "context_revision": 0,
+    "block_runs": 0,
+    "conv_history_changed": false,
+    "recent_bytes_changed": false,
+    "columns_changed": [
+     21
+    ]
+   },
+   "B_read": {
+    "accepted": true,
+    "external_position": 0,
+    "commits": 0,
+    "internal_sequence": 1,
+    "memory_revision": 0,
+    "orientation_revision": 0,
+    "context_revision": 0,
+    "block_runs": 0,
+    "conv_history_changed": false,
+    "recent_bytes_changed": false,
+    "columns_changed": []
+   },
+   "B_retain_half": {
+    "accepted": true,
+    "external_position": 0,
+    "commits": 0,
+    "internal_sequence": 1,
+    "memory_revision": 1,
+    "orientation_revision": 0,
+    "context_revision": 0,
+    "block_runs": 0,
+    "conv_history_changed": false,
+    "recent_bytes_changed": false,
+    "columns_changed": [
+     14,
+     21,
+     26,
+     31
+    ]
+   },
+   "B_erase": {
+    "accepted": true,
+    "external_position": 0,
+    "commits": 0,
+    "internal_sequence": 1,
+    "memory_revision": 1,
+    "orientation_revision": 0,
+    "context_revision": 0,
+    "block_runs": 0,
+    "conv_history_changed": false,
+    "recent_bytes_changed": false,
+    "columns_changed": [
+     21
+    ]
+   },
+   "B_noop": {
+    "accepted": true,
+    "external_position": 0,
+    "commits": 0,
+    "internal_sequence": 1,
+    "memory_revision": 0,
+    "orientation_revision": 0,
+    "context_revision": 0,
+    "block_runs": 0,
+    "conv_history_changed": false,
+    "recent_bytes_changed": false,
+    "columns_changed": []
+   },
+   "C_read_then_revision": {
+    "accepted": true,
+    "external_position": 0,
+    "commits": 0,
+    "internal_sequence": 2,
+    "memory_revision": 1,
+    "orientation_revision": 1,
+    "context_revision": 0,
+    "block_runs": 0,
+    "conv_history_changed": false,
+    "recent_bytes_changed": false,
+    "columns_changed": []
+   },
+   "revision_relative_size": 0.03635307773947716,
+   "internal_write_observe_revise_commit": {
+    "value_preserved": true,
+    "revision_applied": true,
+    "positions_advanced": 2,
+    "commits": 1,
+    "controller_mutations": 0
+   }
+  },
+  "feedback": {
+   "orientation_revisions": 1,
+   "rejected": 3
+  },
+  "long_horizon": {
+   "byte_steps": 4096,
+   "full_context_admissions": 1,
+   "context_encodes_after_admission": 0
+  }
+ },
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "a505e6d11f10cb81490624b7322dd7555db93b58",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "A: a latent transition advances no external position and commits no byte",
+   "detail": {
+    "report": {
+     "external_position": 0,
+     "commits": 0,
+     "internal_sequence": 0,
+     "memory_revision": 0,
+     "orientation_revision": 0,
+     "context_revision": 0,
+     "block_runs": 1,
+     "conv_history_changed": true,
+     "recent_bytes_changed": false,
+     "columns_changed": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "A: a latent transition runs the frozen block once and advances the convolution history",
+   "detail": {
+    "report": {
+     "external_position": 0,
+     "commits": 0,
+     "internal_sequence": 0,
+     "memory_revision": 0,
+     "orientation_revision": 0,
+     "context_revision": 0,
+     "block_runs": 1,
+     "conv_history_changed": true,
+     "recent_bytes_changed": false,
+     "columns_changed": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "B: direct memory operations run no frozen block and change no position, history or recent bytes",
+   "detail": {
+    "table": {
+     "B_write": {
+      "accepted": true,
+      "external_position": 0,
+      "commits": 0,
+      "internal_sequence": 1,
+      "memory_revision": 1,
+      "orientation_revision": 0,
+      "context_revision": 0,
+      "block_runs": 0,
+      "conv_history_changed": false,
+      "recent_bytes_changed": false,
+      "columns_changed": [
+       21
+      ]
+     },
+     "B_retain_half": {
+      "accepted": true,
+      "external_position": 0,
+      "commits": 0,
+      "internal_sequence": 1,
+      "memory_revision": 1,
+      "orientation_revision": 0,
+      "context_revision": 0,
+      "block_runs": 0,
+      "conv_history_changed": false,
+      "recent_bytes_changed": false,
+      "columns_changed": [
+       14,
+       21,
+       26,
+       31
+      ]
+     },
+     "B_erase": {
+      "accepted": true,
+      "external_position": 0,
+      "commits": 0,
+      "internal_sequence": 1,
+      "memory_revision": 1,
+      "orientation_revision": 0,
+      "context_revision": 0,
+      "block_runs": 0,
+      "conv_history_changed": false,
+      "recent_bytes_changed": false,
+      "columns_changed": [
+       21
+      ]
+     }
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "B: direct operations change explicit columns only"
+  },
+  {
+   "ok": true,
+   "check": "B: reads and no-ops change nothing"
+  },
+  {
+   "ok": true,
+   "check": "C: publishing a revised orientation is not byte commitment",
+   "detail": {
+    "report": {
+     "accepted": true,
+     "external_position": 0,
+     "commits": 0,
+     "internal_sequence": 2,
+     "memory_revision": 1,
+     "orientation_revision": 1,
+     "context_revision": 0,
+     "block_runs": 0,
+     "conv_history_changed": false,
+     "recent_bytes_changed": false,
+     "columns_changed": []
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "the revision is bounded (at most 0.125 of the orientation RMS)",
+   "detail": {
+    "moved": 0.03635307773947716
+   }
+  },
+  {
+   "ok": true,
+   "check": "a revision proposal applies exactly once",
+   "detail": {
+    "reason": "duplicate or out-of-order proposal"
+   }
+  },
+  {
+   "ok": true,
+   "check": "a proposal built before a byte boundary is stale after it",
+   "detail": {
+    "reason": "stale revision"
+   }
+  },
+  {
+   "ok": true,
+   "check": "a proposal built before the resident context changed is stale",
+   "detail": {
+    "reason": "stale revision"
+   }
+  },
+  {
+   "ok": true,
+   "check": "an unapplied (cancelled) proposal has no effect"
+  },
+  {
+   "ok": true,
+   "check": "no internal operation while an action is pending"
+  },
+  {
+   "ok": true,
+   "check": "interleaved internal write, observation, revision and commitment keep the written value",
+   "detail": {
+    "table": {
+     "value_preserved": true,
+     "revision_applied": true,
+     "positions_advanced": 2,
+     "commits": 1,
+     "controller_mutations": 0
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "APRA revises the orientation through a validated proposal; recurrent state is untouched"
+  },
+  {
+   "ok": true,
+   "check": "of two contradictory proposals built from the same revision only the first applies",
+   "detail": {
+    "reason": "stale revision"
+   }
+  },
+  {
+   "ok": true,
+   "check": "only the proposing faculties may revise the orientation"
+  },
+  {
+   "ok": true,
+   "check": "a non-finite revision is refused"
+  },
+  {
+   "ok": true,
+   "check": "long horizon: after 4096 byte steps an explicit association reads back exactly, the state is finite and the protected columns are untouched",
+   "detail": {
+    "steps": 4096,
+    "position": 4108
+   }
+  },
+  {
+   "ok": true,
+   "check": "the context is encoded once at initial admission; byte steps and internal operations encode none",
+   "detail": {
+    "encodes": [
+     "publish"
+    ],
+    "full_context_admissions": 1
+   }
+  }
+ ]
+}

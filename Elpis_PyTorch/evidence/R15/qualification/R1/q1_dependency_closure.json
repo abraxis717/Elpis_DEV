@@ -1,0 +1,266 @@
+{
+ "suite": "q1_dependency_closure",
+ "phase": "R1",
+ "result": "PASS",
+ "utc": "2026-12-26T09:38:33+00:00",
+ "seed": null,
+ "checks_total": 31,
+ "checks_passed": 31,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {
+  "modules_imported": 157,
+  "package_edges": {
+   "elpis_unified": [
+    "elpis_ooda",
+    "elpis_tower",
+    "ooda_dev"
+   ],
+   "elpis_tower": [],
+   "elpis_ooda": [
+    "elpis_tower"
+   ],
+   "ooda_dev": [
+    "elpis_ooda",
+    "elpis_tower"
+   ],
+   "elpis_torch": []
+  },
+  "native_oracle": {
+   "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+   "binding_fixture.so": "a7699bd2f8f700b2f278b968473a8e18b927a523a6ec33df69ff1bf5aaa99e2b",
+   "libtemp_scalar.so": "67552c56c660650e51408e5b4a54d874c7633edffdfe0f6b3fac64fbc97ac8b6"
+  },
+  "fresh_init": {
+   "ooda_core": {
+    "parameters": 627852,
+    "digest": "de22358a35c2d4a5"
+   },
+   "harp_observe": {
+    "parameters": 24992,
+    "digest": "51513773526eb341"
+   },
+   "tower_hybrid": {
+    "parameters": 433301,
+    "digest": "1abe8676de251d6a"
+   },
+   "language_tower": {
+    "parameters": 68934,
+    "digest": "5cb1727901a4d8d0"
+   },
+   "elpis_torch_lm": {
+    "parameters": 20640,
+    "digest": "5f0858ee41d5f3b4"
+   }
+  },
+  "assets": {
+   "ooda.checkpoints_manifest": "PRESENT",
+   "ooda.r4a_unified": "MISSING",
+   "ooda.r4c_one_only": "MISSING",
+   "harp.prefix8": "MISSING",
+   "corpus.scifact": "MISSING",
+   "chronos.model": "MISSING",
+   "chronos.config": "MISSING",
+   "chronos.native_payload": "MISSING",
+   "temp.binding_fixture": "MISSING",
+   "sophontic.semantic_train": "MISSING"
+  }
+ },
+ "notes": [
+  "predecessor UCB/tests/W5C4D4_R1.py keeps hardcoded /mnt/primesauce roots by directive"
+ ],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "a505e6d11f10cb81490624b7322dd7555db93b58",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "interpreter is Python 3.11",
+   "detail": {
+    "version": "3.11.18"
+   }
+  },
+  {
+   "ok": true,
+   "check": "torch is the 2.8 series",
+   "detail": {
+    "version": "2.8.0+cu128"
+   }
+  },
+  {
+   "ok": true,
+   "check": "unified distribution installed (0.2.0.dev0)"
+  },
+  {
+   "ok": true,
+   "check": "every packaged module imports in isolation",
+   "detail": {
+    "failed": {}
+   }
+  },
+  {
+   "ok": true,
+   "check": "elpis_unified resolves to exactly one in-tree location",
+   "detail": {
+    "locations": [
+     "/home/user/elpis_worktrees/r15qual/Elpis_PyTorch/src/elpis_unified"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "elpis_tower resolves to exactly one in-tree location",
+   "detail": {
+    "locations": [
+     "/home/user/elpis_worktrees/r15qual/Elpis_PyTorch/Tower/src/elpis_tower"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "elpis_ooda resolves to exactly one in-tree location",
+   "detail": {
+    "locations": [
+     "/home/user/elpis_worktrees/r15qual/Elpis_PyTorch/OODA/src/elpis_ooda"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "ooda_dev resolves to exactly one in-tree location",
+   "detail": {
+    "locations": [
+     "/home/user/elpis_worktrees/r15qual/Elpis_PyTorch/OODA/Hermes/src/ooda_dev"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "elpis_torch resolves to exactly one in-tree location",
+   "detail": {
+    "locations": [
+     "/home/user/elpis_worktrees/r15qual/Elpis_PyTorch/src/elpis_torch"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "no package-level dependency cycle",
+   "detail": {
+    "cycles": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "no import-time module cycle",
+   "detail": {
+    "cycles": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "third-party closure is torch + numpy",
+   "detail": {
+    "third_party": [
+     "numpy",
+     "torch"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "UCB dependency mirror matches sources (66/66)",
+   "detail": {
+    "compared": 66,
+    "differing": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "native TEMP oracle builds reproducibly from pinned sources"
+  },
+  {
+   "ok": true,
+   "check": "ooda_core: fresh init is deterministic for a seed"
+  },
+  {
+   "ok": true,
+   "check": "ooda_core: fresh init depends on the seed"
+  },
+  {
+   "ok": true,
+   "check": "harp_observe: fresh init is deterministic for a seed"
+  },
+  {
+   "ok": true,
+   "check": "harp_observe: fresh init depends on the seed"
+  },
+  {
+   "ok": true,
+   "check": "tower_hybrid: fresh init is deterministic for a seed"
+  },
+  {
+   "ok": true,
+   "check": "tower_hybrid: fresh init depends on the seed"
+  },
+  {
+   "ok": true,
+   "check": "language_tower: fresh init is deterministic for a seed"
+  },
+  {
+   "ok": true,
+   "check": "language_tower: fresh init depends on the seed"
+  },
+  {
+   "ok": true,
+   "check": "elpis_torch_lm: fresh init is deterministic for a seed"
+  },
+  {
+   "ok": true,
+   "check": "elpis_torch_lm: fresh init depends on the seed"
+  },
+  {
+   "ok": true,
+   "check": "no asset is required for import, fresh initialization or training"
+  },
+  {
+   "ok": true,
+   "check": "inventory reports the excluded assets as MISSING"
+  },
+  {
+   "ok": true,
+   "check": "harp.prefix8: resolve raises MissingAsset naming the pin"
+  },
+  {
+   "ok": true,
+   "check": "ooda.r4a_unified: resolve raises MissingAsset naming the pin"
+  },
+  {
+   "ok": true,
+   "check": "a substituted file is rejected by its pin"
+  },
+  {
+   "ok": true,
+   "check": "checkpoint manifest (pinned) and asset registry agree on r4a_unified"
+  },
+  {
+   "ok": true,
+   "check": "canonical package has no workspace-absolute paths",
+   "detail": {
+    "offenders": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,404 @@
+{
+ "schema": "elpis-independent-state-evolution/1",
+ "ersa_transition": {
+  "classification": "existing latent-input transition of the frozen ERSA block (no new operator): the block is applied to a latent payload instead of an embedded byte; the position does not advance",
+  "not_used": "no artificial byte ingestion; no HARP admission",
+  "payload": "the stimulation the policy proposes (observe.stimulate, orient.stimulate), capped against the frozen embedding RMS"
+ },
+ "bounds": {
+  "transitions_per_position": 1,
+  "reflections_per_position": 1,
+  "retrievals_per_pass": 2
+ },
+ "learned_policy": "the transition; reflection rounds are mechanical only (not trained)",
+ "mechanical": {
+  "independence": {
+   "transitions": 1,
+   "reflection": {
+    "latent_transitions": 1,
+    "reflections": 1,
+    "hops": 2,
+    "pages": [
+     4,
+     9
+    ],
+    "published": 2
+   }
+  },
+  "dependency_order": [
+   "orient",
+   "hop",
+   "hop",
+   "act"
+  ],
+  "swarm": {
+   "scheduling_steps": 56,
+   "steps_with_several_kinds_ready": 8,
+   "kinds": [
+    "advance",
+    "relational-act",
+    "relational-hop",
+    "relational-latent",
+    "relational-orient"
+   ],
+   "most_kinds_ready": 2
+  },
+  "effects": {
+   "orient.route": 1.5324100255966187,
+   "orient.query": 1.3907500505447388,
+   "orient.guide": 0.465045690536499,
+   "orient.publish": 0.5535179376602173,
+   "observe.evidence": 0.4981105327606201,
+   "observe.publish": 0.5279608964920044,
+   "observe.stimulate": 1.5119844675064087,
+   "decide.correct": 0.43122386932373047,
+   "decide.continue": 0.4293826222419739,
+   "decide.query": 0.4207783341407776,
+   "geometry.condition": 0.3301975727081299,
+   "temporal.condition": 0.378509521484375,
+   "state.recall": 0.3576194941997528,
+   "orient.stimulate": 1.6682801246643066,
+   "orient.lookup": 0.5279608964920044,
+   "decide.lookup": 0.4658151865005493,
+   "orient.retain": 1.6458054780960083,
+   "observe.retain": 1.5400556325912476,
+   "state.operand": 0.38902348279953003,
+   "state.copy": 1.6929152011871338,
+   "orient.evolve": 1.381508469581604
+  }
+ },
+ "macs_per_position": {
+  "plan0": 578368,
+  "plan1": 1033728,
+  "plan2": 1489088,
+  "frozen": {
+   "retrieval": 4608,
+   "refinement": 294912,
+   "neutral": 131072,
+   "decode": 131072
+  },
+  "relational_always": 316224,
+  "extension_per_position": 131648,
+  "extension_per_hop": 28736,
+  "internal_transition": 79872
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "the policy proposes an internal transition before any next byte is known"
+  },
+  {
+   "ok": true,
+   "check": "independent latent evolution: the frozen recurrence takes a byte-free transition (the state changes, the position does not)"
+  },
+  {
+   "ok": true,
+   "check": "the transition is exactly the latent-input step of the frozen block on the proposed payload"
+  },
+  {
+   "ok": true,
+   "check": "protected columns are unchanged by the internal transition"
+  },
+  {
+   "ok": true,
+   "check": "no byte, admission, retrieval or commitment is made; the ticket is untouched",
+   "detail": {
+    "before": {
+     "commits": 0,
+     "admissions": 8,
+     "reads": 2
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "at most one internal transition per position"
+  },
+  {
+   "ok": true,
+   "check": "the ticket commits exactly once after internal evolution"
+  },
+  {
+   "ok": true,
+   "check": "independent observation: a reflection retrieves resident evidence without a byte",
+   "detail": {
+    "report": {
+     "latent_transitions": 1,
+     "reflections": 1,
+     "hops": 2,
+     "pages": [
+      4,
+      9
+     ],
+     "published": 2
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "independent hypothesis revision: APRA refines again during the reflection"
+  },
+  {
+   "ok": true,
+   "check": "publication of revised internal state into the register",
+   "detail": {
+    "published": 2
+   }
+  },
+  {
+   "ok": true,
+   "check": "the reflection commits nothing, ingests no byte and admits no context"
+  },
+  {
+   "ok": true,
+   "check": "bounded: one reflection per position"
+  },
+  {
+   "ok": true,
+   "check": "orientation-conditioned hypothesis construction: the reflection uses the evolved orientation"
+  },
+  {
+   "ok": true,
+   "check": "no hidden next-byte dependency in internal evolution"
+  },
+  {
+   "ok": true,
+   "check": "implicit guidance: action proceeds from orientation without waiting for unrelated retrieval or refinement",
+   "detail": {
+    "report": {
+     "hops": 0,
+     "pages": []
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "true dependency joins: orientation, then both refinements in order, then the action",
+   "detail": {
+    "order": [
+     "orient",
+     "hop",
+     "hop",
+     "act"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "a transition is pending"
+  },
+  {
+   "ok": true,
+   "check": "stale-result rejection: a transition built from a superseded context is dropped"
+  },
+  {
+   "ok": true,
+   "check": "a publication built from a superseded context reads as empty"
+  },
+  {
+   "ok": true,
+   "check": "a cancelled proposal cannot commit"
+  },
+  {
+   "ok": true,
+   "check": "cancel and re-propose never evolves a position twice"
+  },
+  {
+   "ok": true,
+   "check": "reset discards the relational state"
+  },
+  {
+   "ok": true,
+   "check": "nonblocking temporal publication: internal evolution neither waits for nor consumes it (the recurrence is conditioned at byte boundaries only)"
+  },
+  {
+   "ok": true,
+   "check": "the next byte boundary conditions on the publication; nothing is lost"
+  },
+  {
+   "ok": true,
+   "check": "evolution proceeds with no temporal publication at all"
+  },
+  {
+   "ok": true,
+   "check": "no global phase barrier: committing drones are bit-identical to running alone while others evolve internally"
+  },
+  {
+   "ok": true,
+   "check": "the evolving drones evolved and reflected concurrently"
+  },
+  {
+   "ok": true,
+   "check": "multiple relationships are ready at once, including internal transitions beside refinements",
+   "detail": {
+    "steps": 8
+   }
+  },
+  {
+   "ok": true,
+   "check": "internal transitions batch across drones"
+  },
+  {
+   "ok": true,
+   "check": "an internal request can be cancelled before it runs"
+  },
+  {
+   "ok": true,
+   "check": "retirement releases the drone with its pending relational state"
+  },
+  {
+   "ok": true,
+   "check": "orient.route: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 1.5324100255966187
+   }
+  },
+  {
+   "ok": true,
+   "check": "orient.query: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 1.3907500505447388
+   }
+  },
+  {
+   "ok": true,
+   "check": "orient.guide: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 0.465045690536499
+   }
+  },
+  {
+   "ok": true,
+   "check": "orient.publish: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 0.5535179376602173
+   }
+  },
+  {
+   "ok": true,
+   "check": "observe.evidence: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 0.4981105327606201
+   }
+  },
+  {
+   "ok": true,
+   "check": "observe.publish: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 0.5279608964920044
+   }
+  },
+  {
+   "ok": true,
+   "check": "observe.stimulate: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 1.5119844675064087
+   }
+  },
+  {
+   "ok": true,
+   "check": "decide.correct: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 0.43122386932373047
+   }
+  },
+  {
+   "ok": true,
+   "check": "decide.continue: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 0.4293826222419739
+   }
+  },
+  {
+   "ok": true,
+   "check": "decide.query: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 0.4207783341407776
+   }
+  },
+  {
+   "ok": true,
+   "check": "geometry.condition: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 0.3301975727081299
+   }
+  },
+  {
+   "ok": true,
+   "check": "temporal.condition: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 0.378509521484375
+   }
+  },
+  {
+   "ok": true,
+   "check": "state.recall: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 0.3576194941997528
+   }
+  },
+  {
+   "ok": true,
+   "check": "orient.stimulate: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 1.6682801246643066
+   }
+  },
+  {
+   "ok": true,
+   "check": "orient.lookup: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 0.5279608964920044
+   }
+  },
+  {
+   "ok": true,
+   "check": "decide.lookup: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 0.4658151865005493
+   }
+  },
+  {
+   "ok": true,
+   "check": "orient.retain: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 1.6458054780960083
+   }
+  },
+  {
+   "ok": true,
+   "check": "observe.retain: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 1.5400556325912476
+   }
+  },
+  {
+   "ok": true,
+   "check": "state.operand: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 0.38902348279953003
+   }
+  },
+  {
+   "ok": true,
+   "check": "state.copy: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 1.6929152011871338
+   }
+  },
+  {
+   "ok": true,
+   "check": "orient.evolve: disabling it alone changes the execution",
+   "detail": {
+    "max_logit_change": 1.381508469581604
+   }
+  },
+  {
+   "ok": true,
+   "check": "every relationship is classified against the OODA conception",
+   "detail": {
+    "missing": []
+   }
+  }
+ ]
+}

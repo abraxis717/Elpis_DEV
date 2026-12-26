@@ -60,6 +60,7 @@ python -B tools/r15_ownership.py --cache $R15 --seed 40001                    # 
 python -B tools/r15_copy_agreement.py --cache $R15 --out $RUNS/copy_agreement.json
 python -B tools/r15_estimator.py --out $RUNS/estimator_bias.json
 python -B tools/r15_memory_addressing.py --out $RUNS/memory_addressing.json
+python -B tools/r15_curves.py --cache $R15 --out $RUNS/learning_curves.json
 python -B tools/r15_report.py --evidence $RUNS                                  # -> RESULTS.md
 ```
 

@@ -1,0 +1,625 @@
+{
+ "suite": "q15_diagnosis",
+ "phase": "R15",
+ "result": "PASS",
+ "utc": "2026-12-26T10:37:24+00:00",
+ "seed": 40001,
+ "checks_total": 13,
+ "checks_passed": 13,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {
+  "forced_open_reads": {
+   "compact_cap1": {
+    "training_plans": [
+     1
+    ],
+    "single": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "swarm": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "memory_value_reads": 0
+   },
+   "compact_cap2": {
+    "training_plans": [
+     2
+    ],
+    "single": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "swarm": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "memory_value_reads": 0
+   },
+   "compact_cap3": {
+    "training_plans": [
+     2
+    ],
+    "single": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "swarm": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "memory_value_reads": 0
+   },
+   "compact_cap4": {
+    "training_plans": [
+     2
+    ],
+    "single": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "swarm": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "memory_value_reads": 0
+   },
+   "extension_cap1": {
+    "training_plans": [
+     1
+    ],
+    "single": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "swarm": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "memory_value_reads": 0
+   },
+   "extension_cap2": {
+    "training_plans": [
+     2
+    ],
+    "single": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "swarm": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "memory_value_reads": 0
+   },
+   "extension_cap3": {
+    "training_plans": [
+     2
+    ],
+    "single": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "swarm": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "memory_value_reads": 0
+   },
+   "extension_cap4": {
+    "training_plans": [
+     2
+    ],
+    "single": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "swarm": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "memory_value_reads": 0
+   },
+   "memory_cap1": {
+    "training_plans": [
+     1
+    ],
+    "single": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "swarm": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "memory_value_reads": 1
+   },
+   "memory_cap2": {
+    "training_plans": [
+     2
+    ],
+    "single": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "swarm": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "memory_value_reads": 1
+   },
+   "memory_cap3": {
+    "training_plans": [
+     2
+    ],
+    "single": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "swarm": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "memory_value_reads": 1
+   },
+   "memory_cap4": {
+    "training_plans": [
+     2
+    ],
+    "single": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "swarm": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "memory_value_reads": 1
+   }
+  },
+  "second_hop_serving_gap": {
+   "None": 7.180497050285339e-07,
+   "from_neutral": 0.11090874671936035,
+   "message": 0.13820500671863556,
+   "content": 7.180497050285339e-07
+  },
+  "r14_explicit_read_intervention": {
+   "positions_with_read": 4,
+   "first_query": 0,
+   "second_query": 0,
+   "pages": 0,
+   "action_logits": 4,
+   "next_state": 0
+  },
+  "causal_prefix": {
+   "constructed": [
+    true,
+    false
+   ],
+   "natural_pair": [
+    140,
+    70,
+    true,
+    false
+   ],
+   "first_bytes_with_conflicting_demands": 16,
+   "first_bytes_seen": 52,
+   "example_bytes": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72
+   ]
+  },
+  "oracle_scope": {
+   "assoc": {
+    "positions": 352,
+    "write": 256,
+    "erase": 0,
+    "read": 352,
+    "need_one_page": 0,
+    "need_two_pages": 0,
+    "unscored_position0_two_pages": 0
+   },
+   "chain": {
+    "positions": 1626,
+    "write": 0,
+    "erase": 0,
+    "read": 0,
+    "need_one_page": 259,
+    "need_two_pages": 254,
+    "unscored_position0_two_pages": 0
+   },
+   "delayed": {
+    "positions": 256,
+    "write": 64,
+    "erase": 0,
+    "read": 256,
+    "need_one_page": 0,
+    "need_two_pages": 0,
+    "unscored_position0_two_pages": 0
+   },
+   "erase": {
+    "positions": 271,
+    "write": 192,
+    "erase": 93,
+    "read": 271,
+    "need_one_page": 0,
+    "need_two_pages": 0,
+    "unscored_position0_two_pages": 0
+   },
+   "geometric": {
+    "positions": 2048,
+    "write": 0,
+    "erase": 0,
+    "read": 0,
+    "need_one_page": 0,
+    "need_two_pages": 0,
+    "unscored_position0_two_pages": 0
+   },
+   "local": {
+    "positions": 1984,
+    "write": 0,
+    "erase": 0,
+    "read": 0,
+    "need_one_page": 0,
+    "need_two_pages": 0,
+    "unscored_position0_two_pages": 0
+   },
+   "lookup": {
+    "positions": 1626,
+    "write": 0,
+    "erase": 0,
+    "read": 0,
+    "need_one_page": 513,
+    "need_two_pages": 0,
+    "unscored_position0_two_pages": 0
+   },
+   "overwrite": {
+    "positions": 309,
+    "write": 326,
+    "erase": 0,
+    "read": 309,
+    "need_one_page": 0,
+    "need_two_pages": 0,
+    "unscored_position0_two_pages": 0
+   },
+   "register": {
+    "positions": 384,
+    "write": 64,
+    "erase": 0,
+    "read": 384,
+    "need_one_page": 0,
+    "need_two_pages": 0,
+    "unscored_position0_two_pages": 0
+   },
+   "register_chain": {
+    "positions": 384,
+    "write": 0,
+    "erase": 0,
+    "read": 0,
+    "need_one_page": 0,
+    "need_two_pages": 0,
+    "unscored_position0_two_pages": 64
+   },
+   "register_lookup": {
+    "positions": 384,
+    "write": 64,
+    "erase": 0,
+    "read": 384,
+    "need_one_page": 0,
+    "need_two_pages": 0,
+    "unscored_position0_two_pages": 0
+   },
+   "retain": {
+    "positions": 64,
+    "write": 64,
+    "erase": 0,
+    "read": 64,
+    "need_one_page": 0,
+    "need_two_pages": 0,
+    "unscored_position0_two_pages": 0
+   },
+   "temporal": {
+    "positions": 2048,
+    "write": 0,
+    "erase": 0,
+    "read": 0,
+    "need_one_page": 0,
+    "need_two_pages": 0,
+    "unscored_position0_two_pages": 0
+   }
+  }
+ },
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "a505e6d11f10cb81490624b7322dd7555db93b58",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "compact serving, swarm and training execute 1,2,2,2 reads at caps 1..4",
+   "detail": {
+    "single": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "swarm": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "training": [
+     1,
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "the extension path also stops at two reads per action",
+   "detail": {
+    "extension": {
+     "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "2": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "3": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "4": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "the default and auxiliary content paths are served as trained",
+   "detail": {
+    "gaps": {
+     "None": 7.180497050285339e-07,
+     "from_neutral": 0.11090874671936035,
+     "message": 0.13820500671863556,
+     "content": 7.180497050285339e-07
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "from_neutral and message are trained but not executed by serving (recorded mismatch)",
+   "detail": {
+    "gaps": {
+     "None": 7.180497050285339e-07,
+     "from_neutral": 0.11090874671936035,
+     "message": 0.13820500671863556,
+     "content": 7.180497050285339e-07
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "no evidence refiner or interpreter is instantiated; the APRA operator is the frozen core operator",
+   "detail": {
+    "apra_class": "torch.nn.modules.container.Sequential",
+    "interpreters": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "each counted application calls ooda_dev.apra.refine_state through the core APRA module",
+   "detail": {
+    "refine_calls": 1,
+    "module_calls": 4
+   }
+  },
+  {
+   "ok": true,
+   "check": "gradient passes through frozen APRA to the trainable evidence interface, not into APRA"
+  },
+  {
+   "ok": true,
+   "check": "in the R14 path an explicit read changes only the action, never a query, page or state",
+   "detail": {
+    "changed": {
+     "positions_with_read": 4,
+     "first_query": 0,
+     "second_query": 0,
+     "pages": 0,
+     "action_logits": 4,
+     "next_state": 0
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "in the control path a recalled operand forms the query, so the read changes the page choice",
+   "detail": {
+    "moved": {
+     "reads": 2,
+     "pages": 2,
+     "recalled": 2
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "serving makes no value lookup without a proposed write; training computes one at every position",
+   "detail": {
+    "served": 0,
+    "training_positions": 12
+   }
+  },
+  {
+   "ok": true,
+   "check": "identical pages and first byte with different first-position write demands (constructed)",
+   "detail": {
+    "register_lookup_write": true,
+    "lookup_write": false
+   }
+  },
+  {
+   "ok": true,
+   "check": "the training mix gives one observable prefix conflicting write labels",
+   "detail": {
+    "conflicting": 16
+   }
+  },
+  {
+   "ok": true,
+   "check": "the memory oracle covers no register_chain operation and no scored position names its chain: the two-page route is annotated only at the unscored presentation",
+   "detail": {
+    "chain": {
+     "positions": 384,
+     "write": 0,
+     "erase": 0,
+     "read": 0,
+     "need_one_page": 0,
+     "need_two_pages": 0,
+     "unscored_position0_two_pages": 64
+    }
+   }
+  }
+ ]
+}

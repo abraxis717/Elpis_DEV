@@ -10,6 +10,21 @@ Full tables are in `RESULTS.md`.
 Mechanics PASS. Preservation, depth, composition, causality and selection FAIL on all three seeds. R13 compact
 stays the selected reference and R15 stays opt-in. Nothing here is a production qualification.
 
+## Qualification
+
+Full `run_all.py` on the tested commit `a505e6d` from a clean worktree with `OMP_NUM_THREADS=1`: 984/986 checks,
+36 blocked gates (no CUDA device or unpublished assets), receipts in `qualification/`. Every predecessor suite
+has the same passed, total and blocked counts as before R15 (945/947, `qualification_baseline.json`); the two new
+suites pass 26/26 and 13/13. The only failures are the inherited `q6_experts` contribution gates, unchanged:
+`delay4/seed40001` (held-out gain .029) and `delay4/seed7` (.044), both below 5%.
+
+## References reproduced
+
+R13 and R14 checkpoints were regenerated locally (`reference_reproduction.json`). R14 integrated two-read
+accuracy is .055/.071/.057 (seeds 40001/7/123; programme .055/.071/.049) and one-read .061/.174/.165
+(.061/.170/.181); with oracle operations two-read is .811/.953/.732, matching exactly. R14E's forced second
+answer is .92-.98 while it continues only .64-.83.
+
 ## What the control path gained
 
 * Against R13 compact (250,185 trainable), R15 (273,896) does memory work R13 cannot: register .997 (R13 .177),
@@ -68,8 +83,10 @@ No single-session step exceeds 1 s. The 1 ms and 1.5 ms targets are missed by al
 
 Exact swarm, warm ticks, four threads: p50 / p99 4.8 / 5.4 ms at 1 drone, 31 / 119 at 16, 72 / 167 at 64,
 254 / 661 at 256, and 1.19 / 2.45 s at 1024, where 7,603 warm bytes exceed 1 s (flagged). Throughput rises from 30
-to 538 bytes/s. The first two ticks carry 0.3-2 s of one-time start-up. Per-drone state stays at 19,712 bytes,
-peak RSS 535-713 MB, and no request failed.
+to 538 bytes/s. The first two ticks carry one-time
+start-up work (up to about 0.6 s a tick at small sizes). Per-drone state stays at 19,712 bytes,
+peak RSS 535-713 MB (about 0.17 MB a drone), and no request failed. Time outside batched tensor work grows from
+4% of wall time at 1 drone to 73% at 1024: Python scheduling is the swarm's limit here.
 
 The scripted witness makes 16 reads and 15 address advances in one committed action (`q15_control`). Learned
 runs also reach 16 reads (379-558 of about 23,000 questions per seed). On the 17-read task only 24-26 of 256 read
@@ -113,8 +130,10 @@ results therefore hold for keys that do not alias.
 ## Not measured
 
 Negation, free paraphrase, anagrams, never-seen byte values, cue overflow and candidate sets above 64 were not
-evaluated for R15. Per-group gradient agreement and loss denominators were not logged during training. A
-same-budget joint-from-scratch run exists only at calibration (`f_balanced_tensor`, seed 1). No accelerator.
+evaluated for R15. Per-group gradient agreement and loss denominators, correction saturation, address norm and
+drift by depth were not logged. Write and erase precision/recall, temporary tensor bytes and a breakdown of
+state-copy, encoding and validation cost were not measured. A same-budget joint-from-scratch run exists only at
+calibration (`f_balanced_tensor`, seed 1). No accelerator.
 
 ## Next boundary
 
