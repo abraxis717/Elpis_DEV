@@ -80,6 +80,8 @@ def joint_plan(scale: float = 1.0) -> tuple:
 FIXES = ('compute', 'memory', 'replay', 'adaptive')          # PROTOCOL_AMENDMENT_1
 ROUND2 = FIXES + ('output', 'floor')                        # PROTOCOL_AMENDMENT_2
 ROUND3 = ROUND2 + ('late',)                                  # PROTOCOL_AMENDMENT_3
+ROUND4 = ROUND2 + ('preserve',)                              # PROTOCOL_AMENDMENT_5
+REPRESENTATION = ('orient', 'observe')   # what downstream interfaces read; fixed once learned
 POOL_BASE = 400_000                      # pool episodes use training seeds no update step reaches
 
 
@@ -95,6 +97,10 @@ def corrective_plan(scale: float = 1.0, fixes: tuple = FIXES) -> tuple:
             stage = dataclasses.replace(stage, replay=3)
         if 'adaptive' in fixes and stage.name.startswith(('s4_', 's5_', 's6_')):
             stage = dataclasses.replace(stage, adaptive=True, floor=0.25 if 'floor' in fixes else 0.1)
+        if 'preserve' in fixes and stage.name == 's2_harp':   # every record type before observe is fixed
+            stage = dataclasses.replace(stage, mix=stage.mix + ('negq', 'conflict'))
+        if 'preserve' in fixes and stage.name in ('s3_apra_decode', 's4_compose', 's5_auto', 's6_joint'):
+            stage = dataclasses.replace(stage, owners=tuple(o for o in stage.owners if o not in REPRESENTATION))
         stages.append(stage)
         if stage.name == 's2_route' and 'memory' in fixes:
             stages.append(Stage('s2_memory', s(3000), ('memory',), ('memory_gate', 'memory_operand'),

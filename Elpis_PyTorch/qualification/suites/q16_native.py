@@ -64,6 +64,24 @@ def ownership_and_training(suite, torch):
     trainer_cf = train.Trainer(make_tower(torch, seed=1), cf, 1, rows=2)
     trainer_cf.step(), trainer_cf.step()                        # 'local' has no position that needs control
     suite.check(trainer_cf.step_count == 2, 'counterfactual credit handles batches with nothing to branch')
+    # PROTOCOL_AMENDMENT_5: representation interfaces are fixed once learned
+    plan, base = train.corrective_plan(1.0, train.ROUND4), train.corrective_plan(1.0, train.ROUND2)
+    late = ('s3_apra_decode', 's4_compose', 's5_auto', 's6_joint')
+    harp = next(s for s in plan if s.name == 's2_harp')
+    suite.check([s.name for s in plan] == [s.name for s in base] and {'negq', 'conflict'} <= set(harp.mix)
+                and all(not set(s.owners) & set(train.REPRESENTATION) for s in plan if s.name in late)
+                and all(s == b for s, b in zip(plan, base) if s.name not in late + ('s2_harp',)),
+                'the preservation plan differs from the selected plan only in what the amendment states')
+    fixed = tuple(o for o in train.ALL_OWNERS if o not in train.REPRESENTATION)
+    two = (train.Stage('open', 2, train.ALL_OWNERS, train.ALL_LOSSES, ('tchain', 'held'), depth=3),
+           train.Stage('fixed', 2, fixed, train.ALL_LOSSES, ('tchain', 'held'), depth=3))
+    keeper = train.Trainer(make_tower(torch, seed=1), two, 1, rows=2)
+    keeper.step(), keeper.step()                       # the optimizer now holds momentum for every interface
+    learned = {n: p.detach().clone() for n, p in keeper.named}
+    keeper.step(), keeper.step()
+    moved = {train.owner_of(n) for n, p in keeper.named if not torch.equal(learned[n], p)}
+    suite.check(moved and not moved & set(train.REPRESENTATION),
+                'a fixed interface does not move, momentum included', moved=sorted(moved))
     # PROTOCOL_AMENDMENT_1: isolation stages, replay and loss-proportional sampling
     iso = (train.Stage('m', 2, ('memory',), ('memory_gate', 'memory_operand'), ('held', 'register_lookup'), depth=3,
                        pool=2),
