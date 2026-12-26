@@ -226,6 +226,8 @@ what was observed when they were made. All results are CPU, synthetic fixtures, 
   train (only the over-budget operand lookups do).
 - Hypothesis revision and byte-free internal evolution are not part of the integrated evaluation, and geometry and
   TBCC conditioning never enter address construction, so those interactions are not evaluated.
+- A second container restart (found at 00:34 UTC on 26 December, after the session had stopped on a usage limit)
+  killed the final qualification during `q7`; it was rerun from the start and finished at 01:09.
 - Override-policy commits are serial in the swarm. The final qualification receipts are in
   `evidence/R14/qualification/`; earlier receipts were not rewritten.
 

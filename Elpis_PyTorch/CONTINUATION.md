@@ -152,6 +152,8 @@ Next boundary, in order:
    to take it is what fails.
 4. **Autonomous operand selection**, learned only with span supervision.
 5. **Accelerator.** Move episode tensors and generators to the device, run `q14_device.py` on CUDA, then measure.
+6. **Runtime.** The byte targets are unmet. Compute the retrieved value only when a write can use it, and do not
+   clone the whole session in `apply_memory`.
 
 ## Boundaries to keep
 

@@ -1,0 +1,144 @@
+{
+ "schema": "elpis-r14-ersa-control-contracts/1",
+ "operator": "S' = retain*S - retain*erase*(S k)k^T + write*v k^T; read o = S' q (ERSA delta_step)",
+ "kinds": [
+  "noop",
+  "read",
+  "overwrite",
+  "erase",
+  "accumulate",
+  "retain"
+ ],
+ "fields": {
+  "kind": "str",
+  "revisions": "MemoryRevisions",
+  "sequence": "int",
+  "key": "torch.Tensor | None",
+  "value": "torch.Tensor | None",
+  "coefficient": "torch.Tensor | None",
+  "heads": "tuple"
+ },
+ "revisions": [
+  "position",
+  "context",
+  "epoch",
+  "generation",
+  "memory"
+ ],
+ "revision_rule": "an operation carries the revisions it was built from; they must equal the destination drone's current revisions when it executes, or it is refused",
+ "coefficient_by_kind": {
+  "retain": "retention r",
+  "erase": "erasure e along the key",
+  "accumulate": "write w, no erasure",
+  "overwrite": "erasure and write together",
+  "read": "none",
+  "noop": "none"
+ },
+ "validation": {
+  "key_norm_tolerance": 0.0001,
+  "value_norm_maximum": 1000.0,
+  "coefficient_range": [
+   0,
+   1
+  ],
+  "exact_keys": "one-hot per participating head",
+  "budget_per_position": 3
+ },
+ "orientation_revision": {
+  "proposers": [
+   "decide",
+   "observe"
+  ],
+  "cap_of_orientation_rms": 0.125
+ },
+ "atomicity": "a refused or failed operation leaves the state bit-identical; reads return the input tensor",
+ "relationships": [
+  {
+   "name": "orient.memory",
+   "source": "orient",
+   "destination": "ERSA explicit columns",
+   "purpose": "propose write, erase and read with key sources, value source and copy gate",
+   "payload": "gates, key and value source selections (packed head over the orientation and two bytes)",
+   "ownership": "the drone's associative state",
+   "differentiable": "straight-through hard operations; through the recurrence",
+   "validity": "MemoryOp contract: revisions, budget, one-hot or normalized keys, coefficient and norm bounds, finite",
+   "cost": "1 controller pass and at most 3 delta-rule operations per position",
+   "test": "q14_memory_contracts; learned gates in learned_memory_control.json"
+  },
+  {
+   "name": "observe.value",
+   "source": "observe",
+   "destination": "ERSA explicit columns",
+   "purpose": "write content taken from the retrieved page (the byte the query selects)",
+   "payload": "the selected page index of the learned query",
+   "ownership": "resident context: the drone",
+   "differentiable": "the page value table (relaxed selection in training)",
+   "validity": "context revision and address epoch current",
+   "cost": "1 table read",
+   "test": "memory_mixed and lookup rows"
+  },
+  {
+   "name": "memory.read",
+   "source": "ERSA explicit columns",
+   "destination": "act",
+   "purpose": "bring a stored value into the decision",
+   "payload": "read message (width w) and a gated copy of the read estimate's direction",
+   "ownership": "nothing written",
+   "differentiable": "continuous",
+   "validity": "read-only: state bit-identical",
+   "cost": "1 read and 1 message",
+   "test": "q14_memory_contracts"
+  },
+  {
+   "name": "orientation.revise",
+   "source": "decide or observe",
+   "destination": "published orientation",
+   "purpose": "hypothesis revision without byte commitment",
+   "payload": "capped displacement (0.125 RMS(h))",
+   "ownership": "the drone's orientation",
+   "differentiable": "not trained in R14",
+   "validity": "revision-bound; refused when stale or oversized; applied at an action boundary",
+   "cost": "1 vector",
+   "test": "q14_events"
+  }
+ ],
+ "policies": {
+  "augment": "byte step unchanged",
+  "override": "learned protect gate",
+  "partition": "byte columns 3..13, explicit 14..31"
+ },
+ "recall_after_byte_steps": {
+  "augment": {
+   "0": 1.0,
+   "1": 1.0,
+   "4": 1.0,
+   "16": 0.8958,
+   "64": 0.0807,
+   "256": 0.0573
+  },
+  "override_protect_1.0": {
+   "0": 1.0,
+   "1": 1.0,
+   "4": 1.0,
+   "16": 1.0,
+   "64": 1.0,
+   "256": 1.0
+  },
+  "override_protect_0.5": {
+   "0": 1.0,
+   "1": 1.0,
+   "4": 1.0,
+   "16": 1.0,
+   "64": 0.3307,
+   "256": 0.0573
+  },
+  "partition": {
+   "0": 1.0,
+   "1": 1.0,
+   "4": 1.0,
+   "16": 1.0,
+   "64": 1.0,
+   "256": 1.0
+  }
+ }
+}

@@ -214,5 +214,850 @@
     "soft_except_route": 1.0
    }
   }
+ },
+ "trained_arms": {
+  "commit_expected": {
+   "40001": {
+    "families": {
+     "operand_lookup": {
+      "hard": 0.5625,
+      "soft": 0.5815402027031638,
+      "kinds": {
+       "operand1": 0.8877551020408163,
+       "operand2": 0.04838709677419355
+      }
+     },
+     "recall_lookup": {
+      "hard": 0.84375,
+      "soft": 0.96875,
+      "kinds": {
+       "recall_lookup": 0.84375
+      }
+     },
+     "recall_chain": {
+      "hard": 0.0390625,
+      "soft": 0.008062299653635474,
+      "kinds": {
+       "recall_chain": 0.0390625
+      }
+     },
+     "update": {
+      "hard": 0.9609375,
+      "soft": 0.9765625,
+      "kinds": {
+       "update": 0.9609375
+      }
+     },
+     "local": {
+      "hard": 0.9949596774193549,
+      "soft": 0.9949596774193549,
+      "kinds": {
+       "local": 0.9949596774193549
+      }
+     },
+     "register": {
+      "hard": 0.90625,
+      "soft": 0.90625,
+      "kinds": {
+       "register": 0.90625
+      }
+     },
+     "temporal": {
+      "hard": 1.0,
+      "soft": 1.0,
+      "kinds": {
+       "temporal": 1.0
+      }
+     },
+     "mixed": {
+      "hard": 0.5695067264573991,
+      "soft": 0.6108132288594952,
+      "kinds": {
+       "local": 0.9834162520729685,
+       "lookup1": 0.05078125,
+       "register": 0.1875,
+       "delayed": 0.0390625
+      }
+     }
+    },
+    "estimator": {
+     "samples": 32,
+     "episodes": [
+      {
+       "family": "recall_lookup",
+       "exact_norm": 0.025873228907585144,
+       "bias_relative": 2205366.75,
+       "variance_relative": 5512255504384.0,
+       "cosine_of_mean": -0.18796083331108093,
+       "route_probability_uncommitted": 0.03125
+      },
+      {
+       "family": "update",
+       "exact_norm": 1.154081106185913,
+       "bias_relative": 1981.1527099609375,
+       "variance_relative": 57109116.0,
+       "cosine_of_mean": 0.34081798791885376,
+       "route_probability_uncommitted": 0.03125
+      },
+      {
+       "family": "operand_lookup",
+       "exact_norm": 0.07754940539598465,
+       "bias_relative": 85399.6796875,
+       "variance_relative": 1579472384.0,
+       "cosine_of_mean": 0.6246774792671204,
+       "route_probability_uncommitted": 0.22499999403953552
+      }
+     ]
+    }
+   },
+   "7": {
+    "families": {
+     "operand_lookup": {
+      "hard": 0.12025316455696203,
+      "soft": 0.37341772114174276,
+      "kinds": {
+       "operand1": 0.12790697674418605,
+       "operand2": 0.1111111111111111
+      }
+     },
+     "recall_lookup": {
+      "hard": 0.7578125,
+      "soft": 0.9375,
+      "kinds": {
+       "recall_lookup": 0.7578125
+      }
+     },
+     "recall_chain": {
+      "hard": 0.078125,
+      "soft": 0.039069149643182755,
+      "kinds": {
+       "recall_chain": 0.078125
+      }
+     },
+     "update": {
+      "hard": 0.46875,
+      "soft": 0.890625,
+      "kinds": {
+       "update": 0.46875
+      }
+     },
+     "local": {
+      "hard": 1.0,
+      "soft": 1.0,
+      "kinds": {
+       "local": 1.0
+      }
+     },
+     "register": {
+      "hard": 1.0,
+      "soft": 1.0,
+      "kinds": {
+       "register": 1.0
+      }
+     },
+     "temporal": {
+      "hard": 0.9970703125,
+      "soft": 0.9970703125,
+      "kinds": {
+       "temporal": 0.9970703125
+      }
+     },
+     "mixed": {
+      "hard": 0.6,
+      "soft": 0.6196461234773908,
+      "kinds": {
+       "local": 0.9226973684210527,
+       "lookup1": 0.0390625,
+       "register": 0.7109375,
+       "delayed": 0.078125
+      }
+     }
+    },
+    "estimator": {
+     "samples": 32,
+     "episodes": [
+      {
+       "family": "recall_lookup",
+       "exact_norm": 0.023543504998087883,
+       "bias_relative": 82515.609375,
+       "variance_relative": 215902257152.0,
+       "cosine_of_mean": 0.10176985710859299,
+       "route_probability_uncommitted": 0.0
+      },
+      {
+       "family": "update",
+       "exact_norm": 0.03384788706898689,
+       "bias_relative": 7954.06689453125,
+       "variance_relative": 1026264512.0,
+       "cosine_of_mean": 0.3705579936504364,
+       "route_probability_uncommitted": 0.03125
+      },
+      {
+       "family": "operand_lookup",
+       "exact_norm": 0.28445592522621155,
+       "bias_relative": 1078.6837158203125,
+       "variance_relative": 43423.4453125,
+       "cosine_of_mean": -0.048543479293584824,
+       "route_probability_uncommitted": 0.0
+      }
+     ]
+    }
+   },
+   "123": {
+    "families": {
+     "operand_lookup": {
+      "hard": 0.9056603773584906,
+      "soft": 0.9056609531618515,
+      "kinds": {
+       "operand1": 0.9583333333333334,
+       "operand2": 0.8253968253968254
+      }
+     },
+     "recall_lookup": {
+      "hard": 0.6015625,
+      "soft": 0.96875,
+      "kinds": {
+       "recall_lookup": 0.6015625
+      }
+     },
+     "recall_chain": {
+      "hard": 0.0625,
+      "soft": 0.0078102233819663525,
+      "kinds": {
+       "recall_chain": 0.0625
+      }
+     },
+     "update": {
+      "hard": 0.7109375,
+      "soft": 0.984375,
+      "kinds": {
+       "update": 0.7109375
+      }
+     },
+     "local": {
+      "hard": 1.0,
+      "soft": 1.0,
+      "kinds": {
+       "local": 1.0
+      }
+     },
+     "register": {
+      "hard": 0.7864583333333334,
+      "soft": 0.816622813542684,
+      "kinds": {
+       "register": 0.7864583333333334
+      }
+     },
+     "temporal": {
+      "hard": 1.0,
+      "soft": 1.0,
+      "kinds": {
+       "temporal": 1.0
+      }
+     },
+     "mixed": {
+      "hard": 0.62152466367713,
+      "soft": 0.6320098490993004,
+      "kinds": {
+       "local": 0.9966832504145937,
+       "lookup1": 0.0390625,
+       "register": 0.6015625,
+       "delayed": 0.0390625
+      }
+     }
+    },
+    "estimator": {
+     "samples": 32,
+     "episodes": [
+      {
+       "family": "recall_lookup",
+       "exact_norm": 0.019793136045336723,
+       "bias_relative": 4447.55712890625,
+       "variance_relative": 7867011.5,
+       "cosine_of_mean": -0.6795843839645386,
+       "route_probability_uncommitted": 0.03125
+      },
+      {
+       "family": "update",
+       "exact_norm": 1.1475940942764282,
+       "bias_relative": 17.59712791442871,
+       "variance_relative": 686.4995727539062,
+       "cosine_of_mean": 0.7090885639190674,
+       "route_probability_uncommitted": 0.0
+      },
+      {
+       "family": "operand_lookup",
+       "exact_norm": 0.3064764738082886,
+       "bias_relative": 0.0005776657490059733,
+       "variance_relative": 4.476522917684633e-06,
+       "cosine_of_mean": 0.9999999403953552,
+       "route_probability_uncommitted": 0.02500000037252903
+      }
+     ]
+    }
+   }
+  },
+  "commit_st": {
+   "40001": {
+    "families": {
+     "operand_lookup": {
+      "hard": 0.7875,
+      "soft": 0.6998736798763275,
+      "kinds": {
+       "operand1": 0.9081632653061225,
+       "operand2": 0.5967741935483871
+      }
+     },
+     "recall_lookup": {
+      "hard": 0.875,
+      "soft": 0.875,
+      "kinds": {
+       "recall_lookup": 0.875
+      }
+     },
+     "recall_chain": {
+      "hard": 0.015625,
+      "soft": 0.023440569639205933,
+      "kinds": {
+       "recall_chain": 0.015625
+      }
+     },
+     "update": {
+      "hard": 0.8359375,
+      "soft": 0.8515625,
+      "kinds": {
+       "update": 0.8359375
+      }
+     },
+     "local": {
+      "hard": 1.0,
+      "soft": 1.0,
+      "kinds": {
+       "local": 1.0
+      }
+     },
+     "register": {
+      "hard": 1.0,
+      "soft": 0.9992979367574056,
+      "kinds": {
+       "register": 1.0
+      }
+     },
+     "temporal": {
+      "hard": 1.0,
+      "soft": 1.0,
+      "kinds": {
+       "temporal": 1.0
+      }
+     },
+     "mixed": {
+      "hard": 0.6466367713004484,
+      "soft": 0.6520889307885961,
+      "kinds": {
+       "local": 0.9950248756218906,
+       "lookup1": 0.09765625,
+       "register": 0.6875,
+       "delayed": 0.0625
+      }
+     }
+    },
+    "estimator": {
+     "samples": 32,
+     "episodes": [
+      {
+       "family": "recall_lookup",
+       "exact_norm": 0.05932196229696274,
+       "bias_relative": 0.02640249766409397,
+       "variance_relative": 0.01574801653623581,
+       "cosine_of_mean": 0.9998919367790222,
+       "route_probability_uncommitted": 0.0
+      },
+      {
+       "family": "update",
+       "exact_norm": 2.1254827976226807,
+       "bias_relative": 1.0049738883972168,
+       "variance_relative": 5.838267043145606e-06,
+       "cosine_of_mean": -0.12177128344774246,
+       "route_probability_uncommitted": 0.0
+      },
+      {
+       "family": "operand_lookup",
+       "exact_norm": 0.3328245282173157,
+       "bias_relative": 712.4552001953125,
+       "variance_relative": 261877.65625,
+       "cosine_of_mean": 0.98900306224823,
+       "route_probability_uncommitted": 0.0
+      }
+     ]
+    }
+   },
+   "7": {
+    "families": {
+     "operand_lookup": {
+      "hard": 0.7151898734177216,
+      "soft": 0.7088607594936709,
+      "kinds": {
+       "operand1": 0.8488372093023255,
+       "operand2": 0.5555555555555556
+      }
+     },
+     "recall_lookup": {
+      "hard": 0.84375,
+      "soft": 0.875,
+      "kinds": {
+       "recall_lookup": 0.84375
+      }
+     },
+     "recall_chain": {
+      "hard": 0.46875,
+      "soft": 0.46875,
+      "kinds": {
+       "recall_chain": 0.46875
+      }
+     },
+     "update": {
+      "hard": 0.8046875,
+      "soft": 0.828125,
+      "kinds": {
+       "update": 0.8046875
+      }
+     },
+     "local": {
+      "hard": 0.9969758064516129,
+      "soft": 0.9969758064516129,
+      "kinds": {
+       "local": 0.9969758064516129
+      }
+     },
+     "register": {
+      "hard": 1.0,
+      "soft": 1.0,
+      "kinds": {
+       "register": 1.0
+      }
+     },
+     "temporal": {
+      "hard": 1.0,
+      "soft": 1.0,
+      "kinds": {
+       "temporal": 1.0
+      }
+     },
+     "mixed": {
+      "hard": 0.5991071428571428,
+      "soft": 0.6035714134573936,
+      "kinds": {
+       "local": 0.8717105263157895,
+       "lookup1": 0.05078125,
+       "register": 0.921875,
+       "delayed": 0.078125
+      }
+     }
+    },
+    "estimator": {
+     "samples": 32,
+     "episodes": [
+      {
+       "family": "recall_lookup",
+       "exact_norm": 0.0034443936310708523,
+       "bias_relative": 0.6360641717910767,
+       "variance_relative": 0.5030369758605957,
+       "cosine_of_mean": 0.9590693116188049,
+       "route_probability_uncommitted": 0.0
+      },
+      {
+       "family": "update",
+       "exact_norm": 0.0006520262104459107,
+       "bias_relative": 41.46027755737305,
+       "variance_relative": 53287.58203125,
+       "cosine_of_mean": -0.0326051265001297,
+       "route_probability_uncommitted": 0.0
+      },
+      {
+       "family": "operand_lookup",
+       "exact_norm": 0.005485828034579754,
+       "bias_relative": 8.010883902898058e-07,
+       "variance_relative": 1.9289115443799076e-11,
+       "cosine_of_mean": 1.0,
+       "route_probability_uncommitted": 0.0
+      }
+     ]
+    }
+   },
+   "123": {
+    "families": {
+     "operand_lookup": {
+      "hard": 0.660377358490566,
+      "soft": 0.654074250527148,
+      "kinds": {
+       "operand1": 0.875,
+       "operand2": 0.3333333333333333
+      }
+     },
+     "recall_lookup": {
+      "hard": 0.578125,
+      "soft": 0.578125,
+      "kinds": {
+       "recall_lookup": 0.578125
+      }
+     },
+     "recall_chain": {
+      "hard": 0.203125,
+      "soft": 0.1484250770881772,
+      "kinds": {
+       "recall_chain": 0.203125
+      }
+     },
+     "update": {
+      "hard": 0.7265625,
+      "soft": 0.7265625,
+      "kinds": {
+       "update": 0.7265625
+      }
+     },
+     "local": {
+      "hard": 0.9979838709677419,
+      "soft": 0.9969758064516129,
+      "kinds": {
+       "local": 0.9979838709677419
+      }
+     },
+     "register": {
+      "hard": 0.8072916666666666,
+      "soft": 0.8698057730992635,
+      "kinds": {
+       "register": 0.8072916666666666
+      }
+     },
+     "temporal": {
+      "hard": 0.998046875,
+      "soft": 0.998046875,
+      "kinds": {
+       "temporal": 0.998046875
+      }
+     },
+     "mixed": {
+      "hard": 0.46367713004484307,
+      "soft": 0.4663643986654923,
+      "kinds": {
+       "local": 0.7993366500829188,
+       "lookup1": 0.04296875,
+       "register": 0.0859375,
+       "delayed": 0.1015625
+      }
+     }
+    },
+    "estimator": {
+     "samples": 32,
+     "episodes": [
+      {
+       "family": "recall_lookup",
+       "exact_norm": 0.06326581537723541,
+       "bias_relative": 0.006253430154174566,
+       "variance_relative": 0.00500514404848218,
+       "cosine_of_mean": 0.9999873042106628,
+       "route_probability_uncommitted": 0.0
+      },
+      {
+       "family": "update",
+       "exact_norm": 0.04535973072052002,
+       "bias_relative": 0.009680395945906639,
+       "variance_relative": 0.000432753877248615,
+       "cosine_of_mean": 0.9999991059303284,
+       "route_probability_uncommitted": 0.0
+      },
+      {
+       "family": "operand_lookup",
+       "exact_norm": 0.06591582298278809,
+       "bias_relative": 0.34704896807670593,
+       "variance_relative": 7.495643615722656,
+       "cosine_of_mean": 0.9379677772521973,
+       "route_probability_uncommitted": 0.0
+      }
+     ]
+    }
+   }
+  },
+  "commit_annealed": {
+   "40001": {
+    "families": {
+     "operand_lookup": {
+      "hard": 0.54375,
+      "soft": 0.5645637262612582,
+      "kinds": {
+       "operand1": 0.8673469387755102,
+       "operand2": 0.03225806451612903
+      }
+     },
+     "recall_lookup": {
+      "hard": 0.796875,
+      "soft": 0.7893796563148499,
+      "kinds": {
+       "recall_lookup": 0.796875
+      }
+     },
+     "recall_chain": {
+      "hard": 0.0859375,
+      "soft": 0.0546875,
+      "kinds": {
+       "recall_chain": 0.0859375
+      }
+     },
+     "update": {
+      "hard": 0.6875,
+      "soft": 0.6888567209243774,
+      "kinds": {
+       "update": 0.6875
+      }
+     },
+     "local": {
+      "hard": 0.998991935483871,
+      "soft": 0.9978023036833732,
+      "kinds": {
+       "local": 0.998991935483871
+      }
+     },
+     "register": {
+      "hard": 0.9375,
+      "soft": 0.9554754098256429,
+      "kinds": {
+       "register": 0.9375
+      }
+     },
+     "temporal": {
+      "hard": 1.0,
+      "soft": 1.0,
+      "kinds": {
+       "temporal": 1.0
+      }
+     },
+     "mixed": {
+      "hard": 0.5838565022421525,
+      "soft": 0.6578609626923976,
+      "kinds": {
+       "local": 0.9867330016583747,
+       "lookup1": 0.078125,
+       "register": 0.171875,
+       "delayed": 0.109375
+      }
+     }
+    },
+    "estimator": {
+     "samples": 32,
+     "episodes": [
+      {
+       "family": "recall_lookup",
+       "exact_norm": 7.206853866577148,
+       "bias_relative": 3662.596435546875,
+       "variance_relative": 17247208.0,
+       "cosine_of_mean": -0.8510279655456543,
+       "route_probability_uncommitted": 1.0
+      },
+      {
+       "family": "update",
+       "exact_norm": 2.4111266136169434,
+       "bias_relative": 989.1825561523438,
+       "variance_relative": 6604467.5,
+       "cosine_of_mean": -0.747735857963562,
+       "route_probability_uncommitted": 0.96875
+      },
+      {
+       "family": "operand_lookup",
+       "exact_norm": 0.3771379888057709,
+       "bias_relative": 11764.6083984375,
+       "variance_relative": 491628480.0,
+       "cosine_of_mean": 0.4738590717315674,
+       "route_probability_uncommitted": 1.0
+      }
+     ]
+    }
+   },
+   "7": {
+    "families": {
+     "operand_lookup": {
+      "hard": 0.879746835443038,
+      "soft": 0.5886018638369404,
+      "kinds": {
+       "operand1": 0.9186046511627907,
+       "operand2": 0.8333333333333334
+      }
+     },
+     "recall_lookup": {
+      "hard": 0.84375,
+      "soft": 0.8749980926513672,
+      "kinds": {
+       "recall_lookup": 0.84375
+      }
+     },
+     "recall_chain": {
+      "hard": 0.0390625,
+      "soft": 0.039148789630417014,
+      "kinds": {
+       "recall_chain": 0.0390625
+      }
+     },
+     "update": {
+      "hard": 0.7734375,
+      "soft": 0.7812500149011612,
+      "kinds": {
+       "update": 0.7734375
+      }
+     },
+     "local": {
+      "hard": 0.998991935483871,
+      "soft": 0.998991935483871,
+      "kinds": {
+       "local": 0.998991935483871
+      }
+     },
+     "register": {
+      "hard": 1.0,
+      "soft": 1.0,
+      "kinds": {
+       "register": 1.0
+      }
+     },
+     "temporal": {
+      "hard": 1.0,
+      "soft": 1.0,
+      "kinds": {
+       "temporal": 1.0
+      }
+     },
+     "mixed": {
+      "hard": 0.6625,
+      "soft": 0.6669632034642355,
+      "kinds": {
+       "local": 0.9884868421052632,
+       "lookup1": 0.046875,
+       "register": 0.9453125,
+       "delayed": 0.0625
+      }
+     }
+    },
+    "estimator": {
+     "samples": 32,
+     "episodes": [
+      {
+       "family": "recall_lookup",
+       "exact_norm": 0.0019447589293122292,
+       "bias_relative": 0.4176171123981476,
+       "variance_relative": 1.8251389265060425,
+       "cosine_of_mean": 0.9834252595901489,
+       "route_probability_uncommitted": 0.0
+      },
+      {
+       "family": "update",
+       "exact_norm": 0.0073106130585074425,
+       "bias_relative": 0.5558117628097534,
+       "variance_relative": 4.000596046447754,
+       "cosine_of_mean": 0.9946818947792053,
+       "route_probability_uncommitted": 0.0
+      },
+      {
+       "family": "operand_lookup",
+       "exact_norm": 1.3240412473678589,
+       "bias_relative": 0.9917153716087341,
+       "variance_relative": 5.243950454314472e-06,
+       "cosine_of_mean": 0.7582416534423828,
+       "route_probability_uncommitted": 0.0
+      }
+     ]
+    }
+   },
+   "123": {
+    "families": {
+     "operand_lookup": {
+      "hard": 0.8805031446540881,
+      "soft": 0.8519361124098676,
+      "kinds": {
+       "operand1": 0.9791666666666666,
+       "operand2": 0.7301587301587301
+      }
+     },
+     "recall_lookup": {
+      "hard": 0.875,
+      "soft": 0.9375,
+      "kinds": {
+       "recall_lookup": 0.875
+      }
+     },
+     "recall_chain": {
+      "hard": 0.0,
+      "soft": 0.11321146413683891,
+      "kinds": {
+       "recall_chain": 0.0
+      }
+     },
+     "update": {
+      "hard": 0.84375,
+      "soft": 0.96875,
+      "kinds": {
+       "update": 0.84375
+      }
+     },
+     "local": {
+      "hard": 0.998991935483871,
+      "soft": 0.998988151550293,
+      "kinds": {
+       "local": 0.998991935483871
+      }
+     },
+     "register": {
+      "hard": 1.0,
+      "soft": 1.0,
+      "kinds": {
+       "register": 1.0
+      }
+     },
+     "temporal": {
+      "hard": 1.0,
+      "soft": 1.0,
+      "kinds": {
+       "temporal": 1.0
+      }
+     },
+     "mixed": {
+      "hard": 0.6618834080717488,
+      "soft": 0.6734589855232581,
+      "kinds": {
+       "local": 0.9917081260364843,
+       "lookup1": 0.05078125,
+       "register": 0.90625,
+       "delayed": 0.0859375
+      }
+     }
+    },
+    "estimator": {
+     "samples": 32,
+     "episodes": [
+      {
+       "family": "recall_lookup",
+       "exact_norm": 0.3501806855201721,
+       "bias_relative": 137190.265625,
+       "variance_relative": 40495128576.0,
+       "cosine_of_mean": 0.21809665858745575,
+       "route_probability_uncommitted": 1.0
+      },
+      {
+       "family": "update",
+       "exact_norm": 0.2815256416797638,
+       "bias_relative": 184930.359375,
+       "variance_relative": 46600986624.0,
+       "cosine_of_mean": -0.9720104336738586,
+       "route_probability_uncommitted": 1.0
+      },
+      {
+       "family": "operand_lookup",
+       "exact_norm": 1.488869309425354,
+       "bias_relative": 2417.080322265625,
+       "variance_relative": 6342025.5,
+       "cosine_of_mean": 0.9598252773284912,
+       "route_probability_uncommitted": 0.22499999403953552
+      }
+     ]
+    }
+   }
+  }
  }
 }

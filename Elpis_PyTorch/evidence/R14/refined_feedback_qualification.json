@@ -1,0 +1,51 @@
+{
+ "schema": "elpis-r14-refined-feedback-qualification/1",
+ "result": "PASS",
+ "cases": [
+  {
+   "ok": true,
+   "check": "the revision is bounded (at most 0.125 of the orientation RMS)"
+  },
+  {
+   "ok": true,
+   "check": "a revision proposal applies exactly once"
+  },
+  {
+   "ok": true,
+   "check": "a proposal built before a byte boundary is stale after it"
+  },
+  {
+   "ok": true,
+   "check": "a proposal built before the resident context changed is stale"
+  },
+  {
+   "ok": true,
+   "check": "an unapplied (cancelled) proposal has no effect"
+  },
+  {
+   "ok": true,
+   "check": "interleaved internal write, observation, revision and commitment keep the written value"
+  },
+  {
+   "ok": true,
+   "check": "APRA revises the orientation through a validated proposal; recurrent state is untouched"
+  },
+  {
+   "ok": true,
+   "check": "of two contradictory proposals built from the same revision only the first applies"
+  },
+  {
+   "ok": true,
+   "check": "only the proposing faculties may revise the orientation"
+  },
+  {
+   "ok": true,
+   "check": "a non-finite revision is refused"
+  }
+ ],
+ "metrics": {
+  "orientation_revisions": 1,
+  "rejected": 3
+ },
+ "learned": "no learned revision relationship was trained; the typed, validated path is qualified mechanically"
+}

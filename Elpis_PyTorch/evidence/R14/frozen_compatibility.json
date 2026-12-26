@@ -1,0 +1,275 @@
+{
+ "schema": "elpis-r14-frozen-compatibility/1",
+ "arms": {
+  "random": {
+   "assoc4": {
+    "mean": 1.0,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "register": {
+    "mean": 0.9896,
+    "per_seed": [
+     1.0,
+     1.0,
+     0.9688
+    ]
+   },
+   "retain16": {
+    "mean": 1.0,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "register_lookup": {
+    "mean": 0.4514,
+    "per_seed": [
+     0.1302,
+     1.0,
+     0.224
+    ]
+   },
+   "delayed": {
+    "mean": 0.1432,
+    "per_seed": [
+     0.1719,
+     0.1953,
+     0.0625
+    ]
+   },
+   "memory_mixed": {
+    "mean": 0.581,
+    "per_seed": [
+     0.6612,
+     0.5701,
+     0.5116
+    ]
+   },
+   "local": {
+    "mean": 0.8337,
+    "per_seed": [
+     0.877,
+     0.8105,
+     0.8135
+    ]
+   },
+   "lookup": {
+    "mean": 0.7973,
+    "per_seed": [
+     0.8367,
+     0.7882,
+     0.7672
+    ]
+   }
+  },
+  "pretrained": {
+   "assoc4": {
+    "mean": 0.2191,
+    "per_seed": [
+     0.2599,
+     0.1329,
+     0.2644
+    ]
+   },
+   "register": {
+    "mean": 1.0,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "retain16": {
+    "mean": 1.0,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "register_lookup": {
+    "mean": 0.0573,
+    "per_seed": [
+     0.0781,
+     0.0312,
+     0.0625
+    ]
+   },
+   "delayed": {
+    "mean": 0.0677,
+    "per_seed": [
+     0.0547,
+     0.0938,
+     0.0547
+    ]
+   },
+   "memory_mixed": {
+    "mean": 0.1646,
+    "per_seed": [
+     0.1846,
+     0.1379,
+     0.1713
+    ]
+   },
+   "local": {
+    "mean": 0.087,
+    "per_seed": [
+     0.0786,
+     0.1119,
+     0.0706
+    ]
+   },
+   "lookup": {
+    "mean": 0.1192,
+    "per_seed": [
+     0.0955,
+     0.2315,
+     0.0306
+    ]
+   }
+  },
+  "pretrained_calibrated": {
+   "assoc4": {
+    "mean": 0.2629,
+    "per_seed": [
+     0.3051,
+     0.1503,
+     0.3333
+    ]
+   },
+   "register": {
+    "mean": 0.9965,
+    "per_seed": [
+     1.0,
+     1.0,
+     0.9896
+    ]
+   },
+   "retain16": {
+    "mean": 0.9948,
+    "per_seed": [
+     1.0,
+     0.9844,
+     1.0
+    ]
+   },
+   "register_lookup": {
+    "mean": 0.0868,
+    "per_seed": [
+     0.1406,
+     0.0677,
+     0.0521
+    ]
+   },
+   "delayed": {
+    "mean": 0.1302,
+    "per_seed": [
+     0.1094,
+     0.1797,
+     0.1016
+    ]
+   },
+   "memory_mixed": {
+    "mean": 0.1863,
+    "per_seed": [
+     0.222,
+     0.1563,
+     0.1806
+    ]
+   },
+   "local": {
+    "mean": 0.1183,
+    "per_seed": [
+     0.0917,
+     0.129,
+     0.1341
+    ]
+   },
+   "lookup": {
+    "mean": 0.2463,
+    "per_seed": [
+     0.2814,
+     0.2993,
+     0.1581
+    ]
+   }
+  },
+  "pretrained_learned_calibration": {
+   "assoc4": {
+    "mean": 0.2189,
+    "per_seed": [
+     0.2712,
+     0.104,
+     0.2816
+    ]
+   },
+   "register": {
+    "mean": 1.0,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "retain16": {
+    "mean": 1.0,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "register_lookup": {
+    "mean": 0.0538,
+    "per_seed": [
+     0.0365,
+     0.0469,
+     0.0781
+    ]
+   },
+   "delayed": {
+    "mean": 0.0625,
+    "per_seed": [
+     0.0625,
+     0.0781,
+     0.0469
+    ]
+   },
+   "memory_mixed": {
+    "mean": 0.1647,
+    "per_seed": [
+     0.2033,
+     0.1333,
+     0.1574
+    ]
+   },
+   "local": {
+    "mean": 0.0669,
+    "per_seed": [
+     0.0857,
+     0.0373,
+     0.0776
+    ]
+   },
+   "lookup": {
+    "mean": 0.0841,
+    "per_seed": [
+     0.1219,
+     0.0924,
+     0.038
+    ]
+   }
+  }
+ },
+ "verdict": {
+  "calibration_gain_memory_mixed": 0.0217,
+  "supported": false
+ },
+ "probes": "readout_expressibility.json",
+ "historical_weights": "BLOCKED"
+}

@@ -1,0 +1,4731 @@
+{
+ "schema": "elpis-r14-causal-utilization/1",
+ "arms": {
+  "integ_r13_selected": {
+   "ablations": {
+    "resident": {
+     "lookup": {
+      "accuracy": [
+       0.6633,
+       0.6897,
+       0.6949
+      ],
+      "drop": 0.0
+     },
+     "chain": {
+      "accuracy": [
+       0.6667,
+       0.6752,
+       0.6967
+      ],
+      "drop": 0.0
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6893,
+       0.6736,
+       0.672
+      ],
+      "drop": 0.0
+     },
+     "assoc4": {
+      "accuracy": [
+       0.1299,
+       0.0983,
+       0.0517
+      ],
+      "drop": -0.0057
+     },
+     "register": {
+      "accuracy": [
+       0.151,
+       0.099,
+       0.1406
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1146,
+       0.0729,
+       0.0729
+      ],
+      "drop": -0.0017
+     },
+     "delayed": {
+      "accuracy": [
+       0.0078,
+       0.0312,
+       0.1016
+      ],
+      "drop": 0.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.3061,
+       0.2897,
+       0.2778
+      ],
+      "drop": 0.0008
+     },
+     "register_chain": {
+      "accuracy": [
+       0.125,
+       0.1042,
+       0.0677
+      ],
+      "drop": 0.0
+     },
+     "local": {
+      "accuracy": [
+       0.997,
+       0.9869,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.999,
+       0.9971,
+       0.9961
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1162,
+       0.125,
+       0.1152
+      ],
+      "drop": 0.0
+     }
+    },
+    "ersa": {
+     "lookup": {
+      "accuracy": [
+       0.0729,
+       0.053,
+       0.0613
+      ],
+      "drop": 0.6202
+     },
+     "chain": {
+      "accuracy": [
+       0.0574,
+       0.0527,
+       0.0617
+      ],
+      "drop": 0.6223
+     },
+     "chain_64": {
+      "accuracy": [
+       0.0666,
+       0.0577,
+       0.0596
+      ],
+      "drop": 0.617
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0452,
+       0.0231,
+       0.046
+      ],
+      "drop": 0.0495
+     },
+     "register": {
+      "accuracy": [
+       0.1094,
+       0.0833,
+       0.0625
+      ],
+      "drop": 0.0451
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1146,
+       0.0208,
+       0.0312
+      ],
+      "drop": 0.0295
+     },
+     "delayed": {
+      "accuracy": [
+       0.0078,
+       0.0156,
+       0.0547
+      ],
+      "drop": 0.0208
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.0374,
+       0.0437,
+       0.0417
+      ],
+      "drop": 0.251
+     },
+     "register_chain": {
+      "accuracy": [
+       0.099,
+       0.0885,
+       0.0729
+      ],
+      "drop": 0.0122
+     },
+     "local": {
+      "accuracy": [
+       0.0978,
+       0.1058,
+       0.0887
+      ],
+      "drop": 0.8965
+     },
+     "temporal": {
+      "accuracy": [
+       0.0908,
+       0.0986,
+       0.1123
+      ],
+      "drop": 0.8968
+     },
+     "geometric": {
+      "accuracy": [
+       0.0996,
+       0.0996,
+       0.1084
+      ],
+      "drop": 0.0163
+     }
+    },
+    "apra": {
+     "lookup": {
+      "accuracy": [
+       0.6633,
+       0.6897,
+       0.6949
+      ],
+      "drop": 0.0
+     },
+     "chain": {
+      "accuracy": [
+       0.6667,
+       0.6752,
+       0.6967
+      ],
+      "drop": 0.0
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6893,
+       0.6736,
+       0.672
+      ],
+      "drop": 0.0
+     },
+     "assoc4": {
+      "accuracy": [
+       0.1017,
+       0.0751,
+       0.046
+      ],
+      "drop": 0.0133
+     },
+     "register": {
+      "accuracy": [
+       0.151,
+       0.099,
+       0.1406
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1146,
+       0.0729,
+       0.0677
+      ],
+      "drop": 0.0
+     },
+     "delayed": {
+      "accuracy": [
+       0.0078,
+       0.0312,
+       0.0938
+      ],
+      "drop": 0.0026
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.2944,
+       0.2943,
+       0.287
+      ],
+      "drop": 0.0001
+     },
+     "register_chain": {
+      "accuracy": [
+       0.125,
+       0.099,
+       0.0677
+      ],
+      "drop": 0.0017
+     },
+     "local": {
+      "accuracy": [
+       0.997,
+       0.9869,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.999,
+       0.9971,
+       0.9961
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1162,
+       0.125,
+       0.1152
+      ],
+      "drop": 0.0
+     }
+    }
+   },
+   "substitution": [
+    {
+     "originally_correct": 8,
+     "follow_rate": 0.0
+    },
+    {
+     "originally_correct": 5,
+     "follow_rate": 0.0
+    },
+    {
+     "originally_correct": 3,
+     "follow_rate": 0.0
+    }
+   ]
+  },
+  "integ_indirect": {
+   "ablations": {
+    "resident": {
+     "lookup": {
+      "accuracy": [
+       0.6809,
+       0.7094,
+       0.7181
+      ],
+      "drop": 0.1317
+     },
+     "chain": {
+      "accuracy": [
+       0.6804,
+       0.7071,
+       0.6905
+      ],
+      "drop": 0.075
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6917,
+       0.7055,
+       0.672
+      ],
+      "drop": 0.0708
+     },
+     "assoc4": {
+      "accuracy": [
+       0.4237,
+       0.0636,
+       0.3793
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       0.9948,
+       0.0938,
+       0.9635
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.0885,
+       0.0312,
+       0.0573
+      ],
+      "drop": 0.0087
+     },
+     "delayed": {
+      "accuracy": [
+       0.0,
+       0.0312,
+       0.0703
+      ],
+      "drop": 0.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.1799,
+       0.1632,
+       0.213
+      ],
+      "drop": 0.0008
+     },
+     "register_chain": {
+      "accuracy": [
+       0.1458,
+       0.125,
+       0.0208
+      ],
+      "drop": 0.0
+     },
+     "local": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       1.0,
+       0.999,
+       0.9971
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1152,
+       0.1211,
+       0.1162
+      ],
+      "drop": 0.0
+     }
+    },
+    "ersa": {
+     "lookup": {
+      "accuracy": [
+       0.0628,
+       0.0567,
+       0.0551
+      ],
+      "drop": 0.7763
+     },
+     "chain": {
+      "accuracy": [
+       0.0612,
+       0.0551,
+       0.0604
+      ],
+      "drop": 0.7087
+     },
+     "chain_64": {
+      "accuracy": [
+       0.0727,
+       0.0577,
+       0.0571
+      ],
+      "drop": 0.6981
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0508,
+       0.0636,
+       0.0402
+      ],
+      "drop": 0.2373
+     },
+     "register": {
+      "accuracy": [
+       0.1146,
+       0.0885,
+       0.0677
+      ],
+      "drop": 0.5937
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.125,
+       0.0312,
+       0.0781
+      ],
+      "drop": -0.0104
+     },
+     "delayed": {
+      "accuracy": [
+       0.0312,
+       0.0312,
+       0.0547
+      ],
+      "drop": -0.0052
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.0467,
+       0.0943,
+       0.0718
+      ],
+      "drop": 0.1152
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0833,
+       0.125,
+       0.0365
+      ],
+      "drop": 0.0156
+     },
+     "local": {
+      "accuracy": [
+       0.0978,
+       0.1099,
+       0.0877
+      ],
+      "drop": 0.9015
+     },
+     "temporal": {
+      "accuracy": [
+       0.0898,
+       0.0986,
+       0.1133
+      ],
+      "drop": 0.8981
+     },
+     "geometric": {
+      "accuracy": [
+       0.0986,
+       0.0986,
+       0.1084
+      ],
+      "drop": 0.0156
+     }
+    },
+    "apra": {
+     "lookup": {
+      "accuracy": [
+       0.657,
+       0.7081,
+       0.7047
+      ],
+      "drop": 0.1446
+     },
+     "chain": {
+      "accuracy": [
+       0.6679,
+       0.7022,
+       0.6942
+      ],
+      "drop": 0.0796
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6893,
+       0.7055,
+       0.6696
+      ],
+      "drop": 0.0725
+     },
+     "assoc4": {
+      "accuracy": [
+       0.4237,
+       0.0636,
+       0.3793
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       0.9948,
+       0.0938,
+       0.9635
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.0833,
+       0.0312,
+       0.0625
+      ],
+      "drop": 0.0087
+     },
+     "delayed": {
+      "accuracy": [
+       0.0,
+       0.0312,
+       0.0703
+      ],
+      "drop": 0.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.1799,
+       0.1632,
+       0.213
+      ],
+      "drop": 0.0008
+     },
+     "register_chain": {
+      "accuracy": [
+       0.1458,
+       0.125,
+       0.0208
+      ],
+      "drop": 0.0
+     },
+     "local": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       1.0,
+       0.999,
+       0.9971
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1152,
+       0.1211,
+       0.1162
+      ],
+      "drop": 0.0
+     }
+    }
+   },
+   "substitution": [
+    {
+     "originally_correct": 13,
+     "follow_rate": 0.15384615384615385
+    },
+    {
+     "originally_correct": 9,
+     "follow_rate": 0.0
+    },
+    {
+     "originally_correct": 4,
+     "follow_rate": 0.0
+    }
+   ]
+  },
+  "integ_explicit": {
+   "ablations": {
+    "memory": {
+     "lookup": {
+      "accuracy": [
+       0.5138,
+       0.319,
+       0.3407
+      ],
+      "drop": 0.3822
+     },
+     "chain": {
+      "accuracy": [
+       0.4931,
+       0.2892,
+       0.3674
+      ],
+      "drop": 0.2924
+     },
+     "chain_64": {
+      "accuracy": [
+       0.5092,
+       0.3092,
+       0.3516
+      ],
+      "drop": 0.2697
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0734,
+       0.0405,
+       0.0
+      ],
+      "drop": 0.9582
+     },
+     "register": {
+      "accuracy": [
+       0.1562,
+       0.0938,
+       0.0521
+      ],
+      "drop": 0.8785
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1354,
+       0.0521,
+       0.0729
+      ],
+      "drop": 0.408
+     },
+     "delayed": {
+      "accuracy": [
+       0.0,
+       0.0312,
+       0.1016
+      ],
+      "drop": 0.3516
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.1752,
+       0.1678,
+       0.2083
+      ],
+      "drop": 0.4312
+     },
+     "register_chain": {
+      "accuracy": [
+       0.1302,
+       0.099,
+       0.0521
+      ],
+      "drop": -0.0347
+     },
+     "local": {
+      "accuracy": [
+       0.7329,
+       0.3871,
+       0.4829
+      ],
+      "drop": 0.3004
+     },
+     "temporal": {
+      "accuracy": [
+       0.9844,
+       0.9834,
+       0.9854
+      ],
+      "drop": 0.0013
+     },
+     "geometric": {
+      "accuracy": [
+       0.1562,
+       0.3389,
+       0.3281
+      ],
+      "drop": -0.1514
+     }
+    },
+    "resident": {
+     "lookup": {
+      "accuracy": [
+       0.5289,
+       0.5111,
+       0.489
+      ],
+      "drop": 0.2637
+     },
+     "chain": {
+      "accuracy": [
+       0.5306,
+       0.4645,
+       0.4747
+      ],
+      "drop": 0.1857
+     },
+     "chain_64": {
+      "accuracy": [
+       0.5487,
+       0.4908,
+       0.4559
+      ],
+      "drop": 0.1612
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       1.0,
+       0.9885
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       0.9375,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1354,
+       0.0365,
+       0.0729
+      ],
+      "drop": 0.4132
+     },
+     "delayed": {
+      "accuracy": [
+       0.0,
+       0.0156,
+       0.0781
+      ],
+      "drop": 0.3646
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.5701,
+       0.4828,
+       0.5231
+      ],
+      "drop": 0.0897
+     },
+     "register_chain": {
+      "accuracy": [
+       0.1302,
+       0.099,
+       0.0365
+      ],
+      "drop": -0.0295
+     },
+     "local": {
+      "accuracy": [
+       0.7661,
+       0.631,
+       0.7177
+      ],
+      "drop": 0.1297
+     },
+     "temporal": {
+      "accuracy": [
+       0.9814,
+       0.9824,
+       0.9854
+      ],
+      "drop": 0.0026
+     },
+     "geometric": {
+      "accuracy": [
+       0.1436,
+       0.209,
+       0.2559
+      ],
+      "drop": -0.0798
+     }
+    },
+    "ersa": {
+     "lookup": {
+      "accuracy": [
+       0.0603,
+       0.0665,
+       0.0846
+      ],
+      "drop": 0.7029
+     },
+     "chain": {
+      "accuracy": [
+       0.0599,
+       0.0527,
+       0.0875
+      ],
+      "drop": 0.6089
+     },
+     "chain_64": {
+      "accuracy": [
+       0.0752,
+       0.0712,
+       0.0745
+      ],
+      "drop": 0.5861
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       0.9884,
+       0.977
+      ],
+      "drop": 0.0077
+     },
+     "register": {
+      "accuracy": [
+       0.8438,
+       1.0,
+       0.974
+      ],
+      "drop": 0.0399
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.0625,
+       0.099,
+       0.0417
+      ],
+      "drop": 0.4271
+     },
+     "delayed": {
+      "accuracy": [
+       0.0938,
+       0.0859,
+       0.0391
+      ],
+      "drop": 0.3229
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.3668,
+       0.3517,
+       0.3819
+      ],
+      "drop": 0.2482
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0312,
+       0.0677,
+       0.1146
+      ],
+      "drop": -0.0122
+     },
+     "local": {
+      "accuracy": [
+       0.1008,
+       0.0978,
+       0.0837
+      ],
+      "drop": 0.7406
+     },
+     "temporal": {
+      "accuracy": [
+       0.0898,
+       0.0996,
+       0.1123
+      ],
+      "drop": 0.8851
+     },
+     "geometric": {
+      "accuracy": [
+       0.0977,
+       0.0938,
+       0.1074
+      ],
+      "drop": 0.0234
+     }
+    },
+    "apra": {
+     "lookup": {
+      "accuracy": [
+       0.8078,
+       0.7549,
+       0.7574
+      ],
+      "drop": 0.0
+     },
+     "chain": {
+      "accuracy": [
+       0.7066,
+       0.6532,
+       0.6671
+      ],
+      "drop": 0.0
+     },
+     "chain_64": {
+      "accuracy": [
+       0.7127,
+       0.654,
+       0.6124
+      ],
+      "drop": 0.0
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       1.0,
+       0.9885
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       0.9375,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.9375,
+       0.1354,
+       0.4115
+      ],
+      "drop": 0.0
+     },
+     "delayed": {
+      "accuracy": [
+       0.8438,
+       0.0547,
+       0.2891
+      ],
+      "drop": 0.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.6752,
+       0.5563,
+       0.6157
+      ],
+      "drop": -0.0008
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0,
+       0.1146,
+       0.0625
+      ],
+      "drop": 0.0
+     },
+     "local": {
+      "accuracy": [
+       0.8528,
+       0.8125,
+       0.8387
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.9824,
+       0.9844,
+       0.9902
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1191,
+       0.1348,
+       0.1152
+      ],
+      "drop": 0.0
+     }
+    }
+   },
+   "substitution": [
+    {
+     "originally_correct": 9,
+     "follow_rate": 0.1111111111111111
+    },
+    {
+     "originally_correct": 10,
+     "follow_rate": 0.1
+    },
+    {
+     "originally_correct": 3,
+     "follow_rate": 0.6666666666666666
+    }
+   ]
+  },
+  "integ_integrated": {
+   "ablations": {
+    "memory": {
+     "lookup": {
+      "accuracy": [
+       0.5515,
+       0.6884,
+       0.701
+      ],
+      "drop": 0.0238
+     },
+     "chain": {
+      "accuracy": [
+       0.5743,
+       0.6949,
+       0.6954
+      ],
+      "drop": 0.0107
+     },
+     "chain_64": {
+      "accuracy": [
+       0.5672,
+       0.7018,
+       0.6621
+      ],
+      "drop": 0.0115
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0508,
+       0.0694,
+       0.0575
+      ],
+      "drop": 0.7317
+     },
+     "register": {
+      "accuracy": [
+       0.0365,
+       0.0781,
+       0.0729
+      ],
+      "drop": 0.9288
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1406,
+       0.0625,
+       0.0625
+      ],
+      "drop": -0.0017
+     },
+     "delayed": {
+      "accuracy": [
+       0.0078,
+       0.0312,
+       0.0938
+      ],
+      "drop": 0.0443
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.2079,
+       0.2115,
+       0.2986
+      ],
+      "drop": 0.2948
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0885,
+       0.0469,
+       0.0573
+      ],
+      "drop": 0.0122
+     },
+     "local": {
+      "accuracy": [
+       0.8397,
+       0.996,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.9902,
+       0.9941,
+       0.9951
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1309,
+       0.127,
+       0.1133
+      ],
+      "drop": 0.0
+     }
+    },
+    "resident": {
+     "lookup": {
+      "accuracy": [
+       0.5515,
+       0.6884,
+       0.701
+      ],
+      "drop": 0.0238
+     },
+     "chain": {
+      "accuracy": [
+       0.5743,
+       0.6949,
+       0.6954
+      ],
+      "drop": 0.0107
+     },
+     "chain_64": {
+      "accuracy": [
+       0.5672,
+       0.7018,
+       0.6621
+      ],
+      "drop": 0.0115
+     },
+     "assoc4": {
+      "accuracy": [
+       0.3729,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       1.0,
+       0.974,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1406,
+       0.0625,
+       0.0625
+      ],
+      "drop": -0.0017
+     },
+     "delayed": {
+      "accuracy": [
+       0.0078,
+       0.0312,
+       0.0938
+      ],
+      "drop": 0.0443
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.3154,
+       0.6483,
+       0.6134
+      ],
+      "drop": 0.0085
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0885,
+       0.0469,
+       0.0573
+      ],
+      "drop": 0.0122
+     },
+     "local": {
+      "accuracy": [
+       0.8397,
+       0.996,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.9902,
+       0.9941,
+       0.9951
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1309,
+       0.127,
+       0.1133
+      ],
+      "drop": 0.0
+     }
+    },
+    "ersa": {
+     "lookup": {
+      "accuracy": [
+       0.0603,
+       0.0702,
+       0.0699
+      ],
+      "drop": 0.6039
+     },
+     "chain": {
+      "accuracy": [
+       0.0599,
+       0.0502,
+       0.0727
+      ],
+      "drop": 0.6045
+     },
+     "chain_64": {
+      "accuracy": [
+       0.0703,
+       0.0687,
+       0.0584
+      ],
+      "drop": 0.5895
+     },
+     "assoc4": {
+      "accuracy": [
+       0.3503,
+       0.9942,
+       1.0
+      ],
+      "drop": 0.0095
+     },
+     "register": {
+      "accuracy": [
+       0.974,
+       0.5677,
+       0.9688
+      ],
+      "drop": 0.1545
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1094,
+       0.0312,
+       0.1094
+      ],
+      "drop": 0.0035
+     },
+     "delayed": {
+      "accuracy": [
+       0.0156,
+       0.0312,
+       0.0547
+      ],
+      "drop": 0.0547
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.1589,
+       0.4529,
+       0.419
+      ],
+      "drop": 0.1906
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0781,
+       0.099,
+       0.099
+      ],
+      "drop": -0.0156
+     },
+     "local": {
+      "accuracy": [
+       0.0948,
+       0.1089,
+       0.0877
+      ],
+      "drop": 0.8474
+     },
+     "temporal": {
+      "accuracy": [
+       0.0898,
+       0.0996,
+       0.1133
+      ],
+      "drop": 0.8923
+     },
+     "geometric": {
+      "accuracy": [
+       0.0986,
+       0.0977,
+       0.1064
+      ],
+      "drop": 0.0228
+     }
+    },
+    "apra": {
+     "lookup": {
+      "accuracy": [
+       0.5515,
+       0.7254,
+       0.7353
+      ],
+      "drop": 0.0
+     },
+     "chain": {
+      "accuracy": [
+       0.5743,
+       0.7096,
+       0.7127
+      ],
+      "drop": 0.0
+     },
+     "chain_64": {
+      "accuracy": [
+       0.5672,
+       0.7178,
+       0.6807
+      ],
+      "drop": 0.0
+     },
+     "assoc4": {
+      "accuracy": [
+       0.3729,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       1.0,
+       0.974,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1406,
+       0.0625,
+       0.0573
+      ],
+      "drop": 0.0
+     },
+     "delayed": {
+      "accuracy": [
+       0.0078,
+       0.0469,
+       0.2109
+      ],
+      "drop": 0.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.3154,
+       0.6621,
+       0.6319
+      ],
+      "drop": -0.0023
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0885,
+       0.0469,
+       0.0938
+      ],
+      "drop": 0.0
+     },
+     "local": {
+      "accuracy": [
+       0.8397,
+       0.996,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.9902,
+       0.9941,
+       0.9951
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1309,
+       0.127,
+       0.1133
+      ],
+      "drop": 0.0
+     }
+    }
+   },
+   "substitution": [
+    {
+     "originally_correct": 7,
+     "follow_rate": 0.0
+    },
+    {
+     "originally_correct": 9,
+     "follow_rate": 0.2222222222222222
+    },
+    {
+     "originally_correct": 6,
+     "follow_rate": 0.16666666666666666
+    }
+   ]
+  },
+  "integ_fixed_ops": {
+   "ablations": {
+    "memory": {
+     "lookup": {
+      "accuracy": [
+       0.9058,
+       0.6663,
+       0.7059
+      ],
+      "drop": -0.0008
+     },
+     "chain": {
+      "accuracy": [
+       0.9001,
+       0.6593,
+       0.6979
+      ],
+      "drop": -0.0008
+     },
+     "chain_64": {
+      "accuracy": [
+       0.9137,
+       0.6626,
+       0.6658
+      ],
+      "drop": -0.0029
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0452,
+       0.0289,
+       0.069
+      ],
+      "drop": 0.3376
+     },
+     "register": {
+      "accuracy": [
+       0.1562,
+       0.0781,
+       0.1146
+      ],
+      "drop": 0.0069
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.0885,
+       0.0625,
+       0.0729
+      ],
+      "drop": -0.0035
+     },
+     "delayed": {
+      "accuracy": [
+       0.0703,
+       0.0312,
+       0.0703
+      ],
+      "drop": 0.0078
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.3061,
+       0.2874,
+       0.2963
+      ],
+      "drop": 0.0408
+     },
+     "register_chain": {
+      "accuracy": [
+       0.1146,
+       0.0781,
+       0.0729
+      ],
+      "drop": -0.0174
+     },
+     "local": {
+      "accuracy": [
+       0.9758,
+       0.9335,
+       0.997
+      ],
+      "drop": 0.0007
+     },
+     "temporal": {
+      "accuracy": [
+       0.9941,
+       0.9961,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1172,
+       0.1309,
+       0.1133
+      ],
+      "drop": -0.0003
+     }
+    },
+    "resident": {
+     "lookup": {
+      "accuracy": [
+       0.6344,
+       0.6675,
+       0.7059
+      ],
+      "drop": 0.0892
+     },
+     "chain": {
+      "accuracy": [
+       0.6492,
+       0.6605,
+       0.6967
+      ],
+      "drop": 0.0828
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6708,
+       0.6626,
+       0.6621
+      ],
+      "drop": 0.0793
+     },
+     "assoc4": {
+      "accuracy": [
+       0.4294,
+       0.4277,
+       0.2989
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       0.1615,
+       0.0833,
+       0.125
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.0938,
+       0.0417,
+       0.0833
+      ],
+      "drop": -0.0017
+     },
+     "delayed": {
+      "accuracy": [
+       0.0234,
+       0.0391,
+       0.0938
+      ],
+      "drop": 0.013
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.2407,
+       0.3264,
+       0.3704
+      ],
+      "drop": 0.0249
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0729,
+       0.0208,
+       0.0677
+      ],
+      "drop": 0.0174
+     },
+     "local": {
+      "accuracy": [
+       0.9798,
+       0.9365,
+       0.997
+      ],
+      "drop": -0.0017
+     },
+     "temporal": {
+      "accuracy": [
+       0.9971,
+       0.9951,
+       0.998
+      ],
+      "drop": -0.0007
+     },
+     "geometric": {
+      "accuracy": [
+       0.1172,
+       0.1309,
+       0.1133
+      ],
+      "drop": -0.0003
+     }
+    },
+    "ersa": {
+     "lookup": {
+      "accuracy": [
+       0.0603,
+       0.048,
+       0.0551
+      ],
+      "drop": 0.704
+     },
+     "chain": {
+      "accuracy": [
+       0.0637,
+       0.0466,
+       0.0641
+      ],
+      "drop": 0.6935
+     },
+     "chain_64": {
+      "accuracy": [
+       0.074,
+       0.0613,
+       0.0484
+      ],
+      "drop": 0.6832
+     },
+     "assoc4": {
+      "accuracy": [
+       0.4294,
+       0.4277,
+       0.2989
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       0.1302,
+       0.0781,
+       0.0833
+      ],
+      "drop": 0.026
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1042,
+       0.0208,
+       0.0417
+      ],
+      "drop": 0.0156
+     },
+     "delayed": {
+      "accuracy": [
+       0.0156,
+       0.0312,
+       0.0859
+      ],
+      "drop": 0.0208
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.0841,
+       0.1356,
+       0.1528
+      ],
+      "drop": 0.2132
+     },
+     "register_chain": {
+      "accuracy": [
+       0.099,
+       0.0156,
+       0.0469
+      ],
+      "drop": 0.0174
+     },
+     "local": {
+      "accuracy": [
+       0.1008,
+       0.1048,
+       0.0877
+      ],
+      "drop": 0.8716
+     },
+     "temporal": {
+      "accuracy": [
+       0.0898,
+       0.1016,
+       0.1143
+      ],
+      "drop": 0.8942
+     },
+     "geometric": {
+      "accuracy": [
+       0.0967,
+       0.1045,
+       0.1064
+      ],
+      "drop": 0.0176
+     }
+    },
+    "apra": {
+     "lookup": {
+      "accuracy": [
+       0.6482,
+       0.6675,
+       0.7059
+      ],
+      "drop": 0.0846
+     },
+     "chain": {
+      "accuracy": [
+       0.6479,
+       0.6618,
+       0.6967
+      ],
+      "drop": 0.0828
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6658,
+       0.6613,
+       0.6621
+      ],
+      "drop": 0.0814
+     },
+     "assoc4": {
+      "accuracy": [
+       0.4294,
+       0.4277,
+       0.2989
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       0.1458,
+       0.0885,
+       0.1198
+      ],
+      "drop": 0.0052
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.125,
+       0.0417,
+       0.0729
+      ],
+      "drop": -0.0087
+     },
+     "delayed": {
+      "accuracy": [
+       0.0078,
+       0.0391,
+       0.1016
+      ],
+      "drop": 0.0156
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.2453,
+       0.3011,
+       0.3565
+      ],
+      "drop": 0.0364
+     },
+     "register_chain": {
+      "accuracy": [
+       0.1458,
+       0.0156,
+       0.0625
+      ],
+      "drop": -0.0035
+     },
+     "local": {
+      "accuracy": [
+       0.9819,
+       0.9375,
+       0.997
+      ],
+      "drop": -0.0027
+     },
+     "temporal": {
+      "accuracy": [
+       0.998,
+       0.9951,
+       0.998
+      ],
+      "drop": -0.001
+     },
+     "geometric": {
+      "accuracy": [
+       0.1172,
+       0.1299,
+       0.1133
+      ],
+      "drop": 0.0
+     }
+    }
+   },
+   "substitution": [
+    {
+     "originally_correct": 102,
+     "follow_rate": 0.9705882352941176
+    },
+    {
+     "originally_correct": 9,
+     "follow_rate": 0.0
+    },
+    {
+     "originally_correct": 6,
+     "follow_rate": 0.0
+    }
+   ]
+  },
+  "integ_random_ops": {
+   "ablations": {
+    "memory": {
+     "lookup": {
+      "accuracy": [
+       0.6646,
+       0.6872,
+       0.6912
+      ],
+      "drop": 0.0
+     },
+     "chain": {
+      "accuracy": [
+       0.6617,
+       0.6973,
+       0.688
+      ],
+      "drop": 0.0
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6868,
+       0.6933,
+       0.6534
+      ],
+      "drop": 0.0
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0904,
+       0.104,
+       0.0575
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       0.1823,
+       0.0885,
+       0.1146
+      ],
+      "drop": -0.0017
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1354,
+       0.0729,
+       0.0677
+      ],
+      "drop": -0.0017
+     },
+     "delayed": {
+      "accuracy": [
+       0.0156,
+       0.0391,
+       0.0938
+      ],
+      "drop": 0.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.2547,
+       0.2874,
+       0.2917
+      ],
+      "drop": -0.0
+     },
+     "register_chain": {
+      "accuracy": [
+       0.1146,
+       0.0521,
+       0.0729
+      ],
+      "drop": 0.0
+     },
+     "local": {
+      "accuracy": [
+       0.995,
+       0.998,
+       0.997
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.998,
+       0.9961,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1162,
+       0.125,
+       0.1143
+      ],
+      "drop": 0.0
+     }
+    },
+    "resident": {
+     "lookup": {
+      "accuracy": [
+       0.6646,
+       0.6872,
+       0.6912
+      ],
+      "drop": 0.0
+     },
+     "chain": {
+      "accuracy": [
+       0.6617,
+       0.6973,
+       0.688
+      ],
+      "drop": 0.0
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6868,
+       0.6933,
+       0.6534
+      ],
+      "drop": 0.0
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0904,
+       0.1098,
+       0.0632
+      ],
+      "drop": -0.0038
+     },
+     "register": {
+      "accuracy": [
+       0.1771,
+       0.0885,
+       0.1198
+      ],
+      "drop": -0.0017
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1354,
+       0.0729,
+       0.0677
+      ],
+      "drop": -0.0017
+     },
+     "delayed": {
+      "accuracy": [
+       0.0156,
+       0.0391,
+       0.0938
+      ],
+      "drop": 0.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.25,
+       0.2897,
+       0.2917
+      ],
+      "drop": 0.0008
+     },
+     "register_chain": {
+      "accuracy": [
+       0.1146,
+       0.0521,
+       0.0729
+      ],
+      "drop": 0.0
+     },
+     "local": {
+      "accuracy": [
+       0.995,
+       0.998,
+       0.997
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.998,
+       0.9961,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1162,
+       0.125,
+       0.1143
+      ],
+      "drop": 0.0
+     }
+    },
+    "ersa": {
+     "lookup": {
+      "accuracy": [
+       0.0603,
+       0.0591,
+       0.0588
+      ],
+      "drop": 0.6216
+     },
+     "chain": {
+      "accuracy": [
+       0.0549,
+       0.0453,
+       0.0592
+      ],
+      "drop": 0.6292
+     },
+     "chain_64": {
+      "accuracy": [
+       0.074,
+       0.0552,
+       0.0609
+      ],
+      "drop": 0.6145
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0508,
+       0.0405,
+       0.0747
+      ],
+      "drop": 0.0286
+     },
+     "register": {
+      "accuracy": [
+       0.1302,
+       0.0781,
+       0.099
+      ],
+      "drop": 0.0243
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1042,
+       0.0365,
+       0.0521
+      ],
+      "drop": 0.026
+     },
+     "delayed": {
+      "accuracy": [
+       0.0,
+       0.0312,
+       0.0547
+      ],
+      "drop": 0.0208
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.0397,
+       0.0483,
+       0.044
+      ],
+      "drop": 0.2339
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0781,
+       0.1042,
+       0.0781
+      ],
+      "drop": -0.0069
+     },
+     "local": {
+      "accuracy": [
+       0.0988,
+       0.1099,
+       0.0877
+      ],
+      "drop": 0.8978
+     },
+     "temporal": {
+      "accuracy": [
+       0.0898,
+       0.0996,
+       0.1123
+      ],
+      "drop": 0.8968
+     },
+     "geometric": {
+      "accuracy": [
+       0.1006,
+       0.0986,
+       0.1074
+      ],
+      "drop": 0.0163
+     }
+    },
+    "apra": {
+     "lookup": {
+      "accuracy": [
+       0.6658,
+       0.6872,
+       0.6912
+      ],
+      "drop": -0.0004
+     },
+     "chain": {
+      "accuracy": [
+       0.6617,
+       0.6973,
+       0.688
+      ],
+      "drop": 0.0
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6868,
+       0.6933,
+       0.6547
+      ],
+      "drop": -0.0004
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0847,
+       0.0925,
+       0.0402
+      ],
+      "drop": 0.0115
+     },
+     "register": {
+      "accuracy": [
+       0.1458,
+       0.0833,
+       0.1146
+      ],
+      "drop": 0.0122
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1354,
+       0.0729,
+       0.0677
+      ],
+      "drop": -0.0017
+     },
+     "delayed": {
+      "accuracy": [
+       0.0234,
+       0.0391,
+       0.1016
+      ],
+      "drop": -0.0052
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.2477,
+       0.2828,
+       0.287
+      ],
+      "drop": 0.0054
+     },
+     "register_chain": {
+      "accuracy": [
+       0.1146,
+       0.0521,
+       0.0729
+      ],
+      "drop": 0.0
+     },
+     "local": {
+      "accuracy": [
+       0.995,
+       0.998,
+       0.997
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.998,
+       0.9961,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1162,
+       0.125,
+       0.1143
+      ],
+      "drop": 0.0
+     }
+    }
+   },
+   "substitution": [
+    {
+     "originally_correct": 6,
+     "follow_rate": 0.0
+    },
+    {
+     "originally_correct": 7,
+     "follow_rate": 0.0
+    },
+    {
+     "originally_correct": 3,
+     "follow_rate": 0.0
+    }
+   ]
+  },
+  "integ_oracle_ops": {
+   "ablations": {
+    "memory": {
+     "lookup": {
+      "accuracy": [
+       0.9334,
+       0.9433,
+       0.9547
+      ],
+      "drop": 0.0
+     },
+     "chain": {
+      "accuracy": [
+       0.9301,
+       0.9608,
+       0.9223
+      ],
+      "drop": 0.0
+     },
+     "chain_64": {
+      "accuracy": [
+       0.926,
+       0.9595,
+       0.8894
+      ],
+      "drop": 0.0
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "drop": 1.0
+     },
+     "register": {
+      "accuracy": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "drop": 1.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.0,
+       0.0,
+       0.0052
+      ],
+      "drop": 0.9983
+     },
+     "delayed": {
+      "accuracy": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "drop": 1.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.3364,
+       0.3494,
+       0.4051
+      ],
+      "drop": 0.3961
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0208,
+       0.0,
+       0.0104
+      ],
+      "drop": 0.0
+     },
+     "local": {
+      "accuracy": [
+       0.9748,
+       0.995,
+       0.9899
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.9941,
+       0.9941,
+       0.999
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1172,
+       0.123,
+       0.1133
+      ],
+      "drop": 0.0
+     }
+    },
+    "resident": {
+     "lookup": {
+      "accuracy": [
+       0.6382,
+       0.6872,
+       0.6875
+      ],
+      "drop": 0.2728
+     },
+     "chain": {
+      "accuracy": [
+       0.6554,
+       0.6777,
+       0.6732
+      ],
+      "drop": 0.2689
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6634,
+       0.6945,
+       0.646
+      ],
+      "drop": 0.257
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "drop": 1.0
+     },
+     "delayed": {
+      "accuracy": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "drop": 1.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.6495,
+       0.6598,
+       0.6991
+      ],
+      "drop": 0.0903
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0052,
+       0.0,
+       0.0
+      ],
+      "drop": 0.0087
+     },
+     "local": {
+      "accuracy": [
+       0.9778,
+       0.997,
+       0.9929
+      ],
+      "drop": -0.0027
+     },
+     "temporal": {
+      "accuracy": [
+       0.9941,
+       0.9941,
+       0.999
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1162,
+       0.123,
+       0.1133
+      ],
+      "drop": 0.0003
+     }
+    },
+    "ersa": {
+     "lookup": {
+      "accuracy": [
+       0.0641,
+       0.0603,
+       0.0613
+      ],
+      "drop": 0.8819
+     },
+     "chain": {
+      "accuracy": [
+       0.0587,
+       0.0613,
+       0.0752
+      ],
+      "drop": 0.8727
+     },
+     "chain_64": {
+      "accuracy": [
+       0.0789,
+       0.0773,
+       0.0683
+      ],
+      "drop": 0.8501
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "delayed": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.4439,
+       0.4759,
+       0.4514
+      ],
+      "drop": 0.3027
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0208,
+       0.0,
+       0.0052
+      ],
+      "drop": 0.0017
+     },
+     "local": {
+      "accuracy": [
+       0.0968,
+       0.1099,
+       0.0867
+      ],
+      "drop": 0.8888
+     },
+     "temporal": {
+      "accuracy": [
+       0.0898,
+       0.0996,
+       0.1123
+      ],
+      "drop": 0.8952
+     },
+     "geometric": {
+      "accuracy": [
+       0.1016,
+       0.1006,
+       0.1074
+      ],
+      "drop": 0.0146
+     }
+    },
+    "apra": {
+     "lookup": {
+      "accuracy": [
+       0.6332,
+       0.6823,
+       0.6863
+      ],
+      "drop": 0.2766
+     },
+     "chain": {
+      "accuracy": [
+       0.6467,
+       0.6789,
+       0.6695
+      ],
+      "drop": 0.2727
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6584,
+       0.6994,
+       0.646
+      ],
+      "drop": 0.2571
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "delayed": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.6449,
+       0.6644,
+       0.6968
+      ],
+      "drop": 0.0911
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0052,
+       0.0,
+       0.0
+      ],
+      "drop": 0.0087
+     },
+     "local": {
+      "accuracy": [
+       0.9778,
+       0.997,
+       0.9929
+      ],
+      "drop": -0.0027
+     },
+     "temporal": {
+      "accuracy": [
+       0.9951,
+       0.9941,
+       0.999
+      ],
+      "drop": -0.0003
+     },
+     "geometric": {
+      "accuracy": [
+       0.1172,
+       0.123,
+       0.1133
+      ],
+      "drop": 0.0
+     }
+    }
+   },
+   "substitution": [
+    {
+     "originally_correct": 103,
+     "follow_rate": 0.9902912621359223
+    },
+    {
+     "originally_correct": 121,
+     "follow_rate": 0.9669421487603306
+    },
+    {
+     "originally_correct": 90,
+     "follow_rate": 0.9666666666666667
+    }
+   ]
+  },
+  "integ_no_access": {
+   "ablations": {
+    "memory": {
+     "lookup": {
+      "accuracy": [
+       0.6696,
+       0.6884,
+       0.7047
+      ],
+      "drop": 0.0
+     },
+     "chain": {
+      "accuracy": [
+       0.6667,
+       0.6936,
+       0.7004
+      ],
+      "drop": 0.0
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6831,
+       0.7055,
+       0.6696
+      ],
+      "drop": 0.0
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0904,
+       0.1214,
+       0.0402
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       0.1823,
+       0.099,
+       0.1146
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1354,
+       0.0625,
+       0.0469
+      ],
+      "drop": 0.0
+     },
+     "delayed": {
+      "accuracy": [
+       0.0156,
+       0.0391,
+       0.0859
+      ],
+      "drop": 0.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.2757,
+       0.308,
+       0.338
+      ],
+      "drop": 0.0
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0938,
+       0.0729,
+       0.0677
+      ],
+      "drop": 0.0
+     },
+     "local": {
+      "accuracy": [
+       0.9889,
+       0.996,
+       0.997
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.9951,
+       0.9961,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1152,
+       0.125,
+       0.1143
+      ],
+      "drop": 0.0
+     }
+    },
+    "resident": {
+     "lookup": {
+      "accuracy": [
+       0.6696,
+       0.6884,
+       0.7047
+      ],
+      "drop": 0.0
+     },
+     "chain": {
+      "accuracy": [
+       0.6667,
+       0.6936,
+       0.7004
+      ],
+      "drop": 0.0
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6831,
+       0.7055,
+       0.6696
+      ],
+      "drop": 0.0
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0904,
+       0.1214,
+       0.0402
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       0.1823,
+       0.099,
+       0.1146
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1354,
+       0.0625,
+       0.0469
+      ],
+      "drop": 0.0
+     },
+     "delayed": {
+      "accuracy": [
+       0.0156,
+       0.0391,
+       0.0859
+      ],
+      "drop": 0.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.2757,
+       0.308,
+       0.338
+      ],
+      "drop": 0.0
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0938,
+       0.0729,
+       0.0677
+      ],
+      "drop": 0.0
+     },
+     "local": {
+      "accuracy": [
+       0.9889,
+       0.996,
+       0.997
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.9951,
+       0.9961,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1152,
+       0.125,
+       0.1143
+      ],
+      "drop": 0.0
+     }
+    },
+    "ersa": {
+     "lookup": {
+      "accuracy": [
+       0.0666,
+       0.0505,
+       0.0588
+      ],
+      "drop": 0.6289
+     },
+     "chain": {
+      "accuracy": [
+       0.0587,
+       0.0551,
+       0.0666
+      ],
+      "drop": 0.6268
+     },
+     "chain_64": {
+      "accuracy": [
+       0.0666,
+       0.0577,
+       0.0596
+      ],
+      "drop": 0.6248
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0621,
+       0.0694,
+       0.0632
+      ],
+      "drop": 0.0191
+     },
+     "register": {
+      "accuracy": [
+       0.1406,
+       0.0677,
+       0.0938
+      ],
+      "drop": 0.0313
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1094,
+       0.0469,
+       0.0417
+      ],
+      "drop": 0.0156
+     },
+     "delayed": {
+      "accuracy": [
+       0.0078,
+       0.0234,
+       0.0312
+      ],
+      "drop": 0.026
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.0397,
+       0.0621,
+       0.037
+      ],
+      "drop": 0.261
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0833,
+       0.0781,
+       0.0833
+      ],
+      "drop": -0.0035
+     },
+     "local": {
+      "accuracy": [
+       0.0978,
+       0.1099,
+       0.0877
+      ],
+      "drop": 0.8955
+     },
+     "temporal": {
+      "accuracy": [
+       0.0898,
+       0.0996,
+       0.1123
+      ],
+      "drop": 0.8958
+     },
+     "geometric": {
+      "accuracy": [
+       0.0996,
+       0.0967,
+       0.1074
+      ],
+      "drop": 0.0169
+     }
+    },
+    "apra": {
+     "lookup": {
+      "accuracy": [
+       0.6696,
+       0.6884,
+       0.7047
+      ],
+      "drop": 0.0
+     },
+     "chain": {
+      "accuracy": [
+       0.6667,
+       0.6936,
+       0.7004
+      ],
+      "drop": 0.0
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6831,
+       0.7055,
+       0.6696
+      ],
+      "drop": 0.0
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0847,
+       0.0867,
+       0.0287
+      ],
+      "drop": 0.0173
+     },
+     "register": {
+      "accuracy": [
+       0.1406,
+       0.0625,
+       0.125
+      ],
+      "drop": 0.0226
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1302,
+       0.0625,
+       0.0521
+      ],
+      "drop": 0.0
+     },
+     "delayed": {
+      "accuracy": [
+       0.0391,
+       0.0391,
+       0.0859
+      ],
+      "drop": -0.0078
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.2617,
+       0.2989,
+       0.3241
+      ],
+      "drop": 0.0124
+     },
+     "register_chain": {
+      "accuracy": [
+       0.1042,
+       0.0729,
+       0.0677
+      ],
+      "drop": -0.0035
+     },
+     "local": {
+      "accuracy": [
+       0.9889,
+       0.996,
+       0.997
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.9951,
+       0.9961,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1152,
+       0.125,
+       0.1143
+      ],
+      "drop": 0.0
+     }
+    }
+   },
+   "substitution": [
+    {
+     "originally_correct": 8,
+     "follow_rate": 0.0
+    },
+    {
+     "originally_correct": 7,
+     "follow_rate": 0.0
+    },
+    {
+     "originally_correct": 5,
+     "follow_rate": 0.0
+    }
+   ]
+  },
+  "integ_lookup_diagnostic": {
+   "ablations": {
+    "memory": {
+     "lookup": {
+      "accuracy": [
+       0.6796,
+       0.6823,
+       0.6961
+      ],
+      "drop": 0.0566
+     },
+     "chain": {
+      "accuracy": [
+       0.6804,
+       0.6949,
+       0.688
+      ],
+      "drop": 0.0273
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6868,
+       0.7006,
+       0.6584
+      ],
+      "drop": 0.0243
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "drop": 1.0
+     },
+     "register": {
+      "accuracy": [
+       0.0573,
+       0.0417,
+       0.0625
+      ],
+      "drop": 0.9462
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.099,
+       0.1198,
+       0.0365
+      ],
+      "drop": 0.0625
+     },
+     "delayed": {
+      "accuracy": [
+       0.0312,
+       0.0547,
+       0.0859
+      ],
+      "drop": 0.0521
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.3084,
+       0.2805,
+       0.2708
+      ],
+      "drop": 0.3527
+     },
+     "register_chain": {
+      "accuracy": [
+       0.1562,
+       0.0677,
+       0.1042
+      ],
+      "drop": -0.0243
+     },
+     "local": {
+      "accuracy": [
+       0.996,
+       0.9758,
+       0.996
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.9961,
+       0.9922,
+       0.999
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1152,
+       0.1338,
+       0.1133
+      ],
+      "drop": 0.0
+     }
+    },
+    "resident": {
+     "lookup": {
+      "accuracy": [
+       0.6646,
+       0.6823,
+       0.6912
+      ],
+      "drop": 0.0633
+     },
+     "chain": {
+      "accuracy": [
+       0.6654,
+       0.6863,
+       0.6831
+      ],
+      "drop": 0.0367
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6794,
+       0.6957,
+       0.6509
+      ],
+      "drop": 0.0309
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.099,
+       0.1198,
+       0.0365
+      ],
+      "drop": 0.0625
+     },
+     "delayed": {
+      "accuracy": [
+       0.0312,
+       0.0547,
+       0.0938
+      ],
+      "drop": 0.0495
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.6005,
+       0.6552,
+       0.6204
+      ],
+      "drop": 0.0139
+     },
+     "register_chain": {
+      "accuracy": [
+       0.1562,
+       0.0677,
+       0.1042
+      ],
+      "drop": -0.0243
+     },
+     "local": {
+      "accuracy": [
+       0.996,
+       0.9758,
+       0.998
+      ],
+      "drop": -0.0007
+     },
+     "temporal": {
+      "accuracy": [
+       0.9961,
+       0.9922,
+       0.999
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1152,
+       0.1338,
+       0.1133
+      ],
+      "drop": 0.0
+     }
+    },
+    "ersa": {
+     "lookup": {
+      "accuracy": [
+       0.0804,
+       0.069,
+       0.0846
+      ],
+      "drop": 0.6646
+     },
+     "chain": {
+      "accuracy": [
+       0.0649,
+       0.0588,
+       0.0777
+      ],
+      "drop": 0.6479
+     },
+     "chain_64": {
+      "accuracy": [
+       0.0789,
+       0.0748,
+       0.0696
+      ],
+      "drop": 0.6318
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       0.9942,
+       1.0
+      ],
+      "drop": 0.0019
+     },
+     "register": {
+      "accuracy": [
+       0.6875,
+       0.9792,
+       0.9583
+      ],
+      "drop": 0.125
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1042,
+       0.0625,
+       0.1094
+      ],
+      "drop": 0.0556
+     },
+     "delayed": {
+      "accuracy": [
+       0.0234,
+       0.0625,
+       0.0312
+      ],
+      "drop": 0.0703
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.3341,
+       0.4276,
+       0.3958
+      ],
+      "drop": 0.2534
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0677,
+       0.0781,
+       0.099
+      ],
+      "drop": 0.0035
+     },
+     "local": {
+      "accuracy": [
+       0.0988,
+       0.1109,
+       0.0877
+      ],
+      "drop": 0.8901
+     },
+     "temporal": {
+      "accuracy": [
+       0.0898,
+       0.1016,
+       0.1133
+      ],
+      "drop": 0.8942
+     },
+     "geometric": {
+      "accuracy": [
+       0.0957,
+       0.1006,
+       0.1064
+      ],
+      "drop": 0.0199
+     }
+    },
+    "apra": {
+     "lookup": {
+      "accuracy": [
+       0.7412,
+       0.7143,
+       0.7549
+      ],
+      "drop": 0.0058
+     },
+     "chain": {
+      "accuracy": [
+       0.6966,
+       0.6998,
+       0.7287
+      ],
+      "drop": 0.0066
+     },
+     "chain_64": {
+      "accuracy": [
+       0.7201,
+       0.7117,
+       0.6683
+      ],
+      "drop": 0.0062
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1875,
+       0.125,
+       0.1302
+      ],
+      "drop": 0.0
+     },
+     "delayed": {
+      "accuracy": [
+       0.0781,
+       0.0547,
+       0.1953
+      ],
+      "drop": 0.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.6028,
+       0.6621,
+       0.6412
+      ],
+      "drop": 0.0039
+     },
+     "register_chain": {
+      "accuracy": [
+       0.1198,
+       0.0677,
+       0.0677
+      ],
+      "drop": 0.0
+     },
+     "local": {
+      "accuracy": [
+       0.996,
+       0.9758,
+       0.996
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.9961,
+       0.9922,
+       0.999
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1152,
+       0.1338,
+       0.1133
+      ],
+      "drop": 0.0
+     }
+    }
+   },
+   "substitution": [
+    {
+     "originally_correct": 8,
+     "follow_rate": 0.375
+    },
+    {
+     "originally_correct": 9,
+     "follow_rate": 0.2222222222222222
+    },
+    {
+     "originally_correct": 6,
+     "follow_rate": 0.5
+    }
+   ]
+  },
+  "integ_zero_cost": {
+   "ablations": {
+    "memory": {
+     "lookup": {
+      "accuracy": [
+       0.8053,
+       0.931,
+       0.6949
+      ],
+      "drop": 0.0551
+     },
+     "chain": {
+      "accuracy": [
+       0.7291,
+       0.8076,
+       0.6954
+      ],
+      "drop": 0.0284
+     },
+     "chain_64": {
+      "accuracy": [
+       0.7423,
+       0.8147,
+       0.6609
+      ],
+      "drop": 0.0364
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0,
+       0.0578,
+       0.0
+      ],
+      "drop": 0.9807
+     },
+     "register": {
+      "accuracy": [
+       0.1198,
+       0.0885,
+       0.0885
+      ],
+      "drop": 0.901
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1146,
+       0.0781,
+       0.0677
+      ],
+      "drop": 0.4965
+     },
+     "delayed": {
+      "accuracy": [
+       0.0469,
+       0.0469,
+       0.0859
+      ],
+      "drop": 0.2187
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.3808,
+       0.3931,
+       0.3472
+      ],
+      "drop": 0.3955
+     },
+     "register_chain": {
+      "accuracy": [
+       0.151,
+       0.1094,
+       0.0625
+      ],
+      "drop": -0.0642
+     },
+     "local": {
+      "accuracy": [
+       0.9849,
+       0.9899,
+       0.997
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.9893,
+       0.9961,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1152,
+       0.123,
+       0.1143
+      ],
+      "drop": 0.0
+     }
+    },
+    "resident": {
+     "lookup": {
+      "accuracy": [
+       0.6495,
+       0.681,
+       0.6912
+      ],
+      "drop": 0.1915
+     },
+     "chain": {
+      "accuracy": [
+       0.6579,
+       0.6961,
+       0.6905
+      ],
+      "drop": 0.091
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6819,
+       0.6871,
+       0.6634
+      ],
+      "drop": 0.0983
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1302,
+       0.0625,
+       0.0677
+      ],
+      "drop": 0.4965
+     },
+     "delayed": {
+      "accuracy": [
+       0.0547,
+       0.0312,
+       0.0938
+      ],
+      "drop": 0.2187
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.7126,
+       0.6207,
+       0.7315
+      ],
+      "drop": 0.081
+     },
+     "register_chain": {
+      "accuracy": [
+       0.1615,
+       0.0938,
+       0.0625
+      ],
+      "drop": -0.0625
+     },
+     "local": {
+      "accuracy": [
+       0.9849,
+       0.9899,
+       0.996
+      ],
+      "drop": 0.0003
+     },
+     "temporal": {
+      "accuracy": [
+       0.9932,
+       0.9961,
+       0.999
+      ],
+      "drop": -0.0016
+     },
+     "geometric": {
+      "accuracy": [
+       0.1162,
+       0.123,
+       0.1143
+      ],
+      "drop": -0.0003
+     }
+    },
+    "ersa": {
+     "lookup": {
+      "accuracy": [
+       0.0779,
+       0.0739,
+       0.0858
+      ],
+      "drop": 0.7863
+     },
+     "chain": {
+      "accuracy": [
+       0.0687,
+       0.0564,
+       0.0826
+      ],
+      "drop": 0.7033
+     },
+     "chain_64": {
+      "accuracy": [
+       0.0838,
+       0.0773,
+       0.0783
+      ],
+      "drop": 0.6959
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       0.9942,
+       1.0
+      ],
+      "drop": 0.0019
+     },
+     "register": {
+      "accuracy": [
+       0.9688,
+       1.0,
+       0.9948
+      ],
+      "drop": 0.0122
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.125,
+       0.1042,
+       0.0417
+      ],
+      "drop": 0.4931
+     },
+     "delayed": {
+      "accuracy": [
+       0.0547,
+       0.1562,
+       0.0625
+      ],
+      "drop": 0.1875
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.4393,
+       0.4552,
+       0.4352
+      ],
+      "drop": 0.326
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0365,
+       0.0938,
+       0.026
+      ],
+      "drop": -0.0087
+     },
+     "local": {
+      "accuracy": [
+       0.0978,
+       0.1079,
+       0.0887
+      ],
+      "drop": 0.8925
+     },
+     "temporal": {
+      "accuracy": [
+       0.0889,
+       0.0996,
+       0.1123
+      ],
+      "drop": 0.8942
+     },
+     "geometric": {
+      "accuracy": [
+       0.0977,
+       0.0986,
+       0.1084
+      ],
+      "drop": 0.016
+     }
+    },
+    "apra": {
+     "lookup": {
+      "accuracy": [
+       0.7977,
+       0.6724,
+       0.7953
+      ],
+      "drop": 0.1103
+     },
+     "chain": {
+      "accuracy": [
+       0.7191,
+       0.6654,
+       0.7596
+      ],
+      "drop": 0.0578
+     },
+     "chain_64": {
+      "accuracy": [
+       0.7312,
+       0.6859,
+       0.7292
+      ],
+      "drop": 0.0603
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.8385,
+       0.2188,
+       0.651
+      ],
+      "drop": 0.0139
+     },
+     "delayed": {
+      "accuracy": [
+       0.4453,
+       0.0781,
+       0.3203
+      ],
+      "drop": -0.0026
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.722,
+       0.6,
+       0.7616
+      ],
+      "drop": 0.0747
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0104,
+       0.0365,
+       0.0521
+      ],
+      "drop": 0.0104
+     },
+     "local": {
+      "accuracy": [
+       0.9738,
+       0.9688,
+       0.9698
+      ],
+      "drop": 0.0198
+     },
+     "temporal": {
+      "accuracy": [
+       0.9824,
+       0.9854,
+       0.9814
+      ],
+      "drop": 0.0114
+     },
+     "geometric": {
+      "accuracy": [
+       0.1162,
+       0.1221,
+       0.1201
+      ],
+      "drop": -0.002
+     }
+    }
+   },
+   "substitution": [
+    {
+     "originally_correct": 4,
+     "follow_rate": 0.25
+    },
+    {
+     "originally_correct": 4,
+     "follow_rate": 0.25
+    },
+    {
+     "originally_correct": 3,
+     "follow_rate": 0.3333333333333333
+    }
+   ]
+  },
+  "integ_priced_retrieval": {
+   "ablations": {
+    "memory": {
+     "lookup": {
+      "accuracy": [
+       0.8832,
+       0.7143,
+       0.6985
+      ],
+      "drop": 0.069
+     },
+     "chain": {
+      "accuracy": [
+       0.7715,
+       0.7157,
+       0.6991
+      ],
+      "drop": 0.0341
+     },
+     "chain_64": {
+      "accuracy": [
+       0.7879,
+       0.7104,
+       0.672
+      ],
+      "drop": 0.0292
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0508,
+       0.0405,
+       0.0172
+      ],
+      "drop": 0.9638
+     },
+     "register": {
+      "accuracy": [
+       0.1354,
+       0.0677,
+       0.0469
+      ],
+      "drop": 0.9167
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1406,
+       0.0365,
+       0.0573
+      ],
+      "drop": 0.2622
+     },
+     "delayed": {
+      "accuracy": [
+       0.0078,
+       0.0312,
+       0.0938
+      ],
+      "drop": 0.2656
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.3201,
+       0.269,
+       0.3194
+      ],
+      "drop": 0.3612
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0833,
+       0.1042,
+       0.0625
+      ],
+      "drop": -0.026
+     },
+     "local": {
+      "accuracy": [
+       0.999,
+       0.997,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.9951,
+       0.9961,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1172,
+       0.124,
+       0.1143
+      ],
+      "drop": 0.0
+     }
+    },
+    "resident": {
+     "lookup": {
+      "accuracy": [
+       0.6671,
+       0.6909,
+       0.6973
+      ],
+      "drop": 0.1492
+     },
+     "chain": {
+      "accuracy": [
+       0.6629,
+       0.6973,
+       0.6942
+      ],
+      "drop": 0.0781
+     },
+     "chain_64": {
+      "accuracy": [
+       0.6831,
+       0.6982,
+       0.672
+      ],
+      "drop": 0.0682
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1354,
+       0.0365,
+       0.0573
+      ],
+      "drop": 0.2639
+     },
+     "delayed": {
+      "accuracy": [
+       0.0,
+       0.0312,
+       0.0938
+      ],
+      "drop": 0.2682
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.5584,
+       0.6092,
+       0.6875
+      ],
+      "drop": 0.0457
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0781,
+       0.099,
+       0.0625
+      ],
+      "drop": -0.0226
+     },
+     "local": {
+      "accuracy": [
+       0.998,
+       0.997,
+       0.998
+      ],
+      "drop": 0.0003
+     },
+     "temporal": {
+      "accuracy": [
+       0.9951,
+       0.9961,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1172,
+       0.124,
+       0.1143
+      ],
+      "drop": 0.0
+     }
+    },
+    "ersa": {
+     "lookup": {
+      "accuracy": [
+       0.0879,
+       0.0727,
+       0.0772
+      ],
+      "drop": 0.755
+     },
+     "chain": {
+      "accuracy": [
+       0.0624,
+       0.0662,
+       0.0838
+      ],
+      "drop": 0.6921
+     },
+     "chain_64": {
+      "accuracy": [
+       0.0838,
+       0.0859,
+       0.0708
+      ],
+      "drop": 0.6724
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       0.8613,
+       1.0
+      ],
+      "drop": 0.0462
+     },
+     "register": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1875,
+       0.0312,
+       0.0417
+      ],
+      "drop": 0.2535
+     },
+     "delayed": {
+      "accuracy": [
+       0.1016,
+       0.0781,
+       0.0469
+      ],
+      "drop": 0.2344
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.3435,
+       0.3586,
+       0.4097
+      ],
+      "drop": 0.2935
+     },
+     "register_chain": {
+      "accuracy": [
+       0.2031,
+       0.0938,
+       0.0625
+      ],
+      "drop": -0.0625
+     },
+     "local": {
+      "accuracy": [
+       0.0988,
+       0.1109,
+       0.0867
+      ],
+      "drop": 0.8992
+     },
+     "temporal": {
+      "accuracy": [
+       0.0898,
+       0.0996,
+       0.1123
+      ],
+      "drop": 0.8958
+     },
+     "geometric": {
+      "accuracy": [
+       0.0996,
+       0.0977,
+       0.1055
+      ],
+      "drop": 0.0176
+     }
+    },
+    "apra": {
+     "lookup": {
+      "accuracy": [
+       0.8643,
+       0.814,
+       0.7267
+      ],
+      "drop": 0.0326
+     },
+     "chain": {
+      "accuracy": [
+       0.7578,
+       0.761,
+       0.7152
+      ],
+      "drop": 0.0182
+     },
+     "chain_64": {
+      "accuracy": [
+       0.7645,
+       0.7497,
+       0.6932
+      ],
+      "drop": 0.0168
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.6562,
+       0.3073,
+       0.0573
+      ],
+      "drop": 0.0
+     },
+     "delayed": {
+      "accuracy": [
+       0.5938,
+       0.2422,
+       0.0938
+      ],
+      "drop": 0.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.6262,
+       0.6529,
+       0.6898
+      ],
+      "drop": 0.0078
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0573,
+       0.0469,
+       0.0573
+      ],
+      "drop": 0.0035
+     },
+     "local": {
+      "accuracy": [
+       0.999,
+       0.997,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.9951,
+       0.9961,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1172,
+       0.124,
+       0.1143
+      ],
+      "drop": 0.0
+     }
+    }
+   },
+   "substitution": [
+    {
+     "originally_correct": 2,
+     "follow_rate": 0.0
+    },
+    {
+     "originally_correct": 4,
+     "follow_rate": 0.5
+    },
+    {
+     "originally_correct": 4,
+     "follow_rate": 0.0
+    }
+   ]
+  },
+  "integ_route_retrieval": {
+   "ablations": {
+    "memory": {
+     "lookup": {
+      "accuracy": [
+       0.9158,
+       0.6897,
+       0.7034
+      ],
+      "drop": 0.0
+     },
+     "chain": {
+      "accuracy": [
+       0.8065,
+       0.6961,
+       0.6954
+      ],
+      "drop": 0.0
+     },
+     "chain_64": {
+      "accuracy": [
+       0.8015,
+       0.7006,
+       0.6658
+      ],
+      "drop": 0.0
+     },
+     "assoc4": {
+      "accuracy": [
+       0.0226,
+       0.0231,
+       0.0
+      ],
+      "drop": 0.9848
+     },
+     "register": {
+      "accuracy": [
+       0.1562,
+       0.0885,
+       0.1354
+      ],
+      "drop": 0.8733
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.125,
+       0.0677,
+       0.0781
+      ],
+      "drop": 0.0
+     },
+     "delayed": {
+      "accuracy": [
+       0.0078,
+       0.0312,
+       0.1094
+      ],
+      "drop": 0.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.3785,
+       0.2667,
+       0.3287
+      ],
+      "drop": 0.3922
+     },
+     "register_chain": {
+      "accuracy": [
+       0.1302,
+       0.0469,
+       0.0677
+      ],
+      "drop": 0.0
+     },
+     "local": {
+      "accuracy": [
+       0.994,
+       0.996,
+       0.999
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.9941,
+       0.9951,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1152,
+       0.125,
+       0.1133
+      ],
+      "drop": 0.0
+     }
+    },
+    "resident": {
+     "lookup": {
+      "accuracy": [
+       0.6709,
+       0.6897,
+       0.7034
+      ],
+      "drop": 0.0817
+     },
+     "chain": {
+      "accuracy": [
+       0.6654,
+       0.6961,
+       0.6954
+      ],
+      "drop": 0.047
+     },
+     "chain_64": {
+      "accuracy": [
+       0.688,
+       0.7006,
+       0.6658
+      ],
+      "drop": 0.0378
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1302,
+       0.0625,
+       0.0781
+      ],
+      "drop": -0.0
+     },
+     "delayed": {
+      "accuracy": [
+       0.0078,
+       0.0312,
+       0.1094
+      ],
+      "drop": 0.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.6729,
+       0.6713,
+       0.7199
+      ],
+      "drop": 0.0288
+     },
+     "register_chain": {
+      "accuracy": [
+       0.1302,
+       0.0469,
+       0.0677
+      ],
+      "drop": 0.0
+     },
+     "local": {
+      "accuracy": [
+       0.994,
+       0.996,
+       0.999
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.9951,
+       0.9951,
+       0.998
+      ],
+      "drop": -0.0003
+     },
+     "geometric": {
+      "accuracy": [
+       0.1152,
+       0.125,
+       0.1133
+      ],
+      "drop": 0.0
+     }
+    },
+    "ersa": {
+     "lookup": {
+      "accuracy": [
+       0.0603,
+       0.053,
+       0.065
+      ],
+      "drop": 0.7102
+     },
+     "chain": {
+      "accuracy": [
+       0.0524,
+       0.0515,
+       0.0752
+      ],
+      "drop": 0.673
+     },
+     "chain_64": {
+      "accuracy": [
+       0.0727,
+       0.065,
+       0.0559
+      ],
+      "drop": 0.6581
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       0.948,
+       1.0
+      ],
+      "drop": 0.0173
+     },
+     "register": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.1146,
+       0.0365,
+       0.0469
+      ],
+      "drop": 0.0243
+     },
+     "delayed": {
+      "accuracy": [
+       0.0234,
+       0.0469,
+       0.0625
+      ],
+      "drop": 0.0052
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.4369,
+       0.4874,
+       0.4097
+      ],
+      "drop": 0.2722
+     },
+     "register_chain": {
+      "accuracy": [
+       0.0885,
+       0.0885,
+       0.0885
+      ],
+      "drop": -0.0069
+     },
+     "local": {
+      "accuracy": [
+       0.0988,
+       0.1099,
+       0.0877
+      ],
+      "drop": 0.8975
+     },
+     "temporal": {
+      "accuracy": [
+       0.0898,
+       0.0996,
+       0.1133
+      ],
+      "drop": 0.8949
+     },
+     "geometric": {
+      "accuracy": [
+       0.0986,
+       0.0977,
+       0.1084
+      ],
+      "drop": 0.0163
+     }
+    },
+    "apra": {
+     "lookup": {
+      "accuracy": [
+       0.6696,
+       0.6897,
+       0.7034
+      ],
+      "drop": 0.0821
+     },
+     "chain": {
+      "accuracy": [
+       0.6617,
+       0.6961,
+       0.6954
+      ],
+      "drop": 0.0483
+     },
+     "chain_64": {
+      "accuracy": [
+       0.688,
+       0.7006,
+       0.6658
+      ],
+      "drop": 0.0378
+     },
+     "assoc4": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register": {
+      "accuracy": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "drop": 0.0
+     },
+     "register_lookup": {
+      "accuracy": [
+       0.125,
+       0.0677,
+       0.0781
+      ],
+      "drop": 0.0
+     },
+     "delayed": {
+      "accuracy": [
+       0.0078,
+       0.0312,
+       0.1094
+      ],
+      "drop": 0.0
+     },
+     "memory_mixed": {
+      "accuracy": [
+       0.6729,
+       0.6713,
+       0.7176
+      ],
+      "drop": 0.0296
+     },
+     "register_chain": {
+      "accuracy": [
+       0.1302,
+       0.0521,
+       0.0677
+      ],
+      "drop": -0.0017
+     },
+     "local": {
+      "accuracy": [
+       0.994,
+       0.996,
+       0.999
+      ],
+      "drop": 0.0
+     },
+     "temporal": {
+      "accuracy": [
+       0.9941,
+       0.9951,
+       0.998
+      ],
+      "drop": 0.0
+     },
+     "geometric": {
+      "accuracy": [
+       0.1152,
+       0.125,
+       0.1133
+      ],
+      "drop": 0.0
+     }
+    }
+   },
+   "substitution": [
+    {
+     "originally_correct": 6,
+     "follow_rate": 0.0
+    },
+    {
+     "originally_correct": 7,
+     "follow_rate": 0.0
+    },
+    {
+     "originally_correct": 6,
+     "follow_rate": 0.0
+    }
+   ]
+  }
+ },
+ "inventory": "CAUSAL_ACCESS_MATRIX.json",
+ "controls": "causal_control_qualification.json"
+}

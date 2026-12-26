@@ -1,0 +1,78 @@
+{
+ "schema": "elpis-r14-temporal-state-budget/1",
+ "arms": {
+  "temporal_present": {
+   "trainable": 267390,
+   "memory_parameters": {
+    "interfaces": 5376,
+    "relationship_embedding": 64,
+    "output_heads": 1105,
+    "read_message": 8320,
+    "address": 2340,
+    "total": 17205
+   },
+   "history_bytes_per_drone": 0
+  },
+  "temporal_displaced": {
+   "trainable": 269694,
+   "memory_parameters": {
+    "interfaces": 5376,
+    "relationship_embedding": 64,
+    "output_heads": 1105,
+    "read_message": 8320,
+    "address": 4644,
+    "total": 19509
+   },
+   "history_bytes_per_drone": 0
+  },
+  "temporal_multiscale": {
+   "trainable": 274302,
+   "memory_parameters": {
+    "interfaces": 5376,
+    "relationship_embedding": 64,
+    "output_heads": 1105,
+    "read_message": 8320,
+    "address": 9252,
+    "total": 24117
+   },
+   "history_bytes_per_drone": 4096
+  },
+  "temporal_subspaces": {
+   "trainable": 267650,
+   "memory_parameters": {
+    "interfaces": 5376,
+    "relationship_embedding": 64,
+    "output_heads": 1365,
+    "read_message": 8320,
+    "address": 2340,
+    "total": 17465
+   },
+   "history_bytes_per_drone": 0
+  },
+  "temporal_history_control": {
+   "trainable": 274302,
+   "memory_parameters": {
+    "interfaces": 5376,
+    "relationship_embedding": 64,
+    "output_heads": 1105,
+    "read_message": 8320,
+    "address": 9252,
+    "total": 24117
+   },
+   "history_bytes_per_drone": 0
+  },
+  "temporal_orientation": {
+   "trainable": 269694,
+   "memory_parameters": {
+    "interfaces": 5376,
+    "relationship_embedding": 64,
+    "output_heads": 1105,
+    "read_message": 8320,
+    "address": 4644,
+    "total": 19509
+   },
+   "history_bytes_per_drone": 1536
+  }
+ },
+ "note": "recent bytes (64) are kept by every session; displaced and control arms reuse them"
+}

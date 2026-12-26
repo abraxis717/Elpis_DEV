@@ -1,0 +1,924 @@
+{
+ "schema": "elpis-r14-qualification-matrix/1",
+ "sections": [
+  {
+   "name": "mechanical",
+   "gates": [
+    {
+     "gate": "memory operator contracts (q14_memory_contracts)",
+     "status": "PASS",
+     "checks": "63/63"
+    },
+    {
+     "gate": "event semantics (q14_events)",
+     "status": "PASS",
+     "checks": "19/19"
+    },
+    {
+     "gate": "device placement, protected columns, batching on CPU (q14_device)",
+     "status": "PASS",
+     "checks": "16/16"
+    },
+    {
+     "gate": "no future or oracle information reaches a hard decision",
+     "status": "PASS",
+     "configurations": 3
+    },
+    {
+     "gate": "frozen hash changes across every training run: 0",
+     "status": "PASS",
+     "runs": 159
+    }
+   ]
+  },
+  {
+   "name": "R14C trained commitment",
+   "gates": [
+    {
+     "gate": "commit_expected: soft-hard gap <= 0.05 on composition families",
+     "status": "FAIL",
+     "worst_family": "update",
+     "gap": 0.237,
+     "largest_absolute": 0.237
+    },
+    {
+     "gate": "commit_st: soft-hard gap <= 0.05 on composition families",
+     "status": "PASS",
+     "worst_family": "update",
+     "gap": 0.013,
+     "largest_absolute": 0.0334
+    },
+    {
+     "gate": "commit_annealed: soft-hard gap <= 0.05 on composition families",
+     "status": "PASS",
+     "worst_family": "update",
+     "gap": 0.0447,
+     "largest_absolute": 0.0996
+    },
+    {
+     "gate": "stim_annealed: soft-hard gap <= 0.05 on composition families",
+     "status": "FAIL",
+     "worst_family": "chain",
+     "gap": 0.3492,
+     "largest_absolute": 0.3492
+    },
+    {
+     "gate": "stim_hard_bounded: soft-hard gap <= 0.05 on composition families",
+     "status": "PASS",
+     "worst_family": "chain",
+     "gap": 0.0006,
+     "largest_absolute": 0.0026
+    },
+    {
+     "gate": "stim_hard_forward: straight-through hard-forward stimulation trains",
+     "status": "FAIL",
+     "stopped_seeds": 3,
+     "reason": "gradient norm overflow (stimulation_gradients.json)"
+    }
+   ]
+  },
+  {
+   "name": "R14E second hop",
+   "gates": [
+    {
+     "gate": "successor two-hop >= 0.70 every seed",
+     "status": "FAIL",
+     "per_seed": [
+      0.6111,
+      0.8273,
+      0.7895
+     ]
+    },
+    {
+     "gate": "successor two-hop mean no lower than the R13 selection",
+     "status": "FAIL",
+     "mean": 0.7426,
+     "r13": 0.7885
+    },
+    {
+     "gate": "successor held-out chain >= 0.531 every seed",
+     "status": "FAIL",
+     "per_seed": [
+      0.1198,
+      0.1354,
+      0.099
+     ]
+    },
+    {
+     "gate": "successor second-page substitution follow rate >= 0.90",
+     "status": "PASS",
+     "per_seed": [
+      0.9747,
+      1.0,
+      0.9843
+     ]
+    },
+    {
+     "gate": "successor APRA removal drop >= 0.25 on two-hop",
+     "status": "PASS",
+     "drop": 0.6808
+    }
+   ]
+  },
+  {
+   "name": "R14F operand selection and retrieval",
+   "gates": [
+    {
+     "gate": "selection_curriculum (principal): complete-identity selection >= 0.90 on unseen",
+     "status": "FAIL",
+     "per_seed": [
+      0.4813,
+      0.6604,
+      0.5597
+     ]
+    },
+    {
+     "gate": "selection_curriculum (principal): unseen one-hop >= 0.85 every seed",
+     "status": "FAIL",
+     "per_seed": [
+      0.85,
+      0.6541,
+      0.9057
+     ]
+    },
+    {
+     "gate": "selection_curriculum (principal): 1,024 candidates degrade <= 0.05 from 32 (mean)",
+     "status": "FAIL",
+     "mean_drop": 0.1046,
+     "per_seed": [
+      0.075,
+      0.1389,
+      0.1
+     ]
+    },
+    {
+     "gate": "selection_supervised (diagnostic): complete-identity selection >= 0.90 on unseen",
+     "status": "PASS",
+     "per_seed": [
+      1.0,
+      1.0,
+      0.9874
+     ]
+    },
+    {
+     "gate": "selection_supervised (diagnostic): unseen one-hop >= 0.85 every seed",
+     "status": "PASS",
+     "per_seed": [
+      0.9812,
+      0.9497,
+      0.9748
+     ]
+    },
+    {
+     "gate": "selection_supervised (diagnostic): 1,024 candidates degrade <= 0.05 from 32 (mean)",
+     "status": "PASS",
+     "mean_drop": 0.0498,
+     "per_seed": [
+      0.0,
+      0.0555,
+      0.0938
+     ]
+    },
+    {
+     "gate": "selection_autonomous (R13 reference): complete-identity selection >= 0.90 on unseen",
+     "status": "FAIL",
+     "per_seed": [
+      0.575,
+      0.1006,
+      0.3396
+     ]
+    },
+    {
+     "gate": "selection_autonomous (R13 reference): unseen one-hop >= 0.85 every seed",
+     "status": "FAIL",
+     "per_seed": [
+      0.625,
+      0.9182,
+      0.9434
+     ]
+    },
+    {
+     "gate": "selection_autonomous (R13 reference): 1,024 candidates degrade <= 0.05 from 32 (mean)",
+     "status": "FAIL",
+     "mean_drop": 0.2202,
+     "per_seed": [
+      0.0563,
+      0.3043,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "name": "R14G temporal addressing",
+   "gates": [
+    {
+     "gate": "a temporal composition beats present and history control by 0.10 on every seed",
+     "status": "PASS",
+     "best": "temporal_displaced",
+     "margins": [
+      0.2215,
+      0.2318,
+      0.2517
+     ]
+    }
+   ]
+  },
+  {
+   "name": "R14K runtime, swarm and retirement",
+   "gates": [
+    {
+     "gate": "core direct p50 < 750 us",
+     "status": "FAIL",
+     "measured_us": 891.3
+    },
+    {
+     "gate": "core direct p99 < 1000 us",
+     "status": "FAIL",
+     "measured_us": 1075.1
+    },
+    {
+     "gate": "relational direct p50 < 1000 us",
+     "status": "FAIL",
+     "measured_us": 1700.9
+    },
+    {
+     "gate": "relational direct p99 < 1500 us",
+     "status": "FAIL",
+     "measured_us": 3436.1
+    },
+    {
+     "gate": "adaptive byte p50 < 1000 us (eventual)",
+     "status": "FAIL",
+     "measured_us": 1821.6
+    },
+    {
+     "gate": "internal memory write at least 2x faster than the latent transition (p50)",
+     "status": "FAIL",
+     "speedup": 1.29
+    },
+    {
+     "gate": "swarm: no duplicated parameter bytes",
+     "status": "PASS"
+    },
+    {
+     "gate": "swarm: no resident bank materialization",
+     "status": "PASS"
+    },
+    {
+     "gate": "swarm: every drone retired",
+     "status": "PASS"
+    },
+    {
+     "gate": "retirement: no retired object alive, no tensor growth",
+     "status": "PASS",
+     "runs": 3
+    }
+   ]
+  },
+  {
+   "name": "R14I frozen compatibility",
+   "gates": [
+    {
+     "gate": "input calibration on pretrained faculties supported (gain >= 0.05, random within 0.02)",
+     "status": "FAIL",
+     "gain": 0.0217
+    }
+   ]
+  },
+  {
+   "name": "learned memory",
+   "gates": [
+    {
+     "gate": "mem_exact: isolated register recall >= 0.90 every seed",
+     "status": "PASS",
+     "per_seed": [
+      1.0,
+      1.0,
+      0.9688
+     ]
+    },
+    {
+     "gate": "mem_exact: retention at H128 >= 0.85 every seed",
+     "status": "PASS",
+     "per_seed": [
+      1.0,
+      1.0,
+      0.9844
+     ]
+    },
+    {
+     "gate": "mem_exact: register_lookup >= 0.70 mean and >= 0.531 every seed",
+     "status": "FAIL",
+     "mean": 0.4514,
+     "per_seed": [
+      0.1302,
+      1.0,
+      0.224
+     ]
+    },
+    {
+     "gate": "mem_exact: delayed >= 0.70 mean and >= 0.531 every seed",
+     "status": "FAIL",
+     "mean": 0.1432,
+     "per_seed": [
+      0.1719,
+      0.1953,
+      0.0625
+     ]
+    },
+    {
+     "gate": "mem_exact: associations at load 4 >= 0.80 every seed",
+     "status": "PASS",
+     "per_seed": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "gate": "mem_exact: associative-state neutralization drop >= 0.25 on register",
+     "status": "PASS",
+     "mean_drop": 0.934,
+     "per_seed": [
+      0.9427,
+      0.9479,
+      0.9115
+     ]
+    },
+    {
+     "gate": "mem_exact: associative-state neutralization drop >= 0.25 on register_lookup",
+     "status": "PASS",
+     "mean_drop": 0.3889,
+     "per_seed": [
+      0.0365,
+      0.9427,
+      0.1875
+     ]
+    },
+    {
+     "gate": "mem_exact: associative-state neutralization drop >= 0.25 on delayed",
+     "status": "FAIL",
+     "mean_drop": 0.0729,
+     "per_seed": [
+      0.1016,
+      0.1641,
+      -0.0469
+     ]
+    },
+    {
+     "gate": "mem_exact: associative-state neutralization drop >= 0.25 on assoc4",
+     "status": "PASS",
+     "mean_drop": 0.9616,
+     "per_seed": [
+      0.9944,
+      0.948,
+      0.9425
+     ]
+    },
+    {
+     "gate": "mem_exact: beats mem_fixed by >= 0.10 on memory_mixed",
+     "status": "PASS",
+     "margin": 0.2359
+    },
+    {
+     "gate": "mem_exact: beats mem_random by >= 0.10 on memory_mixed",
+     "status": "PASS",
+     "margin": 0.3261
+    },
+    {
+     "gate": "mem_exact: local >= max(no-access, 0.982) - 0.02",
+     "status": "FAIL",
+     "mean": 0.8337,
+     "floor": 0.962
+    },
+    {
+     "gate": "mem_exact: necessary write recall >= 0.95",
+     "status": "PASS",
+     "mean": 0.9667
+    },
+    {
+     "gate": "mem_exact: unnecessary write rate <= 0.15",
+     "status": "FAIL",
+     "mean": 0.2032
+    },
+    {
+     "gate": "mem_exact: necessary erase recall >= 0.95",
+     "status": "FAIL",
+     "mean": 0.0312
+    },
+    {
+     "gate": "mem_exact: unnecessary erase rate <= 0.15",
+     "status": "PASS",
+     "mean": 0.0
+    },
+    {
+     "gate": "mem_exact: necessary read recall >= 0.95",
+     "status": "PASS",
+     "mean": 0.9974
+    },
+    {
+     "gate": "mem_exact: unnecessary read rate <= 0.15",
+     "status": "FAIL",
+     "mean": 0.178
+    }
+   ]
+  },
+  {
+   "name": "integrated retrieval, composition, commitment, economy",
+   "gates": [
+    {
+     "gate": "integ_integrated: unseen one-hop retrieval >= 0.85 every seed",
+     "status": "FAIL",
+     "per_seed": [
+      0.0813,
+      0.0312,
+      0.0813
+     ]
+    },
+    {
+     "gate": "integ_integrated: two-hop retrieval >= 0.7 every seed",
+     "status": "FAIL",
+     "per_seed": [
+      0.0551,
+      0.0709,
+      0.0488
+     ]
+    },
+    {
+     "gate": "integ_integrated: held-out composition (register chain) >= 0.531 every seed",
+     "status": "FAIL",
+     "per_seed": [
+      0.0885,
+      0.0469,
+      0.0938
+     ]
+    },
+    {
+     "gate": "integ_integrated: held-out composition (memory mixed) >= 0.531 every seed",
+     "status": "FAIL",
+     "per_seed": [
+      0.3154,
+      0.6621,
+      0.625
+     ]
+    },
+    {
+     "gate": "integ_integrated: second-page substitution follow rate >= 0.90",
+     "status": "FAIL",
+     "per_seed": [
+      0.0,
+      0.2222,
+      0.1667
+     ]
+    },
+    {
+     "gate": "integ_integrated: lookup_256 degrades <= 0.05 from lookup",
+     "status": "PASS",
+     "drop": -0.0057
+    },
+    {
+     "gate": "integ_integrated: lookup_64 degrades <= 0.05 from lookup",
+     "status": "PASS",
+     "drop": -0.0159
+    },
+    {
+     "gate": "integ_integrated: chain_64 degrades <= 0.05 from chain",
+     "status": "PASS",
+     "drop": 0.0103
+    },
+    {
+     "gate": "integ_integrated: resident removal within 0.10 of the no-access arm on lookup",
+     "status": "PASS",
+     "gap": 0.0406,
+     "intact": 0.6707,
+     "removed": 0.647
+    },
+    {
+     "gate": "integ_integrated: resident removal within 0.10 of the no-access arm on chain",
+     "status": "PASS",
+     "gap": 0.032,
+     "intact": 0.6655,
+     "removed": 0.6549
+    },
+    {
+     "gate": "integ_integrated: APRA removal drop >= 0.25 on lookup1",
+     "status": "FAIL",
+     "drop": 0.0
+    },
+    {
+     "gate": "integ_integrated: APRA removal drop >= 0.25 on lookup2",
+     "status": "FAIL",
+     "drop": 0.0
+    },
+    {
+     "gate": "integ_integrated: soft-hard gap <= 0.05 on lookup",
+     "status": "PASS",
+     "gap": 0.0038
+    },
+    {
+     "gate": "integ_integrated: soft-hard gap <= 0.05 on chain",
+     "status": "PASS",
+     "gap": 0.0025
+    },
+    {
+     "gate": "integ_integrated: soft-hard gap <= 0.05 on assoc4",
+     "status": "PASS",
+     "gap": 0.0094
+    },
+    {
+     "gate": "integ_integrated: soft-hard gap <= 0.05 on register_lookup",
+     "status": "PASS",
+     "gap": 0.0139
+    },
+    {
+     "gate": "integ_integrated: soft-hard gap <= 0.05 on delayed",
+     "status": "PASS",
+     "gap": -0.026
+    },
+    {
+     "gate": "integ_integrated: soft-hard gap <= 0.05 on memory_mixed",
+     "status": "PASS",
+     "gap": 0.0015
+    },
+    {
+     "gate": "integ_integrated: soft-hard gap <= 0.05 on register_chain",
+     "status": "PASS",
+     "gap": 0.0087
+    },
+    {
+     "gate": "integ_integrated: necessary retrieval recall >= 0.95",
+     "status": "FAIL",
+     "mean": 0.0019
+    },
+    {
+     "gate": "integ_integrated: unnecessary retrieval rate <= 0.15",
+     "status": "PASS",
+     "mean": 0.0158
+    },
+    {
+     "gate": "integ_integrated: necessary write recall >= 0.95",
+     "status": "FAIL",
+     "mean": 0.6411
+    },
+    {
+     "gate": "integ_integrated: unnecessary write rate <= 0.15",
+     "status": "PASS",
+     "mean": 0.0158
+    },
+    {
+     "gate": "integ_integrated: necessary erase recall >= 0.95",
+     "status": "FAIL",
+     "mean": 0.0417
+    },
+    {
+     "gate": "integ_integrated: unnecessary erase rate <= 0.15",
+     "status": "PASS",
+     "mean": 0.0086
+    },
+    {
+     "gate": "integ_integrated: necessary read recall >= 0.95",
+     "status": "FAIL",
+     "mean": 0.8207
+    },
+    {
+     "gate": "integ_integrated: unnecessary read rate <= 0.15",
+     "status": "PASS",
+     "mean": 0.0087
+    }
+   ]
+  },
+  {
+   "name": "retrieval-path assay: integ_priced_retrieval",
+   "gates": [
+    {
+     "gate": "integ_priced_retrieval: unseen one-hop retrieval >= 0.85 every seed",
+     "status": "FAIL",
+     "per_seed": [
+      0.0625,
+      0.1,
+      0.025
+     ]
+    },
+    {
+     "gate": "integ_priced_retrieval: two-hop retrieval >= 0.7 every seed",
+     "status": "FAIL",
+     "per_seed": [
+      0.0157,
+      0.0315,
+      0.0325
+     ]
+    },
+    {
+     "gate": "integ_priced_retrieval: held-out composition (register chain) >= 0.531 every seed",
+     "status": "FAIL",
+     "per_seed": [
+      0.0573,
+      0.0573,
+      0.0573
+     ]
+    },
+    {
+     "gate": "integ_priced_retrieval: held-out composition (memory mixed) >= 0.531 every seed",
+     "status": "PASS",
+     "per_seed": [
+      0.6449,
+      0.6529,
+      0.6944
+     ]
+    },
+    {
+     "gate": "integ_priced_retrieval: second-page substitution follow rate >= 0.90",
+     "status": "FAIL",
+     "per_seed": [
+      0.0,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "gate": "integ_priced_retrieval: lookup_256 degrades <= 0.05 from lookup",
+     "status": "PASS",
+     "drop": -0.0006
+    },
+    {
+     "gate": "integ_priced_retrieval: lookup_64 degrades <= 0.05 from lookup",
+     "status": "PASS",
+     "drop": -0.0087
+    },
+    {
+     "gate": "integ_priced_retrieval: chain_64 degrades <= 0.05 from chain",
+     "status": "PASS",
+     "drop": 0.0103
+    },
+    {
+     "gate": "integ_priced_retrieval: resident removal within 0.10 of the no-access arm on lookup",
+     "status": "PASS",
+     "gap": 0.0025,
+     "intact": 0.8343,
+     "removed": 0.6851
+    },
+    {
+     "gate": "integ_priced_retrieval: resident removal within 0.10 of the no-access arm on chain",
+     "status": "PASS",
+     "gap": 0.0021,
+     "intact": 0.7629,
+     "removed": 0.6848
+    },
+    {
+     "gate": "integ_priced_retrieval: APRA removal drop >= 0.25 on lookup1",
+     "status": "FAIL",
+     "drop": 0.0952
+    },
+    {
+     "gate": "integ_priced_retrieval: APRA removal drop >= 0.25 on lookup2",
+     "status": "FAIL",
+     "drop": 0.0026
+    },
+    {
+     "gate": "integ_priced_retrieval: soft-hard gap <= 0.05 on lookup",
+     "status": "PASS",
+     "gap": -0.0007
+    },
+    {
+     "gate": "integ_priced_retrieval: soft-hard gap <= 0.05 on chain",
+     "status": "PASS",
+     "gap": 0.0004
+    },
+    {
+     "gate": "integ_priced_retrieval: soft-hard gap <= 0.05 on assoc4",
+     "status": "PASS",
+     "gap": 0.0
+    },
+    {
+     "gate": "integ_priced_retrieval: soft-hard gap <= 0.05 on register_lookup",
+     "status": "PASS",
+     "gap": 0.0104
+    },
+    {
+     "gate": "integ_priced_retrieval: soft-hard gap <= 0.05 on delayed",
+     "status": "FAIL",
+     "gap": 0.0512
+    },
+    {
+     "gate": "integ_priced_retrieval: soft-hard gap <= 0.05 on memory_mixed",
+     "status": "PASS",
+     "gap": 0.0039
+    },
+    {
+     "gate": "integ_priced_retrieval: soft-hard gap <= 0.05 on register_chain",
+     "status": "PASS",
+     "gap": -0.0167
+    },
+    {
+     "gate": "integ_priced_retrieval: necessary retrieval recall >= 0.95",
+     "status": "FAIL",
+     "mean": 0.2848
+    },
+    {
+     "gate": "integ_priced_retrieval: unnecessary retrieval rate <= 0.15",
+     "status": "PASS",
+     "mean": 0.049
+    },
+    {
+     "gate": "integ_priced_retrieval: necessary write recall >= 0.95",
+     "status": "FAIL",
+     "mean": 0.7562
+    },
+    {
+     "gate": "integ_priced_retrieval: unnecessary write rate <= 0.15",
+     "status": "PASS",
+     "mean": 0.0373
+    },
+    {
+     "gate": "integ_priced_retrieval: necessary erase recall >= 0.95",
+     "status": "FAIL",
+     "mean": 0.0
+    },
+    {
+     "gate": "integ_priced_retrieval: unnecessary erase rate <= 0.15",
+     "status": "PASS",
+     "mean": 0.0
+    },
+    {
+     "gate": "integ_priced_retrieval: necessary read recall >= 0.95",
+     "status": "FAIL",
+     "mean": 0.946
+    },
+    {
+     "gate": "integ_priced_retrieval: unnecessary read rate <= 0.15",
+     "status": "PASS",
+     "mean": 0.0317
+    }
+   ]
+  },
+  {
+   "name": "retrieval-path assay: integ_route_retrieval",
+   "gates": [
+    {
+     "gate": "integ_route_retrieval: unseen one-hop retrieval >= 0.85 every seed",
+     "status": "FAIL",
+     "per_seed": [
+      0.0563,
+      0.0625,
+      0.025
+     ]
+    },
+    {
+     "gate": "integ_route_retrieval: two-hop retrieval >= 0.7 every seed",
+     "status": "FAIL",
+     "per_seed": [
+      0.0472,
+      0.0551,
+      0.0488
+     ]
+    },
+    {
+     "gate": "integ_route_retrieval: held-out composition (register chain) >= 0.531 every seed",
+     "status": "FAIL",
+     "per_seed": [
+      0.1302,
+      0.0469,
+      0.0677
+     ]
+    },
+    {
+     "gate": "integ_route_retrieval: held-out composition (memory mixed) >= 0.531 every seed",
+     "status": "PASS",
+     "per_seed": [
+      0.7593,
+      0.6713,
+      0.7199
+     ]
+    },
+    {
+     "gate": "integ_route_retrieval: second-page substitution follow rate >= 0.90",
+     "status": "FAIL",
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "gate": "integ_route_retrieval: lookup_256 degrades <= 0.05 from lookup",
+     "status": "PASS",
+     "drop": 0.0007
+    },
+    {
+     "gate": "integ_route_retrieval: lookup_64 degrades <= 0.05 from lookup",
+     "status": "PASS",
+     "drop": -0.009
+    },
+    {
+     "gate": "integ_route_retrieval: chain_64 degrades <= 0.05 from chain",
+     "status": "PASS",
+     "drop": 0.01
+    },
+    {
+     "gate": "integ_route_retrieval: resident removal within 0.10 of the no-access arm on lookup",
+     "status": "PASS",
+     "gap": 0.0004,
+     "intact": 0.7696,
+     "removed": 0.688
+    },
+    {
+     "gate": "integ_route_retrieval: resident removal within 0.10 of the no-access arm on chain",
+     "status": "PASS",
+     "gap": 0.0012,
+     "intact": 0.7327,
+     "removed": 0.6856
+    },
+    {
+     "gate": "integ_route_retrieval: APRA removal drop >= 0.25 on lookup1",
+     "status": "FAIL",
+     "drop": 0.2333
+    },
+    {
+     "gate": "integ_route_retrieval: APRA removal drop >= 0.25 on lookup2",
+     "status": "FAIL",
+     "drop": -0.0052
+    },
+    {
+     "gate": "integ_route_retrieval: soft-hard gap <= 0.05 on lookup",
+     "status": "PASS",
+     "gap": 0.001
+    },
+    {
+     "gate": "integ_route_retrieval: soft-hard gap <= 0.05 on chain",
+     "status": "PASS",
+     "gap": -0.0002
+    },
+    {
+     "gate": "integ_route_retrieval: soft-hard gap <= 0.05 on assoc4",
+     "status": "PASS",
+     "gap": 0.0
+    },
+    {
+     "gate": "integ_route_retrieval: soft-hard gap <= 0.05 on register_lookup",
+     "status": "PASS",
+     "gap": 0.0007
+    },
+    {
+     "gate": "integ_route_retrieval: soft-hard gap <= 0.05 on delayed",
+     "status": "PASS",
+     "gap": 0.0
+    },
+    {
+     "gate": "integ_route_retrieval: soft-hard gap <= 0.05 on memory_mixed",
+     "status": "PASS",
+     "gap": 0.0015
+    },
+    {
+     "gate": "integ_route_retrieval: soft-hard gap <= 0.05 on register_chain",
+     "status": "PASS",
+     "gap": 0.0
+    },
+    {
+     "gate": "integ_route_retrieval: necessary retrieval recall >= 0.95",
+     "status": "FAIL",
+     "mean": 0.2303
+    },
+    {
+     "gate": "integ_route_retrieval: unnecessary retrieval rate <= 0.15",
+     "status": "PASS",
+     "mean": 0.0493
+    },
+    {
+     "gate": "integ_route_retrieval: necessary write recall >= 0.95",
+     "status": "FAIL",
+     "mean": 0.6
+    },
+    {
+     "gate": "integ_route_retrieval: unnecessary write rate <= 0.15",
+     "status": "PASS",
+     "mean": 0.0021
+    },
+    {
+     "gate": "integ_route_retrieval: necessary erase recall >= 0.95",
+     "status": "FAIL",
+     "mean": 0.3646
+    },
+    {
+     "gate": "integ_route_retrieval: unnecessary erase rate <= 0.15",
+     "status": "PASS",
+     "mean": 0.0
+    },
+    {
+     "gate": "integ_route_retrieval: necessary read recall >= 0.95",
+     "status": "FAIL",
+     "mean": 0.6
+    },
+    {
+     "gate": "integ_route_retrieval: unnecessary read rate <= 0.15",
+     "status": "PASS",
+     "mean": 0.0001
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "PASS": 78,
+  "FAIL": 58
+ }
+}
