@@ -26,6 +26,11 @@ chain with missing support.
 A follow-up that froze `observe` and `orient` after early training was not supported on the
 sealed graphs (section 7).
 
+Full qualification on the final implementation commit `c73f7b6` (`qualification/`): 1010 of
+1012 checks pass, 36 gates are blocked (as in the baseline), and the only failing suite is
+`q6_experts` (38/40, inherited: the expert contribution gate has not been met since R6).
+The new suite `q16_native` passes 26/26.
+
 ## 2. What the R15 audit found
 Six defects in the R15 control path, each reproduced by an executable check
 (`ARCHITECTURE_AUDIT.json`, `FORCED_BRANCH_PARITY.json`, `INFORMATION_FLOW.json`):

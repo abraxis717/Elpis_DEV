@@ -19,7 +19,7 @@ python -B tools/r16_audit.py --cache $R15 --out $E          # R15 confirmation c
 python -B tools/r16_memory.py --out $E/ASSOCIATIVE_ADDRESSING.json
 python -B tools/r16_evidence.py --out $E/EVIDENCE_REPRESENTATION.json       # R16D representation comparison
 python -B qualification/suites/q16_native.py
-python -B qualification/run_all.py                           # before and after; q6_experts fails by design
+python -B qualification/run_all.py                           # before and after; q6_experts fails (inherited, unmet expert gate)
 ```
 
 ## Calibration (seed 1, development graphs)
