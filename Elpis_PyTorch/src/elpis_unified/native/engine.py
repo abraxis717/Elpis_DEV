@@ -42,7 +42,7 @@ class Options:
     seed: int = 0
     probe_event: int = -1              # counterfactual credit: the decision examined
     force_op: int = -1                 # ... and the operation forced there (rows where it is legal)
-    collect: list | None = None        # labelled inputs of computed answers, for the isolation stage
+    collect: dict | None = None        # owner -> labelled inputs gathered for its isolation stage
 
 
 def options(**kw) -> Options:
@@ -430,16 +430,20 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
                 score = (batch['status'][d_rows] == 0) & (gold_op[at] == FINISH)
                 if losses is not None and score.any():
                     losses.add('output', set_ce(point[score], valid[score]), must_compute[score].long())
-                own = score & must_compute
+                own = score & ~match.any(-1)                # no visible byte holds it: only computation can
+                if opt.collect is not None and 'output' in opt.collect and score.any():
+                    opt.collect['output'].append(tuple(v[score].detach() for v in (
+                        r[d_rows], h0[d_rows], attr[d_rows], status[d_rows], hot(nslot[d_rows], S + 1),
+                        hot(reads[d_rows], 17), z[d_rows], c_content, c_mask, valid, must_compute)))
                 force = score & ((torch.rand(len(at), generator=gen) < opt.teacher) | ('output' in opt.oracle))
                 picked = torch.where(force, valid.float().argmax(-1), picked)
             source[d_rows] = picked
             unit = lambda v: v / v.pow(2).mean(-1, keepdim=True).clamp_min(1e-12).sqrt()     # noqa: E731
             latents = torch.cat((unit(emb[c_content[..., 0]]), unit(computed)[:, None]), 1)
             if own is not None and own.any():
-                if opt.collect is not None:
+                if opt.collect is not None and 'compute' in opt.collect:
                     used = slots[d_rows] * (0 if opt.no_slots else 1)
-                    opt.collect.append(tuple(v[own].detach() for v in (
+                    opt.collect['compute'].append(tuple(v[own].detach() for v in (
                         r[d_rows], used, nslot[d_rows], window[d_rows], attr[d_rows], z[d_rows], y)))
                 if losses is not None:                     # the compute head's own signal, whatever the router picks
                     losses.add('compute', F.cross_entropy(tower.act(unit(computed[own])) * ANSWER_SCALE, y[own],

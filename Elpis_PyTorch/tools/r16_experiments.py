@@ -54,6 +54,9 @@ ARMS = {
     'c_sampling': {'plan': 'corrective', 'fixes': ('replay', 'adaptive')},
     'c_depth4': {'plan': 'corrective', 'depth': 4},
     'c_joint': {'plan': 'joint', 'matched': 'c_all'},
+    'c_all2': {'plan': 'corrective', 'fixes': train.ROUND2},          # PROTOCOL_AMENDMENT_2
+    'c2_depth4': {'plan': 'corrective', 'fixes': train.ROUND2, 'depth': 4},
+    'c2_joint': {'plan': 'joint', 'matched': 'c_all2'},
 }
 
 
@@ -75,7 +78,7 @@ def stages_of(arm: str, scale: float) -> tuple:
     else:
         stages = train.plan(scale)
     if 'matched' in spec:            # joint from scratch with the corrective updates, loss and sampling
-        total = sum(st.steps for st in train.corrective_plan(scale))
+        total = sum(st.steps for st in stages_of(spec['matched'], scale))
         half = dict(owners=train.ALL_OWNERS, losses=train.ALL_LOSSES + ('compute',), mix=train.ALL, adaptive=True)
         stages = (train.Stage('joint_anneal', int(total * 0.6), teacher=(1.0, 0.0), **half),
                   train.Stage('joint_auto', total - int(total * 0.6), teacher=(0.0, 0.0), lr_end=0.1, **half))

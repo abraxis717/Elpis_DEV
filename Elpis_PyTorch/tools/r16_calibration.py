@@ -16,7 +16,8 @@ from elpis_unified.native.interfaces import NativeConfig, NativeInterfaces     #
 FLOORS = {'r13_lookup': 0.85, 'r13_chain': 0.85, 'tchain_d4': 0.85, 'r14_register_lookup': 0.85, 'live': 0.85,
           'equal': 0.80, 'sum': 0.80, 'tchain_missing': 0.95, 'movedq': 0.80}
 CONFIGS = ('native', 'anchored', 'recursive', 'gated', 'interpretation', 'compact', 'expanded', 'large', 'slots2',
-           'slots8', 'modulo', 'c_all', 'c_compute', 'c_memory', 'c_sampling')   # c_*: PROTOCOL_AMENDMENT_1
+           'slots8', 'modulo', 'c_all', 'c_compute', 'c_memory', 'c_sampling',
+           'c_all2')                                                  # c_*: PROTOCOL_AMENDMENTs 1 and 2
 REGIMES = ('joint', 'joint_forced', 'joint_self', 'joint_answer', 'joint_cf', 'xl')
 
 

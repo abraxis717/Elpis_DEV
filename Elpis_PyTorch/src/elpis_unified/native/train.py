@@ -43,6 +43,7 @@ class Stage:
     pool: int = 0                        # isolation: episodes harvested once, then minibatches of the owner's inputs
     replay: int = 0                      # every ``replay``-th step draws from all families
     adaptive: bool = False               # draw families in proportion to their recent loss
+    floor: float = 0.1                   # ... plus this, so learned families keep being practised
 
 
 def plan(scale: float = 1.0) -> tuple:
@@ -76,7 +77,8 @@ def joint_plan(scale: float = 1.0) -> tuple:
                   lr_end=0.1))
 
 
-FIXES = ('compute', 'memory', 'replay', 'adaptive')
+FIXES = ('compute', 'memory', 'replay', 'adaptive')          # PROTOCOL_AMENDMENT_1
+ROUND2 = FIXES + ('output', 'floor')                        # PROTOCOL_AMENDMENT_2
 POOL_BASE = 400_000                      # pool episodes use training seeds no update step reaches
 
 
@@ -91,7 +93,7 @@ def corrective_plan(scale: float = 1.0, fixes: tuple = FIXES) -> tuple:
         if 'replay' in fixes and stage.name.startswith(('s2_', 's3_')):
             stage = dataclasses.replace(stage, replay=3)
         if 'adaptive' in fixes and stage.name.startswith(('s4_', 's5_', 's6_')):
-            stage = dataclasses.replace(stage, adaptive=True)
+            stage = dataclasses.replace(stage, adaptive=True, floor=0.25 if 'floor' in fixes else 0.1)
         stages.append(stage)
         if stage.name == 's2_route' and 'memory' in fixes:
             stages.append(Stage('s2_memory', s(3000), ('memory',), ('memory_gate', 'memory_operand'),
@@ -99,6 +101,9 @@ def corrective_plan(scale: float = 1.0, fixes: tuple = FIXES) -> tuple:
         if stage.name == 's2_bind' and 'compute' in fixes:
             stages.append(Stage('s2_compute', s(4000), ('compute',), ('compute',),
                                 tuple(f for f in COMPUTE if f != 'larger') + ('accum',), depth=4, pool=600))
+        if stage.name == 's3_apra_decode' and 'output' in fixes:
+            stages.append(Stage('s3_output', s(3000), ('output',), ('output',),
+                                tuple(dict.fromkeys(f for f in ALL if f not in DIRECT)), depth=8, pool=600))
     return tuple(stages)
 
 
@@ -163,7 +168,7 @@ class Trainer:
         if stage.adaptive:
             names = tuple(dict.fromkeys(stage.mix))
             top = max(self.priority.values(), default=1.0) or 1.0
-            weight = torch.tensor([0.1 + self.priority.get(n, top) / top for n in names])
+            weight = torch.tensor([stage.floor + self.priority.get(n, top) / top for n in names])
             g = torch.Generator().manual_seed(self.seed * 999_983 + step)
             return names[int(torch.multinomial(weight, 1, generator=g))]
         return stage.mix[step % len(stage.mix)]
@@ -213,18 +218,20 @@ class Trainer:
         return metrics
 
     def _harvest(self, index: int, stage) -> tuple:
-        """The owner's inputs and targets under supplied operands (compute) or from the frozen orientation
-        (memory). Nothing upstream of the trained owner changes within the stage, so a resume rebuilds it exactly."""
+        """The owner's inputs and targets under supplied operands (compute, output) or from the frozen
+        orientation (memory). Nothing upstream of the trained owner changes within the stage, so a resume rebuilds
+        it exactly."""
         collected: list = []
         for i in range(stage.pool):
             family = stage.mix[i % len(stage.mix)]
             ep = episode(family, self.seed, 16, stage.depth, POOL_BASE + 1000 * index + i)
             with torch.no_grad():
-                if 'compute' in stage.owners:
-                    caught: list = []
+                owner = stage.owners[0]
+                if owner in ('compute', 'output'):
+                    caught: dict = {owner: []}
                     engine.run_episode(self.tower, ep, engine.options(
                         oracle=('engage', 'memory', 'ops', 'keys', 'status'), collect=caught))
-                    collected += caught
+                    collected += caught[owner]
                 else:
                     h = ops.orient(self.tower, ep.x, ep.signal)[0]
                     x = ep.x
@@ -240,7 +247,12 @@ class Trainer:
         g = torch.Generator().manual_seed(self.seed * 1_000_003 + self.step_count)
         module = self.tower.relational.native
         emb = self.tower.core.backbone.embed.weight
-        if 'compute' in stage.owners:
+        if 'output' in stage.owners:
+            pick = torch.randint(len(data[0]), (512,), generator=g)
+            r, h0, attr, status, nslot, reads, z, content, mask, valid, computed = (v[pick] for v in data)
+            point = module.point(emb, r, h0, attr, status, nslot, reads, z, content, mask)
+            losses.add('output', engine.set_ce(point, valid), computed.long())
+        elif 'compute' in stage.owners:
             pick = torch.randint(len(data[0]), (256,), generator=g)
             r, slots, nslot, window, attr, z, y = (v[pick] for v in data)
             out = module.relation(emb, r, slots, nslot, window, attr, z)

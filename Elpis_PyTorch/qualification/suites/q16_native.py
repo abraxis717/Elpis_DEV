@@ -63,6 +63,7 @@ def ownership_and_training(suite, torch):
     iso = (train.Stage('m', 2, ('memory',), ('memory_gate', 'memory_operand'), ('held', 'register_lookup'), depth=3,
                        pool=2),
            train.Stage('c', 3, ('compute',), ('compute',), ('sum', 'equal'), depth=3, pool=2),
+           train.Stage('o', 2, ('output',), ('output',), ('tchain', 'equal'), depth=3, pool=2),
            train.Stage('s', 4, train.ALL_OWNERS, train.ALL_LOSSES + ('compute',), ('tchain', 'sum', 'held'),
                        teacher=(1.0, 0.0), depth=3, adaptive=True, replay=3))
     trainer = train.Trainer(make_tower(torch, seed=1), iso, 1, rows=2)
@@ -74,6 +75,11 @@ def ownership_and_training(suite, torch):
     trainer.step()
     compute_only = changed(mid)
     state = trainer.state_dict()
+    trainer.step()                                                        # finish the compute stage
+    later = {n: p.detach().clone() for n, p in trainer.named}
+    trainer.step(), trainer.step()
+    suite.check(changed(later) - {'compute'} == {'output'}, 'the output isolation stage updates only the router',
+                changed=sorted(changed(later)))
     while trainer.step_count < trainer.total:
         trainer.step()
     other = train.Trainer(make_tower(torch, seed=1), iso, 1, rows=2)
@@ -171,6 +177,17 @@ def identity_routes(suite, torch):
     suite.check(bool(rec['operands_right'].all()), 'scoring counts every required operand')
 
 
+def supervision(suite, torch):
+    from elpis_unified.native import tasks, train
+    live = train.episode('held', 7, 8, 3, 0)
+    lookup = train.episode('register_lookup', 7, 8, 3, 0)
+    bang = lambda ep: ep.ops['read_key'][ep.ops['read'] & (ep.x == ord('!'))].unique().tolist()      # noqa: E731
+    kept = lambda ep: ep.ops['key'][:, 1][ep.ops['write'][:, 1]].unique().tolist()                    # noqa: E731
+    suite.check(bang(live) == bang(lookup) and kept(live) == kept(lookup) and bool(lookup.ops['write'][:, 1].all()),
+                'the same observation is taught the same memory operation in every family', read=bang(lookup),
+                key=kept(lookup))
+
+
 def feedback(suite, torch):
     from elpis_unified.native import tasks
     from elpis_unified.relational import faculties as ops
@@ -261,7 +278,7 @@ def main() -> int:
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     suite = Suite('q16_native', 'R16', seed=40001)
-    for part in (ownership_and_training, branches, identity_routes, feedback, memory_bank, sessions):
+    for part in (ownership_and_training, branches, identity_routes, supervision, feedback, memory_bank, sessions):
         part(suite, torch)
     return suite.finish()
 

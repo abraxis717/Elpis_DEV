@@ -80,10 +80,27 @@ def _extend(ep: r15.Episode, goal_op, goal_key, engage, care, compute) -> Episod
 
 
 # ------------------------------------------------------------------ legacy families
+def _current_value(ep: r15.Episode) -> r15.Episode:
+    """``!`` after a remembered key asks for its current value (held ``live``). The R14 ``register_lookup``
+    program answers the same observation from the value stored at write time, which only holds because its pages
+    never change; the two programs cannot both be taught. It follows the current-value protocol here: the key is
+    kept at position 1, read at ``!`` and queried (PROTOCOL_AMENDMENT_2)."""
+    ops = {k: v.clone() for k, v in ep.ops.items()}
+    ops['write'][:, 1], ops['key'][:, 1], ops['value'][:, 1] = True, f14.K['const0'], f14.V['prev']
+    ops['read_key'][ops['read'] & (ep.x == r15.LIVE)] = f14.K['const0']
+    path, depth = ep.path.clone(), ep.depth.clone()
+    for r, t in ep.mask.nonzero().tolist():
+        page = (ep.pages[r, :, 8:24] == ep.x[r, 0]).all(-1).nonzero()
+        path[r, t, 0], depth[r, t] = int(page[0]), 1
+    return dataclasses.replace(ep, ops=ops, path=path, depth=depth)
+
+
 def convert(ep: r15.Episode) -> Episode:
     """Programs of the legacy families from their gold reads: query each gold page's key in order, revise where
     the episode marks it, then finish with the answer or report unresolved."""
     B, T = ep.x.shape
+    if ep.family == 'register_lookup':
+        ep = _current_value(ep)
     goal_op, goal_key = _empty_goals(B, T)
     direct = torch.zeros(B, T, dtype=torch.bool)
     for name in DIRECT_KINDS:
