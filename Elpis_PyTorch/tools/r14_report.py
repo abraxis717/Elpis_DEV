@@ -1278,6 +1278,40 @@ def _dig(value, path):
     return value
 
 
+def runtime_gates(evidence: Path) -> list:
+    """R14K: the predeclared runtime targets (traced, one thread) and the swarm and retirement conservation."""
+    performance = load(evidence / 'runtime_performance.json')
+    out = []
+    if performance is None:
+        out.append(gate('R14K runtime targets', None))
+    else:
+        traced = performance['complete_actions']['1_threads']
+        for label, key, quantile, limit in (('core direct p50 < 750 us', 'core_direct', 'p50_us', 750),
+                                            ('core direct p99 < 1000 us', 'core_direct', 'p99_us', 1000),
+                                            ('relational direct p50 < 1000 us', 'relational_direct', 'p50_us', 1000),
+                                            ('relational direct p99 < 1500 us', 'relational_direct', 'p99_us', 1500),
+                                            ('adaptive byte p50 < 1000 us (eventual)', 'relational_adaptive', 'p50_us',
+                                             1000)):
+            value = traced[key]['traced'][quantile]
+            out.append(gate(label, value < limit, measured_us=value))
+        speedup = performance['byte_free_evolution']['speedup_direct_write_p50']
+        out.append(gate('internal memory write at least 2x faster than the latent transition (p50)', speedup >= 2.0,
+                        speedup=speedup))
+    swarm = load(evidence / 'swarm_conservation.json')
+    if swarm is not None:
+        cells = swarm['cells']
+        out += [gate('swarm: no duplicated parameter bytes', all(c['duplicated_parameter_bytes'] == 0 for c in cells)),
+                gate('swarm: no resident bank materialization', all(c['bank_materializations'] == 0 for c in cells)),
+                gate('swarm: every drone retired', all(c['drones_after_retirement'] == 0 for c in cells))]
+    retirement = load(evidence / 'retirement_memory.json')
+    if retirement is not None:
+        runs = retirement['runs']
+        out.append(gate('retirement: no retired object alive, no tensor growth', all(
+            r['analysis']['retired_objects_alive'] == 0 and r['analysis']['late_tensor_growth_per_cycle_bytes'] == 0
+            for r in runs), runs=len(runs)))
+    return out
+
+
 def phase_sections(evidence: Path, files: dict) -> list:
     """Predeclared rules of the studies the learned-memory and integrated sections do not cover."""
     justification = (files.get('temporal_addressing.json') or {}).get('justification')
@@ -1290,6 +1324,7 @@ def phase_sections(evidence: Path, files: dict) -> list:
                      None if justification is None else justification['justified'],
                      best=None if justification is None else justification['best'],
                      margins=None if justification is None else justification['min_margin_per_seed'])]},
+            {'name': 'R14K runtime, swarm and retirement', 'gates': runtime_gates(evidence)},
             {'name': 'R14I frozen compatibility', 'gates': [
                 gate('input calibration on pretrained faculties supported (gain >= 0.05, random within 0.02)',
                      None if verdict is None else verdict['supported'],
