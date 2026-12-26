@@ -12435,10 +12435,482 @@
    "worst_entry": "walk_c4"
   },
   "joint_answer": {
-   "status": "not run"
+   "battery": {
+    "joint_anneal": {
+     "accum": [
+      0.0312,
+      0.0,
+      0.0
+     ],
+     "assoc4": [
+      0.0,
+      0.0,
+      null
+     ],
+     "chain": [
+      0.6838,
+      0.6813,
+      0.0
+     ],
+     "chase_d4": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "counted_c6": [
+      0.0156,
+      0.0,
+      0.0
+     ],
+     "equal": [
+      0.0156,
+      0.0,
+      0.0
+     ],
+     "live": [
+      0.0156,
+      0.0,
+      0.0
+     ],
+     "local": [
+      0.994,
+      0.994,
+      null
+     ],
+     "lookup": [
+      0.6955,
+      0.6943,
+      0.0
+     ],
+     "missing": [
+      0.9062,
+      0.0,
+      0.0
+     ],
+     "movedq": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "multi": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "register_lookup": [
+      0.0,
+      0.0,
+      null
+     ],
+     "snapshot": [
+      0.0156,
+      0.0,
+      null
+     ],
+     "sum": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tchain_d4": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "works": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "joint_auto": {
+     "accum": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "assoc4": [
+      0.0,
+      0.0,
+      null
+     ],
+     "chain": [
+      0.6868,
+      0.6813,
+      0.0
+     ],
+     "chase_d4": [
+      0.0156,
+      0.0,
+      0.0
+     ],
+     "counted_c6": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "equal": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "live": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "local": [
+      0.994,
+      0.994,
+      null
+     ],
+     "lookup": [
+      0.6968,
+      0.6943,
+      0.0
+     ],
+     "missing": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "movedq": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "multi": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "register_lookup": [
+      0.0026,
+      0.0026,
+      null
+     ],
+     "snapshot": [
+      0.0,
+      0.0,
+      null
+     ],
+     "sum": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tchain_d4": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "works": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "checkpoint_sha256": "d2ed9703c2e896d9de92be20940d9090cab1723b01d8a50230b01faee128bf1e",
+   "floor_values": {
+    "equal": 0.0,
+    "live": 0.0,
+    "movedq": 0.0,
+    "r13_chain": 0.707,
+    "r13_lookup": 0.6532,
+    "r14_register_lookup": 0.0208,
+    "sum": 0.0,
+    "tchain_d4": 0.0,
+    "tchain_missing": 1.0
+   },
+   "floors_passed": [
+    "tchain_missing"
+   ],
+   "frozen_unchanged": true,
+   "macro": 0.1473,
+   "parameters": 475169,
+   "reads_mean": 1.811,
+   "scale": 0.5,
+   "scores": {
+    "accum_d3": 0.0,
+    "chase_d2": 0.0625,
+    "chase_d8": 0.0156,
+    "conflict": 0.0,
+    "counted_c6": 0.0,
+    "equal": 0.0,
+    "inverse": 0.0,
+    "join": 0.0,
+    "larger": 0.0,
+    "live": 0.0,
+    "movedq": 0.0,
+    "multi_d2": 0.0,
+    "negq": 0.0,
+    "r13_chain": 0.707,
+    "r13_local": 0.995,
+    "r13_lookup": 0.6532,
+    "r13_register": 0.0156,
+    "r13_temporal": 0.998,
+    "r14_assoc4": 0.0,
+    "r14_delayed": 0.0,
+    "r14_erase": 0.0,
+    "r14_overwrite": 0.0,
+    "r14_register_lookup": 0.0208,
+    "r14_retain128": 0.0,
+    "redirect": 0.0,
+    "select": 0.0,
+    "shared": 0.0,
+    "snapshot": 0.0469,
+    "sum": 0.0,
+    "tchain_d4": 0.0,
+    "tchain_d8": 0.0,
+    "tchain_missing": 1.0,
+    "unresolved_loop": 0.625,
+    "walk_c4": 0.0,
+    "works": 0.0156
+   },
+   "seconds": 2025.5,
+   "worst": 0.0,
+   "worst_entry": "accum_d3"
   },
   "joint_cf": {
-   "status": "not run"
+   "battery": {
+    "joint_anneal": {
+     "accum": [
+      0.5781,
+      0.1719,
+      0.2923
+     ],
+     "assoc4": [
+      0.9547,
+      0.9547,
+      null
+     ],
+     "chain": [
+      0.9104,
+      0.9074,
+      0.7736
+     ],
+     "chase_d4": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "counted_c6": [
+      0.0469,
+      0.0,
+      0.0312
+     ],
+     "equal": [
+      0.6719,
+      0.0,
+      0.3594
+     ],
+     "live": [
+      0.625,
+      0.0,
+      0.0
+     ],
+     "local": [
+      0.994,
+      0.994,
+      null
+     ],
+     "lookup": [
+      0.9256,
+      0.9207,
+      0.7971
+     ],
+     "missing": [
+      0.2344,
+      0.0,
+      0.0326
+     ],
+     "movedq": [
+      0.0,
+      0.0,
+      0.0219
+     ],
+     "multi": [
+      0.875,
+      0.875,
+      0.8788
+     ],
+     "register_lookup": [
+      0.9896,
+      0.9896,
+      null
+     ],
+     "snapshot": [
+      0.9844,
+      0.9844,
+      null
+     ],
+     "sum": [
+      0.0938,
+      0.0,
+      0.3828
+     ],
+     "tchain_d4": [
+      0.0781,
+      0.0312,
+      0.043
+     ],
+     "works": [
+      0.6875,
+      0.6562,
+      0.6719
+     ]
+    },
+    "joint_auto": {
+     "accum": [
+      0.5781,
+      0.0469,
+      0.159
+     ],
+     "assoc4": [
+      0.9887,
+      0.9858,
+      null
+     ],
+     "chain": [
+      0.9864,
+      0.9833,
+      0.9814
+     ],
+     "chase_d4": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "counted_c6": [
+      0.0938,
+      0.0,
+      0.1146
+     ],
+     "equal": [
+      0.6719,
+      0.0,
+      0.3594
+     ],
+     "live": [
+      0.625,
+      0.0,
+      0.0
+     ],
+     "local": [
+      0.994,
+      0.994,
+      null
+     ],
+     "lookup": [
+      0.9915,
+      0.9902,
+      0.9939
+     ],
+     "missing": [
+      0.1562,
+      0.0,
+      0.0435
+     ],
+     "movedq": [
+      0.0312,
+      0.0,
+      0.0312
+     ],
+     "multi": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "register_lookup": [
+      0.9974,
+      0.9974,
+      null
+     ],
+     "snapshot": [
+      1.0,
+      1.0,
+      null
+     ],
+     "sum": [
+      0.0781,
+      0.0,
+      0.5
+     ],
+     "tchain_d4": [
+      0.0625,
+      0.0,
+      0.0195
+     ],
+     "works": [
+      0.9219,
+      0.9219,
+      0.9219
+     ]
+    }
+   },
+   "checkpoint_sha256": "dc6f560ee986404f268842e82a88529cbd8b96fc30dbf22aa87a75f1a90c95b1",
+   "floor_values": {
+    "equal": 0.7656,
+    "live": 0.6875,
+    "movedq": 0.0156,
+    "r13_chain": 0.9915,
+    "r13_lookup": 0.9828,
+    "r14_register_lookup": 1.0,
+    "sum": 0.1406,
+    "tchain_d4": 0.0156,
+    "tchain_missing": 0.125
+   },
+   "floors_passed": [
+    "r13_chain",
+    "r13_lookup",
+    "r14_register_lookup"
+   ],
+   "frozen_unchanged": true,
+   "macro": 0.5704,
+   "parameters": 475169,
+   "reads_mean": 0.404,
+   "scale": 0.5,
+   "scores": {
+    "accum_d3": 0.4219,
+    "chase_d2": 0.0156,
+    "chase_d8": 0.0156,
+    "conflict": 0.3594,
+    "counted_c6": 0.0469,
+    "equal": 0.7656,
+    "inverse": 0.0469,
+    "join": 0.0156,
+    "larger": 0.5312,
+    "live": 0.6875,
+    "movedq": 0.0156,
+    "multi_d2": 1.0,
+    "negq": 0.5625,
+    "r13_chain": 0.9915,
+    "r13_local": 0.995,
+    "r13_lookup": 0.9828,
+    "r13_register": 0.974,
+    "r13_temporal": 0.998,
+    "r14_assoc4": 1.0,
+    "r14_delayed": 1.0,
+    "r14_erase": 0.6714,
+    "r14_overwrite": 0.9928,
+    "r14_register_lookup": 1.0,
+    "r14_retain128": 0.9844,
+    "redirect": 0.7188,
+    "select": 0.2969,
+    "shared": 0.5469,
+    "snapshot": 1.0,
+    "sum": 0.1406,
+    "tchain_d4": 0.0156,
+    "tchain_d8": 0.0625,
+    "tchain_missing": 0.125,
+    "unresolved_loop": 1.0,
+    "walk_c4": 0.0625,
+    "works": 0.9219
+   },
+   "seconds": 2033.2,
+   "worst": 0.0156,
+   "worst_entry": "chase_d2"
   },
   "joint_forced": {
    "battery": {
