@@ -93,13 +93,15 @@ def summarize(screens: Screens, plan: dict) -> dict:
             versus = {c: difference(screens, {arm: 1, c: -1}, spec['entries']) for c in found}
             strongest = min(versus, key=lambda c: versus[c]['difference']) if versus else None
             gain_parent = difference(screens, {arm: 1, 'parent': -1}, spec['entries'])
+            falls = {e: round(screens.score(arm, e) - screens.score('parent', e), 4) for e in spec.get('guard', [])
+                     if screens.score(arm, e) is not None and screens.score(arm, e) < screens.score('parent', e)}
             viable = None if len(found) < len(spec['controls']) else \
                 (gain_parent['difference'] >= v['gain'] and versus[strongest]['difference'] >= v['gain']
-                 and not row['protected_drops'] and row['macro_minus_parent'] >= -v['macro_drop'])
+                 and not row['protected_drops'] and row['macro_minus_parent'] >= -v['macro_drop'] and not falls)
             targets[mechanism] = {'entries': spec['entries'], 'mean': round(float(np.mean(
                 [screens.score(arm, e) for e in spec['entries']])), 4), 'vs_parent': gain_parent, 'vs_controls': versus,
                 'strongest_control': strongest, 'controls_not_run': [c for c in spec['controls'] if c not in found],
-                'viable': viable}
+                'guard_falls': falls, 'viable': viable}
         row['targets'] = targets
         train = screens.cache / f'{arm}-{screens.seed}.train.json'
         if train.exists():
@@ -131,8 +133,8 @@ def summarize(screens: Screens, plan: dict) -> dict:
 
 
 def markdown(out: dict) -> str:
-    cols = ('works', 'lives', 'owned', 'owner', 'register_chase', 'multi_d3', 'tchain_d12', 'tchain_d16', 'movedq',
-            'equal', 'live', 'r13_local')
+    cols = ('works', 'lives', 'owned', 'owner', 'register_chase', 'multi_d3', 'tchain_d8', 'tchain_d12', 'tchain_d16',
+            'counted_c6', 'walk_c4', 'movedq', 'equal', 'live', 'r13_local')
     lines = ['| arm | +params | macro vs parent | ' + ' | '.join(cols) + ' | floors failed | lost in training | viable for |',
              '|---' * (len(cols) + 6) + '|']
     for arm, row in out['arms'].items():
