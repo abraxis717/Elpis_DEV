@@ -384,7 +384,7 @@ def candidate_keys(nat, cfg, emb, content) -> torch.Tensor:
 
 
 def compose(nat, cfg, emb, r, h0, attr, status, slots_hot, reads_hot, content, mask, *, z=None, z_valid=None,
-            present=None, rows=None, at=None, trace=None) -> torch.Tensor:
+            present=None, rows=None, at=None, trace=None, bias=None, identity=None) -> torch.Tensor:
     h = nat.h['composer'](h0)
     state = torch.cat((r, h, attr, status, slots_hot, reads_hot), -1)
     net = nat.composer['state']
@@ -405,9 +405,11 @@ def compose(nat, cfg, emb, r, h0, attr, status, slots_hot, reads_hot, content, m
         hidden = rows.read('composer', hidden, hidden if summary is None else summary, at, trace)
     for layer in net[2:]:
         hidden = layer(hidden)
+    if bias is not None:
+        hidden = hidden + bias
     query = hidden.reshape(len(r), 2, -1)
     keys = candidate_keys(nat, cfg, emb, content)
-    pointer = torch.einsum('nsw,ncw->nsc', query, keys) * keys.shape[-1] ** -0.5
+    pointer = nat.pointer_scores(emb, query, keys, hidden, content, identity)
     pointer = pointer.masked_fill(~mask[:, None, :], -1e9)
     return torch.cat((pointer, nat.composer['literal'](query)), -1)
 
@@ -467,7 +469,8 @@ def decide(nat, cfg, emb, window, r, h0, attr, z, status, has, reads_hot, slots_
     return out
 
 
-def point(nat, cfg, emb, window, r, h0, attr, status, slots_hot, reads_hot, z, content, mask, *, present) -> torch.Tensor:
+def point(nat, cfg, emb, window, r, h0, attr, status, slots_hot, reads_hot, z, content, mask, *, present,
+          bias=None) -> torch.Tensor:
     """The R16 output router with the explicit recall-validity input added to its hidden state."""
     x = torch.cat((r, nat.h['output'](h0), attr, nat.output['z'](z), status, slots_hot, reads_hot,
                    *nat._counted('output', emb, window, reads_hot)), -1)
@@ -475,6 +478,8 @@ def point(nat, cfg, emb, window, r, h0, attr, status, slots_hot, reads_hot, z, c
     hidden = net[1](net[0](x) + nat.output['present'](present[:, None]))
     for layer in net[2:]:
         hidden = layer(hidden)
+    if bias is not None:
+        hidden = hidden + bias
     keys = nat._keys(nat.output, 'output', emb, content)
     pointer = torch.einsum('nw,ncw->nc', hidden[:, :-1], keys) * keys.shape[-1] ** -0.5
     return torch.cat((pointer.masked_fill(~mask, -1e9), hidden[:, -1:]), -1)

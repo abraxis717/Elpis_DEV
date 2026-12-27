@@ -15,6 +15,7 @@ import torch
 from torch.nn import functional as F
 
 from ..relational import faculties as ops
+from ..si.identity import features
 from . import harp, memory as bank, r17
 from .interfaces import WINDOW
 from .tasks import FINISH, GOALS, MISSING, QUERY, REFINE, REVISE, STORE, UNRESOLVED, page_status
@@ -23,6 +24,7 @@ ANSWER_SCALE = 8.0             # training only: the frozen decode scores an exac
 APRA_CAP = 0.125                                   # an orientation revision moves at most this fraction of h0
 RESOLVED, UNRESOLVED_OUT, EXHAUSTED = 0, 1, 2
 KEY_CONSTS = (3, 4)                                 # key-source indices of const0 and const1
+PONDER = 0.01                                       # price of an expected internal transformation (training)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -48,7 +50,8 @@ class Options:
     record: list | None = None         # decision distributions, in call order (preservation targets)
     ablate: frozenset = frozenset()    # R17 removals: adapter:composer_z|segment|reader|suff|present|anchor|expert,
     #                                    native: revision payload zero/shuffle, counter hidden, revise removed,
-    #                                    evidence swapped between rows, composer z swapped (composer_z arms)
+    #                                    evidence swapped between rows, composer z swapped (composer_z arms);
+    #                                    R18: si, identity, sufficiency, si_* (see si.core)
 
 
 def options(**kw) -> Options:
@@ -62,11 +65,13 @@ class Losses:
 
     def __init__(self):
         self.items: dict = {}
+        self.rows: dict = {}                     # the action row of every item (-1: a per-byte signal)
 
-    def add(self, name: str, values: torch.Tensor, category: torch.Tensor | int = 0) -> None:
+    def add(self, name: str, values: torch.Tensor, category: torch.Tensor | int = 0, rows=None) -> None:
         if values.numel():
             cat = category if torch.is_tensor(category) else torch.full((len(values),), category)
             self.items.setdefault(name, []).append((values, cat))
+            self.rows.setdefault(name, []).append(torch.full((len(values),), -1) if rows is None else rows)
 
     def mean(self, name: str) -> torch.Tensor | None:
         if name not in self.items:
@@ -224,12 +229,16 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
     rx = getattr(nat, 'r17', None)
     if rx is not None and opt.ablate:
         rx = r17.without(rx, opt.ablate)
+    si = None if 'si' in opt.ablate else getattr(nat, 'si', None)
+    identity = None if 'identity' in opt.ablate else getattr(nat, 'identity', None)
+    sufficiency = None if 'sufficiency' in opt.ablate else getattr(nat, 'sufficiency', None)
     h0 = batch['h0']
     n = len(h0)
     S = cfg.slots
     labelled = batch.get('goal_op') is not None
     if n == 0:
-        return {'logits': h0.new_zeros(0, 256), 'status': torch.zeros(0, dtype=torch.long)}
+        empty = torch.zeros(0, dtype=torch.long)
+        return {'logits': h0.new_zeros(0, 256), 'status': empty, 'reads': empty, 'refines': empty, 'revised': empty}
     window, recall, present, table = batch['window'], batch['recall'], batch['present'], batch['table']
     r = batch['r']
     if opt.no_memory:
@@ -265,6 +274,17 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
     hot = lambda v, k: F.one_hot(v.clamp(0, k - 1), k).float()                              # noqa: E731
     probe = {'logits': None, 'legal': torch.zeros(n, 6, dtype=torch.bool), 'rows': torch.zeros(n, dtype=torch.bool)}
     z_before, rows_r17 = z, None
+    refined = torch.zeros(n, dtype=torch.long)
+    ids = batch.get('row_ids')
+    ids = torch.arange(n) if ids is None else ids
+    sx = None
+    pairing = False
+    if si is not None:
+        sx = si.context(emb, n, batch.get('si_state'), opt.ablate, opt.trace)
+        sx.publish_objective(torch.arange(n), r, h0)
+        sx.publish_ersa(torch.arange(n), recall, present)
+        pairing = si.cfg.pair and 'si_pair' not in opt.ablate and S >= 2
+    pairs_made = torch.zeros(n, dtype=torch.long)
     if rx is not None and rx.uses_rows:
         rows_r17 = r17.Rows(nat, rx, emb, n)
         everyone = torch.arange(n)
@@ -284,11 +304,11 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
             donor[group == value] = rows[group == value].roll(1)
         return z[donor]
 
-    def apra_update(rows, z_prev):
+    def apra_update(rows, z_prev, stimulus=(None, None)):
         base_h = h0[rows]
         if opt.no_apra:
             return neutral[rows], torch.zeros_like(base_h)
-        fused, gates = nat.apra_inputs(attr[rows], z_prev, r[rows])
+        fused, gates = nat.apra_inputs(attr[rows], z_prev, r[rows], *stimulus)
         if variant == 'recursive':
             h_in = z_prev
         elif variant == 'successor':
@@ -306,6 +326,145 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
             return z_prev + gates[:, 1:] * (z_native - z_prev), correction
         return z_native, correction
 
+    def publish_hypothesis(rows):
+        if sx is not None:
+            sx.publish_apra(rows, z[rows], d[rows], z_before[rows], (reads[rows] + refined[rows]) > 0)
+
+    def apra_stimulus(rows, soft):
+        """A fresh control evaluation once new evidence is published, to stimulate the refinement of it."""
+        if sx is None:
+            return (None, None)
+        ctl_new = sx.control(rows, soft)
+        if ctl_new['ponder'] is not None and losses is not None:
+            losses.add('ponder', PONDER * ctl_new['ponder'], rows=ids[rows])
+        return (ctl_new['apra_fused'], ctl_new['apra_gate'])
+
+    def composer_identity(q_rows, c_content):
+        if identity is None:
+            return None
+        held = slots[q_rows] * (0 if opt.no_slots else 1)
+        return (identity, features(c_content, window[q_rows], recall[q_rows], present[q_rows], record[q_rows],
+                                   has[q_rows], held, nslot[q_rows], history[q_rows], reads[q_rows]))
+
+    def query(q_rows, c_content, c_mask, gold_op_q, gold_key_q, bias):
+        """Compose, read, interpret and refine one Observe request per row."""
+        nonlocal record, has, attr, status, evidence, z, d, z_before, attr_prev, status_prev, goal, good_so_far, \
+            seen, reads
+        query_inputs = (emb, r[q_rows], h0[q_rows], attr[q_rows], status[q_rows], hot(nslot[q_rows], S + 1),
+                        hot(reads[q_rows], 17), c_content, c_mask)
+        extra = {}
+        if bias is not None:
+            extra['bias'] = bias
+        if identity is not None:
+            extra['identity'] = composer_identity(q_rows, c_content)
+        if rx is None:
+            seg = nat.compose(*query_inputs, **extra)
+        else:
+            z_in, z_valid = z[q_rows], reads[q_rows] > 0
+            if rx.composer_z == 'zshuf' or 'composer_z_swapped' in opt.ablate:     # control arm / intervention
+                z_in, z_valid = r17.donors(z, reads, q_rows)
+            seg = r17.compose(nat, rx, *query_inputs, z=z_in, z_valid=z_valid, present=present[q_rows].float(),
+                              rows=rows_r17, at=q_rows, trace=opt.trace, **extra)
+        picked = seg.argmax(-1)
+        if labelled:
+            valid, available = segment_targets(c_content, c_mask, gold_key_q)
+            teach = (gold_op_q == QUERY) & available
+            if losses is not None and teach.any():
+                ce = set_ce(seg[teach].reshape(-1, seg.shape[-1]), valid[teach].reshape(-1, seg.shape[-1]))
+                losses.add('operand', ce, torch.arange(2).repeat(int(teach.sum())),
+                           rows=ids[q_rows[teach]].repeat_interleave(2))
+            if opt.record is not None and teach.any():
+                flat = seg.reshape(-1, seg.shape[-1])
+                right = valid.reshape(-1, seg.shape[-1]).gather(1, flat.argmax(-1)[:, None])[:, 0]
+                opt.record.append(('operand', flat, right & teach.repeat_interleave(2), q_rows))
+            force = teach & ((torch.rand(len(q_rows), generator=gen) < opt.teacher) | ('keys' in opt.oracle))
+            first = valid.float().argmax(-1)
+            picked = torch.where(force[:, None], first, picked)
+        key = segment_content(c_content, picked)
+        if labelled and ('keys' in opt.oracle or {'key0', 'key1'} & opt.oracle):
+            use = torch.tensor([True, True]) if 'keys' in opt.oracle else \
+                torch.tensor(['key0' in opt.oracle, 'key1' in opt.oracle])
+            gold_bytes = use.repeat_interleave(8)[None, :] & (gold_op_q == QUERY)[:, None]
+            key = torch.where(gold_bytes, gold_key_q, key)
+        q = harp.query_keys(tower, namespace, key)
+        page, top, margin, found = harp.rank(tables, q, table[q_rows], key if opt.verify_ties else None)
+        rec = harp.records(tables, table[q_rows], page, found)
+        if opt.no_evidence:
+            rec, found = rec * 0, found & False
+        if 'evidence_swapped' in opt.ablate and len(q_rows) > 1:     # the native result of another row
+            rec, top, margin, found = (v.roll(1, 0) for v in (rec, top, margin, found))
+        status_logits, attr_new, e_new = nat.interpret(emb, rec, key, top, margin, found)
+        if opt.record is not None:
+            opt.record.append(('attr', attr_new, torch.ones(len(q_rows), dtype=torch.bool), q_rows))
+        matched = found & (rec[:, 8:24] == key).all(-1)
+        truth = torch.where(matched, page_status(rec[:, 24]), MISSING)
+        if losses is not None:
+            losses.add('status', F.cross_entropy(status_logits, truth, reduction='none'), truth, rows=ids[q_rows])
+        if opt.record is not None:
+            opt.record.append(('status', status_logits, status_logits.argmax(-1) == truth, q_rows))
+        probs = F.softmax(status_logits, -1)
+        if 'status' in opt.oracle:
+            probs = F.one_hot(truth, 7).float()
+        k = reads[q_rows]
+        keys_log[q_rows, k] = key
+        status_pred[q_rows, k] = status_logits.argmax(-1)
+        status_gold[q_rows, k] = truth
+        if labelled:
+            right = (gold_op_q == QUERY) & (key == gold_key_q).all(-1)
+            key_right[q_rows, k] = right & good_so_far[q_rows]
+            good_so_far = good_so_far.index_put((q_rows,), good_so_far[q_rows] & right)
+            goal = goal.index_put((q_rows,), goal[q_rows] + right.long())
+        seen = seen.index_put((q_rows,), (history[q_rows] == key[:, None]).all(-1).any(-1))
+        history[q_rows, k] = key
+        reads = reads.index_put((q_rows,), k + 1)
+        record = record.index_put((q_rows,), rec)
+        has = has.index_put((q_rows,), found)
+        attr = attr.index_copy(0, q_rows, attr_new)
+        status = status.index_copy(0, q_rows, probs)
+        evidence = evidence.index_copy(0, q_rows, e_new)
+        if sx is not None:
+            sx.publish_harp(q_rows, probs, attr_new, e_new, found, reads[q_rows])
+        stimulus = apra_stimulus(q_rows, losses is not None)
+        z_old = z[q_rows]
+        z_new, d_new = apra_update(q_rows, z_old, stimulus)
+        if rx is not None and rx.anchor != 'none':           # refine the same observation once more
+            z_first = z_new
+            z_more, d_new = apra_update(q_rows, z_first, stimulus)
+            lam = torch.sigmoid(nat.apra['anchor'][0])
+            z_new = {'blend': (1 - lam) * z_more + lam * z_first, 'first': z_first, 'current': z_more}[rx.anchor]
+        z_before = z_before.index_copy(0, q_rows, z_old)
+        z = z.index_copy(0, q_rows, z_new)
+        d = d.index_copy(0, q_rows, d_new)
+        publish_hypothesis(q_rows)
+        if rows_r17 is not None:
+            older = reads[q_rows] > 1
+            rows_r17.put(r17.PREVIOUS, q_rows, rows_r17.encode_record(attr_prev[q_rows], status_prev[q_rows]),
+                         older, reads[q_rows] - 2)
+            rows_r17.put(r17.CURRENT, q_rows, rows_r17.encode_record(attr_new, probs),
+                         torch.ones(len(q_rows), dtype=torch.bool), reads[q_rows] - 1)
+            rows_r17.put(r17.HYPOTHESIS, q_rows, rows_r17.vector('hypothesis', z_new),
+                         torch.ones(len(q_rows), dtype=torch.bool), reads[q_rows] - 1)
+            rows_r17.put(r17.CORRECTION, q_rows, rows_r17.vector('correction', d_new),
+                         torch.ones(len(q_rows), dtype=torch.bool), reads[q_rows] - 1)
+        attr_prev = attr_prev.index_copy(0, q_rows, attr_new)
+        status_prev = status_prev.index_copy(0, q_rows, probs)
+
+    def store(s_rows):
+        nonlocal slots, nslot
+        slots = slots.clone()
+        slots[s_rows, nslot[s_rows].clamp_max(S - 1)] = record[s_rows, 24:32]
+        nslot = nslot.index_put((s_rows,), (nslot[s_rows] + 1).clamp_max(S))
+        if rows_r17 is not None:
+            rows_r17.put(r17.BINDING, s_rows, rows_r17.encode_binding(slots[s_rows], nslot[s_rows]),
+                         torch.ones(len(s_rows), dtype=torch.bool), reads[s_rows] - 1)
+        if sx is not None:
+            sx.publish_operands(s_rows, slots[s_rows], nslot[s_rows])
+
+    def program_at(p_rows, offset=0):
+        at = (goal[p_rows] + offset).clamp_max(GOALS - 1)
+        op = batch['goal_op'][p_rows].gather(1, at[:, None])[:, 0]
+        return torch.where(goal[p_rows] + offset >= GOALS, -1, op), batch['goal_key'][p_rows, at]
+
     for event in range(E):
         rows = running.nonzero()[:, 0]
         if not len(rows):
@@ -319,6 +478,13 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
         if 'revise_removed' in opt.ablate:
             legal[:, REVISE] = False
         shown = revised[rows] * 0 if 'counter_hidden' in opt.ablate else revised[rows]
+        ctl = None
+        if sx is not None:
+            sx.publish_pending(rows, legal, reads[rows], revised[rows], seen[rows], has[rows], refined[rows])
+            sx.publish_decode(rows, cmask, nslot[rows])
+            ctl = sx.control(rows, losses is not None)
+            if ctl['ponder'] is not None and losses is not None:
+                losses.add('ponder', PONDER * ctl['ponder'], rows=ids[rows])
         inputs = (emb, window[rows], r[rows], h0[rows], attr[rows], z_of(rows), status[rows], has[rows].float(),
                   hot(reads[rows], 17), hot(nslot[rows], S + 1), seen[rows].float(), hot(shown, 3),
                   present[rows].float())
@@ -327,6 +493,13 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
         else:
             decide = r17.decide(nat, rx, *inputs, z_before=z_before[rows], legal=legal, rows=rows_r17, at=rows,
                                 trace=opt.trace)
+        if sufficiency is not None:
+            decide = decide + sufficiency(nat.h['decide'](h0[rows]), attr[rows], nat.decide['z'](z_of(rows)),
+                                          nat.decide['z'](z_before[rows]), status[rows], hot(nslot[rows], S + 1),
+                                          has[rows].float(), seen[rows].float(), hot(shown, 3),
+                                          present[rows].float(), hot(reads[rows], 17))
+        if ctl is not None and ctl['decide'] is not None:
+            decide = decide + ctl['decide']
         gold_op = torch.full((m,), -1)
         gold_key = torch.zeros(m, 16, dtype=torch.long)
         if labelled:
@@ -344,7 +517,7 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
                 if ok.any():
                     ce = set_ce(decide[ok].masked_fill(~legal[ok], -1e9),
                                 F.one_hot(gold_op[ok], 6).bool())
-                    losses.add('operation', ce, gold_op[ok])
+                    losses.add('operation', ce, gold_op[ok], rows=ids[rows[ok]])
                 if opt.record is not None:
                     opt.record.append(('operation', decide.masked_fill(~legal, -1e9),
                                        ok & (decide.masked_fill(~legal, -1e9).argmax(-1) == gold_op), rows))
@@ -365,6 +538,24 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
                 target = batch['depth'][rows]
                 choice = torch.where((reads[rows] < target) & legal[:, QUERY], QUERY,
                                      torch.where(batch['status'][rows] == 0, FINISH, UNRESOLVED))
+        pair = torch.zeros(m, dtype=torch.bool)
+        if pairing:
+            open_rows = (choice == QUERY) & (reads[rows] == 0) & (nslot[rows] == 0) & (opt.max_reads >= 2)
+            if ctl is not None and ctl['dispatch'] is not None:
+                pair = open_rows & (ctl['dispatch'][:, 0] > 0)
+            if labelled:
+                first_op, _ = program_at(rows)
+                next_op, _ = program_at(rows, 1)
+                third_op, third_key = program_at(rows, 2)
+                _, available = segment_targets(content, cmask, third_key)
+                independent = (first_op == QUERY) & (next_op == STORE) & (third_op == QUERY) & available
+                judged = open_rows & (first_op == QUERY) & programmed[rows]
+                if losses is not None and ctl is not None and ctl['dispatch'] is not None and judged.any():
+                    bce = F.binary_cross_entropy_with_logits(ctl['dispatch'][judged, 0], independent[judged].float(),
+                                                             reduction='none')
+                    losses.add('pair', bce, independent[judged].long(), rows=ids[rows[judged]])
+                forced = (torch.rand(m, generator=gen) < opt.teacher) | ('ops' in opt.oracle)
+                pair = torch.where(forced & judged, independent, pair)
         if opt.override is not None:
             want = opt.override(event, rows)
             take = (want >= 0) & legal.gather(1, want.clamp_min(0)[:, None])[:, 0]
@@ -380,116 +571,50 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
         # ------------------------------------------------ query: compose, read, interpret, update
         at = (choice == QUERY).nonzero()[:, 0]
         if len(at):
-            q_rows = rows[at]
-            c_content, c_mask = content[at], cmask[at]
-            query_inputs = (emb, r[q_rows], h0[q_rows], attr[q_rows], status[q_rows], hot(nslot[q_rows], S + 1),
-                            hot(reads[q_rows], 17), c_content, c_mask)
-            if rx is None:
-                seg = nat.compose(*query_inputs)
-            else:
-                z_in, z_valid = z[q_rows], reads[q_rows] > 0
-                if rx.composer_z == 'zshuf' or 'composer_z_swapped' in opt.ablate:     # control arm / intervention
-                    z_in, z_valid = r17.donors(z, reads, q_rows)
-                seg = r17.compose(nat, rx, *query_inputs, z=z_in, z_valid=z_valid, present=present[q_rows].float(),
-                                  rows=rows_r17, at=q_rows, trace=opt.trace)
-            picked = seg.argmax(-1)
-            if labelled:
-                valid, available = segment_targets(c_content, c_mask, gold_key[at])
-                teach = (gold_op[at] == QUERY) & available
-                if losses is not None and teach.any():
-                    ce = set_ce(seg[teach].reshape(-1, seg.shape[-1]), valid[teach].reshape(-1, seg.shape[-1]))
-                    losses.add('operand', ce, torch.arange(2).repeat(int(teach.sum())))
-                if opt.record is not None and teach.any():
-                    flat = seg.reshape(-1, seg.shape[-1])
-                    right = valid.reshape(-1, seg.shape[-1]).gather(1, flat.argmax(-1)[:, None])[:, 0]
-                    opt.record.append(('operand', flat, right & teach.repeat_interleave(2), q_rows))
-                force = teach & ((torch.rand(len(at), generator=gen) < opt.teacher) | ('keys' in opt.oracle))
-                first = valid.float().argmax(-1)
-                picked = torch.where(force[:, None], first, picked)
-            key = segment_content(c_content, picked)
-            if labelled and ('keys' in opt.oracle or {'key0', 'key1'} & opt.oracle):
-                use = torch.tensor([True, True]) if 'keys' in opt.oracle else \
-                    torch.tensor(['key0' in opt.oracle, 'key1' in opt.oracle])
-                gold_bytes = use.repeat_interleave(8)[None, :] & (gold_op[at] == QUERY)[:, None]
-                key = torch.where(gold_bytes, gold_key[at], key)
-            q = harp.query_keys(tower, namespace, key)
-            page, top, margin, found = harp.rank(tables, q, table[q_rows], key if opt.verify_ties else None)
-            rec = harp.records(tables, table[q_rows], page, found)
-            if opt.no_evidence:
-                rec, found = rec * 0, found & False
-            if 'evidence_swapped' in opt.ablate and len(q_rows) > 1:     # the native result of another row
-                rec, top, margin, found = (v.roll(1, 0) for v in (rec, top, margin, found))
-            status_logits, attr_new, e_new = nat.interpret(emb, rec, key, top, margin, found)
-            if opt.record is not None:
-                opt.record.append(('attr', attr_new, torch.ones(len(q_rows), dtype=torch.bool), q_rows))
-            matched = found & (rec[:, 8:24] == key).all(-1)
-            truth = torch.where(matched, page_status(rec[:, 24]), MISSING)
-            if losses is not None:
-                losses.add('status', F.cross_entropy(status_logits, truth, reduction='none'), truth)
-            if opt.record is not None:
-                opt.record.append(('status', status_logits, status_logits.argmax(-1) == truth, q_rows))
-            probs = F.softmax(status_logits, -1)
-            if 'status' in opt.oracle:
-                probs = F.one_hot(truth, 7).float()
-            k = reads[q_rows]
-            keys_log[q_rows, k] = key
-            status_pred[q_rows, k] = status_logits.argmax(-1)
-            status_gold[q_rows, k] = truth
-            if labelled:
-                right = (gold_op[at] == QUERY) & (key == gold_key[at]).all(-1)
-                key_right[q_rows, k] = right & good_so_far[q_rows]
-                good_so_far = good_so_far.index_put((q_rows,), good_so_far[q_rows] & right)
-                goal = goal.index_put((q_rows,), goal[q_rows] + right.long())
-            seen = seen.index_put((q_rows,), (history[q_rows] == key[:, None]).all(-1).any(-1))
-            history[q_rows, k] = key
-            reads = reads.index_put((q_rows,), k + 1)
-            record = record.index_put((q_rows,), rec)
-            has = has.index_put((q_rows,), found)
-            attr = attr.index_copy(0, q_rows, attr_new)
-            status = status.index_copy(0, q_rows, probs)
-            evidence = evidence.index_copy(0, q_rows, e_new)
-            z_old = z[q_rows]
-            z_new, d_new = apra_update(q_rows, z_old)
-            if rx is not None and rx.anchor != 'none':           # refine the same observation once more
-                z_first = z_new
-                z_more, d_new = apra_update(q_rows, z_first)
-                lam = torch.sigmoid(nat.apra['anchor'][0])
-                z_new = {'blend': (1 - lam) * z_more + lam * z_first, 'first': z_first, 'current': z_more}[rx.anchor]
-            z_before = z_before.index_copy(0, q_rows, z_old)
-            z = z.index_copy(0, q_rows, z_new)
-            d = d.index_copy(0, q_rows, d_new)
-            if rows_r17 is not None:
-                older = reads[q_rows] > 1
-                rows_r17.put(r17.PREVIOUS, q_rows, rows_r17.encode_record(attr_prev[q_rows], status_prev[q_rows]),
-                             older, reads[q_rows] - 2)
-                rows_r17.put(r17.CURRENT, q_rows, rows_r17.encode_record(attr_new, probs),
-                             torch.ones(len(q_rows), dtype=torch.bool), reads[q_rows] - 1)
-                rows_r17.put(r17.HYPOTHESIS, q_rows, rows_r17.vector('hypothesis', z_new),
-                             torch.ones(len(q_rows), dtype=torch.bool), reads[q_rows] - 1)
-                rows_r17.put(r17.CORRECTION, q_rows, rows_r17.vector('correction', d_new),
-                             torch.ones(len(q_rows), dtype=torch.bool), reads[q_rows] - 1)
-            attr_prev = attr_prev.index_copy(0, q_rows, attr_new)
-            status_prev = status_prev.index_copy(0, q_rows, probs)
+            bias = None if ctl is None or ctl['composer'] is None else ctl['composer'][at]
+            gold_key_at = gold_key[at]
+            query(rows[at], content[at], cmask[at], gold_op[at], gold_key_at, bias)
+            both = at[pair[at]]
+            if len(both):                       # the two independent observations of one dispatch
+                b_rows = rows[both]
+                store(b_rows)
+                if labelled:
+                    op_now, _ = program_at(b_rows)
+                    goal = goal.index_put((b_rows,), goal[b_rows] + (op_now == STORE).long())
+                    op_q, key_q = program_at(b_rows)
+                else:
+                    op_q, key_q = torch.full((len(b_rows),), -1), torch.zeros(len(b_rows), 16, dtype=torch.long)
+                branch = None
+                if ctl is not None and ctl['branch'] is not None:
+                    branch = ctl['branch'][both] + si.branch
+                    if ctl['composer'] is not None:
+                        branch = branch + ctl['composer'][both]
+                query(b_rows, content[both], cmask[both], op_q, key_q, branch)
+                store(b_rows)
+                if labelled:
+                    op_now, _ = program_at(b_rows)
+                    goal = goal.index_put((b_rows,), goal[b_rows] + (op_now == STORE).long())
+                pairs_made[b_rows] += 1
 
         # ------------------------------------------------ store, refine, revise
         at = (choice == STORE).nonzero()[:, 0]
         if len(at):
             s_rows = rows[at]
-            slots = slots.clone()
-            slots[s_rows, nslot[s_rows].clamp_max(S - 1)] = record[s_rows, 24:32]
-            nslot = nslot.index_put((s_rows,), (nslot[s_rows] + 1).clamp_max(S))
-            if rows_r17 is not None:
-                rows_r17.put(r17.BINDING, s_rows, rows_r17.encode_binding(slots[s_rows], nslot[s_rows]),
-                             torch.ones(len(s_rows), dtype=torch.bool), reads[s_rows] - 1)
+            store(s_rows)
             if labelled:
                 goal = goal.index_put((s_rows,), goal[s_rows] + (gold_op[at] == STORE).long())
         at = (choice == REFINE).nonzero()[:, 0]
         if len(at):
             f_rows = rows[at]
             z_old = z[f_rows]
-            z_new, d_new = apra_update(f_rows, z_old)
+            stimulus = (None, None)
+            if ctl is not None and ctl['apra_fused'] is not None:
+                stimulus = (ctl['apra_fused'][at], ctl['apra_gate'][at])
+            z_new, d_new = apra_update(f_rows, z_old, stimulus)
             z_before = z_before.index_copy(0, f_rows, z_old)
             z, d = z.index_copy(0, f_rows, z_new), d.index_copy(0, f_rows, d_new)
+            refined[f_rows] += 1
+            publish_hypothesis(f_rows)
             if rows_r17 is not None:
                 for row, name, value in ((r17.HYPOTHESIS, 'hypothesis', z_new), (r17.CORRECTION, 'correction', d_new)):
                     rows_r17.put(row, f_rows, rows_r17.vector(name, value),
@@ -501,6 +626,8 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
         if len(at):
             v_rows = rows[at]
             delta = nat.revise(h0[v_rows], z_of(v_rows), d[v_rows], attr[v_rows], r[v_rows], status[v_rows])
+            if ctl is not None and ctl['revision'] is not None:
+                delta = delta + ctl['revision'][at]
             if 'payload_shuffled' in opt.ablate:          # same timing and counter, another row's correction
                 donor = rows[(torch.arange(m) + 1) % m] if m > 1 else rows
                 other = nat.revise(h0[donor], z[donor], d[donor], attr[donor], r[donor], status[donor])
@@ -512,6 +639,9 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
             r_new = nat.request(emb, revised_h, window[v_rows], recall[v_rows], present[v_rows])[1]
             r = r.index_copy(0, v_rows, r_new)
             revised = revised.index_put((v_rows,), revised[v_rows] + 1)
+            if sx is not None:
+                sx.revised(v_rows)
+                sx.publish_objective(v_rows, r_new, revised_h)
             if rows_r17 is not None:
                 rows_r17.put(r17.REVISION, v_rows, rows_r17.vector('revision', delta),
                              torch.ones(len(v_rows), dtype=torch.bool), reads[v_rows] - 1)
@@ -526,15 +656,18 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
             c_content, c_mask = content[at], cmask[at]
             point_inputs = (emb, window[d_rows], r[d_rows], h0[d_rows], attr[d_rows], status[d_rows],
                             hot(nslot[d_rows], S + 1), hot(reads[d_rows], 17), z_of(d_rows), c_content, c_mask)
+            act_bias = None if ctl is None or ctl['output'] is None else ctl['output'][at]
             if rx is None or not rx.recall_valid:
-                point = nat.point(*point_inputs)
+                point = nat.point(*point_inputs, bias=act_bias)
             else:
-                point = r17.point(nat, rx, *point_inputs, present=present[d_rows].float())
+                point = r17.point(nat, rx, *point_inputs, present=present[d_rows].float(), bias=act_bias)
             held = slots[d_rows] * (0 if opt.no_slots else 1)
             if 'operands_swapped' in opt.ablate:           # the two remembered operands in the other order
                 two = nslot[d_rows] == 2
                 held = torch.where(two[:, None, None], torch.cat((held[:, [1, 0]], held[:, 2:]), 1), held)
             computed = nat.relation(emb, r[d_rows], held, nslot[d_rows], window[d_rows], attr[d_rows], z_of(d_rows))
+            if ctl is not None and ctl['compute'] is not None:
+                computed = computed + ctl['compute'][at]
             C = c_mask.shape[1]
             picked = point.argmax(-1)
             own = None                                     # rows whose answer only the computation can give
@@ -545,7 +678,8 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
                 valid = torch.cat((match, (must_compute | ~match.any(-1))[:, None]), 1)
                 score = (batch['status'][d_rows] == 0) & (gold_op[at] == FINISH)
                 if losses is not None and score.any():
-                    losses.add('output', set_ce(point[score], valid[score]), (~match.any(-1))[score].long())
+                    losses.add('output', set_ce(point[score], valid[score]), (~match.any(-1))[score].long(),
+                               rows=ids[d_rows[score]])
                 if opt.record is not None and score.any():
                     right = valid.gather(1, point.argmax(-1)[:, None])[:, 0]
                     opt.record.append(('output', point, right & score, d_rows))
@@ -567,7 +701,7 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
                         r[d_rows], used, nslot[d_rows], window[d_rows], attr[d_rows], z[d_rows], y)))
                 if losses is not None:                     # the compute head's own signal, whatever the router picks
                     losses.add('compute', F.cross_entropy(tower.act(unit(computed[own])) * ANSWER_SCALE, y[own],
-                                                          reduction='none'))
+                                                          reduction='none'), rows=ids[d_rows[own]])
             latent = latents.gather(1, picked[:, None, None].expand(-1, 1, latents.shape[-1]))[:, 0]
             if losses is not None:
                 soft = torch.einsum('nc,ncd->nd', F.softmax(point, -1), latents)
@@ -579,7 +713,7 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
                 if score.any():
                     losses.add('answer', F.cross_entropy(out[score] * ANSWER_SCALE, batch['y'][d_rows][score],
                                                          reduction='none'),
-                               batch['compute'][d_rows][score].long())
+                               batch['compute'][d_rows][score].long(), rows=ids[d_rows[score]])
             running = running.index_put((d_rows,), torch.zeros(len(at), dtype=torch.bool))
             outcome = outcome.index_put((d_rows,), torch.full((len(at),), RESOLVED))
 
@@ -589,9 +723,21 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
             running = running.index_put((u_rows,), torch.zeros(len(at), dtype=torch.bool))
             outcome = outcome.index_put((u_rows,), torch.full((len(at),), UNRESOLVED_OUT))
 
-    return {'logits': logits, 'status': outcome, 'reads': reads, 'ops': ops_log, 'keys': keys_log,
-            'key_right': key_right, 'status_pred': status_pred, 'status_gold': status_gold, 'revised': revised,
-            'probe': probe, 'source': source, 'slots': slots, 'h0': h0, 'z': z}
+    report = {'logits': logits, 'status': outcome, 'reads': reads, 'ops': ops_log, 'keys': keys_log,
+              'key_right': key_right, 'status_pred': status_pred, 'status_gold': status_gold, 'revised': revised,
+              'probe': probe, 'source': source, 'slots': slots, 'h0': h0, 'z': z, 'refines': refined,
+              'pairs': pairs_made}
+    if sx is not None:
+        report['si_transforms'] = sx.transforms
+        if si.cfg.persist:
+            answered = outcome == RESOLVED
+            answer = logits.argmax(-1)
+            if labelled and opt.teacher > 0:
+                gold = torch.rand(n, generator=gen) < opt.teacher
+                answer = torch.where(gold, batch['y'], answer)
+                answered = answered | (gold & (batch['status'] == 0))
+            report['si_state'] = sx.persisted(answer, answered)
+    return report
 
 
 def interpretation_update(tower, z: torch.Tensor, record: torch.Tensor) -> torch.Tensor:
@@ -635,6 +781,53 @@ def prepare_episode(tower, ep, opt: Options = Options(), losses: Losses | None =
     return tables, batch, info, gen
 
 
+def persists(tower, opt: Options) -> bool:
+    si = getattr(tower.relational.native, 'si', None)
+    return si is not None and si.cfg.persist and 'si' not in opt.ablate
+
+
 def run_episode(tower, ep, opt: Options = Options(), losses: Losses | None = None) -> dict:
     tables, batch, info, gen = prepare_episode(tower, ep, opt, losses)
+    if persists(tower, opt) and len(batch['h0']):
+        return {**info, 'action': act_sequential(tower, tables, batch, info['rows'], ep.x.shape, opt, losses, gen)}
     return {**info, 'action': act(tower, tables, batch, opt, losses, gen)}
+
+
+def act_sequential(tower, tables, batch: dict, rows: torch.Tensor, shape: tuple, opt: Options,
+                   losses: Losses | None, gen: torch.Generator) -> dict:
+    """SI state persists across the engaged positions of one session, so a session's actions run in position
+    order; sessions batch together (their k-th engaged positions form step k). Gradient flows through the carried
+    state within the episode only."""
+    B, T = shape
+    n = len(rows)
+    session = rows // T
+    ordinal = torch.zeros(n, dtype=torch.long)
+    for b in range(B):
+        mine = (session == b).nonzero()[:, 0]
+        ordinal[mine] = torch.arange(len(mine))                      # rows are in position order
+    si = tower.relational.native.si
+    H, w = si.cfg.history, si.cfg.width
+    emb = tower.core.backbone.embed.weight
+    state = {'s': si.state0.expand(B, w).to(emb.dtype), 'hist': emb.new_zeros(B, H, w),
+             'hvalid': torch.zeros(B, H, dtype=torch.bool), 'answer': torch.zeros(B, dtype=torch.long),
+             'answered': torch.zeros(B, dtype=torch.bool)}
+    merged: dict = {}
+    for k in range(int(ordinal.max()) + 1):
+        sel = (ordinal == k).nonzero()[:, 0]
+        who = session[sel]
+        sub = {key: v[sel] for key, v in batch.items()}
+        sub['row_ids'] = sel
+        sub['si_state'] = {key: v[who] for key, v in state.items()}
+        out = act(tower, tables, sub, opt, losses, gen)
+        new = out.pop('si_state')
+        state = {key: state[key].index_copy(0, who, new[key].to(state[key].dtype)) for key in state}
+        for key, value in out.items():
+            if key == 'probe' or not torch.is_tensor(value):
+                continue
+            if key not in merged:
+                merged[key] = value.new_zeros((n, *value.shape[1:]))
+            merged[key] = merged[key].index_copy(0, sel, value)
+    merged['probe'] = {'logits': None, 'legal': torch.zeros(n, 6, dtype=torch.bool),
+                       'rows': torch.zeros(n, dtype=torch.bool)}
+    merged['si_state'] = state
+    return merged
