@@ -4,7 +4,7 @@
 `PRODUCTION_QUALIFIED=false`. No promotion, no merge.
 
 **First remaining failing boundary.** The composer's operand selection. It fails the R16 faculty gate on every arm and
-seed (.77-.89 against a floor of .95), its second key segment is the main composer error on `lives`, `owned` and
+seed (.72-.89 against a floor of .95), its second key segment is the main composer error on `lives`, `owned` and
 `owner`, and it collapses on identity bytes that training never showed. Stopping at depth 16 is the second boundary;
 the factored head fixes the behaviour but the plan's claim rule is not met (section 3).
 
@@ -59,9 +59,9 @@ Engagement: no arm engages on the local fixtures; of the questions that need con
 directly and `factored_nocounter` 0 to .01. At depth 16 the parent makes 10.5-12.7 of the 16 reads needed,
 `factored_nocounter` 14.4-16.0.
 
-Gate files: `gates/`. Every arm fails faculty `operand_selection`; most also fail `causal_feedback` (removing the
-revision feedback barely changes answers), composition on held-out register chains and works/lives pairs, and
-preservation through a faculty that passed at an earlier stage and was lost later.
+Gate files: `gates/`. Every arm, controls included, fails faculty `operand_selection`; most also fail
+`causal_feedback` (removing the revision feedback barely changes answers), composition on held-out register chains and
+works/lives pairs, and preservation through a faculty that passed at an earlier stage and was lost later.
 
 ## 3. What each mechanism did
 
@@ -94,9 +94,9 @@ and its ablations are all screen-only and none is viable.
 
 **Preservation, replay, joint training** (screens, seed 1). Preserving earlier decisions keeps every probe that had
 passed within 2 points to the end of training (`works` .95 to .95; parent .95 to .92, `assoc4` 1.00 to .95). Replay
-alone keeps all but the missing-link probe. Preserving features instead collapses `works` (.98 to .42). None raises
-the screen macro: preservation -.042, replay -.055, both -.003, joint training +.009. So the loss of competence has a
-working remedy, and it does not by itself lift any failing cell.
+alone keeps all but the missing-link probe. Preserving features instead collapses `works` (.98 to .42). None of the
+regimes raises the screen macro (preservation -.042, replay -.055, both -.003; joint training +.009). So the loss of
+competence has a working remedy, and it does not by itself lift any failing cell.
 
 **Interactions.** `z` access with the count view, three seeds: +.25 / -.29 / -.17 on test (sealed alike), so no
 consistent synergy. Replay with the count view on the `z` input (screen, seed 1): +.21 over the targets, +.41 on depth
@@ -115,8 +115,9 @@ upstream schedule not reproduced). Macro -.042 and -.039 with protected cells fa
 - Swapping the returned evidence takes `works` to .06 and `tchain_d4` to .00: returned records are causally used.
 - Removing APRA takes `accum_d3` to .41; removing the second slot takes `join` to .12. Every arm keeps both.
 - Supplying the second key segment takes `lives`, `owned` and `owner` to 1.00 in `combo_z_stop` and
-  `factored_nocounter`; in the parent it restores `lives` only. The parent's `works` and every arm's
-  `register_chase` also need engagement and memory supplied.
+  `factored_nocounter`; in the parent it restores `lives` only. The parent's `works` also needs engagement and
+  memory supplied. `register_chase` reaches about .7 with operations and keys, and .98-1.00 with engagement, memory
+  and keys (.67 for `factored_nocounter`).
 - Zeroing or shuffling the revision payload changes almost nothing; removing the revision event costs `movedq` .09
   (parent) and .27 (`factored_nocounter`).
 
@@ -175,8 +176,8 @@ judged separately.
   256 drones: 39.5 MB packed, 37.6 reference; peak RSS 661 / 640 MB; retire plus admit 8-10 ms p50 a drone.
 - Export: ONNX `compose` and `decide` agree on every argmax (largest logit error 2.3e-5) for the parent and
   `factored_nocounter`; the parent's host event loop gives the same operations and bytes (16 rows), the adapter arm's
-  loop is not run. Log-sigmoid is exported in its stable form (the exporter's default returned -inf for very
-  negative stopping logits). bf16 changes nothing on the checked sets; int8 keeps every byte and at least .984 operation
+  loop is not run. Log-sigmoid is exported in its stable form (the exporter's default returned -inf for very negative
+  stopping logits). bf16 changes nothing on the checked sets; int8 keeps every byte and at least .984 operation
   agreement to depth 16. The GGUF layout is documented, not executed. CUDA: BLOCKED, no device.
 
 ## 7. Cost

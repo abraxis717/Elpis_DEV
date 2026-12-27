@@ -212,6 +212,8 @@ Next boundary, in order:
 5. **Revision** still has no independent value.
 6. The event reader, the `z` edge into the composer, the specialist pair and NorMuon showed no effect at the
    budgets tried. Do not revisit them without a diagnostic showing what information is missing.
+7. **Latency.** A direct byte takes about 4 ms against a 1 ms target. The ERSA step runs twice a byte (direct path
+   and native perception); running it once when no publication applies, behind a bit-parity check, is next.
 
 ## Boundaries to keep
 

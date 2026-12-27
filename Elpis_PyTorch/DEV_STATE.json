@@ -6,7 +6,7 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "R17: experiments and qualification done (PARTIAL, R13 stays selected); runtime report and receipt pending",
+ "active_phase": "R17 delivered: PARTIAL (no candidate qualifies, R13 stays selected); next boundary in CONTINUATION.md",
  "completed_phases": [
   "R0",
   "R1",
@@ -24,7 +24,8 @@
   "R13",
   "R14",
   "R15",
-  "R16"
+  "R16",
+  "R17"
  ],
  "phase_status": {
   "R0": "PASS",
@@ -321,7 +322,8 @@
    "composition": "FAIL",
    "preservation": "FAIL",
    "claims": "FAIL",
-   "selection": "FAIL"
+   "selection": "FAIL",
+   "runtime": "direct-path regression PASS; sub-millisecond complete byte FAIL; CUDA BLOCKED"
   },
   "selected": "the R13 configuration, unchanged; every R17 option is opt-in and off is bit-identical to R16",
   "entry_point": "NATIVE_CONTROL.md",
