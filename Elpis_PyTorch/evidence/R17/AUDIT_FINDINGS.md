@@ -106,8 +106,8 @@ these. The revision event has a small value in two of six seed/family cells.
 
 ## Reproducing the R16 parent
 
-`c_all2` seed 40001 retrained from `34f3e2c` matches R16's checkpoint byte for byte
-(sha256 `17b84eb3a4838c61...`). Retrained from `main` `c5686817` it does not (`39be3a140d067270...`): `main`
-carries R16 amendment 3, which changed the class weighting of the output loss after the confirmation runs. R17
-therefore compares every arm against a parent trained on current code, and keeps the R16 checkpoints as a
-labelled reference.
+`c_all2` and the joint control `c2_joint`, seed 40001, retrained from `34f3e2c` match R16's checkpoints byte for
+byte (sha256 `17b84eb3a4838c61...`, `e1ec7964dcddd5c4...`). Retrained from `main` `c5686817`, `c_all2` does not
+(`39be3a140d067270...`): `main` carries R16 amendment 3, which changed the class weighting of the output loss after
+the confirmation runs. R17 therefore compares every arm against a parent trained on current code, and keeps the
+R16 checkpoints as a labelled reference.
