@@ -1,0 +1,597 @@
+{
+ "arms": {
+  "access_typed": {
+   "r17": {
+    "access": "typed",
+    "mix": "conditional",
+    "reader": "both"
+   }
+  },
+  "anchor_blend": {
+   "r17": {
+    "anchor": "blend"
+   }
+  },
+  "anchor_current": {
+   "r17": {
+    "anchor": "current"
+   }
+  },
+  "anchor_first": {
+   "r17": {
+    "anchor": "first"
+   }
+  },
+  "anchor_reader": {
+   "r17": {
+    "anchor": "blend",
+    "mix": "conditional",
+    "reader": "both"
+   }
+  },
+  "anchor_reader_nogate": {
+   "r17": {
+    "anchor": "blend",
+    "gate": "none",
+    "mix": "conditional",
+    "reader": "both"
+   }
+  },
+  "attn_block": {
+   "r17": {
+    "attention": "block",
+    "reader": "both"
+   }
+  },
+  "attn_noattn": {
+   "r17": {
+    "attention": "noattn",
+    "reader": "both"
+   }
+  },
+  "attn_noff": {
+   "r17": {
+    "attention": "noff",
+    "reader": "both"
+   }
+  },
+  "attn_onequery": {
+   "r17": {
+    "attention": "onequery",
+    "reader": "both"
+   }
+  },
+  "expert_matched": {
+   "r17": {
+    "expert": "matched"
+   }
+  },
+  "expert_narrow": {
+   "r17": {
+    "expert": "narrow"
+   }
+  },
+  "expert_pair": {
+   "r17": {
+    "expert": "pair"
+   }
+  },
+  "factored": {
+   "r17": {
+    "stop": "factored"
+   }
+  },
+  "gate_constant": {
+   "r17": {
+    "gate": "constant",
+    "mix": "conditional",
+    "reader": "both"
+   }
+  },
+  "gate_grouped": {
+   "r17": {
+    "gate": "grouped",
+    "mix": "conditional",
+    "reader": "both"
+   }
+  },
+  "gate_head": {
+   "r17": {
+    "gate": "head",
+    "mix": "conditional",
+    "reader": "both"
+   }
+  },
+  "gate_none": {
+   "r17": {
+    "gate": "none",
+    "mix": "conditional",
+    "reader": "both"
+   }
+  },
+  "joint": {
+   "matched": "c_all2",
+   "plan": "joint"
+  },
+  "keys_raw": {
+   "r17": {
+    "key_norm": false,
+    "mix": "conditional",
+    "reader": "both"
+   }
+  },
+  "layout_current": {
+   "r17": {
+    "layout": "current",
+    "mix": "conditional",
+    "reader": "both"
+   }
+  },
+  "layout_grouped": {
+   "r17": {
+    "layout": "grouped",
+    "mix": "conditional",
+    "reader": "both"
+   }
+  },
+  "layout_nohistory": {
+   "r17": {
+    "layout": "nohistory",
+    "mix": "conditional",
+    "reader": "both"
+   }
+  },
+  "normuon": {
+   "regime": {
+    "optimizer": "normuon"
+   }
+  },
+  "normuon_cwd": {
+   "regime": {
+    "optimizer": "normuon_cwd"
+   }
+  },
+  "parent": {
+   "note": "R16 c_all2 (NativeConfig default); half-scale seed 1 checkpoint reused from R16 after a bit-exact parity check of the R17 code with every option off"
+  },
+  "preserve": {
+   "regime": {
+    "preserve": "decisions"
+   }
+  },
+  "preserve_features": {
+   "regime": {
+    "preserve": "features"
+   }
+  },
+  "reader_composer": {
+   "r17": {
+    "mix": "conditional",
+    "reader": "composer"
+   }
+  },
+  "reader_concat": {
+   "r17": {
+    "mix": "concat",
+    "reader": "both"
+   }
+  },
+  "reader_cond": {
+   "r17": {
+    "mix": "conditional",
+    "reader": "both"
+   }
+  },
+  "reader_cond_state": {
+   "r17": {
+    "condition": "state",
+    "mix": "conditional",
+    "reader": "both"
+   }
+  },
+  "reader_decide": {
+   "r17": {
+    "mix": "conditional",
+    "reader": "decide"
+   }
+  },
+  "reader_fixed": {
+   "r17": {
+    "mix": "fixed",
+    "reader": "both"
+   }
+  },
+  "reader_last": {
+   "r17": {
+    "mix": "last",
+    "reader": "both"
+   }
+  },
+  "reader_mean": {
+   "r17": {
+    "mix": "mean",
+    "reader": "both"
+   }
+  },
+  "reader_static": {
+   "r17": {
+    "mix": "static",
+    "reader": "both"
+   }
+  },
+  "recall_valid": {
+   "r17": {
+    "recall_valid": true
+   }
+  },
+  "replay": {
+   "regime": {
+    "replay": true
+   }
+  },
+  "replay_preserve": {
+   "regime": {
+    "preserve": "decisions",
+    "replay": true
+   }
+  },
+  "rms_post": {
+   "r17": {
+    "mix": "conditional",
+    "reader": "both",
+    "rms": "post"
+   }
+  },
+  "rms_pre": {
+   "r17": {
+    "mix": "conditional",
+    "reader": "both",
+    "rms": "pre"
+   }
+  },
+  "rms_sandwich": {
+   "r17": {
+    "mix": "conditional",
+    "reader": "both",
+    "rms": "sandwich"
+   }
+  },
+  "rproj": {
+   "r17": {
+    "composer_z": "r"
+   }
+  },
+  "seg": {
+   "r17": {
+    "segment": "full"
+   }
+  },
+  "typed_cond": {
+   "r17": {
+    "mix": "conditional",
+    "reader": "both",
+    "typed_keys": true
+   }
+  },
+  "typed_static": {
+   "r17": {
+    "mix": "static",
+    "reader": "both",
+    "typed_keys": true
+   }
+  },
+  "zproj": {
+   "r17": {
+    "composer_z": "z"
+   }
+  },
+  "zproj_seg": {
+   "r17": {
+    "composer_z": "z",
+    "segment": "full"
+   }
+  },
+  "zshuf": {
+   "r17": {
+    "composer_z": "zshuf"
+   }
+  }
+ },
+ "budgets": {
+  "clip": 1.0,
+  "full_updates": 23200,
+  "lr": 0.002,
+  "parallel_processes": 4,
+  "persistent_bytes_added_per_drone": 0,
+  "rows_per_update": 8,
+  "screen_updates": 11600,
+  "threads_per_process": 1,
+  "transaction_scratch_bytes_per_engaged_drone": 2048
+ },
+ "confirmation": {
+  "claim": "primary gain over the strongest cheap same-input control in every seed with a positive paired lower bound, and a targeted loss when the adapter is removed with irrelevant controls stable; ties reject the addition",
+  "gates": "evidence/R16/predeclared_gates.json unchanged, per seed",
+  "interval": "paired 95% percentile bootstrap over graphs, 1000 draws",
+  "r17_floors": {
+   "autonomous_tchain_d16_joint": 0.7,
+   "within_one_point_of_paired_parent_where_passing": [
+    "tchain_d8",
+    "supplied_count_tchain_d16",
+    "r14_delayed",
+    "live",
+    "snapshot",
+    "r14_register_lookup",
+    "join",
+    "accum_d3",
+    "r13_local"
+   ]
+  },
+  "splits": [
+   "test",
+   "sealed"
+  ]
+ },
+ "declared": "2026-12-27, before any R17 training run",
+ "exclusions": [
+  "operation price (arm 09) unless every quality floor holds",
+  "CUDA (no accelerator)",
+  "upstream training scale",
+  "multi-seed screens"
+ ],
+ "finalists": {
+  "at_most": 4,
+  "plus": "leave-one-out arms of the best combination",
+  "schedule": "full",
+  "seeds": [
+   40001,
+   7,
+   123
+  ]
+ },
+ "floors": {
+  "equal": 0.8,
+  "live": 0.85,
+  "movedq": 0.8,
+  "r13_chain": 0.85,
+  "r13_lookup": 0.85,
+  "r14_register_lookup": 0.85,
+  "sum": 0.8,
+  "tchain_d4": 0.85,
+  "tchain_missing": 0.95
+ },
+ "informed_by": "R16 evidence and the B audits of R16 checkpoints (diagnostic only); no R17 arm was trained first",
+ "parent": {
+  "arm": "c_all2",
+  "reproduce": "full schedule on merged main for seeds 40001, 7, 123 and joint 40001"
+ },
+ "primary_targets": {
+  "composer_reader": {
+   "arms": [
+    "reader_static",
+    "reader_cond",
+    "typed_cond",
+    "reader_composer",
+    "attn_block"
+   ],
+   "controls": [
+    "reader_mean",
+    "reader_last",
+    "reader_concat",
+    "reader_fixed",
+    "zproj"
+   ],
+   "entries": [
+    "works",
+    "lives",
+    "owned",
+    "owner",
+    "register_chase"
+   ],
+   "probe": "switchq"
+  },
+  "decide_reader": {
+   "arms": [
+    "reader_static",
+    "reader_cond",
+    "reader_decide",
+    "attn_block"
+   ],
+   "controls": [
+    "reader_mean",
+    "reader_last",
+    "reader_concat",
+    "factored"
+   ],
+   "entries": [
+    "tchain_d12",
+    "tchain_d16"
+   ]
+  },
+  "full_segment": {
+   "arms": [
+    "seg",
+    "zproj_seg"
+   ],
+   "controls": [
+    "parent"
+   ],
+   "entries": [
+    "multi_d3"
+   ],
+   "probe": "pick3"
+  },
+  "preservation": {
+   "arms": [
+    "replay",
+    "preserve",
+    "replay_preserve",
+    "preserve_features"
+   ],
+   "controls": [
+    "parent",
+    "joint"
+   ],
+   "measure": "works: final value minus best stage value in the training battery, and the R16 preservation gate"
+  },
+  "stopping": {
+   "arms": [
+    "factored"
+   ],
+   "controls": [
+    "parent"
+   ],
+   "entries": [
+    "tchain_d12",
+    "tchain_d16"
+   ]
+  },
+  "z_access": {
+   "arms": [
+    "zproj",
+    "zproj_seg"
+   ],
+   "controls": [
+    "rproj",
+    "zshuf",
+    "parent"
+   ],
+   "entries": [
+    "works",
+    "lives",
+    "owned",
+    "owner",
+    "register_chase"
+   ],
+   "probe": "switchq"
+  }
+ },
+ "programme": "ELPIS_RELATIONAL_CONTROL_R17",
+ "schedules": {
+  "full": {
+   "plan": "corrective ROUND2",
+   "scale": 1.0
+  },
+  "probe": {
+   "arms": [
+    "parent",
+    "zproj",
+    "rproj",
+    "zshuf",
+    "seg",
+    "zproj_seg",
+    "reader_cond",
+    "reader_static",
+    "reader_concat",
+    "preserve_features"
+   ],
+   "families": [
+    "pick3",
+    "switchq"
+   ],
+   "from": "the arm checkpoint",
+   "lr": 0.001,
+   "mix": "even steps the probe family, odd steps a round robin over every training family",
+   "owners": "all",
+   "seed_index": 470000,
+   "teacher": [
+    0.5,
+    0.0
+   ],
+   "updates": 1500
+  },
+  "screen": {
+   "plan": "corrective ROUND2",
+   "scale": 0.5
+  }
+ },
+ "screen_entries": "R16 calibration entries (64 graphs) plus lives, owned, owner, register_chase, r14_register_chain, tchain_d12, tchain_d16, multi_d3; works, lives, owned, owner, register_chase and tchain_d16 at 256 graphs",
+ "seeds": {
+  "confirmation": [
+   40001,
+   7,
+   123
+  ],
+  "development": 1
+ },
+ "splits": {
+  "dev": "offset 600000 (screens)",
+  "sealed": "offset 950000 with identities 0xC0-0xC7 and 0xF1-0xFF and unused depths and cycle sizes",
+  "test": "offset 700000: the R16 regression battery (seen by design)",
+  "train": "R16 training indices (< 400000) in identical order for every arm; pools 400000+, preservation 460000+, probes 470000+"
+ },
+ "viability": {
+  "against": "the parent and the strongest cheap same-input control, mean over the target entries",
+  "gain": 0.05,
+  "macro_drop": 0.02,
+  "protected": [
+   "r13_local",
+   "r13_lookup",
+   "r14_register_lookup",
+   "r14_delayed",
+   "live",
+   "snapshot",
+   "join",
+   "accum_d3",
+   "tchain_d8"
+  ],
+  "protected_drop": 0.03
+ },
+ "waves": {
+  "1": [
+   "zproj",
+   "seg",
+   "zproj_seg",
+   "factored",
+   "replay",
+   "preserve",
+   "replay_preserve",
+   "rproj",
+   "zshuf",
+   "preserve_features",
+   "reader_static",
+   "reader_cond",
+   "reader_mean",
+   "reader_last",
+   "reader_concat",
+   "joint"
+  ],
+  "2": [
+   "reader_composer",
+   "reader_decide",
+   "reader_cond_state",
+   "reader_fixed",
+   "typed_static",
+   "typed_cond",
+   "access_typed",
+   "layout_current",
+   "layout_nohistory",
+   "layout_grouped",
+   "gate_none",
+   "gate_constant",
+   "gate_grouped",
+   "gate_head",
+   "anchor_blend",
+   "anchor_first",
+   "anchor_current",
+   "anchor_reader",
+   "anchor_reader_nogate",
+   "recall_valid"
+  ],
+  "3": [
+   "attn_block",
+   "attn_noff",
+   "attn_onequery",
+   "attn_noattn",
+   "rms_pre",
+   "rms_post",
+   "rms_sandwich",
+   "keys_raw",
+   "expert_pair",
+   "expert_narrow",
+   "expert_matched",
+   "normuon",
+   "normuon_cwd"
+  ],
+  "combination": "rule-defined: best input set among parent, zproj, seg, zproj_seg (by the primary targets) crossed with replay (no/yes) and with the best viable reader (no/yes), then leave-one-out of the best combination"
+ }
+}
