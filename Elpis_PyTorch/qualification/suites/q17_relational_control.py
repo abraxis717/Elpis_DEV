@@ -227,6 +227,38 @@ def parity(suite, torch):
     native.retire()
 
 
+def packed_executor(suite, torch):
+    from elpis_unified.native import engine, packed, session, tasks
+    from elpis_unified.native.r17 import R17Config
+    for label, cfg in (('parent', None), ('options on', R17Config(composer_z='z', reader='both', mix='conditional'))):
+        tower = make_tower(torch, r17=cfg)
+        eps = [tasks.make(f, 50 + i, 1, length=40) for i, f in
+               enumerate(('tchain', 'register_lookup', 'movedq', 'delayed', 'equal', 'lookup'))]
+
+        def drive(cls):
+            swarm = cls(tower, len(eps), engine.options(oracle=('engage', 'memory')))
+            drones = {i: swarm.create(eps[i].pages[0], int(eps[i].x[0, 0])) for i in range(4)}
+            log = []
+            for t in range(1, eps[0].x.shape[1]):
+                if t == 12:                                              # churn: one leaves, two arrive
+                    swarm.retire(drones.pop(1))
+                    drones.update({i: swarm.create(eps[i].pages[0], int(eps[i].x[0, 0])) for i in (4, 5)})
+                got = swarm.prepare(list(drones.values()))
+                tickets = {}
+                for i, d in drones.items():
+                    ticket, logits, report = got[d]
+                    log.append((i, t, report['engaged'], report['status'], report['ops'], report['keys'], logits))
+                    tickets[d] = ticket
+                swarm.commit(tickets, {d: int(eps[i].x[0, t]) for i, d in drones.items()})
+            return log
+
+        reference, fast = drive(session.NativeSwarm), drive(packed.PackedNativeSwarm)
+        suite.check(len(reference) == len(fast) and all(a[:6] == b[:6] and torch.equal(a[6], b[6])
+                                                        for a, b in zip(reference, fast)),
+                    f'{label}: the packed executor equals the reference swarm bit for bit, with churn',
+                    drone_steps=len(reference), engaged=sum(x[2] for x in reference))
+
+
 def regime_resume(suite, torch):
     import r17_training as regimes
     from elpis_unified.native import train
@@ -265,6 +297,7 @@ def main() -> int:
     validity_and_history(suite, torch)
     paths(suite, torch)
     parity(suite, torch)
+    packed_executor(suite, torch)
     regime_resume(suite, torch)
     return suite.finish()
 
