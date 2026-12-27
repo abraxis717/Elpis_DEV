@@ -6,7 +6,7 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "R16 delivered: PARTIAL (gates fail, R13 stays selected); next boundary in CONTINUATION.md",
+ "active_phase": "R17: experiments and qualification done (PARTIAL, R13 stays selected); runtime report and receipt pending",
  "completed_phases": [
   "R0",
   "R1",
@@ -43,9 +43,10 @@
   "R13": "PARTIAL",
   "R14": "PARTIAL",
   "R15": "PARTIAL",
-  "R16": "PARTIAL"
+  "R16": "PARTIAL",
+  "R17": "PARTIAL"
  },
- "latest_implementation_commit": "c73f7b64c2a5c65353b3ad23623b245ecc87eeaf",
+ "latest_implementation_commit": "51faed66c7c490cb5f502e8ecbcc76b2019720b5",
  "components": {
   "HARP": "SESSION_PASS_SWARM_SEAL_CORRECTED_16_KEY_RETRIEVAL_AT_CHANCE",
   "ERSA": "GRADIENT_PASS",
@@ -140,15 +141,15 @@
   ]
  },
  "last_full_qualification": {
-  "commit": "c73f7b64c2a5c65353b3ad23623b245ecc87eeaf",
+  "commit": "51faed66c7c490cb5f502e8ecbcc76b2019720b5",
   "dirty": false,
-  "checks_passed": 1010,
-  "checks_total": 1012,
+  "checks_passed": 1052,
+  "checks_total": 1054,
   "blocked_gates": 36,
   "failed_suites": [
    "q6_experts"
   ],
-  "receipts": "evidence/R16/qualification"
+  "receipts": "evidence/R17/qualification_after"
  },
  "continuation": "CONTINUATION.md",
  "swarm_runtime_r10": {
@@ -307,6 +308,32 @@
    "works and lives counterfactuals",
    "a causally used revision path",
    "capability retention across training stages",
+   "CUDA qualification"
+  ]
+ },
+ "relational_control_r17": {
+  "programme": "ELPIS_RELATIONAL_CONTROL_R17",
+  "start_commit": "c5686817fdc43ee76ebb3a300d7b05532af3c747",
+  "gates": {
+   "mechanical": "PASS",
+   "faculty": "FAIL",
+   "depth": "PASS for factored_nocounter only (not selected)",
+   "composition": "FAIL",
+   "preservation": "FAIL",
+   "claims": "FAIL",
+   "selection": "FAIL"
+  },
+  "selected": "the R13 configuration, unchanged; every R17 option is opt-in and off is bit-identical to R16",
+  "entry_point": "NATIVE_CONTROL.md",
+  "results": "evidence/R17/FINDINGS.md",
+  "unmet_targets": [
+   "operand selection 0.95",
+   "identity bytes unseen in training",
+   "held-out register chain with deep stopping",
+   "works and lives counterfactuals",
+   "capability retention under the R16 plan",
+   "a causally used revision path",
+   "sub-millisecond complete byte",
    "CUDA qualification"
   ]
  }
