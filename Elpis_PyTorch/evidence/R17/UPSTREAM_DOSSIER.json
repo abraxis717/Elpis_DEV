@@ -1,0 +1,154 @@
+{
+ "upstream": {
+  "url": "https://github.com/CyberTofue/Superintelligence-1",
+  "commit": "078be52ccd99e4c573dd8d702293bd53bb841727",
+  "license": "Apache-2.0 (LICENSE; no NOTICE file)",
+  "inference_reference": "https://github.com/CyberTofue/llama.cpp/tree/superintelligence",
+  "inference_commit": "05b0251a47c0bfb660ed71246c789eb80cdaadfa",
+  "inference_license": "MIT (LICENSE, The ggml authors); no per-file notice in src/models/superintelligence.cpp or conversion/superintelligence.py",
+  "file_sha256": {
+   "model.py": "eba62868f2a509a10408cea0fd5843d8acdf886019f23ef714061d9c24f658a9",
+   "config.py": "b986bdb436cd50e69b845c4a849fe4272bac3b8be868be72c3c2d32185f33d21",
+   "train.py": "1aeb5a2fafc7205bb8f93799d9e1a0ac8389c897a9ce1db5c99a4b8f3c6d0c22",
+   "superintelligence.cpp": "33859ac1b34ea9031963cdaba959a02c5e3b09a5cbe42aa2bea9f876489a14f9",
+   "conversion/superintelligence.py": "1a6a6e7744c472255ffe01bcbf8d43c64d1999a4abdbbbf06ab64f310e669587"
+  },
+  "code_executed": "none of the upstream scripts; tools/r17_upstream.py instantiates only RMSNorm and BlockAttnRes from model.py (read first) for the parity check",
+  "code_reused": "none copied; the NorMuon rule and the reader are reimplemented (attributed in their docstrings)"
+ },
+ "configuration": {
+  "layers": 20,
+  "d_model": 512,
+  "query_heads": 8,
+  "kv_heads": 2,
+  "head_dim": 64,
+  "d_ff": 1408,
+  "context": 2048,
+  "sliding_window": 1024,
+  "global_every": 4,
+  "global_layers_0based": [
+   3,
+   7,
+   11,
+   15,
+   19
+  ],
+  "rope_theta_global": 100000,
+  "rope_theta_local": 10000,
+  "rms_eps": 1e-06,
+  "qk_norm": true,
+  "sandwich_norm": true,
+  "value_residual": true,
+  "gated_attention": true,
+  "attn_res_blocks": 5,
+  "tie_embeddings": true,
+  "logit_softcap": 30,
+  "vocab": 32064,
+  "parameter_count_from_source": 72945683,
+  "reported_parameters": 72900000
+ },
+ "primitives": {
+  "block_attn_res": {
+   "source": "model.py@078be52:220-238 BlockAttnRes; used at :255-256, :275, :291, :340, :448",
+   "equation": "K_m = g * V_m / sqrt(mean(V_m^2) + eps); a = softmax_m(q . K_m); out = sum_m a_m V_m (FP32, cast back)",
+   "shapes": "V [M,B,T,512], q [512], g [512]; M = completed blocks (embedding + 4-layer groups) plus the partial sum when present",
+   "sites": 41,
+   "parameters": 41984,
+   "initialization": "q zero (uniform mix), g one",
+   "gradient": "to q, g and every source; single source passes through with a zero-weighted parameter term in training",
+   "compute_per_token": "(M*512) norm + M*512 dot + M*512 sum per site",
+   "scratch": "M stacked sources (up to 6 x 512 floats per token)",
+   "persistent": "none",
+   "sequential": "sources are outputs of earlier layers at the same position: depth mixing, not time",
+   "precision_export": "GGUF folds g into q (static only) and applies rms_norm without gain",
+   "evidence": "source; parity reproduced by tools/r17_upstream.py; Elpis event-row use is new and measured only here"
+  },
+  "gated_attention": {
+   "source": "model.py@078be52:130-131, :201-203",
+   "equation": "y_h = sigmoid(W_g x)_h * attention_h, before o_proj",
+   "shapes": "W_g [8,512] bias-free",
+   "parameters": 81920,
+   "initialization": "normal std 0.02",
+   "gradient": "through every head output",
+   "compute_per_token": "512*8 MACs per layer",
+   "evidence": "source; Elpis variants: scalar, grouped, per-head reader gates and the block head gate"
+  },
+  "value_residual": {
+   "source": "model.py@078be52:133-136, :158-162",
+   "equation": "v <- (1-l) v + l v0, l = sigmoid(a), a = -2 initially; v0 = layer 0 values at the same position",
+   "parameters": 19,
+   "sequential": "blends with the first layer value of the same token",
+   "risk": "an anchor shared across identities would blend unrelated records; Elpis anchors only within one observation",
+   "evidence": "source; llama.cpp applies the same blend"
+  },
+  "normalization": {
+   "source": "model.py@078be52:60-69, :133-134, :246-253, :470",
+   "equation": "RMSNorm with learned gain, FP32; Q and K normalized per head before rotation; pre and post norm around attention and MLP",
+   "parameters_per_layer": 2176,
+   "evidence": "source; Elpis arms rms_pre/post/sandwich and keys_raw"
+  },
+  "feed_forward": {
+   "source": "model.py@078be52:209-217",
+   "equation": "W_down(silu(W_gate x) * W_up x)",
+   "parameters_per_layer": 2162688,
+   "evidence": "source"
+  },
+  "attention_topology": {
+   "source": "model.py@078be52:113-206, :323-338",
+   "equation": "8 query heads share 2 key/value heads; RoPE theta 100k global, 10k local layers; 3 of 4 layers use a 1024 window",
+   "parameters_per_layer": 659456,
+   "sequential": "causal over tokens; KV cache persistent per sequence (2 x 64 x 2 x context per layer)",
+   "evidence": "source"
+  },
+  "parameter_economy": {
+   "source": "model.py@078be52:346, :470-473; config.py",
+   "items": "tied output embedding; logit softcap tanh(l/30)*30",
+   "evidence": "source"
+  },
+  "optimizer": {
+   "source": "train.py@078be52:56-245",
+   "equation": "Nesterov momentum -> matrix orthogonalization (PS2-55 polar switch) -> per-row second moment (NorMuon) rescaled to the orthogonal norm -> 0.2*sqrt(max dim) -> cautious weight decay where update and weight agree; AdamW (0.9,0.95) groups: decay for other matrices, none for embeddings and vectors; global clip 1.0; linear warmup then 1-sqrt cooldown (last 10%)",
+   "applies_to": "q,k,v,o,g,gate,up,down projections",
+   "evidence": "source; Elpis arm normuon uses an exact SVD polar factor (approximation of PS2-55 replaced by the exact target) and keeps the baseline schedule"
+  },
+  "training_methodology": {
+   "source": "sft.py, grpo.py, polish.py, grpo_r2.py",
+   "stages": [
+    "20B-token pretraining (two phases)",
+    "SFT with effort levels on OpenMathInstruct-2, MetaMathQA, GSM8K train, MATH train, SciQ train, ARC train, chat",
+    "grouped SAPO/GRPO rollouts on GSM8K and MATH train",
+    "KL-anchored multi-turn polish",
+    "second RL round"
+   ],
+   "selection_on_test": "grpo.py:565-595 builds its evaluation from the first 32 items of the GSM8K, MATH and ARC test splits and grpo.py:883-893 keeps the checkpoint with the best accuracy on them (test-split selection)",
+   "evidence": "source"
+  },
+  "computational_budget": {
+   "note": "a full 20-layer 512-wide serial stack per byte is far outside the sub-millisecond byte budget on this CPU; only the small event-local mixing operators are candidates",
+   "evidence": "arithmetic"
+  },
+  "gguf_inference": {
+   "source": "conversion/superintelligence.py modify_tensors; src/models/superintelligence.cpp build_attn_res, v_res, gate",
+   "notes": "static query folded with the key gain (exact for a static query); rms_norm without gain; v_res and gates reproduced; KV cache and windows handled by llama.cpp",
+   "evidence": "source; not built or run here"
+  }
+ },
+ "reported_results": {
+  "source": "README.md, benchmarks/v1.1.0_results.json",
+  "gsm8k_pass_at_1": 0.1895,
+  "gsm8k_maj_at_8": 0.2358,
+  "math500_pass_at_1": 0.04,
+  "math500_maj_at_8": 0.072,
+  "math500_pass_at_8": 0.19,
+  "comparators": "mostly base pretrained models (GPT-3 175B 15.6% GSM8K, 5.2% MATH-500; LLaMA, Pythia, BLOOM, OPT, GPT-2)",
+  "verified_here": "none reproduced (no weights, no runs)"
+ },
+ "limitations": [
+  "reinforcement-learned and supervised on GSM8K/MATH/SciQ/ARC training data but compared with base models",
+  "RL checkpoint selection on test-split items",
+  "voting and pass@8 spend eight samples",
+  "pass@k is not a deployable accuracy",
+  "single evaluation run, no seeds or intervals",
+  "no ablation attributes any gain to one primitive"
+ ]
+}
