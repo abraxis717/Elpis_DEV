@@ -1,0 +1,69 @@
+{
+ "per_action_bounds": {
+  "events": "cap = 4*reads + 8",
+  "operand_slots": 4,
+  "reads": 16,
+  "si_history": 0
+ },
+ "session_persistent": {
+  "ERSA explicit memory bank (16 identity slots)": "reset: session creation, context replacement",
+  "ERSA recurrence (direct path and native perception)": "reset: session creation; conditioned by temporal publications",
+  "SI state": {
+   "answer": {
+    "bytes": 8,
+    "shape": [
+     1
+    ]
+   },
+   "answered": {
+    "bytes": 1,
+    "shape": [
+     1
+    ]
+   },
+   "hist": {
+    "bytes": 0,
+    "shape": [
+     1,
+     0,
+     64
+    ]
+   },
+   "hvalid": {
+    "bytes": 0,
+    "shape": [
+     1,
+     0
+    ]
+   },
+   "s": {
+    "bytes": 256,
+    "shape": [
+     1,
+     64
+    ]
+   }
+  },
+  "direct-path carrier": "reset: retirement",
+  "resident HARP table": "reset: context replacement, retirement"
+ },
+ "si_rules": {
+  "accepted": "on commit only (pending until then), so a retried prepare recomputes the same action",
+  "reset": "context replacement, retirement, a new session",
+  "shared_between_sessions": false
+ },
+ "transaction_local": [
+  "record",
+  "attr",
+  "status",
+  "evidence",
+  "z",
+  "correction d",
+  "operand slots (4)",
+  "query history (16)",
+  "request r",
+  "orientation revision",
+  "SI publications",
+  "R17 event rows (8)"
+ ]
+}

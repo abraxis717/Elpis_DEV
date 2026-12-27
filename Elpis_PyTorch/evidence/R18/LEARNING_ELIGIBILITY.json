@@ -1,0 +1,184 @@
+{
+ "backward_classes": {
+  "answer": "answer",
+  "compute": "act",
+  "engage": "leaf",
+  "memory_gate": "leaf",
+  "memory_operand": "leaf",
+  "operand": "control",
+  "operation": "control",
+  "output": "act",
+  "pair": "control",
+  "ponder": "shared",
+  "status": "leaf"
+ },
+ "continuation_stages": [
+  {
+   "losses": [
+    "engage",
+    "memory_gate",
+    "memory_operand",
+    "operation",
+    "operand",
+    "status",
+    "output",
+    "answer",
+    "compute",
+    "pair",
+    "ponder"
+   ],
+   "name": "c1_align",
+   "owners": [
+    "orient",
+    "memory",
+    "composer",
+    "observe",
+    "apra",
+    "decide",
+    "revision",
+    "output",
+    "compute",
+    "si"
+   ],
+   "steps_at_scale_1": 1500,
+   "teacher": [
+    1.0,
+    0.5
+   ]
+  },
+  {
+   "losses": [
+    "engage",
+    "memory_gate",
+    "memory_operand",
+    "operation",
+    "operand",
+    "status",
+    "output",
+    "answer",
+    "compute",
+    "pair",
+    "ponder"
+   ],
+   "name": "c2_auto",
+   "owners": [
+    "orient",
+    "memory",
+    "composer",
+    "apra",
+    "decide",
+    "revision",
+    "output",
+    "compute",
+    "si"
+   ],
+   "steps_at_scale_1": 3000,
+   "teacher": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "losses": [
+    "engage",
+    "memory_gate",
+    "memory_operand",
+    "operation",
+    "operand",
+    "status",
+    "output",
+    "answer",
+    "compute",
+    "pair",
+    "ponder"
+   ],
+   "name": "c3_joint",
+   "owners": [
+    "orient",
+    "memory",
+    "composer",
+    "observe",
+    "apra",
+    "decide",
+    "revision",
+    "output",
+    "compute",
+    "si"
+   ],
+   "steps_at_scale_1": 1500,
+   "teacher": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "decision_preservation_owners": {
+  "operand": [
+   "composer",
+   "si"
+  ],
+  "operation": [
+   "decide",
+   "si"
+  ],
+  "output": [
+   "output",
+   "si"
+  ],
+  "status": [
+   "observe"
+  ]
+ },
+ "delayed_credit": {
+  "answer": [
+   "apra",
+   "revision",
+   "observe"
+  ]
+ },
+ "exclusion": "excluded parameters keep grad None, so AdamW applies no decay, moment or step update",
+ "participation": "no mask: a parameter the computation did not use has no gradient path",
+ "permitted_by_loss": {
+  "answer": [
+   "output",
+   "compute",
+   "si"
+  ],
+  "compute": [
+   "compute",
+   "si"
+  ],
+  "engage": [
+   "orient"
+  ],
+  "memory_gate": [
+   "memory"
+  ],
+  "memory_operand": [
+   "memory"
+  ],
+  "operand": [
+   "composer",
+   "si"
+  ],
+  "operation": [
+   "decide",
+   "si"
+  ],
+  "output": [
+   "output",
+   "si"
+  ],
+  "pair": [
+   "decide",
+   "si"
+  ],
+  "ponder": [
+   "si"
+  ],
+  "status": [
+   "observe"
+  ]
+ },
+ "rule": "eligible = declared training permission AND causal participation AND a valid learning signal"
+}

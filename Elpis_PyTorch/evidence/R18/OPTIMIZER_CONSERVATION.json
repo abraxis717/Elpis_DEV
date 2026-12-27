@@ -1,0 +1,167 @@
+{
+ "optimizer": "AdamW, weight decay 0.1 for this check",
+ "ordinary": {
+  "answer": {
+   "changed_optimizer_states": {
+    "apra": 9,
+    "compute": 10,
+    "observe": 11,
+    "orient": 7,
+    "output": 13,
+    "revision": 10,
+    "si": 39
+   },
+   "changed_values": {
+    "apra": 9,
+    "compute": 10,
+    "observe": 11,
+    "orient": 7,
+    "output": 13,
+    "revision": 10,
+    "si": 39
+   },
+   "frozen_and_direct_unchanged": true
+  },
+  "engage": {
+   "changed_optimizer_states": {
+    "orient": 7
+   },
+   "changed_values": {
+    "orient": 7
+   },
+   "frozen_and_direct_unchanged": true
+  },
+  "memory_gate": {
+   "changed_optimizer_states": {
+    "memory": 7
+   },
+   "changed_values": {
+    "memory": 7
+   },
+   "frozen_and_direct_unchanged": true
+  },
+  "operand": {
+   "changed_optimizer_states": {
+    "apra": 9,
+    "composer": 14,
+    "observe": 11,
+    "orient": 7,
+    "revision": 10,
+    "si": 39
+   },
+   "changed_values": {
+    "apra": 9,
+    "composer": 14,
+    "observe": 11,
+    "orient": 7,
+    "revision": 10,
+    "si": 39
+   },
+   "frozen_and_direct_unchanged": true
+  },
+  "operation": {
+   "changed_optimizer_states": {
+    "apra": 9,
+    "decide": 13,
+    "observe": 11,
+    "orient": 7,
+    "revision": 10,
+    "si": 39
+   },
+   "changed_values": {
+    "apra": 9,
+    "decide": 13,
+    "observe": 11,
+    "orient": 7,
+    "revision": 10,
+    "si": 39
+   },
+   "frozen_and_direct_unchanged": true
+  },
+  "status": {
+   "changed_optimizer_states": {
+    "observe": 7
+   },
+   "changed_values": {
+    "observe": 7
+   },
+   "frozen_and_direct_unchanged": true
+  }
+ },
+ "selective": {
+  "answer": {
+   "changed_optimizer_states": {
+    "apra": 9,
+    "compute": 10,
+    "observe": 11,
+    "output": 13,
+    "revision": 10,
+    "si": 39
+   },
+   "changed_values": {
+    "apra": 9,
+    "compute": 10,
+    "observe": 11,
+    "output": 13,
+    "revision": 10,
+    "si": 39
+   },
+   "frozen_and_direct_unchanged": true,
+   "outside_permission": []
+  },
+  "engage": {
+   "changed_optimizer_states": {
+    "orient": 7
+   },
+   "changed_values": {
+    "orient": 7
+   },
+   "frozen_and_direct_unchanged": true,
+   "outside_permission": []
+  },
+  "memory_gate": {
+   "changed_optimizer_states": {
+    "memory": 7
+   },
+   "changed_values": {
+    "memory": 7
+   },
+   "frozen_and_direct_unchanged": true,
+   "outside_permission": []
+  },
+  "operand": {
+   "changed_optimizer_states": {
+    "composer": 14,
+    "si": 39
+   },
+   "changed_values": {
+    "composer": 14,
+    "si": 39
+   },
+   "frozen_and_direct_unchanged": true,
+   "outside_permission": []
+  },
+  "operation": {
+   "changed_optimizer_states": {
+    "decide": 13,
+    "si": 39
+   },
+   "changed_values": {
+    "decide": 13,
+    "si": 39
+   },
+   "frozen_and_direct_unchanged": true,
+   "outside_permission": []
+  },
+  "status": {
+   "changed_optimizer_states": {
+    "observe": 7
+   },
+   "changed_values": {
+    "observe": 7
+   },
+   "frozen_and_direct_unchanged": true,
+   "outside_permission": []
+  }
+ }
+}
