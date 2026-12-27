@@ -1,0 +1,208 @@
+{
+ "per_byte": [
+  {
+   "node": "ERSA orientation (direct path)",
+   "owner": "frozen",
+   "reads": [
+    "byte",
+    "recurrent state A"
+   ]
+  },
+  {
+   "node": "ERSA orientation (native perception)",
+   "owner": "frozen",
+   "reads": [
+    "byte",
+    "recurrent state B"
+   ]
+  },
+  {
+   "node": "memory interface: write/erase/read gates and operands",
+   "owner": "memory",
+   "reads": [
+    "h",
+    "x3"
+   ]
+  },
+  {
+   "node": "frozen delta recurrence over the explicit bank",
+   "owner": "frozen",
+   "reads": [
+    "bank",
+    "gates"
+   ]
+  },
+  {
+   "node": "engage router and request r",
+   "owner": "orient",
+   "reads": [
+    "window",
+    "h",
+    "recall",
+    "present"
+   ]
+  },
+  {
+   "node": "R13 direct readout",
+   "owner": "frozen",
+   "reads": [
+    "resident HARP",
+    "state A"
+   ]
+  }
+ ],
+ "per_engaged_event": [
+  {
+   "node": "decide",
+   "owner": "decide",
+   "reads": [
+    "r",
+    "h0",
+    "attr",
+    "z",
+    "status",
+    "has",
+    "reads",
+    "slots",
+    "seen",
+    "revised",
+    "recalled"
+   ],
+   "writes": [
+    "operation"
+   ],
+   "boundary": "discrete argmax over legal operations"
+  },
+  {
+   "node": "query",
+   "owner": "composer",
+   "reads": [
+    "r",
+    "h0",
+    "attr",
+    "status",
+    "slots",
+    "reads",
+    "visible candidates"
+   ],
+   "writes": [
+    "key"
+   ],
+   "boundary": "discrete candidate or literal per 8-byte segment"
+  },
+  {
+   "node": "HARP resident ranking",
+   "owner": "frozen",
+   "reads": [
+    "key",
+    "resident table"
+   ],
+   "writes": [
+    "record"
+   ],
+   "boundary": "discrete record selection"
+  },
+  {
+   "node": "interpret record",
+   "owner": "observe",
+   "writes": [
+    "status",
+    "attr",
+    "evidence"
+   ]
+  },
+  {
+   "node": "fuse and gate evidence",
+   "owner": "apra",
+   "writes": [
+    "APRA stimulus"
+   ]
+  },
+  {
+   "node": "APRA refinement",
+   "owner": "frozen",
+   "writes": [
+    "z",
+    "correction d"
+   ]
+  },
+  {
+   "node": "store operand",
+   "owner": "decide",
+   "writes": [
+    "operand slot"
+   ]
+  },
+  {
+   "node": "revise",
+   "owner": "revision",
+   "writes": [
+    "h0",
+    "r"
+   ]
+  },
+  {
+   "node": "finish: copy pointer",
+   "owner": "output",
+   "writes": [
+    "latent"
+   ],
+   "boundary": "discrete candidate or computed"
+  },
+  {
+   "node": "finish: relation latent",
+   "owner": "compute",
+   "writes": [
+    "latent"
+   ]
+  },
+  {
+   "node": "Decode",
+   "owner": "frozen",
+   "writes": [
+    "logits"
+   ]
+  }
+ ],
+ "state": {
+  "single_slot_overwritten_by_each_read": [
+   "record",
+   "has",
+   "attr",
+   "status",
+   "evidence"
+  ],
+  "kept_one_step_back": [
+   "z (z_before)",
+   "attr_prev and status_prev (R17 rows only)"
+  ],
+  "bounded": {
+   "operand slots": 4,
+   "query history": 16,
+   "R17 event rows": 8
+  },
+  "persistent_across_bytes": [
+   "ERSA recurrent state",
+   "ERSA explicit bank (16 identity slots)",
+   "resident HARP table",
+   "direct-path carrier"
+  ],
+  "transaction_local": [
+   "record",
+   "attr",
+   "status",
+   "evidence",
+   "z",
+   "d",
+   "slots",
+   "history",
+   "h0 revision",
+   "r"
+  ]
+ },
+ "bypasses": [
+  "unengaged positions are answered by R13 alone",
+  "finish can copy any visible candidate without APRA (copy path)",
+  "the compute head reads operand slots and r directly (it can answer relations without APRA)"
+ ]
+}

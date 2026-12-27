@@ -167,7 +167,8 @@ def run(arm: str, seed: int, cache: Path, r13: Path, base_dir: Path, scale: floa
     trainer = training.Trainer(tower, stages, seed, lr=1e-3 if spec.get('base') else 2e-3, **spec.get('train', {}))
     state = cache / f'{arm}-{seed}.state.pt'
     log = cache / f'{arm}-{seed}.train.json'
-    report = {'arm': arm, 'seed': seed, 'scale': scale, **info, 'spec': spec,
+    commit = subprocess.run(['git', '-C', str(HERE), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    report = {'arm': arm, 'seed': seed, 'scale': scale, **info, 'spec': spec, 'code_commit': commit,
               'stages': [dataclasses.asdict(s) for s in stages], 'curve': [], 'battery': {}, 'drift': {},
               'seconds': 0.0}
     reference = publications(tower, seed)
