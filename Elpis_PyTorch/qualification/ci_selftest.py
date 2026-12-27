@@ -14,7 +14,6 @@ import os
 import shutil
 import subprocess
 import sys
-import sysconfig
 import tempfile
 from pathlib import Path
 
@@ -76,7 +75,8 @@ def main() -> int:
         sh(sys._base_executable, '-m', 'venv', str(venv))
         python = str(venv / 'bin/python')
         purelib = sh(python, '-c', 'import sysconfig; print(sysconfig.get_path("purelib"))').stdout.strip()
-        Path(purelib, 'zz_parent.pth').write_text(sysconfig.get_path('purelib') + '\n')
+        # every site-packages directory this interpreter sees (a .pth inside one of them is not followed)
+        Path(purelib, 'zz_parent.pth').write_text(''.join(p + '\n' for p in sys.path if p.endswith('site-packages')))
         sh(python, '-m', 'pip', 'install', '-q', '--no-deps', '--no-build-isolation', '-e', str(tree / 'Elpis_PyTorch'))
         target = tree / 'Elpis_PyTorch'
         for name, (mutate, argv, needle) in CASES.items():
