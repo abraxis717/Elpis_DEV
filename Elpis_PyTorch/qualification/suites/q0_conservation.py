@@ -31,11 +31,32 @@ APPROVED_OUTSIDE: dict[str, tuple[str, str]] = {
     "tests/boundary/test_system_authority.py": (
         "4fffb3f7c182caec595136c5526f1c19efa69b24d521519c1ea192b05ede9fd3",
         "user-approved CI fix (6357967): the boundary test honors those exemptions and fails on stale ones"),
+    # R17.1, the authorized CI infrastructure programme (Elpis_PyTorch/CI.md)
+    ".github/workflows/ci.yml": (
+        "40c3d060eabad83f5719c88e465b63586c9137e40cf8f02fdcf8e88eb22ff99a",
+        "R17.1: routes Elpis_PyTorch-only changes away from the repository jobs; CI gate"),
+    ".github/workflows/elpis-pytorch.yml": (
+        "dbee6f5edf4fb7bdb80a6668c1e89becb794be026414b17f54e18773b5a5b23b",
+        "R17.1: the Elpis PyTorch CI workflow"),
+    ".github/scripts/ci_route.py": (
+        "18ef061096cb9cdf6d2239b13f9a527617beefe18ed175cc6c13832f3e271ccf",
+        "R17.1: the changed-path router both workflows use"),
+    ".github/scripts/ci_gate.py": (
+        "763437f58bc2e87197f2f720e83c2caf4b65f95d0e4e8732abf53dda2e2f8b40",
+        "R17.1: the gate both workflows use"),
+    ".github/scripts/test_ci_route.py": (
+        "3e914e863c90395522067c48bf73049d8c6a43eb55739a71ae72f2af07807ea6",
+        "R17.1: routing and gate tests"),
+    "docs/CI_POLICY.md": (
+        "a5b2d4fc0c52c568bf6e801c92ec0b0ec0863ba6f9484bb7cef891b13bdb7e42",
+        "R17.1: the merge policy describes routing and the gate checks"),
+    "docs/CI_INCIDENTS.md": (
+        "c6227674dcdf3263f8c98689a39cdbcf1d4c1b208c39d5cb55187e25a952b7d3",
+        "R17.1: two appended entries (Git abbreviation width; q17 CPU rounding)"),
 }
 
 
-def main() -> int:
-    suite = Suite("q0_conservation", "R0")
+def tree(suite) -> None:
     manifest = json.loads((ROOT / "PROVENANCE.json").read_text())
     repo = ROOT.parent
     missing, changed, allowed = [], [], []
@@ -49,6 +70,10 @@ def main() -> int:
     suite.metric("modified_with_reason", {k: ALLOWED_CHANGES[k] for k in allowed})
     suite.check(not missing, "no baseline file removed", missing=missing[:10])
     suite.check(not changed, "no baseline file modified without a recorded reason", changed=changed[:10])
+
+
+def repository(suite) -> None:
+    repo = ROOT.parent
     try:
         out = subprocess.run(["git", "-C", str(repo), "diff", "--name-status", BASELINE, "--", "."],
                              capture_output=True, text=True, timeout=60, check=True).stdout.split("\n")
@@ -64,6 +89,11 @@ def main() -> int:
         suite.check(not removed, "no baseline file deleted or renamed", removed=removed[:10])
     except (OSError, subprocess.SubprocessError) as exc:
         suite.block("git_diff_against_baseline", f"git unavailable: {exc}")
+
+
+def main() -> int:
+    suite = Suite("q0_conservation", "R0")
+    suite.run_groups([("tree", tree), ("repository", repository)])
     return suite.finish()
 
 

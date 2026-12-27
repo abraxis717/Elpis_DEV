@@ -1,12 +1,12 @@
 # Continuation
 
-Start: branch `pytorch/claude-dev`, `environment/setup_env.sh`,
-`python -B qualification/run_all.py`, then `DEV_STATE.json`. The one failing
+Start: a branch from `main`, `environment/setup_env.sh`,
+`python -B qualification/run_ci.py --profile fast`, then `DEV_STATE.json`; `CI.md`
+describes the profiles and routing. In the full `run_all.py`, the one failing
 suite is expected: `q6_experts` (expert contribution gate, below). Do not relax
 it; a different question needs a new, predeclared assay. `q0_conservation`
-allows two files outside `Elpis_PyTorch/`, the user-approved CI fix
-(`ELPIS_SYSTEM.json`, `tests/boundary/test_system_authority.py`), only at their
-approved content (`APPROVED_OUTSIDE` in the suite).
+allows the approved files outside `Elpis_PyTorch/` (the earlier CI fix and the
+R17.1 CI infrastructure) only at their approved content (`APPROVED_OUTSIDE`).
 
 ## Open objectives
 

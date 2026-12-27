@@ -41,6 +41,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 
 SEEDS, STEPS, MARGIN, RSS_LIMIT = (40001, 7), 400, 0.10, 100 * 2 ** 20
+PURITY_STEPS = 10                                     # fixture length of the CI-only purity group
 INTEGRATED_SEED = 40001
 ABLATIONS = ('experts', 'retrieval', 'temporal', 'geometry_code', 'retention', 'refinement', 'apra')
 NEUTRAL = ('retrieval', 'temporal', 'refinement')     # optional inputs removed while training
@@ -209,9 +210,15 @@ def integrated(suite):
     return growth
 
 
-def main() -> int:
-    suite = Suite('q7_training', 'R7', seed=SEEDS[0])
-    harness_mechanics(suite)
+def purity(suite):
+    """The campaign's evaluation-purity assertions on briefly trained towers, without the campaign (CI only)."""
+    from elpis_unified import assays
+    for task in assays.TASKS:
+        trainer, held, _, _ = train(task, SEEDS[0], PURITY_STEPS)
+        evaluation_purity(suite, trainer, held[task], task)
+
+
+def campaign(suite):
     growth = per_task(suite)
     variants(suite)
     growth += integrated(suite)
@@ -225,6 +232,11 @@ def main() -> int:
     suite.note('Synthetic fixtures only: these results show component use under training, not generalization.')
     suite.note('retrieval16, evidence2 and evidence8 are the harder variants; earlier probes showed them not learning, '
                'with the evidence read collapsing onto its null slot when a distractor page is present.')
+
+
+def main() -> int:
+    suite = Suite('q7_training', 'R7', seed=SEEDS[0])
+    suite.run_groups([('mechanics', harness_mechanics), ('campaign', campaign)], optional=[('purity', purity)])
     return suite.finish()
 
 

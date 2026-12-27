@@ -359,12 +359,9 @@ def placements(suite):
 def main() -> int:
     suite = Suite('q6_experts', 'R6', seed=SEED)
     torch.manual_seed(SEED)
-    ownership(suite)
-    routing(suite)
-    neutrality(suite)
-    bounds_and_gradients(suite)
-    recorded_negatives(suite)
-    placements(suite)
+    suite.run_groups([('ownership', ownership), ('routing', routing), ('neutrality', neutrality),
+                      ('bounds_gradients', bounds_and_gradients), ('recorded_negatives', recorded_negatives),
+                      ('placements', placements)])
     return suite.finish()
 
 

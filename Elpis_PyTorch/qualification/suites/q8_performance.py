@@ -153,9 +153,18 @@ def specialization_equality(suite):
                 'the traced specialization serves exactly the canonical logits over 64 committed bytes')
 
 
-def main() -> int:
+def retrieval_equivalence(suite, opt):
+    f32, f64 = opt['float32'], opt['float64']
+    suite.check(f32['max_abs_output_difference'] == 0.0 and f64['max_abs_output_difference'] <= 1e-12,
+                'batched page encoding reproduces the per-row outputs', float32=f32, float64=f64)
+    suite.check(f64['max_relative_gradient_difference'] <= 1e-12
+                and f32['max_relative_gradient_difference'] <= 1e-5 and f32['gradients_compared'] > 10,
+                'its gradients match to rounding (float64 1e-12, float32 1e-5 relative)',
+                float32=f32['max_relative_gradient_difference'], float64=f64['max_relative_gradient_difference'])
+
+
+def measurements(suite):
     import benchmark
-    suite = Suite('q8_performance', 'R8', seed=benchmark.SEED)
     profile = benchmark.profile(ITERATIONS)
     out = Path(os.environ.get('ELPIS_EVIDENCE_DIR') or DEFAULT_EVIDENCE) / 'R8' / 'profile.json'
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -165,22 +174,12 @@ def main() -> int:
             entry = profile.get(section, {}).get(name, {})
             suite.check(entry.get('n', 0) > 0 and entry.get('p50_us', 0) > 0, f'measured {section}/{name}')
     opt = profile['retrieval_optimization']
-    f32, f64 = opt['float32'], opt['float64']
-    suite.check(f32['max_abs_output_difference'] == 0.0 and f64['max_abs_output_difference'] <= 1e-12,
-                'batched page encoding reproduces the per-row outputs', float32=f32, float64=f64)
-    suite.check(f64['max_relative_gradient_difference'] <= 1e-12
-                and f32['max_relative_gradient_difference'] <= 1e-5 and f32['gradients_compared'] > 10,
-                'its gradients match to rounding (float64 1e-12, float32 1e-5 relative)',
-                float32=f32['max_relative_gradient_difference'], float64=f64['max_relative_gradient_difference'])
+    retrieval_equivalence(suite, opt)
     memory = profile['memory']
     suite.check(profile['peak_rss_bytes'] > 0 and memory['serving_process_rss']['after_serving']['current'] > 0
                 and memory['optimizer_state_bytes'] > 0 and memory['resident_carrier_bytes/pages512'] > 0,
                 'peak, serving, optimizer and resident memory recorded')
     suite.check(profile['dominant_costs']['top_torch_ops_self_us_per_byte'], 'dominant costs recorded')
-    specialization_equality(suite)
-    batched_admission_equality(suite)
-    expert_accounting_equality(suite)
-    dispatch_equality(suite)
 
     actions = profile['byte_actions']
     speedups = {
@@ -207,6 +206,26 @@ def main() -> int:
     suite.metric('development_targets_cpu', targets)
     suite.metric('profile_sha256', sha256_file(out))
     suite.note(f'Targets are development objectives measured on this CPU host, not hardware qualification: {targets}')
+
+
+def equivalence(suite):
+    specialization_equality(suite)
+    batched_admission_equality(suite)
+    expert_accounting_equality(suite)
+    dispatch_equality(suite)
+
+
+def retrieval(suite):
+    """The retrieval equivalence assertions of the measurement group, without its timing (CI only)."""
+    import benchmark
+    retrieval_equivalence(suite, {name: benchmark.gradient_agreement(getattr(torch, name))
+                                  for name in ('float32', 'float64')})
+
+
+def main() -> int:
+    import benchmark
+    suite = Suite('q8_performance', 'R8', seed=benchmark.SEED)
+    suite.run_groups([('measurements', measurements), ('equivalence', equivalence)], optional=[('retrieval', retrieval)])
     return suite.finish()
 
 

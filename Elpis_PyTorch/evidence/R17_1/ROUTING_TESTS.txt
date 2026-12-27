@@ -1,0 +1,38 @@
+$ python3 -m unittest discover -s .github/scripts -v
+test_applicable_jobs_must_succeed (test_ci_route.Gate.test_applicable_jobs_must_succeed) ... ok
+test_command_line (test_ci_route.Gate.test_command_line) ... ok
+test_excluded_jobs_must_be_skipped (test_ci_route.Gate.test_excluded_jobs_must_be_skipped) ... ok
+test_routing_failure_or_silence_fails (test_ci_route.Gate.test_routing_failure_or_silence_fails) ... ok
+test_01_pytorch_source (test_ci_route.Routing.test_01_pytorch_source) ... ok
+test_02_pytorch_documentation (test_ci_route.Routing.test_02_pytorch_documentation) ... ok
+test_03_pytorch_qualification (test_ci_route.Routing.test_03_pytorch_qualification) ... ok
+test_04_pytorch_evidence (test_ci_route.Routing.test_04_pytorch_evidence) ... ok
+test_05_native_source (test_ci_route.Routing.test_05_native_source) ... ok
+test_06_rust (test_ci_route.Routing.test_06_rust) ... ok
+test_07_legacy_research_torch (test_ci_route.Routing.test_07_legacy_research_torch) ... ok
+test_08_mixed_pytorch_and_native (test_ci_route.Routing.test_08_mixed_pytorch_and_native) ... ok
+test_09_shared_workflow (test_ci_route.Routing.test_09_shared_workflow) ... ok
+test_09b_shared_router (test_ci_route.Routing.test_09b_shared_router) ... ok
+test_10_pytorch_workflow (test_ci_route.Routing.test_10_pytorch_workflow) ... ok
+test_11_deleted_pytorch_file (test_ci_route.Routing.test_11_deleted_pytorch_file) ... ok
+test_11b_deleted_native_file (test_ci_route.Routing.test_11b_deleted_native_file) ... ok
+test_12_rename_out_of_pytorch (test_ci_route.Routing.test_12_rename_out_of_pytorch) ... ok
+test_13_rename_into_pytorch (test_ci_route.Routing.test_13_rename_into_pytorch) ... ok
+test_14_large_changeset (test_ci_route.Routing.test_14_large_changeset) ... ok
+test_15_new_branch_without_push_base (test_ci_route.Routing.test_15_new_branch_without_push_base) ... ok
+test_15b_branch_push_judges_the_whole_branch (test_ci_route.Routing.test_15b_branch_push_judges_the_whole_branch) ... ok
+test_16_missing_base (test_ci_route.Routing.test_16_missing_base) ... ok
+test_17_manual_dispatch (test_ci_route.Routing.test_17_manual_dispatch) ... ok
+test_base_branch_moved_on (test_ci_route.Routing.test_base_branch_moved_on) ... ok
+test_empty_diff_unknown_event_and_tags (test_ci_route.Routing.test_empty_diff_unknown_event_and_tags) ... ok
+test_merge_commit_on_main (test_ci_route.Routing.test_merge_commit_on_main) ... ok
+test_merge_group (test_ci_route.Routing.test_merge_group) ... ok
+test_profiles (test_ci_route.Routing.test_profiles) ... ok
+test_unusual_paths (test_ci_route.Routing.test_unusual_paths) ... ok
+test_pytorch_ci (test_ci_route.Workflows.test_pytorch_ci) ... ok
+test_repository_ci (test_ci_route.Workflows.test_repository_ci) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.866s
+
+OK
