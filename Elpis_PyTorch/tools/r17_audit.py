@@ -34,6 +34,8 @@ WEAK = {'works': ('relation', 15, dict(questions_=('works',), symbols=False)),
 
 def episode(name: str, seed: int, rows: int = 256, split: str = 'test'):
     family, index, options = WEAK[name]
+    if family == 'register_chase':                            # the older generator takes no question count
+        return base.full_entries()['register_chase'](seed, split)[0]
     return base.native_entry(family, index, rows, questions=1, **options)(seed, split)[0]
 
 

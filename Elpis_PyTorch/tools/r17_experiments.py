@@ -184,7 +184,7 @@ def sealed_entries() -> dict:
         out[role] = _sealed('held', 200 + k, role=role)
     for k, name in enumerate(('works', 'lives', 'owner', 'owned')):
         out[name] = _sealed('relation', 210 + k, questions=1, questions_=(name,), symbols=False)
-    out['register_chase'] = _sealed('register_chase', 220, questions=1)
+    out['register_chase'] = _sealed('register_chase', 220)
     out['r14_register_lookup'] = _sealed('register_lookup', 221)
     out['r14_delayed'] = _sealed('delayed', 222)
     out['join'] = _sealed('join', 223, questions=1)
