@@ -48,7 +48,7 @@ class Options:
     record: list | None = None         # decision distributions, in call order (preservation targets)
     ablate: frozenset = frozenset()    # R17 removals: adapter:composer_z|segment|reader|suff|present|anchor|expert,
     #                                    native: revision payload zero/shuffle, counter hidden, revise removed,
-    #                                    evidence swapped between rows
+    #                                    evidence swapped between rows, composer z swapped (composer_z arms)
 
 
 def options(**kw) -> Options:
@@ -388,7 +388,7 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
                 seg = nat.compose(*query_inputs)
             else:
                 z_in, z_valid = z[q_rows], reads[q_rows] > 0
-                if rx.composer_z == 'zshuf':
+                if rx.composer_z == 'zshuf' or 'composer_z_swapped' in opt.ablate:     # control arm / intervention
                     z_in, z_valid = r17.donors(z, reads, q_rows)
                 seg = r17.compose(nat, rx, *query_inputs, z=z_in, z_valid=z_valid, present=present[q_rows].float(),
                                   rows=rows_r17, at=q_rows, trace=opt.trace)

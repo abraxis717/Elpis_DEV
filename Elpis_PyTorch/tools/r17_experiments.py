@@ -273,7 +273,7 @@ def probe(arm: str, seed: int, family: str, cache: Path, r13: Path) -> None:
 def removals(r17: dict | None) -> dict:
     """R16 interventions plus, for every R17 adapter the arm has, its removal."""
     o = engine.options
-    compose = ('works', 'lives', 'owned', 'owner', 'register_chase', 'tchain_d16', 'equal', 'join', 'accum_d3')
+    compose = ('works', 'lives', 'owned', 'owner', 'register_chase', 'tchain_d12', 'tchain_d16', 'equal', 'join', 'accum_d3')
     out = dict(base.intervention_plan())
     if r17:
         active = [a for a, on in (('composer_z', r17.get('composer_z') != 'none'),
@@ -283,6 +283,8 @@ def removals(r17: dict | None) -> dict:
                   if on]
         for a in active:
             out[f'remove_{a}'] = (o(ablate=(f'adapter:{a}',)), compose)
+    if r17 and r17.get('composer_z') != 'none':                       # swap the result the added composer input reads
+        out['composer_z_swapped'] = (o(ablate=('composer_z_swapped',)), compose)
     out['evidence_swapped'] = (o(ablate=('evidence_swapped',)), ('tchain_d4', 'equal', 'sum', 'works'))
     out['z_shuffled'] = (o(ablate=('z_shuffled',)), ('movedq', 'redirect', 'tchain_d4', 'equal', 'sum', 'accum_d3'))
     out['operands_swapped'] = (o(ablate=('operands_swapped',)), ('equal', 'sum', 'larger', 'join'))
