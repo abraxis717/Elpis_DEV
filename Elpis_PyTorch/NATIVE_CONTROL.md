@@ -23,8 +23,10 @@ An engaged position runs events until it finishes, reports unresolved or exhaust
 | finish | `output` / `compute` | copy one visible byte (exact identity) or decode a computed latent |
 
 Visible segments: the four window bytes, two- and three-byte window spans, the recalled byte, the accepted
-record's value bytes and span, and the stored operands. Routers read the orientation (not the hypothesis), so a
-late reinterpretation must pass through the revision.
+record's value bytes and span, and the stored operands. The query composer reads the orientation and request
+representation but not the hypothesis, so a late reinterpretation reaches it only through the revision or the
+current record; the decide, output, compute and revision interfaces also read the hypothesis
+(`evidence/R17/DEPENDENCY_GRAPH.md`).
 
 ## Training and serving share one engine
 
