@@ -57,6 +57,8 @@ python -B tools/r17_ownership.py factored_nocounter 40001 --cache $C --r13 $R13 
   --out evidence/R17/OWNERSHIP_factored_nocounter.json
 python -B tools/r17_export.py factored_nocounter 40001 --cache $C --r13 $R13 --onnx ONNX_DIR \
   --out evidence/R17/EXPORT_REPORT.json
+python -B tools/r17_export.py parent 40001 --cache $C --r13 $R13 --onnx ONNX_DIR_PARENT \
+  --out evidence/R17/EXPORT_REPORT_parent.json
 ```
 
 ## Runtime (idle host)

@@ -126,7 +126,48 @@ and `register_chase` collapses (.66 to .02 for the parent, .43 to .00 with facto
 byte-equality operation. An explicit candidate-to-request equality
 feature is the next discriminating test. NOT RUN: it needs its own dated protocol.
 
-## 6. Cost
+## 6. Runtime, export, hardware
+
+`runtime/RUNTIME.json` (cells in `runtime/cells/`), seed 40001, CPU only (4-core Xeon). Quality and runtime are
+judged separately.
+
+- **Parity.** Packed and reference executors give bit-equal logits and the same decisions on all 780 drone steps for
+  the parent, `factored_nocounter` and `reader_composer`.
+- **Direct path (amendment 5): PASS.** Candidate over parent per-tick time: 1.001 (95% CI .9995-1.003) at one drone
+  and .995 (.986-1.009) at 256 for `factored_nocounter`; .999 and .997 for `reader_composer`; parent against itself
+  1.001 and .998. No unengaged row reaches native code and the reader sees none.
+- **Latency target: missed.** Complete-byte p50 exceeds 1,000 µs in all 92 closed-loop cells. A byte completes with
+  its tick. Mixed load, p50 / p99 per tick in ms:
+
+| drones | reference, 1 thread | packed, 1 thread | packed, 4 threads |
+|---|---|---|---|
+| 1 | 3.7 / 17 | 4.2 / 22 | 4.1 / 20 |
+| 16 | 47 / 70 | 23 / 47 | 22 / 44 |
+| 256 | 629 / 712 | 172 / 246 | 126 / 181 |
+| 1,024 | 2,474 / 2,818 | 685 / 825 | 469 / 565 |
+
+- Ticks of 1 s or more occur only in the reference executor at 512 and 1,024 drones. Single-drone bytes over 10 ms:
+  2 to 23 of 64 by arm and executor (engaged bytes). Packed 256-drone ticks rise from 96 ms (direct only) to 134 ms
+  (depth 16, 2.6 reads a byte).
+- Open loop: at about half of capacity p99 is 74-149 ms and no response exceeds 1 s; near capacity p99 passes 1.3 s
+  for the packed executor (.2-1.7 s for the reference). The first open-loop cells overstated the load and were
+  replaced.
+- **Gap and next kernel.** The best measured direct byte, 3.4 ms (reference, one drone, direct only), is 3.4 times
+  the target. At one drone on the mixed load (packed), a mean tick spends 2.3 ms in the direct path and commit
+  runtime, 1.9 ms in native perception (.9 of it the ERSA step) and 1.5 ms in native actions. The ERSA step runs
+  twice a byte, on the direct path and again in native perception on separate state. Sharing it when no temporal
+  publication applies is the next thing to try, behind a bit-parity check. This is not Blackwell qualification.
+- Memory per drone: 34,064 B of private tensors (reference, as in R16), 38,554 B packed (cached perception 818 B and
+  a table preallocated for 64 pages). The reader adds 2,048 B of scratch per engaged row and nothing persistent.
+  Unique FP32 weights: 5.51 MB parent, 5.60 `factored_nocounter`, 5.66 `reader_composer`. Peak temporary tensors at
+  256 drones: 39.5 MB packed, 37.6 reference; peak RSS 661 / 640 MB; retire plus admit 8-10 ms p50 a drone.
+- Export: ONNX `compose` and `decide` agree on every argmax (largest logit error 2.3e-5) for the parent and
+  `factored_nocounter`; the parent's host event loop gives the same operations and bytes (16 rows), the adapter arm's
+  loop is not run. Log-sigmoid is exported in its stable form (the exporter's default returned -inf for very
+  negative stopping logits). bf16 changes nothing on the checked sets; int8 keeps every byte and at least .984 operation
+  agreement to depth 16. The GGUF layout is documented, not executed. CUDA: BLOCKED, no device.
+
+## 7. Cost
 
 All arms keep one frozen tower and add at most 63,424 trainable parameters (`attn_block`). No arm adds persistent
 per-drone state. Per-tensor shapes, bytes, MACs per activation, loss route and removal experiment:
@@ -134,7 +175,7 @@ per-drone state. Per-tensor shapes, bytes, MACs per activation, loss route and r
 Screen arms share data order, exposures and initialisation; replay and preservation arms use extra forward passes,
 so their training compute is not matched.
 
-## 7. Not run
+## 8. Not run
 
 - Operation price (arm 09): excluded by the plan until every quality floor holds.
 - Two slots against ERSA-backed bindings with an equal budget: not built.
