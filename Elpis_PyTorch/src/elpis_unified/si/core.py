@@ -57,7 +57,7 @@ class SICore(nn.Module):
         self.age = nn.Parameter(torch.randn(cfg.history, w) * 0.1) if cfg.history else None
         tokens = len(SOURCES) + cfg.history
         if cfg.attention == 'dense':
-            hidden = dense_hidden or max(8, (4 * w * w) // (tokens * w))
+            hidden = dense_hidden or cfg.dense_hidden or max(8, (4 * w * w) // (tokens * w))
             self.blocks = nn.ModuleList([DenseBlock(cfg, tokens, hidden) for _ in range(cfg.blocks)])
         elif cfg.attention == 'gru':
             self.blocks = nn.ModuleList([CellBlock(cfg) for _ in range(cfg.blocks)])

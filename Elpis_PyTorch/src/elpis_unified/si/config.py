@@ -32,6 +32,7 @@ class SIConfig:
     persist: bool = False            # SI state and history carry across the positions of a session
     pair: bool = False               # two independent queries dispatched in one event
     core_frozen: bool = False        # shared substrate held at its initialization (control)
+    dense_hidden: int = 0            # the dense control's fusion width, 0 = matched to one attention block
     destinations: tuple = DESTINATIONS
     version: int = 1
 

@@ -42,6 +42,7 @@ class Options:
     supplied_count: bool = False       # labelled control: read the labelled number of times, then finish
     apra: str | None = None            # override the configured APRA variant
     seed: int = 0
+    carry: bool = True                 # R18: run a persisting SI's positions in session order, carrying its state
     probe_event: int = -1              # counterfactual credit: the decision examined
     force_op: int = -1                 # ... and the operation forced there (rows where it is legal)
     collect: dict | None = None        # owner -> labelled inputs gathered for its isolation stage
@@ -373,6 +374,13 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
                 ce = set_ce(seg[teach].reshape(-1, seg.shape[-1]), valid[teach].reshape(-1, seg.shape[-1]))
                 losses.add('operand', ce, torch.arange(2).repeat(int(teach.sum())),
                            rows=ids[q_rows[teach]].repeat_interleave(2))
+            if opt.collect is not None and 'composer' in opt.collect and teach.any():
+                held = slots[q_rows] * (0 if opt.no_slots else 1)
+                opt.collect['composer'].append(tuple(v[teach].detach().clone() for v in (
+                    r[q_rows], h0[q_rows], attr[q_rows], status[q_rows], hot(nslot[q_rows], S + 1),
+                    hot(reads[q_rows], 17), c_content, c_mask, valid, window[q_rows], recall[q_rows],
+                    present[q_rows], record[q_rows], has[q_rows], held, nslot[q_rows], history[q_rows],
+                    reads[q_rows])))
             if opt.record is not None and teach.any():
                 flat = seg.reshape(-1, seg.shape[-1])
                 right = valid.reshape(-1, seg.shape[-1]).gather(1, flat.argmax(-1)[:, None])[:, 0]
@@ -788,7 +796,7 @@ def persists(tower, opt: Options) -> bool:
 
 def run_episode(tower, ep, opt: Options = Options(), losses: Losses | None = None) -> dict:
     tables, batch, info, gen = prepare_episode(tower, ep, opt, losses)
-    if persists(tower, opt) and len(batch['h0']):
+    if opt.carry and persists(tower, opt) and len(batch['h0']):
         return {**info, 'action': act_sequential(tower, tables, batch, info['rows'], ep.x.shape, opt, losses, gen)}
     return {**info, 'action': act(tower, tables, batch, opt, losses, gen)}
 

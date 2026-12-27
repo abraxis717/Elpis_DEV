@@ -1,0 +1,53 @@
+{
+ "programme": "ELPIS_SI_RECURRENT_ORCHESTRATION_R18",
+ "dated": "2026-12-27, before any R18 training",
+ "inherited": "evidence/R16/predeclared_gates.json, unchanged and evaluated by tools/r16_gates.py functions",
+ "targets_restated": {
+  "operand_selection": 0.95,
+  "autonomous_depth4": 0.85,
+  "autonomous_depth8": 0.8,
+  "autonomous_depth16": 0.7,
+  "heldout_register_chain": 0.7,
+  "supplied_count16": 0.95,
+  "missing_support_unresolved": 0.95
+ },
+ "conservation": {
+  "frozen_weights_unchanged": 1.0,
+  "inactive_adapter_weights_unchanged": 1.0,
+  "inactive_optimizer_state_unchanged": 1.0,
+  "unauthorized_updates": 0,
+  "duplicate_ownership": 0,
+  "illegal_operations": 0,
+  "stale_publications_accepted": 0,
+  "duplicate_commitments": 0,
+  "cross_session_contamination": 0,
+  "exact_batch_parity": true
+ },
+ "protected_cells": {
+  "rule": "per confirmation seed, a test cell on which the parent scores >= 0.98 must not fall by more than 0.01 (absolute, joint)"
+ },
+ "causal_evidence": {
+  "harp": [
+   "no_evidence",
+   "tchain_d4"
+  ],
+  "ersa": [
+   "no_memory",
+   "r14_register_lookup"
+  ],
+  "apra": [
+   "no_apra",
+   "accum_d3"
+  ],
+  "si": [
+   "no_si",
+   "again"
+  ],
+  "persistent_state": [
+   "si_persist",
+   "again"
+  ],
+  "rule": "targeted drop >= 0.2 with a paired lower bound above 0"
+ },
+ "claim_rule": "a mechanism is established only if its arm beats ct on every confirmation seed on its target cells with a paired 95% lower bound above 0, without violating protected cells"
+}

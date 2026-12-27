@@ -23,6 +23,7 @@ MIX = train.ALL + tasks18.NEW18
 LOSSES = train.ALL_LOSSES + ('compute', 'pair', 'ponder')
 OWNERS = train.ALL_OWNERS + (ownership.SHARED,)
 PRESERVE_BASE, PRESERVE_EVERY = 460_000, 4
+CARRY_EVERY = 8                                  # besides the persistence families, one step in eight carries state
 DECISIONS = {'operation': ('decide', 'si'), 'operand': ('composer', 'si'), 'status': ('observe',),
              'output': ('output', 'si')}
 
@@ -78,7 +79,9 @@ class Trainer(train.Trainer):
             family = self.family_at(stage)
             ep = self.draw(family, self.rows, stage.depth, self.step_count)
             teacher = stage.teacher[0] + (stage.teacher[1] - stage.teacher[0]) * inside / max(1, stage.steps - 1)
-            opt = engine.Options(teacher=teacher, supervise=True, seed=self.seed * 1_000_003 + self.step_count)
+            carry = family in tasks18.NEW18 or self.step_count % CARRY_EVERY == CARRY_EVERY - 1
+            opt = engine.Options(teacher=teacher, supervise=True, seed=self.seed * 1_000_003 + self.step_count,
+                                 carry=carry)
             engine.run_episode(self.tower, ep, opt, losses)
         names = [k for k in stage.losses if k in losses.items]
         parts = {k: losses.mean(k) for k in names}
