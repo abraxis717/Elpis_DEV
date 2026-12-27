@@ -338,5 +338,33 @@
    "sub-millisecond complete byte",
    "CUDA qualification"
   ]
+ },
+ "ci_isolation_r17_1": {
+  "programme": "ELPIS_PYTORCH_CI_ISOLATION_R17_1",
+  "start_commit": "7a47e32c488f49da89032302a40174fa92efcf85",
+  "scope": "CI infrastructure only; no component, architecture, threshold or historical evidence change",
+  "workflows": {
+   "Elpis PyTorch CI": ".github/workflows/elpis-pytorch.yml",
+   "CI (routed)": ".github/workflows/ci.yml"
+  },
+  "runner": "qualification/run_ci.py, classification in qualification/ci_manifest.json (CI.md)",
+  "profile_checks": {
+   "fast": 387,
+   "regression": 985,
+   "extended": 988,
+   "experimental": 82
+  },
+  "inherited_experimental_failures": [
+   "q6_experts delay4/seed40001 contribution >= 5%",
+   "q6_experts delay4/seed7 contribution >= 5%"
+  ],
+  "numerics": "q17_relational_control runs with MKL_CBWR=AVX2 (evidence/R17_1/NUMERICS.md); bounds unchanged",
+  "required_checks_recommended": [
+   "CI gate",
+   "Elpis PyTorch CI gate"
+  ],
+  "admin_configuration": "main has no branch protection or ruleset; an administrator should require the two gates",
+  "evidence": "evidence/R17_1/",
+  "production_qualified": false
  }
 }

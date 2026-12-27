@@ -1,0 +1,436 @@
+{
+ "schema": "elpis-pytorch-ci-report/1",
+ "profile": "experimental",
+ "passed": false,
+ "commit": "5d7b4a3d81e66996ba7c50dc085cc9e00966651f",
+ "checkout_clean_after": true,
+ "environment": {
+  "python": "3.11.18",
+  "torch": "2.8.0+cu128",
+  "numpy": "2.4.6",
+  "cuda": false,
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "cpu_count": 4
+ },
+ "module_paths": {
+  "isolated": {
+   "elpis_unified": "/home/user/elpis_worktrees/ci_exp/Elpis_PyTorch/src/elpis_unified",
+   "elpis_torch": "/home/user/elpis_worktrees/ci_exp/Elpis_PyTorch/src/elpis_torch",
+   "elpis_tower": "/home/user/elpis_worktrees/ci_exp/Elpis_PyTorch/Tower/src/elpis_tower",
+   "elpis_ooda": "/home/user/elpis_worktrees/ci_exp/Elpis_PyTorch/OODA/src/elpis_ooda",
+   "ooda_dev": "/home/user/elpis_worktrees/ci_exp/Elpis_PyTorch/OODA/Hermes/src/ooda_dev"
+  },
+  "suite": {
+   "elpis_unified": "/home/user/elpis_worktrees/ci_exp/Elpis_PyTorch/src/elpis_unified",
+   "elpis_torch": "/home/user/elpis_worktrees/ci_exp/Elpis_PyTorch/src/elpis_torch",
+   "elpis_tower": "/home/user/elpis_worktrees/ci_exp/Elpis_PyTorch/Tower/src/elpis_tower",
+   "elpis_ooda": "/home/user/elpis_worktrees/ci_exp/Elpis_PyTorch/OODA/src/elpis_ooda",
+   "ooda_dev": "/home/user/elpis_worktrees/ci_exp/Elpis_PyTorch/OODA/Hermes/src/ooda_dev"
+  }
+ },
+ "jobs": 4,
+ "manifest_sha256": "b50b7a477792f0ec67d88ac7d0a39d2f96960360ee511f37edeb3f30617307c3",
+ "seconds": 966.6,
+ "totals": {
+  "executed": 82,
+  "passed": 80,
+  "failed": 2,
+  "blocked_gates": 0,
+  "not_selected": 976
+ },
+ "failures": {
+  "experimental": [
+   [
+    "q6_experts",
+    "delay4/seed40001: a placement contributes >= 5% held-out improvement"
+   ],
+   [
+    "q6_experts",
+    "delay4/seed7: a placement contributes >= 5% held-out improvement"
+   ]
+  ]
+ },
+ "suites": [
+  {
+   "suite": "q6_experts",
+   "groups": [
+    "placements"
+   ],
+   "categories": [
+    "EXPERIMENTAL_CAPABILITY"
+   ],
+   "expected_checks": 8,
+   "seconds": 168.4,
+   "returncode": 1,
+   "log": "logs/q6_experts.log",
+   "checks_total": 8,
+   "checks_passed": 6,
+   "failed": [
+    {
+     "check": "delay4/seed40001: a placement contributes >= 5% held-out improvement",
+     "group": "placements",
+     "category": "EXPERIMENTAL_CAPABILITY",
+     "detail": {
+      "best": "all",
+      "gain": 0.02864427853346268
+     }
+    },
+    {
+     "check": "delay4/seed7: a placement contributes >= 5% held-out improvement",
+     "group": "placements",
+     "category": "EXPERIMENTAL_CAPABILITY",
+     "detail": {
+      "best": "all",
+      "gain": 0.04410727463313125
+     }
+    }
+   ],
+   "blocked": [],
+   "problems": [
+    [
+     "experimental",
+     "delay4/seed40001: a placement contributes >= 5% held-out improvement"
+    ],
+    [
+     "experimental",
+     "delay4/seed7: a placement contributes >= 5% held-out improvement"
+    ]
+   ],
+   "receipt_sha256": "70c7af63231e7652a571be2440aac2c860790b76b821732540b36cff5f7ca84f"
+  },
+  {
+   "suite": "q7_training",
+   "groups": [
+    "campaign"
+   ],
+   "categories": [
+    "EXPERIMENTAL_CAPABILITY"
+   ],
+   "expected_checks": 38,
+   "seconds": 962.0,
+   "returncode": 0,
+   "log": "logs/q7_training.log",
+   "checks_total": 38,
+   "checks_passed": 38,
+   "failed": [],
+   "blocked": [],
+   "problems": [],
+   "receipt_sha256": "3ae93a1147fabc51ea7d402fb946dfe654a5049bd2a302e78ebc4d406b55cd02"
+  },
+  {
+   "suite": "q8_performance",
+   "groups": [
+    "measurements"
+   ],
+   "categories": [
+    "PERFORMANCE_MEASUREMENT"
+   ],
+   "expected_checks": 36,
+   "seconds": 33.3,
+   "returncode": 0,
+   "log": "logs/q8_performance.log",
+   "checks_total": 36,
+   "checks_passed": 36,
+   "failed": [],
+   "blocked": [],
+   "problems": [],
+   "receipt_sha256": "654185d15d92d06b53772e8ecf3f4f21413f0c7820fca47d88e48c764ba75497"
+  }
+ ],
+ "not_selected": [
+  {
+   "suite": "predecessor",
+   "group": "all",
+   "checks": 9,
+   "category": "HISTORICAL_COMPATIBILITY",
+   "rationale": "conserved UCB suites against the successor modules; asset-bound gates stay blocked"
+  },
+  {
+   "suite": "q0_conservation",
+   "group": "tree",
+   "checks": 2,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q0_conservation",
+   "group": "repository",
+   "checks": 2,
+   "category": "HISTORICAL_COMPATIBILITY",
+   "rationale": "asserts the whole surrounding repository still equals the R0 baseline: after R17 merged into main, any unrelated change there fails it for PyTorch work. Changes outside Elpis_PyTorch are routed to the repository CI instead; run_all.py still runs it"
+  },
+  {
+   "suite": "q1_dependency_closure",
+   "group": "all",
+   "checks": 31,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q2_ownership",
+   "group": "all",
+   "checks": 47,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q3_execution",
+   "group": "all",
+   "checks": 50,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q4_gradients",
+   "group": "all",
+   "checks": 35,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q5_geometry_temporal",
+   "group": "all",
+   "checks": 71,
+   "category": "DETERMINISTIC_REGRESSION",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q6_experts",
+   "group": "ownership",
+   "checks": 7,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q6_experts",
+   "group": "routing",
+   "checks": 6,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q6_experts",
+   "group": "neutrality",
+   "checks": 12,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q6_experts",
+   "group": "bounds_gradients",
+   "checks": 6,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q6_experts",
+   "group": "recorded_negatives",
+   "checks": 1,
+   "category": "HISTORICAL_COMPATIBILITY",
+   "rationale": "reproduces recorded historical training numbers, not a contract of current code; rounding depends on the CPU kernels"
+  },
+  {
+   "suite": "q7_training",
+   "group": "mechanics",
+   "checks": 5,
+   "category": "DETERMINISTIC_REGRESSION",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q8_performance",
+   "group": "equivalence",
+   "checks": 11,
+   "category": "DETERMINISTIC_REGRESSION",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q10_device",
+   "group": "all",
+   "checks": 1,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "CPU placement; CUDA gates stay BLOCKED (hardware)"
+  },
+  {
+   "suite": "q10_swarm",
+   "group": "all",
+   "checks": 97,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q11_conservation",
+   "group": "all",
+   "checks": 6,
+   "category": "DETERMINISTIC_REGRESSION",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q11_context",
+   "group": "all",
+   "checks": 28,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q11_device",
+   "group": "all",
+   "checks": 3,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "CPU placement; CUDA gates stay BLOCKED (hardware)"
+  },
+  {
+   "suite": "q11_experts",
+   "group": "all",
+   "checks": 16,
+   "category": "DETERMINISTIC_REGRESSION",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q11_kernels",
+   "group": "all",
+   "checks": 10,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q11_runtime",
+   "group": "all",
+   "checks": 14,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q11_scaling",
+   "group": "all",
+   "checks": 13,
+   "category": "DETERMINISTIC_REGRESSION",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q12_compact",
+   "group": "all",
+   "checks": 9,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q12_device",
+   "group": "all",
+   "checks": 2,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "CPU placement; CUDA gates stay BLOCKED (hardware)"
+  },
+  {
+   "suite": "q12_interfaces",
+   "group": "all",
+   "checks": 39,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q12_routers",
+   "group": "all",
+   "checks": 32,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q12_swarm",
+   "group": "all",
+   "checks": 14,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q12_topology",
+   "group": "all",
+   "checks": 23,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q12_training",
+   "group": "all",
+   "checks": 17,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q13_evidence",
+   "group": "all",
+   "checks": 50,
+   "category": "HISTORICAL_COMPATIBILITY",
+   "rationale": "integrity of committed R13 study records"
+  },
+  {
+   "suite": "q13_evolution",
+   "group": "all",
+   "checks": 53,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q13_extension",
+   "group": "all",
+   "checks": 45,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q14_device",
+   "group": "all",
+   "checks": 16,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "CPU partition; CUDA gates stay BLOCKED (hardware)"
+  },
+  {
+   "suite": "q14_events",
+   "group": "all",
+   "checks": 19,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q14_memory_contracts",
+   "group": "all",
+   "checks": 63,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q15_control",
+   "group": "all",
+   "checks": 26,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q15_diagnosis",
+   "group": "all",
+   "checks": 13,
+   "category": "DETERMINISTIC_REGRESSION",
+   "rationale": "records how R15 serving behaves (diagnosed limits), deterministically"
+  },
+  {
+   "suite": "q16_native",
+   "group": "all",
+   "checks": 26,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "q17_relational_control",
+   "group": "all",
+   "checks": 42,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  },
+  {
+   "suite": "ci_smoke",
+   "group": "all",
+   "checks": 4,
+   "category": "ENGINEERING_CORRECTNESS",
+   "rationale": "not part of the experimental profile"
+  }
+ ]
+}

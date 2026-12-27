@@ -1,0 +1,85 @@
+{
+ "broken import": {
+  "ok": true,
+  "returncode": 1,
+  "expected_text": "elpis_fixture_missing",
+  "tail": [
+   "- `imports`: ModuleNotFoundError: No module named 'elpis_fixture_missing'",
+   "",
+   "| slowest suite | seconds | checks |",
+   "|---|---|---|",
+   "",
+   "evidence: /tmp/elpis-selftest-1nz73sta/broken_import"
+  ]
+ },
+ "deterministic regression": {
+  "ok": true,
+  "returncode": 1,
+  "expected_text": "Engineering failures",
+  "tail": [
+   "",
+   "| slowest suite | seconds | checks |",
+   "|---|---|---|",
+   "| ci_smoke | 1.5 | 3/4 |",
+   "",
+   "evidence: /tmp/elpis-selftest-1nz73sta/deterministic_regression"
+  ]
+ },
+ "unclassified suite": {
+  "ok": true,
+  "returncode": 1,
+  "expected_text": "unclassified suite: q99_fixture",
+  "tail": [
+   "INVENTORY: unclassified suite: q99_fixture has no entry in ci_manifest.json",
+   "inventory FAIL (37 suites)"
+  ]
+ },
+ "missing suite": {
+  "ok": true,
+  "returncode": 1,
+  "expected_text": "missing suite: q12_topology",
+  "tail": [
+   "INVENTORY: missing suite: q12_topology is classified but q12_topology.py does not exist",
+   "inventory FAIL (37 suites)"
+  ]
+ },
+ "missing expected check": {
+  "ok": true,
+  "returncode": 1,
+  "expected_text": "missing checks",
+  "tail": [
+   "",
+   "| slowest suite | seconds | checks |",
+   "|---|---|---|",
+   "| q2_ownership | 2.5 | 46/46 |",
+   "",
+   "evidence: /tmp/elpis-selftest-1nz73sta/missing_expected_check"
+  ]
+ },
+ "checkout left dirty": {
+  "ok": true,
+  "returncode": 1,
+  "expected_text": "changed the checkout",
+  "tail": [
+   "",
+   "| slowest suite | seconds | checks |",
+   "|---|---|---|",
+   "| ci_smoke | 1.5 | 4/4 |",
+   "",
+   "evidence: /tmp/elpis-selftest-1nz73sta/checkout_left_dirty"
+  ]
+ },
+ "intact checkout passes": {
+  "ok": true,
+  "returncode": 0,
+  "expected_text": "PASS",
+  "tail": [
+   "| slowest suite | seconds | checks |",
+   "|---|---|---|",
+   "| q2_ownership | 2.6 | 47/47 |",
+   "| ci_smoke | 1.5 | 4/4 |",
+   "",
+   "evidence: /tmp/elpis-selftest-1nz73sta/intact_checkout_passes"
+  ]
+ }
+}
