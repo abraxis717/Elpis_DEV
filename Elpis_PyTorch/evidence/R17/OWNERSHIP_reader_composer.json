@@ -2543,5 +2543,81 @@
    "revision": 0.0
   }
  },
+ "gradients_at_initialization": {
+  "works": {
+   "norm_by_owner": {
+    "apra": 0.02168,
+    "composer": 0.42666,
+    "compute": 0.0,
+    "decide": 0.63615,
+    "memory": 0.31817,
+    "observe": 0.67171,
+    "orient": 0.08206,
+    "output": 0.27763,
+    "reader": 0.00906,
+    "revision": 0.0
+   },
+   "added_tensors_without_gradient": [
+    "reader.encode.binding.weight",
+    "reader.encode.recall.weight",
+    "reader.encode.revision.weight"
+   ]
+  },
+  "tchain": {
+   "norm_by_owner": {
+    "apra": 0.03265,
+    "composer": 0.87063,
+    "compute": 0.0,
+    "decide": 0.508,
+    "memory": 0.31598,
+    "observe": 0.4961,
+    "orient": 0.11881,
+    "output": 0.76,
+    "reader": 0.00935,
+    "revision": 0.0
+   },
+   "added_tensors_without_gradient": [
+    "reader.encode.binding.weight",
+    "reader.encode.recall.weight",
+    "reader.encode.revision.weight"
+   ]
+  },
+  "movedq": {
+   "norm_by_owner": {
+    "apra": 0.04158,
+    "composer": 0.72833,
+    "compute": 0.0,
+    "decide": 0.52107,
+    "memory": 0.31675,
+    "observe": 0.37788,
+    "orient": 0.09974,
+    "output": 0.79682,
+    "reader": 0.008,
+    "revision": 0.02416
+   },
+   "added_tensors_without_gradient": [
+    "reader.encode.binding.weight",
+    "reader.encode.recall.weight"
+   ]
+  },
+  "equal": {
+   "norm_by_owner": {
+    "apra": 0.50463,
+    "composer": 0.80876,
+    "compute": 63.9852,
+    "decide": 0.48087,
+    "memory": 0.31871,
+    "observe": 1.63932,
+    "orient": 1.21578,
+    "output": 1.22302,
+    "reader": 0.01014,
+    "revision": 0.0
+   },
+   "added_tensors_without_gradient": [
+    "reader.encode.recall.weight",
+    "reader.encode.revision.weight"
+   ]
+  }
+ },
  "no_gradient_in_any_family": []
 }

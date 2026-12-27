@@ -55,6 +55,10 @@ R16 gate groups per seed (P pass, F fail, B blocked for want of interventions):
 | reader_composer | FFF | FFF | FFF | FFF | 4 | composer reader: not established |
 | rproj, zshuf | BBB | BBB | FFF | PFF | 2, 4 | controls |
 
+Engagement: no arm engages on the local fixtures; of the questions that need control, the parent answers 0 to .09
+directly and `factored_nocounter` 0 to .01. At depth 16 the parent makes 10.5-12.7 of the 16 reads needed,
+`factored_nocounter` 14.4-16.0.
+
 Gate files: `gates/`. Every arm fails faculty `operand_selection`; most also fail `causal_feedback` (removing the
 revision feedback barely changes answers), composition on held-out register chains and works/lives pairs, and
 preservation through a faculty that passed at an earlier stage and was lost later.
@@ -93,6 +97,14 @@ passed within 2 points to the end of training (`works` .95 to .95; parent .95 to
 alone keeps all but the missing-link probe. Preserving features instead collapses `works` (.98 to .42). None raises
 the screen macro: preservation -.042, replay -.055, both -.003, joint training +.009. So the loss of competence has a
 working remedy, and it does not by itself lift any failing cell.
+
+**Interactions.** `z` access with the count view, three seeds: +.25 / -.29 / -.17 on test (sealed alike), so no
+consistent synergy. Replay with the count view on the `z` input (screen, seed 1): +.21 over the targets, +.41 on depth
+16 and -.52 on `owner`. Per-stage retention matrices: `RETENTION.json`; the parent loses `works` or `assoc4` on every
+seed, decision preservation and joint training lose nothing.
+
+**Reader gradients.** At initialization the binding, recall and revision encoders get no gradient on some families
+(those events do not occur there); after training every tensor has a gradient on some family.
 
 **NorMuon** (screens, with and without cautious weight decay; linear weight matrices only, AdamW for the rest,
 upstream schedule not reproduced). Macro -.042 and -.039 with protected cells falling (`r14_delayed` -.22 without,
@@ -184,3 +196,8 @@ spend extra forward passes, so their training compute is not matched.
   no decision or byte (largest logit change .0043, `TEMPORAL_INFLUENCE.json`). The live dependency is BLOCKED.
 - CUDA: BLOCKED, no accelerator (`runtime/cuda.json`).
 - Multi-seed screens and upstream-scale training: excluded by the plan.
+- Capability cells with no battery entry: paraphrase, multi-byte output (exact sequence), cue overflow, candidate
+  sets beyond 64, independent branches, abstention precision (unresolved recall is gated).
+- Full against annealed against answer-only supervision; saturation and norm-drift logging in the RMS arms; `c_all3`
+  retraining (its R16 record stays the counted-walk diagnostic).
+- Separate optimization of the single-byte direct kernels, and per-change timing of the packed executor.

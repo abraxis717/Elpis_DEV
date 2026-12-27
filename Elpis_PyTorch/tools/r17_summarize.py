@@ -235,6 +235,27 @@ INTERVENTION_COLUMNS = ('works', 'lives', 'owned', 'owner', 'register_chase', 't
                         'accum_d3', 'movedq', 'redirect', 'tchain_d4', 'sum', 'larger')
 
 
+def retention(cache: Path, plan: dict, margin: float) -> dict:
+    """The retention matrix after every stage, per arm and seed with a training log, and what each run lost under
+    the R16 preservation rule (a probe that reached .95 and ended more than ``margin`` below its best)."""
+    out: dict = {'margin': margin, 'arms': {}}
+    for arm in dict.fromkeys(['parent', *plan['arms']]):
+        for path in sorted(cache.glob(f'{arm}-*.train.json')):
+            seed = path.name[len(arm) + 1:].split('.')[0]
+            battery = json.loads(path.read_text()).get('battery')
+            if not seed.isdigit() or not battery:
+                continue
+            stages = list(battery)
+            matrix = {s: {k: v[0] for k, v in battery[s].items()} for s in stages}
+            lost = {}
+            for probe, final in matrix[stages[-1]].items():
+                best = max(matrix[s][probe] for s in stages if probe in matrix[s])
+                if best >= 0.95 and final < best - margin:
+                    lost[probe] = {'best': round(best, 4), 'final': round(final, 4)}
+            out['arms'].setdefault(arm, {})[seed] = {'stages': stages, 'matrix': matrix, 'lost': lost}
+    return out
+
+
 def intervention_runs(cache: Path, plan: dict, seeds=(40001, 7, 123)) -> dict:
     """Each intervention's score next to the unchanged one (``full``), per arm, seed and entry."""
     arms = [a for a in dict.fromkeys(['parent', *plan['arms']])
@@ -289,10 +310,16 @@ def main(argv=None) -> int:
     parser.add_argument('--markdown', type=Path)
     parser.add_argument('--full', action='store_true')
     parser.add_argument('--interventions', action='store_true')
+    parser.add_argument('--retention', action='store_true')
     args = parser.parse_args(argv)
     plan = json.loads((ROOT / 'evidence' / 'R17' / 'PLAN.json').read_text())
     if args.interventions:
         out, table = (lambda o: (o, intervention_markdown(o)))(intervention_runs(args.cache, plan))
+    elif args.retention:
+        gates = json.loads((ROOT / 'evidence' / 'R16' / 'predeclared_gates.json').read_text())
+        out = retention(args.cache, plan, gates['gates']['preservation']['faculty_margin'])
+        table = '\n'.join(f"{arm} {seed}: lost {sorted(r['lost'])}" for arm, runs in out['arms'].items()
+                          for seed, r in runs.items())
     elif args.full:
         out, table = (lambda o: (o, full_markdown(o)))(full_runs(args.cache, plan))
     else:

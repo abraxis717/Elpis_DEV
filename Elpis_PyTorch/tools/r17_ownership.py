@@ -140,6 +140,11 @@ def main() -> None:
     train_log = args.cache / f'{args.name}-{args.seed}.train.json'
     frozen = json.loads(train_log.read_text()).get('frozen') if train_log.exists() else None
     silent_everywhere = None
+    at_start = gradients(fresh, args.seed, ('works', 'tchain', 'movedq', 'equal'))
+    added = {r['name'] for r in rows if r['r17_addition']}
+    first_step = {f: {'norm_by_owner': g['norm_by_owner'],
+                      'added_tensors_without_gradient': sorted(added & set(g['tensors_without_gradient']))}
+                  for f, g in at_start.items()}
     grads = gradients(tower, args.seed, FAMILIES)
     by_depth = {str(d): gradients(tower, args.seed, ('tchain',), d)['tchain']['norm_by_owner'] for d in (2, 4, 8, 16)}       # the R16 generator has no depth-1 'mixed' chain
     for family, g in grads.items():
@@ -149,7 +154,7 @@ def main() -> None:
               'native_parameters': sum(owned.values()), 'frozen_tensors': frozen,
               'optimizer_membership': 'every native parameter, one group; frozen faculties and R13 are excluded and '
                                       'never receive updates', 'tensors': rows, 'gradients_by_family': grads,
-              'gradients_by_chain_depth': by_depth, 'no_gradient_in_any_family': sorted(silent_everywhere or [])}
+              'gradients_by_chain_depth': by_depth, 'gradients_at_initialization': first_step, 'no_gradient_in_any_family': sorted(silent_everywhere or [])}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=1) + '\n')
     print(args.name, report['native_parameters'], 'silent', len(report['no_gradient_in_any_family']), flush=True)
