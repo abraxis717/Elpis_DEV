@@ -317,6 +317,33 @@ def runtime(suite, torch):
                 and not bool(fast.si_has_pending[slot]), 'a retired drone leaves no state to the next one')
 
 
+def shared_orientation(suite, torch):
+    from types import SimpleNamespace
+    from elpis_unified.native import session, tasks
+    tower = make_tower(torch)
+    with torch.no_grad():
+        tower.relational.native.orient[-1].bias[0] += 20.0
+    tower.authority.capture()
+    ep = tasks.make('tchain', 4_100_000, 1, depths=(2,))
+    runs = {}
+    for share in (False, True):
+        one = session.NativeSession(tower, ep.pages[0][:16], int(ep.x[0, 0]), share_orientation=share)
+        out = []
+        for t in range(1, 10):
+            ticket, logits, report = one.prepare()
+            out.append((logits.clone(), report))
+            one.commit(ticket, int(ep.x[0, t]))
+            if t == 5:                                          # a temporal publication ends the sharing
+                one.condition(SimpleNamespace(sequence=1, signal=0.7))
+        runs[share] = (out, one.native.source)
+        one.retire()
+    (a, _), (b, source) = runs[False], runs[True]
+    same = [torch.equal(x[0], y[0]) and x[1] == y[1] for x, y in zip(a, b)]
+    suite.check(all(same[:5]), 'native perception reusing the direct ERSA step matches separate steps bit for bit')
+    suite.check(all(same[5:]) and source is None,
+                'after a temporal publication native keeps its own copy and still matches bit for bit')
+
+
 def independence(suite, torch):
     """Cross-session isolation in the sequential path: changing one session never changes another's outputs."""
     from elpis_unified.native import engine
@@ -348,7 +375,7 @@ def main() -> int:
     suite = Suite('q18_si', 'R18', seed=40001)
     group = lambda *parts: (lambda s: [part(s, torch) for part in parts])                    # noqa: E731
     suite.run_groups([('mechanics', group(opt_in, substrate, dispatch_and_identity, sufficiency, independence)),
-                      ('learning', group(selective, resume)), ('runtime', group(runtime))])
+                      ('learning', group(selective, resume)), ('runtime', group(runtime, shared_orientation))])
     return suite.finish()
 
 

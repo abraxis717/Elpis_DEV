@@ -25,8 +25,9 @@ def fresh(publication, applied: int) -> bool:
 class NativeState:
     """One stream's native state: the current byte and history, orientation, bank and resident table."""
 
-    def __init__(self, tower, pages: torch.Tensor, first: int):
+    def __init__(self, tower, pages: torch.Tensor, first: int, source=None):
         self.tower = tower
+        self.source = source                          # R18: the direct session whose ERSA step is reused (exact)
         self.state = tower.new_state(1)
         self.bank = bank.Bank(1, tower.relational.native.config.addressing)
         self.history = [0, 0, 0]                      # bytes t-3..t-1
@@ -51,7 +52,8 @@ class NativeState:
             return self._perceived[1]
         tower, module = self.tower, self.tower.relational.native
         emb = tower.core.backbone.embed.weight
-        h = ops.orient_step(tower, torch.tensor([[self.byte]]), self.state, None)
+        h = ops.orient_step(tower, torch.tensor([[self.byte]]), self.state, None) if self.source is None \
+            else self.source._h.detach().clone()
         back = self.history
         logits = module.memory_ops(emb, h, torch.tensor([[self.byte, back[-1], back[-2]]]))
         write, erase, read = (logits[k] > 0 for k in ('write', 'erase', 'read'))
@@ -90,6 +92,11 @@ class NativeState:
         was revised. One channel per stream. The direct path is not conditioned."""
         if not fresh(publication, self.conditioned):
             return False
+        if self.source is not None:                   # only native is conditioned: the states part here for good
+            shared = self.source._s
+            self.state.cells = [c.detach().clone() for c in shared.cells]
+            self.state.tails = [t.detach().clone() for t in shared.tails]
+            self.state.position, self.source = shared.position, None
         self.tower.condition(self.state, torch.tensor([float(publication.signal)]))
         self.conditioned = publication.sequence
         self.counters['conditioned'] += 1
@@ -144,11 +151,17 @@ def act_batch(tower, states: list, opt: engine.Options) -> list:
 
 
 class NativeSession:
-    def __init__(self, tower, pages: torch.Tensor, first: int, opt: engine.Options = engine.Options()):
+    def __init__(self, tower, pages: torch.Tensor, first: int, opt: engine.Options = engine.Options(), *,
+                 share_orientation: bool = False):
+        """``share_orientation`` reuses the direct path's ERSA step in native perception. Both run the same frozen
+        recurrence over the same bytes, so it is exact while the direct path applies no stimulation (no relational
+        extension); a temporal publication, which conditions native only, ends the sharing."""
         self.tower, self.options = tower, opt
         self.direct = RelationalSession(tower)
         self.direct.admit_initial(pages, torch.tensor([first]))
-        self.native = NativeState(tower, pages, first)
+        if share_orientation and tower.relational.config.extension is not None:
+            raise ValueError('a stimulating direct path keeps its own ERSA state')
+        self.native = NativeState(tower, pages, first, self.direct if share_orientation else None)
 
     def edit_context(self, page: bytes) -> None:
         """Replace the oldest resident page (the direct path's carrier and the native table alike)."""
