@@ -59,6 +59,14 @@
   "q7_training": 3600,
   "q6_experts": 1800
  },
+ "suite_env": {
+  "q17_relational_control": {
+   "set": {
+    "MKL_CBWR": "AVX2"
+   },
+   "rationale": "MKL picks its code path by CPU vendor. On hosted AMD runners the vectorized reader mixture differs from the row-by-row loop by 1.19e-6, past the check's unchanged 1e-6 bound. MKL's AVX2 path gives at most 9.5e-7 on every runner measured (AMD EPYC 7763, 9V74, 9V45; Intel Xeon 6973P, 6975P). Applied to this suite only: it breaks a q8 bit-level batching check."
+  }
+ },
  "suites": {
   "predecessor": {
    "groups": {

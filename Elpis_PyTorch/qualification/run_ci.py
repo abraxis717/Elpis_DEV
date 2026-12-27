@@ -30,6 +30,8 @@ REPO = ROOT.parent
 MANIFEST = HERE / 'ci_manifest.json'
 PACKAGES = ('elpis_unified', 'elpis_torch', 'elpis_tower', 'elpis_ooda', 'ooda_dev')
 PROFILES = ('fast', 'regression', 'extended', 'experimental')
+# The only variables ci_manifest.json's suite_env may set for one suite: which CPU kernels the maths libraries pick.
+KERNEL_VARIABLES = ('ATEN_CPU_CAPABILITY', 'MKL_CBWR')
 EXPERIMENT_CLASSES = {'EXPERIMENTAL_CAPABILITY': 'experimental', 'PERFORMANCE_MEASUREMENT': 'performance'}
 RESOLVE = ('import importlib, json, sys\n'
            'print(json.dumps({n: str(importlib.import_module(n).__path__[0]) for n in sys.argv[1:]}))\n')
@@ -80,6 +82,11 @@ def validate(manifest: dict) -> list:
                 problems.append(f'{where}: an experimental or measurement group may not gate fast or regression')
             if 'regression' not in spec['profiles'] and not spec.get('rationale'):
                 problems.append(f'{where}: a group kept out of regression needs a rationale')
+    for name, spec in manifest.get('suite_env', {}).items():
+        if name not in suites or not spec.get('set') or set(spec['set']) - set(KERNEL_VARIABLES):
+            problems.append(f'suite_env {name}: a classified suite, setting only {KERNEL_VARIABLES}')
+        if not spec.get('rationale'):
+            problems.append(f'suite_env {name}: needs a rationale')
     return problems
 
 
@@ -119,12 +126,21 @@ def checkout_state() -> set | None:
     return None if out is None else set(out.splitlines())
 
 
-def versions() -> dict:
+def cpu_model() -> str | None:
+    try:
+        lines = Path('/proc/cpuinfo').read_text().splitlines()
+    except OSError:
+        return None
+    return next((line.split(':', 1)[1].strip() for line in lines if line.startswith('model name')), None)
+
+
+def versions(env: dict) -> dict:
     code = ('import json, platform, torch, numpy; print(json.dumps({"python": platform.python_version(), '
-            '"torch": torch.__version__, "numpy": numpy.__version__, "cuda": torch.cuda.is_available()}))')
-    proc = subprocess.run([sys.executable, '-B', '-c', code], capture_output=True, text=True, timeout=300)
+            '"torch": torch.__version__, "numpy": numpy.__version__, "cuda": torch.cuda.is_available(), '
+            '"cpu_kernels": torch.backends.cpu.get_cpu_capability()}))')
+    proc = subprocess.run([sys.executable, '-B', '-c', code], capture_output=True, text=True, env=env, timeout=300)
     info = json.loads(proc.stdout) if proc.returncode == 0 else {'error': proc.stderr.strip()[-400:]}
-    info.update(platform=platform.platform(), cpu_count=os.cpu_count())
+    info.update(platform=platform.platform(), cpu_count=os.cpu_count(), cpu_model=cpu_model())
     return info
 
 
@@ -189,6 +205,9 @@ def summarize(report: dict) -> str:
     lines = [f'## Elpis PyTorch CI: {report["profile"]} profile, {"PASS" if report["passed"] else "FAIL"}', '',
              f'Commit `{(report["commit"] or "unknown")[:12]}`; {report["environment"].get("python")} / torch '
              f'{report["environment"].get("torch")}; {report["jobs"]} parallel suites; {report["seconds"]} s.', '',
+             f'CPU {report["environment"].get("cpu_model")}; native maths kernels'
+             + ''.join(f', except {name}: {" ".join(f"{k}={v}" for k, v in s.items())}'
+                       for name, s in report['kernel_settings'].items()) + '.', '',
              f'Checks executed {t["executed"]}, passed {t["passed"]}, failed {t["failed"]}, blocked gates '
              f'{t["blocked_gates"]}, not run by this profile {t["not_selected"]}.', '']
     for kind, title in (('engineering', 'Engineering failures'), ('dependency', 'Missing dependencies'),
@@ -236,6 +255,8 @@ def main(argv=None) -> int:
                OMP_WAIT_POLICY='PASSIVE', GOMP_SPINCOUNT='0', KMP_BLOCKTIME='0')
     env.pop('PYTHONPATH', None)
     env.pop('ELPIS_CHECK_GROUPS', None)
+    for variable in KERNEL_VARIABLES:
+        env.pop(variable, None)
     started = time.time()
     before = checkout_state()
     failures: dict = {}
@@ -253,10 +274,11 @@ def main(argv=None) -> int:
     weights = manifest.get('suite_weight_seconds', {})
     chosen.sort(key=lambda item: -weights.get(item[0], 1))
     timeouts = manifest['suite_timeout_seconds']
+    kernels = {name: spec['set'] for name, spec in manifest.get('suite_env', {}).items()}
     results = []
     if not failures:
         with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-            futures = [pool.submit(run_one, name, entry, groups, evidence, env,
+            futures = [pool.submit(run_one, name, entry, groups, evidence, dict(env, **kernels.get(name, {})),
                                    timeouts.get(name, timeouts['default'])) for name, entry, groups in chosen]
             for future in concurrent.futures.as_completed(futures):
                 r = future.result()
@@ -282,7 +304,8 @@ def main(argv=None) -> int:
         'schema': 'elpis-pytorch-ci-report/1', 'profile': args.profile, 'passed': not failures,
         'commit': (git('rev-parse', 'HEAD') or '').strip() or None,
         'checkout_clean_after': None if after is None else after == before,
-        'environment': versions(), 'module_paths': paths, 'jobs': args.jobs,
+        'environment': versions(env), 'module_paths': paths,
+        'kernel_settings': {name: kernels[name] for name, _, _ in chosen if name in kernels}, 'jobs': args.jobs,
         'manifest_sha256': hashlib.sha256(MANIFEST.read_bytes()).hexdigest(),
         'seconds': round(time.time() - started, 1),
         'totals': {'executed': sum(r['checks_total'] for r in results),
