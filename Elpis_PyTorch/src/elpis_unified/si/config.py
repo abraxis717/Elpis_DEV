@@ -66,8 +66,9 @@ class SIConfig:
 
 
 # capacity arms (R18O): A minimal, B compact, C intermediate, D expanded, E the upstream geometry (diagnostic only)
-CAPACITY = {'A': dict(width=64, blocks=1, heads=4, kv_heads=2),
-            'B': dict(width=128, blocks=2, heads=4, kv_heads=2),
-            'C': dict(width=256, blocks=4, heads=8, kv_heads=2),
-            'D': dict(width=512, blocks=8, heads=8, kv_heads=2),
-            'E': dict(width=512, blocks=20, heads=8, kv_heads=2, ff=1408)}
+# Every block is applied once per control evaluation (recurrence = blocks); otherwise a block would never run.
+CAPACITY = {'A': dict(width=64, blocks=1, recurrence=1, heads=4, kv_heads=2),
+            'B': dict(width=128, blocks=2, recurrence=2, heads=4, kv_heads=2),
+            'C': dict(width=256, blocks=4, recurrence=4, heads=8, kv_heads=2),
+            'D': dict(width=512, blocks=8, recurrence=8, heads=8, kv_heads=2),
+            'E': dict(width=512, blocks=20, recurrence=20, heads=8, kv_heads=2, ff=1408)}

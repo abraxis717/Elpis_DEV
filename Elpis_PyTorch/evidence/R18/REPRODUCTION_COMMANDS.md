@@ -77,7 +77,7 @@ python -B tools/r18_gates.py --cache $F --r13 $R13 --base $BASE --arms $ARMS --q
 ## Structural evidence
 
 ```bash
-for c in ownership eligibility isolation lifetimes; do
+for c in ownership eligibility isolation lifetimes capacity; do
   python -B tools/r18_evidence.py $c --r13 $R13 --base $BASE --out evidence/R18
 done
 ```

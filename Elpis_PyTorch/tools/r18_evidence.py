@@ -1,6 +1,6 @@
 """Structural R18 evidence, measured on the code (no training run needed except for ``attention``).
 
-python -B tools/r18_evidence.py ownership|eligibility|isolation|lifetimes --r13 DIR --base DIR --out DIR
+python -B tools/r18_evidence.py ownership|eligibility|isolation|lifetimes|capacity --r13 DIR --base DIR --out DIR
 python -B tools/r18_evidence.py attention ARM SEED --cache DIR --r13 DIR --base DIR --out DIR
 
 ownership   PARAMETER_OWNERSHIP.json: every native tensor's one owner, per configuration.
@@ -8,6 +8,7 @@ eligibility LEARNING_ELIGIBILITY.json: the permission tables and stage owners.
 isolation   GRADIENT_ISOLATION.json and OPTIMIZER_CONSERVATION.json: per loss, which owners receive gradient under
             ordinary and selective training, and which values and optimizer states move (AdamW, weight decay 0.1).
 lifetimes   STATE_LIFETIMES.json: what persists, what is transaction local, its size and its resets.
+capacity    CAPACITY.json: capacities A to E: construction, parameters by owner, memory, one forward and backward.
 attention   ATTENTION_TOPOLOGY.json: tokens, destinations and the mean attention a trained arm pays each token.
 """
 from __future__ import annotations
@@ -26,7 +27,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent / 'src')]
 import r18_experiments as experiments                                           # noqa: E402
 from elpis_unified.native import engine, train                                  # noqa: E402
 from elpis_unified.si import credit, ownership, training                        # noqa: E402
-from elpis_unified.si.config import SIConfig                                    # noqa: E402
+from elpis_unified.si.config import CAPACITY, SIConfig                          # noqa: E402
 from elpis_unified.si import core as si_core                                    # noqa: E402
 
 CONFIGURATIONS = {'parent': {}, 'combined': None, 'si_dest': None, 'identity': None}
@@ -175,12 +176,57 @@ def attention_report(args) -> None:
         named = lambda v: {s: round(float(x), 4) for s, x in zip(si_core.SOURCES, v)}              # noqa: E731
         out['destination_attention'] = {d: named(v / max(1, counts[d])) for d, v in sorted(read.items())}
         out['si_token_attention'] = named(mix / max(1, mixes))
-    write(args, f'ATTENTION_TOPOLOGY_{args.arm}_{args.seed}.json', out)
+    path = args.out / 'ATTENTION_TOPOLOGY.json'
+    merged = json.loads(path.read_text()) if path.is_file() else {}
+    write(args, path.name, {**merged, f'{args.arm}/{args.seed}': out})
+
+
+def capacity_report(args) -> None:
+    """Capacities A to E on the seed 1 parent. Nothing is trained and nothing is timed."""
+    torch.set_num_threads(1)
+    episodes = [train.episode(f, 40001, 4, 6, 17 + i) for i, f in enumerate(('tchain', 'movedq'))]
+    out = {'seed': 1, 'episodes': 'tchain and movedq, 4 rows each', 'capacities': {},
+           'note': 'timing is not measured here; adapters are perturbed before the backward pass because at zero '
+                   'they pass no gradient to the shared substrate'}
+    for name, geometry in CAPACITY.items():
+        tower, _ = experiments.build({'base': 'parent', 'si': dict(geometry, persist=True)}, 1, args.r13, args.base)
+        si = tower.relational.native.si
+        table = ownership.parameter_table(tower)
+        params = list(si.parameters())
+        for p in tower.parameters():
+            p.requires_grad_(False)
+        for p in params:
+            p.requires_grad_(True)
+        torch.manual_seed(0)
+        with torch.no_grad():
+            for p in si.adapters.parameters():
+                p.add_(0.01 * torch.randn_like(p))
+        losses = engine.Losses()
+        with torch.enable_grad():
+            for ep in episodes:
+                engine.run_episode(tower, ep, engine.Options(teacher=1.0, supervise=True, seed=3), losses)
+            total = sum(losses.mean(k) for k in losses.items)
+            total.backward()
+        reached = [p for p in params if p.grad is not None and bool(p.grad.any())]
+        count = sum(p.numel() for p in params)
+        out['capacities'][name] = {
+            'config': si.cfg.to_dict(), 'si_module_parameters': count, 'shared_si_parameters': table['by_owner']['si'],
+            'native_trainable_parameters': table['native_trainable'], 'total_parameters': table['total'],
+            'si_weight_bytes_float32': 4 * count,
+            'si_state_bytes_per_session': sum(v.numel() * v.element_size()
+                                              for v in si.initial_state(1, torch.float32).values()),
+            'loss': round(float(total.detach()), 6), 'finite_loss': bool(torch.isfinite(total)),
+            'finite_gradients': all(bool(torch.isfinite(p.grad).all()) for p in params if p.grad is not None),
+            'si_parameters_with_gradient': sum(p.numel() for p in reached),
+            'blocks_with_gradient': sum(any(q.grad is not None and bool(q.grad.any()) for q in b.parameters())
+                                        for b in si.blocks), 'blocks': len(si.blocks)}
+        print(name, count, out['capacities'][name]['blocks_with_gradient'], '/', len(si.blocks), flush=True)
+    write(args, 'CAPACITY.json', out)
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', choices=('ownership', 'eligibility', 'isolation', 'lifetimes', 'attention'))
+    parser.add_argument('command', choices=('ownership', 'eligibility', 'isolation', 'lifetimes', 'capacity', 'attention'))
     parser.add_argument('arm', nargs='?')
     parser.add_argument('seed', nargs='?', type=int, default=1)
     parser.add_argument('--cache', type=Path)
@@ -189,7 +235,7 @@ def main(argv=None) -> int:
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args(argv)
     {'ownership': ownership_report, 'eligibility': eligibility_report, 'isolation': isolation_report,
-     'lifetimes': lifetimes_report, 'attention': attention_report}[args.command](args)
+     'lifetimes': lifetimes_report, 'capacity': capacity_report, 'attention': attention_report}[args.command](args)
     return 0
 
 
