@@ -123,6 +123,20 @@ def removal(runs, arm: str, seed: int, targets: list) -> dict:
     return out
 
 
+def removal_verdict(removals: dict, tolerance: float = 0.01) -> dict:
+    """The plan's second half of a claim: removing an adapter must cost something on the targets in every seed, and
+    nothing beyond ``tolerance`` elsewhere. The one-point tolerance is the floors' own; it was applied to this rule at
+    analysis time."""
+    cells = [(seed, label, entry, row) for seed, labels in removals.items() for label, rows in labels.items()
+             for entry, row in rows.items()]
+    hit = {seed for seed, _, _, row in cells if row['target'] and row['low'] > 0}
+    other = [(row['difference'], seed, label, entry) for seed, label, entry, row in cells if not row['target']]
+    worst = max(other) if other else (0.0, None, None, None)
+    return {'targeted_loss_every_seed': bool(cells) and hit == set(removals),
+            'irrelevant_stable': bool(cells) and worst[0] <= tolerance, 'tolerance': tolerance,
+            'worst_irrelevant_loss': {'loss': worst[0], 'seed': worst[1], 'removal': worst[2], 'entry': worst[3]}}
+
+
 def claims(runs, arm: str, plan: dict) -> dict:
     out: dict = {}
     for mechanism, spec in plan['primary_targets'].items():
@@ -151,6 +165,10 @@ def claims(runs, arm: str, plan: dict) -> dict:
             row['gain_every_seed'] = all(v['difference'] > 0 for v in cells)
             row['lower_bound_every_seed'] = all(v['low'] > 0 for v in cells)
         row['removal'] = {str(seed): removal(runs, arm, seed, entries) for seed in SEEDS}
+        row['removal_verdict'] = removal_verdict(row['removal'])
+        row['established'] = bool(row.get('gain_every_seed') and row.get('lower_bound_every_seed')
+                                  and row['removal_verdict']['targeted_loss_every_seed']
+                                  and row['removal_verdict']['irrelevant_stable'])
         out[mechanism] = row
     return out
 
@@ -180,9 +198,9 @@ def main(argv=None) -> int:
                         for n in ('faculty', 'depth', 'composition', 'preservation')}
     failed = sum(r['verdict'] == 'FAIL' for split in out['floors'].values() for rows in split.values() for r in rows)
     print(json.dumps({'arm': args.arm, 'r16': groups(out['r16']), 'r16_parent': groups(out['r16_parent']),
-                      'floor_fails': failed, 'claims': {m: (c.get('strongest_control'), c.get('gain_every_seed'),
-                                                            c.get('lower_bound_every_seed'))
-                                                        for m, c in out['claims'].items()}}))
+                      'floor_fails': failed,
+                      'claims': {m: {'strongest_control': c.get('strongest_control'),
+                                     'established': c.get('established')} for m, c in out['claims'].items()}}))
     return 0
 
 

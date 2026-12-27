@@ -1,0 +1,611 @@
+{
+ "familiar_bytes": [
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88
+ ],
+ "fresh_bytes": [
+  192,
+  193,
+  194,
+  195,
+  196,
+  197,
+  198,
+  199,
+  241,
+  242,
+  243,
+  244,
+  245,
+  246,
+  247,
+  248,
+  249,
+  250,
+  251,
+  252,
+  253,
+  254,
+  255
+ ],
+ "rows_per_case": 256,
+ "training_families": [
+  "accum",
+  "assoc",
+  "chain",
+  "chase",
+  "conflict",
+  "counted",
+  "delayed",
+  "equal",
+  "erase",
+  "geometric",
+  "held",
+  "inverse",
+  "join",
+  "larger",
+  "local",
+  "lookup",
+  "movedq",
+  "multi",
+  "negq",
+  "overwrite",
+  "pair",
+  "redirect",
+  "register",
+  "register_lookup",
+  "relation",
+  "retain",
+  "select",
+  "shared",
+  "sum",
+  "tchain",
+  "temporal",
+  "three",
+  "unresolved",
+  "walk"
+ ],
+ "span": {
+  "40001": {
+   "embedding_width": 128,
+   "key_bytes_seen": 61,
+   "span_rank": 60,
+   "fresh_bytes_seen": [],
+   "fresh_outside_fraction": {
+    "mean": 0.553,
+    "min": 0.4155,
+    "max": 0.6452
+   }
+  },
+  "7": {
+   "embedding_width": 128,
+   "key_bytes_seen": 61,
+   "span_rank": 60,
+   "fresh_bytes_seen": [],
+   "fresh_outside_fraction": {
+    "mean": 0.5403,
+    "min": 0.4339,
+    "max": 0.6495
+   }
+  },
+  "123": {
+   "embedding_width": 128,
+   "key_bytes_seen": 61,
+   "span_rank": 60,
+   "fresh_bytes_seen": [],
+   "fresh_outside_fraction": {
+    "mean": 0.5212,
+    "min": 0.4257,
+    "max": 0.5974
+   }
+  }
+ },
+ "oracle": {
+  "parent": {
+   "40001": {
+    "tchain_d5": {
+     "familiar": {
+      "autonomous": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.043,
+       "joint": 0.0352,
+       "operand_selection": 0.1227
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 0.875,
+       "joint": 0.875,
+       "operand_selection": 1.0
+      }
+     }
+    },
+    "tchain_d10": {
+     "familiar": {
+      "autonomous": {
+       "correct": 0.7383,
+       "joint": 0.7383,
+       "operand_selection": 0.9359
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.0039,
+       "joint": 0.0,
+       "operand_selection": 0.0437
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 0.8359,
+       "joint": 0.8359,
+       "operand_selection": 1.0
+      }
+     }
+    },
+    "equal": {
+     "familiar": {
+      "autonomous": {
+       "correct": 0.9961,
+       "joint": 0.9922,
+       "operand_selection": 0.9961
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.2539,
+       "joint": 0.2227,
+       "operand_selection": 0.2461
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 0.7617,
+       "joint": 0.7617,
+       "operand_selection": 1.0
+      }
+     }
+    }
+   },
+   "7": {
+    "tchain_d5": {
+     "familiar": {
+      "autonomous": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.2109,
+       "joint": 0.0859,
+       "operand_selection": 0.1844
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     }
+    },
+    "tchain_d10": {
+     "familiar": {
+      "autonomous": {
+       "correct": 0.8242,
+       "joint": 0.8242,
+       "operand_selection": 0.9625
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.1211,
+       "joint": 0.0234,
+       "operand_selection": 0.1309
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     }
+    },
+    "equal": {
+     "familiar": {
+      "autonomous": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.1211,
+       "joint": 0.0742,
+       "operand_selection": 0.1367
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 0.875,
+       "joint": 0.875,
+       "operand_selection": 1.0
+      }
+     }
+    }
+   },
+   "123": {
+    "tchain_d5": {
+     "familiar": {
+      "autonomous": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.6094,
+       "joint": 0.582,
+       "operand_selection": 0.6773
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     }
+    },
+    "tchain_d10": {
+     "familiar": {
+      "autonomous": {
+       "correct": 0.9961,
+       "joint": 0.9961,
+       "operand_selection": 0.9996
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.5469,
+       "joint": 0.5078,
+       "operand_selection": 0.6344
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     }
+    },
+    "equal": {
+     "familiar": {
+      "autonomous": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.2344,
+       "joint": 0.1875,
+       "operand_selection": 0.2031
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 0.8398,
+       "joint": 0.8398,
+       "operand_selection": 1.0
+      }
+     }
+    }
+   }
+  },
+  "factored_nocounter": {
+   "40001": {
+    "tchain_d5": {
+     "familiar": {
+      "autonomous": {
+       "correct": 0.9766,
+       "joint": 0.9766,
+       "operand_selection": 0.9891
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.0391,
+       "joint": 0.0273,
+       "operand_selection": 0.1695
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     }
+    },
+    "tchain_d10": {
+     "familiar": {
+      "autonomous": {
+       "correct": 0.9219,
+       "joint": 0.9219,
+       "operand_selection": 0.9621
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.0117,
+       "joint": 0.0039,
+       "operand_selection": 0.0703
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     }
+    },
+    "equal": {
+     "familiar": {
+      "autonomous": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.1992,
+       "joint": 0.0898,
+       "operand_selection": 0.2031
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 0.9492,
+       "joint": 0.9492,
+       "operand_selection": 1.0
+      }
+     }
+    }
+   },
+   "7": {
+    "tchain_d5": {
+     "familiar": {
+      "autonomous": {
+       "correct": 0.9414,
+       "joint": 0.9414,
+       "operand_selection": 0.9758
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.0977,
+       "joint": 0.0859,
+       "operand_selection": 0.1664
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     }
+    },
+    "tchain_d10": {
+     "familiar": {
+      "autonomous": {
+       "correct": 0.8867,
+       "joint": 0.8867,
+       "operand_selection": 0.943
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.0156,
+       "joint": 0.0117,
+       "operand_selection": 0.1102
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     }
+    },
+    "equal": {
+     "familiar": {
+      "autonomous": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.2695,
+       "joint": 0.1445,
+       "operand_selection": 0.2031
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 0.9492,
+       "joint": 0.9492,
+       "operand_selection": 1.0
+      }
+     }
+    }
+   },
+   "123": {
+    "tchain_d5": {
+     "familiar": {
+      "autonomous": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.3125,
+       "joint": 0.2227,
+       "operand_selection": 0.2805
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     }
+    },
+    "tchain_d10": {
+     "familiar": {
+      "autonomous": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.2852,
+       "joint": 0.2031,
+       "operand_selection": 0.2648
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     }
+    },
+    "equal": {
+     "familiar": {
+      "autonomous": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 1.0,
+       "joint": 1.0,
+       "operand_selection": 1.0
+      }
+     },
+     "fresh": {
+      "autonomous": {
+       "correct": 0.1836,
+       "joint": 0.1289,
+       "operand_selection": 0.1504
+      },
+      "supplied_engage_memory_ops_keys": {
+       "correct": 0.9922,
+       "joint": 0.9922,
+       "operand_selection": 1.0
+      }
+     }
+    }
+   }
+  }
+ }
+}
