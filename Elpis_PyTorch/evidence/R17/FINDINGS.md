@@ -171,9 +171,10 @@ judged separately.
 
 All arms keep one frozen tower and add at most 63,424 trainable parameters (`attn_block`). No arm adds persistent
 per-drone state. Per-tensor shapes, bytes, MACs per activation, loss route and removal experiment:
-`OWNERSHIP_parent.json`, `OWNERSHIP_factored_nocounter.json`; frozen tensor hashes are unchanged before and after.
-Screen arms share data order, exposures and initialisation; replay and preservation arms use extra forward passes,
-so their training compute is not matched.
+`OWNERSHIP_parent.json`, `OWNERSHIP_factored_nocounter.json`, `OWNERSHIP_reader_composer.json`; frozen tensor hashes
+are unchanged before and after. Matched and unmatched budgets per comparison: `MATCHED_BUDGETS.md`.
+Screen arms share data order, exposures and initialisation. Replay changes only the family mix; preservation arms
+spend extra forward passes, so their training compute is not matched.
 
 ## 8. Not run
 

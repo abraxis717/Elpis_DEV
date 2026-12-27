@@ -52,6 +52,10 @@ for a in parent factored_nocounter nocounter combo_z_stop zproj reader_composer 
   python -B tools/r17_gates.py $a --cache $C --r13 $R13 --q16 QUAL/R16/q16_native.json --out evidence/R17/gates/gates_$a.json
 done
 python -B tools/r17_unseen.py --cache $C --r13 $R13 --out evidence/R17/UNSEEN_IDENTITY.json
+python -B tools/r17_ownership.py reader_composer 40001 --cache $C --r13 $R13 \
+  --out evidence/R17/OWNERSHIP_reader_composer.json
+python -B tools/r17_matched.py --r13 $R13 --out evidence/R17/MATCHED_BUDGETS.json \
+  --markdown evidence/R17/MATCHED_BUDGETS.md
 python -B tools/r17_ownership.py parent 1 --cache $C --r13 $R13 --out evidence/R17/OWNERSHIP_parent.json
 python -B tools/r17_ownership.py factored_nocounter 40001 --cache $C --r13 $R13 \
   --out evidence/R17/OWNERSHIP_factored_nocounter.json
