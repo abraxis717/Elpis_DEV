@@ -65,8 +65,10 @@ preservation through a faculty that passed at an earlier stage and was lost late
 - Depth 16 holds on every seed (.88/.84/.98) and the depth group passes on every seed. Gain over the parent on depth
   12 and 16 jointly: +.71/+.52/+.55, paired lower bounds .67/.47/.50.
 - The claim is still not established. The plan requires a targeted loss on adapter removal with irrelevant cells
-  stable. Removing either new head also destroys unrelated cells (`owned` falls by 1.00 on seed 7), so the head is
-  load-bearing for operation choice in general and the removal cannot isolate stopping.
+  stable, and neither removal is targeted (`owned` falls by 1.00 on seed 7). By construction: without the
+  sufficiency head, `finish` is scored by a shared logit that factored training never trained; without the count
+  view, every decision's input changes. The rule suits additive adapters; it is reported as not met, not
+  reinterpreted.
 - It costs composition: held-out register chains fall to 0.00 on seeds 40001 and 7 (parent .26/.69), .59 on 123
   (parent .72), and seed 7 loses .09 on autonomous depth 8.
 
@@ -92,8 +94,9 @@ alone keeps all but the missing-link probe. Preserving features instead collapse
 the screen macro: preservation -.042, replay -.055, both -.003, joint training +.009. So the loss of competence has a
 working remedy, and it does not by itself lift any failing cell.
 
-**NorMuon** (screen; linear weight matrices only, AdamW for the rest, upstream schedule not reproduced). Macro -.042
-with protected cells falling (`r14_delayed` -.22). Not adopted.
+**NorMuon** (screens, with and without cautious weight decay; linear weight matrices only, AdamW for the rest,
+upstream schedule not reproduced). Macro -.042 and -.039 with protected cells falling (`r14_delayed` -.22 without,
+`tchain_d8` -.14 with). Not adopted.
 
 ## 4. Interventions (`INTERVENTIONS.md`, mean over seeds)
 

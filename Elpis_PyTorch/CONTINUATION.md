@@ -190,6 +190,29 @@ Next boundary, in order:
 5. **Sparse experts.** Cross-family gradient agreement is near zero on most interfaces; untested.
 6. **Scale.** The 1M, 11M and 49M arms were under-trained; nothing is known about 0.2B and above.
 
+## Component routing and evidence selection (R17)
+
+Start with `evidence/R17/FINDINGS.md`, then `AUDIT_FINDINGS.md` and `PROTOCOL.md` with its five amendments.
+Requalify with `qualification/run_all.py` (`q17_relational_control`); reproduce with
+`evidence/R17/REPRODUCTION_COMMANDS.md`. Every R17 option is opt-in (`R17Config`) and off is bit-identical to R16.
+No candidate qualifies; R13 stays selected.
+
+Next boundary, in order:
+
+1. **Operand selection.** The composer matches keys through learned projections of a frozen random byte table and
+   has no equality operation. It fails the faculty gate everywhere and collapses on identity bytes unseen in
+   training; randomising names did not help. Test an explicit candidate-to-request byte-equality feature under its
+   own dated protocol.
+2. **Second key segment** on `lives`, `owned` and `owner`: supplying it restores them.
+3. **Stopping.** The factored head holds depth 16 on all seeds but costs held-out register chains, and the removal
+   test cannot isolate it. Make sufficiency a zero-initialised correction to the joint `finish` logit, so removing
+   it returns a trained head.
+4. **Retention.** Preserving earlier decisions keeps probes that had passed (screen, one seed). Combine it with the
+   R16 corrective plan on all seeds before relying on it.
+5. **Revision** still has no independent value.
+6. The event reader, the `z` edge into the composer, the specialist pair and NorMuon showed no effect at the
+   budgets tried. Do not revisit them without a diagnostic showing what information is missing.
+
 ## Boundaries to keep
 
 - New behavior goes in `src/elpis_unified/`; conserved trees stay byte-identical.

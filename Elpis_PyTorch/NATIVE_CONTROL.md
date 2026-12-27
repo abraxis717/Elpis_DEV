@@ -74,7 +74,9 @@ failures and limits are in `evidence/R16/FINDINGS.md`; open items in `evidence/R
 option off the tower is bit-identical to R16. They cover the composer's access to the hypothesis (`composer_z`) and to
 the whole operand segment (`segment`), factored stopping (`stop`), an explicit recall-valid input, a value anchor,
 a specialist pair, and a bounded event reader of at most eight width-64 rows read by the composer and decide
-(`reader`, `mix`, gates, layouts, RMS placement). Results and disposition: `evidence/R17/`.
+(`reader`, `mix`, gates, layouts, RMS placement). No option qualified: factored stopping holds depth 16 on all
+seeds but fails other R16 gate groups, and every other option shows no established gain. Results and disposition:
+`evidence/R17/FINDINGS.md`.
 
 `packed.PackedNativeSwarm` is a contiguous executor of the same contract as `session.NativeSwarm` (bit-exact in its
 default exact mode). Either runtime accepts an optional temporal publication (`condition`), applied once, forwards in
