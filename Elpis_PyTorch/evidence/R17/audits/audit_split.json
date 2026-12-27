@@ -1,0 +1,2248 @@
+{
+ "40001": {
+  "checkpoint_sha_prefix": "c_all2-40001.pt",
+  "works": {
+   "n": 256,
+   "correct": 0.1328,
+   "first_failure": {
+    "key_segment_1": 222,
+    "none": 34
+   },
+   "confusability": {
+    "segment_decisions": 1572,
+    "confusable_two_bytes": 142,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.3227,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1328
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1328
+    },
+    "key0": {
+     "fixed_of_failed": 0.018,
+     "correct": 0.1484
+    },
+    "key1": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "ops": {
+     "fixed_of_failed": 0.2162,
+     "correct": 0.3203
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1328
+    },
+    "output": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1328
+    },
+    "ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "keys": [
+     "41414141414141414141414141414141",
+     "4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f",
+     "51515151515151515151515151515151"
+    ]
+   },
+   "failure_trace": {
+    "why": "key_segment_1",
+    "ops": [
+     "query",
+     "query",
+     "unresolved"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query"
+    ],
+    "keys": [
+     "4646464646464646a8a8a8a8a8a8a8a8",
+     "4646464646464646a8a8a8a8a8a8a8a8"
+    ]
+   }
+  },
+  "lives": {
+   "n": 256,
+   "correct": 0.25,
+   "first_failure": {
+    "key_segment_1": 192,
+    "none": 64
+   },
+   "confusability": {
+    "segment_decisions": 1254,
+    "confusable_two_bytes": 80,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.2763,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.25
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.25
+    },
+    "key0": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.2266
+    },
+    "key1": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "ops": {
+     "fixed_of_failed": 0.0781,
+     "correct": 0.3047
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.2383
+    },
+    "output": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.25
+    },
+    "ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "finish"
+    ],
+    "keys": [
+     "46464646464646464646464646464646",
+     "4f4f4f4f4f4f4f4fc8c8c8c8c8c8c8c8"
+    ]
+   },
+   "failure_trace": {
+    "why": "key_segment_1",
+    "ops": [
+     "query",
+     "unresolved"
+    ],
+    "gold": [
+     "query",
+     "query"
+    ],
+    "keys": [
+     "4646464646464646a8a8a8a8a8a8a8a8"
+    ]
+   }
+  },
+  "owned": {
+   "n": 256,
+   "correct": 0.3516,
+   "first_failure": {
+    "key_segment_1": 166,
+    "none": 90
+   },
+   "confusability": {
+    "segment_decisions": 607,
+    "confusable_two_bytes": 0,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.2732,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.3516
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.3516
+    },
+    "key0": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.3516
+    },
+    "key1": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "ops": {
+     "fixed_of_failed": 0.006,
+     "correct": 0.3555
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.3516
+    },
+    "output": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.3516
+    },
+    "ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "finish"
+    ],
+    "keys": [
+     "4e4e4e4e4e4e4e4ea8a8a8a8a8a8a8a8",
+     "4e4e4e4e4e4e4e4ec9c9c9c9c9c9c9c9"
+    ]
+   },
+   "failure_trace": {
+    "why": "key_segment_1",
+    "ops": [
+     "query",
+     "query",
+     "unresolved"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query"
+    ],
+    "keys": [
+     "4d4d4d4d4d4d4d4da8a8a8a8a8a8a8a8",
+     "4d4d4d4d4d4d4d4da8a8a8a8a8a8a8a8"
+    ]
+   }
+  },
+  "owner": {
+   "n": 256,
+   "correct": 0.0703,
+   "first_failure": {
+    "extra_query_instead_of_finish": 147,
+    "key_segment_1": 91,
+    "none": 18
+   },
+   "confusability": {
+    "segment_decisions": 926,
+    "confusable_two_bytes": 0,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.2108,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0703
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0703
+    },
+    "key0": {
+     "fixed_of_failed": 0.3319,
+     "correct": 0.3789
+    },
+    "key1": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0312
+    },
+    "keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0312
+    },
+    "ops": {
+     "fixed_of_failed": 0.9034,
+     "correct": 0.9102
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0703
+    },
+    "output": {
+     "fixed_of_failed": 0.042,
+     "correct": 0.1094
+    },
+    "ops+keys": {
+     "fixed_of_failed": 0.895,
+     "correct": 0.8984
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0312
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 0.895,
+     "correct": 0.8984
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 0.895,
+     "correct": 0.8984
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query"
+    ],
+    "keys": [
+     "4646464646464646a8a8a8a8a8a8a8a8",
+     "4646464646464646a8a8a8a8a8a8a8a8"
+    ]
+   },
+   "failure_trace": {
+    "why": "key_segment_1",
+    "ops": [
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query"
+    ],
+    "keys": [
+     "4545454545454545a8a8a8a8a8a8a8a8",
+     "4b4b4b4b4b4b4b4ba8a8a8a8a8a8a8a8"
+    ]
+   }
+  },
+  "register_chase": {
+   "n": 256,
+   "correct": 0.0781,
+   "first_failure": {
+    "key_segment_1": 129,
+    "engagement": 89,
+    "none": 20,
+    "key_segment_0+1": 18
+   },
+   "confusability": {
+    "segment_decisions": 916,
+    "confusable_two_bytes": 582,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.5096,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0781
+    },
+    "memory": {
+     "fixed_of_failed": 0.0381,
+     "correct": 0.1133
+    },
+    "key0": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0781
+    },
+    "key1": {
+     "fixed_of_failed": 0.5466,
+     "correct": 0.582
+    },
+    "keys": {
+     "fixed_of_failed": 0.6229,
+     "correct": 0.6523
+    },
+    "ops": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0781
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0781
+    },
+    "output": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0781
+    },
+    "ops+keys": {
+     "fixed_of_failed": 0.6229,
+     "correct": 0.6523
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "finish"
+    ],
+    "keys": [
+     "49494949494949494949494949494949",
+     "53535353535353535353535353535353"
+    ]
+   },
+   "failure_trace": {
+    "why": "key_segment_1",
+    "ops": [
+     "query",
+     "query",
+     "unresolved"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "unresolved"
+    ],
+    "keys": [
+     "4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d",
+     "54545454545454544d4d4d4d4d4d4d4d"
+    ]
+   }
+  },
+  "tchain_d16": {
+   "n": 256,
+   "correct": 0.0312,
+   "first_failure": {
+    "unresolved_instead_of_query": 248,
+    "none": 8
+   },
+   "confusability": {
+    "segment_decisions": 2899,
+    "confusable_two_bytes": 0,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.4502,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0312
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0312
+    },
+    "key0": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0312
+    },
+    "key1": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0312
+    },
+    "keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0312
+    },
+    "ops": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0312
+    },
+    "output": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0312
+    },
+    "ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0312
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "keys": [
+     "5454545454545454a8a8a8a8a8a8a8a8",
+     "5252525252525252a8a8a8a8a8a8a8a8",
+     "4f4f4f4f4f4f4f4fa8a8a8a8a8a8a8a8",
+     "4444444444444444a8a8a8a8a8a8a8a8"
+    ]
+   },
+   "failure_trace": {
+    "why": "unresolved_instead_of_query",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "keys": [
+     "4141414141414141a8a8a8a8a8a8a8a8",
+     "4646464646464646a8a8a8a8a8a8a8a8",
+     "5151515151515151a8a8a8a8a8a8a8a8",
+     "4343434343434343a8a8a8a8a8a8a8a8"
+    ]
+   }
+  },
+  "counted_c6": {
+   "n": 256,
+   "correct": 0.9531,
+   "first_failure": {
+    "none": 244,
+    "finish_instead_of_query": 12
+   },
+   "confusability": {
+    "segment_decisions": 1536,
+    "confusable_two_bytes": 0,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.2352,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9531
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9531
+    },
+    "key0": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9531
+    },
+    "key1": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9531
+    },
+    "keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9531
+    },
+    "ops": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9531
+    },
+    "output": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9531
+    },
+    "ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9531
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "keys": [
+     "4141414141414141a8a8a8a8a8a8a8a8",
+     "4d4d4d4d4d4d4d4da8a8a8a8a8a8a8a8",
+     "5353535353535353a8a8a8a8a8a8a8a8",
+     "4a4a4a4a4a4a4a4aa8a8a8a8a8a8a8a8"
+    ]
+   },
+   "failure_trace": {
+    "why": "finish_instead_of_query",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "keys": [
+     "4f4f4f4f4f4f4f4fa8a8a8a8a8a8a8a8",
+     "5353535353535353a8a8a8a8a8a8a8a8",
+     "4949494949494949a8a8a8a8a8a8a8a8",
+     "4646464646464646a8a8a8a8a8a8a8a8"
+    ]
+   }
+  }
+ },
+ "7": {
+  "checkpoint_sha_prefix": "c_all2-7.pt",
+  "works": {
+   "n": 256,
+   "correct": 0.9414,
+   "first_failure": {
+    "none": 241,
+    "engagement": 12,
+    "key_segment_1": 3
+   },
+   "confusability": {
+    "segment_decisions": 1514,
+    "confusable_two_bytes": 960,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.3705,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.8,
+     "correct": 0.9883
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9414
+    },
+    "key0": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9375
+    },
+    "key1": {
+     "fixed_of_failed": 0.2,
+     "correct": 0.9531
+    },
+    "keys": {
+     "fixed_of_failed": 0.2,
+     "correct": 0.9531
+    },
+    "ops": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9414
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9414
+    },
+    "output": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9414
+    },
+    "ops+keys": {
+     "fixed_of_failed": 0.2,
+     "correct": 0.9531
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "keys": [
+     "41414141414141414141414141414141",
+     "49494949494949494949494949494949",
+     "54545454545454545454545454545454"
+    ]
+   },
+   "failure_trace": {
+    "why": "key_segment_1",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "keys": [
+     "4848484848484848a8a8a8a8a8a8a8a8",
+     "4848484848484848a8a8a8a8a8a8a8a8",
+     "4848484848484848a8a8a8a8a8a8a8a8",
+     "4848484848484848a8a8a8a8a8a8a8a8"
+    ]
+   }
+  },
+  "lives": {
+   "n": 256,
+   "correct": 0.0117,
+   "first_failure": {
+    "key_segment_1": 253,
+    "none": 3
+   },
+   "confusability": {
+    "segment_decisions": 1406,
+    "confusable_two_bytes": 124,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.3519,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0117
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0117
+    },
+    "key0": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0117
+    },
+    "key1": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "ops": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0078
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0117
+    },
+    "output": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0117
+    },
+    "ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "finish"
+    ],
+    "keys": [
+     "41414141414141414141414141414141",
+     "4e4e4e4e4e4e4e4ec8c8c8c8c8c8c8c8"
+    ]
+   },
+   "failure_trace": {
+    "why": "key_segment_1",
+    "ops": [
+     "query",
+     "unresolved"
+    ],
+    "gold": [
+     "query",
+     "query"
+    ],
+    "keys": [
+     "4141414141414141a8a8a8a8a8a8a8a8"
+    ]
+   }
+  },
+  "owned": {
+   "n": 256,
+   "correct": 0.0,
+   "first_failure": {
+    "extra_query_instead_of_finish": 256
+   },
+   "confusability": {
+    "segment_decisions": 256,
+    "confusable_two_bytes": 0,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.6475,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "key0": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "key1": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "ops": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "output": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "failure_trace": {
+    "why": "extra_query_instead_of_finish",
+    "ops": [
+     "query",
+     "query",
+     "unresolved"
+    ],
+    "gold": [
+     "query",
+     "finish",
+     "finish"
+    ],
+    "keys": [
+     "4949494949494949c9c9c9c9c9c9c9c9",
+     "4141414141414141a9a9a9a9a9a9a9a9"
+    ]
+   }
+  },
+  "owner": {
+   "n": 256,
+   "correct": 0.0,
+   "first_failure": {
+    "key_segment_1": 256
+   },
+   "confusability": {
+    "segment_decisions": 1024,
+    "confusable_two_bytes": 0,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.5349,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "key0": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "key1": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "ops": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "output": {
+     "fixed_of_failed": 0.0352,
+     "correct": 0.0352
+    },
+    "ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "failure_trace": {
+    "why": "key_segment_1",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "finish",
+     "finish"
+    ],
+    "keys": [
+     "4141414141414141c9c9c9c9c9c9c9c9",
+     "41414141414141414141414141414141",
+     "4949494949494949c8c8c8c8c8c8c8c8"
+    ]
+   }
+  },
+  "register_chase": {
+   "n": 256,
+   "correct": 0.7188,
+   "first_failure": {
+    "none": 184,
+    "engagement": 52,
+    "operand_not_visible": 20
+   },
+   "confusability": {
+    "segment_decisions": 950,
+    "confusable_two_bytes": 582,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.1517,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.7188
+    },
+    "memory": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "key0": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.7188
+    },
+    "key1": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.7188
+    },
+    "keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.7188
+    },
+    "ops": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.7148
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.7188
+    },
+    "output": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.7188
+    },
+    "ops+keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.7188
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "keys": [
+     "49494949494949494949494949494949",
+     "50505050505050505050505050505050",
+     "43434343434343434343434343434343"
+    ]
+   },
+   "failure_trace": {
+    "why": "operand_not_visible",
+    "ops": [
+     "query",
+     "unresolved"
+    ],
+    "gold": [
+     "unresolved",
+     "unresolved"
+    ],
+    "keys": [
+     "a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8"
+    ]
+   }
+  },
+  "tchain_d16": {
+   "n": 256,
+   "correct": 0.1875,
+   "first_failure": {
+    "unresolved_instead_of_query": 208,
+    "none": 48
+   },
+   "confusability": {
+    "segment_decisions": 3915,
+    "confusable_two_bytes": 0,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.4656,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1875
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1875
+    },
+    "key0": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1875
+    },
+    "key1": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1875
+    },
+    "keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1875
+    },
+    "ops": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1875
+    },
+    "output": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1875
+    },
+    "ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1875
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "keys": [
+     "4545454545454545a8a8a8a8a8a8a8a8",
+     "4444444444444444a8a8a8a8a8a8a8a8",
+     "5050505050505050a8a8a8a8a8a8a8a8",
+     "5858585858585858a8a8a8a8a8a8a8a8"
+    ]
+   },
+   "failure_trace": {
+    "why": "unresolved_instead_of_query",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "keys": [
+     "5151515151515151a8a8a8a8a8a8a8a8",
+     "5656565656565656a8a8a8a8a8a8a8a8",
+     "4e4e4e4e4e4e4e4ea8a8a8a8a8a8a8a8",
+     "4747474747474747a8a8a8a8a8a8a8a8"
+    ]
+   }
+  },
+  "counted_c6": {
+   "n": 256,
+   "correct": 0.9141,
+   "first_failure": {
+    "none": 234,
+    "finish_instead_of_query": 19,
+    "emission": 3
+   },
+   "confusability": {
+    "segment_decisions": 1536,
+    "confusable_two_bytes": 0,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.3625,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9141
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9141
+    },
+    "key0": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9141
+    },
+    "key1": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9141
+    },
+    "keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9141
+    },
+    "ops": {
+     "fixed_of_failed": 0.8636,
+     "correct": 0.9883
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9141
+    },
+    "output": {
+     "fixed_of_failed": 0.1364,
+     "correct": 0.9258
+    },
+    "ops+keys": {
+     "fixed_of_failed": 0.8636,
+     "correct": 0.9883
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.9141
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 0.8636,
+     "correct": 0.9883
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 0.8636,
+     "correct": 0.9883
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "keys": [
+     "4949494949494949a8a8a8a8a8a8a8a8",
+     "4a4a4a4a4a4a4a4aa8a8a8a8a8a8a8a8",
+     "4141414141414141a8a8a8a8a8a8a8a8",
+     "4e4e4e4e4e4e4e4ea8a8a8a8a8a8a8a8"
+    ]
+   },
+   "failure_trace": {
+    "why": "finish_instead_of_query",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "keys": [
+     "5858585858585858a8a8a8a8a8a8a8a8",
+     "4444444444444444a8a8a8a8a8a8a8a8",
+     "5353535353535353a8a8a8a8a8a8a8a8",
+     "5656565656565656a8a8a8a8a8a8a8a8"
+    ]
+   }
+  }
+ },
+ "123": {
+  "checkpoint_sha_prefix": "c_all2-123.pt",
+  "works": {
+   "n": 256,
+   "correct": 0.0,
+   "first_failure": {
+    "engagement": 256
+   },
+   "confusability": {
+    "segment_decisions": 0,
+    "confusable_two_bytes": 0,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.0,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "key0": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "key1": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "ops": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "output": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "ops+keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   }
+  },
+  "lives": {
+   "n": 256,
+   "correct": 0.0547,
+   "first_failure": {
+    "key_segment_1": 242,
+    "none": 14
+   },
+   "confusability": {
+    "segment_decisions": 1425,
+    "confusable_two_bytes": 69,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.3744,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0547
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0547
+    },
+    "key0": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0547
+    },
+    "key1": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "ops": {
+     "fixed_of_failed": 0.0248,
+     "correct": 0.0742
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0547
+    },
+    "output": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0547
+    },
+    "ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "keys": [
+     "4848484848484848a8a8a8a8a8a8a8a8",
+     "48484848484848484848484848484848",
+     "4f4f4f4f4f4f4f4fc8c8c8c8c8c8c8c8"
+    ]
+   },
+   "failure_trace": {
+    "why": "key_segment_1",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "unresolved"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "unresolved",
+     "unresolved"
+    ],
+    "keys": [
+     "4747474747474747a8a8a8a8a8a8a8a8",
+     "47474747474747474747474747474747",
+     "50505050505050505050505050505050",
+     "5151515151515151a9a9a9a9a9a9a9a9"
+    ]
+   }
+  },
+  "owned": {
+   "n": 256,
+   "correct": 0.2344,
+   "first_failure": {
+    "key_segment_1": 196,
+    "none": 60
+   },
+   "confusability": {
+    "segment_decisions": 727,
+    "confusable_two_bytes": 0,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.2298,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.2344
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.2344
+    },
+    "key0": {
+     "fixed_of_failed": 0.0357,
+     "correct": 0.2617
+    },
+    "key1": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "ops": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.2344
+    },
+    "status": {
+     "fixed_of_failed": 0.0051,
+     "correct": 0.2305
+    },
+    "output": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.2344
+    },
+    "ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "finish"
+    ],
+    "keys": [
+     "5050505050505050a8a8a8a8a8a8a8a8",
+     "5050505050505050c9c9c9c9c9c9c9c9"
+    ]
+   },
+   "failure_trace": {
+    "why": "key_segment_1",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "keys": [
+     "4f4f4f4f4f4f4f4fa8a8a8a8a8a8a8a8",
+     "4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f4f",
+     "52525252525252525252525252525252"
+    ]
+   }
+  },
+  "owner": {
+   "n": 256,
+   "correct": 0.0117,
+   "first_failure": {
+    "key_segment_1": 246,
+    "extra_query_instead_of_finish": 7,
+    "none": 3
+   },
+   "confusability": {
+    "segment_decisions": 1624,
+    "confusable_two_bytes": 0,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.1027,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0117
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0117
+    },
+    "key0": {
+     "fixed_of_failed": 0.1107,
+     "correct": 0.1211
+    },
+    "key1": {
+     "fixed_of_failed": 0.004,
+     "correct": 0.0117
+    },
+    "keys": {
+     "fixed_of_failed": 0.004,
+     "correct": 0.0117
+    },
+    "ops": {
+     "fixed_of_failed": 0.4348,
+     "correct": 0.4414
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0117
+    },
+    "output": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.0117
+    },
+    "ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 0.004,
+     "correct": 0.0117
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "keys": [
+     "4646464646464646a8a8a8a8a8a8a8a8",
+     "4e4e4e4e4e4e4e4ea8a8a8a8a8a8a8a8",
+     "5252525252525252a8a8a8a8a8a8a8a8",
+     "46464646464646464646464646464646"
+    ]
+   },
+   "failure_trace": {
+    "why": "key_segment_1",
+    "ops": [
+     "query",
+     "query",
+     "unresolved"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query"
+    ],
+    "keys": [
+     "4747474747474747a8a8a8a8a8a8a8a8",
+     "5050505050505050a8a8a8a8a8a8a8a8"
+    ]
+   }
+  },
+  "register_chase": {
+   "n": 256,
+   "correct": 0.6562,
+   "first_failure": {
+    "none": 168,
+    "operand_not_visible": 61,
+    "key_segment_1": 22,
+    "engagement": 5
+   },
+   "confusability": {
+    "segment_decisions": 932,
+    "confusable_two_bytes": 558,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.5243,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.6562
+    },
+    "memory": {
+     "fixed_of_failed": 0.6477,
+     "correct": 0.8789
+    },
+    "key0": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.6562
+    },
+    "key1": {
+     "fixed_of_failed": 0.25,
+     "correct": 0.7422
+    },
+    "keys": {
+     "fixed_of_failed": 0.25,
+     "correct": 0.7422
+    },
+    "ops": {
+     "fixed_of_failed": 0.0909,
+     "correct": 0.6758
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.6562
+    },
+    "output": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.6562
+    },
+    "ops+keys": {
+     "fixed_of_failed": 0.25,
+     "correct": 0.7305
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "finish"
+    ],
+    "keys": [
+     "4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e",
+     "4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a"
+    ]
+   },
+   "failure_trace": {
+    "why": "operand_not_visible",
+    "ops": [
+     "query",
+     "unresolved"
+    ],
+    "gold": [
+     "unresolved",
+     "unresolved"
+    ],
+    "keys": [
+     "21212121212121212121212121212121"
+    ]
+   }
+  },
+  "tchain_d16": {
+   "n": 256,
+   "correct": 0.6406,
+   "first_failure": {
+    "none": 164,
+    "unresolved_instead_of_query": 92
+   },
+   "confusability": {
+    "segment_decisions": 4048,
+    "confusable_two_bytes": 0,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.4676,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.6406
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.6406
+    },
+    "key0": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.6406
+    },
+    "key1": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.6406
+    },
+    "keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.6406
+    },
+    "ops": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.6406
+    },
+    "output": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.6406
+    },
+    "ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.6406
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "keys": [
+     "5151515151515151a8a8a8a8a8a8a8a8",
+     "4949494949494949a8a8a8a8a8a8a8a8",
+     "4848484848484848a8a8a8a8a8a8a8a8",
+     "4d4d4d4d4d4d4d4da8a8a8a8a8a8a8a8"
+    ]
+   },
+   "failure_trace": {
+    "why": "unresolved_instead_of_query",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "keys": [
+     "4747474747474747a8a8a8a8a8a8a8a8",
+     "5454545454545454a8a8a8a8a8a8a8a8",
+     "5858585858585858a8a8a8a8a8a8a8a8",
+     "4949494949494949a8a8a8a8a8a8a8a8"
+    ]
+   }
+  },
+  "counted_c6": {
+   "n": 256,
+   "correct": 0.1562,
+   "first_failure": {
+    "finish_instead_of_query": 201,
+    "none": 40,
+    "emission": 15
+   },
+   "confusability": {
+    "segment_decisions": 1535,
+    "confusable_two_bytes": 0,
+    "confusable_eight_bytes": 0
+   },
+   "choice_changes_under_candidate_permutation": 0.3772,
+   "oracles": {
+    "engage": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1562
+    },
+    "memory": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1562
+    },
+    "key0": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1562
+    },
+    "key1": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1562
+    },
+    "keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1562
+    },
+    "ops": {
+     "fixed_of_failed": 0.625,
+     "correct": 0.6836
+    },
+    "status": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1562
+    },
+    "output": {
+     "fixed_of_failed": 0.0694,
+     "correct": 0.2148
+    },
+    "ops+keys": {
+     "fixed_of_failed": 0.625,
+     "correct": 0.6836
+    },
+    "engage+memory+keys": {
+     "fixed_of_failed": 0.0,
+     "correct": 0.1562
+    },
+    "engage+memory+ops+keys": {
+     "fixed_of_failed": 0.625,
+     "correct": 0.6836
+    },
+    "engage+memory+ops+keys+status": {
+     "fixed_of_failed": 0.625,
+     "correct": 0.6836
+    },
+    "engage+memory+ops+keys+status+output": {
+     "fixed_of_failed": 1.0,
+     "correct": 1.0
+    }
+   },
+   "success_trace": {
+    "why": "none",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "keys": [
+     "4f4f4f4f4f4f4f4fa8a8a8a8a8a8a8a8",
+     "4848484848484848a8a8a8a8a8a8a8a8",
+     "5454545454545454a8a8a8a8a8a8a8a8",
+     "4d4d4d4d4d4d4d4da8a8a8a8a8a8a8a8"
+    ]
+   },
+   "failure_trace": {
+    "why": "finish_instead_of_query",
+    "ops": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "finish"
+    ],
+    "gold": [
+     "query",
+     "query",
+     "query",
+     "query",
+     "query",
+     "query"
+    ],
+    "keys": [
+     "4b4b4b4b4b4b4b4ba8a8a8a8a8a8a8a8",
+     "4848484848484848a8a8a8a8a8a8a8a8",
+     "5555555555555555a8a8a8a8a8a8a8a8",
+     "4545454545454545a8a8a8a8a8a8a8a8"
+    ]
+   }
+  }
+ }
+}

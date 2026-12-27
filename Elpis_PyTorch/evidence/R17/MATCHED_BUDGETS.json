@@ -1,0 +1,883 @@
+{
+ "parent_native_parameters": 475169,
+ "tolerance": 0.05,
+ "operation_caps_reads_events": [
+  [
+   16,
+   48
+  ]
+ ],
+ "persistent_private_state_added_bytes": 0,
+ "transaction_scratch_bytes": {
+  "reader arms": 2048,
+  "other arms": 0
+ },
+ "groups": {
+  "z access (composer input)": {
+   "arms": [
+    "zproj",
+    "rproj",
+    "zshuf"
+   ],
+   "added_parameters": [
+    8320,
+    8320,
+    8320
+   ],
+   "added_macs": [
+    8256,
+    8256,
+    8256
+   ],
+   "relative_spread": 0.0,
+   "parameter_matched": true
+  },
+  "fixed mixers": {
+   "arms": [
+    "reader_static",
+    "reader_mean",
+    "reader_last",
+    "reader_fixed"
+   ],
+   "added_parameters": [
+    36928,
+    36928,
+    36928,
+    36928
+   ],
+   "added_macs": [
+    36672,
+    36672,
+    36672,
+    36672
+   ],
+   "relative_spread": 0.0,
+   "parameter_matched": true
+  },
+  "conditional query against concatenation": {
+   "arms": [
+    "reader_cond",
+    "reader_concat"
+   ],
+   "added_parameters": [
+    38976,
+    39552
+   ],
+   "added_macs": [
+    38720,
+    39296
+   ],
+   "relative_spread": 0.0146,
+   "parameter_matched": true
+  },
+  "conditional against static query": {
+   "arms": [
+    "reader_static",
+    "reader_cond"
+   ],
+   "added_parameters": [
+    36928,
+    38976
+   ],
+   "added_macs": [
+    36672,
+    38720
+   ],
+   "relative_spread": 0.0525,
+   "parameter_matched": false
+  },
+  "typed keys, static": {
+   "arms": [
+    "reader_static",
+    "typed_static"
+   ],
+   "added_parameters": [
+    36928,
+    37952
+   ],
+   "added_macs": [
+    36672,
+    37696
+   ],
+   "relative_spread": 0.027,
+   "parameter_matched": true
+  },
+  "typed keys, conditional": {
+   "arms": [
+    "reader_cond",
+    "typed_cond"
+   ],
+   "added_parameters": [
+    38976,
+    40000
+   ],
+   "added_macs": [
+    38720,
+    39744
+   ],
+   "relative_spread": 0.0256,
+   "parameter_matched": true
+  },
+  "gates": {
+   "arms": [
+    "reader_cond",
+    "gate_none",
+    "gate_constant",
+    "gate_grouped",
+    "gate_head"
+   ],
+   "added_parameters": [
+    38976,
+    38848,
+    38850,
+    39360,
+    39360
+   ],
+   "added_macs": [
+    38720,
+    38592,
+    38592,
+    39104,
+    39104
+   ],
+   "relative_spread": 0.013,
+   "parameter_matched": true
+  },
+  "value anchor": {
+   "arms": [
+    "reader_cond",
+    "anchor_reader",
+    "anchor_reader_nogate"
+   ],
+   "added_parameters": [
+    38976,
+    38977,
+    38849
+   ],
+   "added_macs": [
+    38720,
+    38720,
+    38592
+   ],
+   "relative_spread": 0.0033,
+   "parameter_matched": true
+  },
+  "attention block": {
+   "arms": [
+    "reader_cond",
+    "attn_block",
+    "attn_noff",
+    "attn_onequery",
+    "attn_noattn"
+   ],
+   "added_parameters": [
+    38976,
+    63424,
+    44992,
+    57088,
+    57024
+   ],
+   "added_macs": [
+    38720,
+    63424,
+    44992,
+    57088,
+    57024
+   ],
+   "relative_spread": 0.3855,
+   "parameter_matched": false
+  },
+  "specialists, equal parameters": {
+   "arms": [
+    "expert_pair",
+    "expert_matched"
+   ],
+   "added_parameters": [
+    4386,
+    4192
+   ],
+   "added_macs": [
+    4224,
+    4096
+   ],
+   "relative_spread": 0.0442,
+   "parameter_matched": true
+  },
+  "specialists, dense narrow": {
+   "arms": [
+    "expert_pair",
+    "expert_narrow"
+   ],
+   "added_parameters": [
+    4386,
+    2128
+   ],
+   "added_macs": [
+    4224,
+    2048
+   ],
+   "relative_spread": 0.5148,
+   "parameter_matched": false
+  },
+  "credit and preservation": {
+   "arms": [
+    "parent",
+    "replay",
+    "preserve",
+    "replay_preserve",
+    "preserve_features"
+   ],
+   "added_parameters": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "added_macs": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "relative_spread": 0.0,
+   "parameter_matched": true
+  },
+  "optimizer": {
+   "arms": [
+    "parent",
+    "normuon",
+    "normuon_cwd"
+   ],
+   "added_parameters": [
+    0,
+    0,
+    0
+   ],
+   "added_macs": [
+    0,
+    0,
+    0
+   ],
+   "relative_spread": 0.0,
+   "parameter_matched": true
+  }
+ },
+ "arms": {
+  "parent": {
+   "native_parameters": 475169,
+   "added_macs_by_owner": {},
+   "added_macs": 0,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 0
+  },
+  "access_typed": {
+   "native_parameters": 514145,
+   "added_macs_by_owner": {
+    "reader": 38720
+   },
+   "added_macs": 38720,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 38976
+  },
+  "anchor_blend": {
+   "native_parameters": 475170,
+   "added_macs_by_owner": {
+    "apra": 0
+   },
+   "added_macs": 0,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 1
+  },
+  "anchor_current": {
+   "native_parameters": 475170,
+   "added_macs_by_owner": {
+    "apra": 0
+   },
+   "added_macs": 0,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 1
+  },
+  "anchor_first": {
+   "native_parameters": 475170,
+   "added_macs_by_owner": {
+    "apra": 0
+   },
+   "added_macs": 0,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 1
+  },
+  "anchor_reader": {
+   "native_parameters": 514146,
+   "added_macs_by_owner": {
+    "apra": 0,
+    "reader": 38720
+   },
+   "added_macs": 38720,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 38977
+  },
+  "anchor_reader_nogate": {
+   "native_parameters": 514018,
+   "added_macs_by_owner": {
+    "apra": 0,
+    "reader": 38592
+   },
+   "added_macs": 38592,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 38849
+  },
+  "attn_block": {
+   "native_parameters": 538593,
+   "added_macs_by_owner": {
+    "reader": 63424
+   },
+   "added_macs": 63424,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 63424
+  },
+  "attn_noattn": {
+   "native_parameters": 532193,
+   "added_macs_by_owner": {
+    "reader": 57024
+   },
+   "added_macs": 57024,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 57024
+  },
+  "attn_noff": {
+   "native_parameters": 520161,
+   "added_macs_by_owner": {
+    "reader": 44992
+   },
+   "added_macs": 44992,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 44992
+  },
+  "attn_onequery": {
+   "native_parameters": 532257,
+   "added_macs_by_owner": {
+    "reader": 57088
+   },
+   "added_macs": 57088,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 57088
+  },
+  "combo_z_replay": {
+   "native_parameters": 483489,
+   "added_macs_by_owner": {
+    "composer": 8256
+   },
+   "added_macs": 8256,
+   "training_compute": "same updates and rows, family mix differs",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 8320
+  },
+  "combo_z_replay_stop": {
+   "native_parameters": 486065,
+   "added_macs_by_owner": {
+    "composer": 8256,
+    "decide": 2304
+   },
+   "added_macs": 10560,
+   "training_compute": "same updates and rows, family mix differs",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 10896
+  },
+  "combo_z_stop": {
+   "native_parameters": 486065,
+   "added_macs_by_owner": {
+    "composer": 8256,
+    "decide": 2304
+   },
+   "added_macs": 10560,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 10896
+  },
+  "expert_matched": {
+   "native_parameters": 479361,
+   "added_macs_by_owner": {
+    "composer": 4096
+   },
+   "added_macs": 4096,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 4192
+  },
+  "expert_narrow": {
+   "native_parameters": 477297,
+   "added_macs_by_owner": {
+    "composer": 2048
+   },
+   "added_macs": 2048,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 2128
+  },
+  "expert_pair": {
+   "native_parameters": 479555,
+   "added_macs_by_owner": {
+    "composer": 4224
+   },
+   "added_macs": 4224,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 4386
+  },
+  "factored": {
+   "native_parameters": 495409,
+   "added_macs_by_owner": {
+    "decide": 19904
+   },
+   "added_macs": 19904,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 20240
+  },
+  "factored_nocounter": {
+   "native_parameters": 495665,
+   "added_macs_by_owner": {
+    "decide": 20160
+   },
+   "added_macs": 20160,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 20496
+  },
+  "gate_constant": {
+   "native_parameters": 514019,
+   "added_macs_by_owner": {
+    "reader": 38592
+   },
+   "added_macs": 38592,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 38850
+  },
+  "gate_grouped": {
+   "native_parameters": 514529,
+   "added_macs_by_owner": {
+    "reader": 39104
+   },
+   "added_macs": 39104,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 39360
+  },
+  "gate_head": {
+   "native_parameters": 514529,
+   "added_macs_by_owner": {
+    "reader": 39104
+   },
+   "added_macs": 39104,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 39360
+  },
+  "gate_none": {
+   "native_parameters": 514017,
+   "added_macs_by_owner": {
+    "reader": 38592
+   },
+   "added_macs": 38592,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 38848
+  },
+  "joint": {
+   "native_parameters": 475169,
+   "added_macs_by_owner": {},
+   "added_macs": 0,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 0
+  },
+  "keys_raw": {
+   "native_parameters": 514145,
+   "added_macs_by_owner": {
+    "reader": 38720
+   },
+   "added_macs": 38720,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 38976
+  },
+  "layout_current": {
+   "native_parameters": 514145,
+   "added_macs_by_owner": {
+    "reader": 38720
+   },
+   "added_macs": 38720,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 38976
+  },
+  "layout_grouped": {
+   "native_parameters": 514145,
+   "added_macs_by_owner": {
+    "reader": 38720
+   },
+   "added_macs": 38720,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 38976
+  },
+  "layout_nohistory": {
+   "native_parameters": 514145,
+   "added_macs_by_owner": {
+    "reader": 38720
+   },
+   "added_macs": 38720,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 38976
+  },
+  "names_factored_nocounter": {
+   "native_parameters": 495665,
+   "added_macs_by_owner": {
+    "decide": 20160
+   },
+   "added_macs": 20160,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 20496
+  },
+  "names_parent": {
+   "native_parameters": 475169,
+   "added_macs_by_owner": {},
+   "added_macs": 0,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 0
+  },
+  "nocounter": {
+   "native_parameters": 477745,
+   "added_macs_by_owner": {
+    "decide": 2304
+   },
+   "added_macs": 2304,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 2576
+  },
+  "normuon": {
+   "native_parameters": 475169,
+   "added_macs_by_owner": {},
+   "added_macs": 0,
+   "training_compute": "SVD polar factor per matrix and step",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 0
+  },
+  "normuon_cwd": {
+   "native_parameters": 475169,
+   "added_macs_by_owner": {},
+   "added_macs": 0,
+   "training_compute": "SVD polar factor per matrix and step",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 0
+  },
+  "preserve": {
+   "native_parameters": 475169,
+   "added_macs_by_owner": {},
+   "added_macs": 0,
+   "training_compute": "extra forward passes (stored targets after each stage, one replay every fourth update)",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 0
+  },
+  "preserve_features": {
+   "native_parameters": 475169,
+   "added_macs_by_owner": {},
+   "added_macs": 0,
+   "training_compute": "extra forward passes (stored targets after each stage, one replay every fourth update)",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 0
+  },
+  "reader_composer": {
+   "native_parameters": 511905,
+   "added_macs_by_owner": {
+    "reader": 36608
+   },
+   "added_macs": 36608,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 36736
+  },
+  "reader_concat": {
+   "native_parameters": 514721,
+   "added_macs_by_owner": {
+    "reader": 39296
+   },
+   "added_macs": 39296,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 39552
+  },
+  "reader_cond": {
+   "native_parameters": 514145,
+   "added_macs_by_owner": {
+    "reader": 38720
+   },
+   "added_macs": 38720,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 38976
+  },
+  "reader_cond_state": {
+   "native_parameters": 514145,
+   "added_macs_by_owner": {
+    "reader": 38720
+   },
+   "added_macs": 38720,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 38976
+  },
+  "reader_decide": {
+   "native_parameters": 511905,
+   "added_macs_by_owner": {
+    "reader": 36608
+   },
+   "added_macs": 36608,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 36736
+  },
+  "reader_fixed": {
+   "native_parameters": 512097,
+   "added_macs_by_owner": {
+    "reader": 36672
+   },
+   "added_macs": 36672,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 36928
+  },
+  "reader_last": {
+   "native_parameters": 512097,
+   "added_macs_by_owner": {
+    "reader": 36672
+   },
+   "added_macs": 36672,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 36928
+  },
+  "reader_mean": {
+   "native_parameters": 512097,
+   "added_macs_by_owner": {
+    "reader": 36672
+   },
+   "added_macs": 36672,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 36928
+  },
+  "reader_static": {
+   "native_parameters": 512097,
+   "added_macs_by_owner": {
+    "reader": 36672
+   },
+   "added_macs": 36672,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 36928
+  },
+  "recall_valid": {
+   "native_parameters": 475425,
+   "added_macs_by_owner": {
+    "composer": 64,
+    "output": 64
+   },
+   "added_macs": 128,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 256
+  },
+  "replay": {
+   "native_parameters": 475169,
+   "added_macs_by_owner": {},
+   "added_macs": 0,
+   "training_compute": "same updates and rows, family mix differs",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 0
+  },
+  "replay_preserve": {
+   "native_parameters": 475169,
+   "added_macs_by_owner": {},
+   "added_macs": 0,
+   "training_compute": "extra forward passes (stored targets after each stage, one replay every fourth update); same updates and rows, family mix differs",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 0
+  },
+  "rms_post": {
+   "native_parameters": 514145,
+   "added_macs_by_owner": {
+    "reader": 38720
+   },
+   "added_macs": 38720,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 38976
+  },
+  "rms_pre": {
+   "native_parameters": 514145,
+   "added_macs_by_owner": {
+    "reader": 38720
+   },
+   "added_macs": 38720,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 38976
+  },
+  "rms_sandwich": {
+   "native_parameters": 514145,
+   "added_macs_by_owner": {
+    "reader": 38720
+   },
+   "added_macs": 38720,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 38976
+  },
+  "rproj": {
+   "native_parameters": 483489,
+   "added_macs_by_owner": {
+    "composer": 8256
+   },
+   "added_macs": 8256,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 8320
+  },
+  "seg": {
+   "native_parameters": 481313,
+   "added_macs_by_owner": {
+    "composer": 6144
+   },
+   "added_macs": 6144,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 6144
+  },
+  "typed_cond": {
+   "native_parameters": 515169,
+   "added_macs_by_owner": {
+    "reader": 39744
+   },
+   "added_macs": 39744,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 40000
+  },
+  "typed_static": {
+   "native_parameters": 513121,
+   "added_macs_by_owner": {
+    "reader": 37696
+   },
+   "added_macs": 37696,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 37952
+  },
+  "zproj": {
+   "native_parameters": 483489,
+   "added_macs_by_owner": {
+    "composer": 8256
+   },
+   "added_macs": 8256,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 8320
+  },
+  "zproj_seg": {
+   "native_parameters": 489633,
+   "added_macs_by_owner": {
+    "composer": 14400
+   },
+   "added_macs": 14400,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 14464
+  },
+  "zshuf": {
+   "native_parameters": 483489,
+   "added_macs_by_owner": {
+    "composer": 8256
+   },
+   "added_macs": 8256,
+   "training_compute": "same updates, rows and data order as the parent",
+   "max_reads": 16,
+   "max_events": 48,
+   "added_parameters": 8320
+  }
+ }
+}

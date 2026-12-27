@@ -1,0 +1,281 @@
+{
+ "suite": "q17_relational_control",
+ "phase": "R17",
+ "result": "PASS",
+ "utc": "2026-12-27T11:38:55+00:00",
+ "seed": 40001,
+ "checks_total": 42,
+ "checks_passed": 42,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {
+  "source_encoders_conditional": 34496,
+  "source_encoders_static": 34496,
+  "conditioning_influence": {
+   "bytes_after": 19,
+   "orientation_changed": 19,
+   "relative_r_change_max": 0.015097,
+   "relative_r_change_last": 0.000801
+  }
+ },
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "51faed66c7c490cb5f502e8ecbcc76b2019720b5",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "every option: every R16 tensor is unchanged; additions live under the native interfaces"
+  },
+  {
+   "ok": true,
+   "check": "every option: each parameter has one owner and none is duplicated",
+   "detail": {
+    "owners": [
+     "apra",
+     "composer",
+     "compute",
+     "decide",
+     "memory",
+     "observe",
+     "orient",
+     "output",
+     "reader",
+     "revision"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "attention block: every R16 tensor is unchanged; additions live under the native interfaces"
+  },
+  {
+   "ok": true,
+   "check": "attention block: each parameter has one owner and none is duplicated",
+   "detail": {
+    "owners": [
+     "apra",
+     "composer",
+     "compute",
+     "decide",
+     "memory",
+     "observe",
+     "orient",
+     "output",
+     "reader",
+     "revision"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "conditional reader adds 2240 per destination",
+   "detail": {
+    "per": {
+     "composer": 2240,
+     "decide": 2240
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "static reader adds 1216 per destination",
+   "detail": {
+    "per": {
+     "composer": 1216,
+     "decide": 1216
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "an empty row bypasses the reader exactly, inside a mixed batch"
+  },
+  {
+   "ok": true,
+   "check": "invalid or nonfinite padding never reaches normalization or the sum"
+  },
+  {
+   "ok": true,
+   "check": "a single valid source yields its raw value at the reader"
+  },
+  {
+   "ok": true,
+   "check": "vectorized mixture equals the row-by-row loop",
+   "detail": {
+    "max_error": 9.5367431640625e-07
+   }
+  },
+  {
+   "ok": true,
+   "check": "permuting rows with their roles changes nothing"
+  },
+  {
+   "ok": true,
+   "check": "duplicate rows share the weight equally"
+  },
+  {
+   "ok": true,
+   "check": "extreme inputs stay finite"
+  },
+  {
+   "ok": true,
+   "check": "masked rows receive exactly zero gradient; valid rows receive gradient"
+  },
+  {
+   "ok": true,
+   "check": "finite gradients"
+  },
+  {
+   "ok": true,
+   "check": "a zero static query and unit gain mix uniformly"
+  },
+  {
+   "ok": true,
+   "check": "without a valid hypothesis the composer ignores any stale value"
+  },
+  {
+   "ok": true,
+   "check": "rows are versioned per accepted change and invalidated"
+  },
+  {
+   "ok": true,
+   "check": "event rows are transaction scratch: nothing leaks into the next action"
+  },
+  {
+   "ok": true,
+   "check": "forced and free execution run with the options on"
+  },
+  {
+   "ok": true,
+   "check": "served execution with the options on is deterministic"
+  },
+  {
+   "ok": true,
+   "check": "packed drones make the single sessions decisions and bytes with the options on"
+  },
+  {
+   "ok": true,
+   "check": "training forward and served forward are identical tensors on the same choices with every option on"
+  },
+  {
+   "ok": true,
+   "check": "permuting the batch permutes the decisions and bytes"
+  },
+  {
+   "ok": true,
+   "check": "serving consumes no global randomness"
+  },
+  {
+   "ok": true,
+   "check": "the read budget bounds every action",
+   "detail": {
+    "reads": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "status": [
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "a stale ticket is rejected"
+  },
+  {
+   "ok": true,
+   "check": "parent: the packed executor equals the reference swarm bit for bit, with churn",
+   "detail": {
+    "drone_steps": 184,
+    "engaged": 168
+   }
+  },
+  {
+   "ok": true,
+   "check": "options on: the packed executor equals the reference swarm bit for bit, with churn",
+   "detail": {
+    "drone_steps": 184,
+    "engaged": 168
+   }
+  },
+  {
+   "ok": true,
+   "check": "no publication and a zero signal leave the native path bit-identical"
+  },
+  {
+   "ok": true,
+   "check": "a publication applies once: duplicated and older deliveries change nothing"
+  },
+  {
+   "ok": true,
+   "check": "a fresh publication acts from the next perception on"
+  },
+  {
+   "ok": true,
+   "check": "conditioning changes the addressed cells and leaves the reserved columns untouched"
+  },
+  {
+   "ok": true,
+   "check": "stale and revised-source publications are never applied"
+  },
+  {
+   "ok": true,
+   "check": "bytes commit while the temporal worker is stalled (no byte barrier)"
+  },
+  {
+   "ok": true,
+   "check": "the packed executor conditions exactly like the reference swarm"
+  },
+  {
+   "ok": true,
+   "check": "replay and preservation resume exactly, preserved targets included",
+   "detail": {
+    "preserved": 6
+   }
+  },
+  {
+   "ok": true,
+   "check": "frozen faculties are unchanged under the regimes"
+  },
+  {
+   "ok": true,
+   "check": "the optimizer arm updates only native weights",
+   "detail": {
+    "muon_parameters": 469440
+   }
+  },
+  {
+   "ok": true,
+   "check": "the identity pool holds no held-out byte and no marker byte",
+   "detail": {
+    "pool": 52
+   }
+  },
+  {
+   "ok": true,
+   "check": "each step draws its own distinct identities, repeatably"
+  },
+  {
+   "ok": true,
+   "check": "identities change only the families that take them and nothing by default"
+  }
+ ]
+}

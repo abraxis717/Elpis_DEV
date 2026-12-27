@@ -1,0 +1,249 @@
+{
+ "suite": "q16_native",
+ "phase": "R16",
+ "result": "PASS",
+ "utc": "2026-12-27T01:29:45+00:00",
+ "seed": 40001,
+ "checks_total": 26,
+ "checks_passed": 26,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {
+  "trainable_by_size_with_r13": {
+   "compact": 275002,
+   "distributed": 725354,
+   "expanded": 1190442,
+   "large": 11493610,
+   "xl": 48837098
+  }
+ },
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "c5686817fdc43ee76ebb3a300d7b05532af3c747",
+  "dirty": false
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "attaching native control adds only its interfaces; the tower and R13 substrate are unchanged"
+  },
+  {
+   "ok": true,
+   "check": "every native parameter has one owning faculty and none is duplicated",
+   "detail": {
+    "owners": [
+     "apra",
+     "composer",
+     "compute",
+     "decide",
+     "memory",
+     "observe",
+     "orient",
+     "output",
+     "revision"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "parameter budgets of the size arms",
+   "detail": {
+    "sizes": {
+     "compact": 275002,
+     "distributed": 725354,
+     "expanded": 1190442,
+     "large": 11493610,
+     "xl": 48837098
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "training resumed from a mid-run checkpoint reproduces the uninterrupted run exactly"
+  },
+  {
+   "ok": true,
+   "check": "frozen faculties and the direct path are unchanged by training"
+  },
+  {
+   "ok": true,
+   "check": "counterfactual credit handles batches with nothing to branch"
+  },
+  {
+   "ok": true,
+   "check": "the preservation plan differs from the selected plan only in what the amendment states"
+  },
+  {
+   "ok": true,
+   "check": "a fixed interface does not move, momentum included",
+   "detail": {
+    "moved": [
+     "apra",
+     "composer",
+     "compute",
+     "decide",
+     "memory",
+     "output"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "the output isolation stage updates only the router",
+   "detail": {
+    "changed": [
+     "compute",
+     "output"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "an isolation stage updates only its interface",
+   "detail": {
+    "memory": [
+     "memory"
+    ],
+    "compute": [
+     "compute"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "resuming inside an isolation stage reproduces pools, sampling and weights exactly",
+   "detail": {
+    "priorities": 2
+   }
+  },
+  {
+   "ok": true,
+   "check": "the forced program executes every operation and both answer sources",
+   "detail": {
+    "operations": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "modes": [
+     "computed",
+     "copied"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "taught and served execution compute identical tensors for every operation",
+   "detail": {
+    "identical": {
+     "logits": true,
+     "ops": true,
+     "keys": true,
+     "status": true,
+     "reads": true,
+     "slots": true,
+     "h0": true,
+     "z": true
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "revisions are counted and applied by the one transition"
+  },
+  {
+   "ok": true,
+   "check": "the labelled expert declares unresolved when the operand it needs is no longer visible"
+  },
+  {
+   "ok": true,
+   "check": "the frozen Decode reads every byte from its own embedding (the copy route)"
+  },
+  {
+   "ok": true,
+   "check": "exact operand keys retrieve the intended record on every family",
+   "detail": {
+    "misses": {}
+   }
+  },
+  {
+   "ok": true,
+   "check": "permuted two-byte keys tie exactly in the frozen encoder; the declared tie check resolves them",
+   "detail": {
+    "similarity": 1.0000001192092896
+   }
+  },
+  {
+   "ok": true,
+   "check": "scoring counts every required operand"
+  },
+  {
+   "ok": true,
+   "check": "the same observation is taught the same memory operation in every family",
+   "detail": {
+    "read": [
+     3
+    ],
+    "key": [
+     3
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "two observations at the same address can propose different revisions",
+   "detail": {
+    "difference": 4.474818706512451e-05
+   }
+  },
+  {
+   "ok": true,
+   "check": "identity slots hold sixteen bindings exactly; the modulo reference aliases",
+   "detail": {
+    "recalled": {
+     "slots": 16,
+     "modulo": 13
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "each position is perceived once, retries included (register_lookup)",
+   "detail": {
+    "clock": 20
+   }
+  },
+  {
+   "ok": true,
+   "check": "each position is perceived once, retries included (tchain)",
+   "detail": {
+    "clock": 20
+   }
+  },
+  {
+   "ok": true,
+   "check": "packed drones make the single sessions' decisions, operands and bytes"
+  },
+  {
+   "ok": true,
+   "check": "the batched engine and the live session take the same operations",
+   "detail": {
+    "positions": 4
+   }
+  }
+ ]
+}

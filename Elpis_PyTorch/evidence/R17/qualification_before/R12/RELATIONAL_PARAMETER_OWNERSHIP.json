@@ -1,0 +1,539 @@
+{
+ "schema": "elpis-relational-parameter-ownership/1",
+ "tower_parameters_without_relational": 652972,
+ "substrates": {
+  "dense": {
+   "config": {
+    "substrate": "dense",
+    "sparse": [
+     "decide"
+    ],
+    "width": 64,
+    "dense_hidden": 128,
+    "experts": 4,
+    "expert_hidden": 32,
+    "top_k": 2,
+    "register_width": 64,
+    "max_hops": 2,
+    "temperature": 20.0,
+    "integrate_cap": 1.0,
+    "evidence_cap": 1.0,
+    "stimulus_cap": 1.0,
+    "gate_bias": -3.0,
+    "cursor": 24,
+    "namespace": "CTXT:ns0",
+    "relationships": [
+     "orient.route",
+     "orient.query",
+     "orient.guide",
+     "orient.publish",
+     "observe.evidence",
+     "observe.publish",
+     "decide.correct",
+     "decide.continue",
+     "decide.query",
+     "geometry.condition",
+     "temporal.condition",
+     "state.recall"
+    ],
+    "extension": null,
+    "memory": null,
+    "second_hop": null,
+    "interface_calibration": null
+   },
+   "trainable_parameters": 336201,
+   "trainable_bytes": 1344804,
+   "by_faculty": {
+    "orient": {
+     "interfaces": 8320,
+     "relationship_embeddings": 256,
+     "block_norm": 64,
+     "dense_ffn": 24576,
+     "relational_routers": 325,
+     "output_heads": 16640,
+     "total": 50181,
+     "active_per_relationship": 32960
+    },
+    "observe": {
+     "interfaces": 16640,
+     "relationship_embeddings": 192,
+     "block_norm": 64,
+     "dense_ffn": 24576,
+     "relational_routers": 65,
+     "output_heads": 20800,
+     "total": 62337,
+     "active_per_relationship": 41280
+    },
+    "decide": {
+     "interfaces": 24960,
+     "relationship_embeddings": 192,
+     "block_norm": 64,
+     "dense_ffn": 24576,
+     "relational_routers": 65,
+     "output_heads": 12480,
+     "total": 62337,
+     "active_per_relationship": 49600
+    },
+    "act": {
+     "interfaces": 29120,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 24576,
+     "relational_routers": 0,
+     "output_heads": 8320,
+     "total": 62144,
+     "active_per_relationship": 53760
+    },
+    "geometry": {
+     "interfaces": 8320,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 24576,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 37184,
+     "active_per_relationship": 32960
+    },
+    "temporal": {
+     "interfaces": 130,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 24576,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 28994,
+     "active_per_relationship": 24770
+    },
+    "state": {
+     "interfaces": 4160,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 24576,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 33024,
+     "active_per_relationship": 28800
+    }
+   },
+   "active_per_route": {
+    "plan0": 211332,
+    "plan1": 327622,
+    "plan2": 327622
+   },
+   "macs_per_position": {
+    "plan0": 545024,
+    "plan1": 1033088,
+    "plan2": 1521152,
+    "frozen": {
+     "retrieval": 4608,
+     "refinement": 294912,
+     "neutral": 131072,
+     "decode": 131072
+    },
+    "relational_always": 282880
+   }
+  },
+  "dense_small": {
+   "config": {
+    "substrate": "dense",
+    "sparse": [
+     "decide"
+    ],
+    "width": 64,
+    "dense_hidden": 64,
+    "experts": 4,
+    "expert_hidden": 32,
+    "top_k": 2,
+    "register_width": 64,
+    "max_hops": 2,
+    "temperature": 20.0,
+    "integrate_cap": 1.0,
+    "evidence_cap": 1.0,
+    "stimulus_cap": 1.0,
+    "gate_bias": -3.0,
+    "cursor": 24,
+    "namespace": "CTXT:ns0",
+    "relationships": [
+     "orient.route",
+     "orient.query",
+     "orient.guide",
+     "orient.publish",
+     "observe.evidence",
+     "observe.publish",
+     "decide.correct",
+     "decide.continue",
+     "decide.query",
+     "geometry.condition",
+     "temporal.condition",
+     "state.recall"
+    ],
+    "extension": null,
+    "memory": null,
+    "second_hop": null,
+    "interface_calibration": null
+   },
+   "trainable_parameters": 250185,
+   "trainable_bytes": 1000740,
+   "by_faculty": {
+    "orient": {
+     "interfaces": 8320,
+     "relationship_embeddings": 256,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 325,
+     "output_heads": 16640,
+     "total": 37893,
+     "active_per_relationship": 20672
+    },
+    "observe": {
+     "interfaces": 16640,
+     "relationship_embeddings": 192,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 65,
+     "output_heads": 20800,
+     "total": 50049,
+     "active_per_relationship": 28992
+    },
+    "decide": {
+     "interfaces": 24960,
+     "relationship_embeddings": 192,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 65,
+     "output_heads": 12480,
+     "total": 50049,
+     "active_per_relationship": 37312
+    },
+    "act": {
+     "interfaces": 29120,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 0,
+     "output_heads": 8320,
+     "total": 49856,
+     "active_per_relationship": 41472
+    },
+    "geometry": {
+     "interfaces": 8320,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 24896,
+     "active_per_relationship": 20672
+    },
+    "temporal": {
+     "interfaces": 130,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 16706,
+     "active_per_relationship": 12482
+    },
+    "state": {
+     "interfaces": 4160,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 12288,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 20736,
+     "active_per_relationship": 16512
+    }
+   },
+   "active_per_route": {
+    "plan0": 149892,
+    "plan1": 241606,
+    "plan2": 241606
+   },
+   "macs_per_position": {
+    "plan0": 446720,
+    "plan1": 873344,
+    "plan2": 1299968,
+    "frozen": {
+     "retrieval": 4608,
+     "refinement": 294912,
+     "neutral": 131072,
+     "decode": 131072
+    },
+    "relational_always": 184576
+   }
+  },
+  "sparse": {
+   "config": {
+    "substrate": "sparse",
+    "sparse": [
+     "decide"
+    ],
+    "width": 64,
+    "dense_hidden": 128,
+    "experts": 4,
+    "expert_hidden": 32,
+    "top_k": 2,
+    "register_width": 64,
+    "max_hops": 2,
+    "temperature": 20.0,
+    "integrate_cap": 1.0,
+    "evidence_cap": 1.0,
+    "stimulus_cap": 1.0,
+    "gate_bias": -3.0,
+    "cursor": 24,
+    "namespace": "CTXT:ns0",
+    "relationships": [
+     "orient.route",
+     "orient.query",
+     "orient.guide",
+     "orient.publish",
+     "observe.evidence",
+     "observe.publish",
+     "decide.correct",
+     "decide.continue",
+     "decide.query",
+     "geometry.condition",
+     "temporal.condition",
+     "state.recall"
+    ],
+    "extension": null,
+    "memory": null,
+    "second_hop": null,
+    "interface_calibration": null
+   },
+   "trainable_parameters": 337269,
+   "trainable_bytes": 1349076,
+   "by_faculty": {
+    "orient": {
+     "interfaces": 8320,
+     "relationship_embeddings": 256,
+     "block_norm": 64,
+     "experts": 24576,
+     "expert_router": 272,
+     "relational_routers": 325,
+     "output_heads": 16640,
+     "total": 50453,
+     "active_per_relationship": 20932
+    },
+    "observe": {
+     "interfaces": 16640,
+     "relationship_embeddings": 192,
+     "block_norm": 64,
+     "experts": 24576,
+     "expert_router": 268,
+     "relational_routers": 65,
+     "output_heads": 20800,
+     "total": 62605,
+     "active_per_relationship": 29252
+    },
+    "decide": {
+     "interfaces": 24960,
+     "relationship_embeddings": 192,
+     "block_norm": 64,
+     "experts": 24576,
+     "expert_router": 268,
+     "relational_routers": 65,
+     "output_heads": 12480,
+     "total": 62605,
+     "active_per_relationship": 37572
+    },
+    "act": {
+     "interfaces": 29120,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "experts": 24576,
+     "expert_router": 260,
+     "relational_routers": 0,
+     "output_heads": 8320,
+     "total": 62404,
+     "active_per_relationship": 41732
+    },
+    "geometry": {
+     "interfaces": 8320,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 24576,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 37184,
+     "active_per_relationship": 32960
+    },
+    "temporal": {
+     "interfaces": 130,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 24576,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 28994,
+     "active_per_relationship": 24770
+    },
+    "state": {
+     "interfaces": 4160,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 24576,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 33024,
+     "active_per_relationship": 28800
+    }
+   },
+   "active_per_route": {
+    "plan0": 224900,
+    "plan1": 354758,
+    "plan2": 354758
+   },
+   "macs_per_position": {
+    "plan0": 484864,
+    "plan1": 912768,
+    "plan2": 1340672,
+    "frozen": {
+     "retrieval": 4608,
+     "refinement": 294912,
+     "neutral": 131072,
+     "decode": 131072
+    },
+    "relational_always": 222720
+   }
+  },
+  "hybrid": {
+   "config": {
+    "substrate": "hybrid",
+    "sparse": [
+     "decide"
+    ],
+    "width": 64,
+    "dense_hidden": 128,
+    "experts": 4,
+    "expert_hidden": 32,
+    "top_k": 2,
+    "register_width": 64,
+    "max_hops": 2,
+    "temperature": 20.0,
+    "integrate_cap": 1.0,
+    "evidence_cap": 1.0,
+    "stimulus_cap": 1.0,
+    "gate_bias": -3.0,
+    "cursor": 24,
+    "namespace": "CTXT:ns0",
+    "relationships": [
+     "orient.route",
+     "orient.query",
+     "orient.guide",
+     "orient.publish",
+     "observe.evidence",
+     "observe.publish",
+     "decide.correct",
+     "decide.continue",
+     "decide.query",
+     "geometry.condition",
+     "temporal.condition",
+     "state.recall"
+    ],
+    "extension": null,
+    "memory": null,
+    "second_hop": null,
+    "interface_calibration": null
+   },
+   "trainable_parameters": 336469,
+   "trainable_bytes": 1345876,
+   "by_faculty": {
+    "orient": {
+     "interfaces": 8320,
+     "relationship_embeddings": 256,
+     "block_norm": 64,
+     "dense_ffn": 24576,
+     "relational_routers": 325,
+     "output_heads": 16640,
+     "total": 50181,
+     "active_per_relationship": 32960
+    },
+    "observe": {
+     "interfaces": 16640,
+     "relationship_embeddings": 192,
+     "block_norm": 64,
+     "dense_ffn": 24576,
+     "relational_routers": 65,
+     "output_heads": 20800,
+     "total": 62337,
+     "active_per_relationship": 41280
+    },
+    "decide": {
+     "interfaces": 24960,
+     "relationship_embeddings": 192,
+     "block_norm": 64,
+     "experts": 24576,
+     "expert_router": 268,
+     "relational_routers": 65,
+     "output_heads": 12480,
+     "total": 62605,
+     "active_per_relationship": 37572
+    },
+    "act": {
+     "interfaces": 29120,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 24576,
+     "relational_routers": 0,
+     "output_heads": 8320,
+     "total": 62144,
+     "active_per_relationship": 53760
+    },
+    "geometry": {
+     "interfaces": 8320,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 24576,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 37184,
+     "active_per_relationship": 32960
+    },
+    "temporal": {
+     "interfaces": 130,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 24576,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 28994,
+     "active_per_relationship": 24770
+    },
+    "state": {
+     "interfaces": 4160,
+     "relationship_embeddings": 64,
+     "block_norm": 64,
+     "dense_ffn": 24576,
+     "relational_routers": 0,
+     "output_heads": 4160,
+     "total": 33024,
+     "active_per_relationship": 28800
+    }
+   },
+   "active_per_route": {
+    "plan0": 211332,
+    "plan1": 340678,
+    "plan2": 340678
+   },
+   "macs_per_position": {
+    "plan0": 545024,
+    "plan1": 996992,
+    "plan2": 1448960,
+    "frozen": {
+     "retrieval": 4608,
+     "refinement": 294912,
+     "neutral": 131072,
+     "decode": 131072
+    },
+    "relational_always": 282880
+   }
+  }
+ },
+ "per_drone": {
+  "duplicated_parameter_bytes": 0,
+  "private_state": "recurrent state, register, pending ticket, context (see q12_swarm)"
+ }
+}

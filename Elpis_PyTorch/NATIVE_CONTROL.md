@@ -23,8 +23,10 @@ An engaged position runs events until it finishes, reports unresolved or exhaust
 | finish | `output` / `compute` | copy one visible byte (exact identity) or decode a computed latent |
 
 Visible segments: the four window bytes, two- and three-byte window spans, the recalled byte, the accepted
-record's value bytes and span, and the stored operands. Routers read the orientation (not the hypothesis), so a
-late reinterpretation must pass through the revision.
+record's value bytes and span, and the stored operands. The query composer reads the orientation and request
+representation but not the hypothesis, so a late reinterpretation reaches it only through the revision or the
+current record; the decide, output, compute and revision interfaces also read the hypothesis
+(`evidence/R17/DEPENDENCY_GRAPH.md`).
 
 ## Training and serving share one engine
 
@@ -65,3 +67,18 @@ failures and limits are in `evidence/R16/FINDINGS.md`; open items in `evidence/R
 ## Reproduce
 
 `evidence/R16/REPRODUCTION_COMMANDS.md`.
+
+## R17 options (experimental, all off by default)
+
+`interfaces.attach(tower, config, r17=R17Config(...))` adds opt-in adapters in their own seeded stream; with every
+option off the tower is bit-identical to R16. They cover the composer's access to the hypothesis (`composer_z`) and to
+the whole operand segment (`segment`), factored stopping (`stop`), an explicit recall-valid input, a value anchor,
+a specialist pair, and a bounded event reader of at most eight width-64 rows read by the composer and decide
+(`reader`, `mix`, gates, layouts, RMS placement). No option qualified: factored stopping holds depth 16 on all
+seeds but fails other R16 gate groups, and every other option shows no established gain. Results and disposition:
+`evidence/R17/FINDINGS.md`.
+
+`packed.PackedNativeSwarm` is a contiguous executor of the same contract as `session.NativeSwarm` (bit-exact in its
+default exact mode). Either runtime accepts an optional temporal publication (`condition`), applied once, forwards in
+sequence, through the tower's protected geometric conditioning on the native orientation cells; the direct path is
+not conditioned and nothing waits for a publication.

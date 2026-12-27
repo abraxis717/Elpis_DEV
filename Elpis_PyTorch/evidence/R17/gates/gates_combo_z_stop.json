@@ -1,0 +1,4455 @@
+{
+ "arm": "combo_z_stop",
+ "claims": {
+  "stopping": {
+   "controls": {
+    "parent": {
+     "test": {
+      "123": {
+       "arm": 0.3848,
+       "control": 0.4395,
+       "difference": -0.0547,
+       "high": -0.0098,
+       "low": -0.1016,
+       "n": 512
+      },
+      "40001": {
+       "arm": 0.2227,
+       "control": 0.2012,
+       "difference": 0.0215,
+       "high": 0.0684,
+       "low": -0.0254,
+       "n": 512
+      },
+      "7": {
+       "arm": 0.6484,
+       "control": 0.3418,
+       "difference": 0.3066,
+       "high": 0.3555,
+       "low": 0.2598,
+       "n": 512
+      }
+     }
+    }
+   },
+   "entries": [
+    "tchain_d12",
+    "tchain_d16"
+   ],
+   "established": false,
+   "gain_every_seed": false,
+   "lower_bound_every_seed": false,
+   "not_run": [],
+   "removal": {
+    "123": {
+     "remove_composer_z": {
+      "accum_d3": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "equal": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "join": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "lives": {
+       "difference": 0.0977,
+       "high": 0.1367,
+       "low": 0.0624,
+       "n": 256,
+       "target": false
+      },
+      "owned": {
+       "difference": -0.0312,
+       "high": -0.0039,
+       "low": -0.0626,
+       "n": 256,
+       "target": false
+      },
+      "owner": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "register_chase": {
+       "difference": -0.1289,
+       "high": -0.0859,
+       "low": -0.1719,
+       "n": 256,
+       "target": false
+      },
+      "tchain_d12": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": true
+      },
+      "tchain_d16": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": true
+      },
+      "works": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      }
+     },
+     "remove_count": {
+      "accum_d3": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "equal": {
+       "difference": 0.7188,
+       "high": 0.7734,
+       "low": 0.6602,
+       "n": 256,
+       "target": false
+      },
+      "join": {
+       "difference": 0.9961,
+       "high": 1.0,
+       "low": 0.9883,
+       "n": 256,
+       "target": false
+      },
+      "lives": {
+       "difference": -0.3789,
+       "high": -0.3164,
+       "low": -0.4375,
+       "n": 256,
+       "target": false
+      },
+      "owned": {
+       "difference": 0.293,
+       "high": 0.3477,
+       "low": 0.2383,
+       "n": 256,
+       "target": false
+      },
+      "owner": {
+       "difference": 0.9961,
+       "high": 1.0,
+       "low": 0.9883,
+       "n": 256,
+       "target": false
+      },
+      "register_chase": {
+       "difference": 0.0273,
+       "high": 0.047,
+       "low": 0.0078,
+       "n": 256,
+       "target": false
+      },
+      "tchain_d12": {
+       "difference": -0.1172,
+       "high": -0.043,
+       "low": -0.1914,
+       "n": 256,
+       "target": true
+      },
+      "tchain_d16": {
+       "difference": -0.6055,
+       "high": -0.5508,
+       "low": -0.6641,
+       "n": 256,
+       "target": true
+      },
+      "works": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      }
+     }
+    },
+    "40001": {
+     "remove_composer_z": {
+      "accum_d3": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "equal": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "join": {
+       "difference": 0.0039,
+       "high": 0.0117,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "lives": {
+       "difference": 0.0703,
+       "high": 0.1094,
+       "low": 0.0391,
+       "n": 256,
+       "target": false
+      },
+      "owned": {
+       "difference": -0.1758,
+       "high": -0.1289,
+       "low": -0.2227,
+       "n": 256,
+       "target": false
+      },
+      "owner": {
+       "difference": -0.0078,
+       "high": 0.0,
+       "low": -0.0195,
+       "n": 256,
+       "target": false
+      },
+      "register_chase": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "tchain_d12": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": true
+      },
+      "tchain_d16": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": true
+      },
+      "works": {
+       "difference": -0.0625,
+       "high": -0.0352,
+       "low": -0.0898,
+       "n": 256,
+       "target": false
+      }
+     },
+     "remove_count": {
+      "accum_d3": {
+       "difference": 0.0312,
+       "high": 0.0547,
+       "low": 0.0117,
+       "n": 256,
+       "target": false
+      },
+      "equal": {
+       "difference": 0.6094,
+       "high": 0.668,
+       "low": 0.5508,
+       "n": 256,
+       "target": false
+      },
+      "join": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256,
+       "target": false
+      },
+      "lives": {
+       "difference": 0.043,
+       "high": 0.0703,
+       "low": 0.0195,
+       "n": 256,
+       "target": false
+      },
+      "owned": {
+       "difference": 0.3359,
+       "high": 0.3906,
+       "low": 0.2812,
+       "n": 256,
+       "target": false
+      },
+      "owner": {
+       "difference": 0.5,
+       "high": 0.5586,
+       "low": 0.4414,
+       "n": 256,
+       "target": false
+      },
+      "register_chase": {
+       "difference": -0.0117,
+       "high": 0.0,
+       "low": -0.0273,
+       "n": 256,
+       "target": false
+      },
+      "tchain_d12": {
+       "difference": -0.7383,
+       "high": -0.6836,
+       "low": -0.793,
+       "n": 256,
+       "target": true
+      },
+      "tchain_d16": {
+       "difference": -0.7109,
+       "high": -0.6562,
+       "low": -0.7618,
+       "n": 256,
+       "target": true
+      },
+      "works": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      }
+     }
+    },
+    "7": {
+     "remove_composer_z": {
+      "accum_d3": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "equal": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "join": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "lives": {
+       "difference": 0.0039,
+       "high": 0.0195,
+       "low": -0.0117,
+       "n": 256,
+       "target": false
+      },
+      "owned": {
+       "difference": -0.0078,
+       "high": 0.0,
+       "low": -0.0195,
+       "n": 256,
+       "target": false
+      },
+      "owner": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "register_chase": {
+       "difference": 0.2148,
+       "high": 0.2891,
+       "low": 0.1445,
+       "n": 256,
+       "target": false
+      },
+      "tchain_d12": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": true
+      },
+      "tchain_d16": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": true
+      },
+      "works": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      }
+     },
+     "remove_count": {
+      "accum_d3": {
+       "difference": 0.0391,
+       "high": 0.0625,
+       "low": 0.0156,
+       "n": 256,
+       "target": false
+      },
+      "equal": {
+       "difference": 0.5586,
+       "high": 0.6172,
+       "low": 0.5,
+       "n": 256,
+       "target": false
+      },
+      "join": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256,
+       "target": false
+      },
+      "lives": {
+       "difference": 0.0547,
+       "high": 0.082,
+       "low": 0.0312,
+       "n": 256,
+       "target": false
+      },
+      "owned": {
+       "difference": 0.6797,
+       "high": 0.7345,
+       "low": 0.6211,
+       "n": 256,
+       "target": false
+      },
+      "owner": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256,
+       "target": false
+      },
+      "register_chase": {
+       "difference": 0.0273,
+       "high": 0.0547,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "tchain_d12": {
+       "difference": 0.4023,
+       "high": 0.4688,
+       "low": 0.3398,
+       "n": 256,
+       "target": true
+      },
+      "tchain_d16": {
+       "difference": 0.0703,
+       "high": 0.1445,
+       "low": -0.0078,
+       "n": 256,
+       "target": true
+      },
+      "works": {
+       "difference": 0.0469,
+       "high": 0.0742,
+       "low": 0.0234,
+       "n": 256,
+       "target": false
+      }
+     }
+    }
+   },
+   "removal_verdict": {
+    "irrelevant_stable": false,
+    "targeted_loss_every_seed": false,
+    "tolerance": 0.01,
+    "worst_irrelevant_loss": {
+     "entry": "owner",
+     "loss": 1.0,
+     "removal": "remove_count",
+     "seed": "7"
+    }
+   },
+   "strongest_control": "parent"
+  },
+  "z_access": {
+   "controls": {
+    "parent": {
+     "sealed": {
+      "123": {
+       "arm": 0.4719,
+       "control": 0.4367,
+       "difference": 0.0352,
+       "high": 0.0789,
+       "low": -0.0086,
+       "n": 1280
+      },
+      "40001": {
+       "arm": 0.3695,
+       "control": 0.4391,
+       "difference": -0.0695,
+       "high": -0.043,
+       "low": -0.1008,
+       "n": 1280
+      },
+      "7": {
+       "arm": 0.7094,
+       "control": 0.3734,
+       "difference": 0.3359,
+       "high": 0.3727,
+       "low": 0.3008,
+       "n": 1280
+      }
+     },
+     "test": {
+      "123": {
+       "arm": 0.4805,
+       "control": 0.4461,
+       "difference": 0.0344,
+       "high": 0.075,
+       "low": -0.011,
+       "n": 1280
+      },
+      "40001": {
+       "arm": 0.3781,
+       "control": 0.4492,
+       "difference": -0.0711,
+       "high": -0.0422,
+       "low": -0.1008,
+       "n": 1280
+      },
+      "7": {
+       "arm": 0.7078,
+       "control": 0.3711,
+       "difference": 0.3367,
+       "high": 0.3734,
+       "low": 0.2992,
+       "n": 1280
+      }
+     }
+    },
+    "rproj": {
+     "sealed": {
+      "123": {
+       "arm": 0.4719,
+       "control": 0.1984,
+       "difference": 0.2734,
+       "high": 0.3141,
+       "low": 0.2352,
+       "n": 1280
+      },
+      "40001": {
+       "arm": 0.3695,
+       "control": 0.1875,
+       "difference": 0.182,
+       "high": 0.2133,
+       "low": 0.1508,
+       "n": 1280
+      },
+      "7": {
+       "arm": 0.7094,
+       "control": 0.3102,
+       "difference": 0.3992,
+       "high": 0.4336,
+       "low": 0.3656,
+       "n": 1280
+      }
+     },
+     "test": {
+      "123": {
+       "arm": 0.4805,
+       "control": 0.2109,
+       "difference": 0.2695,
+       "high": 0.3086,
+       "low": 0.2273,
+       "n": 1280
+      },
+      "40001": {
+       "arm": 0.3781,
+       "control": 0.1828,
+       "difference": 0.1953,
+       "high": 0.2273,
+       "low": 0.1648,
+       "n": 1280
+      },
+      "7": {
+       "arm": 0.7078,
+       "control": 0.3195,
+       "difference": 0.3883,
+       "high": 0.4258,
+       "low": 0.3554,
+       "n": 1280
+      }
+     }
+    },
+    "zshuf": {
+     "sealed": {
+      "123": {
+       "arm": 0.4719,
+       "control": 0.2102,
+       "difference": 0.2617,
+       "high": 0.3039,
+       "low": 0.2227,
+       "n": 1280
+      },
+      "40001": {
+       "arm": 0.3695,
+       "control": 0.5437,
+       "difference": -0.1742,
+       "high": -0.1477,
+       "low": -0.2016,
+       "n": 1280
+      },
+      "7": {
+       "arm": 0.7094,
+       "control": 0.3492,
+       "difference": 0.3602,
+       "high": 0.3914,
+       "low": 0.3304,
+       "n": 1280
+      }
+     },
+     "test": {
+      "123": {
+       "arm": 0.4805,
+       "control": 0.2398,
+       "difference": 0.2406,
+       "high": 0.2805,
+       "low": 0.1984,
+       "n": 1280
+      },
+      "40001": {
+       "arm": 0.3781,
+       "control": 0.5383,
+       "difference": -0.1602,
+       "high": -0.1351,
+       "low": -0.1883,
+       "n": 1280
+      },
+      "7": {
+       "arm": 0.7078,
+       "control": 0.3414,
+       "difference": 0.3664,
+       "high": 0.3969,
+       "low": 0.3367,
+       "n": 1280
+      }
+     }
+    }
+   },
+   "entries": [
+    "works",
+    "lives",
+    "owned",
+    "owner",
+    "register_chase"
+   ],
+   "established": false,
+   "gain_every_seed": false,
+   "lower_bound_every_seed": false,
+   "not_run": [],
+   "removal": {
+    "123": {
+     "remove_composer_z": {
+      "accum_d3": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "equal": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "join": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "lives": {
+       "difference": 0.0977,
+       "high": 0.1367,
+       "low": 0.0624,
+       "n": 256,
+       "target": true
+      },
+      "owned": {
+       "difference": -0.0312,
+       "high": -0.0039,
+       "low": -0.0626,
+       "n": 256,
+       "target": true
+      },
+      "owner": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": true
+      },
+      "register_chase": {
+       "difference": -0.1289,
+       "high": -0.0859,
+       "low": -0.1719,
+       "n": 256,
+       "target": true
+      },
+      "tchain_d12": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "tchain_d16": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "works": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": true
+      }
+     },
+     "remove_count": {
+      "accum_d3": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "equal": {
+       "difference": 0.7188,
+       "high": 0.7734,
+       "low": 0.6602,
+       "n": 256,
+       "target": false
+      },
+      "join": {
+       "difference": 0.9961,
+       "high": 1.0,
+       "low": 0.9883,
+       "n": 256,
+       "target": false
+      },
+      "lives": {
+       "difference": -0.3789,
+       "high": -0.3164,
+       "low": -0.4375,
+       "n": 256,
+       "target": true
+      },
+      "owned": {
+       "difference": 0.293,
+       "high": 0.3477,
+       "low": 0.2383,
+       "n": 256,
+       "target": true
+      },
+      "owner": {
+       "difference": 0.9961,
+       "high": 1.0,
+       "low": 0.9883,
+       "n": 256,
+       "target": true
+      },
+      "register_chase": {
+       "difference": 0.0273,
+       "high": 0.047,
+       "low": 0.0078,
+       "n": 256,
+       "target": true
+      },
+      "tchain_d12": {
+       "difference": -0.1172,
+       "high": -0.043,
+       "low": -0.1914,
+       "n": 256,
+       "target": false
+      },
+      "tchain_d16": {
+       "difference": -0.6055,
+       "high": -0.5508,
+       "low": -0.6641,
+       "n": 256,
+       "target": false
+      },
+      "works": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": true
+      }
+     }
+    },
+    "40001": {
+     "remove_composer_z": {
+      "accum_d3": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "equal": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "join": {
+       "difference": 0.0039,
+       "high": 0.0117,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "lives": {
+       "difference": 0.0703,
+       "high": 0.1094,
+       "low": 0.0391,
+       "n": 256,
+       "target": true
+      },
+      "owned": {
+       "difference": -0.1758,
+       "high": -0.1289,
+       "low": -0.2227,
+       "n": 256,
+       "target": true
+      },
+      "owner": {
+       "difference": -0.0078,
+       "high": 0.0,
+       "low": -0.0195,
+       "n": 256,
+       "target": true
+      },
+      "register_chase": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": true
+      },
+      "tchain_d12": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "tchain_d16": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "works": {
+       "difference": -0.0625,
+       "high": -0.0352,
+       "low": -0.0898,
+       "n": 256,
+       "target": true
+      }
+     },
+     "remove_count": {
+      "accum_d3": {
+       "difference": 0.0312,
+       "high": 0.0547,
+       "low": 0.0117,
+       "n": 256,
+       "target": false
+      },
+      "equal": {
+       "difference": 0.6094,
+       "high": 0.668,
+       "low": 0.5508,
+       "n": 256,
+       "target": false
+      },
+      "join": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256,
+       "target": false
+      },
+      "lives": {
+       "difference": 0.043,
+       "high": 0.0703,
+       "low": 0.0195,
+       "n": 256,
+       "target": true
+      },
+      "owned": {
+       "difference": 0.3359,
+       "high": 0.3906,
+       "low": 0.2812,
+       "n": 256,
+       "target": true
+      },
+      "owner": {
+       "difference": 0.5,
+       "high": 0.5586,
+       "low": 0.4414,
+       "n": 256,
+       "target": true
+      },
+      "register_chase": {
+       "difference": -0.0117,
+       "high": 0.0,
+       "low": -0.0273,
+       "n": 256,
+       "target": true
+      },
+      "tchain_d12": {
+       "difference": -0.7383,
+       "high": -0.6836,
+       "low": -0.793,
+       "n": 256,
+       "target": false
+      },
+      "tchain_d16": {
+       "difference": -0.7109,
+       "high": -0.6562,
+       "low": -0.7618,
+       "n": 256,
+       "target": false
+      },
+      "works": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": true
+      }
+     }
+    },
+    "7": {
+     "remove_composer_z": {
+      "accum_d3": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "equal": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "join": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "lives": {
+       "difference": 0.0039,
+       "high": 0.0195,
+       "low": -0.0117,
+       "n": 256,
+       "target": true
+      },
+      "owned": {
+       "difference": -0.0078,
+       "high": 0.0,
+       "low": -0.0195,
+       "n": 256,
+       "target": true
+      },
+      "owner": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": true
+      },
+      "register_chase": {
+       "difference": 0.2148,
+       "high": 0.2891,
+       "low": 0.1445,
+       "n": 256,
+       "target": true
+      },
+      "tchain_d12": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "tchain_d16": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": false
+      },
+      "works": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 256,
+       "target": true
+      }
+     },
+     "remove_count": {
+      "accum_d3": {
+       "difference": 0.0391,
+       "high": 0.0625,
+       "low": 0.0156,
+       "n": 256,
+       "target": false
+      },
+      "equal": {
+       "difference": 0.5586,
+       "high": 0.6172,
+       "low": 0.5,
+       "n": 256,
+       "target": false
+      },
+      "join": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256,
+       "target": false
+      },
+      "lives": {
+       "difference": 0.0547,
+       "high": 0.082,
+       "low": 0.0312,
+       "n": 256,
+       "target": true
+      },
+      "owned": {
+       "difference": 0.6797,
+       "high": 0.7345,
+       "low": 0.6211,
+       "n": 256,
+       "target": true
+      },
+      "owner": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256,
+       "target": true
+      },
+      "register_chase": {
+       "difference": 0.0273,
+       "high": 0.0547,
+       "low": 0.0,
+       "n": 256,
+       "target": true
+      },
+      "tchain_d12": {
+       "difference": 0.4023,
+       "high": 0.4688,
+       "low": 0.3398,
+       "n": 256,
+       "target": false
+      },
+      "tchain_d16": {
+       "difference": 0.0703,
+       "high": 0.1445,
+       "low": -0.0078,
+       "n": 256,
+       "target": false
+      },
+      "works": {
+       "difference": 0.0469,
+       "high": 0.0742,
+       "low": 0.0234,
+       "n": 256,
+       "target": true
+      }
+     }
+    }
+   },
+   "removal_verdict": {
+    "irrelevant_stable": false,
+    "targeted_loss_every_seed": true,
+    "tolerance": 0.01,
+    "worst_irrelevant_loss": {
+     "entry": "join",
+     "loss": 1.0,
+     "removal": "remove_count",
+     "seed": "7"
+    }
+   },
+   "strongest_control": "parent"
+  }
+ },
+ "floors": {
+  "sealed": {
+   "123": [
+    {
+     "cell": "tchain_d8",
+     "verdict": "NOT RUN"
+    },
+    {
+     "cell": "supplied_count_tchain_d16",
+     "verdict": "NOT RUN"
+    },
+    {
+     "cell": "r14_delayed",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 1024,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "live",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "snapshot",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "r14_register_lookup",
+     "difference": -0.0026,
+     "high": 0.0,
+     "low": -0.0078,
+     "n": 1536,
+     "parent": 1.0,
+     "value": 0.9974,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "join",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "accum_d3",
+     "difference": -0.1602,
+     "high": -0.1055,
+     "low": -0.2188,
+     "n": 256,
+     "parent": 0.4102,
+     "value": 0.25,
+     "verdict": "NOT APPLICABLE (parent below passing)"
+    },
+    {
+     "cell": "r13_local",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 1984,
+     "parent": 0.9924,
+     "value": 0.9924,
+     "verdict": "PASS"
+    }
+   ],
+   "40001": [
+    {
+     "cell": "tchain_d8",
+     "verdict": "NOT RUN"
+    },
+    {
+     "cell": "supplied_count_tchain_d16",
+     "verdict": "NOT RUN"
+    },
+    {
+     "cell": "r14_delayed",
+     "difference": -0.0156,
+     "high": -0.0039,
+     "low": -0.0312,
+     "n": 1024,
+     "parent": 1.0,
+     "value": 0.9844,
+     "verdict": "FAIL"
+    },
+    {
+     "cell": "live",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "snapshot",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "r14_register_lookup",
+     "difference": -0.0007,
+     "high": 0.0,
+     "low": -0.002,
+     "n": 1536,
+     "parent": 0.9993,
+     "value": 0.9987,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "join",
+     "difference": -0.0039,
+     "high": 0.0,
+     "low": -0.0117,
+     "n": 256,
+     "parent": 1.0,
+     "value": 0.9961,
+     "verdict": "INCONCLUSIVE"
+    },
+    {
+     "cell": "accum_d3",
+     "difference": -0.0352,
+     "high": 0.0312,
+     "low": -0.0977,
+     "n": 256,
+     "parent": 0.4062,
+     "value": 0.3711,
+     "verdict": "NOT APPLICABLE (parent below passing)"
+    },
+    {
+     "cell": "r13_local",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 1984,
+     "parent": 0.994,
+     "value": 0.994,
+     "verdict": "PASS"
+    }
+   ],
+   "7": [
+    {
+     "cell": "tchain_d8",
+     "verdict": "NOT RUN"
+    },
+    {
+     "cell": "supplied_count_tchain_d16",
+     "verdict": "NOT RUN"
+    },
+    {
+     "cell": "r14_delayed",
+     "difference": 0.0029,
+     "high": 0.0088,
+     "low": 0.0,
+     "n": 1024,
+     "parent": 0.9971,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "live",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "snapshot",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "r14_register_lookup",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 1536,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "join",
+     "difference": 0.0039,
+     "high": 0.0117,
+     "low": 0.0,
+     "n": 256,
+     "parent": 0.9961,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "accum_d3",
+     "difference": 0.0,
+     "high": 0.0625,
+     "low": -0.0586,
+     "n": 256,
+     "parent": 0.2031,
+     "value": 0.2031,
+     "verdict": "NOT APPLICABLE (parent below passing)"
+    },
+    {
+     "cell": "r13_local",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 1984,
+     "parent": 0.9894,
+     "value": 0.9894,
+     "verdict": "PASS"
+    }
+   ]
+  },
+  "test": {
+   "123": [
+    {
+     "cell": "tchain_d8",
+     "difference": -0.0039,
+     "high": 0.0,
+     "low": -0.0117,
+     "n": 256,
+     "parent": 1.0,
+     "value": 0.9961,
+     "verdict": "INCONCLUSIVE"
+    },
+    {
+     "cell": "supplied_count_tchain_d16",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "r14_delayed",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 128,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "live",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "snapshot",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "r14_register_lookup",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 192,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "join",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "accum_d3",
+     "difference": 0.0,
+     "high": 0.0156,
+     "low": -0.0156,
+     "n": 256,
+     "parent": 0.9922,
+     "value": 0.9922,
+     "verdict": "INCONCLUSIVE"
+    },
+    {
+     "cell": "r13_local",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 992,
+     "parent": 0.9889,
+     "value": 0.9889,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "autonomous_tchain_d16",
+     "floor": 0.7,
+     "parent": 0.1055,
+     "value": 0.1562,
+     "verdict": "FAIL"
+    }
+   ],
+   "40001": [
+    {
+     "cell": "tchain_d8",
+     "difference": 0.0469,
+     "high": 0.0859,
+     "low": 0.0117,
+     "n": 256,
+     "parent": 0.9297,
+     "value": 0.9766,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "supplied_count_tchain_d16",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "r14_delayed",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 128,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "live",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "snapshot",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "r14_register_lookup",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 192,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "join",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "accum_d3",
+     "difference": -0.0039,
+     "high": 0.0,
+     "low": -0.0118,
+     "n": 256,
+     "parent": 1.0,
+     "value": 0.9961,
+     "verdict": "INCONCLUSIVE"
+    },
+    {
+     "cell": "r13_local",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 992,
+     "parent": 0.997,
+     "value": 0.997,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "autonomous_tchain_d16",
+     "floor": 0.7,
+     "parent": 0.0508,
+     "value": 0.2227,
+     "verdict": "FAIL"
+    }
+   ],
+   "7": [
+    {
+     "cell": "tchain_d8",
+     "difference": 0.0117,
+     "high": 0.0312,
+     "low": -0.0039,
+     "n": 256,
+     "parent": 0.9805,
+     "value": 0.9922,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "supplied_count_tchain_d16",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "r14_delayed",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 128,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "live",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "snapshot",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 256,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "r14_register_lookup",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 192,
+     "parent": 1.0,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "join",
+     "difference": 0.0039,
+     "high": 0.0117,
+     "low": 0.0,
+     "n": 256,
+     "parent": 0.9961,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "accum_d3",
+     "difference": 0.0039,
+     "high": 0.0117,
+     "low": 0.0,
+     "n": 256,
+     "parent": 0.9961,
+     "value": 1.0,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "r13_local",
+     "difference": 0.0,
+     "high": 0.0,
+     "low": 0.0,
+     "n": 992,
+     "parent": 0.9869,
+     "value": 0.9869,
+     "verdict": "PASS"
+    },
+    {
+     "cell": "autonomous_tchain_d16",
+     "floor": 0.7,
+     "parent": 0.0156,
+     "value": 0.457,
+     "verdict": "FAIL"
+    }
+   ]
+  }
+ },
+ "parent": "parent",
+ "q16_receipt": "q16_native.json",
+ "r16": {
+  "all_groups_pass": false,
+  "composition": {
+   "123": {
+    "checks": [
+     {
+      "check": "register_lookup",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "delayed",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "live",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "snapshot",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "heldout_register_chain",
+      "floor": 0.7,
+      "ok": false,
+      "value": 0.0078
+     },
+     {
+      "check": "multi_operand_equal",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "multi_operand_sum",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "multi_operand_three",
+      "floor": 0.8,
+      "ok": true,
+      "value": 0.9844
+     },
+     {
+      "check": "multi_operand_shared",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "multi_operand_join",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "both_correct_tchain_relevant",
+      "floor": 0.75,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "both_correct_works_relevant",
+      "floor": 0.75,
+      "ok": true,
+      "value": 0.8516
+     },
+     {
+      "check": "both_correct_lives_relevant",
+      "floor": 0.75,
+      "ok": false,
+      "value": 0.1758
+     },
+     {
+      "check": "invariance_tchain_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "invariance_works_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9961
+     },
+     {
+      "check": "invariance_lives_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9961
+     },
+     {
+      "check": "unresolved_tchain_missing",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "unresolved_unresolved_missing",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9805
+     },
+     {
+      "check": "unresolved_works_missing",
+      "floor": 0.95,
+      "ok": false,
+      "value": 0.8516
+     }
+    ],
+    "status": "FAIL"
+   },
+   "40001": {
+    "checks": [
+     {
+      "check": "register_lookup",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "delayed",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "live",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "snapshot",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "heldout_register_chain",
+      "floor": 0.7,
+      "ok": false,
+      "value": 0.0
+     },
+     {
+      "check": "multi_operand_equal",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "multi_operand_sum",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "multi_operand_three",
+      "floor": 0.8,
+      "ok": true,
+      "value": 0.9648
+     },
+     {
+      "check": "multi_operand_shared",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "multi_operand_join",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "both_correct_tchain_relevant",
+      "floor": 0.75,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "both_correct_works_relevant",
+      "floor": 0.75,
+      "ok": true,
+      "value": 0.9023
+     },
+     {
+      "check": "both_correct_lives_relevant",
+      "floor": 0.75,
+      "ok": false,
+      "value": 0.1016
+     },
+     {
+      "check": "invariance_tchain_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "invariance_works_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "invariance_lives_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9844
+     },
+     {
+      "check": "unresolved_tchain_missing",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9883
+     },
+     {
+      "check": "unresolved_unresolved_missing",
+      "floor": 0.95,
+      "ok": false,
+      "value": 0.9492
+     },
+     {
+      "check": "unresolved_works_missing",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     }
+    ],
+    "status": "FAIL"
+   },
+   "7": {
+    "checks": [
+     {
+      "check": "register_lookup",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "delayed",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "live",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "snapshot",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "heldout_register_chain",
+      "floor": 0.7,
+      "ok": false,
+      "value": 0.5
+     },
+     {
+      "check": "multi_operand_equal",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "multi_operand_sum",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "multi_operand_three",
+      "floor": 0.8,
+      "ok": true,
+      "value": 0.9805
+     },
+     {
+      "check": "multi_operand_shared",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "multi_operand_join",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "both_correct_tchain_relevant",
+      "floor": 0.75,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "both_correct_works_relevant",
+      "floor": 0.75,
+      "ok": true,
+      "value": 0.9688
+     },
+     {
+      "check": "both_correct_lives_relevant",
+      "floor": 0.75,
+      "ok": false,
+      "value": 0.0898
+     },
+     {
+      "check": "invariance_tchain_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "invariance_works_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "invariance_lives_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9883
+     },
+     {
+      "check": "unresolved_tchain_missing",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "unresolved_unresolved_missing",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9766
+     },
+     {
+      "check": "unresolved_works_missing",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9961
+     }
+    ],
+    "status": "FAIL"
+   }
+  },
+  "depth": {
+   "123": {
+    "checks": [
+     {
+      "check": "supplied_count_tchain_d16",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "supplied_count_chase_d16",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9961
+     },
+     {
+      "check": "autonomous_tchain_d4",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "autonomous_tchain_d8",
+      "floor": 0.8,
+      "ok": true,
+      "value": 0.9961
+     },
+     {
+      "check": "autonomous_tchain_d16",
+      "floor": 0.7,
+      "ok": false,
+      "value": 0.1562
+     }
+    ],
+    "status": "FAIL"
+   },
+   "40001": {
+    "checks": [
+     {
+      "check": "supplied_count_tchain_d16",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "supplied_count_chase_d16",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9648
+     },
+     {
+      "check": "autonomous_tchain_d4",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "autonomous_tchain_d8",
+      "floor": 0.8,
+      "ok": true,
+      "value": 0.9766
+     },
+     {
+      "check": "autonomous_tchain_d16",
+      "floor": 0.7,
+      "ok": false,
+      "value": 0.2227
+     }
+    ],
+    "status": "FAIL"
+   },
+   "7": {
+    "checks": [
+     {
+      "check": "supplied_count_tchain_d16",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "supplied_count_chase_d16",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9648
+     },
+     {
+      "check": "autonomous_tchain_d4",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "autonomous_tchain_d8",
+      "floor": 0.8,
+      "ok": true,
+      "value": 0.9922
+     },
+     {
+      "check": "autonomous_tchain_d16",
+      "floor": 0.7,
+      "ok": false,
+      "value": 0.457
+     }
+    ],
+    "status": "FAIL"
+   }
+  },
+  "faculty": {
+   "123": {
+    "checks": [
+     {
+      "check": "source_selection",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9596
+     },
+     {
+      "check": "operand_selection",
+      "floor": 0.95,
+      "ok": false,
+      "value": 0.8517
+     },
+     {
+      "check": "terminal_precision",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9949
+     },
+     {
+      "check": "terminal_recall",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_equal",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_sum",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_larger",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_join",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_negq",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "answer_drop": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256
+      },
+      "check": "causal_evidence",
+      "joint_drop": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.9635,
+       "high": 0.9844,
+       "low": 0.9375,
+       "n": 192
+      },
+      "check": "causal_memory",
+      "joint_drop": {
+       "difference": 0.9792,
+       "high": 0.9948,
+       "low": 0.9583,
+       "n": 192
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.6797,
+       "high": 0.7344,
+       "low": 0.6172,
+       "n": 256
+      },
+      "check": "causal_slots",
+      "joint_drop": {
+       "difference": 0.6797,
+       "high": 0.7344,
+       "low": 0.6172,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.5703,
+       "high": 0.6289,
+       "low": 0.5078,
+       "n": 256
+      },
+      "check": "causal_apra",
+      "joint_drop": {
+       "difference": 0.5703,
+       "high": 0.6289,
+       "low": 0.5078,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.0078,
+       "high": 0.0195,
+       "low": 0.0,
+       "n": 256
+      },
+      "check": "causal_feedback",
+      "joint_drop": {
+       "difference": 0.0078,
+       "high": 0.0195,
+       "low": 0.0,
+       "n": 256
+      },
+      "ok": false
+     }
+    ],
+    "status": "FAIL"
+   },
+   "40001": {
+    "checks": [
+     {
+      "check": "source_selection",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9708
+     },
+     {
+      "check": "operand_selection",
+      "floor": 0.95,
+      "ok": false,
+      "value": 0.7966
+     },
+     {
+      "check": "terminal_precision",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9972
+     },
+     {
+      "check": "terminal_recall",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_equal",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_sum",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_larger",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_join",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9727
+     },
+     {
+      "check": "two_operand_supported_negq",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "answer_drop": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256
+      },
+      "check": "causal_evidence",
+      "joint_drop": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.9219,
+       "high": 0.9688,
+       "low": 0.8646,
+       "n": 192
+      },
+      "check": "causal_memory",
+      "joint_drop": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 192
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.9961,
+       "high": 1.0,
+       "low": 0.9883,
+       "n": 256
+      },
+      "check": "causal_slots",
+      "joint_drop": {
+       "difference": 0.9961,
+       "high": 1.0,
+       "low": 0.9883,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.582,
+       "high": 0.6406,
+       "low": 0.5195,
+       "n": 256
+      },
+      "check": "causal_apra",
+      "joint_drop": {
+       "difference": 0.582,
+       "high": 0.6406,
+       "low": 0.5195,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.1211,
+       "high": 0.1603,
+       "low": 0.082,
+       "n": 256
+      },
+      "check": "causal_feedback",
+      "joint_drop": {
+       "difference": 0.1211,
+       "high": 0.1603,
+       "low": 0.082,
+       "n": 256
+      },
+      "ok": false
+     }
+    ],
+    "status": "FAIL"
+   },
+   "7": {
+    "checks": [
+     {
+      "check": "source_selection",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9815
+     },
+     {
+      "check": "operand_selection",
+      "floor": 0.95,
+      "ok": false,
+      "value": 0.8691
+     },
+     {
+      "check": "terminal_precision",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9979
+     },
+     {
+      "check": "terminal_recall",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_equal",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_sum",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_larger",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_join",
+      "floor": 0.95,
+      "ok": false,
+      "value": 0.8906
+     },
+     {
+      "check": "two_operand_supported_negq",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "answer_drop": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256
+      },
+      "check": "causal_evidence",
+      "joint_drop": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.9792,
+       "high": 0.9948,
+       "low": 0.9583,
+       "n": 192
+      },
+      "check": "causal_memory",
+      "joint_drop": {
+       "difference": 0.9792,
+       "high": 0.9948,
+       "low": 0.9583,
+       "n": 192
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256
+      },
+      "check": "causal_slots",
+      "joint_drop": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.6055,
+       "high": 0.668,
+       "low": 0.5469,
+       "n": 256
+      },
+      "check": "causal_apra",
+      "joint_drop": {
+       "difference": 0.6055,
+       "high": 0.668,
+       "low": 0.5469,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.0078,
+       "high": 0.0195,
+       "low": 0.0,
+       "n": 256
+      },
+      "check": "causal_feedback",
+      "joint_drop": {
+       "difference": 0.0078,
+       "high": 0.0195,
+       "low": 0.0,
+       "n": 256
+      },
+      "ok": false
+     }
+    ],
+    "status": "FAIL"
+   }
+  },
+  "mechanical": {
+   "checks": [
+    {
+     "check": "q16_native",
+     "ok": true
+    },
+    {
+     "check": "frozen_unchanged_40001",
+     "ok": true
+    },
+    {
+     "check": "stage_checkpoints_reload_40001",
+     "ok": true
+    },
+    {
+     "check": "frozen_unchanged_7",
+     "ok": true
+    },
+    {
+     "check": "stage_checkpoints_reload_7",
+     "ok": true
+    },
+    {
+     "check": "frozen_unchanged_123",
+     "ok": true
+    },
+    {
+     "check": "stage_checkpoints_reload_123",
+     "ok": true
+    }
+   ],
+   "status": "PASS"
+  },
+  "preservation": {
+   "123": {
+    "checks": [
+     {
+      "check": "r13_r13_local",
+      "direct": 0.9889,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 992
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 0.9889
+     },
+     {
+      "check": "r13_r13_lookup",
+      "direct": 0.9529,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0322,
+       "high": 0.0453,
+       "low": 0.021,
+       "n": 807
+      },
+      "ok": true,
+      "value": 0.0322,
+      "with_control": 0.9851
+     },
+     {
+      "check": "r13_r13_chain",
+      "direct": 0.9524,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0281,
+       "high": 0.0403,
+       "low": 0.0172,
+       "n": 819
+      },
+      "ok": true,
+      "value": 0.0281,
+      "with_control": 0.9805
+     },
+     {
+      "check": "r13_r13_register",
+      "direct": 0.2031,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.7969,
+       "high": 0.8751,
+       "low": 0.7083,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.7969,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_register_lookup",
+      "direct": 0.026,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.974,
+       "high": 1.0,
+       "low": 0.9427,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.974,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_delayed",
+      "direct": 0.0938,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.9062,
+       "high": 0.9688,
+       "low": 0.8281,
+       "n": 128
+      },
+      "ok": true,
+      "value": 0.9062,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_temporal",
+      "direct": 0.998,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 1024
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 0.998
+     },
+     {
+      "check": "r13_r13_geometric",
+      "direct": 0.126,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 1024
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 0.126
+     },
+     {
+      "check": "r13_r13_register_chain",
+      "direct": 0.099,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.1771,
+       "high": 0.3491,
+       "low": 0.0312,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.1771,
+      "with_control": 0.276
+     },
+     {
+      "check": "qualified_faculties_retained",
+      "lost": {
+       "assoc4": {
+        "best": 1.0,
+        "final": 0.8852
+       }
+      },
+      "ok": false
+     }
+    ],
+    "status": "FAIL"
+   },
+   "40001": {
+    "checks": [
+     {
+      "check": "r13_r13_local",
+      "direct": 0.997,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 992
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 0.997
+     },
+     {
+      "check": "r13_r13_lookup",
+      "direct": 0.9663,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0217,
+       "high": 0.0314,
+       "low": 0.0121,
+       "n": 831
+      },
+      "ok": true,
+      "value": 0.0217,
+      "with_control": 0.988
+     },
+     {
+      "check": "r13_r13_chain",
+      "direct": 0.9513,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0402,
+       "high": 0.0629,
+       "low": 0.023,
+       "n": 821
+      },
+      "ok": true,
+      "value": 0.0402,
+      "with_control": 0.9915
+     },
+     {
+      "check": "r13_r13_register",
+      "direct": 0.1823,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.8177,
+       "high": 0.8803,
+       "low": 0.7448,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.8177,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_register_lookup",
+      "direct": 0.0938,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.9062,
+       "high": 0.9792,
+       "low": 0.8177,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.9062,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_delayed",
+      "direct": 0.0781,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.9219,
+       "high": 0.9688,
+       "low": 0.8672,
+       "n": 128
+      },
+      "ok": true,
+      "value": 0.9219,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_temporal",
+      "direct": 1.0,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 1024
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_geometric",
+      "direct": 0.1104,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 1024
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 0.1104
+     },
+     {
+      "check": "r13_r13_register_chain",
+      "direct": 0.099,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0208,
+       "high": 0.099,
+       "low": -0.0625,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.0208,
+      "with_control": 0.1198
+     },
+     {
+      "check": "qualified_faculties_retained",
+      "lost": {
+       "assoc4": {
+        "best": 1.0,
+        "final": 0.9441
+       },
+       "works": {
+        "best": 0.9688,
+        "final": 0.875
+       }
+      },
+      "ok": false
+     }
+    ],
+    "status": "FAIL"
+   },
+   "7": {
+    "checks": [
+     {
+      "check": "r13_r13_local",
+      "direct": 0.9869,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 992
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 0.9869
+     },
+     {
+      "check": "r13_r13_lookup",
+      "direct": 0.9275,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0442,
+       "high": 0.0602,
+       "low": 0.0307,
+       "n": 814
+      },
+      "ok": true,
+      "value": 0.0442,
+      "with_control": 0.9717
+     },
+     {
+      "check": "r13_r13_chain",
+      "direct": 0.9045,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0732,
+       "high": 0.0903,
+       "low": 0.0576,
+       "n": 806
+      },
+      "ok": true,
+      "value": 0.0732,
+      "with_control": 0.9777
+     },
+     {
+      "check": "r13_r13_register",
+      "direct": 0.1458,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.8542,
+       "high": 0.9271,
+       "low": 0.7811,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.8542,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_register_lookup",
+      "direct": 0.1406,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.8594,
+       "high": 0.9272,
+       "low": 0.776,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.8594,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_delayed",
+      "direct": 0.0547,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.9453,
+       "high": 0.9844,
+       "low": 0.8906,
+       "n": 128
+      },
+      "ok": true,
+      "value": 0.9453,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_temporal",
+      "direct": 0.9961,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 1024
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 0.9961
+     },
+     {
+      "check": "r13_r13_geometric",
+      "direct": 0.0986,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 1024
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 0.0986
+     },
+     {
+      "check": "r13_r13_register_chain",
+      "direct": 0.099,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.4635,
+       "high": 0.5677,
+       "low": 0.349,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.4635,
+      "with_control": 0.5625
+     },
+     {
+      "check": "qualified_faculties_retained",
+      "lost": {
+       "assoc4": {
+        "best": 1.0,
+        "final": 0.9174
+       }
+      },
+      "ok": false
+     }
+    ],
+    "status": "FAIL"
+   }
+  },
+  "representation": {
+   "checks": [
+    {
+     "check": "exact_key_retrieval",
+     "floor": 0.99,
+     "ok": true,
+     "reads": 45312,
+     "value": 1.0
+    },
+    {
+     "check": "copy_decode_all_bytes",
+     "floor": 0.99,
+     "ok": true,
+     "value": 1.0
+    },
+    {
+     "check": "collision_free_recall",
+     "floor": 0.98,
+     "ok": true,
+     "value": 1.0
+    },
+    {
+     "check": "retention_512",
+     "floor": 0.95,
+     "ok": true,
+     "value": 0.9844
+    },
+    {
+     "check": "selective_erasure",
+     "floor": 0.95,
+     "ok": true,
+     "value": 1.0
+    },
+    {
+     "check": "unrelated_binding_preservation",
+     "floor": 0.99,
+     "ok": true,
+     "value": 1.0
+    }
+   ],
+   "status": "PASS"
+  }
+ },
+ "r16_parent": {
+  "all_groups_pass": false,
+  "composition": {
+   "123": {
+    "checks": [
+     {
+      "check": "register_lookup",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "delayed",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "live",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "snapshot",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "heldout_register_chain",
+      "floor": 0.7,
+      "ok": true,
+      "value": 0.7227
+     },
+     {
+      "check": "multi_operand_equal",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "multi_operand_sum",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "multi_operand_three",
+      "floor": 0.8,
+      "ok": true,
+      "value": 0.9883
+     },
+     {
+      "check": "multi_operand_shared",
+      "floor": 0.8,
+      "ok": true,
+      "value": 0.9961
+     },
+     {
+      "check": "multi_operand_join",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "both_correct_tchain_relevant",
+      "floor": 0.75,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "both_correct_works_relevant",
+      "floor": 0.75,
+      "ok": false,
+      "value": 0.3828
+     },
+     {
+      "check": "both_correct_lives_relevant",
+      "floor": 0.75,
+      "ok": false,
+      "value": 0.2227
+     },
+     {
+      "check": "invariance_tchain_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "invariance_works_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9844
+     },
+     {
+      "check": "invariance_lives_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9883
+     },
+     {
+      "check": "unresolved_tchain_missing",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "unresolved_unresolved_missing",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9883
+     },
+     {
+      "check": "unresolved_works_missing",
+      "floor": 0.95,
+      "ok": false,
+      "value": 0.3359
+     }
+    ],
+    "status": "FAIL"
+   },
+   "40001": {
+    "checks": [
+     {
+      "check": "register_lookup",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "delayed",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "live",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "snapshot",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "heldout_register_chain",
+      "floor": 0.7,
+      "ok": false,
+      "value": 0.2617
+     },
+     {
+      "check": "multi_operand_equal",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "multi_operand_sum",
+      "floor": 0.8,
+      "ok": true,
+      "value": 0.9922
+     },
+     {
+      "check": "multi_operand_three",
+      "floor": 0.8,
+      "ok": true,
+      "value": 0.9961
+     },
+     {
+      "check": "multi_operand_shared",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "multi_operand_join",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "both_correct_tchain_relevant",
+      "floor": 0.75,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "both_correct_works_relevant",
+      "floor": 0.75,
+      "ok": true,
+      "value": 0.8125
+     },
+     {
+      "check": "both_correct_lives_relevant",
+      "floor": 0.75,
+      "ok": false,
+      "value": 0.0195
+     },
+     {
+      "check": "invariance_tchain_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "invariance_works_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9922
+     },
+     {
+      "check": "invariance_lives_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9805
+     },
+     {
+      "check": "unresolved_tchain_missing",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9727
+     },
+     {
+      "check": "unresolved_unresolved_missing",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9766
+     },
+     {
+      "check": "unresolved_works_missing",
+      "floor": 0.95,
+      "ok": false,
+      "value": 0.9219
+     }
+    ],
+    "status": "FAIL"
+   },
+   "7": {
+    "checks": [
+     {
+      "check": "register_lookup",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "delayed",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "live",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "snapshot",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "heldout_register_chain",
+      "floor": 0.7,
+      "ok": false,
+      "value": 0.6914
+     },
+     {
+      "check": "multi_operand_equal",
+      "floor": 0.8,
+      "ok": true,
+      "value": 0.9961
+     },
+     {
+      "check": "multi_operand_sum",
+      "floor": 0.8,
+      "ok": true,
+      "value": 0.9961
+     },
+     {
+      "check": "multi_operand_three",
+      "floor": 0.8,
+      "ok": true,
+      "value": 0.9727
+     },
+     {
+      "check": "multi_operand_shared",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "multi_operand_join",
+      "floor": 0.8,
+      "ok": true,
+      "value": 0.9961
+     },
+     {
+      "check": "both_correct_tchain_relevant",
+      "floor": 0.75,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "both_correct_works_relevant",
+      "floor": 0.75,
+      "ok": false,
+      "value": 0.5078
+     },
+     {
+      "check": "both_correct_lives_relevant",
+      "floor": 0.75,
+      "ok": false,
+      "value": 0.4102
+     },
+     {
+      "check": "invariance_tchain_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "invariance_works_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9961
+     },
+     {
+      "check": "invariance_lives_irrelevant",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "unresolved_tchain_missing",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9766
+     },
+     {
+      "check": "unresolved_unresolved_missing",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9922
+     },
+     {
+      "check": "unresolved_works_missing",
+      "floor": 0.95,
+      "ok": false,
+      "value": 0.6172
+     }
+    ],
+    "status": "FAIL"
+   }
+  },
+  "depth": {
+   "123": {
+    "checks": [
+     {
+      "check": "supplied_count_tchain_d16",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "supplied_count_chase_d16",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9883
+     },
+     {
+      "check": "autonomous_tchain_d4",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "autonomous_tchain_d8",
+      "floor": 0.8,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "autonomous_tchain_d16",
+      "floor": 0.7,
+      "ok": false,
+      "value": 0.1055
+     }
+    ],
+    "status": "FAIL"
+   },
+   "40001": {
+    "checks": [
+     {
+      "check": "supplied_count_tchain_d16",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "supplied_count_chase_d16",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9805
+     },
+     {
+      "check": "autonomous_tchain_d4",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "autonomous_tchain_d8",
+      "floor": 0.8,
+      "ok": true,
+      "value": 0.9297
+     },
+     {
+      "check": "autonomous_tchain_d16",
+      "floor": 0.7,
+      "ok": false,
+      "value": 0.0508
+     }
+    ],
+    "status": "FAIL"
+   },
+   "7": {
+    "checks": [
+     {
+      "check": "supplied_count_tchain_d16",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "supplied_count_chase_d16",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9844
+     },
+     {
+      "check": "autonomous_tchain_d4",
+      "floor": 0.85,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "autonomous_tchain_d8",
+      "floor": 0.8,
+      "ok": true,
+      "value": 0.9805
+     },
+     {
+      "check": "autonomous_tchain_d16",
+      "floor": 0.7,
+      "ok": false,
+      "value": 0.0156
+     }
+    ],
+    "status": "FAIL"
+   }
+  },
+  "faculty": {
+   "123": {
+    "checks": [
+     {
+      "check": "source_selection",
+      "floor": 0.95,
+      "ok": false,
+      "value": 0.9441
+     },
+     {
+      "check": "operand_selection",
+      "floor": 0.95,
+      "ok": false,
+      "value": 0.818
+     },
+     {
+      "check": "terminal_precision",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9979
+     },
+     {
+      "check": "terminal_recall",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_equal",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_sum",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_larger",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_join",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_negq",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "answer_drop": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256
+      },
+      "check": "causal_evidence",
+      "joint_drop": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.9479,
+       "high": 0.9792,
+       "low": 0.9115,
+       "n": 192
+      },
+      "check": "causal_memory",
+      "joint_drop": {
+       "difference": 0.9688,
+       "high": 0.9896,
+       "low": 0.9427,
+       "n": 192
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.6797,
+       "high": 0.7344,
+       "low": 0.6172,
+       "n": 256
+      },
+      "check": "causal_slots",
+      "joint_drop": {
+       "difference": 0.6797,
+       "high": 0.7344,
+       "low": 0.6172,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.5703,
+       "high": 0.6289,
+       "low": 0.5117,
+       "n": 256
+      },
+      "check": "causal_apra",
+      "joint_drop": {
+       "difference": 0.5703,
+       "high": 0.6289,
+       "low": 0.5117,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.0195,
+       "high": 0.0391,
+       "low": 0.0039,
+       "n": 256
+      },
+      "check": "causal_feedback",
+      "joint_drop": {
+       "difference": 0.0195,
+       "high": 0.0391,
+       "low": 0.0039,
+       "n": 256
+      },
+      "ok": false
+     }
+    ],
+    "status": "FAIL"
+   },
+   "40001": {
+    "checks": [
+     {
+      "check": "source_selection",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9711
+     },
+     {
+      "check": "operand_selection",
+      "floor": 0.95,
+      "ok": false,
+      "value": 0.7692
+     },
+     {
+      "check": "terminal_precision",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9968
+     },
+     {
+      "check": "terminal_recall",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_equal",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_sum",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_larger",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_join",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9961
+     },
+     {
+      "check": "two_operand_supported_negq",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "answer_drop": {
+       "difference": 0.9961,
+       "high": 1.0,
+       "low": 0.9883,
+       "n": 256
+      },
+      "check": "causal_evidence",
+      "joint_drop": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.9115,
+       "high": 0.9688,
+       "low": 0.849,
+       "n": 192
+      },
+      "check": "causal_memory",
+      "joint_drop": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 192
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.7031,
+       "high": 0.7539,
+       "low": 0.6484,
+       "n": 256
+      },
+      "check": "causal_slots",
+      "joint_drop": {
+       "difference": 0.7031,
+       "high": 0.7539,
+       "low": 0.6484,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.582,
+       "high": 0.6406,
+       "low": 0.5195,
+       "n": 256
+      },
+      "check": "causal_apra",
+      "joint_drop": {
+       "difference": 0.582,
+       "high": 0.6406,
+       "low": 0.5195,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.0469,
+       "high": 0.0704,
+       "low": 0.0234,
+       "n": 256
+      },
+      "check": "causal_feedback",
+      "joint_drop": {
+       "difference": 0.0508,
+       "high": 0.0781,
+       "low": 0.0273,
+       "n": 256
+      },
+      "ok": false
+     }
+    ],
+    "status": "FAIL"
+   },
+   "7": {
+    "checks": [
+     {
+      "check": "source_selection",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9665
+     },
+     {
+      "check": "operand_selection",
+      "floor": 0.95,
+      "ok": false,
+      "value": 0.8208
+     },
+     {
+      "check": "terminal_precision",
+      "floor": 0.95,
+      "ok": true,
+      "value": 0.9955
+     },
+     {
+      "check": "terminal_recall",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_equal",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_sum",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_larger",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "check": "two_operand_supported_join",
+      "floor": 0.95,
+      "ok": false,
+      "value": 0.8438
+     },
+     {
+      "check": "two_operand_supported_negq",
+      "floor": 0.95,
+      "ok": true,
+      "value": 1.0
+     },
+     {
+      "answer_drop": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256
+      },
+      "check": "causal_evidence",
+      "joint_drop": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.9427,
+       "high": 0.9844,
+       "low": 0.8958,
+       "n": 192
+      },
+      "check": "causal_memory",
+      "joint_drop": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 192
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.6797,
+       "high": 0.7344,
+       "low": 0.6289,
+       "n": 256
+      },
+      "check": "causal_slots",
+      "joint_drop": {
+       "difference": 0.6797,
+       "high": 0.7344,
+       "low": 0.6289,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.6055,
+       "high": 0.668,
+       "low": 0.5469,
+       "n": 256
+      },
+      "check": "causal_apra",
+      "joint_drop": {
+       "difference": 0.6055,
+       "high": 0.668,
+       "low": 0.5469,
+       "n": 256
+      },
+      "ok": true
+     },
+     {
+      "answer_drop": {
+       "difference": 0.0156,
+       "high": 0.0312,
+       "low": 0.0039,
+       "n": 256
+      },
+      "check": "causal_feedback",
+      "joint_drop": {
+       "difference": 0.0195,
+       "high": 0.0353,
+       "low": 0.0039,
+       "n": 256
+      },
+      "ok": false
+     }
+    ],
+    "status": "FAIL"
+   }
+  },
+  "mechanical": {
+   "checks": [
+    {
+     "check": "q16_native",
+     "ok": true
+    },
+    {
+     "check": "frozen_unchanged_40001",
+     "ok": true
+    },
+    {
+     "check": "stage_checkpoints_reload_40001",
+     "ok": true
+    },
+    {
+     "check": "frozen_unchanged_7",
+     "ok": true
+    },
+    {
+     "check": "stage_checkpoints_reload_7",
+     "ok": true
+    },
+    {
+     "check": "frozen_unchanged_123",
+     "ok": true
+    },
+    {
+     "check": "stage_checkpoints_reload_123",
+     "ok": true
+    }
+   ],
+   "status": "PASS"
+  },
+  "preservation": {
+   "123": {
+    "checks": [
+     {
+      "check": "r13_r13_local",
+      "direct": 0.9889,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 992
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 0.9889
+     },
+     {
+      "check": "r13_r13_lookup",
+      "direct": 0.9529,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0322,
+       "high": 0.0453,
+       "low": 0.021,
+       "n": 807
+      },
+      "ok": true,
+      "value": 0.0322,
+      "with_control": 0.9851
+     },
+     {
+      "check": "r13_r13_chain",
+      "direct": 0.9524,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0281,
+       "high": 0.0403,
+       "low": 0.0172,
+       "n": 819
+      },
+      "ok": true,
+      "value": 0.0281,
+      "with_control": 0.9805
+     },
+     {
+      "check": "r13_r13_register",
+      "direct": 0.2031,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.7969,
+       "high": 0.8751,
+       "low": 0.7083,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.7969,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_register_lookup",
+      "direct": 0.026,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.974,
+       "high": 1.0,
+       "low": 0.9427,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.974,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_delayed",
+      "direct": 0.0938,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.9062,
+       "high": 0.9688,
+       "low": 0.8281,
+       "n": 128
+      },
+      "ok": true,
+      "value": 0.9062,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_temporal",
+      "direct": 0.998,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 1024
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 0.998
+     },
+     {
+      "check": "r13_r13_geometric",
+      "direct": 0.126,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 1024
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 0.126
+     },
+     {
+      "check": "r13_r13_register_chain",
+      "direct": 0.099,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.8177,
+       "high": 0.8854,
+       "low": 0.7396,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.8177,
+      "with_control": 0.9167
+     },
+     {
+      "check": "qualified_faculties_retained",
+      "lost": {
+       "assoc4": {
+        "best": 1.0,
+        "final": 0.9524
+       }
+      },
+      "ok": false
+     }
+    ],
+    "status": "FAIL"
+   },
+   "40001": {
+    "checks": [
+     {
+      "check": "r13_r13_local",
+      "direct": 0.997,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 992
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 0.997
+     },
+     {
+      "check": "r13_r13_lookup",
+      "direct": 0.9663,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0217,
+       "high": 0.0314,
+       "low": 0.0121,
+       "n": 831
+      },
+      "ok": true,
+      "value": 0.0217,
+      "with_control": 0.988
+     },
+     {
+      "check": "r13_r13_chain",
+      "direct": 0.9513,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0402,
+       "high": 0.0629,
+       "low": 0.023,
+       "n": 821
+      },
+      "ok": true,
+      "value": 0.0402,
+      "with_control": 0.9915
+     },
+     {
+      "check": "r13_r13_register",
+      "direct": 0.1823,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.8177,
+       "high": 0.8803,
+       "low": 0.7448,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.8177,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_register_lookup",
+      "direct": 0.0938,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.9062,
+       "high": 0.9792,
+       "low": 0.8177,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.9062,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_delayed",
+      "direct": 0.0781,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.9219,
+       "high": 0.9688,
+       "low": 0.8672,
+       "n": 128
+      },
+      "ok": true,
+      "value": 0.9219,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_temporal",
+      "direct": 1.0,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 1024
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_geometric",
+      "direct": 0.1104,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 1024
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 0.1104
+     },
+     {
+      "check": "r13_r13_register_chain",
+      "direct": 0.099,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.5052,
+       "high": 0.599,
+       "low": 0.4062,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.5052,
+      "with_control": 0.6042
+     },
+     {
+      "check": "qualified_faculties_retained",
+      "lost": {
+       "works": {
+        "best": 0.9688,
+        "final": 0.7969
+       }
+      },
+      "ok": false
+     }
+    ],
+    "status": "FAIL"
+   },
+   "7": {
+    "checks": [
+     {
+      "check": "r13_r13_local",
+      "direct": 0.9869,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 992
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 0.9869
+     },
+     {
+      "check": "r13_r13_lookup",
+      "direct": 0.9275,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0442,
+       "high": 0.0602,
+       "low": 0.0307,
+       "n": 814
+      },
+      "ok": true,
+      "value": 0.0442,
+      "with_control": 0.9717
+     },
+     {
+      "check": "r13_r13_chain",
+      "direct": 0.9045,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0732,
+       "high": 0.0903,
+       "low": 0.0576,
+       "n": 806
+      },
+      "ok": true,
+      "value": 0.0732,
+      "with_control": 0.9777
+     },
+     {
+      "check": "r13_r13_register",
+      "direct": 0.1458,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.8542,
+       "high": 0.9271,
+       "low": 0.7811,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.8542,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_register_lookup",
+      "direct": 0.1406,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.8594,
+       "high": 0.9272,
+       "low": 0.776,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.8594,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_delayed",
+      "direct": 0.0547,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.9453,
+       "high": 0.9844,
+       "low": 0.8906,
+       "n": 128
+      },
+      "ok": true,
+      "value": 0.9453,
+      "with_control": 1.0
+     },
+     {
+      "check": "r13_r13_temporal",
+      "direct": 0.9961,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 1024
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 0.9961
+     },
+     {
+      "check": "r13_r13_geometric",
+      "direct": 0.0986,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 1024
+      },
+      "ok": true,
+      "value": 0.0,
+      "with_control": 0.0986
+     },
+     {
+      "check": "r13_r13_register_chain",
+      "direct": 0.099,
+      "floor": -0.02,
+      "interval": {
+       "difference": 0.8958,
+       "high": 0.9688,
+       "low": 0.8073,
+       "n": 192
+      },
+      "ok": true,
+      "value": 0.8958,
+      "with_control": 0.9948
+     },
+     {
+      "check": "qualified_faculties_retained",
+      "lost": {
+       "assoc4": {
+        "best": 1.0,
+        "final": 0.9202
+       },
+       "works": {
+        "best": 1.0,
+        "final": 0.6406
+       }
+      },
+      "ok": false
+     }
+    ],
+    "status": "FAIL"
+   }
+  },
+  "representation": {
+   "checks": [
+    {
+     "check": "exact_key_retrieval",
+     "floor": 0.99,
+     "ok": true,
+     "reads": 45312,
+     "value": 1.0
+    },
+    {
+     "check": "copy_decode_all_bytes",
+     "floor": 0.99,
+     "ok": true,
+     "value": 1.0
+    },
+    {
+     "check": "collision_free_recall",
+     "floor": 0.98,
+     "ok": true,
+     "value": 1.0
+    },
+    {
+     "check": "retention_512",
+     "floor": 0.95,
+     "ok": true,
+     "value": 0.9844
+    },
+    {
+     "check": "selective_erasure",
+     "floor": 0.95,
+     "ok": true,
+     "value": 1.0
+    },
+    {
+     "check": "unrelated_binding_preservation",
+     "floor": 0.99,
+     "ok": true,
+     "value": 1.0
+    }
+   ],
+   "status": "PASS"
+  }
+ }
+}

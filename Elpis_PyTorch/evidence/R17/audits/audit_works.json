@@ -1,0 +1,663 @@
+{
+ "40001": {
+  "transitions": [
+   {
+    "from": "s3_ersa",
+    "to": "s3_apra_decode",
+    "before": {
+     "works": 0.7812,
+     "lives": 0.25,
+     "tchain_d4": 0.9766,
+     "register_lookup": 0.9935
+    },
+    "after": {
+     "works": 0.125,
+     "lives": 0.0,
+     "tchain_d4": 0.7266,
+     "register_lookup": 0.9935
+    },
+    "producer_drift": {
+     "r_cos": 1.0,
+     "attr_cos": 0.5234,
+     "evidence_cos": 0.7715,
+     "status_agreement": 0.9144
+    },
+    "changed_owners": [
+     "apra",
+     "compute",
+     "observe",
+     "output"
+    ],
+    "lost": [
+     "works",
+     "lives",
+     "tchain_d4"
+    ],
+    "transplants": {
+     "only_apra_advanced": {
+      "works": 0.8047,
+      "lives": 0.2578,
+      "tchain_d4": 0.9844
+     },
+     "apra_restored": {
+      "works": 0.1328,
+      "lives": 0.0,
+      "tchain_d4": 0.7031
+     },
+     "only_compute_advanced": {
+      "works": 0.7812,
+      "lives": 0.25,
+      "tchain_d4": 0.9766
+     },
+     "compute_restored": {
+      "works": 0.125,
+      "lives": 0.0,
+      "tchain_d4": 0.7266
+     },
+     "only_observe_advanced": {
+      "works": 0.1328,
+      "lives": 0.0,
+      "tchain_d4": 0.7422
+     },
+     "observe_restored": {
+      "works": 0.8047,
+      "lives": 0.2578,
+      "tchain_d4": 0.8672
+     },
+     "only_output_advanced": {
+      "works": 0.7812,
+      "lives": 0.25,
+      "tchain_d4": 0.8516
+     },
+     "output_restored": {
+      "works": 0.125,
+      "lives": 0.0,
+      "tchain_d4": 0.7656
+     }
+    }
+   },
+   {
+    "from": "s3_output",
+    "to": "s4_compose",
+    "before": {
+     "works": 0.125,
+     "lives": 0.0,
+     "tchain_d4": 0.7344,
+     "register_lookup": 0.9935
+    },
+    "after": {
+     "works": 0.0781,
+     "lives": 0.3438,
+     "tchain_d4": 0.0234,
+     "register_lookup": 0.987
+    },
+    "producer_drift": {
+     "r_cos": -0.2559,
+     "attr_cos": 0.3457,
+     "evidence_cos": 0.5772,
+     "status_agreement": 0.5202
+    },
+    "changed_owners": [
+     "apra",
+     "composer",
+     "compute",
+     "decide",
+     "memory",
+     "observe",
+     "orient",
+     "output",
+     "revision"
+    ],
+    "lost": [
+     "tchain_d4"
+    ],
+    "transplants": {
+     "only_apra_advanced": {
+      "tchain_d4": 0.7422
+     },
+     "apra_restored": {
+      "tchain_d4": 0.0234
+     },
+     "only_composer_advanced": {
+      "tchain_d4": 0.7812
+     },
+     "composer_restored": {
+      "tchain_d4": 0.0
+     },
+     "only_compute_advanced": {
+      "tchain_d4": 0.7344
+     },
+     "compute_restored": {
+      "tchain_d4": 0.0234
+     },
+     "only_decide_advanced": {
+      "tchain_d4": 0.0625
+     },
+     "decide_restored": {
+      "tchain_d4": 0.0
+     },
+     "only_memory_advanced": {
+      "tchain_d4": 0.7344
+     },
+     "memory_restored": {
+      "tchain_d4": 0.0234
+     },
+     "only_observe_advanced": {
+      "tchain_d4": 0.5156
+     },
+     "observe_restored": {
+      "tchain_d4": 0.9453
+     },
+     "only_orient_advanced": {
+      "tchain_d4": 0.0
+     },
+     "orient_restored": {
+      "tchain_d4": 0.0
+     },
+     "only_output_advanced": {
+      "tchain_d4": 0.0859
+     },
+     "output_restored": {
+      "tchain_d4": 0.0156
+     },
+     "only_revision_advanced": {
+      "tchain_d4": 0.7344
+     },
+     "revision_restored": {
+      "tchain_d4": 0.0234
+     }
+    }
+   },
+   {
+    "from": "s5_auto",
+    "to": "s6_joint",
+    "before": {
+     "works": 0.4219,
+     "lives": 0.0703,
+     "tchain_d4": 1.0,
+     "register_lookup": 0.9961
+    },
+    "after": {
+     "works": 0.1172,
+     "lives": 0.2578,
+     "tchain_d4": 1.0,
+     "register_lookup": 1.0
+    },
+    "producer_drift": {
+     "r_cos": 0.9215,
+     "attr_cos": 0.93,
+     "evidence_cos": 0.9395,
+     "status_agreement": 0.5898
+    },
+    "changed_owners": [
+     "apra",
+     "composer",
+     "compute",
+     "decide",
+     "memory",
+     "observe",
+     "orient",
+     "output",
+     "revision"
+    ],
+    "lost": [
+     "works"
+    ],
+    "transplants": {
+     "only_apra_advanced": {
+      "works": 0.4219
+     },
+     "apra_restored": {
+      "works": 0.1172
+     },
+     "only_composer_advanced": {
+      "works": 0.1953
+     },
+     "composer_restored": {
+      "works": 0.4219
+     },
+     "only_compute_advanced": {
+      "works": 0.4219
+     },
+     "compute_restored": {
+      "works": 0.1172
+     },
+     "only_decide_advanced": {
+      "works": 0.4453
+     },
+     "decide_restored": {
+      "works": 0.1172
+     },
+     "only_memory_advanced": {
+      "works": 0.4219
+     },
+     "memory_restored": {
+      "works": 0.1172
+     },
+     "only_observe_advanced": {
+      "works": 0.3281
+     },
+     "observe_restored": {
+      "works": 0.1094
+     },
+     "only_orient_advanced": {
+      "works": 0.3359
+     },
+     "orient_restored": {
+      "works": 0.2656
+     },
+     "only_output_advanced": {
+      "works": 0.4219
+     },
+     "output_restored": {
+      "works": 0.1172
+     },
+     "only_revision_advanced": {
+      "works": 0.4219
+     },
+     "revision_restored": {
+      "works": 0.1172
+     }
+    }
+   }
+  ],
+  "producer_gradient_cosine_relation_vs_stage_mix": {
+   "checkpoint": "s3_ersa",
+   "stage_mix_of": "s3_apra_decode",
+   "observe": -0.0827,
+   "orient": 0.1515,
+   "composer": -0.1165
+  }
+ },
+ "123": {
+  "transitions": [
+   {
+    "from": "s3_output",
+    "to": "s4_compose",
+    "before": {
+     "works": 0.8203,
+     "lives": 0.1406,
+     "tchain_d4": 0.8906,
+     "register_lookup": 0.9961
+    },
+    "after": {
+     "works": 0.0859,
+     "lives": 0.0234,
+     "tchain_d4": 1.0,
+     "register_lookup": 0.6302
+    },
+    "producer_drift": {
+     "r_cos": 0.0837,
+     "attr_cos": 0.1431,
+     "evidence_cos": 0.7857,
+     "status_agreement": 0.4186
+    },
+    "changed_owners": [
+     "apra",
+     "composer",
+     "compute",
+     "decide",
+     "memory",
+     "observe",
+     "orient",
+     "output",
+     "revision"
+    ],
+    "lost": [
+     "works",
+     "lives",
+     "register_lookup"
+    ],
+    "transplants": {
+     "only_apra_advanced": {
+      "works": 0.8281,
+      "lives": 0.1328,
+      "register_lookup": 0.9961
+     },
+     "apra_restored": {
+      "works": 0.0859,
+      "lives": 0.0234,
+      "register_lookup": 0.6302
+     },
+     "only_composer_advanced": {
+      "works": 0.6875,
+      "lives": 0.0391,
+      "register_lookup": 0.9948
+     },
+     "composer_restored": {
+      "works": 0.0156,
+      "lives": 0.0078,
+      "register_lookup": 0.6289
+     },
+     "only_compute_advanced": {
+      "works": 0.8203,
+      "lives": 0.1406,
+      "register_lookup": 0.9961
+     },
+     "compute_restored": {
+      "works": 0.0859,
+      "lives": 0.0234,
+      "register_lookup": 0.6302
+     },
+     "only_decide_advanced": {
+      "works": 0.7422,
+      "lives": 0.0547,
+      "register_lookup": 0.0964
+     },
+     "decide_restored": {
+      "works": 0.0312,
+      "lives": 0.0,
+      "register_lookup": 0.8737
+     },
+     "only_memory_advanced": {
+      "works": 0.8203,
+      "lives": 0.1406,
+      "register_lookup": 0.9961
+     },
+     "memory_restored": {
+      "works": 0.0859,
+      "lives": 0.0234,
+      "register_lookup": 0.6302
+     },
+     "only_observe_advanced": {
+      "works": 0.0078,
+      "lives": 0.0078,
+      "register_lookup": 0.9974
+     },
+     "observe_restored": {
+      "works": 0.0859,
+      "lives": 0.0625,
+      "register_lookup": 0.6315
+     },
+     "only_orient_advanced": {
+      "works": 0.0859,
+      "lives": 0.0469,
+      "register_lookup": 0.8737
+     },
+     "orient_restored": {
+      "works": 0.5391,
+      "lives": 0.0078,
+      "register_lookup": 0.7487
+     },
+     "only_output_advanced": {
+      "works": 0.8203,
+      "lives": 0.1328,
+      "register_lookup": 0.9961
+     },
+     "output_restored": {
+      "works": 0.0859,
+      "lives": 0.0234,
+      "register_lookup": 0.6302
+     },
+     "only_revision_advanced": {
+      "works": 0.8203,
+      "lives": 0.1406,
+      "register_lookup": 0.9961
+     },
+     "revision_restored": {
+      "works": 0.0859,
+      "lives": 0.0234,
+      "register_lookup": 0.6302
+     }
+    }
+   },
+   {
+    "from": "s4_compose",
+    "to": "s5_auto",
+    "before": {
+     "works": 0.0859,
+     "lives": 0.0234,
+     "tchain_d4": 1.0,
+     "register_lookup": 0.6302
+    },
+    "after": {
+     "works": 0.0234,
+     "lives": 0.0234,
+     "tchain_d4": 1.0,
+     "register_lookup": 1.0
+    },
+    "producer_drift": {
+     "r_cos": 0.7541,
+     "attr_cos": 1.0,
+     "evidence_cos": 1.0,
+     "status_agreement": 1.0
+    },
+    "changed_owners": [
+     "apra",
+     "composer",
+     "compute",
+     "decide",
+     "memory",
+     "orient",
+     "output",
+     "revision"
+    ],
+    "lost": [],
+    "transplants": {
+     "only_apra_advanced": {
+      "works": 0.0859
+     },
+     "apra_restored": {
+      "works": 0.0234
+     },
+     "only_composer_advanced": {
+      "works": 0.0859
+     },
+     "composer_restored": {
+      "works": 0.0234
+     },
+     "only_compute_advanced": {
+      "works": 0.0859
+     },
+     "compute_restored": {
+      "works": 0.0234
+     },
+     "only_decide_advanced": {
+      "works": 0.0859
+     },
+     "decide_restored": {
+      "works": 0.0234
+     },
+     "only_memory_advanced": {
+      "works": 0.0859
+     },
+     "memory_restored": {
+      "works": 0.0234
+     },
+     "only_orient_advanced": {
+      "works": 0.0234
+     },
+     "orient_restored": {
+      "works": 0.0859
+     },
+     "only_output_advanced": {
+      "works": 0.0859
+     },
+     "output_restored": {
+      "works": 0.0234
+     },
+     "only_revision_advanced": {
+      "works": 0.0859
+     },
+     "revision_restored": {
+      "works": 0.0234
+     }
+    }
+   }
+  ],
+  "producer_gradient_cosine_relation_vs_stage_mix": {
+   "checkpoint": "s3_output",
+   "stage_mix_of": "s4_compose",
+   "observe": 0.698,
+   "orient": 0.872,
+   "composer": 0.5408
+  }
+ },
+ "7": {
+  "transitions": [
+   {
+    "from": "s3_ersa",
+    "to": "s3_apra_decode",
+    "before": {
+     "works": 0.875,
+     "lives": 0.1953,
+     "tchain_d4": 0.6719,
+     "register_lookup": 0.7318
+    },
+    "after": {
+     "works": 0.7422,
+     "lives": 0.0156,
+     "tchain_d4": 0.7344,
+     "register_lookup": 0.7318
+    },
+    "producer_drift": {
+     "r_cos": 1.0,
+     "attr_cos": 0.4389,
+     "evidence_cos": 0.8155,
+     "status_agreement": 0.9867
+    },
+    "changed_owners": [
+     "apra",
+     "compute",
+     "observe",
+     "output"
+    ],
+    "lost": [
+     "works",
+     "lives"
+    ],
+    "transplants": {
+     "only_apra_advanced": {
+      "works": 0.9141,
+      "lives": 0.1953
+     },
+     "apra_restored": {
+      "works": 0.7656,
+      "lives": 0.0156
+     },
+     "only_compute_advanced": {
+      "works": 0.875,
+      "lives": 0.1953
+     },
+     "compute_restored": {
+      "works": 0.7422,
+      "lives": 0.0156
+     },
+     "only_observe_advanced": {
+      "works": 0.7656,
+      "lives": 0.0156
+     },
+     "observe_restored": {
+      "works": 0.8828,
+      "lives": 0.1719
+     },
+     "only_output_advanced": {
+      "works": 0.8438,
+      "lives": 0.1797
+     },
+     "output_restored": {
+      "works": 0.7422,
+      "lives": 0.0156
+     }
+    }
+   },
+   {
+    "from": "s3_output",
+    "to": "s4_compose",
+    "before": {
+     "works": 0.7422,
+     "lives": 0.0156,
+     "tchain_d4": 0.7266,
+     "register_lookup": 0.7318
+    },
+    "after": {
+     "works": 0.6953,
+     "lives": 0.0234,
+     "tchain_d4": 1.0,
+     "register_lookup": 1.0
+    },
+    "producer_drift": {
+     "r_cos": 0.4137,
+     "attr_cos": 0.3487,
+     "evidence_cos": 0.7092,
+     "status_agreement": 0.832
+    },
+    "changed_owners": [
+     "apra",
+     "composer",
+     "compute",
+     "decide",
+     "memory",
+     "observe",
+     "orient",
+     "output",
+     "revision"
+    ],
+    "lost": [],
+    "transplants": {
+     "only_apra_advanced": {
+      "works": 0.75
+     },
+     "apra_restored": {
+      "works": 0.6953
+     },
+     "only_composer_advanced": {
+      "works": 0.1484
+     },
+     "composer_restored": {
+      "works": 0.1641
+     },
+     "only_compute_advanced": {
+      "works": 0.7422
+     },
+     "compute_restored": {
+      "works": 0.6953
+     },
+     "only_decide_advanced": {
+      "works": 0.8516
+     },
+     "decide_restored": {
+      "works": 0.3438
+     },
+     "only_memory_advanced": {
+      "works": 0.7422
+     },
+     "memory_restored": {
+      "works": 0.6953
+     },
+     "only_observe_advanced": {
+      "works": 0.4531
+     },
+     "observe_restored": {
+      "works": 0.6797
+     },
+     "only_orient_advanced": {
+      "works": 0.3125
+     },
+     "orient_restored": {
+      "works": 0.3203
+     },
+     "only_output_advanced": {
+      "works": 0.7109
+     },
+     "output_restored": {
+      "works": 0.6953
+     },
+     "only_revision_advanced": {
+      "works": 0.7188
+     },
+     "revision_restored": {
+      "works": 0.6953
+     }
+    }
+   }
+  ],
+  "producer_gradient_cosine_relation_vs_stage_mix": {
+   "checkpoint": "s3_ersa",
+   "stage_mix_of": "s3_apra_decode",
+   "observe": 0.0651,
+   "orient": -0.3383,
+   "composer": -0.2931
+  }
+ }
+}

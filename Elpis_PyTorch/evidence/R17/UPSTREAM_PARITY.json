@@ -1,0 +1,71 @@
+{
+ "spec": "K=g*V/rms(V); a=softmax_m(q.K); sum_m a_m V_m; FP32",
+ "eps": 1e-06,
+ "pinned_commit": "078be52ccd99e4c573dd8d702293bd53bb841727",
+ "cases": {
+  "random/float32": {
+   "vectorized": {
+    "output_max_error": 1.0132789611816406e-06,
+    "gradient_max_error": 0.0001678466796875
+   },
+   "converter_fold": {
+    "output_max_error": 1.9371509552001953e-06,
+    "gradient_max_error": 0.00018310546875
+   },
+   "pinned": {
+    "output_max_error": 1.0132789611816406e-06,
+    "gradient_max_error": 0.0001678466796875
+   },
+   "pinned_sha256": "eba62868f2a509a10408cea0fd5843d8acdf886019f23ef714061d9c24f658a9"
+  },
+  "random/bfloat16": {
+   "vectorized": {
+    "output_max_error": 0.015625,
+    "gradient_max_error": 0.563751220703125
+   },
+   "converter_fold": {
+    "output_max_error": 0.0,
+    "gradient_max_error": 0.001953125
+   },
+   "pinned": {
+    "output_max_error": 0.015625,
+    "gradient_max_error": 0.563751220703125
+   },
+   "pinned_sha256": "eba62868f2a509a10408cea0fd5843d8acdf886019f23ef714061d9c24f658a9"
+  },
+  "initial/float32": {
+   "vectorized": {
+    "output_max_error": 0.0,
+    "gradient_max_error": 1.9073486328125e-05
+   },
+   "converter_fold": {
+    "output_max_error": 0.0,
+    "gradient_max_error": 1.9073486328125e-05
+   },
+   "pinned": {
+    "output_max_error": 0.0,
+    "gradient_max_error": 1.9073486328125e-05
+   },
+   "pinned_sha256": "eba62868f2a509a10408cea0fd5843d8acdf886019f23ef714061d9c24f658a9"
+  },
+  "initial/bfloat16": {
+   "vectorized": {
+    "output_max_error": 0.0,
+    "gradient_max_error": 0.04800152778625488
+   },
+   "converter_fold": {
+    "output_max_error": 0.0,
+    "gradient_max_error": 1.1444091796875e-05
+   },
+   "pinned": {
+    "output_max_error": 0.0,
+    "gradient_max_error": 0.04800152778625488
+   },
+   "pinned_sha256": "eba62868f2a509a10408cea0fd5843d8acdf886019f23ef714061d9c24f658a9"
+  }
+ },
+ "initial_query_is_uniform_mean": 0.0,
+ "single_source_passthrough_exact": true,
+ "learned_scalars_at_41_sites_width_512": 41984,
+ "pinned": "compared"
+}
