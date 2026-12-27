@@ -32,12 +32,13 @@ COUNTS = r15.COUNTS
 # request markers and record type bytes: disjoint from every legacy alphabet
 TCHAIN, COUNTED, EQUAL, LARGER, SUM, SELECT, THREE, SHARED, NEGQ, INVERSEQ, ACCUM, MOVEDQ, CONFLICT, MULTI = \
     range(0x90, 0x9E)
+PICK3, SWITCHQ = 0x9E, 0x9F                  # R17 diagnostics: same-prefix operands, remembered switch
 T_REF, T_END, T_MOVED, T_NOTE, T_NOT, T_FLAG = range(0xA0, 0xA6)
 REL1, REL2 = 0xA8, 0xA9
 YES, NO, DISAGREE = 0xB8, 0xB9, 0xBA
 
 NEW_KINDS = ('tchain', 'counted', 'equal', 'larger', 'sum', 'select', 'three', 'shared', 'negq', 'inverse',
-             'accum', 'movedq', 'conflict', 'multi')
+             'accum', 'movedq', 'conflict', 'multi', 'pick3', 'switchq')
 KINDS = r15.KINDS + NEW_KINDS
 KIND = {name: i for i, name in enumerate(KINDS)}
 DIRECT_KINDS = ('local', 'temporal', 'geometric')
@@ -547,10 +548,86 @@ def multi(seed: int, rows: int = 8, length: int = 32, *, depths=(1, 2, 3), ask_r
                   records[_key(path[-1])][1])
     return b.finish()
 
+def pick3(seed: int, rows: int = 8, length: int = 32, *, ask_rate: float = 0.12, questions: int | None = None,
+          names: tuple = NAMES) -> Episode:
+    """``P d p1 p2``: follow whichever of the two identities named by p1 and p2 ends in ``d``. Both are three
+    bytes and share their first two, so a scorer that reads two bytes cannot tell the two candidates apart."""
+    b = _Builder('pick3', seed, rows, length)
+    g = b.g
+    for r in range(rows):
+        firsts = r15._perm(g, list(names))[:8]
+        heads = [(x, y) for x, y in zip(r15._perm(g, list(names)), r15._perm(g, list(names)))][:4]
+        records, pairs = {}, []
+        for i in range(0, 8, 2):
+            a, c = firsts[i], firsts[i + 1]
+            head = heads[i // 2]
+            d1, d2 = r15._perm(g, list(DIGITS))[:2]
+            ids = [(*head, d1), (*head, d2)]
+            answers = r15._perm(g, list(names))[:2]
+            for who, ident, answer in zip((a, c), ids, answers):
+                records[_key((who,))] = _value(T_REF, *ident)
+                records[_key(ident)] = _value(T_END, answer)
+            pairs.append((a, c, ids, answers))
+        _filler_records(g, names, records)
+        b.tables[r] = _pages(g, records)
+        for t in _positions(g, length, ask_rate, questions, step=6):
+            a, c, ids, answers = r15._choice(g, pairs)
+            swap = float(torch.rand((), generator=g)) < 0.5
+            first, second = (c, a) if swap else (a, c)
+            held = (ids[1], ids[0]) if swap else (ids[0], ids[1])
+            which = r15._rand(g, 2)
+            target = held[which]
+            answer = records[_key(target)][1]
+            goals = [(QUERY, _key((first,))), (STORE, None), (QUERY, _key((second,))), (STORE, None),
+                     (QUERY, _key(target)), (FINISH, None)]
+            b.ask(r, t, [PICK3, target[2], first, second], goals, answer)
+    return b.finish()
+
+
+def switchq(seed: int, rows: int = 8, length: int = 32, *, depths=(3, 4, 5, 6), ask_rate: float = 0.12,
+            questions: int | None = None, names: tuple = NAMES, switch_rate: float = 0.7) -> Episode:
+    """``V K``: each record names a primary and an alternate successor. Follow primaries until a 'moved' record;
+    from it on, follow alternates. Later records do not repeat the switch, so it has to be remembered; the matched
+    chains without a switch are identical up to that record."""
+    b = _Builder('switchq', seed, rows, length)
+    g = b.g
+    for r in range(rows):
+        d = max(depths)
+        order = r15._perm(g, list(names))
+        main, spare = order[:d], order[d:]
+        move = r15._rand(g, d - 2) if float(torch.rand((), generator=g)) < switch_rate else None
+        records = {}
+        for i in range(d):
+            decoy = r15._choice(g, spare)
+            if i == d - 1:
+                records[_key((main[i],))] = _value(T_END, r15._choice(g, names))
+                continue
+            after = move is not None and i >= move
+            pair = (decoy, main[i + 1]) if after else (main[i + 1], decoy)
+            records[_key((main[i],))] = _value(T_MOVED if i == move else T_REF, *pair)
+        for n in spare:                                             # decoys end at once with another answer
+            records[_key((n,))] = _value(T_END, r15._choice(g, names))
+        b.tables[r] = _pages(g, records)
+        for t in _positions(g, length, ask_rate, questions):
+            start = d - r15._choice(g, list(depths))
+            if move is not None and start > move:      # the switch record is never seen: primaries, to a decoy
+                decoy = records[_key((main[start],))][1]
+                goals = [(QUERY, _key((main[start],))), (QUERY, _key((decoy,)))]
+                answer = records[_key((decoy,))][1]
+            else:
+                goals = []
+                for i in range(start, d):
+                    goals.append((QUERY, _key((main[i],))))
+                    if i == move:
+                        goals.append((REVISE, None))
+                answer = records[_key((main[d - 1],))][1]
+            b.ask(r, t, [SWITCHQ, main[start]], goals + [(FINISH, None)], answer)
+    return b.finish()
+
 
 NEW = {'tchain': tchain, 'counted': counted, 'equal': equal, 'larger': larger, 'sum': sum_, 'select': select,
        'three': three, 'shared': shared, 'negq': negq, 'inverse': inverse, 'accum': accum, 'movedq': movedq,
-       'conflict': conflict, 'multi': multi}
+       'conflict': conflict, 'multi': multi, 'pick3': pick3, 'switchq': switchq}
 
 
 def make(family: str, seed: int, rows: int = 8, **options) -> Episode:

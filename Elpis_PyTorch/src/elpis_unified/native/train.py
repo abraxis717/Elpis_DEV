@@ -129,6 +129,8 @@ def episode(family: str, seed: int, rows: int, depth: int, step: int):
         options = {'counts': upto}
     elif family == 'accum':
         options = {'depths': tuple(range(2, max(3, min(depth, 6) + 1)))}
+    elif family == 'switchq':
+        options = {'depths': tuple(range(3, max(4, min(depth, 6) + 1)))}
     elif family in ('assoc', 'overwrite', 'erase'):
         options = {'load': 1 + step % 4}
     return tasks.make(family, tasks.episode_seed(seed, 'train', step), rows, **options)

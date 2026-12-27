@@ -246,12 +246,17 @@ class NativeInterfaces(nn.Module):
         return self.compute['net'](x)
 
 
-def attach(tower, config: NativeConfig, *, seed: int | None = None) -> NativeInterfaces:
-    """Build the interfaces deterministically under ``tower.relational.native``."""
+def attach(tower, config: NativeConfig, *, seed: int | None = None, r17=None) -> NativeInterfaces:
+    """Build the interfaces deterministically under ``tower.relational.native``. ``r17`` (an ``R17Config``) adds
+    the opt-in R17 routing modules from their own seeded stream, after every R16 module."""
     if tower.relational is None:
         raise ValueError('native control needs the relational substrate (the direct path)')
-    with seeded(tower.config.seed if seed is None else seed, 'relational-r16'):
+    seed = tower.config.seed if seed is None else seed
+    with seeded(seed, 'relational-r16'):
         module = NativeInterfaces(config)
+    if r17 is not None:
+        from .r17 import additions
+        additions(module, r17, seed)
     tower.relational.native = module.to(tower.device, tower.dtype)
     tower.authority.capture()
     return tower.relational.native
