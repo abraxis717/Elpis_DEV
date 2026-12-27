@@ -110,9 +110,16 @@ def summarize(screens: Screens, plan: dict) -> dict:
                            'preserved_targets': t.get('preserved')}
             stages = [s['name'] for s in t.get('stages', [])]
             battery = t.get('battery', {})
-            if battery and stages and stages[-1] in battery and 'works' in battery[stages[-1]]:
-                best = max(battery[s]['works'][0] for s in stages if s in battery)
-                row['works_final_minus_best'] = round(battery[stages[-1]]['works'][0] - best, 4)
+            if battery and stages and stages[-1] in battery:
+                final = battery[stages[-1]]
+                row['retention'] = {probe: [battery[s][probe][0] for s in stages if s in battery] for probe in final}
+                best = {probe: max(values) for probe, values in row['retention'].items()}
+                # the R16 preservation rule: a capability that reached .95 must end within .03 of its best
+                row['lost_capabilities'] = {probe: {'best': best[probe], 'final': final[probe][0]} for probe in final
+                                            if best[probe] >= 0.95 and final[probe][0] < best[probe] - 0.03}
+                if 'works' in final:
+                    row['works_final_minus_best'] = round(final['works'][0] - best['works'], 4)
+                row['stages'] = [s for s in stages if s in battery]
         out['arms'][arm] = row
     for name, (o, a, b, ab) in SQUARES.items():
         if not all(screens.records(x) for x in (o, a, b, ab)):
@@ -126,13 +133,13 @@ def summarize(screens: Screens, plan: dict) -> dict:
 def markdown(out: dict) -> str:
     cols = ('works', 'lives', 'owned', 'owner', 'register_chase', 'multi_d3', 'tchain_d12', 'tchain_d16', 'movedq',
             'equal', 'live', 'r13_local')
-    lines = ['| arm | +params | macro vs parent | ' + ' | '.join(cols) + ' | floors failed | viable for |',
-             '|---' * (len(cols) + 5) + '|']
+    lines = ['| arm | +params | macro vs parent | ' + ' | '.join(cols) + ' | floors failed | lost in training | viable for |',
+             '|---' * (len(cols) + 6) + '|']
     for arm, row in out['arms'].items():
         viable = ', '.join(m for m, t in row['targets'].items() if t['viable']) or '-'
         lines.append(f"| {arm} | {row.get('cost', {}).get('added_parameters', '-')} | {row['macro_minus_parent']:+.3f} | "
                      + ' | '.join(f"{row['scores'][c]:.2f}" if row['scores'].get(c) is not None else '-' for c in cols)
-                     + f" | {len(row['floors_failed'])} | {viable} |")
+                     + f" | {len(row['floors_failed'])} | {len(row.get('lost_capabilities', {}))} | {viable} |")
     lines.append('')
     lines.append(f"Not run: {', '.join(out['not_run']) or 'none'}")
     return '\n'.join(lines) + '\n'
