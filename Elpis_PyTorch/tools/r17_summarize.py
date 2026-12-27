@@ -27,7 +27,9 @@ ROOT = HERE.parent
 SQUARES = {'z_by_segment': ('parent', 'zproj', 'seg', 'zproj_seg'),
            'replay_by_preservation': ('parent', 'replay', 'preserve', 'replay_preserve'),
            'typed_by_conditional': ('reader_static', 'typed_static', 'reader_cond', 'typed_cond'),
-           'gate_by_anchor': ('gate_none', 'anchor_reader_nogate', 'reader_cond', 'anchor_reader')}
+           'gate_by_anchor': ('gate_none', 'anchor_reader_nogate', 'reader_cond', 'anchor_reader'),
+           'replay_by_destination': ('zproj', 'combo_z_replay', 'combo_z_stop', 'combo_z_replay_stop')}
+FULL_SQUARES = {'z_by_count_view': ('parent', 'zproj', 'nocounter', 'combo_z_stop')}      # base, A, B, both
 SQUARE_ENTRIES = ('works', 'lives', 'owned', 'owner', 'register_chase', 'multi_d3', 'tchain_d12', 'tchain_d16')
 
 
@@ -180,6 +182,18 @@ def full_runs(cache: Path, plan: dict, seeds=(40001, 7, 123)) -> dict:
                 out['arms'][arm].setdefault('cost', {})[str(seed)] = {
                     'native_parameters': t.get('native_parameters'), 'train_seconds': t.get('seconds'),
                     'updates': sum(st['steps'] for st in t.get('stages', []))}
+    out['squares'] = {}
+    for name, (o, a, b, ab) in FULL_SQUARES.items():
+        weights = {ab: 1, a: -1, b: -1, o: 1}
+        for split, stem in SPLITS.items():
+            for seed in seeds:
+                runs = Screens(cache, seed, stem)
+                if not all(runs.records(x) for x in weights):
+                    continue
+                entries = [e for e in SQUARE_ENTRIES if all(e in runs.records(x) for x in weights)]
+                cell = {e: difference(runs, weights, [e]) for e in entries}
+                cell['mean_of_entries'] = difference(runs, weights, entries)
+                out['squares'].setdefault(name, {}).setdefault(split, {})[str(seed)] = cell
     return out
 
 
@@ -188,6 +202,19 @@ FULL_COLUMNS = {'test': ('works', 'lives', 'owned', 'owner', 'register_chase', '
                 'sealed': ('works', 'lives', 'owned', 'owner', 'register_chase', 'tchain_d10', 'tchain_d14', 'counted_c11',
                            'movedq_d6', 'equal', 'join', 'accum_d5', 'live', 'r14_delayed', 'r14_register_lookup',
                            'r13_local')}
+
+
+def square_lines(out: dict) -> list:
+    lines = []
+    for name, splits in out.get('squares', {}).items():
+        lines += [f'## interaction {name} (both - A - B + base, 95% interval over graphs)', '',
+                  '| split | seed | mean of entries | low | high |', '|---|---|---|---|---|']
+        for split, seeds in splits.items():
+            for seed, cell in seeds.items():
+                m = cell['mean_of_entries']
+                lines.append(f'| {split} | {seed} | {m["difference"]:+.3f} | {m["low"]:+.3f} | {m["high"]:+.3f} |')
+        lines.append('')
+    return lines
 
 
 def full_markdown(out: dict) -> str:
@@ -201,7 +228,7 @@ def full_markdown(out: dict) -> str:
                 lines.append(f'| {arm} | {seed} | ' + ' | '.join(
                     f"{cell['scores'][e]:.2f}" if e in cell['scores'] else '-' for e in names) + ' |')
         lines.append('')
-    return '\n'.join(lines)
+    return '\n'.join(lines + square_lines(out))
 
 
 INTERVENTION_COLUMNS = ('works', 'lives', 'owned', 'owner', 'register_chase', 'tchain_d12', 'tchain_d16', 'equal', 'join',
