@@ -59,6 +59,22 @@ cells, and which one differs by seed. The missing `z` edge into the composer doe
   those rows stopped early (123, 96 and 37 of 128) and only happened to give the right status.
 - Cycles end unresolved (correct) after redundant queries. Missing links and early terminals are correct.
 
+### Delayed utility of the losing decision (`r17_audit.py utility`)
+
+Each failed row is replayed exactly up to its first operation that departs from the labelled program, then
+continued under one of three actions (share of failed rows then answered correctly; 40001 / 7 / 123):
+
+| Entry | Unchanged | Labelled operation | Store instead (one event, no new evidence) |
+|---|---|---|---|
+| tchain_d16 | 0 / 0 / 0 | .04 / .78 / .58 | .68 / .97 / .52 |
+| owner | 0 / 0 / 0 | .68 / .57 / .12 | .08 / .06 / .06 |
+| counted_c6 | 0 / 0 / 0 | 1.00 / 1.00 / .67 | 1.00 / .26 / .00 |
+
+At depth 16 an extra store recovers at least as often as the right query for two seeds. The store raises the slot
+count the decide head reads, and that is enough to move a near-tied stop back to a query. So learned stopping there
+is fragile to inputs unrelated to the evidence, and the query's own delayed utility cannot be separated from that.
+For `owner` (stop after one read) only the labelled operation helps.
+
 ## B.4 Where `works` is lost (stage transplants)
 
 | Seed | Stage step | Lost | Owner that reproduces or restores it | Producer drift (cos) | Gradient cos, lost family vs stage mix |

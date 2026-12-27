@@ -44,6 +44,7 @@ class Options:
     force_op: int = -1                 # ... and the operation forced there (rows where it is legal)
     collect: dict | None = None        # owner -> labelled inputs gathered for its isolation stage
     trace: list | None = None          # diagnostics: one record per event (never read by execution)
+    override: object = None            # diagnostics: (event, rows) -> the operation forced per row (-1: none)
     record: list | None = None         # decision distributions, in call order (preservation targets)
     ablate: frozenset = frozenset()    # R17 removals: adapter:composer_z|segment|reader|suff|present|anchor|expert,
     #                                    native: revision payload zero/shuffle, counter hidden, revise removed,
@@ -364,6 +365,10 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
                 target = batch['depth'][rows]
                 choice = torch.where((reads[rows] < target) & legal[:, QUERY], QUERY,
                                      torch.where(batch['status'][rows] == 0, FINISH, UNRESOLVED))
+        if opt.override is not None:
+            want = opt.override(event, rows)
+            take = (want >= 0) & legal.gather(1, want.clamp_min(0)[:, None])[:, 0]
+            choice = torch.where(take, want, choice)
         ops_log[rows, event] = choice
         if opt.trace is not None:
             opt.trace.append({'event': event, 'rows': rows.clone(), 'reads': reads[rows].clone(),

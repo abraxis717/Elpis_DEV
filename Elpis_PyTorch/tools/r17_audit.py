@@ -5,6 +5,7 @@ python -B tools/r17_audit.py split   --cache DIR --r13 DIR --out FILE    # B.1/B
 python -B tools/r17_audit.py depth   --cache DIR --r13 DIR --out FILE    # B.3: reads 9-16 event by event
 python -B tools/r17_audit.py works   --cache DIR --r13 DIR --out FILE    # B.4: stage transplants, drift, gradient conflict
 python -B tools/r17_audit.py causal  --cache DIR --r13 DIR --out FILE    # B.5: retained gains and revision payload
+python -B tools/r17_audit.py utility --cache DIR --r13 DIR --out FILE    # G: delayed utility of the losing decision
 
 `works` also needs the R16 per-stage checkpoints (c_all2-SEED-STAGE.pt) in --cache.
 """
@@ -389,6 +390,58 @@ def works(args) -> dict:
     return out
 
 
+# G: delayed utility. At a failed row's first diverging decision, from the same saved state (the run is replayed
+# exactly up to it): leave it unchanged, force the labelled operation, or force a different legal operation that adds
+# one event without new evidence (the length-matched control).
+UTILITY = ('tchain_d16', 'counted_c6', 'works', 'owner')
+
+
+def utility(args) -> dict:
+    out: dict = {}
+    for seed in SEEDS:
+        tower, info = base.load(args.cache, 'c_all2', seed, args.r13)
+        row: dict = {'checkpoint_sha_prefix': info['checkpoint']}
+        for name in UTILITY:
+            ep = episode(name, seed)
+            result, trace = run(tower, ep)
+            where = positions(ep, result)
+            first: dict = {}                             # action row -> (event, chosen, labelled)
+            for event in (e for e in trace if 'choice' in e):
+                for i, r in enumerate(event['rows'].tolist()):
+                    choice, gold = int(event['choice'][i]), int(event['gold'][i])
+                    if r not in first and gold >= 0 and choice != gold:
+                        first[r] = (event['event'], choice, gold)
+            failed = {r for p, r in where if r is not None and r in first and not correct(ep, result, p, r)}
+            if not failed:
+                row[name] = {'failed_rows': 0}
+                continue
+
+            def forced(pick) -> float:
+                def override(event, rows):
+                    return torch.tensor([pick(*first[r]) if r in failed and first[r][0] == event else -1
+                                         for r in rows.tolist()])
+                again, _ = run(tower, ep, override=override)
+                return sum(correct(ep, again, p, r) for p, r in where if r in failed) / len(failed)
+
+            row[name] = {'failed_rows': len(failed),
+                         'recovered_unchanged': round(forced(lambda e, choice, gold: choice), 4),
+                         'recovered_labelled': round(forced(lambda e, choice, gold: gold), 4),
+                         'recovered_length_matched': round(forced(
+                             lambda e, choice, gold: engine.STORE if gold != engine.STORE else engine.REFINE), 4)}
+        out[str(seed)] = row
+        args.out.write_text(json.dumps(out, indent=1))
+        print(seed, {k: v for k, v in row.items() if k in UTILITY}, flush=True)
+    return out
+
+
+def correct(ep, out, position: int, row: int) -> bool:
+    y, status = int(ep.y.reshape(-1)[position]), int(ep.status.reshape(-1)[position])
+    action = out['action']
+    if int(action['status'][row]) == engine.RESOLVED:
+        return int(action['logits'][row].argmax()) == y and status == 0
+    return status != 0
+
+
 def causal(args) -> dict:
     full = base.full_entries()
     cases = (('no_apra', dict(no_apra=True), ('accum_d3',)), ('anchored', dict(apra='anchored'), ('accum_d3',)),
@@ -421,13 +474,13 @@ def causal(args) -> dict:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', choices=('split', 'depth', 'works', 'causal'))
+    parser.add_argument('command', choices=('split', 'depth', 'works', 'causal', 'utility'))
     parser.add_argument('--cache', type=Path, required=True)
     parser.add_argument('--r13', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args(argv)
     torch.set_num_threads(1)
-    {'split': split, 'depth': depth, 'works': works, 'causal': causal}[args.command](args)
+    {'split': split, 'depth': depth, 'works': works, 'causal': causal, 'utility': utility}[args.command](args)
     return 0
 
 
