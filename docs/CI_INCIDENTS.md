@@ -243,3 +243,69 @@ Not done, by policy:
 * **Duration.** The pin lasts only as long as GitHub provides ubuntu-24.04.
 * **Qualifying ubuntu-26.04.** This needs the two open questions above answered in `native/`, under the owner's authorization.
 * **Reopening.** A pinned job failing for a toolchain or image reason reopens this incident.
+
+## CI-K1R-ABBREV-1 — the K1 recovery premise hash depends on Git's abbreviation width
+
+**Status:** repaired in the workflow; the test is unchanged.
+
+### Observations
+
+| run | head | jobs | test | failure |
+|---|---|---|---|---|
+| 52108768741 | `7a47e32` (main, after the R17 merge) | Scientific authority, Python without network | `tests/research/qualification_k1_recovery_r0_v4/test_freeze.py::test_the_unchanged_law_premise_held_at_the_qualifying_commit_and_breaks_here` | the recorded hash of a `git diff` was not reproduced |
+
+The previous run on `main` (`c568681`) passed. `research/qualification/k1_recovery_r0_v4/premise.py` compares the
+sha256 of a `git diff` of `native/runtime/src/core.rs` between two fixed commits.
+
+### Mechanism (what is evidenced)
+
+The index lines of `git diff` abbreviate object names, by a width Git derives from the size of the repository.
+Reproduced locally: `core.abbrev=7` gives the recorded `ae5e40aa50436cec…`, `core.abbrev=8` gives `23cd706baf36ea96…`,
+the value the job computed. The compared blobs did not change; the repository grew.
+
+### Classification
+
+TEST-CONTRACT DEFECT (environment-sensitive): the asserted value depends on repository size, not on the source.
+
+### Repair
+
+`.github/workflows/ci.yml`: the two jobs run `git config core.abbrev 7` after checkout. Both passed (run 52115789304).
+
+### What the evidence does not establish
+
+Only CI is repaired: the test still fails in a clone where Git chooses 8 characters. The lasting fix is for
+`premise.py` to pass `-c core.abbrev=7` to that call, a change to research code that was not made here.
+
+## CI-PT-NUMERICS-1 — q17's vectorized mixture crosses its 1e-6 bound on AMD runners
+
+**Status:** repaired (MKL code path for that one suite); assertion and bound unchanged.
+
+### Observations
+
+| run | workflow | job | check | result |
+|---|---|---|---|---|
+| 52115789450 | Elpis PyTorch CI, push | PyTorch fast | q17 "vectorized mixture equals the row-by-row loop" | failed |
+| 52116436848 | Elpis PyTorch CI, abraxis717/Elpis_DEV#87 | PyTorch fast, PyTorch regression | the same | failed, passed |
+
+One tree, two verdicts (rule 3).
+
+### Mechanism (what is evidenced)
+
+Run 52117433919 computed both sides with the same inputs on eight runners: every AMD runner gave a difference of
+1.19e-6 and every Intel runner 9.5e-7, against `atol=1e-6`. With `MKL_CBWR=AVX2` all gave at most 9.5e-7. The largest
+value compared is 3.29, so the bound is about four float32 units in its last place. Which library call rounds
+differently was not isolated (`Elpis_PyTorch/evidence/R17_1/NUMERICS.md`).
+
+### Classification
+
+NONDETERMINISTIC / ENVIRONMENT-SENSITIVE: the verdict depended on the runner's CPU.
+
+### Repair
+
+`Elpis_PyTorch/qualification/ci_manifest.json` (`suite_env`): `run_ci.py` runs q17 with `MKL_CBWR=AVX2`. The
+regression profile passed 985/985 on six runners (run 52119313931).
+
+### What the evidence does not establish
+
+`run_all.py` does not apply the setting, so the check can still fail there on AMD hosts. The margin is small (9.5e-7
+against 1e-6), so another CPU model could cross it. Whether 1e-6 is the right bound is left to the suite's owner.

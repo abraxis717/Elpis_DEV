@@ -50,6 +50,9 @@ APPROVED_OUTSIDE: dict[str, tuple[str, str]] = {
     "docs/CI_POLICY.md": (
         "a5b2d4fc0c52c568bf6e801c92ec0b0ec0863ba6f9484bb7cef891b13bdb7e42",
         "R17.1: the merge policy describes routing and the gate checks"),
+    "docs/CI_INCIDENTS.md": (
+        "c6227674dcdf3263f8c98689a39cdbcf1d4c1b208c39d5cb55187e25a952b7d3",
+        "R17.1: two appended entries (Git abbreviation width; q17 CPU rounding)"),
 }
 
 
