@@ -115,7 +115,7 @@ def main() -> None:
     frozen = json.loads(train_log.read_text()).get('frozen') if train_log.exists() else None
     silent_everywhere = None
     grads = gradients(tower, args.seed, FAMILIES)
-    by_depth = {str(d): gradients(tower, args.seed, ('tchain',), d)['tchain']['norm_by_owner'] for d in (1, 2, 4, 8, 16)}
+    by_depth = {str(d): gradients(tower, args.seed, ('tchain',), d)['tchain']['norm_by_owner'] for d in (2, 4, 8, 16)}       # the R16 generator has no depth-1 'mixed' chain
     for family, g in grads.items():
         s = set(g['tensors_without_gradient'])
         silent_everywhere = s if silent_everywhere is None else silent_everywhere & s

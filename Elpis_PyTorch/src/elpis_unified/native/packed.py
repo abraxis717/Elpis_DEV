@@ -17,6 +17,7 @@ from ..relational import faculties as ops
 from ..swarm.exact import RowExact, _elementwise_per_item, vector_block
 from . import engine, harp, memory as bank
 from .interfaces import WINDOW
+from .session import fresh
 
 
 class RowExactNative(RowExact):
@@ -58,6 +59,7 @@ class PackedNativeSwarm:
         self.present = torch.zeros(capacity, dtype=torch.bool)
         self.r = None
         self.engaged = torch.zeros(capacity, dtype=torch.bool)
+        self.conditioned: dict = {}                  # slot -> sequence of the last temporal publication applied
         self.free = list(range(capacity - 1, -1, -1))
         self.slot_of: dict = {}
         self.drone_of: dict = {}
@@ -94,9 +96,23 @@ class PackedNativeSwarm:
     def retire(self, drone: int) -> None:
         slot = self.slot_of.pop(drone)
         del self.drone_of[slot]
+        self.conditioned.pop(slot, None)
         self.free.append(slot)
         if self.runtime is not None:
             self.runtime.retire(drone)
+
+    @torch.no_grad()
+    def condition(self, drone: int, publication) -> bool:
+        """``session.NativeState.condition`` on one drone's packed orientation cells."""
+        slot = self.slot_of[drone]
+        if not fresh(publication, self.conditioned.get(slot, -1)):
+            return False
+        state = self.tower.new_state(1)
+        state.cells = [self.cells[slot:slot + 1]]
+        self.tower.condition(state, torch.tensor([float(publication.signal)]))
+        self.cells[slot] = state.cells[0][0]
+        self.conditioned[slot] = publication.sequence
+        return True
 
     # ------------------------------------------------------------- perception
     @torch.no_grad()

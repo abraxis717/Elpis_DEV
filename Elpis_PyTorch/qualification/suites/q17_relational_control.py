@@ -5,6 +5,7 @@ against served tensors with the options on, and exact resume of the preservation
 measured by tools/r17_*; nothing here needs a trained checkpoint or any external file."""
 from __future__ import annotations
 
+import threading
 import sys
 from pathlib import Path
 
@@ -259,6 +260,107 @@ def packed_executor(suite, torch):
                     drone_steps=len(reference), engaged=sum(x[2] for x in reference))
 
 
+def temporal_conditioning(suite, torch):
+    """Optional versioned conditioning of the native orientation by temporal publications (stand-in channel)."""
+    from elpis_unified.native import engine, packed, session, tasks
+    from elpis_unified.temporal import Publication, TemporalChannel, TemporalLane
+    tower = make_tower(torch)
+    opt = engine.options(oracle=('engage', 'memory'))
+    ep = tasks.make('register_lookup', 50, 1, length=24)
+    pages, xs = ep.pages[0], ep.x[0].tolist()
+    pub = lambda sequence, signal: Publication(sequence, sequence, sequence, 0, 0.0, 0.0, signal, -1, 8)   # noqa: E731
+
+    def drive(plan):
+        one, log, applied = session.NativeSession(tower, pages, xs[0], opt), [], []
+        for t in range(1, len(xs)):
+            if t in plan:
+                applied.append(one.condition(plan[t]))
+            ticket, logits, _ = one.prepare()
+            log.append((logits, one.native.perceive()['r'].clone()))
+            one.commit(ticket, xs[t])
+        one.retire()
+        return log, applied
+
+    same = lambda a, b: all(torch.equal(x, y) and torch.equal(u, v) for (x, u), (y, v) in zip(a, b))    # noqa: E731
+    plain, _ = drive({})
+    zero, applied = drive({3: pub(1, 0.0), 4: None})
+    suite.check(applied == [True, False] and same(plain, zero),
+                'no publication and a zero signal leave the native path bit-identical')
+    fresh, _ = drive({5: pub(3, 1.0)})
+    late, applied = drive({5: pub(3, 1.0), 9: pub(3, -1.0), 12: pub(2, -1.0)})
+    suite.check(applied == [True, False, False] and same(fresh, late),
+                'a publication applies once: duplicated and older deliveries change nothing')
+    moved = sum(not torch.equal(a[1], b[1]) for a, b in zip(plain[4:], fresh[4:]))
+    suite.check(moved > 0 and same(plain[:4], fresh[:4]), 'a fresh publication acts from the next perception on')
+    change = [float((b[1] - a[1]).norm() / a[1].norm().clamp_min(1e-9)) for a, b in zip(plain[4:], fresh[4:])]
+    suite.metric('conditioning_influence', {'bytes_after': len(change), 'orientation_changed': moved,
+                                            'relative_r_change_max': round(max(change), 6),
+                                            'relative_r_change_last': round(change[-1], 6)})
+    one = session.NativeSession(tower, pages, xs[0], opt)
+    for t in range(1, 5):                                   # fresh cells are zero: condition a used state
+        ticket, _, _ = one.prepare()
+        one.commit(ticket, xs[t])
+    before = one.native.state.cells[0].clone()
+    one.condition(pub(1, -1.0))
+    after = one.native.state.cells[0]
+    reserved = tower.geometry.reserved                     # key-axis columns 0..2 of the ERSA cells
+    suite.check(torch.equal(after[..., :reserved], before[..., :reserved]) and not torch.equal(after, before),
+                'conditioning changes the addressed cells and leaves the reserved columns untouched')
+
+    one.retire()
+    one = session.NativeSession(tower, pages, xs[0], opt)
+    channel = TemporalChannel(torch.linspace(0, 1, 512), ttl=2)
+    channel.observe(2.0)
+    first = one.condition(channel.latest())
+    for _ in range(3):                                      # samples arrive and are not processed: stale
+        channel.admit()
+    stale = one.condition(channel.latest())
+    channel.observe(1.0)
+    channel.revise()                                        # the source changed: the publication is void
+    revised = one.condition(channel.latest())
+    suite.check(first and not stale and not revised and one.native.counters['conditioned'] == 1,
+                'stale and revised-source publications are never applied')
+
+    entered, release = threading.Event(), threading.Event()
+
+    def stalled(window):
+        entered.set()
+        release.wait(30)
+        return None
+
+    lane = TemporalLane(TemporalChannel(torch.linspace(0, 1, 512), forecaster=stalled, ttl=8))
+    lane.submit(1.0)
+    called = entered.wait(10)
+    for t in range(1, 6):
+        one.condition(lane.channel.latest())
+        ticket, _, _ = one.prepare()
+        one.commit(ticket, xs[t])
+    blocked_bytes = 5 if not release.is_set() else 0
+    release.set()
+    lane.drain()
+    lane.close()
+    one.retire()
+    suite.check(called and blocked_bytes == 5, 'bytes commit while the temporal worker is stalled (no byte barrier)')
+
+    def swarmed(cls):
+        swarm = cls(tower, 2, opt)
+        drones = [swarm.create(pages, xs[0]) for _ in range(2)]
+        log = []
+        for t in range(1, len(xs)):
+            if t == 5:
+                swarm.condition(drones[0], pub(1, 1.0))
+            if t == 9:
+                swarm.condition(drones[1], pub(1, -1.0))
+            got = swarm.prepare(drones)
+            log.extend(got[d][1] for d in drones)
+            swarm.commit({d: got[d][0] for d in drones}, {d: xs[t] for d in drones})
+        return log
+
+    reference, fast = swarmed(session.NativeSwarm), swarmed(packed.PackedNativeSwarm)
+    suite.check(all(torch.equal(a, b) for a, b in zip(reference, fast)),
+                'the packed executor conditions exactly like the reference swarm')
+
+
 def regime_resume(suite, torch):
     import r17_training as regimes
     from elpis_unified.native import train
@@ -298,6 +400,7 @@ def main() -> int:
     paths(suite, torch)
     parity(suite, torch)
     packed_executor(suite, torch)
+    temporal_conditioning(suite, torch)
     regime_resume(suite, torch)
     return suite.finish()
 

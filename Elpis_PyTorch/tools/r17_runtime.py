@@ -343,6 +343,44 @@ def cuda(args) -> dict:
             'byte_latency': stats(latencies), 'peak_allocated_bytes': torch.cuda.max_memory_allocated(device)}
 
 
+def temporal(args) -> dict:
+    """Actual influence of the optional temporal conditioning: the same streams with and without a publication of
+    signal +1 or -1 every ``PERIOD`` bytes (stand-in publications: no live forecaster is available here)."""
+    from elpis_unified.temporal import Publication
+    PERIOD = 8
+    torch.set_num_threads(args.threads)
+    tower, info = load(args)
+    eps = episodes(args.work, args.size, args.ticks + 2)
+
+    def run(signal):
+        swarm = make(args.mode, tower, args.size + 4)
+        drones = [swarm.create(ep.pages[0], int(ep.x[0, 0])) for ep in eps]
+        log = []
+        for tick in range(args.ticks):
+            if signal is not None and tick % PERIOD == 0:
+                number = tick // PERIOD + 1
+                for d in drones:
+                    swarm.condition(d, Publication(number, tick, number, 0, 0.0, 0.0, signal, -1, PERIOD))
+            step = drive(swarm, drones, eps, tick)
+            log.extend((step[d][2]['engaged'], step[d][2]['status'], step[d][2]['ops'], step[d][2]['keys'], step[d][1])
+                       for d in drones)
+        return log
+
+    plain = run(None)
+    result = {'arm': args.name, 'seed': args.seed, 'checkpoint': info.get('checkpoint'), 'work': args.work,
+              'streams': args.size, 'bytes': len(plain), 'period': PERIOD, 'signals': {}}
+    for signal in (0.0, 1.0, -1.0):
+        got = run(signal)
+        result['signals'][str(signal)] = {
+            'engagement_changed': sum(a[0] != b[0] for a, b in zip(plain, got)),
+            'status_changed': sum(a[1] != b[1] for a, b in zip(plain, got)),
+            'operations_changed': sum(a[2] != b[2] for a, b in zip(plain, got)),
+            'operands_changed': sum(a[3] != b[3] for a, b in zip(plain, got)),
+            'byte_changed': sum(int(a[4].argmax()) != int(b[4].argmax()) for a, b in zip(plain, got)),
+            'logit_delta_max': max(float((a[4] - b[4]).abs().max()) for a, b in zip(plain, got))}
+    return result
+
+
 def matrix_cells(name: str) -> list:
     """The predeclared CPU cells. The candidate adds eager and packed cells at three sizes."""
     cells = []
@@ -392,7 +430,7 @@ def matrix(args) -> None:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', choices=('parity', 'closed', 'open', 'components', 'memory', 'cuda', 'matrix'))
+    parser.add_argument('command', choices=('parity', 'closed', 'open', 'components', 'memory', 'cuda', 'temporal', 'matrix'))
     parser.add_argument('name')
     parser.add_argument('seed', type=int)
     parser.add_argument('--cache', type=Path, required=True)
@@ -412,7 +450,7 @@ def main(argv=None) -> int:
         matrix(args)
         return 0
     report = {'parity': parity, 'closed': closed, 'open': open_loop, 'components': components,
-              'memory': memory_report, 'cuda': cuda}[args.command](args)
+              'memory': memory_report, 'cuda': cuda, 'temporal': temporal}[args.command](args)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=1, sort_keys=True) + '\n')
     print(args.command, args.mode, args.size, args.work, 'done', flush=True)

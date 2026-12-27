@@ -17,6 +17,11 @@ from . import engine, harp, memory as bank
 from .interfaces import WINDOW
 
 
+def fresh(publication, applied: int) -> bool:
+    """A temporal publication applies at most once and only forwards in sequence."""
+    return publication is not None and publication.sequence > applied
+
+
 class NativeState:
     """One stream's native state: the current byte and history, orientation, bank and resident table."""
 
@@ -29,6 +34,7 @@ class NativeState:
         self.position = 0
         self.counters = collections.Counter()
         self._perceived: tuple | None = None
+        self.conditioned = -1                         # sequence of the last temporal publication applied
         self.set_table(pages)
 
     def set_table(self, pages: torch.Tensor) -> None:
@@ -70,6 +76,21 @@ class NativeState:
         self._perceived = (self.position, seen)
         self.counters['perceived'] += 1
         return seen
+
+    @torch.no_grad()
+    def condition(self, publication) -> bool:
+        """Apply one temporal publication (``temporal.Publication``, or None) to this stream's orientation state.
+
+        Optional and bounded: the tower's protected geometric conditioning, with ``|signal| <= 1``; reserved columns
+        are untouched. Duplicated, delayed or reordered deliveries are ignored. It takes effect from the next
+        perception and never waits: pass ``channel.latest()``, which is None once the channel is stale or its source
+        was revised. One channel per stream. The direct path is not conditioned."""
+        if not fresh(publication, self.conditioned):
+            return False
+        self.tower.condition(self.state, torch.tensor([float(publication.signal)]))
+        self.conditioned = publication.sequence
+        self.counters['conditioned'] += 1
+        return True
 
     def advance(self, byte: int) -> None:
         self.history = [*self.history[1:], self.byte]
@@ -122,6 +143,9 @@ class NativeSession:
         new = torch.tensor(list(page), dtype=self.native.pages.dtype)[None]
         self.native.set_table(torch.cat((self.native.pages[1:], new)))
 
+    def condition(self, publication) -> bool:
+        return self.native.condition(publication)
+
     def prepare(self) -> tuple:
         """``(ticket, logits, report)`` for the next byte; nothing is committed."""
         ticket, logits, _ = self.direct.prepare_relational()
@@ -169,6 +193,9 @@ class NativeSwarm:
             c.result()
         for d in tickets:
             self.states[d].advance(bytes_[d])
+
+    def condition(self, drone: int, publication) -> bool:
+        return self.states[drone].condition(publication)
 
     def retire(self, drone: int) -> None:
         self.runtime.retire(drone)

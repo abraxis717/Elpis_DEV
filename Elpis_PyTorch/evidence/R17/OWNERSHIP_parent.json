@@ -1,0 +1,1846 @@
+{
+ "arm": "parent",
+ "seed": 1,
+ "r13_checkpoint": "compact_cost_0.05-1.pt",
+ "r13_sha256": "d8dead61f5c05dc215777c2d60bd7a7f8178ab590e931aeafaf7c8101a357524",
+ "checkpoint": "parent-1.pt",
+ "step": 11600,
+ "r17": null,
+ "regime": null,
+ "parameters_by_owner": {
+  "orient": 23873,
+  "memory": 18576,
+  "composer": 53120,
+  "observe": 69319,
+  "output": 44673,
+  "compute": 142848,
+  "decide": 35526,
+  "revision": 53952,
+  "apra": 33282
+ },
+ "native_parameters": 475169,
+ "frozen_tensors": {
+  "after": "4e889abef272c963714c473119b97d4f08aeafdfd97f0104e81a1a744f52b751",
+  "before": "4e889abef272c963714c473119b97d4f08aeafdfd97f0104e81a1a744f52b751",
+  "frozen_and_direct_path_parameters": 903157,
+  "native_parameters": 475169,
+  "unchanged": true
+ },
+ "optimizer_membership": "every native parameter, one group; frozen faculties and R13 are excluded and never receive updates",
+ "tensors": [
+  {
+   "name": "byte.orient.weight",
+   "owner": "orient",
+   "operation": "request representation and engagement",
+   "shape": [
+    16,
+    128
+   ],
+   "parameters": 2048,
+   "bytes": 8192,
+   "macs_per_activation": 2048,
+   "activation": "every byte",
+   "loss_route": "engage BCE; downstream losses through r",
+   "removal_experiment": "oracle engage",
+   "on_direct_path": true,
+   "r17_addition": false
+  },
+  {
+   "name": "byte.memory.weight",
+   "owner": "memory",
+   "operation": "bank write, erase, read and operand selection",
+   "shape": [
+    16,
+    128
+   ],
+   "parameters": 2048,
+   "bytes": 8192,
+   "macs_per_activation": 2048,
+   "activation": "every byte",
+   "loss_route": "memory gate BCE and operand CE",
+   "removal_experiment": "oracle memory, no_memory",
+   "on_direct_path": true,
+   "r17_addition": false
+  },
+  {
+   "name": "byte.composer.weight",
+   "owner": "composer",
+   "operation": "two 8-byte key pointers or literals",
+   "shape": [
+    16,
+    128
+   ],
+   "parameters": 2048,
+   "bytes": 8192,
+   "macs_per_activation": 2048,
+   "activation": "every query",
+   "loss_route": "operand set CE only (hard argmax)",
+   "removal_experiment": "oracle keys, key0/key1",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "byte.observe.weight",
+   "owner": "observe",
+   "operation": "record to status, attributes, evidence",
+   "shape": [
+    16,
+    128
+   ],
+   "parameters": 2048,
+   "bytes": 8192,
+   "macs_per_activation": 2048,
+   "activation": "every query",
+   "loss_route": "status CE; downstream through attr and e",
+   "removal_experiment": "no_evidence, evidence_swapped, oracle status",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "byte.output.weight",
+   "owner": "output",
+   "operation": "copy a visible byte or use the computed latent",
+   "shape": [
+    16,
+    128
+   ],
+   "parameters": 2048,
+   "bytes": 8192,
+   "macs_per_activation": 2048,
+   "activation": "finish",
+   "loss_route": "output set CE and answer CE",
+   "removal_experiment": "oracle output",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "byte.compute.weight",
+   "owner": "compute",
+   "operation": "operand slots to a latent for frozen Decode",
+   "shape": [
+    16,
+    128
+   ],
+   "parameters": 2048,
+   "bytes": 8192,
+   "macs_per_activation": 2048,
+   "activation": "finish",
+   "loss_route": "compute CE and answer CE",
+   "removal_experiment": "no_slots",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "h.orient.weight",
+   "owner": "orient",
+   "operation": "request representation and engagement",
+   "shape": [
+    64,
+    128
+   ],
+   "parameters": 8192,
+   "bytes": 32768,
+   "macs_per_activation": 8192,
+   "activation": "every byte",
+   "loss_route": "engage BCE; downstream losses through r",
+   "removal_experiment": "oracle engage",
+   "on_direct_path": true,
+   "r17_addition": false
+  },
+  {
+   "name": "h.orient.bias",
+   "owner": "orient",
+   "operation": "request representation and engagement",
+   "shape": [
+    64
+   ],
+   "parameters": 64,
+   "bytes": 256,
+   "macs_per_activation": 0,
+   "activation": "every byte",
+   "loss_route": "engage BCE; downstream losses through r",
+   "removal_experiment": "oracle engage",
+   "on_direct_path": true,
+   "r17_addition": false
+  },
+  {
+   "name": "h.memory.weight",
+   "owner": "memory",
+   "operation": "bank write, erase, read and operand selection",
+   "shape": [
+    64,
+    128
+   ],
+   "parameters": 8192,
+   "bytes": 32768,
+   "macs_per_activation": 8192,
+   "activation": "every byte",
+   "loss_route": "memory gate BCE and operand CE",
+   "removal_experiment": "oracle memory, no_memory",
+   "on_direct_path": true,
+   "r17_addition": false
+  },
+  {
+   "name": "h.memory.bias",
+   "owner": "memory",
+   "operation": "bank write, erase, read and operand selection",
+   "shape": [
+    64
+   ],
+   "parameters": 64,
+   "bytes": 256,
+   "macs_per_activation": 0,
+   "activation": "every byte",
+   "loss_route": "memory gate BCE and operand CE",
+   "removal_experiment": "oracle memory, no_memory",
+   "on_direct_path": true,
+   "r17_addition": false
+  },
+  {
+   "name": "h.composer.weight",
+   "owner": "composer",
+   "operation": "two 8-byte key pointers or literals",
+   "shape": [
+    64,
+    128
+   ],
+   "parameters": 8192,
+   "bytes": 32768,
+   "macs_per_activation": 8192,
+   "activation": "every query",
+   "loss_route": "operand set CE only (hard argmax)",
+   "removal_experiment": "oracle keys, key0/key1",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "h.composer.bias",
+   "owner": "composer",
+   "operation": "two 8-byte key pointers or literals",
+   "shape": [
+    64
+   ],
+   "parameters": 64,
+   "bytes": 256,
+   "macs_per_activation": 0,
+   "activation": "every query",
+   "loss_route": "operand set CE only (hard argmax)",
+   "removal_experiment": "oracle keys, key0/key1",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "h.decide.weight",
+   "owner": "decide",
+   "operation": "next legal operation",
+   "shape": [
+    64,
+    128
+   ],
+   "parameters": 8192,
+   "bytes": 32768,
+   "macs_per_activation": 8192,
+   "activation": "every event",
+   "loss_route": "operation CE",
+   "removal_experiment": "oracle ops, factored/counter arms",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "h.decide.bias",
+   "owner": "decide",
+   "operation": "next legal operation",
+   "shape": [
+    64
+   ],
+   "parameters": 64,
+   "bytes": 256,
+   "macs_per_activation": 0,
+   "activation": "every event",
+   "loss_route": "operation CE",
+   "removal_experiment": "oracle ops, factored/counter arms",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "h.revision.weight",
+   "owner": "revision",
+   "operation": "capped orientation change",
+   "shape": [
+    64,
+    128
+   ],
+   "parameters": 8192,
+   "bytes": 32768,
+   "macs_per_activation": 8192,
+   "activation": "revise only",
+   "loss_route": "downstream losses only (no labelled target)",
+   "removal_experiment": "payload_zero, payload_shuffled, revise_removed",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "h.revision.bias",
+   "owner": "revision",
+   "operation": "capped orientation change",
+   "shape": [
+    64
+   ],
+   "parameters": 64,
+   "bytes": 256,
+   "macs_per_activation": 0,
+   "activation": "revise only",
+   "loss_route": "downstream losses only (no labelled target)",
+   "removal_experiment": "payload_zero, payload_shuffled, revise_removed",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "h.output.weight",
+   "owner": "output",
+   "operation": "copy a visible byte or use the computed latent",
+   "shape": [
+    64,
+    128
+   ],
+   "parameters": 8192,
+   "bytes": 32768,
+   "macs_per_activation": 8192,
+   "activation": "finish",
+   "loss_route": "output set CE and answer CE",
+   "removal_experiment": "oracle output",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "h.output.bias",
+   "owner": "output",
+   "operation": "copy a visible byte or use the computed latent",
+   "shape": [
+    64
+   ],
+   "parameters": 64,
+   "bytes": 256,
+   "macs_per_activation": 0,
+   "activation": "finish",
+   "loss_route": "output set CE and answer CE",
+   "removal_experiment": "oracle output",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "orient.0.weight",
+   "owner": "orient",
+   "operation": "request representation and engagement",
+   "shape": [
+    64,
+    145
+   ],
+   "parameters": 9280,
+   "bytes": 37120,
+   "macs_per_activation": 9280,
+   "activation": "every byte",
+   "loss_route": "engage BCE; downstream losses through r",
+   "removal_experiment": "oracle engage",
+   "on_direct_path": true,
+   "r17_addition": false
+  },
+  {
+   "name": "orient.0.bias",
+   "owner": "orient",
+   "operation": "request representation and engagement",
+   "shape": [
+    64
+   ],
+   "parameters": 64,
+   "bytes": 256,
+   "macs_per_activation": 0,
+   "activation": "every byte",
+   "loss_route": "engage BCE; downstream losses through r",
+   "removal_experiment": "oracle engage",
+   "on_direct_path": true,
+   "r17_addition": false
+  },
+  {
+   "name": "orient.2.weight",
+   "owner": "orient",
+   "operation": "request representation and engagement",
+   "shape": [
+    65,
+    64
+   ],
+   "parameters": 4160,
+   "bytes": 16640,
+   "macs_per_activation": 4160,
+   "activation": "every byte",
+   "loss_route": "engage BCE; downstream losses through r",
+   "removal_experiment": "oracle engage",
+   "on_direct_path": true,
+   "r17_addition": false
+  },
+  {
+   "name": "orient.2.bias",
+   "owner": "orient",
+   "operation": "request representation and engagement",
+   "shape": [
+    65
+   ],
+   "parameters": 65,
+   "bytes": 260,
+   "macs_per_activation": 0,
+   "activation": "every byte",
+   "loss_route": "engage BCE; downstream losses through r",
+   "removal_experiment": "oracle engage",
+   "on_direct_path": true,
+   "r17_addition": false
+  },
+  {
+   "name": "memory.0.weight",
+   "owner": "memory",
+   "operation": "bank write, erase, read and operand selection",
+   "shape": [
+    64,
+    112
+   ],
+   "parameters": 7168,
+   "bytes": 28672,
+   "macs_per_activation": 7168,
+   "activation": "every byte",
+   "loss_route": "memory gate BCE and operand CE",
+   "removal_experiment": "oracle memory, no_memory",
+   "on_direct_path": true,
+   "r17_addition": false
+  },
+  {
+   "name": "memory.0.bias",
+   "owner": "memory",
+   "operation": "bank write, erase, read and operand selection",
+   "shape": [
+    64
+   ],
+   "parameters": 64,
+   "bytes": 256,
+   "macs_per_activation": 0,
+   "activation": "every byte",
+   "loss_route": "memory gate BCE and operand CE",
+   "removal_experiment": "oracle memory, no_memory",
+   "on_direct_path": true,
+   "r17_addition": false
+  },
+  {
+   "name": "memory.2.weight",
+   "owner": "memory",
+   "operation": "bank write, erase, read and operand selection",
+   "shape": [
+    16,
+    64
+   ],
+   "parameters": 1024,
+   "bytes": 4096,
+   "macs_per_activation": 1024,
+   "activation": "every byte",
+   "loss_route": "memory gate BCE and operand CE",
+   "removal_experiment": "oracle memory, no_memory",
+   "on_direct_path": true,
+   "r17_addition": false
+  },
+  {
+   "name": "memory.2.bias",
+   "owner": "memory",
+   "operation": "bank write, erase, read and operand selection",
+   "shape": [
+    16
+   ],
+   "parameters": 16,
+   "bytes": 64,
+   "macs_per_activation": 0,
+   "activation": "every byte",
+   "loss_route": "memory gate BCE and operand CE",
+   "removal_experiment": "oracle memory, no_memory",
+   "on_direct_path": true,
+   "r17_addition": false
+  },
+  {
+   "name": "composer.state.0.weight",
+   "owner": "composer",
+   "operation": "two 8-byte key pointers or literals",
+   "shape": [
+    64,
+    221
+   ],
+   "parameters": 14144,
+   "bytes": 56576,
+   "macs_per_activation": 14144,
+   "activation": "every query",
+   "loss_route": "operand set CE only (hard argmax)",
+   "removal_experiment": "oracle keys, key0/key1",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "composer.state.0.bias",
+   "owner": "composer",
+   "operation": "two 8-byte key pointers or literals",
+   "shape": [
+    64
+   ],
+   "parameters": 64,
+   "bytes": 256,
+   "macs_per_activation": 0,
+   "activation": "every query",
+   "loss_route": "operand set CE only (hard argmax)",
+   "removal_experiment": "oracle keys, key0/key1",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "composer.state.2.weight",
+   "owner": "composer",
+   "operation": "two 8-byte key pointers or literals",
+   "shape": [
+    128,
+    64
+   ],
+   "parameters": 8192,
+   "bytes": 32768,
+   "macs_per_activation": 8192,
+   "activation": "every query",
+   "loss_route": "operand set CE only (hard argmax)",
+   "removal_experiment": "oracle keys, key0/key1",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "composer.state.2.bias",
+   "owner": "composer",
+   "operation": "two 8-byte key pointers or literals",
+   "shape": [
+    128
+   ],
+   "parameters": 128,
+   "bytes": 512,
+   "macs_per_activation": 0,
+   "activation": "every query",
+   "loss_route": "operand set CE only (hard argmax)",
+   "removal_experiment": "oracle keys, key0/key1",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "composer.literal.weight",
+   "owner": "composer",
+   "operation": "two 8-byte key pointers or literals",
+   "shape": [
+    256,
+    64
+   ],
+   "parameters": 16384,
+   "bytes": 65536,
+   "macs_per_activation": 16384,
+   "activation": "every query",
+   "loss_route": "operand set CE only (hard argmax)",
+   "removal_experiment": "oracle keys, key0/key1",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "composer.literal.bias",
+   "owner": "composer",
+   "operation": "two 8-byte key pointers or literals",
+   "shape": [
+    256
+   ],
+   "parameters": 256,
+   "bytes": 1024,
+   "macs_per_activation": 0,
+   "activation": "every query",
+   "loss_route": "operand set CE only (hard argmax)",
+   "removal_experiment": "oracle keys, key0/key1",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "composer.kind.weight",
+   "owner": "composer",
+   "operation": "two 8-byte key pointers or literals",
+   "shape": [
+    24,
+    64
+   ],
+   "parameters": 1536,
+   "bytes": 6144,
+   "macs_per_activation": 0,
+   "activation": "every query",
+   "loss_route": "operand set CE only (hard argmax)",
+   "removal_experiment": "oracle keys, key0/key1",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "composer.content.weight",
+   "owner": "composer",
+   "operation": "two 8-byte key pointers or literals",
+   "shape": [
+    64,
+    32
+   ],
+   "parameters": 2048,
+   "bytes": 8192,
+   "macs_per_activation": 2048,
+   "activation": "every query",
+   "loss_route": "operand set CE only (hard argmax)",
+   "removal_experiment": "oracle keys, key0/key1",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "composer.content.bias",
+   "owner": "composer",
+   "operation": "two 8-byte key pointers or literals",
+   "shape": [
+    64
+   ],
+   "parameters": 64,
+   "bytes": 256,
+   "macs_per_activation": 0,
+   "activation": "every query",
+   "loss_route": "operand set CE only (hard argmax)",
+   "removal_experiment": "oracle keys, key0/key1",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "observe.trunk.0.weight",
+   "owner": "observe",
+   "operation": "record to status, attributes, evidence",
+   "shape": [
+    128,
+    195
+   ],
+   "parameters": 24960,
+   "bytes": 99840,
+   "macs_per_activation": 24960,
+   "activation": "every query",
+   "loss_route": "status CE; downstream through attr and e",
+   "removal_experiment": "no_evidence, evidence_swapped, oracle status",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "observe.trunk.0.bias",
+   "owner": "observe",
+   "operation": "record to status, attributes, evidence",
+   "shape": [
+    128
+   ],
+   "parameters": 128,
+   "bytes": 512,
+   "macs_per_activation": 0,
+   "activation": "every query",
+   "loss_route": "status CE; downstream through attr and e",
+   "removal_experiment": "no_evidence, evidence_swapped, oracle status",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "observe.trunk.2.weight",
+   "owner": "observe",
+   "operation": "record to status, attributes, evidence",
+   "shape": [
+    128,
+    128
+   ],
+   "parameters": 16384,
+   "bytes": 65536,
+   "macs_per_activation": 16384,
+   "activation": "every query",
+   "loss_route": "status CE; downstream through attr and e",
+   "removal_experiment": "no_evidence, evidence_swapped, oracle status",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "observe.trunk.2.bias",
+   "owner": "observe",
+   "operation": "record to status, attributes, evidence",
+   "shape": [
+    128
+   ],
+   "parameters": 128,
+   "bytes": 512,
+   "macs_per_activation": 0,
+   "activation": "every query",
+   "loss_route": "status CE; downstream through attr and e",
+   "removal_experiment": "no_evidence, evidence_swapped, oracle status",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "observe.status.weight",
+   "owner": "observe",
+   "operation": "record to status, attributes, evidence",
+   "shape": [
+    7,
+    128
+   ],
+   "parameters": 896,
+   "bytes": 3584,
+   "macs_per_activation": 896,
+   "activation": "every query",
+   "loss_route": "status CE; downstream through attr and e",
+   "removal_experiment": "no_evidence, evidence_swapped, oracle status",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "observe.status.bias",
+   "owner": "observe",
+   "operation": "record to status, attributes, evidence",
+   "shape": [
+    7
+   ],
+   "parameters": 7,
+   "bytes": 28,
+   "macs_per_activation": 0,
+   "activation": "every query",
+   "loss_route": "status CE; downstream through attr and e",
+   "removal_experiment": "no_evidence, evidence_swapped, oracle status",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "observe.attr.weight",
+   "owner": "observe",
+   "operation": "record to status, attributes, evidence",
+   "shape": [
+    64,
+    128
+   ],
+   "parameters": 8192,
+   "bytes": 32768,
+   "macs_per_activation": 8192,
+   "activation": "every query",
+   "loss_route": "status CE; downstream through attr and e",
+   "removal_experiment": "no_evidence, evidence_swapped, oracle status",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "observe.attr.bias",
+   "owner": "observe",
+   "operation": "record to status, attributes, evidence",
+   "shape": [
+    64
+   ],
+   "parameters": 64,
+   "bytes": 256,
+   "macs_per_activation": 0,
+   "activation": "every query",
+   "loss_route": "status CE; downstream through attr and e",
+   "removal_experiment": "no_evidence, evidence_swapped, oracle status",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "observe.evidence.weight",
+   "owner": "observe",
+   "operation": "record to status, attributes, evidence",
+   "shape": [
+    128,
+    128
+   ],
+   "parameters": 16384,
+   "bytes": 65536,
+   "macs_per_activation": 16384,
+   "activation": "every query",
+   "loss_route": "status CE; downstream through attr and e",
+   "removal_experiment": "no_evidence, evidence_swapped, oracle status",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "observe.evidence.bias",
+   "owner": "observe",
+   "operation": "record to status, attributes, evidence",
+   "shape": [
+    128
+   ],
+   "parameters": 128,
+   "bytes": 512,
+   "macs_per_activation": 0,
+   "activation": "every query",
+   "loss_route": "status CE; downstream through attr and e",
+   "removal_experiment": "no_evidence, evidence_swapped, oracle status",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "apra.z.weight",
+   "owner": "apra",
+   "operation": "evidence fusion and residual gates into frozen refine",
+   "shape": [
+    64,
+    128
+   ],
+   "parameters": 8192,
+   "bytes": 32768,
+   "macs_per_activation": 8192,
+   "activation": "every query or refine",
+   "loss_route": "downstream losses through the frozen refinement",
+   "removal_experiment": "no_apra, anchored",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "apra.fuse.weight",
+   "owner": "apra",
+   "operation": "evidence fusion and residual gates into frozen refine",
+   "shape": [
+    128,
+    192
+   ],
+   "parameters": 24576,
+   "bytes": 98304,
+   "macs_per_activation": 24576,
+   "activation": "every query or refine",
+   "loss_route": "downstream losses through the frozen refinement",
+   "removal_experiment": "no_apra, anchored",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "apra.fuse.bias",
+   "owner": "apra",
+   "operation": "evidence fusion and residual gates into frozen refine",
+   "shape": [
+    128
+   ],
+   "parameters": 128,
+   "bytes": 512,
+   "macs_per_activation": 0,
+   "activation": "every query or refine",
+   "loss_route": "downstream losses through the frozen refinement",
+   "removal_experiment": "no_apra, anchored",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "apra.gate.weight",
+   "owner": "apra",
+   "operation": "evidence fusion and residual gates into frozen refine",
+   "shape": [
+    2,
+    192
+   ],
+   "parameters": 384,
+   "bytes": 1536,
+   "macs_per_activation": 384,
+   "activation": "every query or refine",
+   "loss_route": "downstream losses through the frozen refinement",
+   "removal_experiment": "no_apra, anchored",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "apra.gate.bias",
+   "owner": "apra",
+   "operation": "evidence fusion and residual gates into frozen refine",
+   "shape": [
+    2
+   ],
+   "parameters": 2,
+   "bytes": 8,
+   "macs_per_activation": 0,
+   "activation": "every query or refine",
+   "loss_route": "downstream losses through the frozen refinement",
+   "removal_experiment": "no_apra, anchored",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "decide.z.weight",
+   "owner": "decide",
+   "operation": "next legal operation",
+   "shape": [
+    64,
+    128
+   ],
+   "parameters": 8192,
+   "bytes": 32768,
+   "macs_per_activation": 8192,
+   "activation": "every event",
+   "loss_route": "operation CE",
+   "removal_experiment": "oracle ops, factored/counter arms",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "decide.net.0.weight",
+   "owner": "decide",
+   "operation": "next legal operation",
+   "shape": [
+    64,
+    291
+   ],
+   "parameters": 18624,
+   "bytes": 74496,
+   "macs_per_activation": 18624,
+   "activation": "every event",
+   "loss_route": "operation CE",
+   "removal_experiment": "oracle ops, factored/counter arms",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "decide.net.0.bias",
+   "owner": "decide",
+   "operation": "next legal operation",
+   "shape": [
+    64
+   ],
+   "parameters": 64,
+   "bytes": 256,
+   "macs_per_activation": 0,
+   "activation": "every event",
+   "loss_route": "operation CE",
+   "removal_experiment": "oracle ops, factored/counter arms",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "decide.net.2.weight",
+   "owner": "decide",
+   "operation": "next legal operation",
+   "shape": [
+    6,
+    64
+   ],
+   "parameters": 384,
+   "bytes": 1536,
+   "macs_per_activation": 384,
+   "activation": "every event",
+   "loss_route": "operation CE",
+   "removal_experiment": "oracle ops, factored/counter arms",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "decide.net.2.bias",
+   "owner": "decide",
+   "operation": "next legal operation",
+   "shape": [
+    6
+   ],
+   "parameters": 6,
+   "bytes": 24,
+   "macs_per_activation": 0,
+   "activation": "every event",
+   "loss_route": "operation CE",
+   "removal_experiment": "oracle ops, factored/counter arms",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "revision.z.weight",
+   "owner": "revision",
+   "operation": "capped orientation change",
+   "shape": [
+    64,
+    128
+   ],
+   "parameters": 8192,
+   "bytes": 32768,
+   "macs_per_activation": 8192,
+   "activation": "revise only",
+   "loss_route": "downstream losses only (no labelled target)",
+   "removal_experiment": "payload_zero, payload_shuffled, revise_removed",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "revision.d.weight",
+   "owner": "revision",
+   "operation": "capped orientation change",
+   "shape": [
+    64,
+    128
+   ],
+   "parameters": 8192,
+   "bytes": 32768,
+   "macs_per_activation": 8192,
+   "activation": "revise only",
+   "loss_route": "downstream losses only (no labelled target)",
+   "removal_experiment": "payload_zero, payload_shuffled, revise_removed",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "revision.net.0.weight",
+   "owner": "revision",
+   "operation": "capped orientation change",
+   "shape": [
+    64,
+    327
+   ],
+   "parameters": 20928,
+   "bytes": 83712,
+   "macs_per_activation": 20928,
+   "activation": "revise only",
+   "loss_route": "downstream losses only (no labelled target)",
+   "removal_experiment": "payload_zero, payload_shuffled, revise_removed",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "revision.net.0.bias",
+   "owner": "revision",
+   "operation": "capped orientation change",
+   "shape": [
+    64
+   ],
+   "parameters": 64,
+   "bytes": 256,
+   "macs_per_activation": 0,
+   "activation": "revise only",
+   "loss_route": "downstream losses only (no labelled target)",
+   "removal_experiment": "payload_zero, payload_shuffled, revise_removed",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "revision.net.2.weight",
+   "owner": "revision",
+   "operation": "capped orientation change",
+   "shape": [
+    128,
+    64
+   ],
+   "parameters": 8192,
+   "bytes": 32768,
+   "macs_per_activation": 8192,
+   "activation": "revise only",
+   "loss_route": "downstream losses only (no labelled target)",
+   "removal_experiment": "payload_zero, payload_shuffled, revise_removed",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "revision.net.2.bias",
+   "owner": "revision",
+   "operation": "capped orientation change",
+   "shape": [
+    128
+   ],
+   "parameters": 128,
+   "bytes": 512,
+   "macs_per_activation": 0,
+   "activation": "revise only",
+   "loss_route": "downstream losses only (no labelled target)",
+   "removal_experiment": "payload_zero, payload_shuffled, revise_removed",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "output.z.weight",
+   "owner": "output",
+   "operation": "copy a visible byte or use the computed latent",
+   "shape": [
+    64,
+    128
+   ],
+   "parameters": 8192,
+   "bytes": 32768,
+   "macs_per_activation": 8192,
+   "activation": "finish",
+   "loss_route": "output set CE and answer CE",
+   "removal_experiment": "oracle output",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "output.state.0.weight",
+   "owner": "output",
+   "operation": "copy a visible byte or use the computed latent",
+   "shape": [
+    64,
+    285
+   ],
+   "parameters": 18240,
+   "bytes": 72960,
+   "macs_per_activation": 18240,
+   "activation": "finish",
+   "loss_route": "output set CE and answer CE",
+   "removal_experiment": "oracle output",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "output.state.0.bias",
+   "owner": "output",
+   "operation": "copy a visible byte or use the computed latent",
+   "shape": [
+    64
+   ],
+   "parameters": 64,
+   "bytes": 256,
+   "macs_per_activation": 0,
+   "activation": "finish",
+   "loss_route": "output set CE and answer CE",
+   "removal_experiment": "oracle output",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "output.state.2.weight",
+   "owner": "output",
+   "operation": "copy a visible byte or use the computed latent",
+   "shape": [
+    65,
+    64
+   ],
+   "parameters": 4160,
+   "bytes": 16640,
+   "macs_per_activation": 4160,
+   "activation": "finish",
+   "loss_route": "output set CE and answer CE",
+   "removal_experiment": "oracle output",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "output.state.2.bias",
+   "owner": "output",
+   "operation": "copy a visible byte or use the computed latent",
+   "shape": [
+    65
+   ],
+   "parameters": 65,
+   "bytes": 260,
+   "macs_per_activation": 0,
+   "activation": "finish",
+   "loss_route": "output set CE and answer CE",
+   "removal_experiment": "oracle output",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "output.kind.weight",
+   "owner": "output",
+   "operation": "copy a visible byte or use the computed latent",
+   "shape": [
+    24,
+    64
+   ],
+   "parameters": 1536,
+   "bytes": 6144,
+   "macs_per_activation": 0,
+   "activation": "finish",
+   "loss_route": "output set CE and answer CE",
+   "removal_experiment": "oracle output",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "output.content.weight",
+   "owner": "output",
+   "operation": "copy a visible byte or use the computed latent",
+   "shape": [
+    64,
+    32
+   ],
+   "parameters": 2048,
+   "bytes": 8192,
+   "macs_per_activation": 2048,
+   "activation": "finish",
+   "loss_route": "output set CE and answer CE",
+   "removal_experiment": "oracle output",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "output.content.bias",
+   "owner": "output",
+   "operation": "copy a visible byte or use the computed latent",
+   "shape": [
+    64
+   ],
+   "parameters": 64,
+   "bytes": 256,
+   "macs_per_activation": 0,
+   "activation": "finish",
+   "loss_route": "output set CE and answer CE",
+   "removal_experiment": "oracle output",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "compute.z.weight",
+   "owner": "compute",
+   "operation": "operand slots to a latent for frozen Decode",
+   "shape": [
+    64,
+    128
+   ],
+   "parameters": 8192,
+   "bytes": 32768,
+   "macs_per_activation": 8192,
+   "activation": "finish",
+   "loss_route": "compute CE and answer CE",
+   "removal_experiment": "no_slots",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "compute.net.0.weight",
+   "owner": "compute",
+   "operation": "operand slots to a latent for frozen Decode",
+   "shape": [
+    192,
+    368
+   ],
+   "parameters": 70656,
+   "bytes": 282624,
+   "macs_per_activation": 70656,
+   "activation": "finish",
+   "loss_route": "compute CE and answer CE",
+   "removal_experiment": "no_slots",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "compute.net.0.bias",
+   "owner": "compute",
+   "operation": "operand slots to a latent for frozen Decode",
+   "shape": [
+    192
+   ],
+   "parameters": 192,
+   "bytes": 768,
+   "macs_per_activation": 0,
+   "activation": "finish",
+   "loss_route": "compute CE and answer CE",
+   "removal_experiment": "no_slots",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "compute.net.2.weight",
+   "owner": "compute",
+   "operation": "operand slots to a latent for frozen Decode",
+   "shape": [
+    192,
+    192
+   ],
+   "parameters": 36864,
+   "bytes": 147456,
+   "macs_per_activation": 36864,
+   "activation": "finish",
+   "loss_route": "compute CE and answer CE",
+   "removal_experiment": "no_slots",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "compute.net.2.bias",
+   "owner": "compute",
+   "operation": "operand slots to a latent for frozen Decode",
+   "shape": [
+    192
+   ],
+   "parameters": 192,
+   "bytes": 768,
+   "macs_per_activation": 0,
+   "activation": "finish",
+   "loss_route": "compute CE and answer CE",
+   "removal_experiment": "no_slots",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "compute.net.4.weight",
+   "owner": "compute",
+   "operation": "operand slots to a latent for frozen Decode",
+   "shape": [
+    128,
+    192
+   ],
+   "parameters": 24576,
+   "bytes": 98304,
+   "macs_per_activation": 24576,
+   "activation": "finish",
+   "loss_route": "compute CE and answer CE",
+   "removal_experiment": "no_slots",
+   "on_direct_path": false,
+   "r17_addition": false
+  },
+  {
+   "name": "compute.net.4.bias",
+   "owner": "compute",
+   "operation": "operand slots to a latent for frozen Decode",
+   "shape": [
+    128
+   ],
+   "parameters": 128,
+   "bytes": 512,
+   "macs_per_activation": 0,
+   "activation": "finish",
+   "loss_route": "compute CE and answer CE",
+   "removal_experiment": "no_slots",
+   "on_direct_path": false,
+   "r17_addition": false
+  }
+ ],
+ "gradients_by_family": {
+  "local": {
+   "norm_by_owner": {
+    "apra": 0.0,
+    "composer": 0.0,
+    "compute": 0.0,
+    "decide": 0.0,
+    "memory": 0.00042,
+    "observe": 0.0,
+    "orient": 0.00864,
+    "output": 0.0,
+    "revision": 0.0
+   },
+   "tensors_without_gradient": [
+    "byte.composer.weight",
+    "byte.observe.weight",
+    "byte.output.weight",
+    "byte.compute.weight",
+    "h.composer.weight",
+    "h.composer.bias",
+    "h.decide.weight",
+    "h.decide.bias",
+    "h.revision.weight",
+    "h.revision.bias",
+    "h.output.weight",
+    "h.output.bias",
+    "composer.state.0.weight",
+    "composer.state.0.bias",
+    "composer.state.2.weight",
+    "composer.state.2.bias",
+    "composer.literal.weight",
+    "composer.literal.bias",
+    "composer.kind.weight",
+    "composer.content.weight",
+    "composer.content.bias",
+    "observe.trunk.0.weight",
+    "observe.trunk.0.bias",
+    "observe.trunk.2.weight",
+    "observe.trunk.2.bias",
+    "observe.status.weight",
+    "observe.status.bias",
+    "observe.attr.weight",
+    "observe.attr.bias",
+    "observe.evidence.weight",
+    "observe.evidence.bias",
+    "apra.z.weight",
+    "apra.fuse.weight",
+    "apra.fuse.bias",
+    "apra.gate.weight",
+    "apra.gate.bias",
+    "decide.z.weight",
+    "decide.net.0.weight",
+    "decide.net.0.bias",
+    "decide.net.2.weight",
+    "decide.net.2.bias",
+    "revision.z.weight",
+    "revision.d.weight",
+    "revision.net.0.weight",
+    "revision.net.0.bias",
+    "revision.net.2.weight",
+    "revision.net.2.bias",
+    "output.z.weight",
+    "output.state.0.weight",
+    "output.state.0.bias",
+    "output.state.2.weight",
+    "output.state.2.bias",
+    "output.kind.weight",
+    "output.content.weight",
+    "output.content.bias",
+    "compute.z.weight",
+    "compute.net.0.weight",
+    "compute.net.0.bias",
+    "compute.net.2.weight",
+    "compute.net.2.bias",
+    "compute.net.4.weight",
+    "compute.net.4.bias"
+   ]
+  },
+  "register_lookup": {
+   "norm_by_owner": {
+    "apra": 0.00019,
+    "composer": 0.00179,
+    "compute": 0.0,
+    "decide": 0.08309,
+    "memory": 0.05304,
+    "observe": 0.02939,
+    "orient": 0.08409,
+    "output": 0.01283,
+    "revision": 0.0
+   },
+   "tensors_without_gradient": [
+    "byte.compute.weight",
+    "h.revision.weight",
+    "h.revision.bias",
+    "revision.z.weight",
+    "revision.d.weight",
+    "revision.net.0.weight",
+    "revision.net.0.bias",
+    "revision.net.2.weight",
+    "revision.net.2.bias"
+   ]
+  },
+  "delayed": {
+   "norm_by_owner": {
+    "apra": 0.0,
+    "composer": 0.0,
+    "compute": 0.0,
+    "decide": 0.00632,
+    "memory": 0.17035,
+    "observe": 0.0,
+    "orient": 0.08895,
+    "output": 0.14214,
+    "revision": 0.0
+   },
+   "tensors_without_gradient": [
+    "byte.composer.weight",
+    "byte.observe.weight",
+    "byte.compute.weight",
+    "h.composer.weight",
+    "h.composer.bias",
+    "h.revision.weight",
+    "h.revision.bias",
+    "composer.state.0.weight",
+    "composer.state.0.bias",
+    "composer.state.2.weight",
+    "composer.state.2.bias",
+    "composer.literal.weight",
+    "composer.literal.bias",
+    "composer.kind.weight",
+    "composer.content.weight",
+    "composer.content.bias",
+    "observe.trunk.0.weight",
+    "observe.trunk.0.bias",
+    "observe.trunk.2.weight",
+    "observe.trunk.2.bias",
+    "observe.status.weight",
+    "observe.status.bias",
+    "observe.attr.weight",
+    "observe.attr.bias",
+    "observe.evidence.weight",
+    "observe.evidence.bias",
+    "apra.z.weight",
+    "apra.fuse.weight",
+    "apra.fuse.bias",
+    "apra.gate.weight",
+    "apra.gate.bias",
+    "revision.z.weight",
+    "revision.d.weight",
+    "revision.net.0.weight",
+    "revision.net.0.bias",
+    "revision.net.2.weight",
+    "revision.net.2.bias"
+   ]
+  },
+  "works": {
+   "norm_by_owner": {
+    "apra": 0.00233,
+    "composer": 0.45185,
+    "compute": 0.0,
+    "decide": 0.22541,
+    "memory": 0.00918,
+    "observe": 0.38747,
+    "orient": 0.25324,
+    "output": 0.08405,
+    "revision": 0.0
+   },
+   "tensors_without_gradient": [
+    "byte.compute.weight",
+    "h.revision.weight",
+    "h.revision.bias",
+    "revision.z.weight",
+    "revision.d.weight",
+    "revision.net.0.weight",
+    "revision.net.0.bias",
+    "revision.net.2.weight",
+    "revision.net.2.bias"
+   ]
+  },
+  "lives": {
+   "norm_by_owner": {
+    "apra": 0.00233,
+    "composer": 0.45185,
+    "compute": 0.0,
+    "decide": 0.22541,
+    "memory": 0.00918,
+    "observe": 0.38747,
+    "orient": 0.25324,
+    "output": 0.08405,
+    "revision": 0.0
+   },
+   "tensors_without_gradient": [
+    "byte.compute.weight",
+    "h.revision.weight",
+    "h.revision.bias",
+    "revision.z.weight",
+    "revision.d.weight",
+    "revision.net.0.weight",
+    "revision.net.0.bias",
+    "revision.net.2.weight",
+    "revision.net.2.bias"
+   ]
+  },
+  "tchain": {
+   "norm_by_owner": {
+    "apra": 0.04042,
+    "composer": 0.18003,
+    "compute": 0.0,
+    "decide": 3.34791,
+    "memory": 0.00112,
+    "observe": 3.05227,
+    "orient": 0.78727,
+    "output": 0.01749,
+    "revision": 0.0
+   },
+   "tensors_without_gradient": [
+    "byte.compute.weight",
+    "h.revision.weight",
+    "h.revision.bias",
+    "revision.z.weight",
+    "revision.d.weight",
+    "revision.net.0.weight",
+    "revision.net.0.bias",
+    "revision.net.2.weight",
+    "revision.net.2.bias"
+   ]
+  },
+  "chase": {
+   "norm_by_owner": {
+    "apra": 0.00073,
+    "composer": 0.21891,
+    "compute": 0.0,
+    "decide": 0.0545,
+    "memory": 0.03015,
+    "observe": 0.06564,
+    "orient": 0.6737,
+    "output": 0.00114,
+    "revision": 0.0
+   },
+   "tensors_without_gradient": [
+    "byte.compute.weight",
+    "h.revision.weight",
+    "h.revision.bias",
+    "revision.z.weight",
+    "revision.d.weight",
+    "revision.net.0.weight",
+    "revision.net.0.bias",
+    "revision.net.2.weight",
+    "revision.net.2.bias"
+   ]
+  },
+  "movedq": {
+   "norm_by_owner": {
+    "apra": 0.00483,
+    "composer": 0.0343,
+    "compute": 0.0,
+    "decide": 0.12548,
+    "memory": 0.00254,
+    "observe": 0.41344,
+    "orient": 0.05205,
+    "output": 0.03638,
+    "revision": 0.00324
+   },
+   "tensors_without_gradient": [
+    "byte.compute.weight"
+   ]
+  },
+  "redirect": {
+   "norm_by_owner": {
+    "apra": 0.00021,
+    "composer": 0.02445,
+    "compute": 0.0,
+    "decide": 0.01203,
+    "memory": 0.003,
+    "observe": 0.0256,
+    "orient": 0.20503,
+    "output": 0.00824,
+    "revision": 0.00049
+   },
+   "tensors_without_gradient": [
+    "byte.compute.weight"
+   ]
+  },
+  "equal": {
+   "norm_by_owner": {
+    "apra": 0.00154,
+    "composer": 0.03126,
+    "compute": 0.09349,
+    "decide": 0.06805,
+    "memory": 0.00261,
+    "observe": 0.08834,
+    "orient": 0.06131,
+    "output": 0.00045,
+    "revision": 0.0
+   },
+   "tensors_without_gradient": [
+    "h.revision.weight",
+    "h.revision.bias",
+    "revision.z.weight",
+    "revision.d.weight",
+    "revision.net.0.weight",
+    "revision.net.0.bias",
+    "revision.net.2.weight",
+    "revision.net.2.bias"
+   ]
+  },
+  "sum": {
+   "norm_by_owner": {
+    "apra": 0.00891,
+    "composer": 0.01756,
+    "compute": 2.26763,
+    "decide": 0.05462,
+    "memory": 0.00311,
+    "observe": 0.58743,
+    "orient": 0.43339,
+    "output": 0.00697,
+    "revision": 0.0
+   },
+   "tensors_without_gradient": [
+    "h.revision.weight",
+    "h.revision.bias",
+    "revision.z.weight",
+    "revision.d.weight",
+    "revision.net.0.weight",
+    "revision.net.0.bias",
+    "revision.net.2.weight",
+    "revision.net.2.bias"
+   ]
+  },
+  "shared": {
+   "norm_by_owner": {
+    "apra": 0.00321,
+    "composer": 0.00666,
+    "compute": 0.27013,
+    "decide": 0.24571,
+    "memory": 0.00168,
+    "observe": 0.1333,
+    "orient": 0.24039,
+    "output": 0.0,
+    "revision": 0.0
+   },
+   "tensors_without_gradient": [
+    "h.revision.weight",
+    "h.revision.bias",
+    "revision.z.weight",
+    "revision.d.weight",
+    "revision.net.0.weight",
+    "revision.net.0.bias",
+    "revision.net.2.weight",
+    "revision.net.2.bias"
+   ]
+  },
+  "join": {
+   "norm_by_owner": {
+    "apra": 0.00462,
+    "composer": 0.04835,
+    "compute": 1.06502,
+    "decide": 0.04259,
+    "memory": 0.0,
+    "observe": 0.26868,
+    "orient": 0.22114,
+    "output": 0.00038,
+    "revision": 0.0
+   },
+   "tensors_without_gradient": [
+    "byte.memory.weight",
+    "h.memory.weight",
+    "h.memory.bias",
+    "h.revision.weight",
+    "h.revision.bias",
+    "memory.0.weight",
+    "memory.0.bias",
+    "memory.2.weight",
+    "memory.2.bias",
+    "revision.z.weight",
+    "revision.d.weight",
+    "revision.net.0.weight",
+    "revision.net.0.bias",
+    "revision.net.2.weight",
+    "revision.net.2.bias"
+   ]
+  },
+  "accum": {
+   "norm_by_owner": {
+    "apra": 0.006,
+    "composer": 1e-05,
+    "compute": 1.58065,
+    "decide": 0.04459,
+    "memory": 0.00127,
+    "observe": 0.0985,
+    "orient": 0.16643,
+    "output": 0.00168,
+    "revision": 0.0
+   },
+   "tensors_without_gradient": [
+    "byte.compute.weight",
+    "h.revision.weight",
+    "h.revision.bias",
+    "revision.z.weight",
+    "revision.d.weight",
+    "revision.net.0.weight",
+    "revision.net.0.bias",
+    "revision.net.2.weight",
+    "revision.net.2.bias"
+   ]
+  },
+  "multi": {
+   "norm_by_owner": {
+    "apra": 0.00028,
+    "composer": 0.12216,
+    "compute": 0.0,
+    "decide": 0.0687,
+    "memory": 0.00401,
+    "observe": 0.09129,
+    "orient": 0.14517,
+    "output": 0.01418,
+    "revision": 0.0
+   },
+   "tensors_without_gradient": [
+    "byte.compute.weight",
+    "h.revision.weight",
+    "h.revision.bias",
+    "revision.z.weight",
+    "revision.d.weight",
+    "revision.net.0.weight",
+    "revision.net.0.bias",
+    "revision.net.2.weight",
+    "revision.net.2.bias"
+   ]
+  },
+  "counted": {
+   "norm_by_owner": {
+    "apra": 0.00621,
+    "composer": 0.00087,
+    "compute": 0.0,
+    "decide": 1.56373,
+    "memory": 0.00237,
+    "observe": 0.47784,
+    "orient": 0.68425,
+    "output": 1.20832,
+    "revision": 0.0
+   },
+   "tensors_without_gradient": [
+    "byte.compute.weight",
+    "h.revision.weight",
+    "h.revision.bias",
+    "revision.z.weight",
+    "revision.d.weight",
+    "revision.net.0.weight",
+    "revision.net.0.bias",
+    "revision.net.2.weight",
+    "revision.net.2.bias"
+   ]
+  },
+  "erase": {
+   "norm_by_owner": {
+    "apra": 0.0,
+    "composer": 0.0,
+    "compute": 1.23326,
+    "decide": 8.33951,
+    "memory": 0.01909,
+    "observe": 0.0,
+    "orient": 3.45865,
+    "output": 0.97719,
+    "revision": 0.0
+   },
+   "tensors_without_gradient": [
+    "byte.composer.weight",
+    "byte.observe.weight",
+    "byte.compute.weight",
+    "h.composer.weight",
+    "h.composer.bias",
+    "h.revision.weight",
+    "h.revision.bias",
+    "composer.state.0.weight",
+    "composer.state.0.bias",
+    "composer.state.2.weight",
+    "composer.state.2.bias",
+    "composer.literal.weight",
+    "composer.literal.bias",
+    "composer.kind.weight",
+    "composer.content.weight",
+    "composer.content.bias",
+    "observe.trunk.0.weight",
+    "observe.trunk.0.bias",
+    "observe.trunk.2.weight",
+    "observe.trunk.2.bias",
+    "observe.status.weight",
+    "observe.status.bias",
+    "observe.attr.weight",
+    "observe.attr.bias",
+    "observe.evidence.weight",
+    "observe.evidence.bias",
+    "apra.z.weight",
+    "apra.fuse.weight",
+    "apra.fuse.bias",
+    "apra.gate.weight",
+    "apra.gate.bias",
+    "revision.z.weight",
+    "revision.d.weight",
+    "revision.net.0.weight",
+    "revision.net.0.bias",
+    "revision.net.2.weight",
+    "revision.net.2.bias"
+   ]
+  }
+ },
+ "gradients_by_chain_depth": {
+  "2": {
+   "apra": 0.03738,
+   "composer": 0.19068,
+   "compute": 0.0,
+   "decide": 2.45549,
+   "memory": 0.00112,
+   "observe": 1.32746,
+   "orient": 0.57164,
+   "output": 0.01694,
+   "revision": 0.0
+  },
+  "4": {
+   "apra": 0.04042,
+   "composer": 0.18003,
+   "compute": 0.0,
+   "decide": 3.34791,
+   "memory": 0.00112,
+   "observe": 3.05227,
+   "orient": 0.78727,
+   "output": 0.01749,
+   "revision": 0.0
+  },
+  "8": {
+   "apra": 0.10214,
+   "composer": 0.09934,
+   "compute": 0.0,
+   "decide": 3.02524,
+   "memory": 0.00112,
+   "observe": 1.70114,
+   "orient": 0.87774,
+   "output": 0.01756,
+   "revision": 0.0
+  },
+  "16": {
+   "apra": 0.05487,
+   "composer": 0.05372,
+   "compute": 0.0,
+   "decide": 1.70358,
+   "memory": 0.00112,
+   "observe": 1.1573,
+   "orient": 0.46912,
+   "output": 0.01129,
+   "revision": 0.0
+  }
+ },
+ "no_gradient_in_any_family": []
+}
