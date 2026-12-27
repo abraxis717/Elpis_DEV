@@ -284,6 +284,8 @@ def removals(r17: dict | None) -> dict:
         for a in active:
             out[f'remove_{a}'] = (o(ablate=(f'adapter:{a}',)), compose)
     out['evidence_swapped'] = (o(ablate=('evidence_swapped',)), ('tchain_d4', 'equal', 'sum', 'works'))
+    out['z_shuffled'] = (o(ablate=('z_shuffled',)), ('movedq', 'redirect', 'tchain_d4', 'equal', 'sum', 'accum_d3'))
+    out['operands_swapped'] = (o(ablate=('operands_swapped',)), ('equal', 'sum', 'larger', 'join'))
     out['key0_oracle'] = (o(oracle=('key0',)), compose)
     out['key1_oracle'] = (o(oracle=('key1',)), compose)
     out['oracle_ops_keys'] = (o(oracle=('ops', 'keys')), compose)

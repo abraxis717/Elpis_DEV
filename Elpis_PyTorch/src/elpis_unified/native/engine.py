@@ -273,6 +273,16 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
     if opt.record is not None:
         opt.record.append(('request', r, torch.ones(n, dtype=torch.bool), torch.arange(n)))
 
+    def z_of(rows):
+        """The hypothesis a consumer reads: each row's own, or (ablation 'z_shuffled') another row's with the same
+        read count and status among the rows consuming at this event."""
+        if 'z_shuffled' not in opt.ablate or len(rows) < 2:
+            return z[rows]
+        group, donor = reads[rows] * 4 + status[rows].argmax(-1), rows.clone()
+        for value in group.unique():
+            donor[group == value] = rows[group == value].roll(1)
+        return z[donor]
+
     def apra_update(rows, z_prev):
         base_h = h0[rows]
         if opt.no_apra:
@@ -308,7 +318,7 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
         if 'revise_removed' in opt.ablate:
             legal[:, REVISE] = False
         shown = revised[rows] * 0 if 'counter_hidden' in opt.ablate else revised[rows]
-        inputs = (emb, window[rows], r[rows], h0[rows], attr[rows], z[rows], status[rows], has[rows].float(),
+        inputs = (emb, window[rows], r[rows], h0[rows], attr[rows], z_of(rows), status[rows], has[rows].float(),
                   hot(reads[rows], 17), hot(nslot[rows], S + 1), seen[rows].float(), hot(shown, 3),
                   present[rows].float())
         if rx is None:
@@ -485,7 +495,7 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
         at = (choice == REVISE).nonzero()[:, 0]
         if len(at):
             v_rows = rows[at]
-            delta = nat.revise(h0[v_rows], z[v_rows], d[v_rows], attr[v_rows], r[v_rows], status[v_rows])
+            delta = nat.revise(h0[v_rows], z_of(v_rows), d[v_rows], attr[v_rows], r[v_rows], status[v_rows])
             if 'payload_shuffled' in opt.ablate:          # same timing and counter, another row's correction
                 donor = rows[(torch.arange(m) + 1) % m] if m > 1 else rows
                 other = nat.revise(h0[donor], z[donor], d[donor], attr[donor], r[donor], status[donor])
@@ -510,13 +520,16 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
             d_rows = rows[at]
             c_content, c_mask = content[at], cmask[at]
             point_inputs = (emb, window[d_rows], r[d_rows], h0[d_rows], attr[d_rows], status[d_rows],
-                            hot(nslot[d_rows], S + 1), hot(reads[d_rows], 17), z[d_rows], c_content, c_mask)
+                            hot(nslot[d_rows], S + 1), hot(reads[d_rows], 17), z_of(d_rows), c_content, c_mask)
             if rx is None or not rx.recall_valid:
                 point = nat.point(*point_inputs)
             else:
                 point = r17.point(nat, rx, *point_inputs, present=present[d_rows].float())
-            computed = nat.relation(emb, r[d_rows], slots[d_rows] * (0 if opt.no_slots else 1), nslot[d_rows],
-                                    window[d_rows], attr[d_rows], z[d_rows])
+            held = slots[d_rows] * (0 if opt.no_slots else 1)
+            if 'operands_swapped' in opt.ablate:           # the two remembered operands in the other order
+                two = nslot[d_rows] == 2
+                held = torch.where(two[:, None, None], torch.cat((held[:, [1, 0]], held[:, 2:]), 1), held)
+            computed = nat.relation(emb, r[d_rows], held, nslot[d_rows], window[d_rows], attr[d_rows], z_of(d_rows))
             C = c_mask.shape[1]
             picked = point.argmax(-1)
             own = None                                     # rows whose answer only the computation can give
