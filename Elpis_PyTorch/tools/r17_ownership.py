@@ -43,19 +43,43 @@ OWNER = {
 }
 
 
-def module_of(name: str) -> str:
-    head, rest = name.split('.', 1)
-    return name.rsplit('.', 1)[0] if head in ('byte', 'h', 'count') else name.rsplit('.', 1)[0]
+REASON = {
+    'orient': 'which positions need control, and what the request asks, depend on the task',
+    'memory': 'when to write, erase and read, and which bytes are identity or value, depend on the data',
+    'composer': 'which visible segment or literal forms each key half is a learned choice',
+    'observe': 'record layout (status byte, fields) is a convention the frozen faculties do not know',
+    'apra': 'how returned evidence is gated into the frozen refinement is not fixed by it',
+    'decide': 'which legal operation is useful next, and when to stop, is a learned policy',
+    'revision': 'how a correction should change orientation has no fixed rule',
+    'output': 'which visible byte to copy, or whether to use the computed latent, depends on the question',
+    'compute': 'mapping operand slots to an answer latent is the task itself',
+    'reader': 'which accepted event rows a consumer needs depends on its state',
+}
 
 
-def inventory(nat, config_r17) -> list:
+def initialization(p: torch.Tensor) -> str:
+    """How the tensor starts, read from a freshly built tower of the same arm and seed."""
+    if not bool(p.any()):
+        return 'zeros'
+    first = p.flatten()[0]
+    if bool((p == first).all()):
+        return f'constant {float(first):.4g}'
+    return f'random, std {float(p.float().std()):.3g}'
+
+
+def inventory(nat, config_r17, initial: dict) -> list:
     rows = []
     for name, p in nat.named_parameters():
         owner = train.owner_of(name)
         operation, event, route, removal, direct = OWNER[owner]
         embedding = any(k in name for k in ('.kind', 'count_code'))
         macs = 0 if embedding or p.dim() != 2 else p.shape[0] * p.shape[1]
+        inputs, outputs = (None, None)
+        if p.dim() == 2:
+            inputs, outputs = ('index', p.shape[1]) if embedding else (p.shape[1], p.shape[0])
         rows.append({'name': name, 'owner': owner, 'operation': operation, 'shape': list(p.shape),
+                     'input_width': inputs, 'output_width': outputs, 'initialization': initialization(initial[name]),
+                     'reason_to_learn': REASON[owner],
                      'parameters': p.numel(), 'bytes': p.numel() * p.element_size(), 'macs_per_activation': macs,
                      'activation': event, 'loss_route': route, 'removal_experiment': removal,
                      'on_direct_path': direct, 'r17_addition': any(k in name for k in (
@@ -107,7 +131,9 @@ def main() -> None:
     torch.set_num_threads(1)
     tower, info = experiments.load(args.cache, args.name, args.seed, args.r13)
     nat = tower.relational.native
-    rows = inventory(nat, getattr(nat, 'r17', None))
+    fresh, _ = experiments.build(args.seed, experiments.r17_config(experiments.spec_of(args.name)), args.r13)
+    initial = {n: q.detach().clone() for n, q in fresh.relational.native.named_parameters()}
+    rows = inventory(nat, getattr(nat, 'r17', None), initial)
     owned: dict = {}
     for r in rows:
         owned[r['owner']] = owned.get(r['owner'], 0) + r['parameters']
