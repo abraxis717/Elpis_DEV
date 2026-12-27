@@ -29,6 +29,16 @@ Authority: this document governs when work may merge into `main`. It sits under
    fails, corrective work takes priority over new science until `main` is
    green again.
 
+## Routing
+
+`.github/scripts/ci_route.py` decides from complete Git diffs which CI a change needs. A change confined to
+`Elpis_PyTorch/` (and `elpis-pytorch.yml`) runs **Elpis PyTorch CI** (`Elpis_PyTorch/CI.md`) and none of the jobs
+below; any other change runs all of them; shared CI files, and anything the router cannot classify, run both. Each
+workflow has one gate job, `CI gate` and `Elpis PyTorch CI gate`, which reports on every run and fails when an
+applicable job failed, was cancelled or was skipped. A job routed out is not a missing run, and for changes under
+`Elpis_PyTorch/` rule 4's evidence check is Elpis PyTorch CI. `.github/scripts/test_ci_route.py` proves the routing
+and that every job is gated.
+
 ## Required jobs
 
 Boundary · Donor parity · Python 3.11 · Python 3.12 · Python stress and historical ·
@@ -62,8 +72,10 @@ green. A test that does (for example the latency ratio that once lived in
 TEST-CONTRACT DEFECT: the measurement is printed, and the asserted law stays the
 deterministic one.
 
-These should also be required status checks in the repository's branch
-protection for `main`. That setting lives in GitHub, outside this repository.
+Branch protection for `main` should require the two gate checks, `CI gate` and
+`Elpis PyTorch CI gate`, rather than the jobs above: a job routed out is skipped,
+and a skipped matrix job reports under its unexpanded name, which would leave a
+rule naming it pending. That setting lives in GitHub, outside this repository.
 Until it is set, these rules bind by policy.
 
 ## Repairing a red line

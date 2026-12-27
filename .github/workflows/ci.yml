@@ -3,6 +3,8 @@ name: CI
 on:
   push:
   pull_request:
+  merge_group:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -20,7 +22,30 @@ env:
 # native and keeps ubuntu-latest.
 
 jobs:
+  # Routing (.github/scripts/ci_route.py): a change confined to Elpis_PyTorch/ belongs to "Elpis PyTorch CI" and skips
+  # every job below; anything else, or anything it cannot classify, runs all of them. "CI gate" reports on every run and
+  # is the check branch rules should require (docs/CI_POLICY.md, "Routing").
+  route:
+    name: CI routing
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      core: ${{ steps.route.outputs.core }}
+      reason: ${{ steps.route.outputs.reason }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Routing and gate tests
+        run: python3 -m unittest discover -s .github/scripts
+      - name: Route
+        id: route
+        run: python3 .github/scripts/ci_route.py
+
   boundary:
+    needs: route
+    if: needs.route.outputs.core == 'true'
     name: Boundary
     runs-on: ubuntu-24.04
     env:
@@ -72,6 +97,8 @@ jobs:
           /tmp/base/bin/python -m pytest tests/boundary
 
   parity:
+    needs: route
+    if: needs.route.outputs.core == 'true'
     name: Donor parity
     runs-on: ubuntu-latest
     env:
@@ -96,6 +123,8 @@ jobs:
           python -m pytest tests/boundary/test_donor_parity.py -rs
 
   python:
+    needs: route
+    if: needs.route.outputs.core == 'true'
     name: Python ${{ matrix.python }}
     runs-on: ubuntu-24.04
     strategy:
@@ -136,6 +165,8 @@ jobs:
     # The STRESS and HISTORICAL Python lanes (tests/lanes.py): multi-process contention, exhaustive fault
     # matrices and scaling; the DSV4.1 tower, the ECS dynamics laboratory and the retained model-execution
     # mechanics. Owned here so the Python 3.11 / 3.12 jobs run the FAST lane only.
+    needs: route
+    if: needs.route.outputs.core == 'true'
     name: Python stress and historical
     runs-on: ubuntu-24.04
     env:
@@ -171,6 +202,8 @@ jobs:
           timeout 1800 /tmp/elpis-venv/bin/python -m pytest -rs --lane historical --durations=10
 
   airgap:
+    needs: route
+    if: needs.route.outputs.core == 'true'
     name: Python without network
     runs-on: ubuntu-24.04
     env:
@@ -213,6 +246,8 @@ jobs:
     # (no extras), a native build outside the checkout, then the system acceptance run from outside the checkout and
     # inside a network namespace with no interfaces up: deployments, restarts, SIGKILL at registered durability
     # boundaries and the refusal catalog, against the installed package only.
+    needs: route
+    if: needs.route.outputs.core == 'true'
     name: Installed system acceptance
     runs-on: ubuntu-24.04
     steps:
@@ -265,6 +300,8 @@ jobs:
     # Scientific authority gate (docs/CI_POLICY.md). Not a replacement for the full
     # suites above: a focused, declared-environment run of the evidence and
     # reproduction contracts, with the effective numerical environment printed.
+    needs: route
+    if: needs.route.outputs.core == 'true'
     name: Scientific authority
     runs-on: ubuntu-24.04
     env:
@@ -329,6 +366,8 @@ jobs:
     # bounded deterministic suites. The durable ECS_C authority is retired (git history). Every native job also builds
     # them through CMake and runs `ctest -L ECS_C` and `ctest -L runtime` (RuntimeCore's C ABI over real native K1).
     # The job keeps its id and name (a required check).
+    needs: route
+    if: needs.route.outputs.core == 'true'
     name: Continuity and RuntimeCore (Rust)
     runs-on: ubuntu-24.04
     steps:
@@ -367,6 +406,8 @@ jobs:
           timeout 600 cargo clippy --offline --locked --release --all-targets -- -D warnings
 
   native:
+    needs: route
+    if: needs.route.outputs.core == 'true'
     name: Native (${{ matrix.compiler }}, ${{ matrix.build }})
     runs-on: ubuntu-24.04
     strategy:
@@ -388,6 +429,8 @@ jobs:
         run: ctest --test-dir build --output-on-failure
 
   sanitizers:
+    needs: route
+    if: needs.route.outputs.core == 'true'
     name: Native ${{ matrix.name }}
     runs-on: ubuntu-24.04
     strategy:
@@ -422,6 +465,8 @@ jobs:
     # ELPIS_REQUIRE_NATIVE does the same for the native ECS_G kernel the E0 reference is compared with.
     # RESEARCH_ONLY: nothing is installed into the Elpis distribution (base neutrality is the Boundary job's proof),
     # no weights are downloaded or written, and this job is not one of the required jobs of docs/CI_POLICY.md.
+    needs: route
+    if: needs.route.outputs.core == 'true'
     name: Elpis Torch research (PyTorch CPU)
     runs-on: ubuntu-24.04
     env:
@@ -469,3 +514,19 @@ jobs:
           timeout 900 /tmp/torch-venv/bin/python -B -m research.elpis_torch.experiments.run_r6 smoke --threads 2 > /dev/null
           timeout 900 /tmp/torch-venv/bin/python -B -m research.elpis_torch.experiments.run_r7 smoke --threads 2 > /dev/null
           timeout 900 /tmp/torch-venv/bin/python -B -m research.elpis_torch.experiments.run_r8 smoke --threads 2 > /dev/null
+
+  gate:
+    name: CI gate
+    needs: [route, boundary, parity, python, lanes, airgap, acceptance, authority, continuity, native, sanitizers, torch]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Gate
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          SYSTEM: core
+        run: python3 .github/scripts/ci_gate.py
