@@ -43,6 +43,7 @@ class Options:
     apra: str | None = None            # override the configured APRA variant
     seed: int = 0
     carry: bool = True                 # R18: run a persisting SI's positions in session order, carrying its state
+    refine_repeat: int = 1             # diagnostic: APRA refinements applied to each observation (1: as trained)
     probe_event: int = -1              # counterfactual credit: the decision examined
     force_op: int = -1                 # ... and the operation forced there (rows where it is legal)
     collect: dict | None = None        # owner -> labelled inputs gathered for its isolation stage
@@ -435,6 +436,8 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
         stimulus = apra_stimulus(q_rows, losses is not None)
         z_old = z[q_rows]
         z_new, d_new = apra_update(q_rows, z_old, stimulus)
+        for _ in range(opt.refine_repeat - 1):               # deeper bounded refinement of one observation
+            z_new, d_new = apra_update(q_rows, z_new, stimulus)
         if rx is not None and rx.anchor != 'none':           # refine the same observation once more
             z_first = z_new
             z_more, d_new = apra_update(q_rows, z_first, stimulus)

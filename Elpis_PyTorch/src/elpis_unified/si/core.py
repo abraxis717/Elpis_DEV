@@ -106,6 +106,13 @@ class SICore(nn.Module):
     def context(self, emb, n: int, persisted: dict | None = None, ablate=frozenset(), trace: list | None = None):
         return SIContext(self, emb, n, persisted, ablate, trace)
 
+    def initial_state(self, n: int, dtype) -> dict:
+        """The carried state of ``n`` sessions before anything was accepted."""
+        H, w = self.cfg.history, self.cfg.width
+        return {'s': self.state0.detach().expand(n, w).to(dtype).clone(), 'hist': torch.zeros(n, H, w, dtype=dtype),
+                'hvalid': torch.zeros(n, H, dtype=torch.bool), 'answer': torch.zeros(n, dtype=torch.long),
+                'answered': torch.zeros(n, dtype=torch.bool)}
+
 
 class SIContext:
     """One batch of actions: the publication board, SI's recurrent state and history. Transaction-local except for

@@ -35,12 +35,15 @@ class NativeState:
         self.counters = collections.Counter()
         self._perceived: tuple | None = None
         self.conditioned = -1                         # sequence of the last temporal publication applied
+        self.si_state: dict | None = None             # R18: SI state carried across positions (persisting SI)
+        self.si_pending: dict | None = None           # this position's new state, accepted only on advance (commit)
         self.set_table(pages)
 
     def set_table(self, pages: torch.Tensor) -> None:
         self.pages = pages.clone()
         self.table = harp.tables_of(self.tower, self.pages[None])
         self._perceived = None
+        self.si_state = self.si_pending = None        # publications from the replaced context are not carried over
 
     @torch.no_grad()
     def perceive(self) -> dict:
@@ -93,6 +96,8 @@ class NativeState:
         return True
 
     def advance(self, byte: int) -> None:
+        if self.si_pending is not None:
+            self.si_state, self.si_pending = self.si_pending, None
         self.history = [*self.history[1:], self.byte]
         self.byte = int(byte)
         self.position += 1
@@ -116,7 +121,16 @@ def act_batch(tower, states: list, opt: engine.Options) -> list:
                          torch.cat([pad(t.pages) for t in tables]), None)
     batch = {k: torch.cat([seen[i][k] for i in rows]) for k in ('h0', 'window', 'recall', 'present', 'r')}
     batch['table'] = torch.arange(len(rows))
+    carry = engine.persists(tower, opt)
+    if carry:
+        si = tower.relational.native.si
+        fresh_state = si.initial_state(1, batch['h0'].dtype)
+        carried = [states[i].si_state or fresh_state for i in rows]
+        batch['si_state'] = {k: torch.cat([c[k] for c in carried]) for k in fresh_state}
     action = engine.act(tower, merged, batch, opt, None, torch.Generator())
+    if carry:
+        for row, i in enumerate(rows):             # a retried prepare recomputes this from the same carried state
+            states[i].si_pending = {k: v[row:row + 1].detach().clone() for k, v in action['si_state'].items()}
     for row, i in enumerate(rows):
         report = out[i][0]
         report['status'] = ('resolved', 'unresolved', 'exhausted')[int(action['status'][row])]

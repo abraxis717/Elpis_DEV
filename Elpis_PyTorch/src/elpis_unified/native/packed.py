@@ -60,6 +60,10 @@ class PackedNativeSwarm:
         self.r = None
         self.engaged = torch.zeros(capacity, dtype=torch.bool)
         self.conditioned: dict = {}                  # slot -> sequence of the last temporal publication applied
+        si = getattr(nat, 'si', None)                # R18: carried SI state per slot
+        self.si_state = si.initial_state(capacity, self.cells.dtype) if si is not None and si.cfg.persist else None
+        self.si_pending = None if self.si_state is None else {k: v.clone() for k, v in self.si_state.items()}
+        self.si_has_pending = torch.zeros(capacity, dtype=torch.bool)   # accepted on advance (commit)
         self.free = list(range(capacity - 1, -1, -1))
         self.slot_of: dict = {}
         self.drone_of: dict = {}
@@ -90,10 +94,19 @@ class PackedNativeSwarm:
         self.bank.state[slot] = 0
         self.bank.tags[slot], self.bank.age[slot] = -1, 0
         self.history[slot], self.byte[slot], self.position[slot], self.seen_at[slot] = 0, int(first), 0, -1
+        self._clear_si(slot)
         self.slot_of[drone], self.drone_of[slot] = slot, drone
         return drone
 
+    def _clear_si(self, slot: int) -> None:
+        if self.si_state is not None:
+            first = self.tower.relational.native.si.initial_state(1, self.cells.dtype)
+            for key, value in first.items():
+                self.si_state[key][slot] = value[0]
+            self.si_has_pending[slot] = False
+
     def retire(self, drone: int) -> None:
+        self._clear_si(self.slot_of[drone])
         slot = self.slot_of.pop(drone)
         del self.drone_of[slot]
         self.conditioned.pop(slot, None)
@@ -186,7 +199,14 @@ class PackedNativeSwarm:
             tables = harp.Tables(self.keys[rows], self.mask[rows], self.pages[rows].long(), None)
             batch = {'h0': self.h0[rows], 'window': self.window[rows], 'recall': self.recall[rows],
                      'present': self.present[rows], 'r': self.r[rows], 'table': torch.arange(len(rows))}
+            carry = self.si_state is not None and engine.persists(self.tower, self.options)
+            if carry:
+                batch['si_state'] = {k: v[rows] for k, v in self.si_state.items()}
             action = engine.act(self.tower, tables, batch, self.options, None, torch.Generator())
+            if carry:
+                for key, value in action['si_state'].items():
+                    self.si_pending[key][rows] = value.detach().to(self.si_pending[key].dtype)
+                self.si_has_pending[rows] = True
             at = out['rows']
             out['status'][at], out['reads'][at] = action['status'], action['reads']
             out['resolved'][at] = action['status'] == engine.RESOLVED
@@ -194,6 +214,11 @@ class PackedNativeSwarm:
         return out
 
     def advance(self, slots: torch.Tensor, bytes_: torch.Tensor) -> None:
+        if self.si_state is not None:
+            ready = slots[self.si_has_pending[slots]]
+            for key in self.si_state:
+                self.si_state[key][ready] = self.si_pending[key][ready]
+            self.si_has_pending[ready] = False
         self.history[slots] = torch.cat((self.history[slots, 1:], self.byte[slots, None]), 1)
         self.byte[slots] = bytes_
         self.position[slots] += 1
