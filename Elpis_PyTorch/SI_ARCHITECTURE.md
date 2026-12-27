@@ -53,6 +53,8 @@ orientation state as before and are not SI tokens (no live temporal source exist
    computational depth: residual | Block Attention Residuals over completed applications (static,
           │              state-conditioned) | most recent | uniform
           ▼
+   final RMSNorm (bounded state; without it the carried state grew without bound: evidence/R18/PROTOCOL_AMENDMENT_2.md)
+          ▼
    new SI state ──► history ring          (adaptive: learned halting within R, straight-through)
           │
           ▼  one query per destination (decide, composer, apra, output, compute, revision, dispatch),

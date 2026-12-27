@@ -140,6 +140,23 @@ def substrate(suite, torch):
                 and soft['ponder'] is not None, 'adaptive halting: training forward equals serving; bounded steps counted')
 
 
+def bounded_state(suite, torch):
+    worst = {}
+    for attention in ('faculty', 'dense', 'gru'):
+        tower = make_tower(torch, si=si_config(history=2, attention=attention))
+        nat = tower.relational.native
+        ctx = nat.si.context(tower.core.backbone.embed.weight, 4)
+        rows = torch.arange(4)
+        limit = nat.si.cfg.width ** 0.5 + float(nat.si.types[0].detach().norm())
+        for i in range(40):
+            ctx.publish_objective(rows, 5 * torch.randn(4, 64), 5 * torch.randn(4, 128))
+            with torch.no_grad():
+                ctx.control(rows, False)
+            worst[attention] = max(worst.get(attention, 0.0), float(ctx.s.norm(dim=-1).max()) / limit)
+    suite.check(max(worst.values()) <= 1.001, 'the carried SI state stays bounded over many evaluations in every '
+                f'controller (norm over its limit {max(worst.values()):.3f})')
+
+
 def dispatch_and_identity(suite, torch):
     from elpis_unified.native import engine, train
     from elpis_unified.si.identity import features
@@ -374,7 +391,7 @@ def main() -> int:
     torch.set_num_threads(1)
     suite = Suite('q18_si', 'R18', seed=40001)
     group = lambda *parts: (lambda s: [part(s, torch) for part in parts])                    # noqa: E731
-    suite.run_groups([('mechanics', group(opt_in, substrate, dispatch_and_identity, sufficiency, independence)),
+    suite.run_groups([('mechanics', group(opt_in, substrate, bounded_state, dispatch_and_identity, sufficiency, independence)),
                       ('learning', group(selective, resume)), ('runtime', group(runtime, shared_orientation))])
     return suite.finish()
 

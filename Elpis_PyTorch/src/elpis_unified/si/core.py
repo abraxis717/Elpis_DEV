@@ -18,7 +18,7 @@ from torch.nn import functional as F
 
 from ..config import DIM
 from .attention import BlockAttnRes, DestinationRead, rms
-from .blocks import AttentionBlock, CellBlock, DenseBlock
+from .blocks import AttentionBlock, CellBlock, DenseBlock, RMSNorm
 from .config import SIConfig
 
 SOURCES = ('si', 'objective', 'ersa', 'harp', 'apra', 'previous', 'operand0', 'operand1', 'operand2', 'operand3',
@@ -77,6 +77,7 @@ class SICore(nn.Module):
             self.read = nn.ModuleDict({d: nn.Linear(w, w) for d in (READS if cfg.queries == 'destination'
                                                                         else ('shared',))})
         self.read_norm = nn.LayerNorm(w)
+        self.final = RMSNorm(w)                    # what is read and carried is normalized, so the state is bounded
         self.halt = nn.Linear(w, 1) if cfg.adaptive else None
         if self.halt is not None:
             nn.init.zeros_(self.halt.weight)
@@ -288,6 +289,7 @@ class SIContext:
             if soft:
                 ponder = (q * torch.arange(1, len(states) + 1)).sum(1)
         self.transforms[rows] += steps
+        state = si.final(state)                                     # as upstream's norm ahead of its output head
         s = state[:, 0] - si.types[0]
         self.s = self.s.index_copy(0, rows, s.to(self.s.dtype))
         if cfg.history:
