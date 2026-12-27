@@ -401,7 +401,7 @@ def memory_report(args) -> dict:
             swarm.retire(d)
     return {'arm': args.name, 'size': args.size, 'unique_weight_bytes': weights, 'buffer_bytes': buffers,
             'modes': rows, 'transaction_scratch_bytes_event_rows': (r17.K * tower.relational.native.config.width * 4)
-            if getattr(tower.relational.native, 'r17', None) is not None else 0}
+            if getattr(getattr(tower.relational.native, 'r17', None), 'reader', 'none') != 'none' else 0}
 
 
 def parity(args) -> dict:
