@@ -310,6 +310,29 @@
    "r17": {
     "composer_z": "zshuf"
    }
+  },
+  "combo_z_replay": {
+   "r17": {
+    "composer_z": "z"
+   },
+   "regime": {
+    "replay": true
+   }
+  },
+  "combo_z_stop": {
+   "r17": {
+    "composer_z": "z",
+    "count_view": "window"
+   }
+  },
+  "combo_z_replay_stop": {
+   "r17": {
+    "composer_z": "z",
+    "count_view": "window"
+   },
+   "regime": {
+    "replay": true
+   }
   }
  },
  "budgets": {
@@ -452,7 +475,9 @@
    "arms": [
     "factored",
     "nocounter",
-    "factored_nocounter"
+    "factored_nocounter",
+    "combo_z_stop",
+    "combo_z_replay_stop"
    ],
    "controls": [
     "parent"
@@ -469,7 +494,10 @@
   "z_access": {
    "arms": [
     "zproj",
-    "zproj_seg"
+    "zproj_seg",
+    "combo_z_stop",
+    "combo_z_replay_stop",
+    "combo_z_replay"
    ],
    "controls": [
     "rproj",
@@ -615,6 +643,12 @@
    "normuon",
    "normuon_cwd"
   ],
-  "combination": "rule-defined: best input set among parent, zproj, seg, zproj_seg (by the primary targets) crossed with replay (no/yes) and with the best viable reader (no/yes), then leave-one-out of the best combination"
+  "combination": "rule-defined: best input set among parent, zproj, seg, zproj_seg (by the primary targets) crossed with replay (no/yes) and with the best viable reader (no/yes), then leave-one-out of the best combination",
+  "combination_arms": [
+   "zproj",
+   "combo_z_replay",
+   "combo_z_stop",
+   "combo_z_replay_stop"
+  ]
  }
 }

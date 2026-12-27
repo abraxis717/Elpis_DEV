@@ -15,3 +15,8 @@ Changes:
   training (identical to the re-run after its first stage on all 76 native tensors).
 
 Screen schedule, seed, gates, floors and the limit of four finalists are unchanged.
+
+Resolved from wave 1 by these rules (2026-12-27 04:37 UTC, before the arms ran): input set `zproj` (mean over its
+target entries .717 against the parent's .705), stopping factor `nocounter` (largest depth-target gain). Combination
+arms without a reader: `combo_z_replay`, `combo_z_stop`, `combo_z_replay_stop`. Reader variants are added only if a
+reader arm is viable once wave 2 and the first attention arm have run.

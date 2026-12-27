@@ -123,6 +123,20 @@ def summarize(screens: Screens, plan: dict) -> dict:
                     row['works_final_minus_best'] = round(final['works'][0] - best['works'], 4)
                 row['stages'] = [s for s in stages if s in battery]
         out['arms'][arm] = row
+    combos = [a for a in plan['waves'].get('combination_arms', []) if a in out['arms']]
+    if combos:
+        union = sorted({e for spec in plan['primary_targets'].values()
+                        if set(spec['arms']) & set(combos) for e in spec.get('entries', [])})
+        v = plan['viability']
+        out['combinations'] = {a: {'union_mean': round(float(np.mean([out['arms'][a]['scores'][e] for e in union])), 4),
+                                   'eligible': not out['arms'][a]['protected_drops']
+                                   and out['arms'][a]['macro_minus_parent'] >= -v['macro_drop'],
+                                   'added_parameters': out['arms'][a].get('cost', {}).get('added_parameters')}
+                               for a in combos}
+        eligible = [a for a in combos if out['combinations'][a]['eligible']]
+        out['best_combination'] = max(eligible, key=lambda a: (out['combinations'][a]['union_mean'],
+                                                               -(out['combinations'][a]['added_parameters'] or 0)),
+                                      default=None)
     for name, (o, a, b, ab) in SQUARES.items():
         if not all(screens.records(x) for x in (o, a, b, ab)):
             out['squares'][name] = 'NOT RUN'
