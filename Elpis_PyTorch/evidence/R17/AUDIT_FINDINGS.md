@@ -1,7 +1,7 @@
 # R17 B: the R16 failures, reproduced and located
 
 Checkpoints: R16 `c_all2` seeds 40001, 7, 123 (trained at `34f3e2c`), R17 code with every option off (bit-identical
-to R16). Raw records: `audits/*.json`. Commands: `tools/r17_audit.py split|depth|works|causal` (see its header).
+to R16). Raw records: `audits/*.json`. Commands: `tools/r17_audit.py split|depth|works|causal|utility` (see its header).
 Causes below are attributed by oracle rescue or transplant, not by the first-divergence label: a first divergence
 can be harmless (seed 7 `owner`: the second key segment is wrong but retrieval still returns the right record;
 the failure is the extra query that follows).
