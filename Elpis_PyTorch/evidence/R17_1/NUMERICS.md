@@ -2,7 +2,7 @@
 
 Check `q17_relational_control` "vectorized mixture equals the row-by-row loop": `torch.allclose(value, looped,
 atol=1e-6, rtol=0)`. It failed in the hosted fast job of runs 52115789450 and 52116436848 while the regression
-job of 52116436848 passed it on the same commit. Run 52117433919 (a temporary branch, since deleted) recomputed
+job of 52116436848 passed it on the same commit. Run 52117433919 (on a temporary branch, not part of this change) recomputed
 the two sides with the suite's inputs on eight `ubuntu-24.04` runners:
 
 Runners: AMD EPYC 7763 (no AVX-512) x1, AMD EPYC 9V45 (AVX-512) x2, AMD EPYC 9V74 (AVX-512) x2, AMD EPYC 9V74 (no AVX-512) x1, Intel Xeon 6973P-C (AVX-512) x1, Intel Xeon 6975P-C (AVX-512) x1.

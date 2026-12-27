@@ -15,4 +15,5 @@ Run ids are under `https://github.com/abraxis717/Elpis_DEV/actions/runs/`. Local
 | 52119313931 | regression profile with the q17 setting on six runners | 6 of 6: 985/985, 249 to 481 s (AMD EPYC 9V45, 7763; Intel Xeon 8573C, 6973P-C) |
 
 Runs 52116431584 and 52116431503 (push-event duplicates of the pull-request probe) were cancelled by hand. The
-diagnostic branches used by 52117433919 and 52119313931 were temporary and are deleted.
+probes used two temporary branches, `pytorch/ci-probe-cpu` and `pytorch/ci-routing-probe`; neither is meant to be merged
+or kept.
