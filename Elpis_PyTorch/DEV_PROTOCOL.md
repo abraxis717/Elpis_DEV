@@ -38,11 +38,16 @@ inspect authority -> implement -> run gates -> fix -> run predecessor regression
 ## Qualification
 
     environment/setup_env.sh && source .venv/bin/activate
-    python tools/build_native_oracle.py      # TEMP differential oracle
-    python qualification/run_all.py          # all suites -> evidence/
+    python tools/build_native_oracle.py                        # TEMP differential oracle
+    python -B qualification/run_ci.py --profile fast           # while implementing
+    python -B qualification/run_ci.py --profile regression     # before delivery
+    python -B qualification/run_ci.py --profile experimental   # the capability under investigation
+    python -B qualification/run_ci.py --profile extended       # when historical contracts are affected
+    python qualification/run_all.py                            # full historical qualification -> evidence/
 
-Suites are standalone scripts (no pytest needed). Receipts live in
-`evidence/<phase>/`; `evidence/summary.json` is the roll-up.
+Profiles, classification, routing and required checks are in `CI.md`. A change confined to this tree runs Elpis
+PyTorch CI alone; the surrounding repository's tests are for changes outside it. Suites are standalone scripts (no
+pytest needed). Receipts live in `evidence/<phase>/`; `evidence/summary.json` is the roll-up.
 
 ## Evidence
 

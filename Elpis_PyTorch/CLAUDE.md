@@ -65,6 +65,11 @@ cognitive utility and hardware performance.
 Do not claim production qualification from synthetic
 tests or CPU-only execution.
 
+This tree has its own CI (`CI.md`). Run `qualification/run_ci.py --profile fast` while
+implementing and `--profile regression` before delivery; `experimental` for the capability
+under investigation; `extended` when historical contracts are affected. PyTorch-only work
+does not run the surrounding repository's regression.
+
 ## Performance objectives
 
 - Resident HARP context.
