@@ -142,16 +142,17 @@ def open_loop(args) -> dict:
     drones = [swarm.create(ep.pages[0], int(ep.x[0, 0])) for ep in eps]
     position = [0] * size
     warm = []
-    for tick in range(3):
+    for tick in range(14):
         start = time.perf_counter()
         drive(swarm, drones, eps, tick)
         warm.append(time.perf_counter() - start)
-    position = [3] * size
-    saturation = size / min(warm[1:])                       # bytes per second when every drone is always ready
+    position = [14] * size
+    mean_tick = sum(warm[2:]) / len(warm[2:])                # after two cold ticks
+    saturation = size / mean_tick                            # closed-loop bytes per second, every drone ready
     rate = args.load * saturation / size                    # per drone
     rng = random.Random(7)
     arrival = [rng.expovariate(rate) for _ in range(size)]
-    now, responses, waits, served, began = 0.0, [], [], 0, time.perf_counter()
+    now, responses, waits, served, began, ticks_took = 0.0, [], [], 0, time.perf_counter(), []
     while now < args.seconds and time.perf_counter() - began < args.budget and max(position) < length - 2:
         ready = [i for i in range(size) if arrival[i] <= now]
         if not ready:
@@ -163,6 +164,7 @@ def open_loop(args) -> dict:
         swarm.commit({d: step[d][0] for d in ids},
                      {drones[i]: int(eps[i].x[0, position[i] + 1]) for i in ready})
         took = time.perf_counter() - start
+        ticks_took.append(took)
         for i in ready:
             waits.append(now - arrival[i])
             responses.append(now + took - arrival[i])
@@ -176,9 +178,9 @@ def open_loop(args) -> dict:
     return {'arm': args.name, 'mode': args.mode, 'work': args.work, 'size': size, 'threads': args.threads,
             'offered_load_fraction': args.load, 'offered_bytes_per_s': round(rate * size, 2),
             'saturation_estimate_bytes_per_s': round(saturation, 2), 'virtual_seconds': round(now, 2),
-            'served': served, 'response': stats(responses), 'wait': stats(waits),
+            'served': served, 'response': stats(responses), 'wait': stats(waits), 'tick': stats(ticks_took, ci=False),
             'throughput_bytes_per_s': round(served / now, 2) if now else None,
-            'starved_fraction_over_4_services': round(sum(w > 4 * min(warm[1:]) for w in waits) / max(1, len(waits)), 4),
+            'starved_fraction_over_4_services': round(sum(w > 4 * mean_tick for w in waits) / max(1, len(waits)), 4),
             'ready_at_end': backlog}
 
 
