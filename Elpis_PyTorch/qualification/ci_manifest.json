@@ -1,0 +1,670 @@
+{
+ "schema": "elpis-pytorch-ci/1",
+ "purpose": "Which qualification groups each CI profile runs, what each asserts, and how many checks it must execute. A suite file or check missing from here fails CI. Assertions and thresholds live in the suites.",
+ "categories": [
+  "ENGINEERING_CORRECTNESS",
+  "DETERMINISTIC_REGRESSION",
+  "EXPERIMENTAL_CAPABILITY",
+  "PERFORMANCE_MEASUREMENT",
+  "HARDWARE_QUALIFICATION",
+  "EXTERNAL_ASSET_DEPENDENT",
+  "HISTORICAL_COMPATIBILITY"
+ ],
+ "profiles": {
+  "fast": "fast deterministic engineering checks",
+  "regression": "all deterministic correctness contracts",
+  "extended": "regression plus historical compatibility",
+  "experimental": "training, utility assays and measurements"
+ },
+ "suite_weight_seconds": {
+  "predecessor": 21,
+  "q0_conservation": 1,
+  "q1_dependency_closure": 7,
+  "q2_ownership": 2,
+  "q3_execution": 15,
+  "q4_gradients": 12,
+  "q5_geometry_temporal": 15,
+  "q6_experts": 147,
+  "q7_training": 857,
+  "q8_performance": 32,
+  "q10_device": 2,
+  "q10_swarm": 230,
+  "q11_conservation": 80,
+  "q11_context": 177,
+  "q11_device": 2,
+  "q11_experts": 3,
+  "q11_kernels": 7,
+  "q11_runtime": 8,
+  "q11_scaling": 48,
+  "q12_compact": 11,
+  "q12_device": 3,
+  "q12_interfaces": 10,
+  "q12_routers": 3,
+  "q12_swarm": 9,
+  "q12_topology": 3,
+  "q12_training": 11,
+  "q13_evidence": 2,
+  "q13_evolution": 79,
+  "q13_extension": 49,
+  "q14_device": 6,
+  "q14_events": 26,
+  "q14_memory_contracts": 14,
+  "q15_control": 12,
+  "q15_diagnosis": 14,
+  "q16_native": 10,
+  "q17_relational_control": 14
+ },
+ "suite_timeout_seconds": {
+  "default": 900,
+  "q7_training": 3600,
+  "q6_experts": 1800
+ },
+ "suites": {
+  "predecessor": {
+   "groups": {
+    "all": {
+     "category": "HISTORICAL_COMPATIBILITY",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 9,
+     "rationale": "conserved UCB suites against the successor modules; asset-bound gates stay blocked"
+    }
+   },
+   "blocked_gates": [
+    "ARMS_QUAL",
+    "BACKBONE_QUAL",
+    "CHRONOS_QUAL",
+    "DEPENDENCY_CLOSURE_QUAL",
+    "W5C4D4_R1",
+    "W5C4D4_R2"
+   ]
+  },
+  "q0_conservation": {
+   "groups": {
+    "tree": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 2
+    },
+    "repository": {
+     "category": "HISTORICAL_COMPATIBILITY",
+     "profiles": [
+      "extended"
+     ],
+     "checks": 2,
+     "rationale": "asserts the whole surrounding repository still equals the R0 baseline: after R17 merged into main, any unrelated change there fails it for PyTorch work. Changes outside Elpis_PyTorch are routed to the repository CI instead; run_all.py still runs it"
+    }
+   }
+  },
+  "q1_dependency_closure": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 31
+    }
+   }
+  },
+  "q2_ownership": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 47
+    }
+   },
+   "blocked_gates": [
+    "cuda_device_placement"
+   ]
+  },
+  "q3_execution": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 50
+    }
+   },
+   "blocked_gates": [
+    "w5c4d4_historical_inputs"
+   ]
+  },
+  "q4_gradients": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 35
+    }
+   }
+  },
+  "q5_geometry_temporal": {
+   "groups": {
+    "all": {
+     "category": "DETERMINISTIC_REGRESSION",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 71
+    }
+   },
+   "blocked_gates": [
+    "chronos_live_serving"
+   ]
+  },
+  "q6_experts": {
+   "groups": {
+    "ownership": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 7
+    },
+    "routing": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 6
+    },
+    "neutrality": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 12
+    },
+    "bounds_gradients": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 6
+    },
+    "recorded_negatives": {
+     "category": "HISTORICAL_COMPATIBILITY",
+     "profiles": [
+      "extended"
+     ],
+     "checks": 1,
+     "rationale": "reproduces recorded historical training numbers, not a contract of current code; rounding depends on the CPU kernels"
+    },
+    "placements": {
+     "category": "EXPERIMENTAL_CAPABILITY",
+     "profiles": [
+      "experimental"
+     ],
+     "checks": 8,
+     "rationale": "contribution assays: the >= 5% held-out gain is a utility criterion (R6 failed it, 2 of 4 cells). The post-training ablation checks need the trained substrate; disabled experts restoring the base exactly is also checked by neutrality"
+    }
+   }
+  },
+  "q7_training": {
+   "groups": {
+    "mechanics": {
+     "category": "DETERMINISTIC_REGRESSION",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 5
+    },
+    "purity": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 10,
+     "rationale": "the campaign evaluation-purity assertions on 10-step towers",
+     "optional": true
+    },
+    "campaign": {
+     "category": "EXPERIMENTAL_CAPABILITY",
+     "profiles": [
+      "experimental"
+     ],
+     "checks": 38,
+     "rationale": "training campaign: learned utility, component necessity and ablations (about 14 CPU minutes); resident-set growth is measured over its runs, q4 checks retention of graphs"
+    }
+   }
+  },
+  "q8_performance": {
+   "groups": {
+    "equivalence": {
+     "category": "DETERMINISTIC_REGRESSION",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 11
+    },
+    "retrieval": {
+     "category": "DETERMINISTIC_REGRESSION",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 2,
+     "rationale": "the measurement group retrieval assertions without its timing",
+     "optional": true
+    },
+    "measurements": {
+     "category": "PERFORMANCE_MEASUREMENT",
+     "profiles": [
+      "experimental"
+     ],
+     "checks": 36,
+     "rationale": "timing and memory measurements; they assert only that each was recorded"
+    }
+   }
+  },
+  "q10_device": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 1,
+     "rationale": "CPU placement; CUDA gates stay BLOCKED (hardware)"
+    }
+   },
+   "blocked_gates": [
+    "cuda_batch_composition",
+    "cuda_conservation",
+    "cuda_latency_and_memory",
+    "cuda_placement"
+   ]
+  },
+  "q10_swarm": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 97
+    }
+   },
+   "blocked_gates": [
+    "cuda_execution"
+   ]
+  },
+  "q11_conservation": {
+   "groups": {
+    "all": {
+     "category": "DETERMINISTIC_REGRESSION",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 6
+    }
+   }
+  },
+  "q11_context": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 28
+    }
+   }
+  },
+  "q11_device": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 3,
+     "rationale": "CPU placement; CUDA gates stay BLOCKED (hardware)"
+    }
+   },
+   "blocked_gates": [
+    "cuda_allocator",
+    "cuda_batched_throughput",
+    "cuda_divergence",
+    "cuda_memory",
+    "cuda_numerical_conservation",
+    "cuda_segmented_exactness",
+    "cuda_single_drone_latency"
+   ]
+  },
+  "q11_experts": {
+   "groups": {
+    "all": {
+     "category": "DETERMINISTIC_REGRESSION",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 16
+    }
+   }
+  },
+  "q11_kernels": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 10
+    }
+   }
+  },
+  "q11_runtime": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 14
+    }
+   }
+  },
+  "q11_scaling": {
+   "groups": {
+    "all": {
+     "category": "DETERMINISTIC_REGRESSION",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 13
+    }
+   }
+  },
+  "q12_compact": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 9
+    }
+   }
+  },
+  "q12_device": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 2,
+     "rationale": "CPU placement; CUDA gates stay BLOCKED (hardware)"
+    }
+   },
+   "blocked_gates": [
+    "blackwell_24gb_qualification",
+    "cuda_frozen_training_step",
+    "cuda_kernel_latency",
+    "cuda_memory",
+    "cuda_relational_forward_parity",
+    "cuda_relational_serving_parity",
+    "cuda_sparse_expert_batching"
+   ]
+  },
+  "q12_interfaces": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 39
+    }
+   }
+  },
+  "q12_routers": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 32
+    }
+   }
+  },
+  "q12_swarm": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 14
+    }
+   }
+  },
+  "q12_topology": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 23
+    }
+   }
+  },
+  "q12_training": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 17
+    }
+   }
+  },
+  "q13_evidence": {
+   "groups": {
+    "all": {
+     "category": "HISTORICAL_COMPATIBILITY",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 50,
+     "rationale": "integrity of committed R13 study records"
+    }
+   }
+  },
+  "q13_evolution": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 53
+    }
+   }
+  },
+  "q13_extension": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 45
+    }
+   }
+  },
+  "q14_device": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 16,
+     "rationale": "CPU partition; CUDA gates stay BLOCKED (hardware)"
+    }
+   },
+   "blocked_gates": [
+    "blackwell_24gb_qualification",
+    "cuda_batched_operator",
+    "cuda_forward_parity",
+    "cuda_memory_control_parity",
+    "cuda_operator_latency",
+    "cuda_placement",
+    "cuda_protected_columns",
+    "cuda_serving_parity"
+   ]
+  },
+  "q14_events": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 19
+    }
+   }
+  },
+  "q14_memory_contracts": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 63
+    }
+   }
+  },
+  "q15_control": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 26
+    }
+   }
+  },
+  "q15_diagnosis": {
+   "groups": {
+    "all": {
+     "category": "DETERMINISTIC_REGRESSION",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 13,
+     "rationale": "records how R15 serving behaves (diagnosed limits), deterministically"
+    }
+   }
+  },
+  "q16_native": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 26
+    }
+   }
+  },
+  "q17_relational_control": {
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 42
+    }
+   }
+  },
+  "ci_smoke": {
+   "script": "ci_smoke.py",
+   "groups": {
+    "all": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 4
+    }
+   }
+  }
+ }
+}

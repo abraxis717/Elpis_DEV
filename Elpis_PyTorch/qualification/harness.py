@@ -76,11 +76,15 @@ class Suite:
         self.metrics: dict = {}
         self.blocked: list[dict] = []
         self.notes: list[str] = []
+        self.group: str | None = None
+        self.groups_run: list[str] | None = None
 
     # ------------------------------------------------------------ recording
     def check(self, cond, message: str, **detail) -> bool:
         ok = bool(cond)
         entry = {"ok": ok, "check": message}
+        if self.group:
+            entry["group"] = self.group
         if detail:
             entry["detail"] = detail
         self.checks.append(entry)
@@ -97,6 +101,23 @@ class Suite:
         except Exception as exc:  # wrong exception type is a failure
             return self.check(False, message, raised=f"{type(exc).__name__}: {exc}")
         return self.check(False, message, raised="nothing")
+
+    def run_groups(self, groups: list, optional: list = ()) -> None:
+        """Run the ``(name, function)`` check groups in order. ``ELPIS_CHECK_GROUPS`` (comma separated) selects a
+        subset, which may include ``optional`` groups that never run by default. Unset runs every default group:
+        the suite's behaviour under run_all.py."""
+        wanted = os.environ.get("ELPIS_CHECK_GROUPS")
+        known = [name for name, _ in [*groups, *optional]]
+        selected = [name for name, _ in groups] if wanted is None else [w for w in wanted.split(",") if w]
+        if not selected or set(selected) - set(known):
+            raise ValueError(f"{self.name}: check groups {selected} requested; available {known}")
+        self.groups_run = []
+        for name, fn in [*groups, *optional]:
+            if name in selected:
+                self.group = name
+                self.groups_run.append(name)
+                fn(self)
+                self.group = None
 
     def metric(self, name: str, value) -> None:
         self.metrics[name] = value
@@ -125,6 +146,7 @@ class Suite:
             "result": self.result(),
             "utc": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
             "seed": self.seed,
+            "groups": self.groups_run,
             "checks_total": len(self.checks),
             "checks_passed": len(self.checks) - len(failed),
             "checks_failed": len(failed),

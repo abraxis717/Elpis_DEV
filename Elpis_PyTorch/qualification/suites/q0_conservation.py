@@ -34,8 +34,7 @@ APPROVED_OUTSIDE: dict[str, tuple[str, str]] = {
 }
 
 
-def main() -> int:
-    suite = Suite("q0_conservation", "R0")
+def tree(suite) -> None:
     manifest = json.loads((ROOT / "PROVENANCE.json").read_text())
     repo = ROOT.parent
     missing, changed, allowed = [], [], []
@@ -49,6 +48,10 @@ def main() -> int:
     suite.metric("modified_with_reason", {k: ALLOWED_CHANGES[k] for k in allowed})
     suite.check(not missing, "no baseline file removed", missing=missing[:10])
     suite.check(not changed, "no baseline file modified without a recorded reason", changed=changed[:10])
+
+
+def repository(suite) -> None:
+    repo = ROOT.parent
     try:
         out = subprocess.run(["git", "-C", str(repo), "diff", "--name-status", BASELINE, "--", "."],
                              capture_output=True, text=True, timeout=60, check=True).stdout.split("\n")
@@ -64,6 +67,11 @@ def main() -> int:
         suite.check(not removed, "no baseline file deleted or renamed", removed=removed[:10])
     except (OSError, subprocess.SubprocessError) as exc:
         suite.block("git_diff_against_baseline", f"git unavailable: {exc}")
+
+
+def main() -> int:
+    suite = Suite("q0_conservation", "R0")
+    suite.run_groups([("tree", tree), ("repository", repository)])
     return suite.finish()
 
 
