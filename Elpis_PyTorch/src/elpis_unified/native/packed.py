@@ -49,7 +49,7 @@ class PackedNativeSwarm:
         self.position = torch.zeros(capacity, dtype=torch.long)
         self.keys = torch.zeros(capacity, pages, 32)
         self.mask = torch.zeros(capacity, pages, dtype=torch.bool)
-        self.pages = torch.zeros(capacity, pages, 32, dtype=torch.long)
+        self.pages = torch.zeros(capacity, pages, 32, dtype=torch.uint8)
         # the perception of the current position of each drone
         self.seen_at = torch.full((capacity,), -1)
         self.h0 = torch.zeros(capacity, state.tails[0].shape[-1])
@@ -135,7 +135,7 @@ class PackedNativeSwarm:
             tables = harp.Tables(self.keys, self.mask, self.pages, None)
             page, _, _, found = harp.rank(tables, q, table, key)
             value = value.clone()
-            value[at] = self.pages[table, page, 24]
+            value[at] = self.pages[table, page, 24].long()
             write = write.clone()
             write[at] = write[at] & found
         sub = bank.Bank(n, self.addressing)
@@ -167,7 +167,7 @@ class PackedNativeSwarm:
                'logits': None, 'resolved': torch.zeros(n, dtype=torch.bool), 'action': None,
                'rows': engaged.nonzero()[:, 0]}
         if len(rows):
-            tables = harp.Tables(self.keys[rows], self.mask[rows], self.pages[rows], None)
+            tables = harp.Tables(self.keys[rows], self.mask[rows], self.pages[rows].long(), None)
             batch = {'h0': self.h0[rows], 'window': self.window[rows], 'recall': self.recall[rows],
                      'present': self.present[rows], 'r': self.r[rows], 'table': torch.arange(len(rows))}
             action = engine.act(self.tower, tables, batch, self.options, None, torch.Generator())
