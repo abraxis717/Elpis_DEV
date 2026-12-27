@@ -90,6 +90,8 @@ def main() -> int:
             results[name] = {'ok': ok, 'returncode': proc.returncode, 'expected_text': needle,
                              'tail': proc.stdout.strip().splitlines()[-6:]}
             print(f'[{"PASS" if ok else "FAIL"}] {name}: run_ci exit {proc.returncode}', flush=True)
+            if not ok:
+                print('\n'.join((proc.stdout + proc.stderr).strip().splitlines()[-25:]), flush=True)
     finally:
         sh('git', '-C', str(REPO), 'worktree', 'remove', '--force', str(tree), check=False)
         shutil.rmtree(work, ignore_errors=True)
