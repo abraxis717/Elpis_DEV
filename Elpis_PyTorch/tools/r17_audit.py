@@ -3,7 +3,10 @@
 python -B tools/r17_audit.py split   --cache DIR --r13 DIR --out FILE    # B.1/B.2: first failures, joint oracles,
                                                                           # scorer confusability, matched traces
 python -B tools/r17_audit.py depth   --cache DIR --r13 DIR --out FILE    # B.3: reads 9-16 event by event
+python -B tools/r17_audit.py works   --cache DIR --r13 DIR --out FILE    # B.4: stage transplants, drift, gradient conflict
 python -B tools/r17_audit.py causal  --cache DIR --r13 DIR --out FILE    # B.5: retained gains and revision payload
+
+`works` also needs the R16 per-stage checkpoints (c_all2-SEED-STAGE.pt) in --cache.
 """
 from __future__ import annotations
 
@@ -19,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / 'src')]
 
 import r16_experiments as base                                                  # noqa: E402
-from elpis_unified.native import engine, evaluate, tasks                        # noqa: E402
+from elpis_unified.native import engine, evaluate, tasks, train                        # noqa: E402
 
 SEEDS = (40001, 7, 123)
 OPS = tasks.OPS
@@ -267,6 +270,125 @@ def depth(args) -> dict:
     return out
 
 
+# B.4: where 'works' is lost. Stage-pair transplants and inverse restorations per owner on paired inputs, producer
+# feature drift, and producer gradient conflict between the degraded family and the degrading stage mix.
+WORKS_ENTRIES = {
+    'works': ('relation', 15, dict(questions_=('works',), symbols=False)),
+    'lives': ('relation', 15, dict(questions_=('lives',), symbols=False)),
+    'tchain_d4': ('tchain', 4, dict(depths=(4,))),
+    'register_lookup': ('register_lookup', 7, {}),
+}
+TRANSITIONS = {40001: (('s3_ersa', 's3_apra_decode'), ('s3_output', 's4_compose'), ('s5_auto', 's6_joint')),
+               123: (('s3_output', 's4_compose'), ('s4_compose', 's5_auto')),
+               7: (('s3_ersa', 's3_apra_decode'), ('s3_output', 's4_compose'))}
+PRODUCERS = ('observe', 'orient', 'composer')
+
+
+def works_entries() -> dict:
+    return {k: base.native_entry(f, i, 128, **({} if f == 'register_lookup' else dict(questions=1)), **o)
+            for k, (f, i, o) in WORKS_ENTRIES.items()}
+
+
+def load_native(tower, weights: dict) -> None:
+    named = dict(tower.named_parameters())
+    with torch.no_grad():
+        for n, v in weights.items():
+            named['relational.native.' + n].copy_(v)
+
+
+def probe_features(tower, seed: int, entry) -> dict:
+    """Producer outputs on fixed inputs: observe on every resident record of fixed tables, orient on fixed positions."""
+    nat = tower.relational.native
+    emb = tower.core.backbone.embed.weight
+    with torch.no_grad():
+        tables, batch, _, _ = engine.prepare_episode(tower, entry(seed, 'dev')[0], engine.options(oracle=('engage',)))
+        rec = tables.pages[:, :24].reshape(-1, 32)
+        ones = torch.ones(len(rec))
+        status, attr, evidence = nat.interpret(emb, rec, rec[:, 8:24], ones, ones * 0.1,
+                                               torch.ones(len(rec), dtype=torch.bool))
+    return {'r': batch['r'], 'attr': attr, 'evidence': evidence, 'status': status.argmax(-1)}
+
+
+def drift(a: dict, b: dict) -> dict:
+    cos = lambda x, y: float(torch.nn.functional.cosine_similarity(x, y, -1).mean())
+    return {'r_cos': round(cos(a['r'], b['r']), 4), 'attr_cos': round(cos(a['attr'], b['attr']), 4),
+            'evidence_cos': round(cos(a['evidence'], b['evidence']), 4),
+            'status_agreement': round(float((a['status'] == b['status']).float().mean()), 4)}
+
+
+def producer_grad(tower, seed: int, families, steps: int = 8) -> dict:
+    """Mean supervised-loss gradient of the producer parameters over fixed training-split batches."""
+    named = [(n[len('relational.native.'):], p) for n, p in tower.named_parameters()
+             if n.startswith('relational.native.')]
+    chosen = [(n, p) for n, p in named if train.owner_of(n) in PRODUCERS]
+    for _, p in named:
+        p.requires_grad_(False)
+    for _, p in chosen:
+        p.requires_grad_(True)
+        p.grad = None
+    for i in range(steps):
+        ep = train.episode(families[i % len(families)], seed, 8, 16, 450_000 + i)
+        losses = engine.Losses()
+        engine.run_episode(tower, ep, engine.Options(teacher=1.0, supervise=True, seed=11 + i), losses)
+        sum(v for v in (losses.mean(k) for k in train.ALL_LOSSES + ('compute',) if k in losses.items)).backward()
+    out = {}
+    for owner in PRODUCERS:
+        out[owner] = torch.cat([p.grad.flatten() if p.grad is not None else torch.zeros(p.numel())
+                                for n, p in chosen if train.owner_of(n) == owner]) / steps
+    for _, p in named:
+        p.requires_grad_(False)
+    return out
+
+
+def works(args) -> dict:
+    entries = works_entries()
+    out: dict = {}
+
+    def accuracy(tower, seed, names):
+        report, _ = base.evaluate_entries(tower, {n: entries[n] for n in names}, seed, 'dev', ci=False)
+        return {n: report[n]['correct'] for n in names}
+
+    for seed, transitions in TRANSITIONS.items():
+        tower, _ = base.load(args.cache, 'c_all2', seed, args.r13)
+        stage = lambda s: torch.load(args.cache / f'c_all2-{seed}-{s}.pt', map_location='cpu',
+                                     weights_only=False)['native']
+        row: dict = {'transitions': []}
+        for a, b in transitions:
+            before, after = stage(a), stage(b)
+            item: dict = {'from': a, 'to': b}
+            load_native(tower, before)
+            item['before'] = accuracy(tower, seed, entries)
+            features = probe_features(tower, seed, entries['works'])
+            load_native(tower, after)
+            item['after'] = accuracy(tower, seed, entries)
+            item['producer_drift'] = drift(features, probe_features(tower, seed, entries['works']))
+            owners = sorted({train.owner_of(n) for n in before if not torch.equal(before[n], after[n])})
+            item['changed_owners'] = owners
+            item['lost'] = [k for k in entries if item['before'][k] - item['after'][k] > 0.1]
+            table = {}
+            for owner in owners:                  # advance only this owner, then restore only this owner
+                for label, take_after in ((f'only_{owner}_advanced', True), (f'{owner}_restored', False)):
+                    load_native(tower, {n: (after[n] if (train.owner_of(n) == owner) == take_after else before[n])
+                                        for n in before})
+                    table[label] = accuracy(tower, seed, item['lost'] or ('works',))
+            item['transplants'] = table
+            row['transitions'].append(item)
+            out[str(seed)] = row
+            args.out.write_text(json.dumps(out, indent=1))
+            print(seed, a, b, 'lost', item['lost'], flush=True)
+        a, b = transitions[0]                     # gradient conflict at the checkpoint before the first loss
+        load_native(tower, stage(a))
+        mix = {s.name: s for s in train.corrective_plan(1.0, train.ROUND2)}[b].mix
+        lost = producer_grad(tower, seed, ('relation',))
+        mixed = producer_grad(tower, seed, tuple(dict.fromkeys(mix)))
+        row['producer_gradient_cosine_relation_vs_stage_mix'] = {
+            'checkpoint': a, 'stage_mix_of': b,
+            **{o: round(float(torch.nn.functional.cosine_similarity(lost[o], mixed[o], 0)), 4) for o in PRODUCERS}}
+        out[str(seed)] = row
+        args.out.write_text(json.dumps(out, indent=1))
+    return out
+
+
 def causal(args) -> dict:
     full = base.full_entries()
     cases = (('no_apra', dict(no_apra=True), ('accum_d3',)), ('anchored', dict(apra='anchored'), ('accum_d3',)),
@@ -299,13 +421,13 @@ def causal(args) -> dict:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', choices=('split', 'depth', 'causal'))
+    parser.add_argument('command', choices=('split', 'depth', 'works', 'causal'))
     parser.add_argument('--cache', type=Path, required=True)
     parser.add_argument('--r13', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args(argv)
     torch.set_num_threads(1)
-    {'split': split, 'depth': depth, 'causal': causal}[args.command](args)
+    {'split': split, 'depth': depth, 'works': works, 'causal': causal}[args.command](args)
     return 0
 
 
