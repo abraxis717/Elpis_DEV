@@ -1,0 +1,2668 @@
+{
+ "ct": {
+  "arm": "ARM_01c",
+  "cells": {
+   "accum_d3": 0.4219,
+   "again": 0.5312,
+   "chase_d2": 0.9531,
+   "chase_d8": 0.9844,
+   "compare_prev": 0.7344,
+   "conflict": 1.0,
+   "counted_c6": 0.9375,
+   "equal": 1.0,
+   "equal_fresh": 0.0469,
+   "inverse": 1.0,
+   "join": 1.0,
+   "larger": 1.0,
+   "live": 1.0,
+   "lives": 0.5078,
+   "movedq": 1.0,
+   "multi_d2": 1.0,
+   "multi_d3": 1.0,
+   "multibyte": 1.0,
+   "negq": 1.0,
+   "owned": 1.0,
+   "owner": 0.1211,
+   "r13_chain": 0.9853,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9828,
+   "r13_register": 1.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.8971,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.65,
+   "r14_overwrite": 0.913,
+   "r14_register_chain": 1.0,
+   "r14_register_lookup": 0.9948,
+   "r14_retain128": 1.0,
+   "redirect": 1.0,
+   "register_chase": 0.707,
+   "select": 1.0,
+   "select_fresh": 0.0469,
+   "shared": 1.0,
+   "snapshot": 1.0,
+   "sum": 1.0,
+   "tchain_d12": 0.9375,
+   "tchain_d16": 0.8828,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0156,
+   "tchain_missing": 0.9375,
+   "unresolved_loop": 0.3594,
+   "walk_c4": 0.0,
+   "works": 0.2227
+  },
+  "macro": 0.8115,
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "lives": {
+    "queries": 482,
+    "segment1": 0.971,
+    "segment2": 0.6473
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.125
+   },
+   "register_chase": {
+    "queries": 443,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.4844,
+    "segment2": 0.2266
+   }
+  }
+ },
+ "ct_preserve": {
+  "advances": false,
+  "arm": "ARM_06-control",
+  "cells": {
+   "accum_d3": 0.4219,
+   "again": 0.5312,
+   "chase_d2": 0.9531,
+   "chase_d8": 1.0,
+   "compare_prev": 0.7734,
+   "conflict": 1.0,
+   "counted_c6": 0.8281,
+   "equal": 1.0,
+   "equal_fresh": 0.0312,
+   "inverse": 1.0,
+   "join": 1.0,
+   "larger": 1.0,
+   "live": 1.0,
+   "lives": 0.4141,
+   "movedq": 1.0,
+   "multi_d2": 1.0,
+   "multi_d3": 1.0,
+   "multibyte": 1.0,
+   "negq": 1.0,
+   "owned": 1.0,
+   "owner": 0.1328,
+   "r13_chain": 0.989,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9816,
+   "r13_register": 1.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.9257,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.7071,
+   "r14_overwrite": 0.9348,
+   "r14_register_chain": 1.0,
+   "r14_register_lookup": 0.9948,
+   "r14_retain128": 1.0,
+   "redirect": 1.0,
+   "register_chase": 0.707,
+   "select": 1.0,
+   "select_fresh": 0.0469,
+   "shared": 1.0,
+   "snapshot": 1.0,
+   "sum": 1.0,
+   "tchain_d12": 1.0,
+   "tchain_d16": 0.9609,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0156,
+   "tchain_missing": 0.9844,
+   "unresolved_loop": 0.3906,
+   "walk_c4": 0.0,
+   "works": 0.1367
+  },
+  "macro": 0.8133,
+  "macro_minus_ct": 0.0018,
+  "protected_drops": {},
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "lives": {
+    "queries": 464,
+    "segment1": 0.8966,
+    "segment2": 0.597
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.1484
+   },
+   "register_chase": {
+    "queries": 443,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.4388,
+    "segment2": 0.1497
+   }
+  },
+  "target_gains": {}
+ },
+ "factored": {
+  "advances": false,
+  "arm": "ARM_02",
+  "cells": {
+   "accum_d3": 0.4219,
+   "again": 0.4531,
+   "chase_d2": 0.9844,
+   "chase_d8": 0.9688,
+   "compare_prev": 0.4375,
+   "conflict": 0.9844,
+   "counted_c6": 0.9844,
+   "equal": 1.0,
+   "equal_fresh": 0.0156,
+   "inverse": 1.0,
+   "join": 0.9844,
+   "larger": 1.0,
+   "live": 1.0,
+   "lives": 0.9141,
+   "movedq": 1.0,
+   "multi_d2": 1.0,
+   "multi_d3": 1.0,
+   "multibyte": 0.4844,
+   "negq": 1.0,
+   "owned": 1.0,
+   "owner": 0.7773,
+   "r13_chain": 0.9915,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9828,
+   "r13_register": 1.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.9886,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.7071,
+   "r14_overwrite": 1.0,
+   "r14_register_chain": 0.8594,
+   "r14_register_lookup": 1.0,
+   "r14_retain128": 1.0,
+   "redirect": 1.0,
+   "register_chase": 0.4492,
+   "select": 0.9688,
+   "select_fresh": 0.0,
+   "shared": 1.0,
+   "snapshot": 1.0,
+   "sum": 0.9531,
+   "tchain_d12": 1.0,
+   "tchain_d16": 0.9805,
+   "tchain_d4": 1.0,
+   "tchain_d8": 0.9844,
+   "tchain_fresh": 0.0,
+   "tchain_missing": 0.7969,
+   "unresolved_loop": 0.125,
+   "walk_c4": 0.4062,
+   "works": 0.9922
+  },
+  "macro": 0.8283,
+  "macro_minus_ct": 0.0168,
+  "protected_drops": {
+   "multibyte": -0.5156,
+   "r14_register_chain": -0.1406,
+   "select": -0.0312,
+   "sum": -0.0469
+  },
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "lives": {
+    "queries": 490,
+    "segment1": 1.0,
+    "segment2": 0.9776
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 0.9922,
+    "segment2": 0.7773
+   },
+   "register_chase": {
+    "queries": 494,
+    "segment1": 0.8421,
+    "segment2": 0.6984
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 0.9922,
+    "segment2": 0.9922
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.9974,
+    "segment2": 0.9974
+   }
+  },
+  "target_gains": {
+   "lives": 0.4063,
+   "owner": 0.6562,
+   "works": 0.7695
+  }
+ },
+ "identity": {
+  "advances": false,
+  "arm": "ARM_04",
+  "cells": {
+   "accum_d3": 0.4219,
+   "again": 0.5312,
+   "chase_d2": 0.9375,
+   "chase_d8": 0.9844,
+   "compare_prev": 0.7734,
+   "conflict": 1.0,
+   "counted_c6": 0.8594,
+   "equal": 1.0,
+   "equal_fresh": 0.1875,
+   "inverse": 1.0,
+   "join": 1.0,
+   "larger": 1.0,
+   "live": 1.0,
+   "lives": 0.332,
+   "movedq": 1.0,
+   "multi_d2": 1.0,
+   "multi_d3": 1.0,
+   "multibyte": 1.0,
+   "negq": 1.0,
+   "owned": 0.9844,
+   "owner": 0.0898,
+   "r13_chain": 0.989,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9816,
+   "r13_register": 0.9948,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.8229,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.6857,
+   "r14_overwrite": 0.8913,
+   "r14_register_chain": 0.9635,
+   "r14_register_lookup": 0.9948,
+   "r14_retain128": 1.0,
+   "redirect": 1.0,
+   "register_chase": 0.6445,
+   "select": 1.0,
+   "select_fresh": 0.1094,
+   "shared": 1.0,
+   "snapshot": 1.0,
+   "sum": 1.0,
+   "tchain_d12": 0.875,
+   "tchain_d16": 0.793,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.9062,
+   "tchain_missing": 0.9688,
+   "unresolved_loop": 0.3438,
+   "walk_c4": 0.0,
+   "works": 0.1328
+  },
+  "macro": 0.8202,
+  "macro_minus_ct": 0.0087,
+  "protected_drops": {
+   "r14_register_chain": -0.0365
+  },
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "lives": {
+    "queries": 472,
+    "segment1": 0.9068,
+    "segment2": 0.4661
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.9844
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 0.9961,
+    "segment2": 0.0938
+   },
+   "register_chase": {
+    "queries": 443,
+    "segment1": 0.9481,
+    "segment2": 0.9842
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.5612,
+    "segment2": 0.2708
+   }
+  },
+  "target_gains": {}
+ },
+ "parent": {
+  "advances": false,
+  "arm": "ARM_01",
+  "cells": {
+   "accum_d3": 0.4219,
+   "again": 0.4688,
+   "chase_d2": 0.9844,
+   "chase_d8": 0.9688,
+   "compare_prev": 0.4453,
+   "conflict": 1.0,
+   "counted_c6": 0.0312,
+   "equal": 1.0,
+   "equal_fresh": 0.0312,
+   "inverse": 1.0,
+   "join": 1.0,
+   "larger": 1.0,
+   "live": 1.0,
+   "lives": 0.1133,
+   "movedq": 1.0,
+   "multi_d2": 1.0,
+   "multi_d3": 1.0,
+   "multibyte": 0.1719,
+   "negq": 0.9844,
+   "owned": 0.9492,
+   "owner": 0.1562,
+   "r13_chain": 0.9841,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9804,
+   "r13_register": 1.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.9543,
+   "r14_delayed": 0.9688,
+   "r14_erase": 0.65,
+   "r14_overwrite": 0.9565,
+   "r14_register_chain": 0.9062,
+   "r14_register_lookup": 0.9948,
+   "r14_retain128": 0.9844,
+   "redirect": 1.0,
+   "register_chase": 0.6992,
+   "select": 1.0,
+   "select_fresh": 0.0156,
+   "shared": 1.0,
+   "snapshot": 1.0,
+   "sum": 0.9375,
+   "tchain_d12": 0.9219,
+   "tchain_d16": 0.75,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0156,
+   "tchain_missing": 0.7969,
+   "unresolved_loop": 0.2656,
+   "walk_c4": 0.0,
+   "works": 0.9375
+  },
+  "macro": 0.7641,
+  "macro_minus_ct": -0.0474,
+  "protected_drops": {
+   "multibyte": -0.8281,
+   "owned": -0.0508,
+   "r14_delayed": -0.0312,
+   "r14_register_chain": -0.0938,
+   "sum": -0.0625
+  },
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "lives": {
+    "queries": 400,
+    "segment1": 1.0,
+    "segment2": 0.5725
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.9492
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.1562
+   },
+   "register_chase": {
+    "queries": 441,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.9622,
+    "segment2": 0.944
+   }
+  },
+  "target_gains": {
+   "works": 0.7148
+  }
+ },
+ "r13_direct": {
+  "advances": false,
+  "arm": "ARM_00",
+  "cells": {
+   "accum_d3": 0.0,
+   "again": 0.0,
+   "chase_d2": 0.0,
+   "chase_d8": 0.0,
+   "compare_prev": 0.0,
+   "conflict": 0.0,
+   "counted_c6": 0.0,
+   "equal": 0.0,
+   "equal_fresh": 0.0,
+   "inverse": 0.0,
+   "join": 0.0,
+   "larger": 0.0,
+   "live": 0.0,
+   "lives": 0.0,
+   "movedq": 0.0,
+   "multi_d2": 0.0,
+   "multi_d3": 0.0,
+   "multibyte": 0.0,
+   "negq": 0.0,
+   "owned": 0.0,
+   "owner": 0.0,
+   "r13_chain": 0.7045,
+   "r13_local": 0.995,
+   "r13_lookup": 0.6507,
+   "r13_register": 0.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.0,
+   "r14_delayed": 0.0,
+   "r14_erase": 0.0,
+   "r14_overwrite": 0.0,
+   "r14_register_chain": 0.0,
+   "r14_register_lookup": 0.0,
+   "r14_retain128": 0.0,
+   "redirect": 0.0,
+   "register_chase": 0.0,
+   "select": 0.0,
+   "select_fresh": 0.0,
+   "shared": 0.0,
+   "snapshot": 0.0,
+   "sum": 0.0,
+   "tchain_d12": 0.0,
+   "tchain_d16": 0.0,
+   "tchain_d4": 0.0,
+   "tchain_d8": 0.0,
+   "tchain_fresh": 0.0,
+   "tchain_missing": 0.0,
+   "unresolved_loop": 0.0,
+   "walk_c4": 0.0,
+   "works": 0.0
+  },
+  "macro": 0.0683,
+  "macro_minus_ct": -0.7432,
+  "protected_drops": {
+   "chase_d8": -0.9844,
+   "conflict": -1.0,
+   "equal": -1.0,
+   "inverse": -1.0,
+   "join": -1.0,
+   "larger": -1.0,
+   "live": -1.0,
+   "movedq": -1.0,
+   "multi_d2": -1.0,
+   "multi_d3": -1.0,
+   "multibyte": -1.0,
+   "negq": -1.0,
+   "owned": -1.0,
+   "r13_chain": -0.2808,
+   "r13_lookup": -0.3321,
+   "r13_register": -1.0,
+   "r14_delayed": -1.0,
+   "r14_register_chain": -1.0,
+   "r14_register_lookup": -0.9948,
+   "r14_retain128": -1.0,
+   "redirect": -1.0,
+   "select": -1.0,
+   "shared": -1.0,
+   "snapshot": -1.0,
+   "sum": -1.0,
+   "tchain_d4": -1.0,
+   "tchain_d8": -1.0
+  },
+  "segments": {},
+  "target_gains": {}
+ },
+ "sel": {
+  "advances": false,
+  "arm": "ARM_03",
+  "cells": {
+   "accum_d3": 0.6562,
+   "again": 0.5312,
+   "chase_d2": 0.9688,
+   "chase_d8": 0.9375,
+   "compare_prev": 0.7266,
+   "conflict": 0.9531,
+   "counted_c6": 0.1562,
+   "equal": 0.9531,
+   "equal_fresh": 0.0469,
+   "inverse": 0.9844,
+   "join": 0.9844,
+   "larger": 0.9688,
+   "live": 1.0,
+   "lives": 0.25,
+   "movedq": 1.0,
+   "multi_d2": 0.9219,
+   "multi_d3": 0.9375,
+   "multibyte": 0.9062,
+   "negq": 0.9844,
+   "owned": 0.418,
+   "owner": 0.3906,
+   "r13_chain": 0.9841,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9816,
+   "r13_register": 1.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.8514,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.6429,
+   "r14_overwrite": 0.8986,
+   "r14_register_chain": 0.0365,
+   "r14_register_lookup": 0.974,
+   "r14_retain128": 1.0,
+   "redirect": 0.9688,
+   "register_chase": 0.0078,
+   "select": 0.9688,
+   "select_fresh": 0.0469,
+   "shared": 0.9219,
+   "snapshot": 1.0,
+   "sum": 0.9531,
+   "tchain_d12": 0.9688,
+   "tchain_d16": 0.9023,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0156,
+   "tchain_missing": 0.875,
+   "unresolved_loop": 0.1406,
+   "walk_c4": 0.0,
+   "works": 0.4531
+  },
+  "macro": 0.74,
+  "macro_minus_ct": -0.0715,
+  "protected_drops": {
+   "chase_d8": -0.0469,
+   "conflict": -0.0469,
+   "equal": -0.0469,
+   "larger": -0.0312,
+   "multi_d2": -0.0781,
+   "multi_d3": -0.0625,
+   "multibyte": -0.0938,
+   "owned": -0.582,
+   "r14_register_chain": -0.9635,
+   "r14_register_lookup": -0.0208,
+   "redirect": -0.0312,
+   "select": -0.0312,
+   "shared": -0.0781,
+   "sum": -0.0469
+  },
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 0.9766,
+    "segment2": 0.9766
+   },
+   "lives": {
+    "queries": 508,
+    "segment1": 0.9449,
+    "segment2": 0.5709
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.8555
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.5859
+   },
+   "register_chase": {
+    "queries": 448,
+    "segment1": 0.721,
+    "segment2": 0.4174
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 0.9766,
+    "segment2": 0.9766
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 0.9844,
+    "segment2": 0.9844
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.6341,
+    "segment2": 0.4531
+   }
+  },
+  "target_gains": {
+   "owner": 0.2695,
+   "works": 0.2304
+  }
+ },
+ "sel_nodelay": {
+  "advances": false,
+  "arm": "ARM_03-nodelay",
+  "cells": {
+   "accum_d3": 0.4219,
+   "again": 0.5312,
+   "chase_d2": 0.9375,
+   "chase_d8": 0.9375,
+   "compare_prev": 0.7422,
+   "conflict": 0.9375,
+   "counted_c6": 0.0938,
+   "equal": 0.9688,
+   "equal_fresh": 0.0312,
+   "inverse": 0.9688,
+   "join": 0.9688,
+   "larger": 0.9844,
+   "live": 1.0,
+   "lives": 0.2695,
+   "movedq": 1.0,
+   "multi_d2": 0.9219,
+   "multi_d3": 0.8906,
+   "multibyte": 0.8906,
+   "negq": 0.9688,
+   "owned": 0.8359,
+   "owner": 0.2422,
+   "r13_chain": 0.9829,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9779,
+   "r13_register": 1.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.8114,
+   "r14_delayed": 0.9375,
+   "r14_erase": 0.6643,
+   "r14_overwrite": 0.942,
+   "r14_register_chain": 0.3177,
+   "r14_register_lookup": 0.974,
+   "r14_retain128": 1.0,
+   "redirect": 0.9688,
+   "register_chase": 0.2031,
+   "select": 0.9688,
+   "select_fresh": 0.0469,
+   "shared": 0.8594,
+   "snapshot": 1.0,
+   "sum": 1.0,
+   "tchain_d12": 0.9844,
+   "tchain_d16": 0.9688,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0938,
+   "tchain_missing": 0.9531,
+   "unresolved_loop": 0.3438,
+   "walk_c4": 0.0,
+   "works": 0.5
+  },
+  "macro": 0.7558,
+  "macro_minus_ct": -0.0557,
+  "protected_drops": {
+   "chase_d8": -0.0469,
+   "conflict": -0.0625,
+   "equal": -0.0312,
+   "inverse": -0.0312,
+   "join": -0.0312,
+   "multi_d2": -0.0781,
+   "multi_d3": -0.1094,
+   "multibyte": -0.1094,
+   "negq": -0.0312,
+   "owned": -0.1641,
+   "r14_delayed": -0.0625,
+   "r14_register_chain": -0.6823,
+   "r14_register_lookup": -0.0208,
+   "redirect": -0.0312,
+   "select": -0.0312,
+   "shared": -0.1406
+  },
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 0.9844,
+    "segment2": 0.9844
+   },
+   "lives": {
+    "queries": 508,
+    "segment1": 0.9469,
+    "segment2": 0.5827
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.8359
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.6484
+   },
+   "register_chase": {
+    "queries": 443,
+    "segment1": 0.8713,
+    "segment2": 0.6072
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 0.9609,
+    "segment2": 0.9609
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.6706,
+    "segment2": 0.5117
+   }
+  },
+  "target_gains": {
+   "owner": 0.1211,
+   "works": 0.2773
+  }
+ },
+ "sel_preserve": {
+  "advances": false,
+  "arm": "ARM_06",
+  "cells": {
+   "accum_d3": 0.6406,
+   "again": 0.5234,
+   "chase_d2": 0.9531,
+   "chase_d8": 0.9219,
+   "compare_prev": 0.7266,
+   "conflict": 0.9531,
+   "counted_c6": 0.1719,
+   "equal": 0.9688,
+   "equal_fresh": 0.0625,
+   "inverse": 1.0,
+   "join": 0.9531,
+   "larger": 0.9688,
+   "live": 1.0,
+   "lives": 0.4414,
+   "movedq": 0.9688,
+   "multi_d2": 0.8906,
+   "multi_d3": 0.9375,
+   "multibyte": 0.9062,
+   "negq": 0.9531,
+   "owned": 0.5664,
+   "owner": 0.4492,
+   "r13_chain": 0.9841,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9779,
+   "r13_register": 1.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.76,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.6643,
+   "r14_overwrite": 0.8768,
+   "r14_register_chain": 0.0833,
+   "r14_register_lookup": 0.974,
+   "r14_retain128": 1.0,
+   "redirect": 0.9844,
+   "register_chase": 0.0195,
+   "select": 0.9844,
+   "select_fresh": 0.0312,
+   "shared": 0.9062,
+   "snapshot": 1.0,
+   "sum": 0.9688,
+   "tchain_d12": 0.9375,
+   "tchain_d16": 0.8086,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0312,
+   "tchain_missing": 0.9688,
+   "unresolved_loop": 0.1406,
+   "walk_c4": 0.0,
+   "works": 0.5117
+  },
+  "macro": 0.7462,
+  "macro_minus_ct": -0.0653,
+  "protected_drops": {
+   "chase_d8": -0.0625,
+   "conflict": -0.0469,
+   "equal": -0.0312,
+   "join": -0.0469,
+   "larger": -0.0312,
+   "movedq": -0.0312,
+   "multi_d2": -0.1094,
+   "multi_d3": -0.0625,
+   "multibyte": -0.0938,
+   "negq": -0.0469,
+   "owned": -0.4336,
+   "r14_register_chain": -0.9167,
+   "r14_register_lookup": -0.0208,
+   "shared": -0.0938,
+   "sum": -0.0312
+  },
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 0.9844,
+    "segment2": 0.9844
+   },
+   "lives": {
+    "queries": 508,
+    "segment1": 0.9429,
+    "segment2": 0.6654
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 0.9922,
+    "segment2": 0.8477
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.6523
+   },
+   "register_chase": {
+    "queries": 443,
+    "segment1": 0.8217,
+    "segment2": 0.4244
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 0.9688,
+    "segment2": 0.9688
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 0.9844,
+    "segment2": 0.9844
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.6745,
+    "segment2": 0.5156
+   }
+  },
+  "target_gains": {
+   "owner": 0.3281,
+   "works": 0.289
+  }
+ },
+ "si_attention": {
+  "advances": false,
+  "arm": "ARM_08",
+  "cells": {
+   "accum_d3": 0.4219,
+   "again": 0.5312,
+   "chase_d2": 0.9375,
+   "chase_d8": 0.9688,
+   "compare_prev": 0.7734,
+   "conflict": 1.0,
+   "counted_c6": 0.7188,
+   "equal": 1.0,
+   "equal_fresh": 0.0156,
+   "inverse": 1.0,
+   "join": 1.0,
+   "larger": 1.0,
+   "live": 1.0,
+   "lives": 0.5273,
+   "movedq": 1.0,
+   "multi_d2": 1.0,
+   "multi_d3": 1.0,
+   "multibyte": 1.0,
+   "negq": 1.0,
+   "owned": 0.9961,
+   "owner": 0.1016,
+   "r13_chain": 0.9829,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9804,
+   "r13_register": 1.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.88,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.6786,
+   "r14_overwrite": 0.9348,
+   "r14_register_chain": 0.9479,
+   "r14_register_lookup": 0.9948,
+   "r14_retain128": 1.0,
+   "redirect": 1.0,
+   "register_chase": 0.6289,
+   "select": 1.0,
+   "select_fresh": 0.0625,
+   "shared": 1.0,
+   "snapshot": 1.0,
+   "sum": 1.0,
+   "tchain_d12": 0.9844,
+   "tchain_d16": 0.8984,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.125,
+   "tchain_missing": 0.9531,
+   "unresolved_loop": 0.2969,
+   "walk_c4": 0.0,
+   "works": 0.1836
+  },
+  "macro": 0.8065,
+  "macro_minus_ct": -0.005,
+  "protected_drops": {
+   "r14_register_chain": -0.0521
+  },
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "lives": {
+    "queries": 458,
+    "segment1": 0.9651,
+    "segment2": 0.7598
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.9961
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.1016
+   },
+   "register_chase": {
+    "queries": 443,
+    "segment1": 0.9865,
+    "segment2": 0.9391
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.4557,
+    "segment2": 0.1836
+   }
+  },
+  "target_gains": {}
+ },
+ "si_dense": {
+  "advances": false,
+  "arm": "ARM_07",
+  "cells": {
+   "accum_d3": 0.4219,
+   "again": 0.5312,
+   "chase_d2": 0.9219,
+   "chase_d8": 0.9688,
+   "compare_prev": 0.7422,
+   "conflict": 1.0,
+   "counted_c6": 0.7031,
+   "equal": 1.0,
+   "equal_fresh": 0.0469,
+   "inverse": 1.0,
+   "join": 1.0,
+   "larger": 1.0,
+   "live": 1.0,
+   "lives": 0.3555,
+   "movedq": 1.0,
+   "multi_d2": 1.0,
+   "multi_d3": 1.0,
+   "multibyte": 1.0,
+   "negq": 1.0,
+   "owned": 1.0,
+   "owner": 0.1094,
+   "r13_chain": 0.9866,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9828,
+   "r13_register": 0.9948,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.8629,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.6571,
+   "r14_overwrite": 0.9203,
+   "r14_register_chain": 1.0,
+   "r14_register_lookup": 0.9948,
+   "r14_retain128": 1.0,
+   "redirect": 1.0,
+   "register_chase": 0.7031,
+   "select": 1.0,
+   "select_fresh": 0.0469,
+   "shared": 1.0,
+   "snapshot": 1.0,
+   "sum": 1.0,
+   "tchain_d12": 0.9688,
+   "tchain_d16": 0.8945,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.1094,
+   "tchain_missing": 0.9688,
+   "unresolved_loop": 0.3438,
+   "walk_c4": 0.0,
+   "works": 0.2344
+  },
+  "macro": 0.8054,
+  "macro_minus_ct": -0.0061,
+  "protected_drops": {},
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "lives": {
+    "queries": 492,
+    "segment1": 0.9411,
+    "segment2": 0.5996
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.1133
+   },
+   "register_chase": {
+    "queries": 441,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.5026,
+    "segment2": 0.2734
+   }
+  },
+  "target_gains": {}
+ },
+ "si_depth": {
+  "advances": false,
+  "arm": "ARM_10",
+  "cells": {
+   "accum_d3": 0.4219,
+   "again": 0.5312,
+   "chase_d2": 0.9688,
+   "chase_d8": 0.9844,
+   "compare_prev": 0.7656,
+   "conflict": 1.0,
+   "counted_c6": 0.9844,
+   "equal": 1.0,
+   "equal_fresh": 0.0469,
+   "inverse": 1.0,
+   "join": 1.0,
+   "larger": 1.0,
+   "live": 1.0,
+   "lives": 0.4297,
+   "movedq": 1.0,
+   "multi_d2": 1.0,
+   "multi_d3": 1.0,
+   "multibyte": 1.0,
+   "negq": 1.0,
+   "owned": 1.0,
+   "owner": 0.1211,
+   "r13_chain": 0.9866,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9816,
+   "r13_register": 1.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.9029,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.6929,
+   "r14_overwrite": 0.9493,
+   "r14_register_chain": 1.0,
+   "r14_register_lookup": 0.9948,
+   "r14_retain128": 1.0,
+   "redirect": 1.0,
+   "register_chase": 0.707,
+   "select": 1.0,
+   "select_fresh": 0.0469,
+   "shared": 1.0,
+   "snapshot": 1.0,
+   "sum": 1.0,
+   "tchain_d12": 0.9688,
+   "tchain_d16": 0.8242,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0312,
+   "tchain_missing": 0.9375,
+   "unresolved_loop": 0.3906,
+   "walk_c4": 0.0,
+   "works": 0.1523
+  },
+  "macro": 0.8125,
+  "macro_minus_ct": 0.001,
+  "protected_drops": {},
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "lives": {
+    "queries": 492,
+    "segment1": 0.935,
+    "segment2": 0.6077
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.125
+   },
+   "register_chase": {
+    "queries": 443,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.4453,
+    "segment2": 0.1888
+   }
+  },
+  "target_gains": {}
+ },
+ "si_dest": {
+  "advances": true,
+  "arm": "ARM_09",
+  "cells": {
+   "accum_d3": 0.4219,
+   "again": 0.5391,
+   "chase_d2": 0.8594,
+   "chase_d8": 0.9844,
+   "compare_prev": 0.7734,
+   "conflict": 1.0,
+   "counted_c6": 0.8594,
+   "equal": 1.0,
+   "equal_fresh": 0.0312,
+   "inverse": 1.0,
+   "join": 1.0,
+   "larger": 1.0,
+   "live": 1.0,
+   "lives": 0.3828,
+   "movedq": 1.0,
+   "multi_d2": 1.0,
+   "multi_d3": 1.0,
+   "multibyte": 1.0,
+   "negq": 1.0,
+   "owned": 1.0,
+   "owner": 0.1055,
+   "r13_chain": 0.989,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9804,
+   "r13_register": 0.9948,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.8286,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.6786,
+   "r14_overwrite": 0.8913,
+   "r14_register_chain": 1.0,
+   "r14_register_lookup": 0.9948,
+   "r14_retain128": 1.0,
+   "redirect": 1.0,
+   "register_chase": 0.707,
+   "select": 1.0,
+   "select_fresh": 0.0625,
+   "shared": 1.0,
+   "snapshot": 1.0,
+   "sum": 1.0,
+   "tchain_d12": 0.9844,
+   "tchain_d16": 0.9102,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0469,
+   "tchain_missing": 0.9375,
+   "unresolved_loop": 0.3438,
+   "walk_c4": 0.0,
+   "works": 0.4141
+  },
+  "macro": 0.8105,
+  "macro_minus_ct": -0.001,
+  "protected_drops": {},
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "lives": {
+    "queries": 486,
+    "segment1": 0.93,
+    "segment2": 0.6214
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.1094
+   },
+   "register_chase": {
+    "queries": 443,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.6172,
+    "segment2": 0.4219
+   }
+  },
+  "target_gains": {
+   "works": 0.1914
+  }
+ },
+ "si_fixed": {
+  "advances": false,
+  "arm": "ARM_21",
+  "cells": {
+   "accum_d3": 0.5156,
+   "again": 0.5156,
+   "chase_d2": 0.9688,
+   "chase_d8": 1.0,
+   "compare_prev": 0.7031,
+   "conflict": 0.8281,
+   "counted_c6": 0.0781,
+   "equal": 0.9688,
+   "equal_fresh": 0.0469,
+   "inverse": 1.0,
+   "join": 0.9688,
+   "larger": 0.9219,
+   "live": 1.0,
+   "lives": 0.418,
+   "movedq": 0.9688,
+   "multi_d2": 0.9062,
+   "multi_d3": 0.9219,
+   "multibyte": 0.9531,
+   "negq": 0.9844,
+   "owned": 0.8906,
+   "owner": 0.4297,
+   "r13_chain": 0.9756,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9681,
+   "r13_register": 1.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.8171,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.6357,
+   "r14_overwrite": 0.8623,
+   "r14_register_chain": 0.4323,
+   "r14_register_lookup": 0.9688,
+   "r14_retain128": 1.0,
+   "redirect": 0.9688,
+   "register_chase": 0.2734,
+   "select": 0.9531,
+   "select_fresh": 0.0312,
+   "shared": 0.9531,
+   "snapshot": 1.0,
+   "sum": 0.9062,
+   "tchain_d12": 1.0,
+   "tchain_d16": 0.9492,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0625,
+   "tchain_missing": 0.9375,
+   "unresolved_loop": 0.1875,
+   "walk_c4": 0.0156,
+   "works": 0.8477
+  },
+  "macro": 0.7699,
+  "macro_minus_ct": -0.0416,
+  "protected_drops": {
+   "conflict": -0.1719,
+   "equal": -0.0312,
+   "join": -0.0312,
+   "larger": -0.0781,
+   "movedq": -0.0312,
+   "multi_d2": -0.0938,
+   "multi_d3": -0.0781,
+   "multibyte": -0.0469,
+   "owned": -0.1094,
+   "r14_register_chain": -0.5677,
+   "r14_register_lookup": -0.026,
+   "redirect": -0.0312,
+   "select": -0.0469,
+   "shared": -0.0469,
+   "sum": -0.0938
+  },
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 0.9844,
+    "segment2": 0.9844
+   },
+   "lives": {
+    "queries": 508,
+    "segment1": 0.9646,
+    "segment2": 0.6752
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.9297
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.7305
+   },
+   "register_chase": {
+    "queries": 434,
+    "segment1": 0.8525,
+    "segment2": 0.682
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 0.9844,
+    "segment2": 0.9844
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 0.9531,
+    "segment2": 0.9219
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.901,
+    "segment2": 0.8529
+   }
+  },
+  "target_gains": {
+   "owner": 0.3086,
+   "works": 0.625
+  }
+ },
+ "si_gru": {
+  "advances": true,
+  "arm": "ARM_20",
+  "cells": {
+   "accum_d3": 0.4219,
+   "again": 0.5312,
+   "chase_d2": 0.9062,
+   "chase_d8": 0.9844,
+   "compare_prev": 0.7109,
+   "conflict": 1.0,
+   "counted_c6": 0.9531,
+   "equal": 1.0,
+   "equal_fresh": 0.0625,
+   "inverse": 1.0,
+   "join": 1.0,
+   "larger": 1.0,
+   "live": 1.0,
+   "lives": 0.7578,
+   "movedq": 1.0,
+   "multi_d2": 1.0,
+   "multi_d3": 1.0,
+   "multibyte": 1.0,
+   "negq": 1.0,
+   "owned": 1.0,
+   "owner": 0.0977,
+   "r13_chain": 0.9878,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9841,
+   "r13_register": 0.9948,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.8286,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.6571,
+   "r14_overwrite": 0.8841,
+   "r14_register_chain": 0.9948,
+   "r14_register_lookup": 0.9948,
+   "r14_retain128": 1.0,
+   "redirect": 1.0,
+   "register_chase": 0.6758,
+   "select": 1.0,
+   "select_fresh": 0.0469,
+   "shared": 1.0,
+   "snapshot": 1.0,
+   "sum": 1.0,
+   "tchain_d12": 0.9688,
+   "tchain_d16": 0.9336,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0625,
+   "tchain_missing": 0.9844,
+   "unresolved_loop": 0.375,
+   "walk_c4": 0.0,
+   "works": 0.8633
+  },
+  "macro": 0.8297,
+  "macro_minus_ct": 0.0182,
+  "protected_drops": {},
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "lives": {
+    "queries": 476,
+    "segment1": 0.9979,
+    "segment2": 0.9013
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.1055
+   },
+   "register_chase": {
+    "queries": 441,
+    "segment1": 0.9932,
+    "segment2": 0.9773
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.9271,
+    "segment2": 0.8828
+   }
+  },
+  "target_gains": {
+   "lives": 0.25,
+   "works": 0.6406
+  }
+ },
+ "si_history": {
+  "advances": false,
+  "arm": "ARM_11",
+  "cells": {
+   "accum_d3": 0.5781,
+   "again": 0.5312,
+   "chase_d2": 0.9062,
+   "chase_d8": 0.9844,
+   "compare_prev": 0.7578,
+   "conflict": 1.0,
+   "counted_c6": 0.9531,
+   "equal": 1.0,
+   "equal_fresh": 0.0312,
+   "inverse": 1.0,
+   "join": 1.0,
+   "larger": 1.0,
+   "live": 1.0,
+   "lives": 0.4883,
+   "movedq": 1.0,
+   "multi_d2": 1.0,
+   "multi_d3": 1.0,
+   "multibyte": 1.0,
+   "negq": 1.0,
+   "owned": 1.0,
+   "owner": 0.0938,
+   "r13_chain": 0.9878,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9828,
+   "r13_register": 1.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.8857,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.7286,
+   "r14_overwrite": 0.9565,
+   "r14_register_chain": 0.9271,
+   "r14_register_lookup": 0.9948,
+   "r14_retain128": 1.0,
+   "redirect": 1.0,
+   "register_chase": 0.6406,
+   "select": 1.0,
+   "select_fresh": 0.0312,
+   "shared": 1.0,
+   "snapshot": 1.0,
+   "sum": 1.0,
+   "tchain_d12": 1.0,
+   "tchain_d16": 0.9062,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0469,
+   "tchain_missing": 0.9531,
+   "unresolved_loop": 0.3906,
+   "walk_c4": 0.0,
+   "works": 0.0938
+  },
+  "macro": 0.8131,
+  "macro_minus_ct": 0.0016,
+  "protected_drops": {
+   "r14_register_chain": -0.0729
+  },
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "lives": {
+    "queries": 480,
+    "segment1": 0.9667,
+    "segment2": 0.7104
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.0938
+   },
+   "register_chase": {
+    "queries": 443,
+    "segment1": 0.9865,
+    "segment2": 0.9481
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.4049,
+    "segment2": 0.1029
+   }
+  },
+  "target_gains": {}
+ },
+ "si_id_suff": {
+  "advances": false,
+  "arm": "ARM_16",
+  "cells": {
+   "accum_d3": 0.4219,
+   "again": 0.5312,
+   "chase_d2": 0.9219,
+   "chase_d8": 0.9844,
+   "compare_prev": 0.7266,
+   "conflict": 0.9688,
+   "counted_c6": 0.8125,
+   "equal": 1.0,
+   "equal_fresh": 0.2188,
+   "inverse": 1.0,
+   "join": 1.0,
+   "larger": 1.0,
+   "live": 1.0,
+   "lives": 0.3008,
+   "movedq": 1.0,
+   "multi_d2": 1.0,
+   "multi_d3": 1.0,
+   "multibyte": 1.0,
+   "negq": 1.0,
+   "owned": 0.9922,
+   "owner": 0.0977,
+   "r13_chain": 0.9878,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9792,
+   "r13_register": 1.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.88,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.7214,
+   "r14_overwrite": 0.942,
+   "r14_register_chain": 1.0,
+   "r14_register_lookup": 1.0,
+   "r14_retain128": 1.0,
+   "redirect": 1.0,
+   "register_chase": 0.7031,
+   "select": 1.0,
+   "select_fresh": 0.125,
+   "shared": 1.0,
+   "snapshot": 1.0,
+   "sum": 1.0,
+   "tchain_d12": 0.8125,
+   "tchain_d16": 0.6562,
+   "tchain_d4": 1.0,
+   "tchain_d8": 0.9844,
+   "tchain_fresh": 0.8438,
+   "tchain_missing": 0.9844,
+   "unresolved_loop": 0.3438,
+   "walk_c4": 0.0,
+   "works": 0.1367
+  },
+  "macro": 0.8178,
+  "macro_minus_ct": 0.0063,
+  "protected_drops": {
+   "conflict": -0.0312
+  },
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "lives": {
+    "queries": 472,
+    "segment1": 0.7924,
+    "segment2": 0.3496
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.9922
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.1016
+   },
+   "register_chase": {
+    "queries": 441,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.4792,
+    "segment2": 0.2201
+   }
+  },
+  "target_gains": {}
+ },
+ "si_pair": {
+  "advances": false,
+  "arm": "ARM_13",
+  "cells": {
+   "accum_d3": 0.4219,
+   "again": 0.5391,
+   "chase_d2": 0.9219,
+   "chase_d8": 0.9844,
+   "compare_prev": 0.75,
+   "conflict": 0.9844,
+   "counted_c6": 0.8594,
+   "equal": 1.0,
+   "equal_fresh": 0.0625,
+   "inverse": 1.0,
+   "join": 1.0,
+   "larger": 1.0,
+   "live": 1.0,
+   "lives": 0.0977,
+   "movedq": 1.0,
+   "multi_d2": 1.0,
+   "multi_d3": 1.0,
+   "multibyte": 1.0,
+   "negq": 1.0,
+   "owned": 1.0,
+   "owner": 0.1016,
+   "r13_chain": 0.9866,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9755,
+   "r13_register": 1.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.84,
+   "r14_delayed": 0.9375,
+   "r14_erase": 0.6929,
+   "r14_overwrite": 0.8986,
+   "r14_register_chain": 0.9948,
+   "r14_register_lookup": 0.9896,
+   "r14_retain128": 1.0,
+   "redirect": 0.9844,
+   "register_chase": 0.6914,
+   "select": 1.0,
+   "select_fresh": 0.0156,
+   "shared": 1.0,
+   "snapshot": 1.0,
+   "sum": 1.0,
+   "tchain_d12": 0.9531,
+   "tchain_d16": 0.9102,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0625,
+   "tchain_missing": 0.9844,
+   "unresolved_loop": 0.4062,
+   "walk_c4": 0.0,
+   "works": 0.1289
+  },
+  "macro": 0.7993,
+  "macro_minus_ct": -0.0122,
+  "protected_drops": {
+   "r14_delayed": -0.0625
+  },
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "lives": {
+    "queries": 484,
+    "segment1": 0.8326,
+    "segment2": 0.2583
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.125
+   },
+   "register_chase": {
+    "queries": 443,
+    "segment1": 1.0,
+    "segment2": 0.991
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.5495,
+    "segment2": 0.1979
+   }
+  },
+  "target_gains": {}
+ },
+ "si_rec2": {
+  "advances": false,
+  "arm": "ARM_10-control",
+  "cells": {
+   "accum_d3": 0.4219,
+   "again": 0.5312,
+   "chase_d2": 0.875,
+   "chase_d8": 0.9844,
+   "compare_prev": 0.7422,
+   "conflict": 1.0,
+   "counted_c6": 0.7656,
+   "equal": 1.0,
+   "equal_fresh": 0.0469,
+   "inverse": 1.0,
+   "join": 1.0,
+   "larger": 1.0,
+   "live": 1.0,
+   "lives": 0.2695,
+   "movedq": 1.0,
+   "multi_d2": 1.0,
+   "multi_d3": 1.0,
+   "multibyte": 1.0,
+   "negq": 1.0,
+   "owned": 1.0,
+   "owner": 0.1094,
+   "r13_chain": 0.9853,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9816,
+   "r13_register": 0.9948,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.8171,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.65,
+   "r14_overwrite": 0.8768,
+   "r14_register_chain": 0.9375,
+   "r14_register_lookup": 0.9948,
+   "r14_retain128": 1.0,
+   "redirect": 1.0,
+   "register_chase": 0.6602,
+   "select": 1.0,
+   "select_fresh": 0.0469,
+   "shared": 1.0,
+   "snapshot": 1.0,
+   "sum": 1.0,
+   "tchain_d12": 0.9688,
+   "tchain_d16": 0.8555,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0469,
+   "tchain_missing": 0.9531,
+   "unresolved_loop": 0.2969,
+   "walk_c4": 0.0,
+   "works": 0.1289
+  },
+  "macro": 0.7946,
+  "macro_minus_ct": -0.0169,
+  "protected_drops": {
+   "r14_register_chain": -0.0625
+  },
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "lives": {
+    "queries": 456,
+    "segment1": 0.9298,
+    "segment2": 0.4956
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.1094
+   },
+   "register_chase": {
+    "queries": 443,
+    "segment1": 0.9819,
+    "segment2": 0.9707
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.4648,
+    "segment2": 0.1432
+   }
+  },
+  "target_gains": {}
+ },
+ "si_rec4": {
+  "advances": false,
+  "arm": "ARM_12",
+  "cells": {
+   "accum_d3": 0.4219,
+   "again": 0.5312,
+   "chase_d2": 0.9375,
+   "chase_d8": 0.9844,
+   "compare_prev": 0.7734,
+   "conflict": 1.0,
+   "counted_c6": 0.8906,
+   "equal": 1.0,
+   "equal_fresh": 0.0156,
+   "inverse": 1.0,
+   "join": 1.0,
+   "larger": 1.0,
+   "live": 1.0,
+   "lives": 0.2695,
+   "movedq": 1.0,
+   "multi_d2": 1.0,
+   "multi_d3": 1.0,
+   "multibyte": 1.0,
+   "negq": 1.0,
+   "owned": 1.0,
+   "owner": 0.0859,
+   "r13_chain": 0.9866,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9792,
+   "r13_register": 1.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.88,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.6857,
+   "r14_overwrite": 0.9493,
+   "r14_register_chain": 0.9844,
+   "r14_register_lookup": 0.9948,
+   "r14_retain128": 1.0,
+   "redirect": 1.0,
+   "register_chase": 0.6914,
+   "select": 1.0,
+   "select_fresh": 0.0469,
+   "shared": 1.0,
+   "snapshot": 1.0,
+   "sum": 1.0,
+   "tchain_d12": 0.9688,
+   "tchain_d16": 0.9102,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0312,
+   "tchain_missing": 0.9844,
+   "unresolved_loop": 0.3906,
+   "walk_c4": 0.0,
+   "works": 0.1328
+  },
+  "macro": 0.8065,
+  "macro_minus_ct": -0.005,
+  "protected_drops": {},
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "lives": {
+    "queries": 468,
+    "segment1": 0.8974,
+    "segment2": 0.438
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.0938
+   },
+   "register_chase": {
+    "queries": 441,
+    "segment1": 0.9977,
+    "segment2": 0.9909
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.4466,
+    "segment2": 0.151
+   }
+  },
+  "target_gains": {}
+ },
+ "si_sel": {
+  "advances": false,
+  "arm": "ARM_14",
+  "cells": {
+   "accum_d3": 0.4375,
+   "again": 0.5312,
+   "chase_d2": 0.9375,
+   "chase_d8": 1.0,
+   "compare_prev": 0.7188,
+   "conflict": 0.8906,
+   "counted_c6": 0.1719,
+   "equal": 0.9688,
+   "equal_fresh": 0.0469,
+   "inverse": 1.0,
+   "join": 0.9844,
+   "larger": 0.9844,
+   "live": 1.0,
+   "lives": 0.3438,
+   "movedq": 1.0,
+   "multi_d2": 0.9219,
+   "multi_d3": 0.9375,
+   "multibyte": 0.9531,
+   "negq": 0.9844,
+   "owned": 0.9062,
+   "owner": 0.3281,
+   "r13_chain": 0.9695,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9559,
+   "r13_register": 1.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.8457,
+   "r14_delayed": 0.9375,
+   "r14_erase": 0.6571,
+   "r14_overwrite": 0.9493,
+   "r14_register_chain": 0.3594,
+   "r14_register_lookup": 0.9792,
+   "r14_retain128": 1.0,
+   "redirect": 0.9844,
+   "register_chase": 0.1992,
+   "select": 0.9688,
+   "select_fresh": 0.0469,
+   "shared": 0.9219,
+   "snapshot": 1.0,
+   "sum": 0.9375,
+   "tchain_d12": 0.9844,
+   "tchain_d16": 0.9531,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0469,
+   "tchain_missing": 0.9375,
+   "unresolved_loop": 0.2969,
+   "walk_c4": 0.0,
+   "works": 0.9492
+  },
+  "macro": 0.7739,
+  "macro_minus_ct": -0.0376,
+  "protected_drops": {
+   "conflict": -0.1094,
+   "equal": -0.0312,
+   "multi_d2": -0.0781,
+   "multi_d3": -0.0625,
+   "multibyte": -0.0469,
+   "owned": -0.0938,
+   "r13_lookup": -0.0269,
+   "r14_delayed": -0.0625,
+   "r14_register_chain": -0.6406,
+   "select": -0.0312,
+   "shared": -0.0781,
+   "sum": -0.0625
+  },
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 0.9844,
+    "segment2": 0.9844
+   },
+   "lives": {
+    "queries": 508,
+    "segment1": 0.9961,
+    "segment2": 0.6693
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.9922
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.7461
+   },
+   "register_chase": {
+    "queries": 434,
+    "segment1": 0.8894,
+    "segment2": 0.6037
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 0.9648,
+    "segment2": 0.9766
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 0.9766,
+    "segment2": 0.9688
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.9688,
+    "segment2": 0.9518
+   }
+  },
+  "target_gains": {
+   "owner": 0.207,
+   "works": 0.7265
+  }
+ },
+ "si_sel_preserve": {
+  "advances": false,
+  "arm": "ARM_15",
+  "cells": {
+   "accum_d3": 0.5625,
+   "again": 0.5234,
+   "chase_d2": 0.9375,
+   "chase_d8": 1.0,
+   "compare_prev": 0.7109,
+   "conflict": 0.8906,
+   "counted_c6": 0.2656,
+   "equal": 0.9531,
+   "equal_fresh": 0.0469,
+   "inverse": 1.0,
+   "join": 0.9844,
+   "larger": 0.9688,
+   "live": 1.0,
+   "lives": 0.5312,
+   "movedq": 0.9844,
+   "multi_d2": 0.9062,
+   "multi_d3": 0.9688,
+   "multibyte": 0.9844,
+   "negq": 0.9844,
+   "owned": 0.8672,
+   "owner": 0.2734,
+   "r13_chain": 0.9695,
+   "r13_local": 0.995,
+   "r13_lookup": 0.962,
+   "r13_register": 1.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.8,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.6357,
+   "r14_overwrite": 0.9058,
+   "r14_register_chain": 0.4323,
+   "r14_register_lookup": 0.9792,
+   "r14_retain128": 1.0,
+   "redirect": 1.0,
+   "register_chase": 0.1836,
+   "select": 0.9688,
+   "select_fresh": 0.0,
+   "shared": 0.9531,
+   "snapshot": 1.0,
+   "sum": 0.9531,
+   "tchain_d12": 0.9844,
+   "tchain_d16": 0.9844,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0781,
+   "tchain_missing": 0.9219,
+   "unresolved_loop": 0.2344,
+   "walk_c4": 0.0,
+   "works": 0.9297
+  },
+  "macro": 0.7799,
+  "macro_minus_ct": -0.0316,
+  "protected_drops": {
+   "conflict": -0.1094,
+   "equal": -0.0469,
+   "larger": -0.0312,
+   "multi_d2": -0.0938,
+   "multi_d3": -0.0312,
+   "owned": -0.1328,
+   "r13_lookup": -0.0208,
+   "r14_register_chain": -0.5677,
+   "select": -0.0312,
+   "shared": -0.0469,
+   "sum": -0.0469
+  },
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 0.9844,
+    "segment2": 0.9844
+   },
+   "lives": {
+    "queries": 508,
+    "segment1": 0.998,
+    "segment2": 0.7657
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.9727
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.6328
+   },
+   "register_chase": {
+    "queries": 443,
+    "segment1": 0.8104,
+    "segment2": 0.6388
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 0.9805,
+    "segment2": 0.9805
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 0.9766,
+    "segment2": 0.9766
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.9583,
+    "segment2": 0.9375
+   }
+  },
+  "target_gains": {
+   "owner": 0.1523,
+   "tchain_d16": 0.1016,
+   "works": 0.707
+  }
+ },
+ "si_transient": {
+  "advances": false,
+  "arm": "ARM_09-transient",
+  "cells": {
+   "accum_d3": 0.4219,
+   "again": 0.5312,
+   "chase_d2": 0.9062,
+   "chase_d8": 0.9844,
+   "compare_prev": 0.75,
+   "conflict": 1.0,
+   "counted_c6": 0.9531,
+   "equal": 1.0,
+   "equal_fresh": 0.0156,
+   "inverse": 1.0,
+   "join": 1.0,
+   "larger": 1.0,
+   "live": 1.0,
+   "lives": 0.1484,
+   "movedq": 1.0,
+   "multi_d2": 1.0,
+   "multi_d3": 1.0,
+   "multibyte": 1.0,
+   "negq": 1.0,
+   "owned": 1.0,
+   "owner": 0.0898,
+   "r13_chain": 0.9878,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9816,
+   "r13_register": 1.0,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.88,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.6714,
+   "r14_overwrite": 0.8986,
+   "r14_register_chain": 1.0,
+   "r14_register_lookup": 0.9948,
+   "r14_retain128": 1.0,
+   "redirect": 1.0,
+   "register_chase": 0.6953,
+   "select": 1.0,
+   "select_fresh": 0.0469,
+   "shared": 1.0,
+   "snapshot": 1.0,
+   "sum": 1.0,
+   "tchain_d12": 0.9844,
+   "tchain_d16": 0.8984,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0781,
+   "tchain_missing": 0.9375,
+   "unresolved_loop": 0.3906,
+   "walk_c4": 0.0,
+   "works": 0.1172
+  },
+  "macro": 0.8032,
+  "macro_minus_ct": -0.0083,
+  "protected_drops": {},
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "lives": {
+    "queries": 472,
+    "segment1": 0.8178,
+    "segment2": 0.2352
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.0898
+   },
+   "register_chase": {
+    "queries": 441,
+    "segment1": 0.9955,
+    "segment2": 0.9955
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.4206,
+    "segment2": 0.1354
+   }
+  },
+  "target_gains": {}
+ },
+ "suff": {
+  "advances": true,
+  "arm": "ARM_05",
+  "cells": {
+   "accum_d3": 0.4219,
+   "again": 0.5234,
+   "chase_d2": 0.9375,
+   "chase_d8": 0.9844,
+   "compare_prev": 0.7734,
+   "conflict": 1.0,
+   "counted_c6": 0.9375,
+   "equal": 1.0,
+   "equal_fresh": 0.0469,
+   "inverse": 1.0,
+   "join": 1.0,
+   "larger": 1.0,
+   "live": 1.0,
+   "lives": 0.4414,
+   "movedq": 1.0,
+   "multi_d2": 1.0,
+   "multi_d3": 1.0,
+   "multibyte": 1.0,
+   "negq": 1.0,
+   "owned": 0.9961,
+   "owner": 0.2852,
+   "r13_chain": 0.9853,
+   "r13_local": 0.995,
+   "r13_lookup": 0.9804,
+   "r13_register": 0.9948,
+   "r13_temporal": 0.998,
+   "r14_assoc4": 0.8914,
+   "r14_delayed": 1.0,
+   "r14_erase": 0.7071,
+   "r14_overwrite": 0.9493,
+   "r14_register_chain": 0.9844,
+   "r14_register_lookup": 1.0,
+   "r14_retain128": 1.0,
+   "redirect": 1.0,
+   "register_chase": 0.6875,
+   "select": 1.0,
+   "select_fresh": 0.0469,
+   "shared": 1.0,
+   "snapshot": 1.0,
+   "sum": 1.0,
+   "tchain_d12": 0.9062,
+   "tchain_d16": 0.6914,
+   "tchain_d4": 1.0,
+   "tchain_d8": 1.0,
+   "tchain_fresh": 0.0781,
+   "tchain_missing": 0.9844,
+   "unresolved_loop": 0.3594,
+   "walk_c4": 0.0,
+   "works": 0.1484
+  },
+  "macro": 0.8109,
+  "macro_minus_ct": -0.0006,
+  "protected_drops": {},
+  "segments": {
+   "equal": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "lives": {
+    "queries": 478,
+    "segment1": 0.9456,
+    "segment2": 0.5774
+   },
+   "owned": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.9961
+   },
+   "owner": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 0.2969
+   },
+   "register_chase": {
+    "queries": 443,
+    "segment1": 0.9955,
+    "segment2": 0.9842
+   },
+   "shared": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "sum": {
+    "queries": 128,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "tchain_d4": {
+    "queries": 256,
+    "segment1": 1.0,
+    "segment2": 1.0
+   },
+   "works": {
+    "queries": 768,
+    "segment1": 0.5417,
+    "segment2": 0.2357
+   }
+  },
+  "target_gains": {
+   "owner": 0.1641
+  }
+ }
+}

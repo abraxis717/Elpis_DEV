@@ -229,6 +229,79 @@
     "selective": true,
     "core_frozen": true
    }
+  },
+  "combined": {
+   "arm": "ARM_17",
+   "note": "advancing mechanisms together (amendment 3)",
+   "base": "parent",
+   "si": {
+    "persist": true,
+    "attention": "gru"
+   },
+   "sufficiency": "both"
+  },
+  "dense_matched": {
+   "arm": "ARM_18",
+   "note": "parameter-matched dense control of combined (amendment 3)",
+   "base": "parent",
+   "si": {
+    "persist": true,
+    "attention": "dense",
+    "dense_hidden": 8
+   },
+   "sufficiency": "both"
+  },
+  "compute_matched": {
+   "arm": "ARM_19",
+   "note": "dense control with at least combined's compute (amendment 3)",
+   "base": "parent",
+   "si": {
+    "persist": true,
+    "attention": "dense"
+   },
+   "sufficiency": "both"
+  },
+  "scratch_combined": {
+   "arm": "ARM_17-scratch",
+   "note": "combined from scratch on the parent's schedule",
+   "base": null,
+   "si": {
+    "persist": true,
+    "attention": "gru"
+   },
+   "sufficiency": "both"
   }
+ },
+ "confirmation_arms": [
+  "ct",
+  "combined",
+  "si_gru",
+  "suff",
+  "si_dest",
+  "dense_matched",
+  "compute_matched",
+  "identity"
+ ],
+ "target_cells": {
+  "si_gru": [
+   "works",
+   "lives"
+  ],
+  "suff": [
+   "owner"
+  ],
+  "si_dest": [
+   "works"
+  ],
+  "combined": [
+   "works",
+   "lives",
+   "owner"
+  ],
+  "identity": [
+   "tchain_fresh",
+   "equal_fresh",
+   "select_fresh"
+  ]
  }
 }
