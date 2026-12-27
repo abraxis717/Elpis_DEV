@@ -1,7 +1,10 @@
 """R17 G: score the screens against the predeclared plan (screen floors, primary targets, viability, 2x2 interactions,
 preservation through training, cost). Unrun arms are listed.
 
-python -B tools/r17_summarize.py --cache DIR --out FILE.json [--markdown FILE.md]
+python -B tools/r17_summarize.py --cache DIR --out FILE.json [--markdown FILE.md] [--full]
+
+``--full`` reports the full-schedule runs instead: every arm with all three confirmation seeds, per seed, on the test
+and sealed batteries, with paired differences against the parent of the same seed on each mechanism's target entries.
 
 Scores per question: ``joint`` for typed-chain entries (the R16 depth measure), ``correct`` otherwise. Intervals are
 paired 95% percentile bootstraps over graphs (1000 draws); a screen is one development seed and only ranks arms.
@@ -32,13 +35,16 @@ def key_of(entry: str) -> str:
     return 'joint' if entry.startswith('tchain') else 'correct'
 
 
+SPLITS = {'test': 'test-full', 'sealed': 'sealed-sealed'}
+
+
 class Screens:
-    def __init__(self, cache: Path, seed: int = 1):
-        self.cache, self.seed, self._data = cache, seed, {}
+    def __init__(self, cache: Path, seed: int = 1, stem: str = 'dev-screen'):
+        self.cache, self.seed, self.stem, self._data = cache, seed, stem, {}
 
     def records(self, arm: str) -> dict | None:
         if arm not in self._data:
-            path = self.cache / f'{arm}-{self.seed}-dev-screen.npz'
+            path = self.cache / f'{arm}-{self.seed}-{self.stem}.npz'
             data = dict(np.load(path)) if path.exists() else None
             out: dict = {}
             for k, v in ({} if data is None else data).items():
@@ -146,6 +152,58 @@ def summarize(screens: Screens, plan: dict) -> dict:
     return out
 
 
+def full_runs(cache: Path, plan: dict, seeds=(40001, 7, 123)) -> dict:
+    arms = [a for a in dict.fromkeys(['parent', *plan['arms']])
+            if all((cache / f'{a}-{s}-{SPLITS["test"]}.npz').exists() for s in seeds)]
+    out: dict = {'seeds': list(seeds), 'arms': {a: {} for a in arms}}
+    for split, stem in SPLITS.items():
+        for seed in seeds:
+            runs = Screens(cache, seed, stem)
+            for arm in arms:
+                records = runs.records(arm)
+                if records is None:
+                    continue
+                row = out['arms'][arm].setdefault(split, {}).setdefault(str(seed), {})
+                row['scores'] = {e: runs.score(arm, e) for e in sorted(records)}
+                row['targets'] = {}
+                for mechanism, spec in plan['primary_targets'].items():
+                    entries = [e for e in spec.get('entries', []) if e in records and e in (runs.records('parent') or {})]
+                    if arm in spec['arms'] and entries:
+                        row['targets'][mechanism] = {'entries': entries,
+                                                     'mean': round(float(np.mean([row['scores'][e] for e in entries])), 4),
+                                                     'vs_parent': difference(runs, {arm: 1, 'parent': -1}, entries)}
+    for arm in arms:
+        for seed in seeds:
+            train = cache / f'{arm}-{seed}.train.json'
+            if train.exists():
+                t = json.loads(train.read_text())
+                out['arms'][arm].setdefault('cost', {})[str(seed)] = {
+                    'native_parameters': t.get('native_parameters'), 'train_seconds': t.get('seconds'),
+                    'updates': sum(st['steps'] for st in t.get('stages', []))}
+    return out
+
+
+FULL_COLUMNS = {'test': ('works', 'lives', 'owned', 'owner', 'register_chase', 'tchain_d8', 'tchain_d16', 'walk_c4', 'movedq',
+                         'equal', 'join', 'accum_d3', 'live', 'r14_delayed', 'r14_register_lookup', 'r13_local'),
+                'sealed': ('works', 'lives', 'owned', 'owner', 'register_chase', 'tchain_d10', 'tchain_d14', 'counted_c11',
+                           'movedq_d6', 'equal', 'join', 'accum_d5', 'live', 'r14_delayed', 'r14_register_lookup',
+                           'r13_local')}
+
+
+def full_markdown(out: dict) -> str:
+    lines = []
+    for split in SPLITS:
+        names = [e for e in FULL_COLUMNS[split] if any(e in cell['scores'] for row in out['arms'].values()
+                                                 for cell in row.get(split, {}).values())]
+        lines += [f'## {split}', '', '| arm | seed | ' + ' | '.join(names) + ' |', '|---' * (len(names) + 2) + '|']
+        for arm, row in out['arms'].items():
+            for seed, cell in row.get(split, {}).items():
+                lines.append(f'| {arm} | {seed} | ' + ' | '.join(
+                    f"{cell['scores'][e]:.2f}" if e in cell['scores'] else '-' for e in names) + ' |')
+        lines.append('')
+    return '\n'.join(lines)
+
+
 def markdown(out: dict) -> str:
     cols = ('works', 'lives', 'owned', 'owner', 'register_chase', 'multi_d3', 'tchain_d8', 'tchain_d12', 'tchain_d16',
             'counted_c6', 'walk_c4', 'movedq', 'equal', 'live', 'r13_local')
@@ -166,14 +224,16 @@ def main(argv=None) -> int:
     parser.add_argument('--cache', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--markdown', type=Path)
+    parser.add_argument('--full', action='store_true')
     args = parser.parse_args(argv)
     plan = json.loads((ROOT / 'evidence' / 'R17' / 'PLAN.json').read_text())
-    out = summarize(Screens(args.cache), plan)
+    out = full_runs(args.cache, plan) if args.full else summarize(Screens(args.cache), plan)
+    table = full_markdown(out) if args.full else markdown(out)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=1, sort_keys=True) + '\n')
     if args.markdown:
-        args.markdown.write_text(markdown(out))
-    print(markdown(out))
+        args.markdown.write_text(table)
+    print(table)
     return 0
 
 
