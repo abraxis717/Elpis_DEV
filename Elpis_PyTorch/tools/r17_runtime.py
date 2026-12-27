@@ -6,7 +6,9 @@ python -B tools/r17_runtime.py open NAME SEED --mode ... --size N --load 0.5 --s
 python -B tools/r17_runtime.py components NAME SEED --mode ... --size N
 python -B tools/r17_runtime.py memory NAME SEED --size N
 python -B tools/r17_runtime.py cuda NAME SEED --size N
-python -B tools/r17_runtime.py matrix NAME SEED --out DIR       # every predeclared cell, one process each
+python -B tools/r17_runtime.py regression NAME SEED --size N --work d0   # packed NAME against the packed parent
+python -B tools/r17_runtime.py matrix NAME,CAND SEED --out DIR  # every predeclared cell, one process each
+python -B tools/r17_runtime.py report NAME SEED --out FILE --from DIR    # the cells as one report with verdicts
 
 A byte is complete when it is committed; in a tick every ready drone's byte completes with the tick. Trace
 collection (``components``) is separate from timing runs.
@@ -19,6 +21,7 @@ import json
 import math
 import random
 import resource
+import statistics
 import subprocess
 import sys
 import time
@@ -216,13 +219,27 @@ def components(args) -> dict:
     drones = [swarm.create(ep.pages[0], int(ep.x[0, 0])) for ep in eps]
     for tick in range(args.warm):
         drive(swarm, drones, eps, tick)
+    rows = collections.Counter()
+    inner_act = engine.act
+
+    def counted(tower_, tables, batch, *a, **kw):
+        rows['native_action'] += int(batch['h0'].shape[0])
+        return inner_act(tower_, tables, batch, *a, **kw)
+
+    engine.act = counted
     t = Timers()
+    t.wrap(swarm.runtime, 'propose', 'validate_and_queue')
     t.wrap(swarm.runtime, 'run', 'direct_path_and_commit_runtime')
+    t.wrap(swarm.runtime, 'commit', 'commit_tickets')
     t.wrap(engine, 'act', 'native_action_total')
     if args.mode == 'reference':
         t.wrap(session.NativeState, 'perceive', 'native_perception_total')
+        t.wrap(session, 'act_batch', 'batched_act_total')
+        t.wrap(session.NativeState, 'advance', 'state_advance')
     else:
         t.wrap(swarm, '_perceive', 'native_perception_total')
+        t.wrap(swarm, 'act', 'batched_act_total')
+        t.wrap(swarm, 'advance', 'state_advance')
     for attribute, label in (('orient_step', 'kernel_ersa_step'), ('refine', 'kernel_apra_refine')):
         t.wrap(ops, attribute, label)
     t.wrap(memory.Bank, 'step', 'kernel_bank')
@@ -239,20 +256,108 @@ def components(args) -> dict:
             t.wrap(r17, attribute, label)
         t.wrap(r17.Rows, 'read', 'reader')
     t.wrap(tower, 'act', 'frozen_decode')
+    engaged = 0
     start = time.perf_counter()
     for tick in range(args.warm, args.warm + ticks):
-        drive(swarm, drones, eps, tick)
+        step = drive(swarm, drones, eps, tick)
+        engaged += sum(step[d][2]['engaged'] for d in drones)
     wall = time.perf_counter() - start
     t.restore()
+    engine.act = inner_act
     per_tick = {k: round(v / ticks * 1e6, 1) for k, v in sorted(t.total.items())}
-    top = ('direct_path_and_commit_runtime', 'native_perception_total', 'native_action_total')
+    top = ('validate_and_queue', 'direct_path_and_commit_runtime', 'commit_tickets', 'batched_act_total',
+           'state_advance')
+    per_tick['gather_scatter_and_reports'] = round((t.total['batched_act_total'] - t.total['native_perception_total']
+                                                    - t.total['native_action_total']) / ticks * 1e6, 1)
     per_tick['python_outside_these'] = round((wall - sum(t.total[k] for k in top)) / ticks * 1e6, 1)
+    start = time.perf_counter()
     for d in drones:
         swarm.retire(d)
+    per_tick['cleanup_all_drones_once'] = round((time.perf_counter() - start) * 1e6, 1)
     return {'arm': args.name, 'mode': args.mode, 'work': args.work, 'size': size, 'threads': args.threads,
             'ticks': ticks, 'wall_us_per_tick': round(wall / ticks * 1e6, 1), 'us_per_tick': per_tick,
             'calls_per_tick': {k: round(v / ticks, 2) for k, v in sorted(t.calls.items())},
-            'reader_calls_on_unengaged_rows': 0}
+            'engaged_rows': engaged, 'native_action_rows': rows['native_action'],
+            'unengaged_rows_reaching_native_actions': rows['native_action'] - engaged,
+            'reader_calls': t.calls['reader']}
+
+
+def regression(args) -> dict:
+    """The packed parent against packed NAME on the same bytes in one process, alternating which goes first."""
+    torch.set_num_threads(args.threads)
+    size, ticks, warm = args.size, args.ticks, args.warm
+    eps = episodes(args.work, size, ticks + warm + 2)
+    swarms = {}
+    for label, name in (('parent', 'parent'), ('candidate', args.name)):
+        tower, _ = experiments.load(args.cache, name, args.seed, args.r13)
+        swarm = make('packed', tower, size + 4)
+        swarms[label] = (swarm, [swarm.create(ep.pages[0], int(ep.x[0, 0])) for ep in eps])
+    times = {label: [] for label in swarms}
+    engaged = collections.Counter()
+    for tick in range(ticks + warm):
+        for label in (('parent', 'candidate') if tick % 2 == 0 else ('candidate', 'parent')):
+            swarm, drones = swarms[label]
+            start = time.perf_counter()
+            step = drive(swarm, drones, eps, tick)
+            took = time.perf_counter() - start
+            if tick >= warm:
+                times[label].append(took)
+                engaged[label] += sum(step[d][2]['engaged'] for d in drones)
+    return {'arm': args.name, 'work': args.work, 'size': size, 'threads': args.threads, 'ticks': ticks,
+            'parent': stats(times['parent'], ci=False), 'candidate': stats(times['candidate'], ci=False),
+            'ratios': [round(c / p, 5) for p, c in zip(times['parent'], times['candidate'])],
+            'engaged_rows': dict(engaged)}
+
+
+TOLERANCE = 1.05                                             # PLAN_AMENDMENT_5.md
+
+
+def pooled(trials: list, draws: int = 2000) -> dict:
+    """Median candidate/parent time over paired ticks; bootstrap over processes, then pairs."""
+    g = random.Random(0)
+    medians = []
+    for _ in range(draws):
+        picked = [trials[g.randrange(len(trials))] for _ in trials]
+        medians.append(statistics.median(r[g.randrange(len(r))] for r in picked for _ in r))
+    medians.sort()
+    low, high = medians[int(0.025 * draws)], medians[int(0.975 * draws) - 1]
+    verdict = 'PASS' if high <= TOLERANCE else 'FAIL' if low > TOLERANCE else 'INCONCLUSIVE'
+    return {'processes': len(trials), 'pairs': sum(map(len, trials)),
+            'median_ratio': round(statistics.median(v for r in trials for v in r), 4),
+            'ci95': [round(low, 4), round(high, 4)], 'tolerance': TOLERANCE, 'verdict': verdict}
+
+
+def matrix_report(args) -> dict:
+    """One report from the matrix cells, with the verdicts of PLAN_AMENDMENT_5.md."""
+    cells = {p.stem: json.loads(p.read_text()) for p in sorted(args.source.glob('*.json'))}
+    out: dict = {'closed': {}, 'open': {}, 'components': {}, 'memory': {}, 'parity': {}, 'regression': {},
+                 'by_reads': {}, 'target_us': 1000}
+    trials: dict = collections.defaultdict(list)
+    for stem, cell in cells.items():
+        kind = stem.split('_')[0]
+        if kind == 'closed':
+            lat = cell['byte_latency']
+            out['closed'][stem[7:]] = {
+                **{k: lat.get(k) for k in ('n', 'p50_us', 'p50_ci95_us', 'p95_us', 'p99_us', 'max_us', 'over_10ms',
+                                           'over_1s')},
+                **{k: cell[k] for k in ('bytes_per_s', 'cold_first_tick_us', 'reads_per_byte', 'engaged_per_byte',
+                                        'logical_steps_per_byte', 'revisions', 'accuracy_on_asked', 'peak_rss_mb')},
+                'p50_under_target': lat['p50_us'] < out['target_us']}
+            if cell.get('by_reads'):
+                out['by_reads'][stem[7:]] = cell['by_reads']
+        elif kind == 'regression':
+            trials[(cell['arm'], cell['size'])].append(cell)
+        elif kind in ('open', 'components', 'memory', 'parity'):
+            out[kind][stem[len(kind) + 1:]] = cell
+    for (name, size), found in sorted(trials.items()):
+        out['regression'][f'{name}_{size}'] = {
+            **pooled([c['ratios'] for c in found]),
+            'parent_p50_us': [c['parent']['p50_us'] for c in found],
+            'candidate_p50_us': [c['candidate']['p50_us'] for c in found],
+            'engaged_rows': [c['engaged_rows'] for c in found]}
+    out['unengaged_rows_reaching_native_actions'] = sum(
+        abs(c.get('unengaged_rows_reaching_native_actions', 0)) for c in out['components'].values())
+    return out
 
 
 def memory_report(args) -> dict:
@@ -409,12 +514,17 @@ def matrix(args) -> None:
     cells = matrix_cells(names[0])
     for name in names[1:]:                                  # candidates: eager and packed at three sizes
         cells += [('closed', name, mode, size, 1, 'mixed') for size in (1, 16, 256) for mode in ('reference', 'packed')]
-        cells += [('components', name, 'packed', 256, 1, 'mixed'), ('memory', name, 'packed', 256, 1, 'mixed'),
-                  ('parity', name, 'packed', 20, 1, 'mixed')]
+        cells += [('components', name, 'packed', 256, 1, 'mixed'), ('components', name, 'packed', 256, 1, 'd0'),
+                  ('memory', name, 'packed', 256, 1, 'mixed'), ('parity', name, 'packed', 20, 1, 'mixed')]
+    # the direct-path regression (and a parent-against-parent run for the noise floor), five processes each
+    cells += [('regression', name, 'packed', size, 1, 'd0', trial) for name in (names[0], *names[1:])
+              for size in (1, 256) for trial in range(5)]
     cells.append(('parity', names[0], 'packed', 20, 1, 'mixed'))
     for cell in cells:
         kind, name, mode, size, threads, work = cell[:6]
         ticks = 64 if size == 1 else 24 if size <= 64 else 8 if size <= 256 else 4
+        if kind == 'regression':
+            ticks = 200 if size == 1 else 16
         out = args.out / f'{"_".join(str(c) for c in cell)}.json'
         if out.exists():
             continue
@@ -430,7 +540,8 @@ def matrix(args) -> None:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', choices=('parity', 'closed', 'open', 'components', 'memory', 'cuda', 'temporal', 'matrix'))
+    parser.add_argument('command', choices=('parity', 'closed', 'open', 'components', 'memory', 'cuda', 'temporal',
+                                            'regression', 'matrix', 'report'))
     parser.add_argument('name')
     parser.add_argument('seed', type=int)
     parser.add_argument('--cache', type=Path, required=True)
@@ -445,12 +556,14 @@ def main(argv=None) -> int:
     parser.add_argument('--seconds', type=float, default=120.0)
     parser.add_argument('--budget', type=float, default=90.0)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--from', dest='source', type=Path, help='the matrix directory (report)')
     args = parser.parse_args(argv)
     if args.command == 'matrix':
         matrix(args)
         return 0
     report = {'parity': parity, 'closed': closed, 'open': open_loop, 'components': components,
-              'memory': memory_report, 'cuda': cuda, 'temporal': temporal}[args.command](args)
+              'memory': memory_report, 'cuda': cuda, 'temporal': temporal, 'regression': regression,
+              'report': matrix_report}[args.command](args)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=1, sort_keys=True) + '\n')
     print(args.command, args.mode, args.size, args.work, 'done', flush=True)
