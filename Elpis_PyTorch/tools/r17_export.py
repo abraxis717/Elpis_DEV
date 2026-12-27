@@ -81,6 +81,14 @@ def example(nat, generator) -> dict:
             'recency': torch.arange(r17.K).expand(BATCH, r17.K)}
 
 
+def stable_log_sigmoid(g, x):
+    """Export rule for log-sigmoid: the default ``log(sigmoid(x))`` returns -inf for very negative logits."""
+    one = g.op('Constant', value_t=torch.tensor(1.0))
+    zero = g.op('Constant', value_t=torch.tensor(0.0))
+    tail = g.op('Log', g.op('Add', one, g.op('Exp', g.op('Neg', g.op('Abs', x)))))
+    return g.op('Sub', g.op('Min', x, zero), tail)
+
+
 def names_of(module) -> list:
     code = module.forward.__code__
     return list(code.co_varnames[1:code.co_argcount])
@@ -92,6 +100,7 @@ def round_trip(tower, out_dir: Path) -> dict:
     nat, emb = tower.relational.native, tower.core.backbone.embed.weight.detach()
     out_dir.mkdir(parents=True, exist_ok=True)
     report = {}
+    torch.onnx.register_custom_op_symbolic('aten::log_sigmoid', stable_log_sigmoid, 18)
     for label, step in (('compose', ComposeStep(nat, emb)), ('decide', DecideStep(nat, emb))):
         inputs = example(nat, torch.Generator().manual_seed(3))
         names = names_of(step)
