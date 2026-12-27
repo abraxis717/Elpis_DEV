@@ -30,7 +30,7 @@ def make_tower(torch, seed=40001, r17=None, native=True):
 def every_option():
     from elpis_unified.native.r17 import R17Config
     return R17Config(composer_z='z', segment='full', stop='factored', recall_valid=True, anchor='blend',
-                     expert='pair', reader='both', mix='conditional', typed_keys=True)
+                     expert='pair', reader='both', mix='conditional', typed_keys=True, count_view='window')
 
 
 def ownership(suite, torch):

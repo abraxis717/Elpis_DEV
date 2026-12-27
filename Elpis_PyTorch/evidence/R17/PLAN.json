@@ -1,4 +1,7 @@
 {
+ "amendments": [
+  "PLAN_AMENDMENT_1.md"
+ ],
  "arms": {
   "access_typed": {
    "r17": {
@@ -81,6 +84,12 @@
     "stop": "factored"
    }
   },
+  "factored_nocounter": {
+   "r17": {
+    "count_view": "window",
+    "stop": "factored"
+   }
+  },
   "gate_constant": {
    "r17": {
     "gate": "constant",
@@ -139,6 +148,11 @@
     "layout": "nohistory",
     "mix": "conditional",
     "reader": "both"
+   }
+  },
+  "nocounter": {
+   "r17": {
+    "count_view": "window"
    }
   },
   "normuon": {
@@ -435,7 +449,9 @@
   },
   "stopping": {
    "arms": [
-    "factored"
+    "factored",
+    "nocounter",
+    "factored_nocounter"
    ],
    "controls": [
     "parent"
@@ -443,6 +459,10 @@
    "entries": [
     "tchain_d12",
     "tchain_d16"
+   ],
+   "guard": [
+    "counted_c6",
+    "walk_c4"
    ]
   },
   "z_access": {
@@ -542,6 +562,8 @@
    "seg",
    "zproj_seg",
    "factored",
+   "nocounter",
+   "factored_nocounter",
    "replay",
    "preserve",
    "replay_preserve",

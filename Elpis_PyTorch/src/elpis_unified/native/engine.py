@@ -338,6 +338,9 @@ def act(tower, tables: harp.Tables, batch: dict, opt: Options, losses: Losses | 
                     opt.record.append(('operation', decide.masked_fill(~legal, -1e9),
                                        ok & (decide.masked_fill(~legal, -1e9).argmax(-1) == gold_op), rows))
         choice = decide.masked_fill(~legal, float('-inf')).argmax(-1)
+        if rx is not None and rx.count_view != 'onehot':          # the policy still wants evidence at the cap
+            spent = (reads[rows] >= opt.max_reads) & (decide.argmax(-1) == QUERY)
+            choice = torch.where(spent, UNRESOLVED, choice)
         if event == opt.probe_event:
             probe['logits'] = h0.new_zeros(n, 6).index_copy(0, rows, decide)
             probe['legal'][rows], probe['rows'][rows] = legal, True

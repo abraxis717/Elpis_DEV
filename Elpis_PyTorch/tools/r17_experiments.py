@@ -278,7 +278,7 @@ def removals(r17: dict | None) -> dict:
     if r17:
         active = [a for a, on in (('composer_z', r17.get('composer_z') != 'none'),
                                   ('segment', r17.get('segment') == 'full'), ('suff', r17.get('stop') == 'factored'),
-                                  ('present', r17.get('recall_valid')), ('anchor', r17.get('anchor') != 'none'),
+                                  ('present', r17.get('recall_valid')), ('anchor', r17.get('anchor') != 'none'), ('count', r17.get('count_view') == 'window'),
                                   ('expert', r17.get('expert') != 'none'), ('reader', r17.get('reader') != 'none'))
                   if on]
         for a in active:

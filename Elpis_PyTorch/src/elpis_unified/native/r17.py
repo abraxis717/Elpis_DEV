@@ -39,7 +39,7 @@ CHOICES = {'composer_z': ('none', 'z', 'r', 'zshuf'), 'segment': ('two', 'full')
            'layout': ('full', 'current', 'nohistory', 'grouped'), 'anchor': ('none', 'blend', 'first', 'current'),
            'rms': ('off', 'pre', 'post', 'sandwich'),
            'attention': ('none', 'block', 'noff', 'onequery', 'noattn'),
-           'expert': ('none', 'pair', 'narrow', 'matched')}
+           'expert': ('none', 'pair', 'narrow', 'matched'), 'count_view': ('onehot', 'window', 'hidden')}
 
 
 @dataclasses.dataclass(frozen=True)
@@ -63,6 +63,7 @@ class R17Config:
     kv_heads: int = 1
     expert: str = 'none'
     expert_rank: int = 16
+    count_view: str = 'onehot'          # decision router: the read counter, or only its match with window bytes
 
     def __post_init__(self):
         for name, allowed in CHOICES.items():
@@ -278,8 +279,11 @@ def additions(nat, cfg: R17Config, seed: int) -> None:
         if cfg.stop == 'factored':
             suff = w + w + w + w + 7 + (S + 1) + 1 + 1 + 3 + 1 + 4
             nat.decide['suff'] = nn.Sequential(nn.Linear(suff, w), nn.GELU(), _small(nn.Linear(w, 1, bias=False), 0.1))
+        if cfg.stop == 'factored' or cfg.count_view == 'window':
             nat.decide['count_byte'] = nn.Linear(DIM, b, bias=False)
             nat.decide['count_code'] = nn.Embedding(17, b)
+        if cfg.count_view == 'window':
+            nat.decide['count_in'] = _zero(nn.Linear(4, w, bias=False))
         if cfg.anchor != 'none':
             nat.apra['anchor'] = nn.ParameterList([nn.Parameter(torch.tensor(-2.0))])
         if cfg.expert != 'none':
@@ -429,10 +433,18 @@ def decide(nat, cfg, emb, window, r, h0, attr, z, status, has, reads_hot, slots_
     times a ranking of the other legal operations)."""
     h = nat.h['decide'](h0)
     zp = nat.decide['z'](z)
-    x = torch.cat((r, h, attr, zp, status, has[:, None], reads_hot, slots_hot, seen[:, None], revised_hot,
-                   recalled[:, None], *nat._counted('decide', emb, window, reads_hot)), -1)
+    shown = reads_hot if cfg.count_view == 'onehot' else reads_hot * 0       # the resource counter, if visible
+    x = torch.cat((r, h, attr, zp, status, has[:, None], shown, slots_hot, seen[:, None], revised_hot,
+                   recalled[:, None], *nat._counted('decide', emb, window, shown)), -1)
     net = nat.decide['net']
-    hidden = net[1](net[0](x))
+    counted = None
+    if 'count_byte' in nat.decide:                                # does a window byte name the number of reads made?
+        code = reads_hot @ nat.decide['count_code'].weight
+        counted = (nat.decide['count_byte'](emb[window]) * (window > 0)[..., None] * code[:, None]).sum(-1)
+    pre = net[0](x)
+    if cfg.count_view == 'window':
+        pre = pre + nat.decide['count_in'](counted)
+    hidden = net[1](pre)
     if rows is not None and 'decide' in cfg.consumers:
         summary = hidden
         if cfg.condition == 'state':
@@ -443,8 +455,6 @@ def decide(nat, cfg, emb, window, r, h0, attr, z, status, has, reads_hot, slots_
     if cfg.stop != 'factored':
         return hidden
     change = nat.decide['z'](z) - nat.decide['z'](z_before)
-    code = reads_hot @ nat.decide['count_code'].weight
-    counted = (nat.decide['count_byte'](emb[window]) * (window > 0)[..., None] * code[:, None]).sum(-1)
     s = nat.decide['suff'](torch.cat((h, attr, zp, change, status, slots_hot, has[:, None], seen[:, None],
                                       revised_hot, recalled[:, None], counted), -1))[:, 0]
     finish = 4
@@ -470,7 +480,7 @@ def point(nat, cfg, emb, window, r, h0, attr, status, slots_hot, reads_hot, z, c
     return torch.cat((pointer.masked_fill(~mask, -1e9), hidden[:, -1:]), -1)
 
 
-ADAPTERS = {'composer_z': ('composer_z', 'none'), 'segment': ('segment', 'two'), 'reader': ('reader', 'none'),
+ADAPTERS = {'count': ('count_view', 'hidden'), 'composer_z': ('composer_z', 'none'), 'segment': ('segment', 'two'), 'reader': ('reader', 'none'),
             'suff': ('stop', 'joint'), 'present': ('recall_valid', False), 'anchor': ('anchor', 'none'),
             'expert': ('expert', 'none')}
 
