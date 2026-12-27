@@ -67,3 +67,16 @@ failures and limits are in `evidence/R16/FINDINGS.md`; open items in `evidence/R
 ## Reproduce
 
 `evidence/R16/REPRODUCTION_COMMANDS.md`.
+
+## R17 options (experimental, all off by default)
+
+`interfaces.attach(tower, config, r17=R17Config(...))` adds opt-in adapters in their own seeded stream; with every
+option off the tower is bit-identical to R16. They cover the composer's access to the hypothesis (`composer_z`) and to
+the whole operand segment (`segment`), factored stopping (`stop`), an explicit recall-valid input, a value anchor,
+a specialist pair, and a bounded event reader of at most eight width-64 rows read by the composer and decide
+(`reader`, `mix`, gates, layouts, RMS placement). Results and disposition: `evidence/R17/`.
+
+`packed.PackedNativeSwarm` is a contiguous executor of the same contract as `session.NativeSwarm` (bit-exact in its
+default exact mode). Either runtime accepts an optional temporal publication (`condition`), applied once, forwards in
+sequence, through the tower's protected geometric conditioning on the native orientation cells; the direct path is
+not conditioned and nothing waits for a publication.
