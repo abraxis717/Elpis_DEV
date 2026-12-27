@@ -1,0 +1,52 @@
+name: CPU probe (temporary)
+# Throwaway diagnostic on a branch that is never merged: how far apart are q17's vectorized and row-by-row reader
+# mixtures on the hosted runners, under each CPU kernel setting?
+on:
+  push:
+    branches: [pytorch/ci-probe-cpu]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    defaults:
+      run:
+        working-directory: Elpis_PyTorch
+    env:
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            Elpis_PyTorch/environment/requirements-ci.txt
+            Elpis_PyTorch/environment/setup_ci.sh
+      - run: environment/setup_ci.sh "$RUNNER_TEMP/venv"
+      - name: Probe
+        run: |
+          echo "CPU $(lscpu | sed -n 's/^Model name: *//p') avx512=$(grep -c -m1 avx512f /proc/cpuinfo)"
+          for s in "PROBE=none" \
+                   "PROBE=aten-default ATEN_CPU_CAPABILITY=default" \
+                   "PROBE=aten-avx2 ATEN_CPU_CAPABILITY=avx2" \
+                   "PROBE=cbwr-compat MKL_CBWR=COMPATIBLE" \
+                   "PROBE=cbwr-avx2 MKL_CBWR=AVX2" \
+                   "PROBE=cbwr-avx2-strict MKL_CBWR=AVX2,STRICT" \
+                   "PROBE=mkl-avx2 MKL_ENABLE_INSTRUCTIONS=AVX2" \
+                   "PROBE=mkl-sse42 MKL_ENABLE_INSTRUCTIONS=SSE4_2" \
+                   "PROBE=onednn-avx2 ONEDNN_MAX_CPU_ISA=AVX2" \
+                   "PROBE=aten-default+cbwr-compat ATEN_CPU_CAPABILITY=default MKL_CBWR=COMPATIBLE" \
+                   "PROBE=aten-avx2+cbwr-avx2 ATEN_CPU_CAPABILITY=avx2 MKL_CBWR=AVX2"; do
+            env $s "$RUNNER_TEMP/venv/bin/python" -B probe_mix.py
+          done
