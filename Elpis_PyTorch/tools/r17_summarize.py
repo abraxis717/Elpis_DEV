@@ -204,6 +204,42 @@ def full_markdown(out: dict) -> str:
     return '\n'.join(lines)
 
 
+INTERVENTION_COLUMNS = ('works', 'lives', 'owned', 'owner', 'register_chase', 'tchain_d12', 'tchain_d16', 'equal', 'join',
+                        'accum_d3', 'movedq', 'redirect', 'tchain_d4', 'sum', 'larger')
+
+
+def intervention_runs(cache: Path, plan: dict, seeds=(40001, 7, 123)) -> dict:
+    """Each intervention's score next to the unchanged one (``full``), per arm, seed and entry."""
+    arms = [a for a in dict.fromkeys(['parent', *plan['arms']])
+            if all((cache / f'{a}-{s}-interventions.json').exists() for s in seeds)]
+    out: dict = {'seeds': list(seeds), 'arms': {}}
+    for arm in arms:
+        rows = out['arms'].setdefault(arm, {})
+        for seed in seeds:
+            full = json.loads((cache / f'{arm}-{seed}-{SPLITS["test"]}.json').read_text())['entries']
+            rows.setdefault('full', {})[str(seed)] = {e: full[e][key_of(e)] for e in INTERVENTION_COLUMNS if e in full}
+            data = json.loads((cache / f'{arm}-{seed}-interventions.json').read_text())['interventions']
+            for name, entries in data.items():
+                rows.setdefault(name, {})[str(seed)] = {e: v[key_of(e)] for e, v in entries.items()}
+    return out
+
+
+def intervention_markdown(out: dict) -> str:
+    """Seed mean (and the range over seeds) of every intervention, per arm."""
+    lines = []
+    for arm, rows in out['arms'].items():
+        names = [e for e in INTERVENTION_COLUMNS if any(e in cell for row in rows.values() for cell in row.values())]
+        lines += [f'## {arm}', '', '| intervention | ' + ' | '.join(names) + ' |', '|---' * (len(names) + 1) + '|']
+        for name in ['full', *sorted(k for k in rows if k != 'full')]:
+            cells = []
+            for e in names:
+                values = [cell[e] for cell in rows[name].values() if e in cell]
+                cells.append(f'{np.mean(values):.2f} ({min(values):.2f}-{max(values):.2f})' if values else '-')
+            lines.append(f'| {name} | ' + ' | '.join(cells) + ' |')
+        lines.append('')
+    return '\n'.join(lines)
+
+
 def markdown(out: dict) -> str:
     cols = ('works', 'lives', 'owned', 'owner', 'register_chase', 'multi_d3', 'tchain_d8', 'tchain_d12', 'tchain_d16',
             'counted_c6', 'walk_c4', 'movedq', 'equal', 'live', 'r13_local')
@@ -225,10 +261,15 @@ def main(argv=None) -> int:
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--markdown', type=Path)
     parser.add_argument('--full', action='store_true')
+    parser.add_argument('--interventions', action='store_true')
     args = parser.parse_args(argv)
     plan = json.loads((ROOT / 'evidence' / 'R17' / 'PLAN.json').read_text())
-    out = full_runs(args.cache, plan) if args.full else summarize(Screens(args.cache), plan)
-    table = full_markdown(out) if args.full else markdown(out)
+    if args.interventions:
+        out, table = (lambda o: (o, intervention_markdown(o)))(intervention_runs(args.cache, plan))
+    elif args.full:
+        out, table = (lambda o: (o, full_markdown(o)))(full_runs(args.cache, plan))
+    else:
+        out, table = (lambda o: (o, markdown(o)))(summarize(Screens(args.cache), plan))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=1, sort_keys=True) + '\n')
     if args.markdown:

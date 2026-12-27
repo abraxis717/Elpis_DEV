@@ -1,0 +1,842 @@
+{
+ "arm": "factored_nocounter",
+ "seed": 40001,
+ "r13_checkpoint": "compact_cost_0.05-40001.pt",
+ "r13_sha256": "0f498c1e64abf2495c6ea565dabfafee38774f753071d023d6eddd6002157321",
+ "checkpoint": "factored_nocounter-40001.pt",
+ "step": 23200,
+ "r17": {
+  "composer_z": "none",
+  "segment": "two",
+  "stop": "factored",
+  "recall_valid": false,
+  "reader": "none",
+  "mix": "static",
+  "condition": "objective",
+  "typed_keys": false,
+  "access": "all",
+  "gate": "scalar",
+  "layout": "full",
+  "anchor": "none",
+  "rms": "off",
+  "key_norm": true,
+  "rank": 8,
+  "attention": "none",
+  "kv_heads": 1,
+  "expert": "none",
+  "expert_rank": 16,
+  "count_view": "window"
+ },
+ "regime": null,
+ "onnx": {
+  "compose": {
+   "file_bytes": 348924,
+   "inputs_used": [
+    "attr",
+    "content",
+    "h0",
+    "mask",
+    "r",
+    "reads_hot",
+    "slots_hot",
+    "status"
+   ],
+   "max_abs_error": 2.288818359375e-05,
+   "argmax_agreement": 1.0,
+   "batch": 16
+  },
+  "decide": {
+   "file_bytes": 367986,
+   "inputs_used": [
+    "attr",
+    "h0",
+    "has",
+    "legal",
+    "r",
+    "reads_hot",
+    "recalled",
+    "revised_hot",
+    "seen",
+    "slots_hot",
+    "status",
+    "window",
+    "z",
+    "z_before"
+   ],
+   "max_abs_error": Infinity,
+   "argmax_agreement": 1.0,
+   "batch": 16
+  },
+  "host_event_loop": {
+   "status": "NOT RUN",
+   "reason": "the host loop wrapper covers the parent routers; adapter arms are checked at step level above"
+  }
+ },
+ "quantization_drift": {
+  "bf16": {
+   "tchain_d16": {
+    "same_bytes": 1.0,
+    "final_hypothesis_cosine": 1.0,
+    "operation_agreement_by_read": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0,
+     "3": 1.0,
+     "4": 1.0,
+     "5": 1.0,
+     "6": 1.0,
+     "7": 1.0,
+     "8": 1.0,
+     "9": 1.0,
+     "10": 1.0,
+     "11": 1.0,
+     "12": 1.0,
+     "13": 1.0,
+     "14": 1.0,
+     "15": 1.0,
+     "16": 1.0
+    }
+   },
+   "movedq": {
+    "same_bytes": 1.0,
+    "final_hypothesis_cosine": 1.0,
+    "operation_agreement_by_read": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0,
+     "3": 1.0,
+     "4": 1.0,
+     "5": 1.0
+    }
+   },
+   "equal": {
+    "same_bytes": 1.0,
+    "final_hypothesis_cosine": 1.0,
+    "operation_agreement_by_read": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0
+    }
+   }
+  },
+  "int8": {
+   "tchain_d16": {
+    "same_bytes": 1.0,
+    "final_hypothesis_cosine": 0.9999997615814209,
+    "operation_agreement_by_read": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0,
+     "3": 1.0,
+     "4": 1.0,
+     "5": 0.9841
+    }
+   },
+   "movedq": {
+    "same_bytes": 1.0,
+    "final_hypothesis_cosine": 0.9999995827674866,
+    "operation_agreement_by_read": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0,
+     "3": 1.0,
+     "4": 1.0,
+     "5": 1.0
+    }
+   },
+   "equal": {
+    "same_bytes": 1.0,
+    "final_hypothesis_cosine": 1.0,
+    "operation_agreement_by_read": {
+     "0": 1.0,
+     "1": 1.0,
+     "2": 1.0
+    }
+   }
+  }
+ },
+ "gguf": {
+  "metadata": {
+   "general.architecture": "elpis-native",
+   "elpis.native.config": {
+    "width": 64,
+    "byte": 16,
+    "slots": 4,
+    "compute": 192,
+    "counter": false,
+    "depth": 0,
+    "compute_depth": 0,
+    "shared_projections": false,
+    "apra": "successor",
+    "addressing": "slots",
+    "max_reads": 16,
+    "max_events": 48,
+    "version": 1
+   },
+   "elpis.native.r17": {
+    "composer_z": "none",
+    "segment": "two",
+    "stop": "factored",
+    "recall_valid": false,
+    "reader": "none",
+    "mix": "static",
+    "condition": "objective",
+    "typed_keys": false,
+    "access": "all",
+    "gate": "scalar",
+    "layout": "full",
+    "anchor": "none",
+    "rms": "off",
+    "key_norm": true,
+    "rank": 8,
+    "attention": "none",
+    "kv_heads": 1,
+    "expert": "none",
+    "expert_rank": 16,
+    "count_view": "window"
+   }
+  },
+  "layout": "linear weights are [out, in] row-major as in PyTorch; embeddings [vocab, dim]",
+  "tensors": [
+   {
+    "name": "elpis.native.byte.orient.weight",
+    "shape": [
+     16,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.byte.memory.weight",
+    "shape": [
+     16,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.byte.composer.weight",
+    "shape": [
+     16,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.byte.observe.weight",
+    "shape": [
+     16,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.byte.output.weight",
+    "shape": [
+     16,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.byte.compute.weight",
+    "shape": [
+     16,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.h.orient.weight",
+    "shape": [
+     64,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.h.orient.bias",
+    "shape": [
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.h.memory.weight",
+    "shape": [
+     64,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.h.memory.bias",
+    "shape": [
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.h.composer.weight",
+    "shape": [
+     64,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.h.composer.bias",
+    "shape": [
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.h.decide.weight",
+    "shape": [
+     64,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.h.decide.bias",
+    "shape": [
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.h.revision.weight",
+    "shape": [
+     64,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.h.revision.bias",
+    "shape": [
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.h.output.weight",
+    "shape": [
+     64,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.h.output.bias",
+    "shape": [
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.orient.0.weight",
+    "shape": [
+     64,
+     145
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.orient.0.bias",
+    "shape": [
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.orient.2.weight",
+    "shape": [
+     65,
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.orient.2.bias",
+    "shape": [
+     65
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.memory.0.weight",
+    "shape": [
+     64,
+     112
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.memory.0.bias",
+    "shape": [
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.memory.2.weight",
+    "shape": [
+     16,
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.memory.2.bias",
+    "shape": [
+     16
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.composer.state.0.weight",
+    "shape": [
+     64,
+     221
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.composer.state.0.bias",
+    "shape": [
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.composer.state.2.weight",
+    "shape": [
+     128,
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.composer.state.2.bias",
+    "shape": [
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.composer.literal.weight",
+    "shape": [
+     256,
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.composer.literal.bias",
+    "shape": [
+     256
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.composer.kind.weight",
+    "shape": [
+     24,
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.composer.content.weight",
+    "shape": [
+     64,
+     32
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.composer.content.bias",
+    "shape": [
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.observe.trunk.0.weight",
+    "shape": [
+     128,
+     195
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.observe.trunk.0.bias",
+    "shape": [
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.observe.trunk.2.weight",
+    "shape": [
+     128,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.observe.trunk.2.bias",
+    "shape": [
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.observe.status.weight",
+    "shape": [
+     7,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.observe.status.bias",
+    "shape": [
+     7
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.observe.attr.weight",
+    "shape": [
+     64,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.observe.attr.bias",
+    "shape": [
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.observe.evidence.weight",
+    "shape": [
+     128,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.observe.evidence.bias",
+    "shape": [
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.apra.z.weight",
+    "shape": [
+     64,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.apra.fuse.weight",
+    "shape": [
+     128,
+     192
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.apra.fuse.bias",
+    "shape": [
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.apra.gate.weight",
+    "shape": [
+     2,
+     192
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.apra.gate.bias",
+    "shape": [
+     2
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.decide.z.weight",
+    "shape": [
+     64,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.decide.net.0.weight",
+    "shape": [
+     64,
+     291
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.decide.net.0.bias",
+    "shape": [
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.decide.net.2.weight",
+    "shape": [
+     6,
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.decide.net.2.bias",
+    "shape": [
+     6
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.decide.suff.0.weight",
+    "shape": [
+     64,
+     278
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.decide.suff.0.bias",
+    "shape": [
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.decide.suff.2.weight",
+    "shape": [
+     1,
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.decide.count_byte.weight",
+    "shape": [
+     16,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.decide.count_code.weight",
+    "shape": [
+     17,
+     16
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.decide.count_in.weight",
+    "shape": [
+     64,
+     4
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.revision.z.weight",
+    "shape": [
+     64,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.revision.d.weight",
+    "shape": [
+     64,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.revision.net.0.weight",
+    "shape": [
+     64,
+     327
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.revision.net.0.bias",
+    "shape": [
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.revision.net.2.weight",
+    "shape": [
+     128,
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.revision.net.2.bias",
+    "shape": [
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.output.z.weight",
+    "shape": [
+     64,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.output.state.0.weight",
+    "shape": [
+     64,
+     285
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.output.state.0.bias",
+    "shape": [
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.output.state.2.weight",
+    "shape": [
+     65,
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.output.state.2.bias",
+    "shape": [
+     65
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.output.kind.weight",
+    "shape": [
+     24,
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.output.content.weight",
+    "shape": [
+     64,
+     32
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.output.content.bias",
+    "shape": [
+     64
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.compute.z.weight",
+    "shape": [
+     64,
+     128
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.compute.net.0.weight",
+    "shape": [
+     192,
+     368
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.compute.net.0.bias",
+    "shape": [
+     192
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.compute.net.2.weight",
+    "shape": [
+     192,
+     192
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.compute.net.2.bias",
+    "shape": [
+     192
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.compute.net.4.weight",
+    "shape": [
+     128,
+     192
+    ],
+    "type": "F32"
+   },
+   {
+    "name": "elpis.native.compute.net.4.bias",
+    "shape": [
+     128
+    ],
+    "type": "F32"
+   }
+  ],
+  "tensor_count": 82,
+  "frozen_tower": "the frozen faculties and the R13 substrate are needed too and are not listed here",
+  "custom_execution_required": [
+   "ERSA delta recurrence and explicit bank (identity slots, LRU directory)",
+   "HARP page-key encoding, cue admission, ranking and exact-byte tie break",
+   "APRA refine_state (frozen) with the adapter fusion and residual gates",
+   "operand slots, revision of h0 and request recomputation",
+   "event loop with legality masks and hard bounds",
+   "event rows and the reader, if an R17 reader arm is exported"
+  ],
+  "static_query_fold": "a static reader query folds into q0*gain against gain-free RMS keys; a dynamic query needs the gain folded into q0 and into Bq (q0*g, diag(g) Bq), and typed key offsets need the unfolded query for their dot product",
+  "executable": "no: a file format alone confers no execution support"
+ },
+ "static_query_fold": {
+  "status": "NOT APPLICABLE"
+ }
+}

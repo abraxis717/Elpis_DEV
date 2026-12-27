@@ -1,0 +1,4 @@
+{
+ "reason": "no CUDA device in this environment; RTX PRO 4000 Blackwell qualification needs that hardware. The packed executor keeps every per-drone array contiguous and is the unit to place on the device; the native engine still creates working tensors on the default device and must be run under torch.set_default_device with a device generator.",
+ "status": "BLOCKED"
+}
