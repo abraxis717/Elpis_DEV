@@ -117,8 +117,9 @@ def corrective_plan(scale: float = 1.0, fixes: tuple = FIXES) -> tuple:
     return tuple(stages)
 
 
-def episode(family: str, seed: int, rows: int, depth: int, step: int):
-    """One training episode of ``family`` with chains up to ``depth``."""
+def episode(family: str, seed: int, rows: int, depth: int, step: int, names: tuple | None = None):
+    """One training episode of ``family`` with chains up to ``depth``; ``names`` replaces the identity bytes of the
+    families that take them (the others keep their own)."""
     upto = tuple(range(1, depth + 1))
     options: dict = {}
     if family == 'tchain':
@@ -133,6 +134,8 @@ def episode(family: str, seed: int, rows: int, depth: int, step: int):
         options = {'depths': tuple(range(3, max(4, min(depth, 6) + 1)))}
     elif family in ('assoc', 'overwrite', 'erase'):
         options = {'load': 1 + step % 4}
+    if names is not None and family in tasks.NEW:
+        options['names'] = names
     return tasks.make(family, tasks.episode_seed(seed, 'train', step), rows, **options)
 
 
@@ -197,7 +200,7 @@ class Trainer:
             family, teacher = self._isolated(index, stage, losses), 1.0
         else:
             family = self.family_at(stage)
-            ep = episode(family, self.seed, self.rows, stage.depth, self.step_count)
+            ep = self.draw(family, self.rows, stage.depth, self.step_count)
             teacher = stage.teacher[0] + (stage.teacher[1] - stage.teacher[0]) * inside / max(1, stage.steps - 1)
             opt = engine.Options(teacher=teacher, supervise=True, seed=self.seed * 1_000_003 + self.step_count)
             if stage.credit == 'counterfactual':
@@ -229,6 +232,10 @@ class Trainer:
         self.step_count += 1
         return metrics
 
+    def draw(self, family: str, rows: int, depth: int, step: int):
+        """The training episode at index ``step``; regimes that change the data override this one method."""
+        return episode(family, self.seed, rows, depth, step)
+
     def _harvest(self, index: int, stage) -> tuple:
         """The owner's inputs and targets under supplied operands (compute, output) or from the frozen
         orientation (memory). Nothing upstream of the trained owner changes within the stage, so a resume rebuilds
@@ -236,7 +243,7 @@ class Trainer:
         collected: list = []
         for i in range(stage.pool):
             family = stage.mix[i % len(stage.mix)]
-            ep = episode(family, self.seed, 16, stage.depth, POOL_BASE + 1000 * index + i)
+            ep = self.draw(family, 16, stage.depth, POOL_BASE + 1000 * index + i)
             with torch.no_grad():
                 owner = stage.owners[0]
                 if owner in ('compute', 'output'):

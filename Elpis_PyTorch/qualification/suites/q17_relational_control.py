@@ -389,6 +389,24 @@ def regime_resume(suite, torch):
                 'the optimizer arm updates only native weights', muon_parameters=opt.muon_parameters)
 
 
+def random_identities(suite, torch):
+    import r17_experiments as experiments
+    import r17_training as regimes
+    from elpis_unified.native import tasks, train
+    held_out = set(tasks.UNSEEN) | set(experiments.FRESH)
+    markers = {v for n, v in vars(tasks).items() if n.isupper() and isinstance(v, int)} | set(tasks.COUNTS)
+    drawn = [regimes.identities(1, step) for step in range(64)]
+    suite.check(not set(regimes.IDENTITY_POOL) & (held_out | markers),
+                'the identity pool holds no held-out byte and no marker byte', pool=len(regimes.IDENTITY_POOL))
+    suite.check(all(len(set(names)) == len(tasks.NAMES) for names in drawn) and len(set(drawn)) == len(drawn)
+                and drawn[3] == regimes.identities(1, 3), 'each step draws its own distinct identities, repeatably')
+    same = lambda a, b: torch.equal(a.x, b.x) and torch.equal(a.y, b.y) and torch.equal(a.pages, b.pages)    # noqa: E731
+    suite.check(same(train.episode('tchain', 1, 4, 3, 5), train.episode('tchain', 1, 4, 3, 5, names=None))
+                and not same(train.episode('tchain', 1, 4, 3, 5), train.episode('tchain', 1, 4, 3, 5, names=drawn[0]))
+                and same(train.episode('relation', 1, 4, 3, 5), train.episode('relation', 1, 4, 3, 5, names=drawn[0])),
+                'identities change only the families that take them and nothing by default')
+
+
 def main() -> int:
     add_repo_paths()
     import torch
@@ -402,6 +420,7 @@ def main() -> int:
     packed_executor(suite, torch)
     temporal_conditioning(suite, torch)
     regime_resume(suite, torch)
+    random_identities(suite, torch)
     return suite.finish()
 
 

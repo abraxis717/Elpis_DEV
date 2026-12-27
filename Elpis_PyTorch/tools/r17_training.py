@@ -8,6 +8,8 @@ preserve   after each stage, the decisions the model then makes correctly on the
 optimizer  'normuon': orthogonalized Nesterov momentum with a per-neuron second moment for every linear weight
            matrix, AdamW for the rest, same learning rate and schedule. 'normuon_cwd' adds the upstream grouping's
            cautious weight decay (0.1) on the matrices
+names      'random': each training episode of a family that takes identity bytes draws them from a 52-byte pool that
+           excludes both held-out identity sets and every marker byte (exploratory, PLAN_AMENDMENT_4)
 
 NorMuon follows Superintelligence-1 train.py (Apache-2.0, commit 078be52) and the NorMuon description; it is
 reimplemented here, and the polar factor is computed exactly by SVD instead of the PS2-55 polynomial circuit.
@@ -20,12 +22,21 @@ import math
 import torch
 from torch.nn import functional as F
 
-from elpis_unified.native import engine, train
+from elpis_unified.native import engine, tasks, train
 
 DECISIONS = ('operation', 'operand', 'status', 'output')
 FEATURES = ('attr', 'request')
 PRESERVE_BASE = 460_000                      # preservation episodes use training indices no update reaches
 PRESERVE_EVERY = 4
+# the familiar A..X and bytes no task uses as a marker; neither tasks.UNSEEN (R16) nor the sealed identities
+IDENTITY_POOL = tuple(tasks.NAMES) + tuple(range(0x7B, 0x90)) + tuple(range(0xCA, 0xD1))
+
+
+def identities(seed: int, step: int) -> tuple:
+    """As many identity bytes as the familiar alphabet has, drawn from the pool for one episode."""
+    gen = torch.Generator().manual_seed(tasks.episode_seed(seed, 'train', step) * 31 + 7)
+    order = torch.randperm(len(IDENTITY_POOL), generator=gen)[:len(tasks.NAMES)]
+    return tuple(IDENTITY_POOL[i] for i in order.tolist())
 
 
 def reader_owned(stages: tuple) -> tuple:
@@ -120,6 +131,11 @@ class Trainer(train.Trainer):
             self.optimizer = MuonAdamW(self.named, lr, regime['optimizer'] == 'normuon_cwd')
             self.muon_parameters = self.optimizer.matrix_parameters
 
+    def draw(self, family: str, rows: int, depth: int, step: int):
+        if self.regime.get('names') != 'random':
+            return super().draw(family, rows, depth, step)
+        return train.episode(family, self.seed, rows, depth, step, names=identities(self.seed, step))
+
     def step(self) -> dict:
         index, stage, inside = self.stage_at(self.step_count)
         for name, p in self.named:
@@ -132,7 +148,7 @@ class Trainer(train.Trainer):
             family, teacher = self._isolated(index, stage, losses), 1.0
         else:
             family = self.family_at(stage)
-            ep = train.episode(family, self.seed, self.rows, stage.depth, self.step_count)
+            ep = self.draw(family, self.rows, stage.depth, self.step_count)
             teacher = stage.teacher[0] + (stage.teacher[1] - stage.teacher[0]) * inside / max(1, stage.steps - 1)
             opt = engine.Options(teacher=teacher, supervise=True, seed=self.seed * 1_000_003 + self.step_count)
             engine.run_episode(self.tower, ep, opt, losses)
@@ -166,7 +182,7 @@ class Trainer(train.Trainer):
         return metrics
 
     def _record(self, family: str, index: int, depth: int) -> tuple:
-        ep = train.episode(family, self.seed, self.pool_rows, depth, index)
+        ep = self.draw(family, self.pool_rows, depth, index)
         record: list = []
         opt = engine.Options(teacher=1.0, supervise=True, seed=self.seed * 1_000_003 + index, record=record)
         engine.run_episode(self.tower, ep, opt, engine.Losses())
