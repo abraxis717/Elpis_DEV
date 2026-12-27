@@ -53,8 +53,9 @@ CASES = {
     'missing expected check': (lambda t: replace(t / 'qualification/suites/q2_ownership.py',
                                                  "'same seed, same weights')", "'same seed, same weights') if 0 else None"),
                                ['--profile', 'fast', '--suites', 'q2_ownership'], 'missing checks'),
-    'checkout left dirty': (lambda t: append(t / 'qualification/ci_smoke.py',
-                                             "\nPath(__file__).with_name('leftover.txt').write_text('x')\n"),
+    'checkout left dirty': (lambda t: replace(t / 'qualification/ci_smoke.py', "    suite = Suite('ci_smoke', 'ci')",
+                                              "    suite = Suite('ci_smoke', 'ci')\n"
+                                              "    Path(__file__).with_name('leftover.txt').write_text('x')"),
                             ['--profile', 'fast', '--suites', 'ci_smoke'], 'changed the checkout'),
     'intact checkout passes': (lambda t: None, ['--profile', 'fast', '--suites', 'ci_smoke,q2_ownership'], 'PASS'),
 }
