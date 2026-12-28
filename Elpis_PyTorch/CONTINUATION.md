@@ -274,8 +274,9 @@ Start with `R21_FINDINGS.md`, then `SCALABLE_ARCHITECTURE.md`, `TRAINING_GUIDE.m
 Requalify with `qualification/run_ci.py` (`q21_scale`); reproduce with `evidence/R21/REPRODUCTION_COMMANDS.md`. The
 substrate is opt-in (`scale.factory.build_elpis`); R19, R20 and the R13 configuration are unchanged. Next:
 
-1. **CUDA.** No GPU has run any of it. Start with `./train_elpis_200m.sh --max-steps 20 --steps-scale 0.001` on
-   Ouroboros and compare the memory planner with `nvidia-smi`.
+1. **CUDA.** No GPU has run any of it. Start on Ouroboros with `./train_elpis_200m.sh --dataset DIR --output-dir DIR
+   --max-steps 20 --steps-scale 0.001` (stage 0 first trains the frozen reference, about 20 CPU minutes) and compare the
+   memory planner with `nvidia-smi`.
 2. **Train a real 200M** on a corpus and check routing utilization, byte quality and latency before larger presets.
 3. **Register chains and third letters** are diagnosed but uncorrected (four screens rejected). Confirmation set C
    (4099 / 5003 / 6007) is untouched and reserved for the next recipe.

@@ -53,8 +53,7 @@ gradients and uses its stage's learning rate (q21 checks both). These counts are
 no large model has been trained.
 
 The structured stages draw on R20's own family lists, so every family R20 trained is covered (q21 checks it and that
-each trains); the held-out register chains stay out. These are starting values: the curriculum has not been run at full
-length.
+each trains); the held-out register chains stay out. The curriculum has not been run at full length.
 
 ## How each part gets credit
 

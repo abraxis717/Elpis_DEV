@@ -17,6 +17,9 @@ python -B qualification/run_ci.py --profile regression --evidence /tmp/r21-regre
 python -B tools/r21_presets.py --out evidence/R21/PRESETS.json
 python -B tools/r21_perf.py --out evidence/R21/PERFORMANCE.json --bytes 60 --models dev,5M,elpis-200m,elpis-500m
 python -B tools/r21_packing.py --out evidence/R21/PACKING.json
+PYTHONPATH=tools python -B tools/r21_traces.py --out evidence/R21/EXPERT_TRACES.json
+python -B tools/r21_coverage.py --out evidence/R21/COVERAGE.json
+for s in 200m 500m 1b 4b; do ./train_elpis_$s.sh --plan-only --hardware ouroboros --dataset DOCS --output-dir OUT/$s; ./train_elpis_$s.sh --dry-run --hardware ouroboros --dataset DOCS --output-dir OUT/$s; done   # SCRIPTS.json; 4b --dry-run exits 2
 python -B tools/r21_apra_audit.py --out evidence/R21/APRA_AUDIT.json
 ```
 

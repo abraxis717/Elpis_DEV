@@ -23,6 +23,18 @@
 All presets are within the sparse-first active targets (13.8 / 25.9 / 47.5 / 114 M per event against 20 / 35 / 60 /
 150 M).
 
+## Harness faults found in review and fixed before delivery
+
+Each now has a `q21_scale` check, and the training harness had not been used for any reported capability figure.
+
+* A structured step left its gradients on the shared parameters and the next corpus update applied them again (every
+  update of the joint stage); structured steps also ran at the base learning rate instead of their stage's.
+* Resume did not restore the structured trainer's step and generators, and accepted frozen components other than the
+  checkpoint's.
+* The curriculum trained 25 of R20's 48 families: memory, computation and larger-comparison families were missing, so
+  `combine` and the protected capabilities would never have been taught.
+* `--precision fp16` did not train (gradients overflow even at a loss scale of 1); it is no longer offered.
+
 ## Latency and memory (`tools/r21_perf.py`, `evidence/R21/PERFORMANCE.json`)
 
 Untrained weights, scripted operations, one CPU thread; CUDA not run. `dev` is R20's interface in this runtime.
@@ -65,6 +77,7 @@ Trained with R20's unmodified tree after this protocol was written; `evidence/R2
 | irrelevant-edit invariance | 0.99 | 0.97 | 0.99 | 0.98 |
 | third letter of a three-letter answer | 0.05 | 0.00 | 0.00 | |
 | protected cells lost against R19 | 10 (chase depths) | 1 (`equal`) | 0 | 0 |
+| counted depth 8 / 16 before depth-16 training (extrapolation) | 0.00 / 0.03 | 0.00 / 0.00 | 0.00 / 0.00 | |
 
 Passing on every seed: terminal depths 4 / 8 / 16, counted depths 8 and 16 (trained), register retention, delayed
 recall, temporal credit, revision, missing support. **R20's gain over R19 replicates on new seeds; its dev-seed passes
