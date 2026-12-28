@@ -26,7 +26,18 @@ python -B tools/r20_experiments.py train --seed SEED --arm act_compute --cache W
 python -B tools/r20_experiments.py train --seed 40001 --arm act_compute --cache W/confirm --r13 R13 --fresh --scale 2.0 --tag act_computefresh
 ```
 
-Evaluation, for each seed (R19 rows use `--arm r19 --cache R19`):
+Consolidation (Amendment 3), appended to every confirmed checkpoint, then regime C from it; adopted on the development
+split (`CONSOLIDATION_ADOPTION.json`):
+
+```bash
+python -B tools/r20_experiments.py train --seed SEED --arm act_compute --cache W/confirm --r13 R13 --warm R19 --plan rehearsal --init W/confirm/act_compute-SEED.pt --tag act_compute_s8
+python -B tools/r20_experiments.py train --seed SEED --arm act_compute --cache W/confirm --r13 R13 --warm R19 --plan counted --init W/confirm/act_compute_s8-SEED.pt --tag act_compute_s8c16
+python -B tools/r20_experiments.py train --seed 40001 --arm conditioned_reads --cache W/confirm --r13 R13 --warm R19 --plan rehearsal --init W/confirm/conditioned_reads-40001.pt --tag conditioned_reads_s8
+python -B tools/r20_experiments.py train --seed 40001 --arm act_compute --cache W/confirm --r13 R13 --warm R19 --plan rehearsal --init W/confirm/act_computefresh-40001.pt --tag act_compute_s8fresh
+```
+
+Evaluation, for each seed (R19 rows use `--arm r19 --cache R19`). The reported test results use the consolidated
+checkpoints: the same commands with `--arm act_compute_s8` (`act_compute_s8c16` for counted depth):
 
 ```bash
 python -B tools/r20_assays.py --arm act_compute --seed SEED --cache W/confirm --r13 R13 --suite full --out W/records/act_compute-SEED-test-full.json
@@ -47,10 +58,10 @@ Analyses, runtime (alone on an idle machine) and assembly (the R18 confirmation 
 python -B tools/r20_audit.py collisions --r13 R13 --out W/audit/collisions.json
 python -B tools/r20_audit.py representability --seed SEED --cache R19 --r13 R13 --out W/audit/representability-SEED.json
 python -B tools/r20_state.py --arm r19 --seed 40001 --cache R19 --r13 R13 --out W/state/r19-40001.json
-python -B tools/r20_state.py --arm act_compute --seed 40001 --cache W/confirm --r13 R13 --out W/state/act_compute-40001.json
-python -B tools/r20_params.py --arm act_compute --seed 40001 --cache W/confirm --r13 R13 --out W/params/act_compute-40001.json
-python -B tools/r20_runtime.py --seed 40001 --cache W/confirm --r19 R19 --r13 R13 --out W/runtime.json
-python -B tools/r20_evidence.py --work W --r18 R18 --out evidence/R20
+python -B tools/r20_state.py --arm act_compute_s8 --seed SEED --cache W/confirm --r13 R13 --out W/state/act_compute_s8-SEED.json
+python -B tools/r20_params.py --arm act_compute_s8 --seed 40001 --cache W/confirm --r13 R13 --out W/params/act_compute_s8-40001.json
+python -B tools/r20_runtime.py --seed 40001 --tag act_compute_s8 --cache W/confirm --r19 R19 --r13 R13 --out W/runtime.json
+python -B tools/r20_evidence.py --work W --r18 R18 --tag act_compute_s8 --out evidence/R20
 ```
 
 Qualification:
