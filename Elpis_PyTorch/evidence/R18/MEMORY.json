@@ -1,0 +1,156 @@
+{
+ "configs": {
+  "active:combined": {
+   "config": "active:combined",
+   "packed": {
+    "peak_temporary_tensor_bytes": 10003700,
+    "private_tensor_bytes_per_drone": 39084
+   },
+   "parameters": 1559073,
+   "peak_rss_mb": 595.9,
+   "peak_rss_mb_by_swarm_size": {
+    "1": 547.4,
+    "1024": 795.4,
+    "128": 595.3,
+    "16": 570.9,
+    "2": 567.1,
+    "256": 632.2,
+    "32": 563.0,
+    "4": 566.6,
+    "512": 687.2,
+    "64": 573.7,
+    "8": 568.4
+   },
+   "reference": {
+    "peak_temporary_tensor_bytes": 9406834,
+    "private_tensor_bytes_per_drone": 34064
+   },
+   "si_state_bytes_per_drone": 265,
+   "size": 64,
+   "weight_bytes": 6236292
+  },
+  "inactive:combined": {
+   "config": "inactive:combined",
+   "packed": {
+    "peak_temporary_tensor_bytes": 9985680,
+    "private_tensor_bytes_per_drone": 39084
+   },
+   "parameters": 1559073,
+   "peak_rss_mb": 595.9,
+   "peak_rss_mb_by_swarm_size": {
+    "1": 547.2,
+    "1024": 789.3,
+    "128": 594.8,
+    "16": 570.6,
+    "2": 566.7,
+    "256": 630.7,
+    "32": 562.7,
+    "4": 566.1,
+    "512": 691.2,
+    "64": 573.2,
+    "8": 567.8
+   },
+   "reference": {
+    "peak_temporary_tensor_bytes": 9397824,
+    "private_tensor_bytes_per_drone": 34064
+   },
+   "si_state_bytes_per_drone": 265,
+   "size": 64,
+   "weight_bytes": 6236292
+  },
+  "off": {
+   "config": "off",
+   "packed": {
+    "peak_temporary_tensor_bytes": 9967592,
+    "private_tensor_bytes_per_drone": 38554
+   },
+   "parameters": 1378326,
+   "peak_rss_mb": 595.2,
+   "peak_rss_mb_by_swarm_size": {
+    "1": 546.5,
+    "1024": 791.3,
+    "128": 593.9,
+    "16": 569.9,
+    "2": 565.8,
+    "256": 629.7,
+    "32": 562.0,
+    "4": 565.5,
+    "512": 690.8,
+    "64": 572.9,
+    "8": 567.2
+   },
+   "reference": {
+    "peak_temporary_tensor_bytes": 9397824,
+    "private_tensor_bytes_per_drone": 34064
+   },
+   "size": 64,
+   "weight_bytes": 5513304
+  },
+  "trained:combined": {
+   "config": "trained:combined",
+   "packed": {
+    "peak_temporary_tensor_bytes": 10003700,
+    "private_tensor_bytes_per_drone": 39084
+   },
+   "parameters": 1559073,
+   "peak_rss_mb": 596.5,
+   "peak_rss_mb_by_swarm_size": {
+    "1": 547.2,
+    "1024": 790.9,
+    "128": 595.2,
+    "16": 570.8,
+    "2": 566.9,
+    "256": 632.8,
+    "32": 562.8,
+    "4": 566.4,
+    "512": 694.8,
+    "64": 573.4,
+    "8": 568.1
+   },
+   "reference": {
+    "peak_temporary_tensor_bytes": 9406834,
+    "private_tensor_bytes_per_drone": 34064
+   },
+   "si_state_bytes_per_drone": 265,
+   "size": 64,
+   "weight_bytes": 6236292
+  },
+  "trained:identity": {
+   "config": "trained:identity",
+   "packed": {
+    "peak_temporary_tensor_bytes": 9967592,
+    "private_tensor_bytes_per_drone": 38554
+   },
+   "parameters": 1380680,
+   "peak_rss_mb": 595.8,
+   "peak_rss_mb_by_swarm_size": {
+    "1": 546.6,
+    "1024": 796.7,
+    "128": 595.6,
+    "16": 570.3,
+    "2": 566.1,
+    "256": 630.3,
+    "32": 562.3,
+    "4": 565.6,
+    "512": 689.9,
+    "64": 573.6,
+    "8": 567.2
+   },
+   "reference": {
+    "peak_temporary_tensor_bytes": 9397824,
+    "private_tensor_bytes_per_drone": 34064
+   },
+   "size": 64,
+   "weight_bytes": 5522720
+  }
+ },
+ "environment": {
+  "cores": 4,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cuda_available": false,
+  "device": "cpu",
+  "dtype": "float32",
+  "python": "3.11.18",
+  "torch": "2.8.0+cu128"
+ }
+}

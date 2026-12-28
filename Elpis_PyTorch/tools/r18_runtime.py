@@ -76,7 +76,7 @@ def closed(args) -> dict:
     eps = base.episodes(args.work, size, ticks + warm + 2)
     swarm = make(args.mode, tower, size + 4, opt)
     drones = [swarm.create(ep.pages[0], int(ep.x[0, 0])) for ep in eps]
-    times, engaged, reads, right, asked, transforms, cold = [], 0, 0, 0, 0, 0, None
+    times, engaged, reads, right, asked, cold = [], 0, 0, 0, 0, None
     for tick in range(ticks + warm):
         start = time.perf_counter()
         step = base.drive(swarm, drones, eps, tick)
@@ -89,7 +89,6 @@ def closed(args) -> dict:
             _, logits, report = step[d]
             engaged += report['engaged']
             reads += report['reads']
-            transforms += int(report.get('si_transforms', 0))
             if bool(ep.mask[0, tick]):
                 asked += 1
                 right += int(logits[0].argmax()) == int(ep.y[0, tick])
@@ -100,7 +99,6 @@ def closed(args) -> dict:
             'ticks': ticks, 'bytes_per_s': round(size * ticks / total, 2), 'tick_latency': base.stats(times),
             'cold_first_tick_us': round(cold * 1e6, 1),
             'engaged_per_byte': round(engaged / (size * ticks), 4), 'reads_per_byte': round(reads / (size * ticks), 4),
-            'si_transforms_per_byte': round(transforms / (size * ticks), 4),
             'accuracy_on_asked': round(right / asked, 4) if asked else None,
             'peak_rss_mb': round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1)}
 
@@ -117,7 +115,7 @@ def components(args) -> dict:
     for tick in range(warm):
         base.drive(swarm, drones, eps, tick)
     timers, samples = base.Timers(), collections.defaultdict(list)
-    ersa_rows, inside = collections.Counter(), [False]
+    ersa_rows, si_rows, inside = collections.Counter(), collections.Counter(), [False]
 
     def sampled(owner, attribute, label):
         inner = getattr(owner, attribute)
@@ -131,9 +129,9 @@ def components(args) -> dict:
         setattr(owner, attribute, timed)
         timers.undo.append((owner, attribute, inner, attribute in vars(owner)))
 
-    def ersa(owner, attribute, label, rows_of):
-        """Time and count an ERSA entry point (the direct path and native perception use different ones); a call
-        made from inside another is not counted twice."""
+    def counted(owner, attribute, label, rows_of, counts):
+        """Time an entry point and count the rows it serves (ERSA has one entry point for the direct path and
+        another for native perception); a call made from inside another is not counted twice."""
         inner = getattr(owner, attribute)
 
         def timed(*a, **kw):
@@ -146,14 +144,14 @@ def components(args) -> dict:
             finally:
                 inside[0] = False
                 samples[label].append(time.perf_counter() - start)
-                ersa_rows[label] += rows_of(a)
+                counts[label] += rows_of(a)
         timers.undo.append((owner, attribute, inner, attribute in vars(owner)))
         setattr(owner, attribute, timed)
 
-    ersa(ops, 'orient_step', 'ersa_native', lambda a: int(a[1].shape[0]))
-    ersa(swarm_ops.Kernels, 'step', 'ersa_direct', lambda a: int(a[4].numel()))          # the swarm's direct path
-    ersa(tower, 'encode_bytes', 'ersa_direct', lambda a: int(a[0].numel()))
-    ersa(tower, 'encode_byte', 'ersa_direct', lambda a: int(a[0].numel()))
+    counted(ops, 'orient_step', 'ersa_native', lambda a: int(a[1].shape[0]), ersa_rows)
+    counted(swarm_ops.Kernels, 'step', 'ersa_direct', lambda a: int(a[4].numel()), ersa_rows)   # swarm direct path
+    counted(tower, 'encode_bytes', 'ersa_direct', lambda a: int(a[0].numel()), ersa_rows)
+    counted(tower, 'encode_byte', 'ersa_direct', lambda a: int(a[0].numel()), ersa_rows)
     sampled(ops, 'refine', 'apra_refinement')
     sampled(memory.Bank, 'step', 'memory_bank')
     for attribute in ('query_keys', 'rank'):
@@ -161,7 +159,7 @@ def components(args) -> dict:
     sampled(engine, 'act', 'native_actions')
     sampled(tower, 'act', 'decode')
     if getattr(nat, 'si', None) is not None:
-        sampled(si_core.SIContext, 'control', 'si_transformation')
+        counted(si_core.SIContext, 'control', 'si_transformation', lambda a: int(a[1].shape[0]), si_rows)
         sampled(si_core.SIContext, 'publish', 'si_publication')
         sampled(si_attention.FacultyAttention, 'forward', 'si_faculty_attention')
         sampled(si_attention.DestinationRead, 'forward', 'si_destination_read')
@@ -179,7 +177,8 @@ def components(args) -> dict:
             'per_call': {k: base.stats(v, ci=False) for k, v in sorted(samples.items())},
             'us_per_tick': {k: round(sum(v) / ticks * 1e6, 1) for k, v in sorted(samples.items())},
             'outside_kernels_and_actions_us_per_tick': round((wall - top) / ticks * 1e6, 1),
-            'ersa_executions_per_byte': {k: round(v / (size * ticks), 4) for k, v in sorted(ersa_rows.items())}}
+            'ersa_executions_per_byte': {k: round(v / (size * ticks), 4) for k, v in sorted(ersa_rows.items())},
+            'si_control_rows_per_byte': round(si_rows['si_transformation'] / (size * ticks), 4)}
 
 
 def memory_report(args) -> dict:
@@ -316,6 +315,7 @@ def report(args) -> dict:
     for path in sorted(args.source.glob('*.json')):
         kind, _, rest = path.stem.partition('_')
         out[kind][rest] = json.loads(path.read_text())
+        out[kind][rest].pop('si_transforms_per_byte', None)      # early records: the count was never collected
     return out
 
 
