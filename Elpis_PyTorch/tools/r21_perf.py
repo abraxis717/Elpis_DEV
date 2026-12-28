@@ -22,16 +22,21 @@ from elpis_unified.dispatch import banks as banks19
 from elpis_unified.scale import factory, training
 from elpis_unified.scale.experts import Expert, set_mode
 
-SCRIPTS = {'act': ('act',), 'observe_act': ('observe', 'act'),
-           'multi': ('recall', 'observe', 'observe', 'refine', 'refine', 'act')}
+SCRIPTS = {'act': ('act',), 'observe_act': ('observe', 'act'), 'two_reads': ('observe', 'observe', 'act'),
+           'multi': ('recall', 'observe', 'observe', 'refine', 'refine', 'act'), 'depth_16': ('observe',) * 16 + ('act',)}
 PROMPT = b'Elpis keeps one model: SI chooses the operation and the frozen components compute. '
 
 
+HIT_KEY = None               # a resident key, so scripted reads never miss (three misses would end retrieval early)
+
+
 class Scripted:
-    """A teacher that asks for the script's operation at each event (illegal steps fall back to the model's)."""
+    """A teacher that asks for the script's operation at each event (illegal steps fall back to the model's); reads
+    are made to hit a resident key so that every scripted read executes."""
 
     def __init__(self, env, script: tuple):
         self.env, self.script = env, [env.ops.index(o) for o in script]
+        env._native_key = lambda rows, key, targets: HIT_KEY.expand(len(rows), -1)
 
     def next_op(self, rows, env):
         k = env.events[rows].clamp_max(len(self.script) - 1)
@@ -149,7 +154,58 @@ def profile(model, script: str) -> dict:
             'hooked_total_us_per_byte': round(1e6 * total / (len(per_byte) or 1))}
 
 
+def memory_of(model, script: str) -> dict:
+    """One byte of one stream: peak bytes the executor allocates, the per-row transaction tensors, events and reads."""
+    from torch.profiler import ProfilerActivity, profile
+    held, runs = {}, []
+
+    calls = [0]
+
+    def teacher(env):
+        calls[0] += 1
+        held['env'] = env
+        if calls[0] == len(PROMPT):                       # the last prompt byte, once the pages can be hit
+            run = profile(activities=[ProfilerActivity.CPU], profile_memory=True)
+            run.__enter__()
+            runs.append(run)
+        return Scripted(env, SCRIPTS[script])
+    training.generate(model, PROMPT, 0, budget=len(SCRIPTS[script]), teacher=teacher,
+                      on_byte=lambda: runs and calls[0] == len(PROMPT) and runs[-1].__exit__(None, None, None))
+    env = held['env']
+    workspace = sum(v.numel() * v.element_size() for k, v in vars(env).items()
+                    if torch.is_tensor(v) and k not in ('emb', 'table_copy') and v.dim() and v.shape[0] in (env.n, env.B))
+    total = peak = 0
+    for event in runs[-1].profiler.kineto_results.events():
+        if event.name() == '[memory]':
+            total += event.nbytes()
+            peak = max(peak, total)
+    return {'transaction_tensor_bytes': workspace, 'peak_temporary_bytes': peak,
+            'events_per_byte': int(env.events[0]), 'reads_per_byte': int(env.reads[0])}
+
+
+def throughput(model, script: str = 'observe_act', streams: tuple = (1, 8, 32), length: int = 16) -> dict:
+    """Bytes per second of batched autonomous inference (document streams as rows of one call)."""
+    import tempfile
+    from elpis_unified.scale import corpus
+    out = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        Path(tmp, 'a.txt').write_bytes(PROMPT * 200)
+        data = corpus.Corpus(tmp, validation_fraction=0.0)
+        for b in streams:
+            trainer = training.CorpusTrainer(model, corpus.Stream(data, b, length, 7),
+                                             training.CorpusOptions(budget=4))
+            trainer.evaluate(corpus.Stream(data, b, length, 8), chunks=1)
+            stream = corpus.Stream(data, b, length, 9)
+            started = time.perf_counter()
+            done = trainer.evaluate(stream, chunks=2)['bytes']
+            out[str(b)] = round(done / (time.perf_counter() - started), 1)
+    return out
+
+
 def main(argv=None) -> int:
+    global HIT_KEY
+    from elpis_unified.scale.corpus import context_pages
+    HIT_KEY = context_pages(PROMPT)[0, 8:24].long()[None]
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--bytes', type=int, default=80)
@@ -168,8 +224,11 @@ def main(argv=None) -> int:
                      'packed': measure(model, script, a.bytes, 'packed')}
             set_mode(model.tower.relational.r21, 'reference')
             entry.update(profile(model, script))
+            entry.update(memory_of(model, script))
             record['scripts'][script] = entry
             print(name, script, entry['reference'], entry['experts_run_per_byte'], flush=True)
+        record['batched_bytes_per_second'] = throughput(model)
+        print(name, 'throughput', record['batched_bytes_per_second'], flush=True)
         report['models'][name] = record
         a.out.parent.mkdir(parents=True, exist_ok=True)
         a.out.write_text(json.dumps(report, indent=1) + '\n')
