@@ -26,7 +26,7 @@ def run(tower, ep, *, mode: str = 'autonomous', ablate: frozenset = frozenset(),
     device = tower.core.backbone.embed.weight.device
     if device.type != 'cpu':
         ep = to_device(ep, device)
-    with torch.no_grad(), torch.device(device):
+    with torch.no_grad(), on(device):
         env = env_of(tower, ep, ablate=ablate)
         teacher = None if mode == 'autonomous' else R20Teacher(env, ep, tasks20.annotate(ep))
         executor.run(ScaledController(tower), env, teacher=teacher, force_ops=force_ops,
@@ -47,6 +47,12 @@ def to_device(obj, device):
     if isinstance(obj, (list, tuple)):
         return type(obj)(to_device(v, device) for v in obj)
     return obj
+
+
+def on(device):
+    """Make ``device`` the default for new tensors; nothing on the CPU, where the override would cost every call."""
+    device = torch.device(device)
+    return contextlib.nullcontext() if device.type == 'cpu' else device
 
 
 def autocast(precision: str, device: str = 'cpu'):
@@ -87,7 +93,7 @@ class ScaleTrainer(R20Trainer):
         count = count_batch(self.gen) if self.count_aux and self.banks.cfg.count_match else None
         if self.device.type != 'cpu':
             ep, keep, count = to_device((ep, keep, count), self.device)
-        with torch.device(self.device):
+        with on(self.device):
             env = env_of(self.tower, ep, keep)
             teacher = R20Teacher(env, ep, tasks20.annotate(ep))
             losses = Losses()
@@ -116,7 +122,7 @@ class ScaleTrainer(R20Trainer):
         for group in self.opt.param_groups:
             group['lr'] = self.lr * lr_scale
         self.opt.zero_grad(set_to_none=True)
-        with torch.device(self.device):
+        with on(self.device):
             total.backward()
             self.update()
         out = {k: round(float(v.detach()), 4) for k, v in means.items()}

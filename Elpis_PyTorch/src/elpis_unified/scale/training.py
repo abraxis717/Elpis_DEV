@@ -16,13 +16,13 @@ import torch
 from ..dispatch import executor
 from ..dispatch.banks import OWNERS
 from ..native.engine import Losses
-from ..native import memory as ersa
+from ..native import harp, memory as ersa
 from . import checkpoint as ckpt
 from . import optimizers
 from .corpus import Stream, context_pages
 from .env import CorpusEnv, CorpusPrior, copy_table
 from .experts import balance_loss, layers_of, set_mode
-from .runtime import ScaleTrainer, autocast
+from .runtime import ScaleTrainer, autocast, on
 from .substrate import ScaledController, modules_of, owner_of
 
 AUX = {'operation': 1.0, 'operand': 1.0, 'status': 0.25, 'orient_key': 0.0, 'orient_value': 0.0, 'orient_read': 0.0}
@@ -128,7 +128,7 @@ class CorpusTrainer:
         self.device = next(self.modules.parameters()).device
         self.opt = optimizers.make(options.optimizer, self.modules.parameters(), lr=options.lr,
                                    weight_decay=options.weight_decay, device=str(self.device))
-        with torch.device(self.device):
+        with on(self.device):
             self.table = copy_table(self.tower)
             self.state = self.tower.new_state(stream.batch)
             self.carried = Carried(stream.batch)
@@ -210,7 +210,7 @@ class CorpusTrainer:
         return out
 
     def train_step(self) -> dict:
-        with torch.device(self.device):
+        with on(self.device):
             return self._train_step()
 
     def _train_step(self) -> dict:
@@ -252,7 +252,7 @@ class CorpusTrainer:
 
     @torch.no_grad()
     def evaluate(self, stream: Stream, chunks: int = 4) -> dict:
-        with torch.device(self.device):
+        with on(self.device):
             return self._evaluate(stream, chunks)
 
     def _evaluate(self, stream: Stream, chunks: int) -> dict:
@@ -296,33 +296,34 @@ class CorpusTrainer:
         self.gen.set_state(state['generator'])
         o = state['orientation']
         move = lambda t: None if t is None else t.to(self.device)                        # noqa: E731
-        with torch.device(self.device):
+        with on(self.device):
             self.state = self.tower.new_state(self.stream.batch)
         self.state.cells, self.state.tails = [move(t) for t in o['cells']], [move(t) for t in o['tails']]
         self.state.position = o['position']
         if o['history'] is not None:
             self.state.history = move(o['history'])
         self.cache = None if state['context'] is None else [tuple(move(t) for t in c) for c in state['context']]
-        with torch.device(self.device):
+        with on(self.device):
             self.carried = Carried(self.stream.batch)
         self.carried.load(state['carried'], self.device)
 
 
 @torch.no_grad()
 def generate(model, prompt: bytes, count: int, *, temperature: float = 0.0, seed: int = 0, budget: int = 4,
-             routing: str = 'reference') -> bytes:
+             routing: str = 'reference', teacher=None, on_byte=None) -> bytes:
     """Autoregressive bytes after ``prompt``: resident context admitted once from the prompt; orientation, SI
-    workspace and ERSA memory carried byte by byte."""
-    with torch.device(next(model.modules.parameters()).device):
-        return _generate(model, prompt, count, temperature, seed, budget, routing)
+    workspace and session state carried byte by byte. Measurement only: ``teacher(env)`` scripts the operations and
+    ``on_byte()`` is called after every transaction."""
+    with on(next(model.modules.parameters()).device):
+        return _generate(model, prompt, count, temperature, seed, budget, routing, teacher, on_byte)
 
 
-def _generate(model, prompt, count, temperature, seed, budget, routing) -> bytes:
+def _generate(model, prompt, count, temperature, seed, budget, routing, teacher, on_byte) -> bytes:
     tower = model.tower
     set_mode(tower.relational.r21, routing)
     table = copy_table(tower)
     state, carried, cache = tower.new_state(1), Carried(1), None
-    pages = context_pages(prompt)[None]
+    tables = harp.tables_of(tower, context_pages(prompt)[None], None, None, 1)     # admitted once
     history = [0, 0, 0]
     data = list(prompt or b'\n')
     gen = torch.Generator(tower.core.backbone.embed.weight.device).manual_seed(seed)
@@ -343,11 +344,16 @@ def _generate(model, prompt, count, temperature, seed, budget, routing) -> bytes
         context = None
         if 'context' in si:
             context, cache = si['context'](window, h, emb, cache)
-        env = CorpusEnv(tower, x, pages, h=h, window=window, context=context, budget=budget, table=table,
-                        **carried.options())
-        executor.run(ScaledController(tower), env)
+        env = CorpusEnv(tower, x, tables.pages, tables=tables, h=h, window=window, context=context, budget=budget,
+                        table=table, **carried.options())
+        if teacher is None:
+            executor.run(ScaledController(tower), env)
+        else:
+            executor.run(ScaledController(tower), env, teacher=teacher(env), force_ops=1.0)
         carried.keep(env)
         logp = env.byte_logprob[0]
+        if on_byte is not None:
+            on_byte()
     return bytes(out)
 
 
