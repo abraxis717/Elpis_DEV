@@ -129,8 +129,10 @@ The four axes stay independent: attention across publications (within an event),
 `tools/r19_experiments.py train` (see `evidence/R19/PROTOCOL.md`): stages B component interfaces, C pairwise,
 D recurrent depths 1–4, E teacher-to-autonomous schedule, F joint autonomous; stage A (the reference task) is
 `dispatch/synthetic.py`. Supervision: operation, operands, sources, answer (copy and computed), retention, record
-status. The expert pointer advances only on a right operation with right arguments (DAgger-style corrective labels);
-evaluation constructs no teacher. No operation-cost penalty and no early-stop reward.
+status. On direct positions the Act bank is taught to gather the R13 direct byte, with no answer loss (amendment 2),
+so direct capability is the selected path's by construction. The expert pointer advances only on a right operation with
+right arguments (DAgger-style corrective labels); evaluation constructs no teacher. No operation-cost penalty and no
+early-stop reward.
 
 ## Reproduce
 
