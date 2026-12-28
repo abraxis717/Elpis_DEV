@@ -460,6 +460,27 @@ def half_precision(suite, torch, corpus):
                        'fp16 is refused rather than trained with overflowing gradients', match='precision')
 
 
+def curriculum_families(suite, torch):
+    """Every family R20 trained is in the curriculum and takes a structured step through the substrate."""
+    from elpis_unified.dispatch.r20 import train as t20
+    from elpis_unified.scale import runtime, training
+    staged = {f for name, stage in training.STRUCTURED.items() if name != 'all' for f in stage}
+    missing = sorted(set(t20.ALL) - staged)
+    held = sorted(staged & {'register_chase', 'register_chain'})
+    model = build(torch, preset='elpis-dev')
+    trainer_ = runtime.ScaleTrainer(model.tower, 7, rows=2)
+    failed = []
+    for family in sorted(staged):
+        try:
+            trainer_.train_step(trainer_.batch(family, 16 if family == 'counted' else 3), 0.5)
+        except Exception as error:                                                          # noqa: BLE001
+            failed.append(f'{family}: {type(error).__name__}: {error}'[:120])
+        trainer_.step += 1
+    suite.check(not missing and not held and not failed,
+                f'all {len(staged)} curriculum families cover R20\'s training families and train; the held-out '
+                'register chains stay out', missing=missing, held=held, failed=failed[:3])
+
+
 def command_line(suite, torch, work):
     env = dict(os.environ, PYTHONPATH=os.pathsep.join(str(ROOT / p) for p in ('src', 'Tower/src', 'OODA/src',
                                                                              'OODA/Hermes/src')),
@@ -550,6 +571,7 @@ def main() -> int:
             legacy_unreachable(s, torch, corpus)
             curriculum_continuity(s, torch, work)
             half_precision(s, torch, corpus)
+            curriculum_families(s, torch)
             command_line(s, torch, work)
         suite.run_groups([('mechanics', mechanics), ('learning', lambda s: learning(s, torch, work))])
     return suite.finish()

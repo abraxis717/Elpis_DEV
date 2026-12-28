@@ -39,18 +39,22 @@ Useful flags: `--preset` / `--target-params` / `--target-trainable-params`; `--a
 | stage | what | optimizer updates (x `--steps-scale`) |
 |---|---|---|
 | s0_native | stage 0: the frozen R13 reference is trained (or `--native PATH`), then only read | — |
-| s1_interfaces | structured: single interfaces | 2,000 |
-| s2_pairs | structured: interface pairs | 2,000 |
-| s3_binding | structured: relational binding and recurrence | 2,000 |
-| s4_autonomy | structured: autonomous dispatch and recovery | 2,000 |
+| s1_interfaces | structured: single interfaces (R20's list) | 2,000 |
+| s2_pairs | structured: pairs, and the R13 memory, direct and chain families | 2,000 |
+| s3_binding | structured: relational binding and composition (R20's two lists) | 2,000 |
+| s4_autonomy | structured: recovery and persistence, counting to depth 16 | 2,000 |
 | s5_corpus | bytes of the corpus; the prior fades from 1 to 0 | 20,000 |
-| s6_joint | corpus and structured alternating (retention) | 5,000 |
+| s6_joint | corpus alternating with every structured family (retention) | 5,000 |
 | s7_efficiency | corpus with one fewer event per byte, low learning rate | 2,000 |
 
 One optimizer for all stages; each finished stage leaves a checkpoint; `--stages` selects a subset. A step is one
 optimizer update: a structured batch, or `--gradient-accumulation` corpus microbatches. Every update starts from clean
 gradients and uses its stage's learning rate (q21 checks both). These counts are starting values, not tuned results:
 no large model has been trained.
+
+The structured stages draw on R20's own family lists, so every family R20 trained is covered (q21 checks it and that
+each trains); the held-out register chains stay out. These are starting values: the curriculum has not been run at full
+length.
 
 ## How each part gets credit
 

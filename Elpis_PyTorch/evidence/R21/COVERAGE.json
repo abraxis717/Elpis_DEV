@@ -1,0 +1,98 @@
+{
+ "coverage": {
+  "model": "5M",
+  "trainable": 4100119,
+  "updates_per_stage": {
+   "s1_interfaces": 8,
+   "s2_pairs": 8,
+   "s3_binding": 8,
+   "s4_autonomy": 8,
+   "s5_corpus": 8,
+   "s6_joint": 8,
+   "s7_efficiency": 8
+  },
+  "owners": {
+   "si": {
+    "parameters": 1387388,
+    "covered": 1387388,
+    "experts": 6,
+    "experts_covered": 6,
+    "other_parameters": 612860,
+    "other_covered": 612860,
+    "fraction": 1.0,
+    "fraction_outside_experts": 1.0
+   },
+   "observe": {
+    "parameters": 828391,
+    "covered": 828391,
+    "experts": 7,
+    "experts_covered": 7,
+    "other_parameters": 151015,
+    "other_covered": 151015,
+    "fraction": 1.0,
+    "fraction_outside_experts": 1.0
+   },
+   "orient": {
+    "parameters": 410255,
+    "covered": 410255,
+    "experts": 4,
+    "experts_covered": 4,
+    "other_parameters": 23183,
+    "other_covered": 23183,
+    "fraction": 1.0,
+    "fraction_outside_experts": 1.0
+   },
+   "decide": {
+    "parameters": 943586,
+    "covered": 940770,
+    "experts": 9,
+    "experts_covered": 9,
+    "other_parameters": 127970,
+    "other_covered": 125154,
+    "fraction": 0.997,
+    "fraction_outside_experts": 0.978
+   },
+   "act": {
+    "parameters": 530499,
+    "covered": 530499,
+    "experts": 3,
+    "experts_covered": 3,
+    "other_parameters": 240195,
+    "other_covered": 240195,
+    "fraction": 1.0,
+    "fraction_outside_experts": 1.0
+   }
+  },
+  "uncovered_outside_experts": [
+   "r20.decide.result.bias",
+   "r20.decide.result.weight"
+  ]
+ },
+ "large": {
+  "preset": "elpis-200m",
+  "trainable": 199183831,
+  "streams": 2,
+  "length": 16,
+  "budget": 3,
+  "optimizer_steps": [
+   {
+    "updated_parameters": 65296676,
+    "expert_tensors_updated": 134,
+    "loss": 25.24193,
+    "seconds": 1.5
+   },
+   {
+    "updated_parameters": 61693909,
+    "expert_tensors_updated": 119,
+    "loss": 12.84534,
+    "seconds": 1.4
+   }
+  ],
+  "utilization": {
+   "experts_never_used": 107,
+   "load_entropy_min": 0.1763,
+   "largest_share_max": 0.5
+  },
+  "peak_process_memory_gib": 2.5
+ }
+}

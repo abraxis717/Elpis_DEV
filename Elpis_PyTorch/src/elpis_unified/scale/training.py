@@ -15,6 +15,7 @@ import torch
 
 from ..dispatch import executor
 from ..dispatch.banks import OWNERS
+from ..dispatch.r20 import train as r20
 from ..native.engine import Losses
 from ..native import harp, memory as ersa
 from . import checkpoint as ckpt
@@ -376,11 +377,20 @@ def _generate(model, prompt, count, temperature, seed, budget, routing, teacher,
 
 
 # ------------------------------------------------------------------ curriculum
+def _families(*groups) -> tuple:
+    return tuple(dict.fromkeys(f for group in groups for f in group))
+
+
+_NAMED = _families(r20.INTERFACES, r20.BINDING, r20.COMPOSITION, r20.PERSISTENCE, r20.RECOVERY)
+# Every family R20 trained, so that no capability its candidate has is missing here: its own groups, then the R13
+# memory, direct and chain families no group names, then all of them for retention. The held-out register chains stay out.
 STRUCTURED = {
-    'interfaces': ('lookup', 'equal', 'register_lookup', 'register', 'spell', 'local'),
-    'pairs': ('tchain', 'equal', 'sum', 'relation', 'recx', 'register_lookup', 'again'),
-    'binding': ('three', 'shared', 'accum', 'join', 'multi', 'walk', 'counted', 'movedq'),
-    'autonomy': ('tchain', 'altrel', 'fallback', 'absent', 'unresolved', 'spell', 'compare_prev', 'select'),
+    'interfaces': _families(r20.INTERFACES, ('register_lookup', 'local')),
+    'pairs': _families(('tchain', 'equal', 'sum', 'relation', 'recx', 'register_lookup'),
+                       (f for f in r20.ALL if f not in _NAMED)),
+    'binding': _families(r20.BINDING, r20.COMPOSITION),
+    'autonomy': _families(r20.RECOVERY, r20.PERSISTENCE, ('select', 'counted')),
+    'all': r20.ALL,
 }
 
 
@@ -407,10 +417,10 @@ def curriculum(scale: float = 1.0, lr: float = 3e-4, budget: int = 4) -> tuple:
                       depth=3),
             StageSpec('s3_binding', 'structured', s(2000), 3 * lr, families=STRUCTURED['binding'], teacher=(0.8, 0.3)),
             StageSpec('s4_autonomy', 'structured', s(2000), 3 * lr, families=STRUCTURED['autonomy'],
-                      teacher=(0.5, 0.0)),
+                      teacher=(0.5, 0.0), depth=16),                                  # only counted goes past four
             StageSpec('s5_corpus', 'corpus', s(20000), lr, teacher=(1.0, 0.0), budget=budget),
-            StageSpec('s6_joint', 'joint', s(5000), lr / 3, families=STRUCTURED['pairs'] + STRUCTURED['autonomy'],
-                      teacher=(0.0, 0.0), budget=budget),
+            StageSpec('s6_joint', 'joint', s(5000), lr / 3, families=STRUCTURED['all'], teacher=(0.0, 0.0), depth=16,
+                      budget=budget),
             StageSpec('s7_efficiency', 'corpus', s(2000), lr / 10, teacher=(0.0, 0.0), budget=max(2, budget - 1)))
 
 
