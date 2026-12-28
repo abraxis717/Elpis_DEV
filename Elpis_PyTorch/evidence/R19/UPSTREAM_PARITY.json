@@ -1,0 +1,41 @@
+{
+  "upstream_repository": "https://github.com/CyberTofue/Superintelligence-1",
+  "commit": "078be52ccd99e4c573dd8d702293bd53bb841727",
+  "model_sha256": "eba62868f2a509a10408cea0fd5843d8acdf886019f23ef714061d9c24f658a9",
+  "license": "Apache-2.0",
+  "torch": "2.8.0+cu128",
+  "cases": [
+    {
+      "depth": "residual",
+      "blocks": 2,
+      "max_abs_difference": 0.0,
+      "identical_state_dicts": true,
+      "pass": true
+    },
+    {
+      "depth": "residual",
+      "blocks": 3,
+      "max_abs_difference": 0.0,
+      "identical_state_dicts": true,
+      "pass": true
+    },
+    {
+      "depth": "attn_res",
+      "blocks": 2,
+      "max_abs_difference": 0.0,
+      "identical_state_dicts": true,
+      "pass": true
+    },
+    {
+      "depth": "attn_res",
+      "blocks": 4,
+      "max_abs_difference": 0.0,
+      "identical_state_dicts": true,
+      "pass": true
+    }
+  ],
+  "adaptations": [
+    "no rotary positions and no causal mask: tokens are a typed set, full valid-token attention",
+    "single-source Block Attention Residual returns the source without the zero-weighted parameter term, so unused parameters keep grad None"
+  ]
+}
