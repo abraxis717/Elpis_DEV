@@ -6,7 +6,8 @@ R19 is a separately selectable architecture inside this tree (`elpis_unified.dis
 
 The SI controller chooses the first and every later operation of every byte's transaction. The executor enforces only
 mechanical legality and never consults a legacy decision. Frozen components do the work: ERSA (orientation and
-bank), HARP, APRA and Decode. Component banks only translate SI's destination representation into native arguments.
+bank), HARP, APRA, Decode and the selected R13 direct path, whose proposed byte is one more source the Act bank may
+gather. Component banks only translate SI's destination representation into native arguments.
 
 ## Reference toy → repository
 
@@ -87,19 +88,28 @@ selection objectives (no gradient claims through argmax).
 | bank | parameters | native outputs | inputs | objectives | gradient paths |
 |---|---:|---|---|---|---|
 | si | 116,378 | operation, destination representations (64) | state, latch, workspace | operation CE | all losses |
-| observe | 53,767 | 2 pointer segments over 27 candidates + 256 literals each | SI query | operand set CE; record status (aux) | pointer CE; record encoder also via SI |
+| observe | 53,799 | 2 pointer segments over 27 visible candidates + 256 literals each | SI query | operand set CE; record status (aux) | pointer CE; record encoder also via SI |
 | orient | 4,110 | key source (5), value source (3), read source (6) | SI query | source CE | CE; recall encoder via SI |
 | decide | 56,098 | APRA evidence (128), two gates; hypothesis and operand tokens | SI query, own record encoding, z | none direct | later losses through APRA and SI |
-| act | 202,274 | copy distribution over 27 candidates + computed latent (128); retain flag | SI query, operands, window, z, h0, relations | copy set CE, computed CE, answer CE, retain BCE | straight-through to the served latent |
+| act | 202,306 | copy distribution over 28 candidates + computed latent (128); retain flag | SI query, operands, window, z, h0, relations | copy set CE, computed CE, answer CE, retain BCE | straight-through to the served latent |
 
 Candidates (byte segments, by provenance): the window bytes and its 2- and 3-byte suffixes, recalled byte, read
-commitment, the record's 8 value bytes and tail, the previous record's first two, and operand values and tails.
+commitment, the record's 8 value bytes and tail, the previous record's first two, operand values and tails, and (for
+Act only) the R13 direct path's byte, which is never taught for questions (amendment 1). It reads no label and takes
+no decision; `ablate={'direct'}` removes it.
 Pointer keys are built from provenance plus exact identity features (equals the current byte, the recall, the
 commitment, an already queried name, a record type, an operand) — never from raw byte content.
 
 Ownership: a parameter's owner is its module path (`r19.<owner>.…`); `banks.ownership` rejects shared tensors.
 `si` is persistently trainable; component banks train only when they took part in a batch (grad `None` otherwise,
 so AdamW leaves value, moments and step count untouched). Frozen: HARP, ERSA, APRA, Decode and the R13 parameters.
+
+## Remaining legacy execution dependencies
+
+The R13 direct path (frozen; a Decode source), HARP's page-key encoder and carrier ranking, the ERSA delta bank
+kernel, and pure helpers (byte windows, segment targets, set cross-entropy, the R16 record scorer). None chooses an
+operation: with every R13/R16–R18 decision function replaced by one that raises, autonomous R19 runs identically
+(`q19_dispatch`); with the direct byte removed, the R13 path raises too.
 
 ## Upstream Superintelligence-1 (commit 078be52, Apache-2.0)
 
