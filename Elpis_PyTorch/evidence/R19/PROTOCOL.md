@@ -81,3 +81,16 @@ Changes, applied to every arm, then retrained:
 2. Identity relabeling in every training batch (was half), so routing cannot key on identity bytes.
 
 Added intervention: the direct byte removed. Schedule, seeds, entries, criteria and promotion rule are unchanged.
+
+## Amendment 2 (2026-12-28, before any R19 evaluation on test or sealed episodes)
+
+Iteration 2 (amendment 1, 13,000 steps), development data only (`ITERATION_2_DEV.json`): the `local` probe fell from
+1.0 after stage C to 0.10–0.72 at the end, with the Act bank choosing its computed latent on direct positions although
+the direct byte was right on every one of them. Cause: `geometric`, which the selected direct path itself answers on
+about 10% of positions, looks to the controller exactly like `local`/`temporal`; supervising its labels taught
+computing in that context, and the adaptive sampler, seeing it unlearned, drew it in about 12% of batches.
+
+Change, then retrain: on direct positions (no labelled operation) the Act bank is taught to gather the direct path's
+byte, the selected configuration's answer, with no compute or answer loss there; retention is taught for question
+answers only. Consequence: R19's direct capability is the selected path's by construction; the `direct removed`
+intervention measures what the Act head computes without it. Everything else is unchanged.

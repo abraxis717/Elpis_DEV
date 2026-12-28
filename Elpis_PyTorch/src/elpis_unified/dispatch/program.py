@@ -71,7 +71,7 @@ class Teacher:
         self.y = ep.y.reshape(N).long()
         self.compute = ep.compute.reshape(N).clone()
         self.scored = ep.mask.reshape(N) & (status == 0)
-        self.retain = self.scored.clone()
+        self.retain = self.scored & self.question                 # answers to questions are carried forward
         ops = {k: v.tolist() for k, v in ep.ops.items()}
         care, mask, question = ep.memory_care.tolist(), ep.mask.tolist(), (ep.mask & ep.engage).tolist()
         goals, keys, x = ep.goal_op.tolist(), ep.goal_key, ep.x.tolist()

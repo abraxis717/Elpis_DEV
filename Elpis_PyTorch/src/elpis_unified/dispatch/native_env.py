@@ -450,13 +450,15 @@ class Env:
         picked = point.argmax(-1)
         keep = bank.retain(u)[:, 0]
         retain = keep > 0
-        scored = torch.zeros(m, dtype=torch.bool)
+        scored = follow = torch.zeros(m, dtype=torch.bool)
         if targets is not None:
             match, label = targets
             y, must = label['y'], label['compute']
             scored = match & label['scored']
             copies = (content[:, :, 0] == y[:, None]) & mask & ~must[:, None]
             copies[:, DIRECT] &= ~label['question']              # a question is never taught to copy the direct path
+            follow = ~label['question'] & mask[:, DIRECT]        # a direct position: the selected path's byte
+            copies[follow] = F.one_hot(torch.full((int(follow.sum()),), DIRECT), C).bool()
             valid = torch.cat((copies, (must | ~copies.any(-1))[:, None]), 1)
             if losses is not None:
                 if scored.any():
@@ -484,8 +486,10 @@ class Env:
         out = self.tower.act(latent)
         if losses is not None and scored.any():
             label = targets[1]
-            losses.add('answer', F.cross_entropy(out[scored] * ANSWER_SCALE, label['y'][scored], reduction='none'),
-                       label['compute'][scored].long() + 2 * label['question'][scored].long(), rows=rows[scored])
+            judged = scored & ~follow                            # direct positions imitate the path, not the label
+            if judged.any():
+                losses.add('answer', F.cross_entropy(out[judged] * ANSWER_SCALE, label['y'][judged], reduction='none'),
+                           label['compute'][judged].long() + 2 * label['question'][judged].long(), rows=rows[judged])
         self.logits[rows] = out.detach().float()
         self.answer[rows] = out.argmax(-1)
         self.source[rows] = picked
