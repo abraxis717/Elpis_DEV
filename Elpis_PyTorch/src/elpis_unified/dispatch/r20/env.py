@@ -418,6 +418,8 @@ class R20Env(Env):
             computed = self._compute(rows, u)
         picked = point.argmax(-1)
         keep, hold = bank.retain(u)[:, 0], bank.persist(u)[:, 0]
+        if cfg.lookahead:
+            hold = hold + bank.ahead(bank.byte(emb, self._remaining(rows)))[:, 0]
         retain, persist = keep > 0, hold > 0
         scored = follow = torch.zeros(m, dtype=torch.bool)
         if targets is not None:
@@ -486,6 +488,15 @@ class R20Env(Env):
         self.calls['decode'] += m
         if cfg.objective:
             self._keep_objective(rows, persist)
+
+    def _remaining(self, rows) -> torch.Tensor:
+        """The payload byte that would still be unanswered after this answer (0: none): byte ``progress + 2`` of the
+        resumed objective's record, or of the record read in this transaction."""
+        resumed = self.obj_has[rows]
+        record = torch.where(resumed[:, None], self.obj_rec[rows], self.record[rows, 24:32] * self.has[rows, None])
+        after = torch.where(resumed, self.obj_prog[rows], 0) + 2
+        byte = record.gather(1, after.clamp_max(7)[:, None])[:, 0]
+        return torch.where(after < 8, byte, 0)
 
     def _keep_objective(self, rows, persist) -> None:
         """Lifecycle at commitment: INITIALIZE/UPDATE when kept, COMPLETE when a resumed objective is not kept,

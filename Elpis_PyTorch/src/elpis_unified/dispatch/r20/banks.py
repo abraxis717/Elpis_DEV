@@ -146,6 +146,8 @@ class ActBank(nn.Module):
             hidden = 4 * cfg.bank
             self.compute = nn.Sequential(nn.Linear(inputs, hidden), nn.GELU(), nn.Linear(hidden, hidden), nn.GELU(),
                                          nn.Linear(hidden, DIM))
+        if cfg.lookahead:                                        # built last: other initial values are unchanged
+            self.ahead = zero_(nn.Linear(b, 1, bias=False))
 
 
 class R20Banks(nn.ModuleDict):

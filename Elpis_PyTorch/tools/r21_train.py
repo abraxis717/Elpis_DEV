@@ -1,7 +1,7 @@
 """R21 recipe arms on the R20 development candidate: the unchanged R20 schedule (main, rehearsal s8, counted c16),
 optionally with identity-embedding redraw and a register-derived relation family.
 
-    python -B tools/r21_train.py --seed 40001 --cache OUT --r13 R13 --warm R19DIR --redraw 0.5 --register
+    python -B tools/r21_train.py --seed 40001 --cache OUT --r13 R13 --warm R19DIR --redraw 0.5 --register --lookahead
 
 Identity redraw (training only): for a fraction of batches, every identity byte's row in the table the learned
 adapters read is replaced by a fresh random vector of the same norm, consistently within the batch. The frozen
@@ -11,7 +11,11 @@ rely on exact identity rather than on particular vectors.
 Register-derived relation (``--register``): ``register_lives`` stores an item shown at byte 0 and later asks where its
 owner lives (``LIVES !``): recall, then two retrievals whose second key takes the identity from the first record. The
 composite-key path differs from the held-out register chains (single-key pointer chains after a recall), which are
-still never sampled. Evaluate with tools/r20_experiments.py evaluate."""
+still never sampled.
+
+Lookahead (``--lookahead``): the keep decision of a multi-byte answer also sees the payload byte that would remain
+(R20Config.lookahead; zero-initialized, so the warm start is unchanged). Evaluate with tools/r20_experiments.py
+evaluate from this tree."""
 from __future__ import annotations
 
 import argparse
@@ -30,7 +34,9 @@ sys.path.insert(0, str(ROOT / 'tools'))
 
 import r19_experiments as r19                                                 # noqa: E402
 import r20_experiments as r20x                                                # noqa: E402
+from elpis_unified.dispatch import r20                                        # noqa: E402
 from elpis_unified.dispatch.banks import Bytes                                # noqa: E402
+from elpis_unified.dispatch.r20.config import ARMS, R20Config                 # noqa: E402
 from elpis_unified.dispatch.r20 import banks as banks20                       # noqa: E402
 from elpis_unified.dispatch.r20 import tasks as tasks20                       # noqa: E402
 from elpis_unified.dispatch.r20 import train as train20                       # noqa: E402
@@ -98,6 +104,15 @@ class RedrawTrainer(train20.R20Trainer):
                 m.augment = None
 
 
+def build(seed: int, r13: Path, warm: Path, lookahead: bool) -> tuple:
+    """The R20 development candidate (tools/r20_experiments.build), optionally with the lookahead input."""
+    tower = r19.build(seed, 'base', r13)
+    banks = r20.attach(tower, R20Config(**ARMS['act_compute'], lookahead=lookahead))
+    state = torch.load(warm / f'base-{seed}.pt', map_location='cpu', weights_only=False)
+    tower.relational.r19.load_state_dict(state['banks'])
+    return tower, banks20.warm_start(banks, tower.relational.r19.state_dict())
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--seed', type=int, required=True)
@@ -106,11 +121,12 @@ def main(argv=None) -> int:
     p.add_argument('--warm', type=Path, required=True)
     p.add_argument('--redraw', type=float, default=0.5, help='fraction of batches with redrawn identity rows')
     p.add_argument('--register', action='store_true', help='add register_lives to composition and later stages')
+    p.add_argument('--lookahead', action='store_true', help='the keep decision sees the next payload byte')
     p.add_argument('--tag', default=TAG)
     a = p.parse_args(argv)
     torch.set_num_threads(1)
     a.cache.mkdir(parents=True, exist_ok=True)
-    tower, warm = r20x.build(a.seed, 'act_compute', a.r13, a.warm)
+    tower, warm = build(a.seed, a.r13, a.warm, a.lookahead)
     before = r20x.frozen_digest(tower)
     trainer = RedrawTrainer(tower, a.seed, rows=8, log=a.cache / f'train-{a.tag}-{a.seed}.jsonl')
     trainer.rate = a.redraw
@@ -130,7 +146,8 @@ def main(argv=None) -> int:
         print(stage.name, round(time.time() - started, 1), 's', flush=True)
     out = a.cache / f'{a.tag}-{a.seed}.pt'
     trainer.save(out)
-    info = {'tag': a.tag, 'seed': a.seed, 'redraw': a.redraw, 'register': a.register, 'steps': trainer.step,
+    info = {'tag': a.tag, 'seed': a.seed, 'redraw': a.redraw, 'register': a.register, 'lookahead': a.lookahead,
+            'steps': trainer.step,
             'seconds': round(time.time() - started, 1), 'parameters': banks20.ownership(tower.relational.r20),
             'r13_sha256': hashlib.sha256(r19.r13_path(a.r13, a.seed).read_bytes()).hexdigest(),
             'r19_sha256': hashlib.sha256((a.warm / f'base-{a.seed}.pt').read_bytes()).hexdigest(),
