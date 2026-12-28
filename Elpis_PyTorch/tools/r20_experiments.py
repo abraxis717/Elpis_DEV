@@ -44,8 +44,10 @@ def build(seed: int, arm: str, r13: Path, warm: Path | None):
 
 
 def load(cache: Path, arm: str, seed: int, r13: Path, tag: str = ''):
-    tower, _ = build(seed, arm, r13, None)
+    """The checkpoint's own configuration (``arm`` only names the file when ``tag`` is empty)."""
     state = torch.load(cache / f'{tag or arm}-{seed}.pt', map_location='cpu', weights_only=False)
+    tower = r19.build(seed, 'base', r13)
+    r20.attach(tower, R20Config.from_dict(state['config']))
     tower.relational.r20.load_state_dict(state['banks'])
     tower.requires_grad_(False)
     tower.authority.capture()

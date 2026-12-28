@@ -67,8 +67,9 @@ class R20Env(Env):
     def legal(self, rows: torch.Tensor) -> torch.Tensor:
         legal = torch.zeros(len(rows), len(OPS20), dtype=torch.bool)
         legal[:, :N_OPS19] = super().legal(rows)
-        if self.cfg.recovery:
-            legal[:, OBSERVE] &= self.misses[rows] < self.cfg.max_missing
+        if self.cfg.recovery:                          # ablated: a miss ends reading
+            cap = 1 if 'recovery' in self.ablate else self.cfg.max_missing
+            legal[:, OBSERVE] &= self.misses[rows] < cap
         if self.cfg.compute == 'decide':
             legal[:, COMBINE] = (self.combines[rows] < MAX_COMBINES) & \
                 (self.has[rows] | (self.nslot[rows] > 0) | (self.combines[rows] > 0))
@@ -260,7 +261,7 @@ class R20Env(Env):
         missed = self.missed[rows, :, :8]
         mvalid = torch.arange(missed.shape[1])[None] < self.misses[rows, None]
         in_missed = ((content[:, :, None] == missed[:, None]).all(-1) & mvalid[:, None]).any(-1) & mask
-        if not self.cfg.recovery:
+        if not self.cfg.recovery or 'recovery' in self.ablate:
             in_missed = torch.zeros_like(in_missed)
         head = content[:, :, :3]
         bytewise = ((head[:, :, :, None] == w[:, None, None]) & (head[:, :, :, None] > 0)).flatten(2)
@@ -328,6 +329,8 @@ class R20Env(Env):
         key = segment_content(content, picked)
         if 'identity_perm' in self.ablate and m > 1:
             key = key.roll(1, 0)
+        if 'relation_perm' in self.ablate and m > 1:                 # relation segments exchanged between rows
+            key = torch.cat((key[:, :8], key[:, 8:].roll(1, 0)), 1)
         key = self._native_key(rows, key, targets)
         if targets is not None:
             self.arg_right[rows] = torch.where(match, (key == label['key']).all(-1), True)
