@@ -13,7 +13,7 @@ GIB = 1024 ** 3
 
 # the declared development target: a 24 GiB Blackwell primary, a secondary 8 GiB Turing card (never pooled), no swap
 PROFILES = {
-    'ouroboros': {'host_memory_gib': 64, 'swap_gib': 0, 'workspace': '/mnt/primesauce',
+    'ouroboros': {'host_memory_gib': 64, 'swap_gib': 0, 'workspace': 'the data disk (see OUROBOROS_TRAINING.md)',
                   'devices': [{'device': 'cuda:0', 'name': 'NVIDIA RTX PRO 4000 Blackwell', 'memory_gib': 24,
                                'bf16': True, 'compute_capability': '12.0'},
                               {'device': 'cuda:1', 'name': 'NVIDIA GeForce RTX 2080 SUPER', 'memory_gib': 8,

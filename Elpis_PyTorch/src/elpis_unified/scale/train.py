@@ -12,6 +12,7 @@ import argparse
 import dataclasses
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -20,6 +21,7 @@ from . import accounting as acc
 from . import hardware as hw
 from . import memory
 from . import native as native_stage
+from .config import OWNERS
 from .optimizers import OPTIMIZERS
 from .planner import POLICIES, PlanError, parse_count, plan_architecture
 from .presets import NAMES, SIZES, preset
@@ -36,7 +38,7 @@ def parser() -> argparse.ArgumentParser:
     model.add_argument('--target-params', help='total parameters including frozen ones, e.g. 750M, 1.5B')
     model.add_argument('--target-trainable-params', help='trainable parameters only')
     model.add_argument('--allocation-policy', default='balanced_native', choices=sorted(POLICIES))
-    model.add_argument('--allocation-config', type=Path, help='JSON (or YAML) with an "allocation" mapping')
+    model.add_argument('--allocation-config', type=Path, help='file with an "allocation" mapping (JSON or key: value)')
     model.add_argument('--active-params', help='active parameters per event, e.g. 150M')
     model.add_argument('--experts-per-event', help='top-k experts, e.g. 1 or observe=2,decide=1')
     model.add_argument('--context-length', type=int, help='bytes of SI context')
@@ -80,19 +82,24 @@ def experts_option(text):
     return {k.strip(): int(v) for k, v in (item.split('=') for item in text.split(','))}
 
 
+def parse_allocation(text: str) -> dict:
+    """``{"allocation": {...}}`` as JSON, or the same mapping written as ``allocation: {si: .2, ...}`` or one
+    ``owner: share`` per line."""
+    try:
+        data = json.loads(text)
+        data = data.get('allocation', data)
+    except json.JSONDecodeError:
+        data = {k: float(v) for k, v in re.findall(r'\b([a-z]+)\s*:\s*([0-9]*\.?[0-9]+)', text)}
+    unknown = sorted(set(data) - set(OWNERS))
+    if unknown or not data:
+        raise ValueError(f'allocation needs shares for {", ".join(OWNERS)}; got {sorted(data) or "nothing"}')
+    return {k: float(v) for k, v in data.items()}
+
+
 def allocation_option(args):
     if args.allocation_config is None:
         return args.allocation_policy
-    text = args.allocation_config.read_text()
-    try:
-        data = json.loads(text)
-    except json.JSONDecodeError:
-        try:
-            import yaml
-        except ImportError as error:
-            raise ValueError(f'{args.allocation_config}: not JSON, and PyYAML is not installed') from error
-        data = yaml.safe_load(text)
-    return data.get('allocation', data)
+    return parse_allocation(args.allocation_config.read_text())
 
 
 def make_plan(args):
