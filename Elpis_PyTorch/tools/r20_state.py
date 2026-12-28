@@ -102,7 +102,8 @@ def load(arm: str, seed: int, cache: Path, r13: Path):
 def suite_episodes(names, seed: int, rows: int) -> dict:
     import r16_experiments as r16
     suite, split = r19.suite_of('screen')
-    return {n: r16._first(suite[n](seed, split)[0], rows) for n in names}
+    full, test = r19.suite_of('full')                        # the deepest chains are only in the full suite
+    return {n: r16._first((suite[n](seed, split) if n in suite else full[n](seed, test))[0], rows) for n in names}
 
 
 def labels(ep, env) -> dict:

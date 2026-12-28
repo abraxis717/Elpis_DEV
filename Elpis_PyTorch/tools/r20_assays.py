@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 
 import r19_experiments as r19                                                 # noqa: E402
+import r19_runtime as rt19                                                    # noqa: E402
 import r17_experiments as r17                                                 # noqa: E402
 from elpis_unified.dispatch import evaluate as evaluate19, train as train19   # noqa: E402
 from elpis_unified.dispatch.native_env import EXHAUSTED, RESOLVED, UNRESOLVED  # noqa: E402
@@ -300,6 +301,55 @@ def suite_eval(model: Model, seed: int, suite: str, out: Path, entries: tuple = 
     return {'split': split, 'entries': report, 'keys': keys}
 
 
+TRACE_ENTRIES = ('r14_register_chain', 'lives', 'tchain_d16', 'tchain_fresh', 'equal', 'sum', 'accum_d3', 'movedq',
+                 'again', 'tchain_missing', 'counted_c8')
+
+
+def trace_of(model: Model, ep, row: int, question: int) -> dict:
+    """Every transaction of one row up to ``question``: operations, keys, result, answer and target."""
+    from elpis_unified.dispatch.r20.banks import CANDIDATES20, OPS20
+    from elpis_unified.dispatch.banks import CANDIDATES, OPS
+    ops, candidates = (OPS20, CANDIDATES20) if model.arm != 'r19' else (OPS, CANDIDATES)
+    one = rt19.experiments_first(ep, row)
+    env = model.run(one)
+    steps = []
+    for t in range(question + 1):
+        done = [ops[o] for o in env.ops_log[t].tolist() if o >= 0]
+        item = {'position': t, 'byte': int(one.x[0, t]), 'operations': done, 'answer': int(env.answer[t])}
+        k = int(env.source[t])
+        if 'act' in done and k >= 0:
+            item['answer_source'] = candidates[k] if k < len(candidates) else 'computed'
+        if int(env.reads[t]):
+            item['keys'] = [env.keys_log[t, j].tolist() for j in range(int(env.reads[t]))]
+        if 'combine' in done:
+            item['result'] = int(env.result[t])
+        if 'recall' in done and getattr(env, 'obj_has', None) is not None and bool(env.obj_has[t]):
+            item['objective'] = {'key': env.obj_key[t].tolist(), 'progress': int(env.obj_prog[t])}
+        steps.append(item)
+    return {'target': int(one.y[0, question]), 'status': int(one.status[0, question]), 'transactions': steps}
+
+
+def traces(model: Model, seed: int, entries=TRACE_ENTRIES) -> dict:
+    """For each entry one solved and one failed question (when there is one) on the test split."""
+    suite, split = r19.suite_of('full')
+    out: dict = {}
+    for name in entries:
+        ep = suite[name](seed, split)[0]
+        env = model.run(ep)
+        mask = ep.mask.reshape(-1)
+        status, y = ep.status.reshape(-1).long(), ep.y.reshape(-1).long()
+        right = torch.where(status == 0, (env.outcome == RESOLVED) & (env.answer == y), env.outcome == UNRESOLVED)
+        T = ep.x.shape[1]
+        chosen = {}
+        for label, want in (('success', right), ('failure', ~right)):
+            at = (mask & want).nonzero()[:, 0]
+            if len(at):
+                i = int(at[0])
+                chosen[label] = trace_of(model, ep, i // T, i % T)
+        out[name] = chosen
+    return out
+
+
 def run(model: Model, seed: int, split: str, rows: int, only: tuple = ()) -> dict:
     out: dict = {}
     with torch.no_grad():
@@ -330,11 +380,19 @@ def main() -> int:
     p.add_argument('--only', default='')
     p.add_argument('--suite', default='', choices=('', 'screen', 'full', 'sealed'))
     p.add_argument('--entries', default='')
+    p.add_argument('--traces', action='store_true')
     p.add_argument('--out', type=Path, required=True)
     a = p.parse_args()
     torch.set_num_threads(1)
     started = time.time()
     model = Model(a.arm, a.seed, a.cache, a.r13)
+    if a.traces:
+        with torch.no_grad():
+            out = {'arm': a.arm, 'seed': a.seed, 'traces': traces(model, a.seed)}
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        a.out.write_text(json.dumps(out, indent=1))
+        print('traces', len(out['traces']))
+        return 0
     if a.suite:
         with torch.no_grad():
             out = {'arm': a.arm, 'seed': a.seed, 'suite': a.suite,

@@ -57,7 +57,7 @@ def frozen_digest(tower) -> str:
     for name, value in sorted(tower.state_dict().items()):
         if not name.startswith('relational.r20.'):
             h.update(name.encode())
-            h.update(value.detach().cpu().contiguous().view(torch.uint8).numpy().tobytes())
+            h.update(value.detach().cpu().contiguous().reshape(-1).view(torch.uint8).numpy().tobytes())
     return h.hexdigest()
 
 

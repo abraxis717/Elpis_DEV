@@ -47,10 +47,12 @@ def _pad(*values):
 
 # name -> (state, candidate a, candidate b, why they must be told apart or not)
 CASES = {
-    'same_first_byte_different_rest': (dict(slots=[_pad(160, 65, 66, 48), _pad(160, 65, 66, 49)]), 's0t', 's1t',
-                                       'distinct'),
-    'same_last_byte_different_prefix': (dict(slots=[_pad(160, 65, 66, 48), _pad(160, 67, 68, 48)]), 's0t', 's1t',
-                                        'distinct'),
+    'same_first_byte_different_rest': (dict(window=(158, 48, 70, 71), slots=[_pad(160, 65, 66, 48),
+                                             _pad(160, 65, 66, 49)]), 's0t', 's1t', 'distinct'),
+    'same_last_byte_different_prefix': (dict(window=(32, 32, 65, 66), slots=[_pad(160, 65, 66, 48),
+                                              _pad(160, 67, 68, 48)]), 's0t', 's1t', 'distinct'),
+    'two_tuples_no_visible_relation': (dict(slots=[_pad(160, 65, 66, 48), _pad(160, 67, 68, 49)]), 's0t', 's1t',
+                                       'provenance only'),
     'same_bytes_different_order': (dict(window=(32, 32, 66, 65), record=_pad(160, 65, 66)), 'w23', 'vt', 'distinct'),
     'window_byte_equals_record_byte': (dict(window=(32, 32, 32, 70), record=_pad(160, 70)), 'w3', 'v1',
                                        'equivalent'),
