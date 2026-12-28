@@ -117,7 +117,7 @@ def main(argv=None) -> int:
     started = time.time()
     stages = [*train20.plan(1.0), *train20.rehearsal_plan(), *train20.counted_plan()]
     if a.register:
-        stages = [dataclasses.replace(s, families=s.families + ('register_lives',)) if s.name in REGISTER_STAGES else s
+        stages = [dataclasses.replace(s, mix=s.mix + ('register_lives',)) if s.name in REGISTER_STAGES else s
                   for s in stages]
     for stage in stages:
         done = a.cache / f'{a.tag}-{a.seed}-{stage.name}.pt'
