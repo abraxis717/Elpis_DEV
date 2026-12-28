@@ -52,12 +52,14 @@ Z_PROJ, H_PROJ = 16, 32
 class Bytes(nn.Module):
     """A bank's own projection of the frozen byte embeddings."""
 
+    augment: torch.Tensor | None = None          # training only: a replacement table with identity rows redrawn
+
     def __init__(self, width: int):
         super().__init__()
         self.proj = nn.Linear(DIM, width, bias=False)
 
     def forward(self, emb: torch.Tensor, ids: torch.Tensor) -> torch.Tensor:
-        return self.proj(emb[ids]) * (ids > 0)[..., None]
+        return self.proj((emb if self.augment is None else self.augment)[ids]) * (ids > 0)[..., None]
 
 
 class SIBank(nn.Module):
