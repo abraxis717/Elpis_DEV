@@ -49,9 +49,11 @@ orientation).
 | `tools/r18_gates.py` | R16 gates unchanged plus the R18 predeclared ones |
 | `tools/r18_runtime.py` | latency, memory and parity |
 | `tools/r18_evidence.py` | ownership, eligibility, isolation, state lifetimes, capacity, attention topology |
-| `tools/r18_report.py` | retention, generalization, memory/swarm/baseline runtime tables, refinement-depth diagnostic |
+| `tools/r18_report.py` | retention, generalization, memory/swarm/baseline runtime tables, refinement-depth and screen-ablation diagnostics |
 
 ## Not implemented
 
 No live temporal or geometric condition source exists, so those are not SI tokens (BLOCKED). CUDA was not run
-(BLOCKED). No arm is promoted and no default changes.
+(BLOCKED). Of the preservation variants, only dynamic freezing and decision preservation were built; balanced
+replay, stable publication projections, separate representation subspaces, a lower learning rate for shared SI and
+local adapter calibration were not. No arm is promoted and no default changes.

@@ -215,6 +215,22 @@ Next boundary, in order:
 7. **Latency.** A direct byte takes about 4 ms against a 1 ms target. The ERSA step runs twice a byte (direct path
    and native perception); running it once when no publication applies, behind a bit-parity check, is next.
 
+## SI orchestration and selective learning (R18)
+
+Start with `evidence/R18/FINDINGS.md` and `NEGATIVE_RESULTS.md`, then `SI_ARCHITECTURE.md`, `SI_TRAINING.md` and
+`SI_RUNTIME.md`. Requalify with `qualification/run_ci.py` (`q18_si`); reproduce with
+`evidence/R18/REPRODUCTION_COMMANDS.md`. Every R18 option is opt-in and off is identical to R17.
+
+Next boundary:
+
+1. **Termination control.** Every failing 16-hop example reads correctly and then gives up after a median 7-12
+   reads; with the count or the operations supplied, every arm reaches 1.00. Fix the learned stop decision.
+2. **First-read composition.** `lives`, `owner` and, on some seeds, `works` fail at the first key.
+3. **Fresh identities** with the pointer identity features without losing protected cells.
+4. **Continuation damage.** The control continuation alone loses protected cells; any further training on the parent
+   needs stage-level preservation of the parent's decisions.
+5. Do not extend SI without a task that needs its persisted state and that continuation alone cannot solve.
+
 ## Boundaries to keep
 
 - New behavior goes in `src/elpis_unified/`; conserved trees stay byte-identical.

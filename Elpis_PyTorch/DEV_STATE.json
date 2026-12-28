@@ -6,7 +6,7 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "R17 delivered: PARTIAL (no candidate qualifies, R13 stays selected); next boundary in CONTINUATION.md",
+ "active_phase": "R18 delivered: PARTIAL (no mechanism established, R13 stays selected); next boundary in CONTINUATION.md",
  "completed_phases": [
   "R0",
   "R1",
@@ -25,7 +25,8 @@
   "R14",
   "R15",
   "R16",
-  "R17"
+  "R17",
+  "R18"
  ],
  "phase_status": {
   "R0": "PASS",
@@ -45,9 +46,10 @@
   "R14": "PARTIAL",
   "R15": "PARTIAL",
   "R16": "PARTIAL",
-  "R17": "PARTIAL"
+  "R17": "PARTIAL",
+  "R18": "PARTIAL"
  },
- "latest_implementation_commit": "51faed66c7c490cb5f502e8ecbcc76b2019720b5",
+ "latest_implementation_commit": "dfbdc1f513acc42c209bb7a21f2bb7a9e73dc553",
  "components": {
   "HARP": "SESSION_PASS_SWARM_SEAL_CORRECTED_16_KEY_RETRIEVAL_AT_CHANCE",
   "ERSA": "GRADIENT_PASS",
@@ -64,7 +66,10 @@
   "PERFORMANCE": "CPU_SWARM_MEASURED_TARGETS_PARTLY_UNMET_NO_HARDWARE_QUALIFICATION",
   "SWARM_RUNTIME": "CPU_QUALIFIED_EXACT_CONSERVATION_SEGMENTED_CONTEXT",
   "RELATIONAL": "R12_COMPACT_HOP_COST_0.05_SELECTED;TWO_HOP_PER_SEED_AND_COMPOSED_CHAINS_UNMET",
-  "R13_EXTENSION": "MECHANICALLY_QUALIFIED;LEARNED_PARTIAL;NONE_PROMOTED"
+  "R13_EXTENSION": "MECHANICALLY_QUALIFIED;LEARNED_PARTIAL;NONE_PROMOTED",
+  "SI": "MECHANICALLY_QUALIFIED_OPT_IN;LEARNED_NOT_SELECTED",
+  "SELECTIVE_LEARNING": "EXACT_ISOLATION_OPT_IN;NOT_SELECTED",
+  "IDENTITY_FEATURES": "CANDIDATE_OPT_IN;NOT_ESTABLISHED"
  },
  "predecessor_baseline": {
   "note": "UCB suites run unmodified on the untouched baseline with torch 2.8.0+cu128 / Python 3.11 (CPU)",
@@ -365,6 +370,36 @@
   ],
   "admin_configuration": "main has no branch protection or ruleset; an administrator should require the two gates",
   "evidence": "evidence/R17_1/",
+  "production_qualified": false
+ },
+ "si_orchestration_r18": {
+  "programme": "ELPIS_SI_RECURRENT_ORCHESTRATION_R18",
+  "start_commit": "b1e61ba",
+  "branch": "pytorch/si-orchestration-r18",
+  "gates": {
+   "mechanical": "PASS",
+   "representation": "PASS",
+   "faculty": "FAIL",
+   "depth": "FAIL",
+   "composition": "FAIL",
+   "protected_cells": "FAIL",
+   "causal_si": "FAIL",
+   "selection": "FAIL",
+   "runtime": "sub-millisecond complete byte FAIL; CUDA BLOCKED"
+  },
+  "selected": "the R13 configuration, unchanged; every R18 option is opt-in and off is identical to main",
+  "entry_point": "SI_ARCHITECTURE.md, SI_TRAINING.md, SI_RUNTIME.md",
+  "results": "evidence/R18/FINDINGS.md",
+  "unmet_targets": [
+   "operand selection 0.95 (0.71-0.78)",
+   "autonomous depth 8 and 16 on every seed",
+   "held-out register chain on every seed",
+   "missing support unresolved 0.95",
+   "protected cells (every arm)",
+   "SI and persistent-state causal contribution",
+   "sub-millisecond complete byte",
+   "CUDA qualification"
+  ],
   "production_qualified": false
  }
 }

@@ -61,6 +61,12 @@ and compares variants on familiar and fresh identity bytes. The selected variant
 the candidate content embedding by the candidate kind plus equality relations to the request window, recalled
 byte, record, operands and earlier queries. Numbers: `evidence/R18/IDENTITY_STUDY.json`.
 
+## Results
+
+On the seed-1 screen, selective training scored 0.740 (0.774 with SI) against 0.812 for ordinary stage training on
+the same data; decision preservation did not recover the difference. Isolation itself held exactly. Numbers and the
+reading are in `evidence/R18/FINDINGS.md`; per-stage accuracy and drift in `RETENTION_MATRIX.json`.
+
 ## Running
 
 ```bash
