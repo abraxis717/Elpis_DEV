@@ -21,7 +21,7 @@ from . import checkpoint as ckpt
 from . import optimizers
 from .corpus import Stream, context_pages
 from .env import CorpusEnv, CorpusPrior, copy_table
-from .experts import balance_loss, layers_of, set_mode
+from .experts import balance_loss, layers_of, set_mode, track, usage_report
 from .runtime import ScaleTrainer, autocast, on
 from .substrate import ScaledController, modules_of, owner_of
 
@@ -137,6 +137,17 @@ class CorpusTrainer:
         self.scaler = torch.amp.GradScaler(self.device.type) if options.precision == 'fp16' else None
         self.step, self.micro, self.baseline = 0, 0, None
         self.balance = self.tower.relational.r21.cfg.balance
+        self.last_update: dict = {}
+        with on(self.device):
+            track(self.tower.relational.r21)                               # rows served per expert, cumulative
+
+    def utilization(self) -> dict:
+        """Over the run so far: experts never routed and the least even layer's normalized load entropy."""
+        report = usage_report(self.tower.relational.r21)
+        used = [r for r in report.values() if r['rows']]
+        return {'experts_never_used': sum(r['unused'] for r in report.values()),
+                'load_entropy_min': min((r['load_entropy'] for r in used if r['experts'] > 1), default=None),
+                'largest_share_max': max((r['max_share'] for r in used if r['experts'] > 1), default=None)}
 
     def prior_rate(self) -> float:
         o = self.options
@@ -228,6 +239,9 @@ class CorpusTrainer:
         self.step += 1
         stats = {k: (round(float(v.detach()), 5) if torch.is_tensor(v) else v) for k, v in means.items()}
         stats.update(step=self.step, total=round(float(total.detach()), 5), taught=teach, updated=stepped)
+        if stepped:
+            stats.update(self.last_update)
+            stats['utilization'] = self.utilization()
         if self.log is not None:
             with open(self.log, 'a') as handle:
                 handle.write(json.dumps(stats) + '\n')
@@ -243,6 +257,9 @@ class CorpusTrainer:
         for params in by_owner.values():
             if params:
                 torch.nn.utils.clip_grad_norm_(params, 1.0)
+        touched = [(n, p.numel()) for n, p in self.modules.named_parameters() if p.grad is not None]
+        self.last_update = {'updated_parameters': sum(k for _, k in touched),
+                            'expert_tensors_updated': sum('.experts.' in n for n, _ in touched)}
         if self.scaler is None:
             self.opt.step()
         else:
