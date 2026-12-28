@@ -249,6 +249,25 @@ Next boundary:
    unstable.
 5. **Latency**: a packed serving path (SI control about 5 ms per direct byte in eager PyTorch).
 
+## Relational binding and grounding (R20)
+
+Start with `evidence/R20/FINDINGS.md`, `NEGATIVE_RESULTS.md` and `DECISIONS.md`, then `RELATIONAL_GROUNDING_R20.md`.
+Requalify with `qualification/run_ci.py` (`q20_relational`); reproduce with `evidence/R20/REPRODUCTION_COMMANDS.md`.
+R20 is opt-in (`dispatch.r20.attach`); R19 and the R13 configuration are unchanged.
+
+Next boundary:
+
+1. **A blind confirmation.** Two recipe amendments followed test-split failures. Freeze the recipe (main schedule plus
+   the rehearsal stage), then confirm on new seeds before any promotion claim. Give every family a minimum share of
+   updates in the schedule instead of repairing forgetting afterwards.
+2. **Key format** (held-out register chain on seeds 7 and 123, sealed filler): make the relation segment independent of
+   the filler, e.g. train every filler alphabet against both page formats.
+3. **Unfamiliar identities**, two operands at once (direct answers).
+4. **Modular arithmetic**: the fresh start learns it far better than the warm one; initialize the compute head fresh or
+   give digits a structured code.
+5. **Recovery from a wrong key** (only missing records are trained).
+6. **Latency**: the packed path covers only the first decision of a fresh direct byte; batch SI events; CUDA.
+
 ## Boundaries to keep
 
 - New behavior goes in `src/elpis_unified/`; conserved trees stay byte-identical.
