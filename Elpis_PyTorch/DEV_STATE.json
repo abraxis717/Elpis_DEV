@@ -55,7 +55,7 @@
   "R20": "PARTIAL",
   "R21": "PARTIAL"
  },
- "latest_implementation_commit": "f2b82a2089cba4c0b1d2e59197959688ae989f7c",
+ "latest_implementation_commit": "65280e19ef23",
  "components": {
   "HARP": "SESSION_PASS_SWARM_SEAL_CORRECTED_16_KEY_RETRIEVAL_AT_CHANCE",
   "ERSA": "GRADIENT_PASS",
@@ -523,9 +523,12 @@
   ],
   "production_qualified": false,
   "qualification": {
-   "tested_commit": "f2b82a2089cba4c0b1d2e59197959688ae989f7c",
-   "fast": "see regression",
-   "regression": "1161/1161, 36 blocked"
-  }
+   "tested_commit": "65280e19ef23",
+   "extended": "1164/1164 (36 blocked: GPU, assets)",
+   "regression": "1161/1161 at f2b82a2089cb (before the top-2 default)",
+   "experimental": "80/82 (inherited q6_experts delay4 cells)",
+   "validate": "41 suites"
+  },
+  "routing_default": "two experts per bank and event (evidence/R21/ROUTING.json)"
  }
 }
