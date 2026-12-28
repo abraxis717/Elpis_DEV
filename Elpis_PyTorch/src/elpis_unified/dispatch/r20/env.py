@@ -294,7 +294,7 @@ class R20Env(Env):
             match, label = targets
             valid, available = segment_targets(content, mask, label['key'])
             chosen = match & available
-        first = s1.argmax(-1)
+        first = self._pick(rows, s1)
         used = first if valid is None else torch.where(forced & chosen, valid[:, 0].float().argmax(-1), first)
         q2, lit2 = query[:, 1], literal[:, 1]
         if cfg.construction == 'conditioned' and 'conditioning' not in self.ablate:
@@ -322,7 +322,7 @@ class R20Env(Env):
                 flat = segments[chosen].reshape(-1, segments.shape[-1])
                 losses.add('operand', set_ce(flat, valid[chosen].reshape(-1, segments.shape[-1])),
                            torch.arange(2).repeat(int(chosen.sum())), rows=rows[chosen].repeat_interleave(2))
-            picked = segments.argmax(-1)
+            picked = torch.stack((first, self._pick(rows, s2)), 1)
         if targets is not None:
             picked = self._supply('observe', rows, picked, valid.float().argmax(-1), (forced & chosen)[:, None],
                                   match=match, available=available, content=content)
@@ -361,7 +361,7 @@ class R20Env(Env):
         kinds = self.kinds(rows)
         scores = [torch.einsum('mk,mck->mc', q(u), keys).masked_fill(~mask, -1e9)
                   for q in (bank.x_query, bank.y_query)]
-        x, y = scores[0].argmax(-1), scores[1].argmax(-1)
+        x, y = self._pick(rows, scores[0]), self._pick(rows, scores[1])
         ok = None
         if targets is not None:
             match, label = targets

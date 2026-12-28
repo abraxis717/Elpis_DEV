@@ -61,24 +61,27 @@ class ContextBlock(nn.Module):
         self.experts = ExpertLayer(width, spec.experts, spec.hidden, 1, temperature, capacity) if spec.experts else None
 
     def forward(self, x: torch.Tensor, cache: tuple | None) -> tuple:
-        """``x [B, T, W]``; ``cache`` holds the keys and values of the last ``length - 1`` bytes."""
+        """``x [B, T, W]``; ``cache`` = ``(keys, values, valid)`` of the last ``length - 1`` bytes (``valid`` is
+        cleared for a stream that starts a new document)."""
         B, T, W = x.shape
         h = self.attn_norm(x)
         q = self.q_norm(self.q_proj(h).view(B, T, self.heads, self.dim)).transpose(1, 2)
         k = self.k_norm(self.k_proj(h).view(B, T, self.kv_heads, self.dim)).transpose(1, 2)
         v = self.v_proj(h).view(B, T, self.kv_heads, self.dim).transpose(1, 2)
+        valid = torch.ones(B, T, dtype=torch.bool, device=x.device)
         if cache is not None:
             k, v = torch.cat((cache[0], k), 2), torch.cat((cache[1], v), 2)
+            valid = torch.cat((cache[2], valid), 1)
         S = k.shape[2]
-        keep = (k[:, :, max(0, S - self.length + 1):].detach(), v[:, :, max(0, S - self.length + 1):].detach()) \
-            if self.length > 1 else (k[:, :, :0].detach(), v[:, :, :0].detach())
+        start = max(0, S - self.length + 1) if self.length > 1 else S
+        keep = (k[:, :, start:].detach(), v[:, :, start:].detach(), valid[:, start:])
         distance = torch.arange(S - T, S, device=x.device)[:, None] - torch.arange(S, device=x.device)[None]
-        visible = (distance >= 0) & (distance < self.length)
+        visible = (distance >= 0) & (distance < self.length) & valid[:, None, :]
         repeat = self.heads // self.kv_heads
         k, v = k.repeat_interleave(repeat, 1), v.repeat_interleave(repeat, 1)
         scores = torch.matmul(q.float(), k.float().transpose(-1, -2)) / math.sqrt(self.dim)
         scores = scores + self.distance[:, distance.clamp(0, self.length - 1)].float()[None]
-        scores = scores.masked_fill(~visible[None, None], float('-inf'))
+        scores = scores.masked_fill(~visible[:, None], float('-inf'))
         y = torch.matmul(torch.softmax(scores, -1), v.float()).to(x.dtype)
         x = x + self.o_proj(y.transpose(1, 2).reshape(B, T, W))
         x = x + self.mlp(self.mlp_norm(x))

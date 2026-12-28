@@ -1,0 +1,442 @@
+{
+ "suite": "q19_dispatch",
+ "phase": "R19",
+ "result": "PASS",
+ "utc": "2026-12-28T19:13:38+00:00",
+ "seed": 7,
+ "groups": [
+  "mechanics",
+  "learning"
+ ],
+ "checks_total": 43,
+ "checks_passed": 43,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {
+  "reference_task": {
+   "mixed": {
+    "exact": 512,
+    "reset": 374,
+    "n": 512,
+    "exhausted": 0
+   },
+   "depth_1": {
+    "exact": 512,
+    "reset": 512,
+    "n": 512,
+    "exhausted": 0
+   },
+   "depth_4": {
+    "exact": 512,
+    "reset": 274,
+    "n": 512,
+    "exhausted": 0
+   },
+   "depth_8": {
+    "exact": 512,
+    "reset": 270,
+    "n": 512,
+    "exhausted": 0
+   },
+   "depth_16": {
+    "exact": 512,
+    "reset": 266,
+    "n": 512,
+    "exhausted": 0
+   }
+  },
+  "overfit_chain": {
+   "correct": 106,
+   "total": 106
+  }
+ },
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "38782853ff6309b2eb9d122937926a21c4f1b245",
+  "dirty": true
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "attaching R19 changes no predecessor tensor; every addition is under relational.r19",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "every R19 parameter has exactly one owner among si, observe, orient, decide, act; none shared",
+   "group": "mechanics",
+   "detail": {
+    "by_owner": {
+     "si": 116378,
+     "observe": 53799,
+     "orient": 4110,
+     "decide": 56098,
+     "act": 202306
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "bank initialization is deterministic from the tower seed",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "grouped key/value heads, per-head gates and the value residual from the first block (upstream layout)",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "a single-source Block Attention Residual returns the source and uses no parameter",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "the upstream depth composition is selectable",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "tchain: supplied operations copy every visible answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "copied": 10,
+    "missing": 13
+   }
+  },
+  {
+   "ok": true,
+   "check": "chase: supplied operations copy every visible answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "copied": 32,
+    "missing": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "register_lookup: supplied operations copy every visible answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "copied": 36,
+    "missing": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "delayed: supplied operations copy every visible answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "copied": 24,
+    "missing": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "register: supplied operations copy every visible answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "copied": 36,
+    "missing": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "assoc: supplied operations copy every visible answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "copied": 33,
+    "missing": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "overwrite: supplied operations copy every visible answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "copied": 38,
+    "missing": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "held: supplied operations copy every visible answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "copied": 6,
+    "missing": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "multibyte: supplied operations copy every visible answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "copied": 12,
+    "missing": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "again: supplied operations copy every visible answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "copied": 12,
+    "missing": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "movedq: supplied operations copy every visible answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "copied": 23,
+    "missing": 0
+   }
+  },
+  {
+   "ok": true,
+   "check": "unresolved: supplied operations copy every visible answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "copied": 0,
+    "missing": 23
+   }
+  },
+  {
+   "ok": true,
+   "check": "autonomous R19 runs identically with 17 legacy decision functions raising",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "with the R13 direct byte removed, R19 runs with the R13 direct path raising as well",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "autonomous execution constructs no teacher and ignores every label",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "every executed operation is one controller decision (first and subsequent)",
+   "group": "mechanics",
+   "detail": {
+    "events": 694
+   }
+  },
+  {
+   "ok": true,
+   "check": "exactly one commitment per transaction unless its event limit is reached",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "a memory write never follows a recall within one position",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "register_lookup: batched suspend/resume equals byte-serial sessions (writes, recalls, commitments)",
+   "group": "mechanics",
+   "detail": {
+    "transactions": 64
+   }
+  },
+  {
+   "ok": true,
+   "check": "again: batched suspend/resume equals byte-serial sessions (writes, recalls, commitments)",
+   "group": "mechanics",
+   "detail": {
+    "transactions": 64
+   }
+  },
+  {
+   "ok": true,
+   "check": "erase: batched suspend/resume equals byte-serial sessions (writes, recalls, commitments)",
+   "group": "mechanics",
+   "detail": {
+    "transactions": 96
+   }
+  },
+  {
+   "ok": true,
+   "check": "changing one session never changes another session's operations or answers",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "si_only: gradients only on ['si']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "observe_only: gradients only on ['si', 'observe']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "observe",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "orient_only: gradients only on ['si', 'orient']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "orient",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "decide_only: gradients only on ['si', 'decide']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "decide",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "act_only: gradients only on ['si', 'act']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "act",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "observe_decide: gradients only on ['si', 'observe', 'decide']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "decide",
+     "observe",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "orient_observe: gradients only on ['si', 'observe', 'orient']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "observe",
+     "orient",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "mixed_batch: gradients only on ['si', 'observe', 'orient', 'decide', 'act']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "act",
+     "decide",
+     "observe",
+     "orient",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "accumulation: gradients only on ['si', 'observe', 'act']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "act",
+     "observe",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "delayed_publication: gradients only on ['si', 'observe']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "observe",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "a saved state continues bit for bit",
+   "group": "learning"
+  },
+  {
+   "ok": true,
+   "check": "no frozen parameter changes under training",
+   "group": "learning"
+  },
+  {
+   "ok": true,
+   "check": "exact on held-out addresses at mixed depth and depths 1, 4 and 8; at depth 16 at least 85%",
+   "group": "learning",
+   "detail": {
+    "result": {
+     "mixed": 512,
+     "depth_1": 512,
+     "depth_4": 512,
+     "depth_8": 512,
+     "depth_16": 512
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "resetting the controller state reduces multi-step chains to chance on the retained operator",
+   "group": "learning",
+   "detail": {
+    "reset": {
+     "mixed": 374,
+     "depth_1": 512,
+     "depth_4": 274,
+     "depth_8": 270,
+     "depth_16": 266
+    }
+   }
+  },
+  {
+   "ok": true,
+   "check": "autonomous chain answers after supervised training",
+   "group": "learning",
+   "detail": {
+    "correct": 106,
+    "total": 106
+   }
+  }
+ ]
+}

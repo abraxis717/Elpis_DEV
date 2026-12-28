@@ -1,0 +1,536 @@
+{
+ "suite": "q20_relational",
+ "phase": "R20",
+ "result": "PASS",
+ "utc": "2026-12-28T19:14:01+00:00",
+ "seed": 7,
+ "groups": [
+  "mechanics",
+  "learning"
+ ],
+ "checks_total": 54,
+ "checks_passed": 54,
+ "checks_failed": 0,
+ "failed": [],
+ "blocked": [],
+ "metrics": {
+  "overfit_sum": {
+   "correct": 60,
+   "total": 60
+  },
+  "overfit_spell": {
+   "correct": 99,
+   "total": 99
+  }
+ },
+ "notes": [],
+ "environment": {
+  "python": "3.11.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 4,
+  "torch": "2.8.0+cu128",
+  "torch_cuda_available": false,
+  "torch_threads": 1,
+  "numpy": "2.4.6"
+ },
+ "git": {
+  "commit": "38782853ff6309b2eb9d122937926a21c4f1b245",
+  "dirty": true
+ },
+ "checks": [
+  {
+   "ok": true,
+   "check": "attaching R20 changes no predecessor tensor; every addition is under relational.r20",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "every R20 parameter has exactly one owner among si, observe, orient, decide, act; none shared",
+   "group": "mechanics",
+   "detail": {
+    "by_owner": {
+     "si": 125820,
+     "observe": 82087,
+     "orient": 4175,
+     "decide": 130818,
+     "act": 7810
+    },
+    "relational": 110914
+   }
+  },
+  {
+   "ok": true,
+   "check": "R19 weights load into R20 by name; the new operation and read source start disfavoured",
+   "group": "mechanics",
+   "detail": {
+    "expanded": 9,
+    "new": 38
+   }
+  },
+  {
+   "ok": true,
+   "check": "no R20 request marker occurs in a predecessor family",
+   "group": "mechanics",
+   "detail": {
+    "clash": {}
+   }
+  },
+  {
+   "ok": true,
+   "check": "no R20 family asks a memory operation on the first byte",
+   "group": "mechanics",
+   "detail": {
+    "families": []
+   }
+  },
+  {
+   "ok": true,
+   "check": "tchain: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 23,
+    "correct": 23
+   }
+  },
+  {
+   "ok": true,
+   "check": "equal: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 20,
+    "correct": 20
+   }
+  },
+  {
+   "ok": true,
+   "check": "three: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 23,
+    "correct": 23
+   }
+  },
+  {
+   "ok": true,
+   "check": "accum: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 21,
+    "correct": 21
+   }
+  },
+  {
+   "ok": true,
+   "check": "sum: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 23,
+    "correct": 23
+   }
+  },
+  {
+   "ok": true,
+   "check": "order: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 22,
+    "correct": 22
+   }
+  },
+  {
+   "ok": true,
+   "check": "pickby: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 26,
+    "correct": 26
+   }
+  },
+  {
+   "ok": true,
+   "check": "cond: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 28,
+    "correct": 28
+   }
+  },
+  {
+   "ok": true,
+   "check": "recx: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 25,
+    "correct": 25
+   }
+  },
+  {
+   "ok": true,
+   "check": "comp2: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 13,
+    "correct": 13
+   }
+  },
+  {
+   "ok": true,
+   "check": "altrel: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 28,
+    "correct": 28
+   }
+  },
+  {
+   "ok": true,
+   "check": "fallback: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 17,
+    "correct": 17
+   }
+  },
+  {
+   "ok": true,
+   "check": "spell: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 38,
+    "correct": 38
+   }
+  },
+  {
+   "ok": true,
+   "check": "again: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 12,
+    "correct": 12
+   }
+  },
+  {
+   "ok": true,
+   "check": "compare_prev: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 12,
+    "correct": 12
+   }
+  },
+  {
+   "ok": true,
+   "check": "register_lookup: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 36,
+    "correct": 36
+   }
+  },
+  {
+   "ok": true,
+   "check": "relation: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 19,
+    "correct": 19
+   }
+  },
+  {
+   "ok": true,
+   "check": "absent: supplied decisions give every answer and report every missing one",
+   "group": "mechanics",
+   "detail": {
+    "scored": 22,
+    "correct": 22
+   }
+  },
+  {
+   "ok": true,
+   "check": "autonomous R20 runs identically with 17 legacy decision functions raising",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "with the R13 direct byte removed, R20 runs with the R13 direct path raising as well",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "autonomous execution constructs no teacher or annotation and ignores every label",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "every executed operation is one controller decision (first and subsequent)",
+   "group": "mechanics",
+   "detail": {
+    "events": 192
+   }
+  },
+  {
+   "ok": true,
+   "check": "exactly one commitment per transaction unless its event limit is reached",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "memory writes precede recalls; transformations and missed reads are bounded",
+   "group": "mechanics",
+   "detail": {
+    "combines": 211,
+    "max_misses": 3
+   }
+  },
+  {
+   "ok": true,
+   "check": "register_lookup: batched suspend/resume equals byte-serial sessions (writes, recalls, commitments, objectives)",
+   "group": "mechanics",
+   "detail": {
+    "transactions": 64,
+    "stored_objectives": 18,
+    "resumed": 12
+   }
+  },
+  {
+   "ok": true,
+   "check": "again: batched suspend/resume equals byte-serial sessions (writes, recalls, commitments, objectives)",
+   "group": "mechanics",
+   "detail": {
+    "transactions": 64,
+    "stored_objectives": 18,
+    "resumed": 15
+   }
+  },
+  {
+   "ok": true,
+   "check": "spell: batched suspend/resume equals byte-serial sessions (writes, recalls, commitments, objectives)",
+   "group": "mechanics",
+   "detail": {
+    "transactions": 80,
+    "stored_objectives": 22,
+    "resumed": 16
+   }
+  },
+  {
+   "ok": true,
+   "check": "direct transactions never store, overwrite or clear the objective",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "a resident edit before the resume invalidates the stored objective",
+   "group": "mechanics",
+   "detail": {
+    "loaded": [
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "changing one session never changes another session's operations or answers",
+   "group": "mechanics"
+  },
+  {
+   "ok": true,
+   "check": "packed serving returns the reference session's bytes exactly",
+   "group": "mechanics",
+   "detail": {
+    "differing": 0,
+    "packed": 92,
+    "bytes": 192
+   }
+  },
+  {
+   "ok": true,
+   "check": "si_only: gradients only on ['si']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "observe_only: gradients only on ['si', 'observe']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "observe",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "orient_only: gradients only on ['si', 'orient']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "orient",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "decide_only: gradients only on ['si', 'decide']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "decide",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "combine_only: gradients only on ['si', 'decide']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "decide",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "act_only: gradients only on ['si', 'act']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "act",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "observe_decide: gradients only on ['si', 'observe', 'decide']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "decide",
+     "observe",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "orient_observe: gradients only on ['si', 'observe', 'orient']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "observe",
+     "orient",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "mixed_batch: gradients only on ['si', 'observe', 'orient', 'decide', 'act']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "act",
+     "decide",
+     "observe",
+     "orient",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "accumulation: gradients only on ['si', 'observe', 'act']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "act",
+     "observe",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "delayed_publication: gradients only on ['si', 'observe']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "observe",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "second_operand: gradients only on ['si', 'observe']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "observe",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "objective_lifetime: gradients only on ['si', 'observe', 'orient', 'act']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "act",
+     "observe",
+     "orient",
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "count_interpretation: gradients only on ['si']; ineligible values, moments and step counts unchanged under AdamW with weight decay",
+   "group": "learning",
+   "detail": {
+    "owners": [
+     "si"
+    ]
+   }
+  },
+  {
+   "ok": true,
+   "check": "a saved state continues bit for bit",
+   "group": "learning"
+  },
+  {
+   "ok": true,
+   "check": "no frozen parameter changes under training",
+   "group": "learning"
+  },
+  {
+   "ok": true,
+   "check": "autonomous sum answers after supervised training",
+   "group": "learning",
+   "detail": {
+    "correct": 60,
+    "total": 60
+   }
+  },
+  {
+   "ok": true,
+   "check": "autonomous spell answers after supervised training",
+   "group": "learning",
+   "detail": {
+    "correct": 99,
+    "total": 99
+   }
+  }
+ ]
+}

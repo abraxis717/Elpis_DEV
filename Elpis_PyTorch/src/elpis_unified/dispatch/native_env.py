@@ -151,6 +151,11 @@ class Env:
     def _native_key(self, rows, key, targets):
         return key
 
+    def _pick(self, rows, scores: torch.Tensor) -> torch.Tensor:
+        """A learned discrete argument choice (a key segment, a memory operand) from its scores; a runtime that needs
+        credit for the choice may sample it."""
+        return scores.argmax(-1)
+
     def _native_result(self, rows, key, record, found, targets):
         return record, found
 
@@ -362,7 +367,7 @@ class Env:
     def _write(self, rows, u, targets, forced, losses):
         bank = self.banks['orient']
         key_logits, value_logits = bank.key(u), bank.value(u)
-        key, value = key_logits.argmax(-1), value_logits.argmax(-1)
+        key, value = self._pick(rows, key_logits), self._pick(rows, value_logits)
         if targets is not None:
             match, label = targets
             if losses is not None and match.any():
@@ -385,7 +390,7 @@ class Env:
 
     def _erase(self, rows, u, targets, forced, losses):
         logits = self.banks['orient'].key(u)
-        key = logits.argmax(-1)
+        key = self._pick(rows, logits)
         if targets is not None:
             match, label = targets
             if losses is not None and match.any():
@@ -399,7 +404,7 @@ class Env:
 
     def _recall(self, rows, u, targets, forced, losses):
         logits = self.banks['orient'].read(u)
-        source = logits.argmax(-1)
+        source = self._pick(rows, logits)
         if targets is not None:
             match, label = targets
             if losses is not None and match.any():
