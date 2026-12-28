@@ -6,7 +6,7 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "R18 delivered: PARTIAL (no mechanism established, R13 stays selected); next boundary in CONTINUATION.md",
+ "active_phase": "R19 delivered: PARTIAL (authoritative dispatch established, promotion criteria unmet, R13 stays selected); next boundary in CONTINUATION.md",
  "completed_phases": [
   "R0",
   "R1",
@@ -26,7 +26,8 @@
   "R15",
   "R16",
   "R17",
-  "R18"
+  "R18",
+  "R19"
  ],
  "phase_status": {
   "R0": "PASS",
@@ -47,9 +48,10 @@
   "R15": "PARTIAL",
   "R16": "PARTIAL",
   "R17": "PARTIAL",
-  "R18": "PARTIAL"
+  "R18": "PARTIAL",
+  "R19": "PARTIAL"
  },
- "latest_implementation_commit": "dfbdc1f513acc42c209bb7a21f2bb7a9e73dc553",
+ "latest_implementation_commit": "c2f1c8a8e2385d1c80fa9d48e47e2cfb9143f958",
  "components": {
   "HARP": "SESSION_PASS_SWARM_SEAL_CORRECTED_16_KEY_RETRIEVAL_AT_CHANCE",
   "ERSA": "GRADIENT_PASS",
@@ -407,6 +409,39 @@
    "regression": "1021/1021",
    "experimental": "80/82 (inherited q6_experts delay4 seeds 40001 and 7)",
    "validate": "38 suites"
+  }
+ },
+ "si_control_r19": {
+  "programme": "ELPIS_SI_AUTHORITATIVE_CONTROL_R19",
+  "base": "pytorch/si-orchestration-r18 (R18 not merged when R19 started)",
+  "branch": "pytorch/si-authoritative-control-r19",
+  "selected": "the R13 configuration, unchanged; R19 is opt-in (dispatch.banks.attach)",
+  "entry_point": "SI_CONTROL_R19.md",
+  "results": "evidence/R19/FINDINGS.md",
+  "gates": {
+   "representation": "PASS",
+   "depth": "PASS (16 hops 1.00, trained to 4)",
+   "faculty": "FAIL",
+   "composition": "FAIL",
+   "preservation": "BLOCKED (faculty_retention has no analogue)",
+   "protected_cells": "FAIL",
+   "runtime": "sub-millisecond FAIL; CUDA BLOCKED"
+  },
+  "unmet_targets": [
+   "operand selection 0.95 (0.70-0.80)",
+   "held-out register chain on seeds 7 and 123",
+   "missing support unresolved 0.95 on seeds 40001 and 7",
+   "protected cells on every seed",
+   "sub-millisecond complete byte",
+   "CUDA qualification"
+  ],
+  "production_qualified": false,
+  "qualification": {
+   "tested_commit": "c2f1c8a8e238",
+   "validate": "39 suites",
+   "fast": "441/441 (2 blocked)",
+   "regression": "1064/1064 (36 blocked)",
+   "experimental": "80/82 (inherited q6_experts delay4 seeds 40001 and 7)"
   }
  }
 }

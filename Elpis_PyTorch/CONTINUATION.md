@@ -232,6 +232,23 @@ Next boundary:
    needs stage-level preservation of the parent's decisions.
 5. Do not extend SI without a task that needs its persisted state and that continuation alone cannot solve.
 
+## SI-authoritative control (R19)
+
+Start with `evidence/R19/FINDINGS.md` and `NEGATIVE_RESULTS.md`, then `SI_CONTROL_R19.md`. Requalify with
+`qualification/run_ci.py` (`q19_dispatch`); reproduce with `evidence/R19/REPRODUCTION_COMMANDS.md`. R19 is opt-in;
+nothing changes unless `dispatch.banks.attach` is called.
+
+Next boundary:
+
+1. **Key format after a miss.** Randomize filler alphabets in training so the request cannot pick the key format, and
+   train the retry after an observation that found nothing (`works`, `walk`: 0.99 with trained fillers, 0.02-0.97 with
+   the entries' fillers).
+2. **Multi-operand computation** (`sum`, `three`, `join`, `accum`): a supervised compute stage; most lost protected cells.
+3. **Held-out register chain** on seeds 7 and 123 (second operand).
+4. **Counting beyond the trained depth** (train to 16 or give counts a structured code); 16-hop supplied counting is
+   unstable.
+5. **Latency**: a packed serving path (SI control about 5 ms per direct byte in eager PyTorch).
+
 ## Boundaries to keep
 
 - New behavior goes in `src/elpis_unified/`; conserved trees stay byte-identical.
