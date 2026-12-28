@@ -1,0 +1,334 @@
+{
+ "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+ "torch": "2.8.0+cu128",
+ "threads": 1,
+ "bytes": 80,
+ "note": "untrained weights; operations scripted; CPU only",
+ "models": {
+  "dev": {
+   "total_parameters": 1480012,
+   "scripts": {
+    "act": {
+     "reference": {
+      "p50_us": 8999,
+      "p95_us": 9397,
+      "p99_us": 9580
+     },
+     "packed": {
+      "p50_us": 8817,
+      "p95_us": 9154,
+      "p99_us": 10078
+     },
+     "executed_trainable_per_byte": 350717,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 2,
+     "experts_total": 5,
+     "module_group_us_per_byte": {
+      "act_bank": 244,
+      "si_controller": 1243,
+      "si_specialists": 258
+     },
+     "matmul_flops_per_byte": 6169045,
+     "hooked_total_us_per_byte": 10055
+    },
+    "observe_act": {
+     "reference": {
+      "p50_us": 17429,
+      "p95_us": 17859,
+      "p99_us": 18175
+     },
+     "packed": {
+      "p50_us": 17297,
+      "p95_us": 17896,
+      "p99_us": 18415
+     },
+     "executed_trainable_per_byte": 457636,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 3,
+     "experts_total": 5,
+     "module_group_us_per_byte": {
+      "act_bank": 260,
+      "observe_bank": 252,
+      "si_controller": 2546,
+      "si_specialists": 505
+     },
+     "matmul_flops_per_byte": 10691133,
+     "hooked_total_us_per_byte": 19664
+    },
+    "multi": {
+     "reference": {
+      "p50_us": 44131,
+      "p95_us": 47921,
+      "p99_us": 51882
+     },
+     "packed": {
+      "p50_us": 44062,
+      "p95_us": 45213,
+      "p99_us": 47577
+     },
+     "executed_trainable_per_byte": 564877,
+     "executed_frozen_per_byte": 462604,
+     "experts_run_per_byte": 5,
+     "experts_total": 5,
+     "module_group_us_per_byte": {
+      "act_bank": 257,
+      "apra_frozen": 475,
+      "decide_bank": 513,
+      "observe_bank": 519,
+      "orient_bank": 270,
+      "si_controller": 7223,
+      "si_specialists": 1504
+     },
+     "matmul_flops_per_byte": 29598585,
+     "hooked_total_us_per_byte": 48307
+    }
+   }
+  },
+  "5M": {
+   "total_parameters": 4998476,
+   "scripts": {
+    "act": {
+     "reference": {
+      "p50_us": 10748,
+      "p95_us": 11024,
+      "p99_us": 11713
+     },
+     "packed": {
+      "p50_us": 10812,
+      "p95_us": 11145,
+      "p99_us": 11913
+     },
+     "executed_trainable_per_byte": 1095677,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 2,
+     "experts_total": 18,
+     "module_group_us_per_byte": {
+      "act_bank": 460,
+      "si_context": 821,
+      "si_controller": 1689,
+      "si_specialists": 396
+     },
+     "matmul_flops_per_byte": 18264167,
+     "hooked_total_us_per_byte": 12662
+    },
+    "observe_act": {
+     "reference": {
+      "p50_us": 20364,
+      "p95_us": 22620,
+      "p99_us": 23136
+     },
+     "packed": {
+      "p50_us": 20016,
+      "p95_us": 20658,
+      "p99_us": 20878
+     },
+     "executed_trainable_per_byte": 1421092,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 3,
+     "experts_total": 18,
+     "module_group_us_per_byte": {
+      "act_bank": 359,
+      "observe_bank": 362,
+      "si_context": 814,
+      "si_controller": 3229,
+      "si_specialists": 742
+     },
+     "matmul_flops_per_byte": 34643614,
+     "hooked_total_us_per_byte": 22740
+    },
+    "multi": {
+     "reference": {
+      "p50_us": 49541,
+      "p95_us": 53217,
+      "p99_us": 54541
+     },
+     "packed": {
+      "p50_us": 49085,
+      "p95_us": 50444,
+      "p99_us": 50902
+     },
+     "executed_trainable_per_byte": 2158541,
+     "executed_frozen_per_byte": 462604,
+     "experts_run_per_byte": 6,
+     "experts_total": 18,
+     "module_group_us_per_byte": {
+      "act_bank": 375,
+      "apra_frozen": 553,
+      "decide_bank": 791,
+      "observe_bank": 707,
+      "orient_bank": 366,
+      "si_context": 968,
+      "si_controller": 9276,
+      "si_specialists": 2061
+     },
+     "matmul_flops_per_byte": 101086596,
+     "hooked_total_us_per_byte": 54384
+    }
+   }
+  },
+  "elpis-200m": {
+   "total_parameters": 200044876,
+   "scripts": {
+    "act": {
+     "reference": {
+      "p50_us": 18500,
+      "p95_us": 19491,
+      "p99_us": 19812
+     },
+     "packed": {
+      "p50_us": 18843,
+      "p95_us": 19982,
+      "p99_us": 21188
+     },
+     "executed_trainable_per_byte": 13614301,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 3,
+     "experts_total": 159,
+     "module_group_us_per_byte": {
+      "act_bank": 856,
+      "si_context": 2391,
+      "si_controller": 5587,
+      "si_specialists": 903
+     },
+     "matmul_flops_per_byte": 251339340,
+     "hooked_total_us_per_byte": 20476
+    },
+    "observe_act": {
+     "reference": {
+      "p50_us": 33309,
+      "p95_us": 34077,
+      "p99_us": 34570
+     },
+     "packed": {
+      "p50_us": 34131,
+      "p95_us": 35773,
+      "p99_us": 37162
+     },
+     "executed_trainable_per_byte": 17289636,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 5,
+     "experts_total": 159,
+     "module_group_us_per_byte": {
+      "act_bank": 874,
+      "observe_bank": 884,
+      "si_context": 2435,
+      "si_controller": 10774,
+      "si_specialists": 1769
+     },
+     "matmul_flops_per_byte": 493326242,
+     "hooked_total_us_per_byte": 36331
+    },
+    "multi": {
+     "reference": {
+      "p50_us": 84592,
+      "p95_us": 87738,
+      "p99_us": 89997
+     },
+     "packed": {
+      "p50_us": 85752,
+      "p95_us": 88543,
+      "p99_us": 89410
+     },
+     "executed_trainable_per_byte": 27039565,
+     "executed_frozen_per_byte": 462604,
+     "experts_run_per_byte": 12,
+     "experts_total": 159,
+     "module_group_us_per_byte": {
+      "act_bank": 870,
+      "apra_frozen": 570,
+      "decide_bank": 1735,
+      "observe_bank": 1747,
+      "orient_bank": 883,
+      "si_context": 2477,
+      "si_controller": 31243,
+      "si_specialists": 5125
+     },
+     "matmul_flops_per_byte": 1460895168,
+     "hooked_total_us_per_byte": 91333
+    }
+   }
+  },
+  "elpis-500m": {
+   "total_parameters": 499906204,
+   "scripts": {
+    "act": {
+     "reference": {
+      "p50_us": 27633,
+      "p95_us": 29956,
+      "p99_us": 31630
+     },
+     "packed": {
+      "p50_us": 26988,
+      "p95_us": 37139,
+      "p99_us": 37941
+     },
+     "executed_trainable_per_byte": 29960477,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 4,
+     "experts_total": 165,
+     "module_group_us_per_byte": {
+      "act_bank": 1578,
+      "si_context": 6569,
+      "si_controller": 8309,
+      "si_specialists": 1535
+     },
+     "matmul_flops_per_byte": 408609010,
+     "hooked_total_us_per_byte": 29512
+    },
+    "observe_act": {
+     "reference": {
+      "p50_us": 47316,
+      "p95_us": 57774,
+      "p99_us": 66186
+     },
+     "packed": {
+      "p50_us": 46677,
+      "p95_us": 53170,
+      "p99_us": 72961
+     },
+     "executed_trainable_per_byte": 34882804,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 5,
+     "experts_total": 165,
+     "module_group_us_per_byte": {
+      "act_bank": 1668,
+      "observe_bank": 1670,
+      "si_context": 7036,
+      "si_controller": 17427,
+      "si_specialists": 3256
+     },
+     "matmul_flops_per_byte": 789836239,
+     "hooked_total_us_per_byte": 50614
+    },
+    "multi": {
+     "reference": {
+      "p50_us": 117269,
+      "p95_us": 125523,
+      "p99_us": 137828
+     },
+     "packed": {
+      "p50_us": 120120,
+      "p95_us": 131388,
+      "p99_us": 135549
+     },
+     "executed_trainable_per_byte": 54930205,
+     "executed_frozen_per_byte": 462604,
+     "experts_run_per_byte": 11,
+     "experts_total": 165,
+     "module_group_us_per_byte": {
+      "act_bank": 1708,
+      "apra_frozen": 778,
+      "decide_bank": 3615,
+      "observe_bank": 3823,
+      "orient_bank": 1847,
+      "si_context": 7668,
+      "si_controller": 55428,
+      "si_specialists": 10471
+     },
+     "matmul_flops_per_byte": 2315001709,
+     "hooked_total_us_per_byte": 131395
+    }
+   }
+  }
+ }
+}
