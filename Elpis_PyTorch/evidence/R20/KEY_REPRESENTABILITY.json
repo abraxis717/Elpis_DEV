@@ -1,0 +1,575 @@
+{
+ "collisions": {
+  "recall_versus_window": {
+   "expect": "distinct",
+   "r19": {
+    "collision": false,
+    "content": [
+     [
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72
+     ],
+     [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+     ]
+    ],
+    "content_equal": false,
+    "features_equal": false
+   },
+   "r20": {
+    "collision": false,
+    "content": [
+     [
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72
+     ],
+     [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+     ]
+    ],
+    "content_equal": false,
+    "features_equal": false
+   }
+  },
+  "record_versus_previous_payload": {
+   "expect": "distinct",
+   "r19": {
+    "collision": true,
+    "content": [
+     [
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66
+     ],
+     [
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67
+     ]
+    ],
+    "content_equal": false,
+    "features_equal": true
+   },
+   "r20": {
+    "collision": false,
+    "content": [
+     [
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66
+     ],
+     [
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67
+     ]
+    ],
+    "content_equal": false,
+    "features_equal": false
+   }
+  },
+  "same_bytes_different_order": {
+   "expect": "distinct",
+   "r19": {
+    "collision": false,
+    "content": [
+     [
+      66,
+      65,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      65,
+      66,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "content_equal": false,
+    "features_equal": false
+   },
+   "r20": {
+    "collision": false,
+    "content": [
+     [
+      66,
+      65,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      65,
+      66,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "content_equal": false,
+    "features_equal": false
+   }
+  },
+  "same_first_byte_different_rest": {
+   "expect": "distinct",
+   "r19": {
+    "collision": true,
+    "content": [
+     [
+      65,
+      66,
+      48,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      65,
+      66,
+      49,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "content_equal": false,
+    "features_equal": true
+   },
+   "r20": {
+    "collision": false,
+    "content": [
+     [
+      65,
+      66,
+      48,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      65,
+      66,
+      49,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "content_equal": false,
+    "features_equal": false
+   }
+  },
+  "same_last_byte_different_prefix": {
+   "expect": "distinct",
+   "r19": {
+    "collision": false,
+    "content": [
+     [
+      65,
+      66,
+      48,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      67,
+      68,
+      48,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "content_equal": false,
+    "features_equal": false
+   },
+   "r20": {
+    "collision": false,
+    "content": [
+     [
+      65,
+      66,
+      48,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      67,
+      68,
+      48,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "content_equal": false,
+    "features_equal": false
+   }
+  },
+  "two_tuples_no_visible_relation": {
+   "expect": "provenance only",
+   "r19": {
+    "collision": true,
+    "content": [
+     [
+      65,
+      66,
+      48,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      67,
+      68,
+      49,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "content_equal": false,
+    "features_equal": true
+   },
+   "r20": {
+    "collision": true,
+    "content": [
+     [
+      65,
+      66,
+      48,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      67,
+      68,
+      49,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "content_equal": false,
+    "features_equal": true
+   }
+  },
+  "unseen_bytes": {
+   "expect": "distinct",
+   "r19": {
+    "collision": false,
+    "content": [
+     [
+      245,
+      245,
+      245,
+      245,
+      245,
+      245,
+      245,
+      245
+     ],
+     [
+      193,
+      193,
+      193,
+      193,
+      193,
+      193,
+      193,
+      193
+     ]
+    ],
+    "content_equal": false,
+    "features_equal": false
+   },
+   "r20": {
+    "collision": false,
+    "content": [
+     [
+      245,
+      245,
+      245,
+      245,
+      245,
+      245,
+      245,
+      245
+     ],
+     [
+      193,
+      193,
+      193,
+      193,
+      193,
+      193,
+      193,
+      193
+     ]
+    ],
+    "content_equal": false,
+    "features_equal": false
+   }
+  },
+  "window_byte_equals_record_byte": {
+   "expect": "equivalent",
+   "r19": {
+    "collision": false,
+    "content": [
+     [
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70
+     ],
+     [
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70
+     ]
+    ],
+    "content_equal": true,
+    "features_equal": true
+   },
+   "r20": {
+    "collision": false,
+    "content": [
+     [
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70
+     ],
+     [
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70
+     ]
+    ],
+    "content_equal": true,
+    "features_equal": true
+   }
+  },
+  "zero_bytes_in_tuple": {
+   "expect": "distinct",
+   "r19": {
+    "collision": true,
+    "content": [
+     [
+      65,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      65,
+      66,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "content_equal": false,
+    "features_equal": true
+   },
+   "r20": {
+    "collision": false,
+    "content": [
+     [
+      65,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      65,
+      66,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "content_equal": false,
+    "features_equal": false
+   }
+  }
+ },
+ "screen_programs": {
+  "123": {
+   "failures": {
+    "FIRST_SEGMENT_WRONG": 224,
+    "LITERAL_SELECTED_INCORRECTLY": 132,
+    "POINTER_SELECTED_INCORRECTLY": 449,
+    "SECOND_SEGMENT_WRONG": 357,
+    "WRONG_RELATIONAL_ROLE": 357,
+    "WRONG_SUBSEQUENT_READ": 224,
+    "chosen_recall_for_v0/v1/v2/v3/v4/v5/v6/v7": 447,
+    "chosen_w2_for_": 1,
+    "chosen_w2_for_w3": 1,
+    "failed": 499,
+    "not_a_key_divergence": 141
+   },
+   "gold_keys": {
+    "composable": 5181
+   },
+   "rows": 32,
+   "seed": 123
+  },
+  "40001": {
+   "failures": {
+    "FIRST_SEGMENT_WRONG": 65,
+    "LITERAL_SELECTED_INCORRECTLY": 51,
+    "POINTER_SELECTED_INCORRECTLY": 136,
+    "SECOND_SEGMENT_WRONG": 122,
+    "WRONG_RELATIONAL_ROLE": 122,
+    "WRONG_SUBSEQUENT_READ": 71,
+    "chosen_recall_for_v0/v1/v2/v3/v4/v5/v6/v7": 136,
+    "failed": 254,
+    "not_a_key_divergence": 132
+   },
+   "gold_keys": {
+    "composable": 4938
+   },
+   "rows": 32,
+   "seed": 40001
+  },
+  "7": {
+   "failures": {
+    "FIRST_SEGMENT_WRONG": 220,
+    "LITERAL_SELECTED_INCORRECTLY": 87,
+    "POINTER_SELECTED_INCORRECTLY": 422,
+    "SECOND_SEGMENT_WRONG": 289,
+    "WRONG_RELATIONAL_ROLE": 289,
+    "WRONG_SUBSEQUENT_READ": 220,
+    "chosen_recall_for_v0/v1/v2/v3/v4/v5/v6/v7": 422,
+    "failed": 542,
+    "not_a_key_divergence": 235
+   },
+   "gold_keys": {
+    "composable": 4816
+   },
+   "rows": 32,
+   "seed": 7
+  }
+ }
+}

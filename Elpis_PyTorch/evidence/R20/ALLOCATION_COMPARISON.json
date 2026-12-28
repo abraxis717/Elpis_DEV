@@ -1,0 +1,112 @@
+{
+ "act_compute_s8": {
+  "assays": {
+   "altrel": 1.0,
+   "comp2": 1.0,
+   "comp3": 1.0,
+   "cond": 0.5312,
+   "diff": 0.7188,
+   "fallback": 1.0,
+   "order": 1.0,
+   "pickby": 1.0,
+   "recx": 0.5859
+  },
+  "capabilities": {
+   "APRA_NATIVE_REFINEMENTS": 0.6,
+   "CARRIED_STATE": 0.8804,
+   "DELAYED_RECALL": 1.0,
+   "DEPTH_16": 1.0,
+   "DEPTH_4": 1.0,
+   "DEPTH_8": 1.0,
+   "DIRECT": 0.7025,
+   "LOOKUP": 0.9903,
+   "MISSING_EVIDENCE": 0.8914,
+   "OPERAND_SELECTION": 0.886,
+   "REGISTER_CHAIN": 0.9939,
+   "REGISTER_RETENTION": 1.0,
+   "RELATIONAL_COMPOSITION": 0.998,
+   "REVISION": 1.0,
+   "TEMPORAL_CREDIT": 1.0,
+   "TWO_HOP": 0.9958,
+   "UNSEEN_IDENTITIES": 0.5083
+  },
+  "mean_joint": 0.8482,
+  "multibyte": 0.9755,
+  "parameters": {
+   "act": 203587,
+   "decide": 57506,
+   "observe": 82087,
+   "orient": 4175,
+   "si": 125820
+  },
+  "total_parameters": 473175
+ },
+ "conditioned_reads_s8": {
+  "assays": {
+   "altrel": 1.0,
+   "comp2": 1.0,
+   "comp3": 1.0,
+   "cond": 0.2422,
+   "diff": 0.2344,
+   "fallback": 1.0,
+   "order": 0.9844,
+   "pickby": 1.0,
+   "recx": 0.2109
+  },
+  "capabilities": {
+   "APRA_NATIVE_REFINEMENTS": 0.6,
+   "CARRIED_STATE": 0.8926,
+   "DELAYED_RECALL": 0.9961,
+   "DEPTH_16": 1.0,
+   "DEPTH_4": 1.0,
+   "DEPTH_8": 1.0,
+   "DIRECT": 0.7025,
+   "LOOKUP": 0.9903,
+   "MISSING_EVIDENCE": 0.8812,
+   "OPERAND_SELECTION": 0.9003,
+   "REGISTER_CHAIN": 0.8889,
+   "REGISTER_RETENTION": 1.0,
+   "RELATIONAL_COMPOSITION": 1.0,
+   "REVISION": 1.0,
+   "TEMPORAL_CREDIT": 0.9961,
+   "TWO_HOP": 0.9958,
+   "UNSEEN_IDENTITIES": 0.5816
+  },
+  "mean_joint": 0.8311,
+  "multibyte": 0.9472,
+  "parameters": {
+   "act": 7810,
+   "decide": 130818,
+   "observe": 65383,
+   "orient": 4175,
+   "si": 125820
+  },
+  "total_parameters": 334006
+ },
+ "paired": {
+  "entries": 118,
+  "largest_gains": {
+   "join": 0.7578,
+   "r14_erase": 0.4326,
+   "r14_register_chain": 0.0833,
+   "register_chase": 0.1484,
+   "sum": 0.418,
+   "sum_fresh": 0.1133,
+   "three": 0.3828,
+   "walk_c6": 0.0977
+  },
+  "largest_losses": {
+   "again_fresh": -0.0195,
+   "compare_prev_fresh": -0.0293,
+   "equal_fresh": -0.2812,
+   "equal_unseen": -0.4023,
+   "inverse_fresh": -0.0977,
+   "shared_fresh": -0.0859,
+   "works": -0.0078,
+   "works_irrelevant": -0.0078
+  },
+  "mean_difference": 0.0171,
+  "significantly_better": 21,
+  "significantly_worse": 4
+ }
+}

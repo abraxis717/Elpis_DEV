@@ -37,6 +37,10 @@ Protected cells: one failure, `equal` 0.949 on seed 123.
 * **Warm start.** A fresh start at twice the schedule learns arithmetic much better (`sum` 0.95) and loses the register
   chain (0.12); seed 40001 only.
 
+* **Latency.** The complete direct byte (packed) is 5.96 ms p50, above the 5 ms intermediate and 1 ms final targets.
+  Without packing R20 is slower than R19 (12.1 against 10.1 ms), with reads and 16 hops slower too (135 against 86 ms),
+  and swarm throughput is about a third lower.
+
 ## Not done
 
 No CUDA (no device). No new capacity for Orient or SI (no diagnosed bottleneck). The joint-pair and combined arms were

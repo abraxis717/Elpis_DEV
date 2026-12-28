@@ -76,6 +76,23 @@ the remaining errors are still mostly keys there.
   0.97) and multi-byte 0.995, but the held-out register chain mostly lost (0.12); mean joint 0.841. The warm start
   appears to hold R19's compute head back; schedule length is confounded with it.
 
+## Performance (`PERFORMANCE.json`; one CPU thread, seed 40001; no CUDA)
+
+| per byte, p50 (p99) | R20 packed | R20 reference | R19 |
+|---|---|---|---|
+| direct, complete | 5.96 ms (6.54) | 12.06 ms (13.32) | 10.13 ms (12.17) |
+| direct, control only | 2.77 ms | 6.99 ms | 5.16 ms |
+| one read | 23.6 ms | 24.9 ms | 19.7 ms |
+| two reads | 27.3 ms | 31.1 ms | 24.1 ms |
+| 16 hops | | 135 ms | 86 ms |
+
+An SI event costs about 1.0 ms in all three; the rest of control is eager-PyTorch construction of the publications
+(8,842 operations and 1,982 allocations per direct byte on the reference path, 4,812 and 1,099 packed). One direct byte
+invokes SI once, frozen orientation once and the R13 direct path once; no Observe or Decide bank. Packed serving equals
+the reference on 2,368 of 2,368 bytes (2,121 packed). The 5 ms intermediate target is missed. Swarm throughput is lower
+than R19 at every size (1,024 sessions: 2,056 against 3,056 complete bytes per second). Persistent state per session
+33,977 bytes; shared bank weights 1.89 MB (R19 1.73 MB); frozen weights 3.61 MB; peak activations for one byte 103 kB.
+
 ## Integrity
 
 Frozen digests unchanged in every run. Optimizer isolation on the confirmed weights: `OPTIMIZER_ISOLATION.json`.
