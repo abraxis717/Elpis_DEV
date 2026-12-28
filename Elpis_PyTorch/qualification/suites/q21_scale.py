@@ -311,6 +311,29 @@ def sessions(suite, torch, corpus):
                 clock=carried.memory.clock)
 
 
+def lookahead(suite, torch):
+    from elpis_unified.dispatch.r20 import attach, evaluate, train
+    from elpis_unified.dispatch.r20.config import R20Config
+    from elpis_unified.scale import factory
+    towers = []
+    for on in (False, True):
+        tower = factory.build_tower(7)
+        attach(tower, R20Config(lookahead=on))
+        towers.append(tower)
+    plain, ahead = (t.relational.r20.state_dict() for t in towers)
+    ep = train.episode_of('spell', 7, 6, 3, 2, torch.Generator().manual_seed(2))
+    a, b = evaluate.run(towers[0], ep), evaluate.run(towers[1], ep)
+    env = evaluate.run(towers[1], ep, mode='supplied_both')
+    rows = torch.arange(env.n)
+    letters = env.obj_has & (env.obj_prog == 1)
+    suite.check(set(ahead) - set(plain) == {'act.ahead.weight'}
+                and all(torch.equal(plain[k], ahead[k]) for k in plain)
+                and torch.equal(a.answer, b.answer)
+                and bool((env._remaining(rows)[letters] == env.obj_rec[letters, 3]).all()),
+                'the keep-decision lookahead is opt-in, starts neutral and reads the byte that would remain',
+                resumed_rows=int(letters.sum()))
+
+
 def legacy_unreachable(suite, torch, corpus):
     from elpis_unified.native import engine, r17
     from elpis_unified.relational import memory_training
@@ -425,6 +448,7 @@ def main() -> int:
             corpus_data(s, torch, corpus, directory)
             checkpoints(s, torch, corpus, work)
             sessions(s, torch, corpus)
+            lookahead(s, torch)
             legacy_unreachable(s, torch, corpus)
             command_line(s, torch, work)
         suite.run_groups([('mechanics', mechanics), ('learning', lambda s: learning(s, torch, work))])
