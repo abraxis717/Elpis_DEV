@@ -79,6 +79,23 @@ def supplied(suite, torch):
                     scored=int(mask.sum()), correct=int(right[mask].sum()))
 
 
+def recipe(suite, torch):
+    """§12, no contradictory labels on identical prefixes: a new request marker never occurs in a predecessor family's
+    input, and no new family asks a memory operation on the first byte, which it shares with the predecessor's lookups."""
+    from elpis_unified.dispatch.r20 import tasks, train
+    markers = {tasks.RECX, tasks.SPELL, tasks.MORE, tasks.ALT, tasks.FALLBACK, tasks.ORDER, tasks.DIFF, tasks.PICKBY,
+               tasks.COND, tasks.COMP2, tasks.COMP3}
+    clash = {f: sorted(markers & set(episode(torch, f, rows=16, step=5).x.unique().tolist())) for f in train.R19_ALL}
+    suite.check(not any(clash.values()), 'no R20 request marker occurs in a predecessor family',
+                clash={f: v for f, v in clash.items() if v})
+    early = []
+    for family in tasks.NEW20:
+        ops = episode(torch, family, rows=16, step=5).ops
+        if bool((ops['write'][:, 0] | ops['erase'][:, 0] | ops['read'][:, 0]).any()):
+            early.append(family)
+    suite.check(not early, 'no R20 family asks a memory operation on the first byte', families=early)
+
+
 def legacy_raising(suite, torch):
     from elpis_unified.dispatch.r20 import evaluate
     from elpis_unified.native import engine, r17
@@ -369,7 +386,7 @@ def main() -> int:
     torch.set_num_threads(1)
     suite = Suite('q20_relational', 'R20', seed=7)
     group = lambda *parts: (lambda s: [part(s, torch) for part in parts])                    # noqa: E731
-    suite.run_groups([('mechanics', group(ownership, supplied, legacy_raising, no_labels, authority, serial_parity,
+    suite.run_groups([('mechanics', group(ownership, recipe, supplied, legacy_raising, no_labels, authority, serial_parity,
                                           lifecycle, sessions_independent, packed_serving)),
                       ('learning', group(isolation_cases, small_overfit))])
     return suite.finish()

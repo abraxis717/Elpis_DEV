@@ -89,3 +89,23 @@ Two recipe defects found in the screening runs, fixed for every confirmation run
 
 Also confirmed at the full schedule, on seed 40001 only, as the §16 allocation comparison (arm 3, compact Act):
 `conditioned_reads`, the best Decide-transformation arm under the same rule.
+
+## Amendment 2 (after the first confirmation, before retraining)
+
+The first confirmation (commit b3d8745; `CONFIRMATION_BEFORE_AMENDMENT_2.json`) failed protected cells that traced to
+two defects in R20's episode generators, both contradictory labels on identical inputs (§12):
+
+1. `fallback`'s request marker 0xB6 is the predecessor's `redirect` marker, so one request had two programs.
+   `redirect` (R19 1.00) read extra keys (joint 0.36 / 0.00 / 1.00 on seeds 40001 / 7 / 123) and `fallback` was not
+   learnable (0.25 / 0.03 / 0.00).
+2. `recx` wrote its name at byte 0, where the held and register-lookup families write the looked-up value and lookups
+   write nothing. Seeds 40001 and 7 learned `recx`'s write and lost the held snapshot (0.07 / 0.51; R19 1.00).
+
+Fixes: `fallback` uses 0xA7 (unused); `recx` writes the name at byte 1 (`const0` = previous byte), the register
+families' convention. q20 now checks both. A sealed-split assay fault is also fixed: it renamed into the fresh pool
+alone, one byte fewer than the names, and failed without producing numbers; it now draws from both sealed pools.
+
+All confirmation arms (`act_compute` on three seeds, `conditioned_reads` on seed 40001, regime C, the fresh arm) are
+retrained from the same warm starts with the same schedule, and every evaluation is repeated. Screening is not
+repeated (the defects were common to all arms). The defects were found on test-split results, so the second
+confirmation is not blind to them; no gate, threshold, split or entry changes.

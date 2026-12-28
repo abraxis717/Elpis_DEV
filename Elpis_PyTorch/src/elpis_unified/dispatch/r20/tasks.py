@@ -20,7 +20,7 @@ from ...relational import fixtures14 as f14
 from ...si import tasks as tasks18
 
 # request markers of the new families (unused bytes outside every alphabet)
-RECX, SPELL, MORE, ALT, FALLBACK, ORDER = 0xA6, 0xAE, 0xAF, 0xB0, 0xB6, 0xB7
+RECX, SPELL, MORE, ALT, FALLBACK, ORDER = 0xA6, 0xAE, 0xAF, 0xB0, 0xA7, 0xB7
 DIFF, PICKBY, COND, COMP2, COMP3 = 0xBB, 0xBC, 0xBD, 0xBE, 0xBF
 NEW20 = ('diff', 'order', 'pickby', 'cond', 'comp2', 'comp3', 'recx', 'altrel', 'fallback', 'spell', 'absent')
 NEW18 = tasks18.NEW18
@@ -202,8 +202,9 @@ def comp3(seed, rows=8, length=32, *, ask_rate=0.12, questions=None):
 
 
 def recx(seed, rows=8, length=32, *, ask_rate=0.12, questions=None):
-    """A name at position 0; later ``R B``: the sum of the remembered name's and B's digits (a register-derived
-    operand, retrieval and transformation)."""
+    """A name at position 0, remembered at position 1 (the register families' convention: at position 0 the prefix is
+    that of a lookup); later ``R B``: the sum of the name's and B's digits (register operand, retrieval and
+    transformation)."""
     b = _Builder('recx', seed, rows, length)
     g = b.g
     for r in range(rows):
@@ -211,7 +212,7 @@ def recx(seed, rows=8, length=32, *, ask_rate=0.12, questions=None):
         b.tables[r] = tasks._pages(g, records)
         a = r15._choice(g, list(NAMES))
         b.ep.x[r, 0] = a
-        f14._write(b.ep.ops, r, 0, 'const0', 'cur')
+        f14._write(b.ep.ops, r, 1, 'const0', 'prev')
         for t in tasks._positions(g, length, ask_rate, questions, start=4, step=6):
             c = r15._choice(g, [n for n in NAMES if n != a])
             keys = [tasks._key((a,)), tasks._key((c,))]

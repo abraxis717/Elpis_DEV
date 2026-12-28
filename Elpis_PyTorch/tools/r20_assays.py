@@ -121,8 +121,9 @@ def evaluate(model: Model, episodes: list) -> dict:
 # ------------------------------------------------------------------ episodes
 def family(name: str, seed: int, split: str, index: int, rows: int, **options):
     ep = tasks20.make(name, seed_of(seed, split, index), rows, **options)
-    if split == 'sealed':
-        ep = tasks20.rename(ep, torch.Generator().manual_seed(seed_of(seed, split, index)), pool=r17.FRESH)
+    if split == 'sealed':                        # both sealed identity ranges: FRESH alone has one byte too few
+        ep = tasks20.rename(ep, torch.Generator().manual_seed(seed_of(seed, split, index)),
+                            pool=tuple(r17.FRESH) + tuple(tasks.UNSEEN))
     return ep
 
 
