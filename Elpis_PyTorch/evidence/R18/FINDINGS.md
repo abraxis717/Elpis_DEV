@@ -3,13 +3,14 @@
 **PARTIAL. Nothing is promoted; R13 stays the selected reference.** CPU only; `PRODUCTION_QUALIFIED=false`.
 
 The cheaper mechanism wins: R17's factored stopping head (no SI, +20,496 parameters), evaluated as a reference on the
-same suites, beats every R18 arm on the test suite (0.768 against 0.709 for the best R18 arm), mainly by not giving up
-on deep chains. It stays unselectable because it loses register chains and protected cells.
+same suites, beats every R18 arm on the test suite (0.768 against 0.709 for the best R18 arm), about 90 % of that
+margin on the traversal entries (chains, walks, counted reads, chases). It stays unselectable because it loses
+register chains and protected cells.
 
 Screens: seed 1, half schedule, development split (`SCREEN.md`). Confirmation: seeds 40001, 7 and 123, full
 continuation of the R17 parent (6,000 updates) or the parent's own schedule from scratch (23,200), test, sealed and
 intervention suites (`CONFIRMATION.md`, `CONFIRMATION_VS_PARENT.md`, `CAPABILITY_GATES.json`,
-`INTERVENTIONS.json`). Training ran at commit 549bd8e.
+`INTERVENTIONS.json`). Confirmation training ran at commit 549bd8e.
 
 ## Disposition
 
@@ -42,19 +43,21 @@ intervention suites (`CONFIRMATION.md`, `CONFIRMATION_VS_PARENT.md`, `CAPABILITY
 
 ## 1. Deep chains fail by giving up, not by executing wrongly
 
-With the hop count supplied, or the operations supplied, depth 16 is 1.00 in every arm and seed: the faculties can
-execute sixteen reads. Autonomously, depth 4 is 1.00, depth 8 is 0.20-1.00 (seed dependent) and depth 16 is 0.00-0.20
-on every continuation arm and the parent. Every failing depth-16 example has all its reads so far correct and then
-declares unresolved after a median 7-14 reads; no failure reads a wrong key. APRA refinement repeated 2 to 16 times
-does not move depth and damages accumulation from 8 (`REFINEMENT.json`). Only the from-scratch arm on seed 123
-reaches 0.92 at depth 16. The factored stopping head reaches 0.88/0.84/0.98, and on a chain one read longer than the
-budget it reads to the limit before declaring it unresolved (`tchain_long` 0.88/0.86/0.98; otherwise only the
-from-scratch arm's seed 123 comes close, 0.93).
+With the hop count supplied, or the operations supplied, depth 16 is 1.00 in every R18 arm and seed: the faculties
+can execute sixteen reads. Autonomously, depth 4 is 1.00, depth 8 is 0.20-1.00 (seed dependent) and depth 16 is
+0.00-0.20 on every continuation arm and the parent. Every failing depth-16 example, two premature answers from the
+from-scratch arm aside, has all its reads so far correct and then declares unresolved after a median 7-15 reads; none
+reads a wrong key. APRA refinement repeated 2 to 16 times does not solve depth (depth 16 stays at 0.21 or below) and
+damages accumulation from 8 (`REFINEMENT.json`). Among R18's own arms only the from-scratch one on seed 123 gets far
+(0.92). The factored stopping head reaches 0.88/0.84/0.98, and on a chain one read longer than the budget it reads to
+the limit before declaring it unresolved (`tchain_long` 0.88/0.86/0.98; otherwise only the from-scratch arm's seed
+123 comes close, 0.93).
 
-## 2. First-read operand composition is the other boundary
+## 2. Composition fails at the first read, or past the answer
 
-`lives`, `owner` and, on some seeds, `works` fail at the first read's key (the composer), not later. Operand
-selection over the whole test suite is 0.71-0.78 against the 0.95 target in every arm.
+`lives` fails at the first read's key (the composer). `works` fails there on seed 40001 and by giving up on seeds 7
+and 123. `owner` fails at the first key on seed 40001 and, on seeds 7 and 123, often by reading past the answer.
+Operand selection over the whole test suite is 0.67-0.78 against the 0.95 target in every arm.
 
 ## 3. Identity
 
@@ -69,8 +72,9 @@ The claim rule still fails because protected cells fall (`PROTOCOL_AMENDMENT_4.m
 ## 4. SI
 
 * **Continuation arms.** Removing SI lowers no predeclared target by more than 0.012 and *raises*
-  `tchain_d8` by up to 0.80 (`si_gru`, seed 7). The only dependence is `owned` on seed 7 (0.29-0.55 drop), which
-  `ct` scores higher on without SI. The screen's `works` gain (0.86 against 0.22, seed 1) does not replicate.
+  `tchain_d8` by up to 0.80 (`si_gru`, seed 7). The only dependence of note is `owned` on seed 7 (0.29-0.55 drop),
+  which `ct` scores higher on without SI. The screen's `works` gain (0.86 against 0.22, seed 1) is not SI's doing in
+  confirmation: `si_gru` beats `ct` on seeds 40001 and 7 without depending on SI, and falls below it on 123.
 * **From scratch.** SI carries real work: removing it, or resetting it between events, takes `equal` and `join` to
   0.00-0.09, and persisted state matters for `multibyte` (1.00 to 0.50 on seed 40001). The model still scores below
   the parent (test 0.643 against 0.687).
@@ -80,7 +84,7 @@ The claim rule still fails because protected cells fall (`PROTOCOL_AMENDMENT_4.m
   the upstream has, and the port had omitted, fixes it (`PROTOCOL_AMENDMENT_2.md`).
 * The predeclared SI and persistent-state causal requirements **fail** on every SI arm.
 * The mechanisms that stopped at the screen (depth attention, history attention, recurrence, pair dispatch, faculty
-  attention) change nothing when removed from their own checkpoints (`ABLATIONS.json`).
+  attention) change almost nothing (at most 0.01) when removed from their own checkpoints (`ABLATIONS.json`).
 
 ## 5. Selective learning and representation stability
 
@@ -99,14 +103,14 @@ not recover the cost (`RETENTION_MATRIX.json`).
 ## 7. Runtime
 
 SI costs 0.67-1.09 ms per control evaluation (0.7 per byte for one drone). The median byte is unchanged (direct path),
-tails rise, and throughput at 8 drones falls 25-28 %. The sub-millisecond target is not met. Details:
+tails rise, and throughput from 4 to 32 drones is 19-28 % lower. The sub-millisecond target is not met. Details:
 `SI_RUNTIME.md`.
 
 ## Next implementation boundary
 
-1. **Termination control.** Stop the router declaring unresolved while a dependency is still open (depth failures are
-   all of this kind). Factored stopping does this; the work is keeping its register chains.
-2. **First-read composition** for `lives`, `owner` and `works`.
+1. **Termination control.** Stop the router declaring unresolved while a dependency is still open (nearly all depth
+   failures are of this kind). Factored stopping does this; the work is keeping its register chains.
+2. **Composition** for `lives`, `works` and `owner`: the first read's key, and for `owner` also stopping at the answer.
 3. **Fresh identities** with the pointer features while keeping protected cells (stage-level decision replay from the
    parent).
 4. SI should not be extended without a task that needs persisted state and that continuation alone cannot solve.

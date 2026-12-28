@@ -10,7 +10,8 @@ Kept in full. Numbers are joint accuracy unless stated; confirmation seeds are 4
 * SI: no SI arm beats `ct`, `dense_matched` or `compute_matched` on its target cells on every seed. `combined` macro
   0.694 equals `ct`. In the continuation arms removing SI lowers no predeclared target by more than 0.012; it raises
   `tchain_d8` by up to 0.80.
-* The screen's SI gains on `works` and `lives` (seed 1: 0.86 / 0.76 against 0.22 / 0.51) do not replicate.
+* The screen's SI gains on `works` and `lives` (seed 1: 0.86 / 0.76 against 0.22 / 0.51) do not carry over: `lives`
+  does not replicate, and the `works` margin on seeds 40001 and 7 survives removing SI and reverses on 123.
 * From scratch (`scratch_combined`) SI is causally used but the model is below the parent: test 0.643 against 0.687,
   sealed 0.244 against 0.301; long counted and chase chains are lost on seed 40001.
 * Destination queries: all seven destinations read the tokens identically.
@@ -18,7 +19,7 @@ Kept in full. Numbers are joint accuracy unless stated; confirmation seeds are 4
   mechanism earns its cost; it loses register chains (`register_chase` 0.00/0.00/0.59) and 11, 12 and 4 protected
   cells.
 * Removing depth attention, history, recurrence, pair dispatch or faculty attention from the screen checkpoints
-  changes nothing (`ABLATIONS.json`).
+  changes almost nothing (at most 0.01, `ABLATIONS.json`).
 * Screen only (seed 1), none advanced: dense controller 0.805, faculty attention 0.807, depth attention 0.813,
   history attention 0.813, recurrence 2 and 4 0.795 and 0.807, pair dispatch 0.799, transient state 0.803, fixed
   core 0.770, against `ct` 0.812.
@@ -28,7 +29,7 @@ Kept in full. Numbers are joint accuracy unless stated; confirmation seeds are 4
   0.01 to 0.38 and 0.05 to 0.21 in confirmation).
 * Identity: beats `ct` on fresh cells but loses protected cells; `equal_fresh` stays at 0.14-0.29.
 * `relation_reversed` 0.00 and `unresolved_loop` / `tchain_loop` near 0.00 in every arm and the parent.
-* APRA refinement repeated 2-16 times: no depth gain, accumulation damaged from 8.
+* APRA refinement repeated 2-16 times: no usable depth gain (depth 16 at 0.21 or below), accumulation damaged from 8.
 
 ## Defects found and fixed during the programme
 

@@ -4,7 +4,7 @@
 publications and writes bounded residuals into their native contracts, plus two independent corrections: identity
 features for the HARP query composer and an additive sufficiency correction. `si.attach.attach(tower, si=...,
 identity=..., sufficiency=...)` is the only way in. Without it the tower is exactly R16/R17; with untrained modules
-every output is identical (except `identity='pointer'`, which replaces the candidate keys). Nothing here is
+every decision and byte is the same (except `identity='pointer'`, which replaces the candidate keys). Nothing here is
 promoted; results are in `evidence/R18/FINDINGS.md`.
 
 ## Ownership
