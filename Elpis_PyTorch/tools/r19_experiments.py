@@ -117,6 +117,8 @@ def load(cache: Path, arm: str, seed: int, r13: Path | None):
     tower = build(seed, arm, r13)
     state = torch.load(checkpoint(cache, arm, seed), map_location='cpu', weights_only=False)
     tower.relational.r19.load_state_dict(state['banks'])
+    tower.requires_grad_(False)                        # evaluation and serving use a frozen tower
+    tower.authority.capture()                          # sessions bind to this weight generation
     return tower
 
 

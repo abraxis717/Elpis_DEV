@@ -33,6 +33,8 @@ def main() -> int:
     if args.checkpoint:
         state = torch.load(args.checkpoint, map_location='cpu', weights_only=False)
         tower.relational.r19.load_state_dict(state['banks'])
+    tower.requires_grad_(False)                                     # sessions require a frozen tower
+    tower.authority.capture()                                       # bound to this weight generation
     ep = train.episode_of('register_lookup', args.seed, 1, 2, 3)     # store a retrieved value, recall it at '!'
 
     def show(t, env, answer):

@@ -1,6 +1,7 @@
 """Serving: one byte at a time, one transaction per byte, autonomous only. The session holds resident HARP tables,
 the frozen incremental orientation, the ERSA bank, the commitment register and the selected R13 direct path's own
-session; no controller state persists between bytes.
+session; no controller state persists between bytes. Like every Elpis session it requires a frozen eval tower
+(``tower.requires_grad_(False)``), with its authority captured after loading weights.
 """
 from __future__ import annotations
 

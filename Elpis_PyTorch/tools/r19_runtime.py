@@ -240,6 +240,8 @@ def main(argv=None) -> int:
     trained = args.cache is not None and experiments.checkpoint(args.cache, args.arm, args.seed).exists()
     tower = experiments.load(args.cache, args.arm, args.seed, args.r13) if trained \
         else experiments.build(args.seed, args.arm, args.r13)
+    tower.requires_grad_(False)                        # sessions require a frozen tower
+    tower.authority.capture()                          # and bind to one weight generation
     report = {'arm': args.arm, 'seed': args.seed, 'trained_checkpoint': trained, 'threads': 1,
               'torch': torch.__version__, 'machine': platform.processor() or platform.machine(),
               'cuda': 'BLOCKED: no CUDA device'}
