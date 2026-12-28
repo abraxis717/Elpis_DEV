@@ -394,8 +394,8 @@ class R20Env(Env):
                 losses.add('transform', F.cross_entropy(logits[ok], gold[ok], reduction='none'), gold[ok],
                            rows=rows[ok])
             picked_right = sets[0].gather(1, x[:, None])[:, 0] & sets[1].gather(1, y[:, None])[:, 0]
-            self.arg_right[rows] = torch.where(match, ok & picked_right & (result == gold), True)
             result = self._supply('combine_result', rows, result, gold, forced & match, match=match)
+            self.arg_right[rows] = torch.where(match, ok & picked_right & (result == gold), True)
         if 'result' in self.ablate:
             result = torch.zeros_like(result)
         self.result[rows] = result
