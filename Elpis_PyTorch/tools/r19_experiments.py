@@ -30,7 +30,8 @@ from elpis_unified.dispatch import banks as banks19                           # 
 from elpis_unified.dispatch import evaluate, isolation, localize, train       # noqa: E402
 from elpis_unified.dispatch.config import R19Config                           # noqa: E402
 
-ARMS = {'base': {}, 'attn_res': {'depth': 'attn_res'}, 'gru_update': {'update': 'gru'}, 'no_latch': {'latch': False}}
+ARMS = {'base': {}, 'gru_controller': {'controller': 'gru'}, 'attn_res': {'depth': 'attn_res'},
+        'gru_update': {'update': 'gru'}, 'no_latch': {'latch': False}}
 OVERFIT = {'direct': 'local', 'lookup': 'lookup', 'register_recall': 'register', 'register_to_lookup':
            'register_lookup', 'two_operand_selection': 'equal', 'multi_hop_chain': 'tchain', 'accumulation': 'accum',
            'missing_evidence': 'unresolved', 'revision': 'movedq', 'delayed_recall': 'delayed'}
@@ -56,6 +57,8 @@ INTERVENTIONS = {
     'apra_removed': {'ablate': frozenset({'apra'})},
     'apra_permuted': {'ablate': frozenset({'apra_perm'})},
     'revision_removed': {'ablate': frozenset({'revise'})},
+    'slots_removed': {'ablate': frozenset({'slots'})},
+    'supplied_operands': {'mode': 'supplied_both', 'ablate': frozenset({'free_output'})},
     'supplied_operations': {'mode': 'supplied_ops'},
     'supplied_arguments': {'mode': 'supplied_args'},
     'supplied_both': {'mode': 'supplied_both'},

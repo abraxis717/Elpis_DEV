@@ -11,6 +11,7 @@ import math
 
 import torch
 from torch import nn
+from torch.nn import functional as F
 
 from .blocks import RMSNorm, Stack
 from .config import R19Config
@@ -79,3 +80,34 @@ class Controller(nn.Module):
 
     def destination(self, name: str, h: torch.Tensor, valid: torch.Tensor) -> torch.Tensor:
         return self.read(name, h, valid)
+
+
+class GRUController(nn.Module):
+    """The recurrent control for the attention controller: the same publications concatenated by slot with their
+    validity, one GRU state, linear destination queries; parameters matched to the attention controller."""
+
+    def __init__(self, cfg: R19Config, slots: int, ops: tuple, destinations: tuple):
+        super().__init__()
+        w = cfg.width
+        self.cfg, self.slots, self.ops = cfg, slots, ops
+        self.state0 = nn.Parameter(torch.zeros(w))
+        self.inputs = nn.Linear((slots + int(cfg.latch)) * (w + 1), w)
+        self.cell = nn.GRUCell(w, w)
+        self.norm = RMSNorm(w)
+        self.op_head = nn.Linear(w, len(ops))
+        self.query = nn.ModuleDict({d: nn.Linear(w, w) for d in destinations})
+
+    def initial(self, n: int) -> torch.Tensor:
+        return self.state0.expand(n, -1)
+
+    def forward(self, state, tokens, valid, latch=None, latched=None) -> tuple:
+        if self.cfg.latch:
+            tokens = torch.cat((tokens, latch[:, None]), 1)
+            valid = torch.cat((valid, latched[:, None]), 1)
+        mask = valid[..., None].to(tokens.dtype)
+        x = torch.cat((tokens * mask, mask), -1).flatten(1)
+        out = self.norm(self.cell(F.gelu(self.inputs(x)).float(), state.float()))
+        return out, self.op_head(out), out[:, None], torch.ones(len(state), 1, dtype=torch.bool)
+
+    def destination(self, name: str, h: torch.Tensor, valid: torch.Tensor) -> torch.Tensor:
+        return self.norm(h[:, 0] + self.query[name](h[:, 0]))

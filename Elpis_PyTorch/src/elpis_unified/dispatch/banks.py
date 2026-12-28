@@ -17,7 +17,7 @@ from torch.nn import functional as F
 from ..config import DIM
 from ..tower import seeded
 from .config import R19Config
-from .controller import Controller
+from .controller import Controller, GRUController
 
 OWNERS = ('si', 'observe', 'orient', 'decide', 'act')
 OPS = ('act', 'observe', 'recall', 'write', 'erase', 'bind', 'refine', 'revise', 'miss')
@@ -62,7 +62,8 @@ class SIBank(nn.Module):
     def __init__(self, cfg: R19Config):
         super().__init__()
         w, b = cfg.width, cfg.byte
-        self.controller = Controller(cfg, len(SLOTS), OPS, DESTINATIONS)
+        self.controller = (Controller if cfg.controller == 'attention' else GRUController)(cfg, len(SLOTS), OPS,
+                                                                                          DESTINATIONS)
         self.byte = Bytes(b)
         self.window = nn.Linear(b + 1, w)
         self.orientation = nn.Linear(DIM, w)

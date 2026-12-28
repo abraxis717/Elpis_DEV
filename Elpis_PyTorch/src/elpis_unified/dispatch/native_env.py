@@ -38,7 +38,8 @@ class Env:
 
     ``include`` leaves transactions out (training subsample); ``memory``/``commit`` continue a session;
     ``ablate`` is for causal interventions: publication slot names (removed from the workspace), ``harp``, ``ersa``,
-    ``apra``, ``revise``, ``commit`` (native results removed), ``identity`` (exact identity features removed),
+    ``apra``, ``revise``, ``commit``, ``slots`` (native results removed), ``identity`` (exact identity features
+    removed), ``free_output`` (supplied arguments leave the answer itself to the bank),
     ``*_perm`` (results exchanged between the rows of one event) and ``destination`` (each component reads another
     component's query)."""
 
@@ -370,7 +371,7 @@ class Env:
         self.recalls[rows] += 1
 
     def _bind(self, rows, u, targets, forced, losses):
-        self.slots[rows, self.nslot[rows]] = self.record[rows, 24:32]
+        self.slots[rows, self.nslot[rows]] = 0 if 'slots' in self.ablate else self.record[rows, 24:32]
         self.nslot[rows] += 1
 
     def _apra(self, rows, u, recursive: bool):
@@ -458,7 +459,8 @@ class Env:
                     losses.add('retain', F.binary_cross_entropy_with_logits(
                         keep[match], label['retain'][match].float(), reduction='none'),
                         label['retain'][match].long(), rows=rows[match])
-            picked = torch.where(forced & scored, valid.float().argmax(-1), picked)
+            if 'free_output' not in self.ablate:
+                picked = torch.where(forced & scored, valid.float().argmax(-1), picked)
             retain = torch.where(forced & match, label['retain'], retain)
             self.arg_right[rows] = torch.where(scored, valid.gather(1, picked[:, None])[:, 0], True)
         gathered = content.roll(1, 0) if 'identity_perm' in self.ablate and m > 1 else content

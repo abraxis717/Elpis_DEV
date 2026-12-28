@@ -29,10 +29,11 @@ class R19Config:
     max_refines: int = 16
     max_revisions: int = 2
     max_events: int = 72
+    controller: str = 'attention'    # 'attention' (SI blocks) or 'gru' (parameter-matched recurrent control)
     version: int = 1
 
     def __post_init__(self):
-        if self.update not in ('replace', 'gru') or self.depth not in ('residual', 'attn_res') or self.heads % self.kv_heads or self.width % self.heads:
+        if self.controller not in ('attention', 'gru') or self.update not in ('replace', 'gru') or self.depth not in ('residual', 'attn_res') or self.heads % self.kv_heads or self.width % self.heads:
             raise ValueError('invalid R19 configuration')
 
     @property
