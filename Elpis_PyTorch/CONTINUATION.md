@@ -223,7 +223,7 @@ Start with `evidence/R18/FINDINGS.md` and `NEGATIVE_RESULTS.md`, then `SI_ARCHIT
 
 Next boundary:
 
-1. **Termination control.** Every failing 16-hop example reads correctly and then gives up after a median 7-12
+1. **Termination control.** Every failing 16-hop example reads correctly and then gives up after a median 7-14
    reads; with the count or the operations supplied, every arm reaches 1.00. Fix the learned stop decision.
 2. **First-read composition.** `lives`, `owner` and, on some seeds, `works` fail at the first key.
 3. **Fresh identities** with the pointer identity features without losing protected cells.

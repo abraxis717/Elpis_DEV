@@ -5,9 +5,11 @@ Kept in full. Numbers are joint accuracy unless stated; confirmation seeds are 4
 ## Learned capability
 
 * No mechanism is established. Every arm, `ct` included, fails R16's faculty, depth and composition gates and the
-  restated R18 targets on every seed, and loses protected cells (`CAPABILITY_GATES.json`).
+  restated R18 targets (the one seed that passes a gate is `scratch_combined` 123, on depth), and loses protected
+  cells (`CAPABILITY_GATES.json`).
 * SI: no SI arm beats `ct`, `dense_matched` or `compute_matched` on its target cells on every seed. `combined` macro
-  0.694 equals `ct`. Removing SI does not hurt any predeclared target; it raises `tchain_d8` by up to 0.80.
+  0.694 equals `ct`. In the continuation arms removing SI lowers no predeclared target by more than 0.012; it raises
+  `tchain_d8` by up to 0.80.
 * The screen's SI gains on `works` and `lives` (seed 1: 0.86 / 0.76 against 0.22 / 0.51) do not replicate.
 * From scratch (`scratch_combined`) SI is causally used but the model is below the parent: test 0.643 against 0.687,
   sealed 0.244 against 0.301; long counted and chase chains are lost on seed 40001.

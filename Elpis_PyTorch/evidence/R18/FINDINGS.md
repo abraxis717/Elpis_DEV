@@ -43,9 +43,9 @@ intervention suites (`CONFIRMATION.md`, `CONFIRMATION_VS_PARENT.md`, `CAPABILITY
 ## 1. Deep chains fail by giving up, not by executing wrongly
 
 With the hop count supplied, or the operations supplied, depth 16 is 1.00 in every arm and seed: the faculties can
-execute sixteen reads. Autonomously, depth 4 is 1.00, depth 8 is 0.20-1.00 (seed dependent) and depth 16 is 0.00-0.11
+execute sixteen reads. Autonomously, depth 4 is 1.00, depth 8 is 0.20-1.00 (seed dependent) and depth 16 is 0.00-0.20
 on every continuation arm and the parent. Every failing depth-16 example has all its reads so far correct and then
-declares unresolved after a median 7-12 reads; no failure reads a wrong key. APRA refinement repeated 2 to 16 times
+declares unresolved after a median 7-14 reads; no failure reads a wrong key. APRA refinement repeated 2 to 16 times
 does not move depth and damages accumulation from 8 (`REFINEMENT.json`). Only the from-scratch arm on seed 123
 reaches 0.92 at depth 16. The factored stopping head reaches 0.88/0.84/0.98, and on a chain one read longer than the
 budget it reads to the limit before declaring it unresolved (`tchain_long` 0.88/0.86/0.98; otherwise only the
@@ -68,7 +68,7 @@ The claim rule still fails because protected cells fall (`PROTOCOL_AMENDMENT_4.m
 
 ## 4. SI
 
-* **Continuation arms.** Removing SI leaves every predeclared target unchanged (`again` +0.00) and *raises*
+* **Continuation arms.** Removing SI lowers no predeclared target by more than 0.012 and *raises*
   `tchain_d8` by up to 0.80 (`si_gru`, seed 7). The only dependence is `owned` on seed 7 (0.29-0.55 drop), which
   `ct` scores higher on without SI. The screen's `works` gain (0.86 against 0.22, seed 1) does not replicate.
 * **From scratch.** SI carries real work: removing it, or resetting it between events, takes `equal` and `join` to
