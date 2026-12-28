@@ -36,3 +36,17 @@ commands. Gates: R20's (R20 `PROTOCOL.md`) and §32 of R21, per seed. No tuning 
 200M: <= 20M active per event; 500M: <= 35M; 1B: <= 60M; 4B: <= 150M. Active per event counts the always-active SI
 backbone and interfaces, the selected experts, the selected faculty's shared bank parts and the participating frozen
 native component. Violations are reported, never hidden by unused parameters.
+
+## Amendment 1 (recorded before any set-B or set-C evaluation)
+
+Development screens (R20's recipe plus one change, development split): identity redraw improved unfamiliar-identity
+entries but lost `works` (1.00 to 0.35), deep chains and third letters; the register-derived relation family broke the
+held-out register chains on seed 40001 (1.00 to 0.04) without helping seed 123; an embedding lookahead for the keep
+decision did not learn the condition. None of the three is adopted.
+
+Remaining candidate: the R20 candidate (`act_compute_s8`) continued through one rehearsal stage (1200 steps, `spell`
+listed often) with a presence-flag lookahead on the keep decision (`tools/r21_train.py --init`). Adoption on dev: the
+third letter improves and no screen entry falls by more than 0.05 on either screened seed.
+
+If adopted, it is confirmed on set B paired against the frozen R20 baseline of the same seeds (no set-B result exists
+yet and none has informed the choice); set C stays untouched for the next recipe change.
