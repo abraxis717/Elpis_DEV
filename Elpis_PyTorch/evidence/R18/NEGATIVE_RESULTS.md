@@ -41,6 +41,7 @@ Kept in full. Numbers are joint accuracy unless stated; confirmation seeds are 4
 
 * Representation preservation by balanced replay, stable publication projections, separate representation
   subspaces, a lower learning rate for shared SI and local adapter calibration.
+* Learned (adaptive) halting inside SI's recurrence and per-component attention keys: built, never trained.
 * Temporal and geometric SI tokens: BLOCKED (no live source).
 * CUDA and the target GPU: BLOCKED (no device).
 * Capacity E (58 M parameters) exceeds the 50 M test ceiling: constructed and checked with one forward and backward
