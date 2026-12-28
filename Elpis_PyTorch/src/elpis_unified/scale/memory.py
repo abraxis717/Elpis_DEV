@@ -114,11 +114,12 @@ def estimate(cfg: ScaleConfig, *, streams: int, length: int, budget: int, precis
 
 def feasibility(estimate_: dict, *, device: str, capacity_gib: float, host_gib: float,
                 storage_free_gib: float | None = None) -> dict:
-    """Margins against what is available; ``feasible`` needs every margin non-negative (5% headroom on the device)."""
+    """Margins against what is available; ``feasible`` needs every margin non-negative (5% headroom on device and
+    host: a machine without swap dies rather than slows when host memory runs out)."""
     out = {}
     if device.startswith('cuda'):
         out['device_margin_gib'] = round(0.95 * capacity_gib - estimate_['device_peak_gib'], 3)
-    out['host_margin_gib'] = round(host_gib - estimate_['host_peak_gib'], 3)
+    out['host_margin_gib'] = round(0.95 * host_gib - estimate_['host_peak_gib'], 3)
     if storage_free_gib is not None:
         out['storage_margin_gib'] = round(storage_free_gib - estimate_['checkpoint_storage_gib'], 3)
     out['feasible'] = all(v >= 0 for v in out.values())

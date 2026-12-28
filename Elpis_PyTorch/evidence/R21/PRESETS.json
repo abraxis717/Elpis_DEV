@@ -233,7 +233,7 @@
      "feasible": true,
      "margins": {
       "device_margin_gib": 12.074,
-      "host_margin_gib": 60.5
+      "host_margin_gib": 57.3
      }
     },
     "gpu_adamw_host": {
@@ -258,7 +258,7 @@
      "feasible": true,
      "margins": {
       "device_margin_gib": 13.706,
-      "host_margin_gib": 59.016
+      "host_margin_gib": 55.816
      }
     },
     "gpu_adafactor": {
@@ -283,7 +283,7 @@
      "feasible": true,
      "margins": {
       "device_margin_gib": 13.703,
-      "host_margin_gib": 61.755
+      "host_margin_gib": 58.555
      }
     },
     "cpu_adamw": {
@@ -307,7 +307,7 @@
      },
      "feasible": true,
      "margins": {
-      "host_margin_gib": 51.658
+      "host_margin_gib": 48.458
      }
     },
     "cpu_adafactor": {
@@ -331,7 +331,7 @@
      },
      "feasible": true,
      "margins": {
-      "host_margin_gib": 54.394
+      "host_margin_gib": 51.194
      }
     }
    },
@@ -547,7 +547,7 @@
      "feasible": true,
      "margins": {
       "device_margin_gib": 5.45,
-      "host_margin_gib": 60.5
+      "host_margin_gib": 57.3
      }
     },
     "gpu_adamw_host": {
@@ -572,7 +572,7 @@
      "feasible": true,
      "margins": {
       "device_margin_gib": 9.54,
-      "host_margin_gib": 56.782
+      "host_margin_gib": 53.582
      }
     },
     "gpu_adafactor": {
@@ -597,7 +597,7 @@
      "feasible": true,
      "margins": {
       "device_margin_gib": 9.535,
-      "host_margin_gib": 60.636
+      "host_margin_gib": 57.436
      }
     },
     "cpu_adamw": {
@@ -621,7 +621,7 @@
      },
      "feasible": true,
      "margins": {
-      "host_margin_gib": 45.637
+      "host_margin_gib": 42.437
      }
     },
     "cpu_adafactor": {
@@ -645,7 +645,7 @@
      },
      "feasible": true,
      "margins": {
-      "host_margin_gib": 49.486
+      "host_margin_gib": 46.286
      }
     }
    },
@@ -861,7 +861,7 @@
      "feasible": true,
      "margins": {
       "device_margin_gib": 2.564,
-      "host_margin_gib": 60.5
+      "host_margin_gib": 57.3
      }
     },
     "gpu_adamw_host": {
@@ -886,7 +886,7 @@
      "feasible": true,
      "margins": {
       "device_margin_gib": 2.173,
-      "host_margin_gib": 53.058
+      "host_margin_gib": 49.858
      }
     },
     "gpu_adafactor": {
@@ -911,7 +911,7 @@
      "feasible": true,
      "margins": {
       "device_margin_gib": 2.165,
-      "host_margin_gib": 60.5
+      "host_margin_gib": 57.3
      }
     },
     "cpu_adamw": {
@@ -935,7 +935,7 @@
      },
      "feasible": true,
      "margins": {
-      "host_margin_gib": 35.215
+      "host_margin_gib": 32.015
      }
     },
     "cpu_adafactor": {
@@ -959,7 +959,7 @@
      },
      "feasible": true,
      "margins": {
-      "host_margin_gib": 42.65
+      "host_margin_gib": 39.45
      }
     }
    },
@@ -1175,7 +1175,7 @@
      "feasible": false,
      "margins": {
       "device_margin_gib": -44.469,
-      "host_margin_gib": 60.5
+      "host_margin_gib": 57.3
      }
     },
     "gpu_adamw_host": {
@@ -1200,7 +1200,7 @@
      "feasible": false,
      "margins": {
       "device_margin_gib": -11.694,
-      "host_margin_gib": 30.704
+      "host_margin_gib": 27.504
      }
     },
     "gpu_adafactor": {
@@ -1225,31 +1225,31 @@
      "feasible": false,
      "margins": {
       "device_margin_gib": -11.715,
-      "host_margin_gib": 60.5
+      "host_margin_gib": 57.3
      }
     },
     "cpu_adamw": {
      "streams": 1,
-     "length": 16,
-     "checkpointing": false,
+     "length": 64,
+     "checkpointing": true,
      "device_peak_gib": 0.0,
-     "host_peak_gib": 63.66,
+     "host_peak_gib": 63.745,
      "components_gib": {
       "frozen_weights": 0.003,
       "trainable_weights": 14.898,
       "gradients": 14.898,
       "optimizer_device": 29.796,
       "optimizer_host": 0.0,
-      "activations": 0.558,
-      "routing_temporaries": 0.001,
+      "activations": 0.641,
+      "routing_temporaries": 0.004,
       "session_state": 0.006,
       "allocator_reserve": 0.0,
       "runtime": 0.0,
       "checkpoint_staging": 2.0
      },
-     "feasible": true,
+     "feasible": false,
      "margins": {
-      "host_margin_gib": 0.34
+      "host_margin_gib": -2.945
      }
     },
     "cpu_adafactor": {
@@ -1273,7 +1273,7 @@
      },
      "feasible": true,
      "margins": {
-      "host_margin_gib": 12.881
+      "host_margin_gib": 9.681
      }
     }
    },
@@ -1490,7 +1490,7 @@
     "feasible": true,
     "margins": {
      "device_margin_gib": 4.61,
-     "host_margin_gib": 60.5
+     "host_margin_gib": 57.3
     }
    },
    "gpu_adamw_host": {
@@ -1515,7 +1515,7 @@
     "feasible": true,
     "margins": {
      "device_margin_gib": 5.845,
-     "host_margin_gib": 54.918
+     "host_margin_gib": 51.718
     }
    },
    "gpu_adafactor": {
@@ -1540,7 +1540,7 @@
     "feasible": true,
     "margins": {
      "device_margin_gib": 5.838,
-     "host_margin_gib": 60.5
+     "host_margin_gib": 57.3
     }
    },
    "cpu_adamw": {
@@ -1564,7 +1564,7 @@
     },
     "feasible": true,
     "margins": {
-     "host_margin_gib": 40.413
+     "host_margin_gib": 37.213
     }
    },
    "cpu_adafactor": {
@@ -1588,7 +1588,7 @@
     },
     "feasible": true,
     "margins": {
-     "host_margin_gib": 45.989
+     "host_margin_gib": 42.789
     }
    }
   },

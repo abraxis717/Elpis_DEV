@@ -1,0 +1,65 @@
+# Model factory and parameter-budget planner (R21)
+
+## One factory
+
+```python
+from elpis_unified.scale.factory import build_elpis
+
+model = build_elpis(target_parameters='500M')                    # any target
+model = build_elpis(preset='elpis-1b', native_checkpoint=path)   # preset with trained frozen reference
+model = build_elpis(preset='elpis-4b', device='meta')            # inventory and counts without storage
+model.trainable(); model.inventory(); model.manifest()
+```
+
+Presets: `elpis-200m` (200,000,000), `elpis-500m`, `elpis-1b`, `elpis-4b`, and `elpis-dev` (dense R20 interface with
+one specialist per bank, for CPU qualification).
+
+## Planner
+
+`plan_architecture(target_parameters, allocation_policy='balanced_native', hardware_profile=None,
+active_parameter_budget=None, trainable_only=False, experts_per_event=1, context_length=None, context_layers=None,
+overrides=None, limits=None)`
+
+Independent budgets: total (default) or trainable-only parameters; active parameters per event (default: 20M / 35M /
+60M / 150M at 200M / 500M / 1B / 4B, interpolated); the always-active share (40% of the active budget); experts per
+event (`1`, or per faculty, e.g. `{'observe': 2}`); the context length and depth.
+
+Deterministic algorithm:
+
+1. widest SI interface and 2-block stack whose always-active size fits its share;
+2. one expert sized from the remaining active budget (SwiGLU ratio about 4), shrunk until each bank holds at least 16
+   specialists at preset sizes (more beyond 1B) — capacity goes into specialization before width;
+3. the remaining total budget becomes experts, split by policy, within per-bank `min`/`max` limits;
+4. expert widths and counts are trimmed until the total lands within 0.5% (1% at worst).
+
+Nothing is padded: every counted tensor belongs to a module that executes when routed to. An infeasible request raises
+`PlanError` with the arithmetic (a 1M total cannot hold the 903,157 frozen parameters plus the smallest interface).
+
+Policies (share of expert capacity, not experimentally optimized):
+
+| policy | si | observe | orient | decide | act |
+|---|---|---|---|---|---|
+| balanced_native | 0.20 | 0.25 | 0.15 | 0.30 | 0.10 |
+| retrieval_heavy | 0.15 | 0.40 | 0.15 | 0.22 | 0.08 |
+| reasoning_heavy | 0.28 | 0.18 | 0.12 | 0.34 | 0.08 |
+| memory_heavy | 0.18 | 0.20 | 0.34 | 0.20 | 0.08 |
+
+A custom allocation is a mapping (or a file for the command line):
+`{"allocation": {"si": 0.2, "observe": 0.25, "orient": 0.15, "decide": 0.3, "act": 0.1}}`.
+
+## Resolved presets
+
+| preset | total (error) | width | experts si/obs/ori/dec/act | hidden | context (bytes, layers, experts) |
+|---|---|---|---|---|---|
+| 200m | 200,044,876 (+0.022%) | 512 | 21/40/24/48/16 | ~1,190 | 64, 1, 10 |
+| 500m | 499,906,204 (-0.019%) | 640 | 22/42/25/50/16 | ~1,850 | 128, 2, 5 |
+| 1b | 999,764,796 (-0.024%) | 896 | 22/41/24/49/16 | ~2,750 | 128, 2, 5 |
+| 4b | 4,000,011,404 (+0.0003%) | 1536 | 45/84/50/101/33 | ~3,960 | 256, 2, 11 |
+
+Exact geometry, ownership counts and active-parameter scenarios: `evidence/R21/PRESETS.json`
+(`tools/r21_presets.py`). Counts are checked three ways: analytical = meta build = real build (small sizes in q21).
+
+## Manifest
+
+`Elpis.manifest()` records format and planner version, commit, target, frozen/trainable/total counts, per-owner
+counts, the full configuration, seed, the digest of the frozen values and the plan.
