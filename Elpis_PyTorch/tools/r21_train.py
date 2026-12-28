@@ -1,15 +1,21 @@
 """R21 recipe arms on the R20 development candidate: the unchanged R20 schedule (main, rehearsal s8, counted c16),
-optionally with identity-embedding redraw.
+optionally with identity-embedding redraw and a register-derived relation family.
 
-    python -B tools/r21_train.py --seed 40001 --cache OUT --r13 R13 --warm R19DIR --redraw 0.5
+    python -B tools/r21_train.py --seed 40001 --cache OUT --r13 R13 --warm R19DIR --redraw 0.5 --register
 
 Identity redraw (training only): for a fraction of batches, every identity byte's row in the table the learned
 adapters read is replaced by a fresh random vector of the same norm, consistently within the batch. The frozen
 components (orientation, memory, decode, exact keys) always see the real embeddings, so only the adapters are pushed to
-rely on exact identity rather than on particular vectors. Evaluate with tools/r20_experiments.py evaluate."""
+rely on exact identity rather than on particular vectors.
+
+Register-derived relation (``--register``): ``register_lives`` stores an item shown at byte 0 and later asks where its
+owner lives (``LIVES !``): recall, then two retrievals whose second key takes the identity from the first record. The
+composite-key path differs from the held-out register chains (single-key pointer chains after a recall), which are
+still never sampled. Evaluate with tools/r20_experiments.py evaluate."""
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import hashlib
 import json
 import sys
@@ -28,8 +34,33 @@ from elpis_unified.dispatch.banks import Bytes                                # 
 from elpis_unified.dispatch.r20 import banks as banks20                       # noqa: E402
 from elpis_unified.dispatch.r20 import tasks as tasks20                       # noqa: E402
 from elpis_unified.dispatch.r20 import train as train20                       # noqa: E402
+from elpis_unified.native import tasks as native_tasks                          # noqa: E402
+from elpis_unified.recurrent import data as r15                                 # noqa: E402
+from elpis_unified.relational import fixtures as fx                             # noqa: E402
+from elpis_unified.relational import fixtures14 as f14                          # noqa: E402
 
 TAG = 'act_r21'
+REGISTER_STAGES = ('s3_composition', 's6_autonomous', 's7_joint', 's8_rehearsal')
+
+
+def register_lives(seed: int, rows: int = 8, length: int = 32, *, ask_rate: float = 0.15):
+    """An item at byte 0 (kept in register const0); each later ``LIVES !`` asks its owner's city."""
+    g = fx._gen(seed)
+    ep = r15.empty('register_lives', rows, length, r15.FILL_DIGITS, g)
+    tables = []
+    for r in range(rows):
+        world = r15.world(g)
+        item = r15._choice(g, list(r15.ITEMS))
+        ep.x[r, 0] = item
+        f14._write(ep.ops, r, 0, 'const0', 'cur')
+        table = r15._Table(g, world.entries())
+        tables.append(table)
+        names, city = world.route('lives', item)
+        for t in r15._positions(g, length, ask_rate, 3, 3, None):
+            ep.x[r, t - 1], ep.x[r, t] = r15.QUESTIONS['lives'], r15.LIVE
+            f14._read(ep.ops, r, t, 'const0')
+            r15.ask(ep, r, t, city, 'lives', [table.index(n) for n in names], r15.RECALLED, horizon=t)
+    return native_tasks.convert(r15._finish(ep, tables, False))
 
 
 class RedrawTrainer(train20.R20Trainer):
@@ -38,6 +69,12 @@ class RedrawTrainer(train20.R20Trainer):
     def __init__(self, tower, seed: int, **options):
         super().__init__(tower, seed, **options)
         self.draw = torch.Generator().manual_seed(seed + 71)          # batches stay identical to the baseline's
+
+    def batch(self, family: str, depth: int):
+        if family != 'register_lives':
+            return super().batch(family, depth)
+        ep = register_lives(native_tasks.episode_seed(self.seed, 'train', self.step), self.rows)
+        return tasks20.vary(ep, family, self.gen) if self.variation else ep
 
     def table(self) -> torch.Tensor | None:
         if float(torch.rand((), generator=self.draw)) >= self.rate:
@@ -68,6 +105,7 @@ def main(argv=None) -> int:
     p.add_argument('--r13', type=Path, required=True)
     p.add_argument('--warm', type=Path, required=True)
     p.add_argument('--redraw', type=float, default=0.5, help='fraction of batches with redrawn identity rows')
+    p.add_argument('--register', action='store_true', help='add register_lives to composition and later stages')
     p.add_argument('--tag', default=TAG)
     a = p.parse_args(argv)
     torch.set_num_threads(1)
@@ -78,6 +116,9 @@ def main(argv=None) -> int:
     trainer.rate = a.redraw
     started = time.time()
     stages = [*train20.plan(1.0), *train20.rehearsal_plan(), *train20.counted_plan()]
+    if a.register:
+        stages = [dataclasses.replace(s, families=s.families + ('register_lives',)) if s.name in REGISTER_STAGES else s
+                  for s in stages]
     for stage in stages:
         done = a.cache / f'{a.tag}-{a.seed}-{stage.name}.pt'
         if done.exists():
@@ -89,7 +130,7 @@ def main(argv=None) -> int:
         print(stage.name, round(time.time() - started, 1), 's', flush=True)
     out = a.cache / f'{a.tag}-{a.seed}.pt'
     trainer.save(out)
-    info = {'tag': a.tag, 'seed': a.seed, 'redraw': a.redraw, 'steps': trainer.step,
+    info = {'tag': a.tag, 'seed': a.seed, 'redraw': a.redraw, 'register': a.register, 'steps': trainer.step,
             'seconds': round(time.time() - started, 1), 'parameters': banks20.ownership(tower.relational.r20),
             'r13_sha256': hashlib.sha256(r19.r13_path(a.r13, a.seed).read_bytes()).hexdigest(),
             'r19_sha256': hashlib.sha256((a.warm / f'base-{a.seed}.pt').read_bytes()).hexdigest(),
