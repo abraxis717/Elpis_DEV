@@ -6,7 +6,7 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "R20 delivered: PARTIAL (relational grounding improved on every seed; operand selection, unfamiliar identities and multi-operand floors unmet; R13 stays selected); next boundary in CONTINUATION.md",
+ "active_phase": "R21 delivered: PARTIAL (scalable sparse substrate, factory, presets and training harness built and CPU-qualified; no correction adopted; blind R20 baseline reported); next boundary in CONTINUATION.md",
  "completed_phases": [
   "R0",
   "R1",
@@ -28,7 +28,8 @@
   "R17",
   "R18",
   "R19",
-  "R20"
+  "R20",
+  "R21"
  ],
  "phase_status": {
   "R0": "PASS",
@@ -51,9 +52,10 @@
   "R17": "PARTIAL",
   "R18": "PARTIAL",
   "R19": "PARTIAL",
-  "R20": "PARTIAL"
+  "R20": "PARTIAL",
+  "R21": "PARTIAL"
  },
- "latest_implementation_commit": "a37ef01d89fd19bd349696d9e85feeaf0539f012",
+ "latest_implementation_commit": "f2b82a2089cba4c0b1d2e59197959688ae989f7c",
  "components": {
   "HARP": "SESSION_PASS_SWARM_SEAL_CORRECTED_16_KEY_RETRIEVAL_AT_CHANCE",
   "ERSA": "GRADIENT_PASS",
@@ -472,6 +474,58 @@
    "regression": "1118/1118 (36 blocked)",
    "extended": "1121/1121 (36 blocked)",
    "experimental": "80/82 (inherited q6_experts delay4 seeds 40001 and 7)"
+  }
+ },
+ "scalable_architecture_r21": {
+  "programme": "ELPIS_SCALABLE_COMPONENT_NATIVE_ARCHITECTURE_R21",
+  "base": "pytorch/relational-grounding-r20 (R18-R20 unmerged; consolidated into one pull request to main)",
+  "branch": "pytorch/scalable-native-r21",
+  "selected": "the R13 configuration, unchanged; the substrate and harness are opt-in",
+  "entry_point": "SCALABLE_ARCHITECTURE.md",
+  "results": "R21_FINDINGS.md",
+  "corrections_adopted": [],
+  "blind_r20_baseline_failing_gates": {
+   "1009": [
+    "LOOKUP",
+    "TWO_HOP",
+    "OPERAND_SELECTION",
+    "FIRST_KEY_ACCURACY",
+    "SECOND_KEY_GIVEN_CORRECT_FIRST",
+    "HELDOUT_REGISTER_CHAIN",
+    "UNSEEN_IDENTITIES",
+    "MULTI_OPERAND_COMPUTATION"
+   ],
+   "2027": [
+    "LOOKUP",
+    "TWO_HOP",
+    "OPERAND_SELECTION",
+    "FIRST_KEY_ACCURACY",
+    "UNSEEN_IDENTITIES",
+    "IRRELEVANT_EDIT_INVARIANCE",
+    "MULTI_OPERAND_COMPUTATION"
+   ],
+   "3001": [
+    "OPERAND_SELECTION",
+    "FIRST_KEY_ACCURACY",
+    "HELDOUT_REGISTER_CHAIN",
+    "UNSEEN_IDENTITIES",
+    "MULTI_OPERAND_COMPUTATION"
+   ]
+  },
+  "confirmation_set_c": "reserved, not evaluated",
+  "presets": "evidence/R21/PRESETS.json",
+  "unmet_targets": [
+   "R20 learned gates on new seeds (see evidence/R21/BLIND_CONFIRMATION.json)",
+   "sub-millisecond direct byte",
+   "CUDA qualification",
+   "a 4B preset on one 24 GiB card",
+   "no large model trained"
+  ],
+  "production_qualified": false,
+  "qualification": {
+   "tested_commit": "f2b82a2089cba4c0b1d2e59197959688ae989f7c",
+   "fast": "see regression",
+   "regression": "1161/1161, 36 blocked"
   }
  }
 }

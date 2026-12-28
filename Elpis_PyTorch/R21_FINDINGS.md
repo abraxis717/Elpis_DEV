@@ -16,6 +16,31 @@
 * 4B does not fit on one 24 GiB card with this implementation (34-67 GiB estimated); it needs expert residency or
   larger hardware.
 
+## Blind confirmation of the frozen R20 recipe (seeds 1009 / 2027 / 3001)
+
+Trained with R20's unmodified tree after this protocol was written; `evidence/R21/BLIND_CONFIRMATION.json`.
+
+| | 1009 | 2027 | 3001 | floor |
+|---|---|---|---|---|
+| mean joint, 118 entries (R19 on the same seed) | 0.755 (0.616) | 0.792 (0.680) | 0.829 (0.713) | |
+| sealed split (R19) | 0.547 (0.348) | 0.673 (0.456) | 0.653 (0.555) | |
+| operand selection | 0.79 | 0.83 | 0.87 | 0.95 |
+| first key / second key given first | 0.83 / 0.94 | 0.84 / 0.98 | 0.92 / 0.96 | 0.95 |
+| unfamiliar identities | 0.53 | 0.52 | 0.57 | 0.85 |
+| held-out register chain | 0.00 | 1.00 | 0.00 | 0.85 |
+| relational composition | 0.92 | 0.95 | 1.00 | 0.85 |
+| multi-operand computation | 0.86 | 0.85 | 0.88 | 0.90 |
+| lookup / two-hop (identical in R19: the R13 direct byte) | 0.82 / 0.91 | 0.85 / 0.92 | 0.97 / 0.99 | 0.95 |
+| irrelevant-edit invariance | 0.99 | 0.97 | 0.99 | 0.98 |
+| third letter of a three-letter answer | 0.05 | 0.00 | 0.00 | |
+| protected cells lost against R19 | 10 (chase depths) | 1 (`equal`) | 0 | 0 |
+
+Passing on every seed: terminal depths 4 / 8 / 16, counted depths 8 and 16 (trained), register retention, delayed
+recall, temporal credit, revision, missing support. **R20's gain over R19 replicates on new seeds; its dev-seed passes
+for protected cells, lookup and two-hop do not.** Recovery from an injected wrong key is 0.21-0.35. Removing APRA costs
+0.04-0.11 mean joint, ERSA 0.03-0.11, HARP 0.74-0.83; supplying native keys recovers up to 0.09, so keys remain the
+largest error.
+
 ## Diagnoses (development split)
 
 ### APRA (`tools/r21_apra_audit.py`, `evidence/R21/APRA_AUDIT.json`)
