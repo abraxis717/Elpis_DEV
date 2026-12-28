@@ -256,7 +256,11 @@ def run(args, plan, resolved, training, summary) -> int:
         (out / 'growth.json').write_text(json.dumps(growth, indent=2) + '\n')
         print(json.dumps({'warm_start': growth['summary']}, indent=2))
     if args.resume:
-        found = runner.resume(None if args.resume == 'latest' else Path(args.resume))
+        try:
+            found = runner.resume(None if args.resume == 'latest' else Path(args.resume))
+        except ValueError as error:
+            print(f'error: {error}', file=sys.stderr)
+            return EXIT_USAGE
         print(f'resumed at stage {runner.progress} ' if found else 'nothing to resume; starting')
     elif (out / 'latest.json').exists():
         print(f'error: {out} already holds a run; pass --resume or choose another directory', file=sys.stderr)

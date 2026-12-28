@@ -399,14 +399,15 @@ def curriculum_continuity(suite, torch, work):
     """Structured and corpus updates share one optimizer: stages keep their rate, no gradient is applied twice, and a
     run stopped inside the joint stage continues to the same weights."""
     from elpis_unified.scale import corpus as data
-    from elpis_unified.scale import training
+    from elpis_unified.scale import factory, training
     stages = (training.StageSpec('pairs', 'structured', 2, 2e-3, families=training.STRUCTURED['pairs']),
               training.StageSpec('joint', 'joint', 6, 5e-4, families=training.STRUCTURED['pairs']))
 
     def start(name):
         model = build(torch, preset='elpis-dev')
         stream = data.Stream(data.Corpus(work / 'corpus'), 2, 16, 7)
-        return training.Curriculum(model, stream, stages, work / name, {},
+        return training.Curriculum(model, stream, stages, work / name,
+                                   {'native_digest': factory.native_digest(model.tower)},
                                    options=training.CorpusOptions(lr=1e-3, budget=3, accumulation=2), rows=2,
                                    report=lambda *_: None)
 
@@ -424,6 +425,11 @@ def curriculum_continuity(suite, torch, work):
     suite.check([g['lr'] for g in whole.corpus.opt.param_groups] == [5e-4] and whole.corpus.micro == 0,
                 'every update of a stage uses the stage\'s learning rate and completes its accumulation',
                 lr=[g['lr'] for g in whole.corpus.opt.param_groups])
+
+    other = start('split')
+    other.manifest['native_digest'] = '0' * 64
+    suite.expect_raise(other.resume, ValueError, 'a checkpoint is refused over other frozen components',
+                       match='frozen')
 
     a, b = start('clean'), start('stale')
     for c in (a, b):

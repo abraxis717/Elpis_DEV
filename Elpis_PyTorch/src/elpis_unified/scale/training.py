@@ -447,8 +447,12 @@ class Curriculum:
             if not latest.exists():
                 return False
             path = self.out / json.loads(latest.read_text())['checkpoint']
+        saved = ckpt.read_manifest(path)
+        then, now = saved.get('native_digest'), self.manifest.get('native_digest')
+        if then and now and then != now:
+            raise ValueError(f'{path} was trained with other frozen components; pass the same --native reference')
         self.structured.resume(self.corpus.load(path)['structured'])
-        self.progress = ckpt.read_manifest(path)['curriculum']
+        self.progress = saved['curriculum']
         return True
 
     def run(self, *, max_steps: int | None = None) -> dict:
