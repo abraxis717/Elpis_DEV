@@ -28,7 +28,7 @@ Kept in full. Numbers are joint accuracy unless stated; confirmation seeds are 4
 * Additive sufficiency: advancement on `owner` not causal; removal raises `tchain_d16` (0.69 to 1.00 in the screen,
   0.01 to 0.38 and 0.05 to 0.21 in confirmation).
 * Identity: beats `ct` on fresh cells but loses protected cells; `equal_fresh` stays at 0.14-0.29.
-* `relation_reversed` 0.00 and `unresolved_loop` / `tchain_loop` near 0.00 in every arm and the parent.
+* `relation_reversed` 0.00 and `tchain_loop` 0.00-0.01 in every arm and the parent; `unresolved_loop` 0.45-0.59.
 * APRA refinement repeated 2-16 times: no usable depth gain (depth 16 at 0.21 or below), accumulation damaged from 8.
 
 ## Defects found and fixed during the programme
