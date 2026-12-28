@@ -51,6 +51,8 @@ def run(controller, env, *, teacher=None, force_ops: float = 0.0, force_args: fl
         if first.any():
             latch = latch.index_copy(0, rows[first], new_state[first].to(latch.dtype))
             latched = latched.index_fill(0, rows[first], True)
+            if hasattr(env, 'first_state'):                # an environment that retains objectives keeps it
+                env.first_state(rows[first], new_state[first])
         legal = env.legal(rows)
         choice = logits.masked_fill(~legal, float('-inf')).argmax(-1)
         if teacher is not None and hasattr(teacher, 'peek'):     # diagnostics may condition on the learned choice

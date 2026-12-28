@@ -296,6 +296,9 @@ class Env:
 
     # ------------------------------------------------------------------ operations
     def _observe(self, rows, u, targets, forced, losses):
+        self._query(rows, self._compose(rows, u, targets, forced, losses), targets, losses)
+
+    def _compose(self, rows, u, targets, forced, losses) -> torch.Tensor:
         bank, m = self.banks['observe'], len(rows)
         content, mask = self.observe_candidates(rows)
         query = bank.query(u).view(m, 2, -1)
@@ -319,6 +322,10 @@ class Env:
         key = self._native_key(rows, key, targets)
         if targets is not None:
             self.arg_right[rows] = torch.where(match, (key == label['key']).all(-1), True)
+        return key
+
+    def _query(self, rows, key, targets, losses) -> None:
+        bank, m = self.banks['observe'], len(rows)
         query_keys = harp.query_keys(self.tower, self.namespace, key)
         page, top, margin, found = harp.rank(self.tables, query_keys, self.table[rows], key)
         record = harp.records(self.tables, self.table[rows], page, found)
