@@ -9,9 +9,9 @@ import collections
 import torch
 
 from ..native.engine import segment_targets
-from . import executor
+from . import executor, train
 from .banks import ACT, BIND, CANDIDATES, ERASE, MISS, OBSERVE, OPS, RECALL, REFINE, REVISE, WRITE
-from .native_env import EXHAUSTED, RESOLVED, UNRESOLVED, Env
+from .native_env import EXHAUSTED, RESOLVED, UNRESOLVED
 from .program import LENGTH, Teacher
 
 COGNITIVE = (OBSERVE, BIND, REFINE, REVISE)
@@ -90,7 +90,7 @@ def classify(detail: dict | None, outcome: int, source: int) -> str:
 def localize(tower, ep, *, ablate: frozenset = frozenset(), examples: int = 3) -> dict:
     """Counts by category over failed scored transactions, with a few detailed examples."""
     with torch.no_grad():
-        env = Env(tower, ep.x, ep.pages, pages2=ep.pages2, switch=ep.switch, signal=ep.signal, ablate=ablate)
+        env = train.env_of(tower, ep, ablate=ablate)
         teacher = _Recorder(env, ep)
         executor.run(tower.relational.r19.controller, env, teacher=teacher, force_ops=0.0, force_args=0.0)
     mask = ep.mask.reshape(-1)
@@ -119,7 +119,7 @@ def diagnose(tower, ep) -> dict:
     operation, first-operation accuracy, engagement, choices whose unmasked argmax was illegal and the change of the
     controller state between consecutive events of a transaction."""
     with torch.no_grad():
-        env = Env(tower, ep.x, ep.pages, pages2=ep.pages2, switch=ep.switch, signal=ep.signal)
+        env = train.env_of(tower, ep)
         teacher = _Recorder(env, ep)
         trace: list = []
         executor.run(tower.relational.r19.controller, env, teacher=teacher, force_ops=0.0, force_args=0.0, trace=trace)

@@ -5,7 +5,7 @@ from __future__ import annotations
 import torch
 
 from ..native import evaluate as native_evaluate
-from . import executor
+from . import executor, train
 from .banks import ACT, BIND, MISS, OBSERVE, REFINE, REVISE
 from .native_env import Env
 from .program import Teacher
@@ -19,7 +19,7 @@ def run(tower, ep, *, mode: str = 'autonomous', ablate: frozenset = frozenset(),
         trace: list | None = None) -> Env:
     force_ops, force_args, stop = MODES[mode]
     with torch.no_grad():
-        env = Env(tower, ep.x, ep.pages, pages2=ep.pages2, switch=ep.switch, signal=ep.signal, ablate=ablate)
+        env = train.env_of(tower, ep, ablate=ablate)
         teacher = None if mode == 'autonomous' else Teacher(env, ep)
         executor.run(tower.relational.r19.controller, env, teacher=teacher, force_ops=force_ops,
                      force_args=None if teacher is None else force_args, force_stop=stop, trace=trace,

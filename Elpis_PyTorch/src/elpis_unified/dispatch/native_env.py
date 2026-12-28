@@ -1,7 +1,8 @@
 """R19 over the real frozen components: one transaction per byte, every operation chosen by the controller.
 
 Frozen and unchanged: the ERSA byte recurrence (orientation), the ERSA bank (delta kernel), HARP's page-key encoder
-and ranking, APRA refinement and the Decode head. Exact operands are gathered by index from visible bytes; the banks
+and ranking, APRA refinement, the Decode head and the selected R13 direct path, whose byte is one more source the
+Act bank may gather (never an operation choice). Exact operands are gathered by index from visible bytes; the banks
 only score them. This module receives no label: supervision lives in ``program.py`` and reaches it only as the
 ``targets`` the executor passes, never in autonomous execution.
 
@@ -21,7 +22,7 @@ from ..native import harp, memory as ersa
 from ..native.engine import ANSWER_SCALE, segment_content, segment_targets, set_ce, windows
 from ..native.tasks import MISSING, page_status
 from ..relational import faculties
-from .banks import (ACT, BIND, C, DESTINATION, DESTINATIONS, ERASE, KEY_SOURCES, MISS, OBSERVE, OPS, READ_SOURCES, RECALL, REFINE,
+from .banks import (ACT, BIND, C, DESTINATION, DESTINATIONS, DIRECT, ERASE, KEY_SOURCES, MISS, OBSERVE, OPS, READ_SOURCES, RECALL, REFINE,
                     RELATIONS, RESOURCES, REVISE, SLOT, SLOTS, WRITE)
 
 RESOLVED, UNRESOLVED, EXHAUSTED = 0, 1, 2
@@ -38,8 +39,8 @@ class Env:
 
     ``include`` leaves transactions out (training subsample); ``memory``/``commit`` continue a session;
     ``ablate`` is for causal interventions: publication slot names (removed from the workspace), ``harp``, ``ersa``,
-    ``apra``, ``revise``, ``commit``, ``slots`` (native results removed), ``identity`` (exact identity features
-    removed), ``free_output`` (supplied arguments leave the answer itself to the bank),
+    ``apra``, ``revise``, ``commit``, ``slots``, ``direct`` (native results removed), ``identity`` (exact identity
+    features removed), ``free_output`` (supplied arguments leave the answer itself to the bank),
     ``*_perm`` (results exchanged between the rows of one event) and ``destination`` (each component reads another
     component's query)."""
 
@@ -49,7 +50,7 @@ class Env:
                  switch: torch.Tensor | None = None, signal: torch.Tensor | None = None,
                  include: torch.Tensor | None = None, memory=None, commit: torch.Tensor | None = None,
                  ablate: frozenset = frozenset(), h: torch.Tensor | None = None, tables: harp.Tables | None = None,
-                 window: torch.Tensor | None = None):
+                 window: torch.Tensor | None = None, direct: torch.Tensor | None = None):
         banks = tower.relational.r19
         cfg = self.cfg = banks.cfg
         self.tower, self.banks, self.ablate = tower, banks, frozenset(ablate)
@@ -68,6 +69,8 @@ class Env:
         self.h0 = h.reshape(N, -1).clone()
         self.dtype = self.h0.dtype
         self.window = windows(x).reshape(N, 4) if window is None else window.reshape(N, 4)
+        self.direct = torch.zeros(N, dtype=torch.long) if direct is None or 'direct' in self.ablate \
+            else direct.reshape(N).long()
         self.include = torch.ones(N, dtype=torch.bool) if include is None else include.reshape(N).clone()
 
         def zeros(*shape, dtype=torch.long):
@@ -236,10 +239,18 @@ class Env:
                  torch.cat((record[:, 1:], zero(1)), 1)[:, None],
                  previous[:, :2, None].expand(-1, -1, 8),
                  slots[:, :, :1].expand(-1, -1, 8),
-                 torch.cat((slots[:, :, 1:], torch.zeros(m, OPERANDS, 1, dtype=torch.long)), 2)]
+                 torch.cat((slots[:, :, 1:], torch.zeros(m, OPERANDS, 1, dtype=torch.long)), 2),
+                 self.direct[rows][:, None, None].expand(-1, 1, 8)]
         content = torch.cat(parts, 1)
         assert content.shape[1] == C
         return content, content.any(-1)
+
+    def observe_candidates(self, rows: torch.Tensor) -> tuple:
+        """Candidates a HARP key may be composed from: every visible segment except the direct path's proposal."""
+        content, mask = self.candidates(rows)
+        mask = mask.clone()
+        mask[:, DIRECT] = False
+        return content, mask
 
     def features(self, rows, content, mask) -> torch.Tensor:
         """Exact identity features of every candidate (no byte content), for the pointer keys."""
@@ -266,7 +277,7 @@ class Env:
     # ------------------------------------------------------------------ operations
     def _observe(self, rows, u, targets, forced, losses):
         bank, m = self.banks['observe'], len(rows)
-        content, mask = self.candidates(rows)
+        content, mask = self.observe_candidates(rows)
         query = bank.query(u).view(m, 2, -1)
         pointer = torch.einsum('mik,mck->mic', query, self._keys(bank, rows, content, mask))
         pointer = pointer.masked_fill(~mask[:, None], -1e9)
@@ -445,6 +456,7 @@ class Env:
             y, must = label['y'], label['compute']
             scored = match & label['scored']
             copies = (content[:, :, 0] == y[:, None]) & mask & ~must[:, None]
+            copies[:, DIRECT] &= ~label['question']              # a question is never taught to copy the direct path
             valid = torch.cat((copies, (must | ~copies.any(-1))[:, None]), 1)
             if losses is not None:
                 if scored.any():

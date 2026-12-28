@@ -1,13 +1,32 @@
 """Serving: one byte at a time, one transaction per byte, autonomous only. The session holds resident HARP tables,
-the frozen incremental orientation, the ERSA bank and the commitment register; nothing else persists between bytes.
+the frozen incremental orientation, the ERSA bank, the commitment register and the selected R13 direct path's own
+session; no controller state persists between bytes.
 """
 from __future__ import annotations
 
 import torch
 
 from ..native import harp, memory as ersa
+from ..relational.session import RelationalSession
 from . import executor
 from .native_env import Env
+
+
+class DirectPath:
+    """The selected R13 direct path, one byte at a time (its own frozen session over the same initial pages; it
+    does not apply context edits)."""
+
+    def __init__(self, tower, pages: torch.Tensor):
+        self.session, self.pages, self.ticket = RelationalSession(tower), pages, None
+
+    def step(self, byte: int) -> int:
+        with torch.no_grad():
+            if self.ticket is None:
+                self.session.admit_initial(self.pages, torch.tensor([byte]))
+            else:
+                self.session.commit(self.ticket, torch.tensor([[byte]]))
+            self.ticket, logits, _ = self.session.prepare_relational()
+        return int(logits[0].argmax())
 
 
 class Session:
@@ -22,13 +41,20 @@ class Session:
             if signal is not None:
                 tower.condition(self.state, signal.reshape(1, -1) if signal.dim() == 1 else signal)
         self.switch = switch
+        self.pages, self.direct = pages, None
         self.history = [0, 0, 0]
         self.bank = ersa.Bank(1)
         self.commit = torch.zeros(1, dtype=torch.long)
         self.position = 0
 
-    def step(self, byte: int, *, ablate: frozenset = frozenset(), trace: list | None = None) -> tuple:
-        """The committed answer for ``byte`` (-1: unresolved) and the transaction's environment."""
+    def step(self, byte: int, *, direct: int | None = None, ablate: frozenset = frozenset(),
+             trace: list | None = None) -> tuple:
+        """The committed answer for ``byte`` (-1: unresolved) and the transaction's environment. ``direct`` supplies
+        the direct path's byte; without it the session runs its own direct path."""
+        if direct is None and 'direct' not in ablate:
+            if self.direct is None:
+                self.direct = DirectPath(self.tower, self.pages)
+            direct = self.direct.step(byte)
         x = torch.tensor([[byte]])
         tables = self.tables
         if self.tables2 is not None and self.position >= self.switch:
@@ -37,7 +63,8 @@ class Session:
         with torch.no_grad():
             h = self.tower.orient(x, self.state)
             env = Env(self.tower, x, tables.pages, tables=tables, h=h, window=window, memory=self.bank,
-                      commit=self.commit, ablate=ablate)
+                      commit=self.commit, ablate=ablate,
+                      direct=None if direct is None else torch.tensor([direct]))
             executor.run(self.tower.relational.r19.controller, env, trace=trace)
         self.commit = env.commit_after
         self.history = [*self.history[1:], byte]

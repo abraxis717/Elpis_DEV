@@ -1,18 +1,21 @@
 """R19 experiments: training, autonomous and diagnostic evaluation, causal interventions, small overfit,
 first-divergence localization and optimizer isolation. Entries and scorer are those of R16-R18, so records are
-paired with theirs episode by episode (split 'dev' for screen, 'test' for full).
+paired with theirs episode by episode (split 'dev' for screen, 'test' for full). ``--r13`` holds the selected R13
+checkpoints (``compact_cost_0.05-SEED.pt``, reproducible with tools/r13_experiments.py); the direct path is frozen.
 
-    python -B tools/r19_experiments.py train --seed 7 --cache DIR [--arm base] [--scale 1.0]
-    python -B tools/r19_experiments.py evaluate --seed 7 --cache DIR --suite full [--mode autonomous]
-    python -B tools/r19_experiments.py interventions --seed 7 --cache DIR
-    python -B tools/r19_experiments.py localize --seed 7 --cache DIR --suite screen
-    python -B tools/r19_experiments.py overfit --seed 7 --out FILE [--families a,b]
+    python -B tools/r19_experiments.py train --seed 7 --cache DIR --r13 R13 [--arm base] [--scale 1.3]
+    python -B tools/r19_experiments.py evaluate --seed 7 --cache DIR --r13 R13 --suite full [--mode autonomous]
+    python -B tools/r19_experiments.py interventions --seed 7 --cache DIR --r13 R13
+    python -B tools/r19_experiments.py localize --seed 7 --cache DIR --r13 R13 --suite screen
+    python -B tools/r19_experiments.py diagnose --seed 7 --cache DIR --r13 R13
+    python -B tools/r19_experiments.py overfit --seed 7 --r13 R13 --out FILE [--families a,b]
     python -B tools/r19_experiments.py isolation --seed 7 --out FILE
 """
 from __future__ import annotations
 
 import argparse
 import collections
+import hashlib
 import json
 import sys
 import time
@@ -69,6 +72,7 @@ INTERVENTIONS = {
     'apra_removed': {'ablate': frozenset({'apra'})},
     'apra_permuted': {'ablate': frozenset({'apra_perm'})},
     'revision_removed': {'ablate': frozenset({'revise'})},
+    'direct_removed': {'ablate': frozenset({'direct'})},
     'slots_removed': {'ablate': frozenset({'slots'})},
     'supplied_operands': {'mode': 'supplied_both', 'ablate': frozenset({'free_output'})},
     'supplied_operations': {'mode': 'supplied_ops'},
@@ -78,20 +82,36 @@ INTERVENTIONS = {
 }
 
 
-def build(seed: int, arm: str = 'base'):
-    """The frozen tower of ``seed`` (the R16-R18 frozen weights) with R19 banks attached."""
+def r13_path(r13: Path, seed: int) -> Path:
+    return r13 / f'compact_cost_0.05-{seed}.pt'
+
+
+def build(seed: int, arm: str = 'base', r13: Path | None = None):
+    """The frozen tower of ``seed`` with the selected R13 direct path (as R16-R18 load it; untrained without
+    ``r13``) and R19 banks attached."""
     tower = UnifiedTower(TowerConfig(seed=seed, relational=RelationalConfig(dense_hidden=64)))
+    if r13 is not None:
+        tower.relational.load_state_dict(torch.load(r13_path(r13, seed), map_location='cpu', weights_only=True))
     tower.set_mode(False)
     banks19.attach(tower, R19Config(**ARMS[arm]))
     return tower
+
+
+def frozen_digest(tower) -> str:
+    h = hashlib.sha256()
+    for name, value in sorted(tower.state_dict().items()):
+        if not name.startswith('relational.r19.'):
+            h.update(name.encode())
+            h.update(value.detach().cpu().contiguous().view(torch.uint8).numpy().tobytes())
+    return h.hexdigest()
 
 
 def checkpoint(cache: Path, arm: str, seed: int) -> Path:
     return cache / f'{arm}-{seed}.pt'
 
 
-def load(cache: Path, arm: str, seed: int):
-    tower = build(seed, arm)
+def load(cache: Path, arm: str, seed: int, r13: Path | None):
+    tower = build(seed, arm, r13)
     state = torch.load(checkpoint(cache, arm, seed), map_location='cpu', weights_only=False)
     tower.relational.r19.load_state_dict(state['banks'])
     return tower
@@ -112,7 +132,8 @@ def battery(tower, seed: int) -> dict:
 def cmd_train(a) -> int:
     torch.set_num_threads(1)
     a.cache.mkdir(parents=True, exist_ok=True)
-    tower = build(a.seed, a.arm)
+    tower = build(a.seed, a.arm, a.r13)
+    before = frozen_digest(tower)
     log = a.cache / f'train-{a.arm}-{a.seed}.jsonl'
     trainer = train.Trainer(tower, a.seed, rows=a.rows, log=log)
     started = time.time()
@@ -132,7 +153,11 @@ def cmd_train(a) -> int:
     trainer.save(checkpoint(a.cache, a.arm, a.seed))
     info = {'arm': a.arm, 'seed': a.seed, 'scale': a.scale, 'steps': trainer.step,
             'seconds': round(time.time() - started, 1), 'parameters': banks19.ownership(tower.relational.r19),
-            'config': tower.relational.r19.cfg.to_dict()}
+            'config': tower.relational.r19.cfg.to_dict(), 'relabel_rate': trainer.relabel_rate,
+            'r13_checkpoint': r13_path(a.r13, a.seed).name,
+            'r13_sha256': hashlib.sha256(r13_path(a.r13, a.seed).read_bytes()).hexdigest(),
+            'frozen_sha256': before, 'frozen_unchanged': frozen_digest(tower) == before,
+            'checkpoint_sha256': hashlib.sha256(checkpoint(a.cache, a.arm, a.seed).read_bytes()).hexdigest()}
     (a.cache / f'{a.arm}-{a.seed}.train.json').write_text(json.dumps(info, indent=1))
     print('done', a.arm, a.seed, info['seconds'], 's')
     return 0
@@ -141,7 +166,7 @@ def cmd_train(a) -> int:
 def cmd_evaluate(a) -> int:
     import numpy as np
     torch.set_num_threads(1)
-    tower = load(a.cache, a.arm, a.seed)
+    tower = load(a.cache, a.arm, a.seed, a.r13)
     suite, split = suite_of(a.suite)
     if a.entries:
         suite = {k: suite[k] for k in a.entries.split(',')}
@@ -162,7 +187,7 @@ def cmd_interventions(a) -> int:
     the cases the carried-forward gates read (their records are kept, so differences are paired with ``full``)."""
     import numpy as np
     torch.set_num_threads(1)
-    tower = load(a.cache, a.arm, a.seed)
+    tower = load(a.cache, a.arm, a.seed, a.r13)
     suite, split = suite_of('full')
     out = {'arm': a.arm, 'seed': a.seed, 'split': split, 'rows': a.rows, 'entries': {}, 'gate_cases': {}, 'seconds': {}}
     import r16_experiments as r16
@@ -196,7 +221,7 @@ def cmd_interventions(a) -> int:
 
 def cmd_localize(a) -> int:
     torch.set_num_threads(1)
-    tower = load(a.cache, a.arm, a.seed)
+    tower = load(a.cache, a.arm, a.seed, a.r13)
     suite, split = suite_of(a.suite)
     import r16_experiments as r16
     totals, out = collections.Counter(), {'arm': a.arm, 'seed': a.seed, 'split': split, 'entries': {}}
@@ -220,7 +245,7 @@ def cmd_localize(a) -> int:
 def cmd_diagnose(a) -> int:
     """Routing (A), termination (E) and state-evolution (F) diagnostics over the screen suite."""
     torch.set_num_threads(1)
-    tower = load(a.cache, a.arm, a.seed)
+    tower = load(a.cache, a.arm, a.seed, a.r13)
     suite, split = suite_of('screen')
     from elpis_unified.dispatch.banks import OPS
     total = None
@@ -262,7 +287,7 @@ def cmd_overfit(a) -> int:
     out = {'seed': a.seed, 'steps': a.steps, 'episodes_per_family': 32, 'families': {}}
     for name in names:
         family = OVERFIT[name]
-        tower = build(a.seed)
+        tower = build(a.seed, r13=a.r13)
         trainer = train.Trainer(tower, a.seed, relabel_rate=0.0)
         fixed = [train.episode_of(family, a.seed, 8, 2, k) for k in range(4)]
         started = time.time()
@@ -307,6 +332,7 @@ def main(argv=None) -> int:
         p.add_argument('--arm', default='base', choices=sorted(ARMS))
         p.add_argument('--cache', type=Path, default=Path('r19-cache'))
         p.add_argument('--out', type=Path)
+        p.add_argument('--r13', type=Path, required=name != 'isolation')
     for name, p in sub.choices.items():
         if name == 'train':
             p.add_argument('--scale', type=float, default=1.0)

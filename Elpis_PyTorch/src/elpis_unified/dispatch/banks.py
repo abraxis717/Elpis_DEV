@@ -34,8 +34,10 @@ PUBLISHER = {'window0': 'si', 'window1': 'si', 'window2': 'si', 'window3': 'si',
              'operand0': 'decide', 'operand1': 'decide', 'operand2': 'decide', 'operand3': 'decide',
              'resources': 'si', 'relations': 'si'}
 CANDIDATES = ('w0', 'w1', 'w2', 'w3', 'w23', 'w123', 'recall', 'commit', 'v0', 'v1', 'v2', 'v3', 'v4', 'v5',
-              'v6', 'v7', 'vt', 'pv0', 'pv1', 's0', 's1', 's2', 's3', 's0t', 's1t', 's2t', 's3t')   # by provenance
+              'v6', 'v7', 'vt', 'pv0', 'pv1', 's0', 's1', 's2', 's3', 's0t', 's1t', 's2t', 's3t',
+              'direct')                                          # by provenance; 'direct': the R13 path's byte
 C = len(CANDIDATES)
+DIRECT = CANDIDATES.index('direct')
 PHI = 8                                          # exact identity features of a candidate
 # ERSA operand sources (the frozen bank's own contract) plus the session's previous committed answer
 KEY_SOURCES = ('cur', 'prev', 'back2', 'const0', 'const1')

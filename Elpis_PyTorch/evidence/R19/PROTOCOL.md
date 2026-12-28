@@ -64,3 +64,20 @@ program (`dispatch/localize.py`), with the expert observing only (execution iden
 The selected production/reference configuration (R13 direct path) is not changed by R19 in any outcome. R19 is
 recommended for further promotion only if all three confirmation seeds meet the restated targets and protected
 cells; otherwise HOLD, with the first failed causal dependency named.
+
+## Amendment 1 (2026-12-28, before any R19 evaluation on test or sealed episodes)
+
+Iteration 1 (13,000 steps per arm, code at 870109a) was examined on development data only
+(`ITERATION_1_DEV.json`): the Act head had to relearn the direct path over the unstimulated frozen orientation and
+failed on 39% of `r13_local` and 72% of `r13_temporal` scored positions (screen, three seeds pooled), and interference
+lowered local probes from 0.98 to about 0.6 during the later stages; the controller answered directly on many fresh
+identities. `walk`/`counted` misses come from count bytes above the trained depth and a request format the two
+families share; they are not changed.
+
+Changes, applied to every arm, then retrained:
+
+1. The selected R13 direct path (frozen; it reads no label) is one more source the Act bank may gather; it is never
+   taught for questions. Cause removed: an unstimulated orientation cannot reproduce the direct path.
+2. Identity relabeling in every training batch (was half), so routing cannot key on identity bytes.
+
+Added intervention: the direct byte removed. Schedule, seeds, entries, criteria and promotion rule are unchanged.

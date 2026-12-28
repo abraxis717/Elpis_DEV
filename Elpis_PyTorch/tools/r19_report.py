@@ -2,7 +2,7 @@
 targets and protected cells, paired comparisons with the R13/R16/R17/R18 arms evaluated on the same episodes,
 interventions, localization and routing diagnostics.
 
-    python -B tools/r19_report.py --cache R19_CACHE --r18 R18_CONFIRM_DIR --out evidence/R19
+    python -B tools/r19_report.py --cache R19_CACHE --r18 R18_CONFIRM_DIR --r13 R13 --out evidence/R19
 """
 from __future__ import annotations
 
@@ -168,7 +168,7 @@ def r16_view(cache: Path, r18: Path, work: Path, arm: str, seed: int) -> None:
         shutil.copy(cache / f'{arm}-{seed}-interventions.json', work / f'{arm}-{seed}-interventions.json')
 
 
-def r16_blocks(cache: Path, r18: Path, arm: str, seeds) -> dict:
+def r16_blocks(cache: Path, r18: Path, r13: Path, arm: str, seeds) -> dict:
     gates = json.loads((ROOT / 'evidence' / 'R16' / 'predeclared_gates.json').read_text())['gates']
     out: dict = {'faculty': {}, 'depth': {}, 'composition': {}, 'preservation': {}}
     with tempfile.TemporaryDirectory() as tmp:
@@ -176,7 +176,7 @@ def r16_blocks(cache: Path, r18: Path, arm: str, seeds) -> dict:
         for seed in seeds:
             r16_view(cache, r18, work, arm, seed)
         runs = r16_gates.Runs(work, ROOT / 'evidence' / 'R16')
-        r16_gates.experiments.load = lambda c, a, s, r13: (r19_experiments.load(cache, a, s), {})
+        r16_gates.experiments.load = lambda c, a, s, _: (r19_experiments.load(cache, a, s, r13), {})
         if set(seeds) == set(SEEDS):
             rows = r16_gates.representation(runs, arm, gates)
             out['representation'] = {'status': r16_gates.status(rows), 'checks': rows}
@@ -190,7 +190,7 @@ def r16_blocks(cache: Path, r18: Path, arm: str, seeds) -> dict:
     return out
 
 
-def summarize_arm(cache: Path, r18: Path, arm: str, seeds) -> dict:
+def summarize_arm(cache: Path, r18: Path, r13: Path, arm: str, seeds) -> dict:
     targets = json.loads((ROOT / 'evidence' / 'R18' / 'PREDECLARED_GATES.json').read_text())['targets_restated']
     out: dict = {'seeds': {}}
     for seed in seeds:
@@ -218,7 +218,7 @@ def summarize_arm(cache: Path, r18: Path, arm: str, seeds) -> dict:
             block['sealed'] = {'mean_joint': mean(e['joint'] for e in sealed['entries'].values()),
                                'entries': {e: v['joint'] for e, v in sealed['entries'].items()}}
         out['seeds'][str(seed)] = block
-    out['r16_gates'] = r16_blocks(cache, r18, arm, [s for s in seeds
+    out['r16_gates'] = r16_blocks(cache, r18, r13, arm, [s for s in seeds
                                                    if (cache / f'{arm}-{s}-test-full.json').exists()])
     return out
 
@@ -245,6 +245,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--cache', type=Path, required=True)
     ap.add_argument('--r18', type=Path, required=True)
+    ap.add_argument('--r13', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
     args = ap.parse_args(argv)
     torch.set_num_threads(1)
@@ -253,8 +254,8 @@ def main(argv=None) -> int:
     def dump(name, value):
         (args.out / name).write_text(json.dumps(value, indent=1) + '\n')
         print('wrote', name, flush=True)
-    dump('CONFIRMATION.json', {'base': summarize_arm(args.cache, args.r18, 'base', SEEDS),
-                               'gru_controller': summarize_arm(args.cache, args.r18, 'gru_controller', (40001,))})
+    dump('CONFIRMATION.json', {'base': summarize_arm(args.cache, args.r18, args.r13, 'base', SEEDS),
+                               'gru_controller': summarize_arm(args.cache, args.r18, args.r13, 'gru_controller', (40001,))})
     base40001, gru = Records(args.cache, 'base', 40001), Records(args.cache, 'gru_controller', 40001)
     if base40001.report and gru.report:
         dump('CONTROLLER_COMPARISON.json', {'seed': 40001, 'attention_minus_gru_joint': paired(base40001, gru),

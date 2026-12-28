@@ -3,7 +3,10 @@
     python -B tools/r19_runtime.py --seed 7 [--cache DIR] --out evidence/R19/PERFORMANCE.json
 
 Serving is the batched environment with one position per call: N sessions advance one byte together, each with its
-own orientation state, ERSA bank, commitment register and resident HARP tables. No CUDA measurement is claimed.
+own orientation state, ERSA bank, commitment register and resident HARP tables. Single-session latencies include the
+R13 direct path served byte by byte; swarm and depth-16 runs take its bytes precomputed for the episode, so their
+figures are the R19 control plane and orientation (the direct path's own cost is reported separately). No CUDA
+measurement is claimed.
 """
 from __future__ import annotations
 
@@ -23,6 +26,7 @@ import r19_experiments as experiments                                          #
 from elpis_unified.dispatch import executor, train                             # noqa: E402
 from elpis_unified.dispatch.banks import OPS                                   # noqa: E402
 from elpis_unified.dispatch.native_env import Env                              # noqa: E402
+from elpis_unified.dispatch.session import DirectPath                          # noqa: E402
 from elpis_unified.native import harp, memory as ersa                          # noqa: E402
 
 COMPONENTS = ('_observe', '_write', '_erase', '_recall', '_bind', '_refine', '_revise', '_act', '_miss', 'tokens')
@@ -50,6 +54,7 @@ class Swarm:
         self.bank = ersa.Bank(n)
         self.commit = torch.zeros(n, dtype=torch.long)
         self.history = torch.zeros(n, 3, dtype=torch.long)
+        self.direct = train.direct_bytes(tower, ep)
         self.t = 0
 
     def step(self) -> Env:
@@ -59,7 +64,7 @@ class Swarm:
         with torch.no_grad():
             h = self.tower.orient(x, self.state)
             env = Env(self.tower, x, self.tables.pages, tables=self.tables, h=h, window=window, memory=self.bank,
-                      commit=self.commit)
+                      commit=self.commit, direct=self.direct[:, t])
             executor.run(self.tower.relational.r19.controller, env)
         self.commit = env.commit_after
         self.history = window[:, 1:]
@@ -97,13 +102,17 @@ def single(tower, ep, rows: int, steps: int) -> dict:
         events.append(time.perf_counter() - start)
         return out
     controller.forward = timed
-    orient_times, by_kind = [], {}
+    orient_times, direct_times, by_kind = [], [], {}
     try:
         for r in range(rows):
             one = experiments_first(ep, r)
             session = Swarm(tower, one)
+            direct = DirectPath(tower, one.pages[0])
             for t in range(min(steps, one.x.shape[1])):
                 x = one.x[:, t:t + 1]
+                start = time.perf_counter()
+                proposal = direct.step(int(x))
+                direct_times.append(time.perf_counter() - start)
                 start = time.perf_counter()
                 with torch.no_grad():
                     h = tower.orient(x, session.state)
@@ -112,9 +121,9 @@ def single(tower, ep, rows: int, steps: int) -> dict:
                 before = time.perf_counter()
                 with torch.no_grad():
                     env = Env(tower, x, session.tables.pages, tables=session.tables, h=h, window=window,
-                              memory=session.bank, commit=session.commit)
+                              memory=session.bank, commit=session.commit, direct=torch.tensor([proposal]))
                     executor.run(controller, env)
-                elapsed = time.perf_counter() - before + orient_times[-1]
+                elapsed = time.perf_counter() - before + orient_times[-1] + direct_times[-1]
                 session.commit, session.history = env.commit_after, window[:, 1:]
                 ops = [OPS[o] for o in env.ops_log[0].tolist() if o >= 0]
                 kind = 'direct' if ops == ['act'] else ('adaptive_%d_events' % len(ops) if 'observe' in ops
@@ -125,7 +134,8 @@ def single(tower, ep, rows: int, steps: int) -> dict:
         controller.forward = original
         for name, f in saved.items():
             setattr(Env, name, f)
-    out = {'orientation_step': percentiles(orient_times), 'si_event': percentiles(events),
+    out = {'orientation_step': percentiles(orient_times), 'r13_direct_step': percentiles(direct_times),
+           'si_event': percentiles(events),
            'complete_byte': {k: percentiles(v) for k, v in by_kind.items()},
            'operations': {k.strip('_'): percentiles(v) for k, v in totals.items() if v}}
     return out
@@ -222,12 +232,14 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--seed', type=int, default=7)
     ap.add_argument('--cache', type=Path)
+    ap.add_argument('--r13', type=Path, required=True)
     ap.add_argument('--arm', default='base')
     ap.add_argument('--out', type=Path, required=True)
     args = ap.parse_args(argv)
     torch.set_num_threads(1)
     trained = args.cache is not None and experiments.checkpoint(args.cache, args.arm, args.seed).exists()
-    tower = experiments.load(args.cache, args.arm, args.seed) if trained else experiments.build(args.seed, args.arm)
+    tower = experiments.load(args.cache, args.arm, args.seed, args.r13) if trained \
+        else experiments.build(args.seed, args.arm, args.r13)
     report = {'arm': args.arm, 'seed': args.seed, 'trained_checkpoint': trained, 'threads': 1,
               'torch': torch.__version__, 'machine': platform.processor() or platform.machine(),
               'cuda': 'BLOCKED: no CUDA device'}

@@ -137,7 +137,7 @@ class Teacher:
         if wanted.any():                        # a key that cannot be composed from what is visible: report missing
             at = wanted.nonzero()[:, 0]
             r = rows[at]
-            content, mask = env.candidates(r)
+            content, mask = env.observe_candidates(r)
             _, available = segment_targets(content, mask, self.key[r, self.ptr[r].clamp_max(LENGTH - 1)])
             gold[at[~available | (env.reads[r] >= env.cfg.max_reads)]] = MISS
         return gold

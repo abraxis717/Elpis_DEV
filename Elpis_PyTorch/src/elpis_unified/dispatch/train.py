@@ -16,7 +16,7 @@ from pathlib import Path
 
 import torch
 
-from ..native import tasks, train as native_train
+from ..native import evaluate as native_evaluate, tasks, train as native_train
 from ..native.engine import Losses
 from ..si import tasks as tasks18
 from . import executor
@@ -61,7 +61,15 @@ def episode_of(family: str, seed: int, rows: int, depth: int, step: int):
     return native_train.episode(family, seed, rows, depth, step)
 
 
+def direct_bytes(tower, ep) -> torch.Tensor:
+    """The selected R13 direct path's byte at every position (frozen; it reads no label)."""
+    with torch.no_grad():
+        return native_evaluate.direct(tower, ep).argmax(-1)
+
+
 def env_of(tower, ep, include=None, **options) -> Env:
+    if 'direct' not in options.get('ablate', ()):
+        options.setdefault('direct', direct_bytes(tower, ep))
     return Env(tower, ep.x, ep.pages, pages2=ep.pages2, switch=ep.switch, signal=ep.signal, include=include, **options)
 
 
@@ -71,7 +79,7 @@ def parameters(banks) -> dict:
 
 class Trainer:
     def __init__(self, tower, seed: int, *, lr: float = 3e-3, weight_decay: float = 0.01, rows: int = 8,
-                 filler: float = 0.25, relabel_rate: float = 0.5, log: Path | None = None):
+                 filler: float = 0.25, relabel_rate: float = 1.0, log: Path | None = None):
         self.tower, self.banks, self.seed = tower, tower.relational.r19, seed
         tower.requires_grad_(False)
         self.banks.requires_grad_(True)

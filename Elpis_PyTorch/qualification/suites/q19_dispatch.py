@@ -99,7 +99,8 @@ def supplied(suite, torch):
 
 
 def legacy_raising(suite, torch):
-    """Every R13/R16-R18 decision raises; R19 still runs on its own."""
+    """Every R13/R16-R18 decision raises; R19 still runs on its own. Then, with the R13 direct byte removed, the R13
+    path raises too: it is only ever a Decode source."""
     from elpis_unified.dispatch import evaluate
     from elpis_unified.native import engine, r17
     from elpis_unified.relational import memory_training
@@ -118,8 +119,8 @@ def legacy_raising(suite, torch):
     targets = [(nat, n) for n in ('request', 'memory_ops', 'next_operation', 'compose', 'point', 'relation', 'revise',
                                   'interpret', 'apra_inputs')] \
         + [(engine, n) for n in ('perceive', 'act', 'run_episode', 'prepare_episode')] \
-        + [(r17, 'decide'), (r17, 'compose'), (r17, 'point'), (si_core.SIContext, 'control'),
-           (memory_training, '_execute')]
+        + [(r17, 'decide'), (r17, 'compose'), (r17, 'point'), (si_core.SIContext, 'control')]
+    without = [evaluate.run(tower, ep, ablate=frozenset({'direct'})).answer.clone() for ep in eps]
     try:
         for owner, name in targets:
             if not callable(getattr(owner, name, None)):
@@ -127,9 +128,12 @@ def legacy_raising(suite, torch):
             saved.append((owner, name, owner.__dict__.get(name)))
             setattr(owner, name, refuse)
         again = [evaluate.run(tower, ep).answer for ep in eps]
+        saved.append((memory_training, '_execute', memory_training.__dict__.get('_execute')))
+        memory_training._execute = refuse
+        alone = [evaluate.run(tower, ep, ablate=frozenset({'direct'})).answer for ep in eps]
         raised = False
     except Legacy:
-        raised, again = True, []
+        raised, again, alone = True, [], []
     finally:
         for owner, name, value in saved:
             if value is None:
@@ -138,6 +142,8 @@ def legacy_raising(suite, torch):
                 setattr(owner, name, value)
     suite.check(not raised and all(torch.equal(a, b) for a, b in zip(reference, again)),
                 f'autonomous R19 runs identically with {len(targets)} legacy decision functions raising')
+    suite.check(not raised and all(torch.equal(a, b) for a, b in zip(without, alone)),
+                'with the R13 direct byte removed, R19 runs with the R13 direct path raising as well')
 
 
 def no_labels(suite, torch):
@@ -225,7 +231,7 @@ class Random:
 
 
 def serial_parity(suite, torch):
-    from elpis_unified.dispatch import executor
+    from elpis_unified.dispatch import executor, train
     from elpis_unified.dispatch.native_env import Env
     from elpis_unified.dispatch.session import Session
     tower = make_tower(torch)
@@ -233,7 +239,7 @@ def serial_parity(suite, torch):
     for family in ('register_lookup', 'again', 'erase'):
         ep = episode(family, rows=2, step=4)
         with torch.no_grad():
-            env = Env(tower, ep.x, ep.pages, pages2=ep.pages2, switch=ep.switch, signal=ep.signal)
+            env = train.env_of(tower, ep)
             executor.run(controller, env, teacher=Random(torch), force_ops=1.0)
         differ = 0
         for r in range(len(ep.x)):
@@ -248,7 +254,7 @@ def serial_parity(suite, torch):
                     h = tower.orient(x, session.state)
                     one = Env(tower, x, tables.pages, tables=tables, h=h,
                               window=torch.tensor([[*session.history, byte]]), memory=session.bank,
-                              commit=session.commit)
+                              commit=session.commit, direct=env.direct[r * ep.x.shape[1] + t:][:1])
                     executor.run(controller, one, teacher=Random(torch, r, t), force_ops=1.0)
                 session.commit, session.history = one.commit_after, [*session.history[1:], byte]
                 i = r * ep.x.shape[1] + t
