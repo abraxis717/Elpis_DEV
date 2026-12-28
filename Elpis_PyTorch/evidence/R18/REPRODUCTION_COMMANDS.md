@@ -135,5 +135,9 @@ python -B qualification/run_ci.py --profile regression
 ```
 
 ```bash
+python -B qualification/run_ci.py --profile experimental   # ends red on the two inherited R6 expert cells
+```
+
+```bash
 python -B qualification/run_ci.py --validate
 ```

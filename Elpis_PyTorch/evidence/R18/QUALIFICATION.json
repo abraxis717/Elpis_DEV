@@ -1,0 +1,53 @@
+{
+ "note": "qualification/run_ci.py; receipts are kept outside Git",
+ "runner_validate": "inventory OK (38 suites)",
+ "baseline_main_b1e61ba": {
+  "fast": {
+   "commit": "b1e61ba19067",
+   "verdict": "PASS",
+   "executed": 387,
+   "passed": 387,
+   "failed": 0,
+   "blocked_gates": 2
+  },
+  "regression": {
+   "commit": "b1e61ba19067",
+   "verdict": "PASS",
+   "executed": 985,
+   "passed": 985,
+   "failed": 0,
+   "blocked_gates": 36
+  }
+ },
+ "branch": {
+  "fast": {
+   "commit": "6b6d646c0fb5",
+   "verdict": "PASS",
+   "executed": 413,
+   "passed": 413,
+   "failed": 0,
+   "blocked_gates": 2
+  },
+  "regression": {
+   "commit": "6b6d646c0fb5",
+   "verdict": "PASS",
+   "executed": 1021,
+   "passed": 1021,
+   "failed": 0,
+   "blocked_gates": 36
+  },
+  "experimental": {
+   "commit": "6b6d646c0fb5",
+   "verdict": "FAIL",
+   "executed": 82,
+   "passed": 80,
+   "failed": 2,
+   "blocked_gates": 0
+  }
+ },
+ "experimental_failures": [
+  "delay4/seed40001: a placement contributes >= 5% held-out improvement",
+  "delay4/seed7: a placement contributes >= 5% held-out improvement"
+ ],
+ "experimental_failures_inherited": true
+}
