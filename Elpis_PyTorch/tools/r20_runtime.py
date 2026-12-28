@@ -148,24 +148,28 @@ def profile_direct(kind: str, towers: dict, ep, tables=None) -> dict:
 
 
 def parity(towers: dict, tables, seed: int) -> dict:
-    """Reference and packed R20 sessions, byte for byte, with their commitment and objective."""
+    """Reference and packed R20 sessions, byte for byte, with their commitment and objective. One session at a time:
+    each admits its own resident context."""
     differ, total, packed = 0, 0, 0
+
+    def run(kind: str, ep, r: int) -> tuple:
+        session, out = make_session(kind, towers, ep, r, tables), []
+        for t in range(ep.x.shape[1]):
+            byte, _ = session.step(int(ep.x[r, t]))
+            out.append((byte, int(session.commit), session.objective is not None and bool(session.objective['has'][0])))
+        used = session.stats['packed'] if kind == 'packed' else 0
+        session.close()
+        return out, used
+
     for family, rows in (('local', 16), ('lookup', 8), ('register_lookup', 8), ('tchain', 8), ('again', 8),
                          ('spell', 8), ('relation', 8), ('temporal', 8)):
         ep = train20.episode_of(family, seed, rows, 3, 12_345, torch.Generator().manual_seed(1))
         for r in range(rows):
-            a, b = make_session('r20', towers, ep, r), make_session('packed', towers, ep, r, tables)
-            for t in range(ep.x.shape[1]):
-                x, _ = a.step(int(ep.x[r, t]))
-                y, _ = b.step(int(ep.x[r, t]))
-                same_state = int(a.commit) == int(b.commit) and \
-                    (a.objective is None) == (b.objective is None or not bool(b.objective['has'][0]) and
-                                              a.objective is not None and not bool(a.objective['has'][0]))
-                differ += int(x != y or not same_state)
-                total += 1
-            packed += b.stats['packed']
-            a.close()
-            b.close()
+            reference, _ = run('r20', ep, r)
+            fast, used = run('packed', ep, r)
+            differ += sum(x != y for x, y in zip(reference, fast))
+            total += len(reference)
+            packed += used
     return {'bytes': total, 'differing': differ, 'packed_bytes': packed}
 
 
