@@ -50,6 +50,47 @@ class Credit:
         return state, logits, h, hvalid
 
 
+class Carried:
+    """What a session carries from byte to byte besides orientation and the SI context: the ERSA delta memory, the
+    last retained commitment and the persistent objective (as in the R20 session). ``reset`` starts a new document."""
+
+    def __init__(self, streams: int):
+        self.memory = ersa.Bank(streams)
+        self.commit = torch.zeros(streams, dtype=torch.long)
+        self.objective = None
+
+    def options(self) -> dict:
+        return {'memory': self.memory, 'commit': self.commit, 'objective': self.objective}
+
+    def keep(self, env) -> None:
+        self.commit = env.commit_after.detach()
+        after = env.objective_after
+        self.objective = None if after is None else {k: v.detach() for k, v in after.items()}
+
+    def reset(self, rows: torch.Tensor) -> None:
+        self.memory.state[rows] = 0
+        self.memory.tags[rows] = -1
+        self.memory.age[rows] = 0
+        self.commit = self.commit.clone()
+        self.commit[rows] = 0
+        if self.objective is not None:
+            has = self.objective['has'].clone()
+            has[rows] = False
+            self.objective = {**self.objective, 'has': has}
+
+    def state(self) -> dict:
+        return {'memory': [self.memory.state, self.memory.tags, self.memory.age, self.memory.clock],
+                'commit': self.commit, 'objective': self.objective}
+
+    def load(self, state: dict, device) -> None:
+        cells, tags, age, clock = state['memory']
+        self.memory.state, self.memory.tags, self.memory.age = cells.to(device), tags.to(device), age.to(device)
+        self.memory.clock = clock
+        self.commit = state['commit'].to(device)
+        self.objective = None if state['objective'] is None else {k: v.to(device)
+                                                                 for k, v in state['objective'].items()}
+
+
 def reset_orientation(tower, state, rows: torch.Tensor) -> None:
     """Start the frozen recurrent state of ``rows`` afresh."""
     fresh = tower.new_state(state.batch)
@@ -90,6 +131,7 @@ class CorpusTrainer:
         with torch.device(self.device):
             self.table = copy_table(self.tower)
             self.state = self.tower.new_state(stream.batch)
+            self.carried = Carried(stream.batch)
         self.cache = None
         self.gen = torch.Generator(self.device).manual_seed(model.seed)
         self.scaler = torch.amp.GradScaler(self.device.type) if options.precision == 'fp16' else None
@@ -118,6 +160,7 @@ class CorpusTrainer:
         o = self.options
         if chunk.reset.any():
             reset_orientation(self.tower, self.state, chunk.reset.nonzero()[:, 0])
+            self.carried.reset(chunk.reset.nonzero()[:, 0])
         with torch.no_grad():
             h = self.tower.orient(chunk.x, self.state)
         for layer in layers_of(self.tower.relational.r21):
@@ -126,12 +169,13 @@ class CorpusTrainer:
             context = self.context(chunk, h)
             env = CorpusEnv(self.tower, chunk.x, chunk.pages, h=h, window=chunk.window, context=context,
                             budget=o.budget, table=self.table, include=chunk.mask,
-                            sample=self.gen if sample else None)
+                            sample=self.gen if sample else None, **self.carried.options())
             controller = Credit(ScaledController(self.tower, o.checkpointing), sample, self.gen)
             teacher = CorpusPrior(env) if teach else None
             losses, trace = Losses(), []
             executor.run(controller, env, teacher=teacher, force_ops=1.0 if teach else 0.0, losses=losses,
                          trace=trace, generator=self.gen)
+        self.carried.keep(env)
         mask = chunk.mask.reshape(-1)
         nll = -env.byte_logprob.gather(1, chunk.y.reshape(-1, 1))[:, 0]
         out = {'byte': nll[mask].mean()}
@@ -212,14 +256,14 @@ class CorpusTrainer:
             return self._evaluate(stream, chunks)
 
     def _evaluate(self, stream: Stream, chunks: int) -> dict:
-        state, cache = self.state, self.cache
-        self.state, self.cache = self.tower.new_state(stream.batch), None
+        state, cache, carried = self.state, self.cache, self.carried
+        self.state, self.cache, self.carried = self.tower.new_state(stream.batch), None, Carried(stream.batch)
         total = count = 0.0
         for _ in range(chunks):
             means = self.forward(stream.next(), teach=False, sample=False)
             total += float(means['byte']) * means['_bytes']
             count += means['_bytes']
-        self.state, self.cache = state, cache
+        self.state, self.cache, self.carried = state, cache, carried
         nll = total / max(1, count)
         return {'bytes': int(count), 'nll': round(nll, 5), 'bits_per_byte': round(nll / math.log(2), 4)}
 
@@ -232,7 +276,8 @@ class CorpusTrainer:
                  'generator': self.gen.get_state(), 'groups': groups,
                  'orientation': {'cells': self.state.cells, 'tails': self.state.tails,
                                  'history': getattr(self.state, 'history', None), 'position': self.state.position},
-                 'context': None if self.cache is None else [list(c) for c in self.cache]}
+                 'context': None if self.cache is None else [list(c) for c in self.cache],
+                 'carried': self.carried.state()}
         return ckpt.save(directory, tensors, {**manifest, 'progress': {'step': self.step}}, state=state, keep=keep)
 
     def load(self, directory: Path) -> None:
@@ -258,6 +303,9 @@ class CorpusTrainer:
         if o['history'] is not None:
             self.state.history = move(o['history'])
         self.cache = None if state['context'] is None else [tuple(move(t) for t in c) for c in state['context']]
+        with torch.device(self.device):
+            self.carried = Carried(self.stream.batch)
+        self.carried.load(state['carried'], self.device)
 
 
 @torch.no_grad()
@@ -273,7 +321,7 @@ def _generate(model, prompt, count, temperature, seed, budget, routing) -> bytes
     tower = model.tower
     set_mode(tower.relational.r21, routing)
     table = copy_table(tower)
-    state, bank, cache = tower.new_state(1), ersa.Bank(1), None
+    state, carried, cache = tower.new_state(1), Carried(1), None
     pages = context_pages(prompt)[None]
     history = [0, 0, 0]
     data = list(prompt or b'\n')
@@ -295,8 +343,10 @@ def _generate(model, prompt, count, temperature, seed, budget, routing) -> bytes
         context = None
         if 'context' in si:
             context, cache = si['context'](window, h, emb, cache)
-        env = CorpusEnv(tower, x, pages, h=h, window=window, context=context, budget=budget, table=table, memory=bank)
+        env = CorpusEnv(tower, x, pages, h=h, window=window, context=context, budget=budget, table=table,
+                        **carried.options())
         executor.run(ScaledController(tower), env)
+        carried.keep(env)
         logp = env.byte_logprob[0]
     return bytes(out)
 

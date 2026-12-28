@@ -27,7 +27,10 @@ Useful flags: `--preset` / `--target-params` / `--target-trainable-params`; `--a
 * Sequences: `--length` bytes per chunk and `--microbatch` parallel streams; targets are the next byte of the same
   document; padding is masked; each position sees its four visible bytes.
 * Context admission: the preceding chunk of the document becomes the resident HARP pages (byte pair -> what followed,
-  most recent first). Nothing from the future or from other documents is admitted.
+  most recent first). Nothing from the future or from other documents is admitted. Generation admits the prompt once
+  and never re-reads it (no prefill during generation).
+* Carried between bytes: orientation state, SI context, ERSA delta memory, the last retained commitment and the
+  persistent objective; SI's per-event state starts afresh each byte, as in the R20 session.
 * Validation: documents are held out by a hash of their path (`--validation-fraction`); every file is recorded with its
   SHA-256 in the manifest.
 

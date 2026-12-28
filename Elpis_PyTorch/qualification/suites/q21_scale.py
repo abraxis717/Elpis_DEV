@@ -293,6 +293,24 @@ def checkpoints(suite, torch, corpus, work):
                 summary=report['summary'], routing=report['routing'].get('r21.observe.layers.0'))
 
 
+def sessions(suite, torch, corpus):
+    model = build(torch)
+    tr = trainer(torch, model, corpus)
+    tr.train_step()
+    tr.train_step()
+    carried = tr.carried
+    advanced = carried.memory.clock == 2 * tr.stream.length
+    carried.memory.state[:] = 1.0
+    carried.memory.tags[:] = 5
+    carried.commit = torch.ones_like(carried.commit)
+    carried.reset(torch.tensor([1]))
+    suite.check(advanced and bool((carried.memory.state[1] == 0).all()) and bool((carried.memory.tags[1] == -1).all())
+                and int(carried.commit[1]) == 0 and bool((carried.memory.state[0] == 1).all())
+                and int(carried.commit[0]) == 1,
+                'the ERSA memory, commitment and objective carry across chunks and reset only for new documents',
+                clock=carried.memory.clock)
+
+
 def legacy_unreachable(suite, torch, corpus):
     from elpis_unified.native import engine, r17
     from elpis_unified.relational import memory_training
@@ -406,6 +424,7 @@ def main() -> int:
             memory_estimate(s, torch, corpus)
             corpus_data(s, torch, corpus, directory)
             checkpoints(s, torch, corpus, work)
+            sessions(s, torch, corpus)
             legacy_unreachable(s, torch, corpus)
             command_line(s, torch, work)
         suite.run_groups([('mechanics', mechanics), ('learning', lambda s: learning(s, torch, work))])
