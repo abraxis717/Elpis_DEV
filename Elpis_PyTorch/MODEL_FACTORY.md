@@ -17,7 +17,7 @@ one specialist per bank, for CPU qualification).
 ## Planner
 
 `plan_architecture(target_parameters, allocation_policy='balanced_native', hardware_profile=None,
-active_parameter_budget=None, trainable_only=False, experts_per_event=1, context_length=None, context_layers=None,
+active_parameter_budget=None, trainable_only=False, experts_per_event=None, context_length=None, context_layers=None,
 overrides=None, limits=None)`
 
 Independent budgets: total (default) or trainable-only parameters; active parameters per event (default: 20M / 35M /

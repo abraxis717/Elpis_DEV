@@ -19,6 +19,13 @@ python -B tools/r21_perf.py --out evidence/R21/PERFORMANCE.json --bytes 80 --mod
 python -B tools/r21_apra_audit.py --out evidence/R21/APRA_AUDIT.json
 ```
 
+## Routing default (development seeds 40001 and 123; R13 and the R20 candidate checkpoints)
+
+```bash
+python -B tools/r21_routing.py --seed S --top 1 --cache OUT --r13 R13 --init R20DEV/act_compute_s8-S.pt
+python -B tools/r21_routing.py --seed S --top 2 --cache OUT --r13 R13 --init R20DEV/act_compute_s8-S.pt
+```
+
 ## R20 on new seeds (R21A; R19 and R20 trees unmodified)
 
 Per seed in `1009 2027 3001`: R13 compact reference (hop cost 0.05, `tools/r13_experiments.py`, as
