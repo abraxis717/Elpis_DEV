@@ -4,12 +4,15 @@ python -B tools/r18_report.py retention --confirm DIR --screen DIR --base DIR --
 python -B tools/r18_report.py generalization --confirm DIR --identity FILE --out FILE
 python -B tools/r18_report.py runtime --latency FILE --out DIR
 python -B tools/r18_report.py refine --cache DIR --r13 DIR --base DIR --arms A,B --out FILE
+python -B tools/r18_report.py ablations --cache SCREEN_DIR --r13 DIR --base DIR --out FILE
 
 ``retention``: the stage batteries every trained arm recorded (and the parent's last stage before continuation), with
 representation drift per stage and, for the screens, per-owner update counts of the selective and preservation arms.
 ``generalization``: the confirmation test and sealed reports grouped by the property each entry probes. ``runtime``:
 MEMORY.json, SWARM.json and BASELINE_RUNTIME.json from LATENCY.json (``r18_runtime.py report``). ``refine``: joint
-accuracy with 1 to 16 bounded APRA refinements of each observation (an evaluation-only diagnostic).
+accuracy with 1 to 16 bounded APRA refinements of each observation (an evaluation-only diagnostic). ``ablations``:
+the mechanisms that did not advance from the screens, each removed from its own seed-1 checkpoint (development
+split).
 """
 from __future__ import annotations
 
@@ -24,9 +27,14 @@ sys.path[:0] = [str(HERE), str(HERE.parent / 'src')]
 SEEDS = (40001, 7, 123)
 CONTINUATION = ('ct', 'combined', 'si_gru', 'suff', 'si_dest', 'identity', 'dense_matched', 'compute_matched')
 SELECTIVE = ('ct', 'ct_preserve', 'sel', 'sel_nodelay', 'sel_preserve', 'si_gru', 'si_sel', 'si_sel_preserve')
-EVALUATED = ('parent', 'r13_direct', *CONTINUATION, 'scratch_combined')
+EVALUATED = ('parent', 'factored', 'r13_direct', *CONTINUATION, 'scratch_combined')
 REFINE_ENTRIES = ('accum_d3', 'accum_d4', 'movedq', 'tchain_d4', 'tchain_d8', 'tchain_d16')
 REFINEMENTS = (1, 2, 4, 8, 12, 16)
+ABLATIONS = (('si_dense', 'si'), ('si_attention', 'si_attention'), ('si_depth', 'si_depth'),
+             ('si_history', 'si_history'), ('si_rec2', 'si_recurrence'), ('si_rec4', 'si_recurrence'),
+             ('si_pair', 'si_pair'), ('si_gru', 'si'))
+ABLATION_ENTRIES = ('works', 'lives', 'owner', 'register_chase', 'tchain_d8', 'tchain_d16', 'again', 'compare_prev',
+                    'equal', 'join')
 
 
 def read(path: Path):
@@ -194,9 +202,31 @@ def refine(args) -> dict:
     return out
 
 
+def ablations(args) -> dict:
+    import torch
+
+    import r16_experiments as base16
+    import r18_experiments as experiments
+    from elpis_unified.native import engine
+
+    torch.set_num_threads(1)
+    entries = experiments.entries_of('screen')
+    probes = {n: entries[n] for n in ABLATION_ENTRIES}
+    out = {'split': 'dev', 'seed': 1, 'entries': list(ABLATION_ENTRIES), 'arms': {}}
+    for arm, name in ABLATIONS:
+        tower, _ = experiments.load(arm, 1, args.cache, args.r13, args.base)
+        row = {'ablation': name}
+        for label, removed in (('with', ()), ('without', (name,))):
+            report, _ = base16.evaluate_entries(tower, probes, 1, 'dev', opt=engine.options(ablate=removed), ci=False)
+            row[label] = {n: report[n]['joint'] for n in ABLATION_ENTRIES}
+        out['arms'][arm] = row
+        print(arm, name, {n: (row['with'][n], row['without'][n]) for n in ABLATION_ENTRIES}, flush=True)
+    return out
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', choices=('retention', 'generalization', 'runtime', 'refine'))
+    parser.add_argument('command', choices=('retention', 'generalization', 'runtime', 'refine', 'ablations'))
     for name in ('confirm', 'screen', 'base', 'identity', 'latency', 'cache', 'r13', 'out'):
         parser.add_argument(f'--{name}', type=Path)
     parser.add_argument('--arms', default='parent,ct,combined,identity')
@@ -204,7 +234,8 @@ def main(argv=None) -> int:
     if args.command == 'runtime':
         runtime(args)
         return 0
-    result = {'retention': retention, 'generalization': generalization, 'refine': refine}[args.command](args)
+    result = {'retention': retention, 'generalization': generalization, 'refine': refine,
+              'ablations': ablations}[args.command](args)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=1, sort_keys=True) + '\n')
     return 0

@@ -194,7 +194,7 @@ def main(argv=None) -> int:
         causal_report[arm] = interventions(runs, arm)
         print(arm, 'done', flush=True)
     for split, suite in (('test', 'full'), ('sealed', 'sealed')):
-        for arm in (*arms, 'parent', 'r13_direct'):
+        for arm in (*arms, 'parent', 'factored', 'r13_direct'):
             for seed in SEEDS:
                 report = runs.report(f'{arm}-{seed}-{split}-{suite}')
                 if report:

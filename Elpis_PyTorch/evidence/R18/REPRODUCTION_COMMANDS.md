@@ -44,8 +44,8 @@ python -B tools/r18_summarize.py screen --cache $C --out evidence/R18/SCREEN.jso
 ## Confirmation (seeds 40001, 7, 123)
 
 One line per seed for each of `ct`, `combined`, `si_gru`, `suff`, `si_dest`, `dense_matched`, `compute_matched`,
-`identity` and `scratch_combined` (`ARM SEED 1.0 run,full,sealed,interventions`), `parent SEED 1.0 full,sealed` and
-`r13_direct SEED 1.0 full`.
+`identity` and `scratch_combined` (`ARM SEED 1.0 run,full,sealed,interventions`), `parent SEED 1.0 full,sealed`,
+`factored SEED 1.0 full,sealed` and `r13_direct SEED 1.0 full`.
 
 ```bash
 python -B tools/r18_experiments.py queue --queue confirm_queue.txt --cache $F --r13 $R13 --base $BASE --jobs 4
@@ -63,7 +63,7 @@ cp $Q/R16/q16_native.json $Q/R18/q18_si.json $Q/    # r18_gates reads both from 
 
 ```bash
 ARMS=ct,combined,si_gru,suff,si_dest,identity,dense_matched,compute_matched,scratch_combined
-OTHERS=parent,r13_direct,combined,si_gru,suff,si_dest,identity,dense_matched,compute_matched,scratch_combined
+OTHERS=parent,factored,r13_direct,combined,si_gru,suff,si_dest,identity,dense_matched,compute_matched,scratch_combined
 ```
 
 ```bash
@@ -72,7 +72,7 @@ python -B tools/r18_summarize.py confirm --cache $F --arms $OTHERS --reference c
 ```
 
 ```bash
-python -B tools/r18_summarize.py confirm --cache $F --arms ct,scratch_combined,combined,identity --reference parent \
+python -B tools/r18_summarize.py confirm --cache $F --arms ct,factored,scratch_combined,combined,identity --reference parent \
   --out evidence/R18/CONFIRMATION_VS_PARENT.json --markdown evidence/R18/CONFIRMATION_VS_PARENT.md
 ```
 
@@ -91,6 +91,10 @@ python -B tools/r18_report.py generalization --confirm $F --identity evidence/R1
 
 ```bash
 python -B tools/r18_report.py refine --cache $F --r13 $R13 --base $BASE --out evidence/R18/REFINEMENT.json
+```
+
+```bash
+python -B tools/r18_report.py ablations --cache $C --r13 $R13 --base $BASE --out evidence/R18/ABLATIONS.json
 ```
 
 ## Structural evidence
