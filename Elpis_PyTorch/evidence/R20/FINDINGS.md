@@ -96,3 +96,8 @@ than R19 at every size (1,024 sessions: 2,056 against 3,056 complete bytes per s
 ## Integrity
 
 Frozen digests unchanged in every run. Optimizer isolation on the confirmed weights: `OPTIMIZER_ISOLATION.json`.
+
+## Qualification (`QUALIFICATION.json`, commit a37ef01d89fd)
+
+40 suites inventoried; fast 477/477, regression 1118/1118, extended 1121/1121 pass (36 gates blocked for unpublished
+assets, as before). Experimental 80/82: the two inherited `q6_experts` expert-contribution cells.
