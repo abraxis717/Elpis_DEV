@@ -53,7 +53,8 @@
   "q15_diagnosis": 14,
   "q16_native": 10,
   "q17_relational_control": 14,
-  "q18_si": 45
+  "q18_si": 45,
+  "q19_dispatch": 150
  },
  "suite_timeout_seconds": {
   "default": 900,
@@ -702,6 +703,27 @@
       "extended"
      ],
      "checks": 7
+    }
+   }
+  },
+  "q19_dispatch": {
+   "groups": {
+    "mechanics": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 27
+    },
+    "learning": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 15
     }
    }
   }
