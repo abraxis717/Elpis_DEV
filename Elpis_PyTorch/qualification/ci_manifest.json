@@ -55,7 +55,8 @@
   "q17_relational_control": 14,
   "q18_si": 45,
   "q19_dispatch": 150,
-  "q20_relational": 240
+  "q20_relational": 240,
+  "q21_scale": 140
  },
  "suite_timeout_seconds": {
   "default": 900,
@@ -746,6 +747,27 @@
       "extended"
      ],
      "checks": 18
+    }
+   }
+  },
+  "q21_scale": {
+   "groups": {
+    "mechanics": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 39
+    },
+    "learning": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 2
     }
    }
   }
