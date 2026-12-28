@@ -52,6 +52,7 @@ def main() -> int:
         for t in range(ep.x.shape[1]):
             answer, env = session.step(int(ep.x[0, t]))
             show(t, env, answer)
+        session.close()
     return 0
 
 

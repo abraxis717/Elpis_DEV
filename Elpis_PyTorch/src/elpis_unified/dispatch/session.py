@@ -15,7 +15,7 @@ from .native_env import Env
 
 class DirectPath:
     """The selected R13 direct path, one byte at a time (its own frozen session over the same initial pages; it
-    does not apply context edits)."""
+    does not apply context edits). The tower holds one resident context, so ``close`` it before another admits."""
 
     def __init__(self, tower, pages: torch.Tensor):
         self.session, self.pages, self.ticket = RelationalSession(tower), pages, None
@@ -28,6 +28,12 @@ class DirectPath:
                 self.session.commit(self.ticket, torch.tensor([[byte]]))
             self.ticket, logits, _ = self.session.prepare_relational()
         return int(logits[0].argmax())
+
+    def close(self) -> None:
+        if self.ticket is not None:
+            self.session.discard(self.ticket)
+            self.session.retire()
+            self.ticket = None
 
 
 class Session:
@@ -71,3 +77,8 @@ class Session:
         self.history = [*self.history[1:], byte]
         self.position += 1
         return int(env.answer[0]), env
+
+    def close(self) -> None:
+        """Retire the direct path's resident context."""
+        if self.direct is not None:
+            self.direct.close()
