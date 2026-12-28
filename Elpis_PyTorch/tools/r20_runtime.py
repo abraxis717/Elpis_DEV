@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import contextlib
 import json
 import platform
 import resource
@@ -69,16 +70,20 @@ def make_session(kind: str, towers: dict, ep, row: int, tables=None):
 
 
 def single(kind: str, towers: dict, ep, rows: int, steps: int, tables=None, warm: int = 2) -> dict:
-    """One session at a time: complete bytes by transaction kind, and the frozen parts inside them."""
+    """One session at a time: complete bytes by transaction kind, the frozen parts inside them, SI's events and the
+    control plane (the complete byte less orientation and the direct path, as in R19's measurement)."""
     tower = towers['r19' if kind == 'r19' else 'r20']
+    controller = getattr(tower.relational, 'r19' if kind == 'r19' else 'r20').controller
     by_kind: dict = collections.defaultdict(list)
-    direct_times, orient_times = [], []
+    control, calls = collections.defaultdict(list), collections.defaultdict(list)
+    direct_times, orient_times, si_times = [], [], []
     path = FastDirectPath if kind == 'packed' else DirectPath
     for r in range(rows):
         session = make_session(kind, towers, ep, r, tables)
         for t in range(min(steps, ep.x.shape[1])):
-            direct, orient = [], []
-            with Timed(path, 'step', direct), Timed(tower, 'orient', orient):
+            direct, orient, si = [], [], []
+            decide = Timed(session, '_decide', si) if kind == 'packed' else contextlib.nullcontext()   # packed: SI first
+            with Timed(path, 'step', direct), Timed(tower, 'orient', orient), Timed(controller, 'forward', si), decide:
                 start = time.perf_counter()
                 _, env = session.step(int(ep.x[r, t]))
                 elapsed = time.perf_counter() - start
@@ -91,8 +96,11 @@ def single(kind: str, towers: dict, ep, rows: int, steps: int, tables=None, warm
                 reads = int(env.reads[0])
                 label = 'direct' if ops == ['act'] else f'{min(reads, 3)}_read' if reads else 'memory'
             by_kind[label].append(elapsed)
+            control[label].append(elapsed - sum(direct) - sum(orient))
+            calls[label].append(len(si))
             direct_times += direct
             orient_times += orient
+            si_times += si
         session.close()
     out = {'complete': {k: percentiles(v) for k, v in sorted(by_kind.items())}}
     if direct_times:
@@ -101,6 +109,9 @@ def single(kind: str, towers: dict, ep, rows: int, steps: int, tables=None, warm
         out['orientation'] = percentiles(orient_times)
     every = [v for values in by_kind.values() for v in values]
     out['complete_all'] = percentiles(every)
+    out['control'] = {k: percentiles(v) for k, v in sorted(control.items())}
+    out['si_event'] = percentiles(si_times)
+    out['si_invocations_per_byte'] = {k: round(statistics.fmean(v), 3) for k, v in sorted(calls.items())}
     return out
 
 
@@ -110,8 +121,15 @@ def profile_direct(kind: str, towers: dict, ep, tables=None) -> dict:
         session = make_session(kind, towers, ep, r, tables)
         for t in range(6):
             session.step(int(ep.x[r, t]))
-        with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU], profile_memory=True) as prof:
+        controller = getattr(towers['r19' if kind == 'r19' else 'r20'].relational, 'r19' if kind == 'r19' else 'r20').controller
+        tower = towers['r19' if kind == 'r19' else 'r20']
+        path = FastDirectPath if kind == 'packed' else DirectPath
+        si, orient, direct, decode = [], [], [], []
+        hook = controller.stack.register_forward_hook(lambda *a: si.append(1))    # one call per SI event
+        with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU], profile_memory=True) as prof, \
+                Timed(tower, 'orient', orient), Timed(path, 'step', direct), Timed(tower, 'act', decode):
             _, env = session.step(int(ep.x[r, 6]))
+        hook.remove()
         session.close()
         if env is None or [o for o in env.ops_log[0].tolist() if o >= 0] == [0]:
             break
@@ -124,6 +142,8 @@ def profile_direct(kind: str, towers: dict, ep, tables=None) -> dict:
             'aten::zeros', 'aten::softmax', 'aten::layer_norm')
     return {'path': 'packed' if env is None else 'full', 'torch_operations': int(sum(v for k, v in counts.items()
                                                                                      if k.startswith('aten::'))),
+            'si_invocations': len(si), 'orientation_calls': len(orient), 'direct_path_calls': len(direct),
+            'decode_calls': len(decode),
             'allocations': allocations, **{k.split('::')[1]: counts.get(k, 0) for k in keys}}
 
 
