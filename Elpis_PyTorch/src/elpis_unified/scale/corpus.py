@@ -141,7 +141,7 @@ class Stream:
 
     def _order(self, epoch: int) -> list:
         g = torch.Generator().manual_seed(self.seed * 1_000_003 + epoch)
-        return torch.randperm(len(self.documents), generator=g).tolist()
+        return torch.randperm(len(self.documents), generator=g, device='cpu').tolist()
 
     def _next_document(self) -> int:
         if self.cursor == len(self.order):

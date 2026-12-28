@@ -14,6 +14,7 @@ import math
 
 import torch
 from torch import nn
+from torch.utils.checkpoint import checkpoint
 from torch.nn import functional as F
 
 from ..config import DIM
@@ -187,14 +188,20 @@ class ScaledController:
     """R20's controller with SI specialists on the state and faculty banks on the destination queries. Not a module:
     it owns no parameters."""
 
-    def __init__(self, tower):
+    def __init__(self, tower, checkpointing: bool = False):
         self.base = tower.relational.r20.controller
         self.substrate = tower.relational.r21
+        self.checkpointing = checkpointing            # recompute each event's graph in backward
 
     def initial(self, n: int) -> torch.Tensor:
         return self.base.initial(n)
 
     def __call__(self, state, tokens, valid, latch=None, latched=None) -> tuple:
+        if self.checkpointing and torch.is_grad_enabled():
+            return checkpoint(self._step, state, tokens, valid, latch, latched, use_reentrant=False)
+        return self._step(state, tokens, valid, latch, latched)
+
+    def _step(self, state, tokens, valid, latch, latched) -> tuple:
         next_state, logits, h, hvalid = self.base(state, tokens, valid, latch, latched)
         si = self.substrate['si']
         if 'specialists' in si:
@@ -204,5 +211,10 @@ class ScaledController:
         return next_state, logits, h, hvalid
 
     def destination(self, name: str, h: torch.Tensor, valid: torch.Tensor) -> torch.Tensor:
+        if self.checkpointing and torch.is_grad_enabled():
+            return checkpoint(self._destination, name, h, valid, use_reentrant=False)
+        return self._destination(name, h, valid)
+
+    def _destination(self, name, h, valid) -> torch.Tensor:
         u = self.base.destination(name, h, valid)
         return self.substrate[name](u) if name in self.substrate else u

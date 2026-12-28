@@ -93,7 +93,7 @@ class ExpertLayer(nn.Module):
         if self.collect is not None:
             self.collect.append(probs)
         if self.usage is not None:
-            self.usage += torch.bincount(index.reshape(-1).detach().cpu(), minlength=len(self.experts))
+            self.usage += torch.bincount(index.reshape(-1).detach(), minlength=len(self.experts)).to(self.usage.device)
         out = self._packed(h, index, weight) if self.mode == 'packed' else self._reference(h, index, weight)
         return x + out
 

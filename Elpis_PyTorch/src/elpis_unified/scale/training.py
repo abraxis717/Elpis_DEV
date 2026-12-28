@@ -18,6 +18,7 @@ from ..dispatch.banks import OWNERS
 from ..native.engine import Losses
 from ..native import memory as ersa
 from . import checkpoint as ckpt
+from . import optimizers
 from .corpus import Stream, context_pages
 from .env import CorpusEnv, CorpusPrior, copy_table
 from .experts import balance_loss, layers_of, set_mode
@@ -72,6 +73,8 @@ class CorpusOptions:
     event_cost: float = 0.02            # nats per event in the reinforced objective
     accumulation: int = 1
     precision: str = 'fp32'
+    optimizer: str = 'adamw'            # adamw | adamw-host | adafactor
+    checkpointing: bool = False
 
 
 class CorpusTrainer:
@@ -81,12 +84,15 @@ class CorpusTrainer:
         self.names = [n for n, _ in self.modules.named_parameters()]
         self.tower.requires_grad_(False)
         self.modules.requires_grad_(True)
-        self.opt = torch.optim.AdamW(self.modules.parameters(), lr=options.lr, weight_decay=options.weight_decay,
-                                     betas=(0.9, 0.98))
-        self.table = copy_table(self.tower)
-        self.state = self.tower.new_state(stream.batch)
+        self.device = next(self.modules.parameters()).device
+        self.opt = optimizers.make(options.optimizer, self.modules.parameters(), lr=options.lr,
+                                   weight_decay=options.weight_decay, device=str(self.device))
+        with torch.device(self.device):
+            self.table = copy_table(self.tower)
+            self.state = self.tower.new_state(stream.batch)
         self.cache = None
-        self.gen = torch.Generator().manual_seed(model.seed)
+        self.gen = torch.Generator(self.device).manual_seed(model.seed)
+        self.scaler = torch.amp.GradScaler(self.device.type) if options.precision == 'fp16' else None
         self.step, self.micro, self.baseline = 0, 0, None
         self.balance = self.tower.relational.r21.cfg.balance
 
@@ -116,12 +122,12 @@ class CorpusTrainer:
             h = self.tower.orient(chunk.x, self.state)
         for layer in layers_of(self.tower.relational.r21):
             layer.collect = []
-        with autocast(o.precision):
+        with autocast(o.precision, self.device.type):
             context = self.context(chunk, h)
             env = CorpusEnv(self.tower, chunk.x, chunk.pages, h=h, window=chunk.window, context=context,
                             budget=o.budget, table=self.table, include=chunk.mask,
                             sample=self.gen if sample else None)
-            controller = Credit(ScaledController(self.tower), sample, self.gen)
+            controller = Credit(ScaledController(self.tower, o.checkpointing), sample, self.gen)
             teacher = CorpusPrior(env) if teach else None
             losses, trace = Losses(), []
             executor.run(controller, env, teacher=teacher, force_ops=1.0 if teach else 0.0, losses=losses,
@@ -160,11 +166,16 @@ class CorpusTrainer:
         return out
 
     def train_step(self) -> dict:
+        with torch.device(self.device):
+            return self._train_step()
+
+    def _train_step(self) -> dict:
         teach = bool(torch.rand((), generator=self.gen) < self.prior_rate())
         chunk = self.stream.next()
         means = self.forward(chunk, teach=teach, sample=not teach)
         total = sum(v for k, v in means.items() if not k.startswith('_'))
-        (total / self.options.accumulation).backward()
+        scaled = total / self.options.accumulation
+        (scaled if self.scaler is None else self.scaler.scale(scaled)).backward()
         self.micro += 1
         stepped = False
         if self.micro >= self.options.accumulation:
@@ -179,6 +190,8 @@ class CorpusTrainer:
         return stats
 
     def update(self) -> None:
+        if self.scaler is not None:
+            self.scaler.unscale_(self.opt)
         by_owner = {o: [] for o in OWNERS}
         for name, p in self.modules.named_parameters():
             if p.grad is not None:
@@ -186,11 +199,19 @@ class CorpusTrainer:
         for params in by_owner.values():
             if params:
                 torch.nn.utils.clip_grad_norm_(params, 1.0)
-        self.opt.step()
+        if self.scaler is None:
+            self.opt.step()
+        else:
+            self.scaler.step(self.opt)
+            self.scaler.update()
         self.opt.zero_grad(set_to_none=True)
 
     @torch.no_grad()
     def evaluate(self, stream: Stream, chunks: int = 4) -> dict:
+        with torch.device(self.device):
+            return self._evaluate(stream, chunks)
+
+    def _evaluate(self, stream: Stream, chunks: int) -> dict:
         state, cache = self.state, self.cache
         self.state, self.cache = self.tower.new_state(stream.batch), None
         total = count = 0.0
@@ -229,11 +250,14 @@ class CorpusTrainer:
         self.stream.load_state(state['stream'])
         self.gen.set_state(state['generator'])
         o = state['orientation']
-        self.state = self.tower.new_state(self.stream.batch)
-        self.state.cells, self.state.tails, self.state.position = o['cells'], o['tails'], o['position']
+        move = lambda t: None if t is None else t.to(self.device)                        # noqa: E731
+        with torch.device(self.device):
+            self.state = self.tower.new_state(self.stream.batch)
+        self.state.cells, self.state.tails = [move(t) for t in o['cells']], [move(t) for t in o['tails']]
+        self.state.position = o['position']
         if o['history'] is not None:
-            self.state.history = o['history']
-        self.cache = None if state['context'] is None else [tuple(c) for c in state['context']]
+            self.state.history = move(o['history'])
+        self.cache = None if state['context'] is None else [tuple(move(t) for t in c) for c in state['context']]
 
 
 @torch.no_grad()
@@ -241,6 +265,11 @@ def generate(model, prompt: bytes, count: int, *, temperature: float = 0.0, seed
              routing: str = 'reference') -> bytes:
     """Autoregressive bytes after ``prompt``: resident context admitted once from the prompt; orientation, SI
     workspace and ERSA memory carried byte by byte."""
+    with torch.device(next(model.modules.parameters()).device):
+        return _generate(model, prompt, count, temperature, seed, budget, routing)
+
+
+def _generate(model, prompt, count, temperature, seed, budget, routing) -> bytes:
     tower = model.tower
     set_mode(tower.relational.r21, routing)
     table = copy_table(tower)
@@ -248,7 +277,7 @@ def generate(model, prompt: bytes, count: int, *, temperature: float = 0.0, seed
     pages = context_pages(prompt)[None]
     history = [0, 0, 0]
     data = list(prompt or b'\n')
-    gen = torch.Generator().manual_seed(seed)
+    gen = torch.Generator(tower.core.backbone.embed.weight.device).manual_seed(seed)
     emb = tower.core.backbone.embed.weight.detach()
     si = tower.relational.r21['si']
     out = bytearray()

@@ -43,13 +43,16 @@ def flatten_optimizer(optimizer, names: list) -> tuple:
 
 
 def restore_optimizer(optimizer, names: list, tensors: dict) -> None:
+    from .optimizers import HostAdamW
     params = [p for g in optimizer.param_groups for p in g['params']]
     by_name = dict(zip(names, params))
     optimizer.state.clear()
     for key, value in tensors.items():
         _, name, field = key.split('/', 2)
         p = by_name[name]
-        optimizer.state[p][field] = value.to(p.device) if field != 'step' else value.clone()
+        device = 'cpu' if isinstance(optimizer, HostAdamW) else p.device
+        on_device = field != 'step' or optimizer.defaults.get('fused')          # fused AdamW keeps step on device
+        optimizer.state[p][field] = value.to(device, copy=True) if on_device else value.clone()
 
 
 def save(target: str | Path, tensors: dict, manifest: dict, *, state: dict | None = None,
