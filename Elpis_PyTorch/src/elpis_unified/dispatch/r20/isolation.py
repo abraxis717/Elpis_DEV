@@ -197,7 +197,10 @@ def run(tower, seed: int, warm_steps: int = 36) -> dict:
     eps = episodes(seed)
     report = {'seed': seed, 'warm_steps': warm_steps, 'optimizer': 'AdamW', 'weight_decay': 0.01,
               'coverage': r19.coverage(trainer), 'cases': {}}
+    decide = tower.relational.r20.cfg.compute == 'decide'
     for name, expected in EXPECTED.items():
+        if name == 'combine_only' and not decide:        # R19's compute head: there is no transformation step
+            continue
         restore()
         if name == 'accumulation':
             losses = [case(tower, 'observe_only', eps), case(tower, 'act_only', eps)]
