@@ -63,7 +63,7 @@ def audit(arm: str, seed: int, cache: Path, r13: Path, steps: int) -> dict:
     else:
         import r20_experiments as r20x
         from elpis_unified.dispatch.r20 import train as train20
-        tower = r20x.load(cache, 'r20', seed, r13)
+        tower = r20x.load(cache, arm, seed, r13)
         banks = tower.relational.r20
         trainer = train20.R20Trainer(tower, seed)
         families = train20.ALL
@@ -115,7 +115,7 @@ def audit(arm: str, seed: int, cache: Path, r13: Path, steps: int) -> dict:
         step_losses = trainer.train_step
         current['family'] = family
         current['losses'] = ()
-        if arm == 'r20':
+        if arm != 'r19':
             means_of = trainer.losses_of
 
             def losses_of(ep_, rate, means_of=means_of):
@@ -153,7 +153,7 @@ def audit(arm: str, seed: int, cache: Path, r13: Path, steps: int) -> dict:
 
 def main() -> int:
     p = argparse.ArgumentParser()
-    p.add_argument('--arm', required=True, choices=('r19', 'r20'))
+    p.add_argument('--arm', required=True)
     p.add_argument('--seed', type=int, required=True)
     p.add_argument('--cache', type=Path, required=True)
     p.add_argument('--r13', type=Path, required=True)

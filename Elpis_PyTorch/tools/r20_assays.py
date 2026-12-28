@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import r19_experiments as r19                                                 # noqa: E402
 import r19_runtime as rt19                                                    # noqa: E402
 import r17_experiments as r17                                                 # noqa: E402
-from elpis_unified.dispatch import evaluate as evaluate19, train as train19   # noqa: E402
+from elpis_unified.dispatch import evaluate as evaluate19, executor, train as train19   # noqa: E402
 from elpis_unified.dispatch.native_env import EXHAUSTED, RESOLVED, UNRESOLVED  # noqa: E402
 from elpis_unified.dispatch.r20 import evaluate as evaluate20, tasks as tasks20, train as train20   # noqa: E402
 from elpis_unified.native import evaluate as native_evaluate, tasks           # noqa: E402
@@ -380,6 +380,128 @@ def interventions(model: Model, seed: int, rows: int) -> dict:
     return out
 
 
+def localize20(model: Model, seed: int, rows: int = 64) -> dict:
+    """R19's first-divergence localization on the screen suite, against R20's labelled program."""
+    import collections
+    import r16_experiments as r16
+    from elpis_unified.dispatch import localize as localize19
+    from elpis_unified.dispatch.r20.banks import OPS20
+    from elpis_unified.dispatch.r20.program import R20Teacher
+
+    class Recorder(R20Teacher):
+        def __init__(self, env, ep, annotation):
+            super().__init__(env, ep, annotation)
+            self.diverged = [None] * env.n
+            self.observes = torch.zeros(env.n, dtype=torch.long)
+            self.gold_now: dict = {}
+
+        def next_op(self, rows_, env):
+            gold = super().next_op(rows_, env)
+            self.gold_now = dict(zip(rows_.tolist(), gold.tolist()))
+            return gold
+
+        def advance(self, rows_, choice, env):
+            for row, c in zip(rows_.tolist(), choice.tolist()):
+                g = self.gold_now[row]
+                if OPS20[c] == 'observe':
+                    self.observes[row] += 1
+                if self.diverged[row] is None and g >= 0 and (c != g or not bool(env.arg_right[row])):
+                    self.diverged[row] = {'event': int(env.events[row]), 'gold': OPS20[g], 'chosen': OPS20[c],
+                                          'observe_index': int(self.observes[row])}
+            super().advance(rows_, choice, env)
+
+    def classify(detail, outcome, source) -> str:
+        if detail is not None and 'combine' in (detail['gold'], detail['chosen']):
+            if detail['gold'] == detail['chosen']:
+                return 'WRONG_TRANSFORMATION'
+            return 'MISSING_TRANSFORMATION' if detail['gold'] == 'combine' else 'UNNECESSARY_TRANSFORMATION'
+        return localize19.classify(detail, outcome, source)
+    suite, split = r19.suite_of('screen')
+    totals, out = collections.Counter(), {'entries': {}}
+    for name, make in suite.items():
+        entry = collections.Counter()
+        for ep in make(seed, split):
+            ep = r16._first(ep, rows)
+            env = model.train.env_of(model.tower, ep)
+            teacher = Recorder(env, ep, tasks20.annotate(ep))
+            executor.run(model.tower.relational.r20.controller, env, teacher=teacher, force_ops=0.0, force_args=0.0)
+            mask = ep.mask.reshape(-1)
+            status, y = ep.status.reshape(-1).long(), ep.y.reshape(-1).long()
+            right = torch.where(status == 0, (env.outcome == RESOLVED) & (env.answer == y), env.outcome == UNRESOLVED)
+            T = ep.x.shape[1]
+            for i in (mask & ~right).nonzero()[:, 0].tolist():
+                category = classify(teacher.diverged[i], int(env.outcome[i]), -1)
+                if teacher.diverged[i] is None and int(env.recalls[i]) > 0:
+                    row = i // T
+                    earlier = [d for d in teacher.diverged[row * T:i] if d and d['gold'] in ('write', 'erase')]
+                    if earlier:
+                        category = 'WRONG_REGISTER' if earlier[0]['chosen'] == earlier[0]['gold'] \
+                            else 'MISSING_PUBLICATION'
+                entry[category] += 1
+            entry['_scored'] += int(mask.sum())
+        out['entries'][name] = dict(entry)
+        totals.update({k: v for k, v in entry.items() if k != '_scored'})
+    out['totals'] = dict(totals.most_common())
+    out['failed'] = sum(totals.values())
+    return out
+
+
+LEGACY_ENTRIES = ('r13_lookup', 'r14_register_lookup', 'tchain_d8', 'equal', 'sum', 'movedq', 'again', 'works')
+
+
+def legacy(model: Model, seed: int, rows: int) -> dict:
+    """Autonomous execution with every legacy decision function raising (and, with the R13 direct byte removed, the
+    R13 path raising too) on a trained checkpoint: the answers must be identical."""
+    import r16_experiments as r16
+    from elpis_unified.native import engine, r17 as native_r17
+    from elpis_unified.native.interfaces import NativeConfig, attach
+    from elpis_unified.relational import memory_training
+    from elpis_unified.si import core as si_core
+    if not hasattr(model.tower.relational, 'native'):
+        attach(model.tower, NativeConfig())
+        model.tower.requires_grad_(False)
+        model.tower.authority.capture()
+    nat = model.tower.relational.native
+    suite, split = r19.suite_of('full')
+    episodes = [r16._first(suite[n](seed, split)[0], rows) for n in LEGACY_ENTRIES]
+    reference = [model.run(ep) for ep in episodes]
+    without = [model.run(ep, ablate=frozenset({'direct'})) for ep in episodes]
+
+    class Legacy(RuntimeError):
+        pass
+
+    def refuse(*a, **kw):
+        raise Legacy('legacy decision called')
+    targets = [(nat, n) for n in ('request', 'memory_ops', 'next_operation', 'compose', 'point', 'relation', 'revise',
+                                  'interpret', 'apra_inputs')] \
+        + [(engine, n) for n in ('perceive', 'act', 'run_episode', 'prepare_episode')] \
+        + [(native_r17, 'decide'), (native_r17, 'compose'), (native_r17, 'point'), (si_core.SIContext, 'control')]
+    saved, raised = [], False
+    try:
+        for owner, name in targets:
+            saved.append((owner, name, owner.__dict__.get(name)))
+            setattr(owner, name, refuse)
+        again = [model.run(ep) for ep in episodes]
+        saved.append((memory_training, '_execute', memory_training.__dict__.get('_execute')))
+        memory_training._execute = refuse
+        alone = [model.run(ep, ablate=frozenset({'direct'})) for ep in episodes]
+    except Legacy:
+        raised, again, alone = True, [], []
+    finally:
+        for owner, name, value in saved:
+            if value is None:
+                delattr(owner, name)
+            else:
+                setattr(owner, name, value)
+
+    def same(a, b):
+        return all(torch.equal(x.answer, y.answer) and torch.equal(x.ops_log, y.ops_log) for x, y in zip(a, b))
+    return {'entries': list(LEGACY_ENTRIES), 'rows': rows, 'legacy_functions': len(targets),
+            'bytes': int(sum(ep.x.numel() for ep in episodes)), 'legacy_calls': 1 if raised else 0,
+            'identical_with_legacy_raising': not raised and same(reference, again),
+            'identical_without_direct_byte_and_r13_path_raising': not raised and same(without, alone)}
+
+
 def run(model: Model, seed: int, split: str, rows: int, only: tuple = ()) -> dict:
     out: dict = {}
     with torch.no_grad():
@@ -411,12 +533,29 @@ def main() -> int:
     p.add_argument('--suite', default='', choices=('', 'screen', 'full', 'sealed'))
     p.add_argument('--entries', default='')
     p.add_argument('--traces', action='store_true')
+    p.add_argument('--localize', action='store_true')
+    p.add_argument('--legacy', action='store_true')
     p.add_argument('--interventions', action='store_true')
     p.add_argument('--out', type=Path, required=True)
     a = p.parse_args()
     torch.set_num_threads(1)
     started = time.time()
     model = Model(a.arm, a.seed, a.cache, a.r13)
+    if a.legacy:
+        with torch.no_grad():
+            out = {'arm': a.arm, 'seed': a.seed, **legacy(model, a.seed, a.rows)}
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        a.out.write_text(json.dumps(out, indent=1))
+        print(out)
+        return 0
+    if a.localize:
+        with torch.no_grad():
+            out = {'arm': a.arm, 'seed': a.seed, **localize20(model, a.seed, a.rows)}
+        out['seconds'] = round(time.time() - started, 1)
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        a.out.write_text(json.dumps(out, indent=1))
+        print(a.arm, a.seed, out['failed'], out['totals'])
+        return 0
     if a.interventions:
         with torch.no_grad():
             out = {'arm': a.arm, 'seed': a.seed, 'rows': a.rows,

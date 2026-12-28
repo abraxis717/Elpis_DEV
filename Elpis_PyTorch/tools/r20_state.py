@@ -90,12 +90,13 @@ def loop(controller, env, *, teacher=None, force: float = 0.0, exchange=None, ke
 
 # ------------------------------------------------------------------ model
 def load(arm: str, seed: int, cache: Path, r13: Path):
+    """``arm``: 'r19', or the file tag of an R20 checkpoint (it carries its own configuration)."""
     if arm == 'r19':
         tower = r19.load(cache, 'base', seed, r13)
         return tower, lambda ep, **kw: train19.env_of(tower, ep, **kw), tower.relational.r19.controller
     import r20_experiments as r20x
     from elpis_unified.dispatch.r20 import train as train20
-    tower = r20x.load(cache, 'r20', seed, r13)
+    tower = r20x.load(cache, arm, seed, r13)
     return tower, lambda ep, **kw: train20.env_of(tower, ep, **kw), tower.relational.r20.controller
 
 
@@ -385,7 +386,7 @@ def check_loop(make_env, controller, seed: int) -> bool:
 
 def main() -> int:
     p = argparse.ArgumentParser()
-    p.add_argument('--arm', default='r19', choices=('r19', 'r20'))
+    p.add_argument('--arm', default='r19')
     p.add_argument('--seed', type=int, required=True)
     p.add_argument('--cache', type=Path, required=True)
     p.add_argument('--r13', type=Path, required=True)

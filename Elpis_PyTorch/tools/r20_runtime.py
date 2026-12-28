@@ -256,13 +256,14 @@ def memory(towers: dict, seed: int) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--seed', type=int, default=40001)
+    ap.add_argument('--tag', default='act_compute')
     ap.add_argument('--cache', type=Path, required=True)
     ap.add_argument('--r19', type=Path, required=True)
     ap.add_argument('--r13', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
     a = ap.parse_args(argv)
     torch.set_num_threads(1)
-    towers = {'r19': r19.load(a.r19, 'base', a.seed, a.r13), 'r20': r20x.load(a.cache, 'r20', a.seed, a.r13)}
+    towers = {'r19': r19.load(a.r19, 'base', a.seed, a.r13), 'r20': r20x.load(a.cache, a.tag, a.seed, a.r13)}
     tables = PackedTables(towers['r20'])
     report = {'seed': a.seed, 'threads': 1, 'torch': torch.__version__,
               'machine': platform.processor() or platform.machine(), 'cuda': 'BLOCKED: no CUDA device'}
