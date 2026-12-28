@@ -350,6 +350,36 @@ def traces(model: Model, seed: int, entries=TRACE_ENTRIES) -> dict:
     return out
 
 
+INTERVENTION_ENTRIES = ('r13_local', 'r13_lookup', 'r14_register_chain', 'register_chase', 'lives', 'works',
+                        'tchain_d4', 'tchain_d16', 'tchain_missing', 'tchain_fresh', 'equal', 'sum', 'three',
+                        'accum_d3', 'movedq', 'again', 'counted_c4')
+INTERVENTION_ASSAYS = ('order', 'diff', 'recx', 'altrel', 'comp2', 'spell')
+
+
+def interventions(model: Model, seed: int, rows: int) -> dict:
+    """§19: every intervention on the same episodes (R19: its autonomous run only)."""
+    import r16_experiments as r16
+    from elpis_unified.dispatch.r20 import diagnostics as diagnostics20
+    suite, split = r19.suite_of('full')
+    episodes = {n: r16._first(suite[n](seed, split)[0], rows) for n in INTERVENTION_ENTRIES}
+    episodes.update({n: family(n, seed, 'test', 100 + NEW_FAMILIES.index(n), rows, questions=1) if n in NEW_FAMILIES
+                     else family(n, seed, 'test', 650, rows) for n in INTERVENTION_ASSAYS})
+    names = ('complete',) if model.arm == 'r19' else tuple(diagnostics20.INTERVENTIONS)
+    out: dict = {}
+    for name in names:
+        started = time.time()
+        table = {}
+        for entry, ep in episodes.items():
+            env = model.run(ep) if name == 'complete' else diagnostics20.run(model.tower, ep, name)
+            got = measure(env, ep)
+            joint = native_evaluate.summarize(model.records(ep, env, 0), ci=False)['joint']
+            table[entry] = {'correct': round(got['correct'] / max(1, got['scored']), 4), 'joint': round(joint, 4),
+                            'exact': round(got['exact'] / max(1, got['scored']), 4)}
+        out[name] = table
+        print(name, round(time.time() - started, 1), flush=True)
+    return out
+
+
 def run(model: Model, seed: int, split: str, rows: int, only: tuple = ()) -> dict:
     out: dict = {}
     with torch.no_grad():
@@ -381,11 +411,20 @@ def main() -> int:
     p.add_argument('--suite', default='', choices=('', 'screen', 'full', 'sealed'))
     p.add_argument('--entries', default='')
     p.add_argument('--traces', action='store_true')
+    p.add_argument('--interventions', action='store_true')
     p.add_argument('--out', type=Path, required=True)
     a = p.parse_args()
     torch.set_num_threads(1)
     started = time.time()
     model = Model(a.arm, a.seed, a.cache, a.r13)
+    if a.interventions:
+        with torch.no_grad():
+            out = {'arm': a.arm, 'seed': a.seed, 'rows': a.rows,
+                   'interventions': interventions(model, a.seed, a.rows)}
+        out['seconds'] = round(time.time() - started, 1)
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        a.out.write_text(json.dumps(out, indent=1))
+        return 0
     if a.traces:
         with torch.no_grad():
             out = {'arm': a.arm, 'seed': a.seed, 'traces': traces(model, a.seed)}
