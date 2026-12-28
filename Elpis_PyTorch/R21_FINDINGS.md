@@ -47,12 +47,18 @@ marker. It is not an ERSA-to-HARP translation failure.
 The first and second letters are right; **the objective is dropped after the second letter** (dev seeds 7 and 123 keep
 it almost never, 40001 in 109 of 177). The keep decision could not see whether a letter remains.
 
-## Corrections (R21 recipe, `tools/r21_train.py`)
+## Corrections tried (development split; `tools/r21_train.py`, `evidence/R21/SCREENING.json`)
 
-1. **Identity redraw** (training only): in half of the batches the learned adapters see identity bytes' embedding rows
-   redrawn at random; frozen components see the real ones.
-2. **`register_lives`**: keep an item shown at byte 0, later ask where its owner lives (recall, then a two-hop relation
-   query). The held-out single-key chains are still never sampled.
-3. **Lookahead** (`R20Config.lookahead`, off for R20): the keep decision also sees the payload byte that would remain.
+Adoption rule: the targeted capability improves and no screen entry falls by more than 0.05 on any screened seed.
 
-APRA, Decide and Act are otherwise unchanged. Results: below.
+| change | seed | targeted effect | what fell | decision |
+|---|---|---|---|---|
+| identity redraw: adapters see identity embeddings redrawn in half of the batches | 40001 | fresh-identity entries 0.55-0.88 → 1.00 | `works` 1.00 → 0.35, chases, third letter 0.62 → 0 | rejected |
+| `register_lives` family + embedding lookahead on the keep decision | 40001 | — | held-out register chains 1.00 → 0.04 | rejected |
+| same | 123 | chains still 0, third letter still 0 | `owned` 0.71 → 0.27 | rejected |
+| presence-flag lookahead, one continuation stage from the R20 candidate | 123 | third letter 0 → 0.87 / 0.70 | nothing | |
+| same | 40001 | third letter after an interruption 0.65 → 0.22 | register chains 1.00 → 0.53 / 0.77 | rejected |
+
+**No correction is adopted: R21's learned recipe is R20's.** The options stay in the code, off by default
+(`R20Config.lookahead`, `r21_train.py --redraw/--register/--init`). APRA, Decide and Act are unchanged. Because no new
+recipe exists, confirmation set C (4099 / 5003 / 6007) has not been evaluated and stays reserved.
