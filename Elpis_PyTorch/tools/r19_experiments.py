@@ -280,6 +280,73 @@ def cmd_diagnose(a) -> int:
     return 0
 
 
+TRACE_ENTRIES = ('r13_local', 'r14_register_lookup', 'tchain_d4', 'equal', 'accum_d3', 'movedq', 'again',
+                 'tchain_missing', 'r14_delayed')
+
+
+def cmd_traces(a) -> int:
+    """One question per probe: every transaction up to it, its operations, answer and target (autonomous)."""
+    torch.set_num_threads(1)
+    tower = load(a.cache, a.arm, a.seed, a.r13)
+    suite, split = suite_of('full')
+    import r16_experiments as r16
+    from elpis_unified.dispatch.banks import CANDIDATES, OPS
+    out = {'arm': a.arm, 'seed': a.seed, 'split': split, 'traces': {}}
+    for name in TRACE_ENTRIES:
+        ep = r16._first(suite[name](a.seed, split)[0], 1)
+        env = evaluate.run(tower, ep)
+        question = int(ep.mask[0].nonzero()[0])
+        rows = []
+        for t in range(question + 1):
+            ops = [OPS[o] for o in env.ops_log[t].tolist() if o >= 0]
+            item = {'position': t, 'byte': int(ep.x[0, t]), 'operations': ops, 'answer': int(env.answer[t])}
+            if 'act' in ops and int(env.source[t]) >= 0:
+                k = int(env.source[t])
+                item['answer_source'] = CANDIDATES[k] if k < len(CANDIDATES) else 'computed'
+            reads = int(env.reads[t])
+            if reads:
+                item['queries'] = [env.keys_log[t, j].tolist() for j in range(reads)]
+            rows.append(item)
+        out['traces'][name] = {'family': ep.family, 'question_position': question, 'target': int(ep.y[0, question]),
+                               'status': int(ep.status[0, question]), 'transactions': rows}
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text(json.dumps(out, indent=1) + '\n')
+    print('traces', len(out['traces']))
+    return 0
+
+
+def cmd_refinements(a) -> int:
+    """Native APRA calls and repeated refinement at 1, 2, 4, 8 and 16 hops (counted chains; the count byte is
+    visible). Autonomous and with supplied operations (the arguments stay learned)."""
+    torch.set_num_threads(1)
+    tower = load(a.cache, a.arm, a.seed, a.r13)
+    suite, split = suite_of('full')
+    import r16_experiments as r16
+    from elpis_unified.dispatch.banks import OBSERVE, REFINE, REVISE
+    out = {'arm': a.arm, 'seed': a.seed, 'split': split, 'rows': a.rows, 'hops': {},
+           'note': 'every retrieval is a resident HARP query (no paging or result cache in R19)'}
+    for hops in (1, 2, 4, 8, 16):
+        ep = r16._first(suite[f'counted_c{hops}'](a.seed, split)[0], a.rows)
+        cell = {}
+        for mode in ('autonomous', 'supplied_ops'):
+            env = evaluate.run(tower, ep, mode=mode)
+            rows = ep.mask.reshape(-1).nonzero()[:, 0]
+            right = (env.answer[rows] == ep.y.reshape(-1)[rows]) & (env.outcome[rows] == 0)
+            refine = (env.ops_log[rows] == REFINE).sum(1)
+            cell[mode] = {'correct': round(float(right.float().mean()), 4),
+                          'refinements_per_question': round(float(refine.float().mean()), 3),
+                          'max_refinements': int(refine.max()),
+                          'observations_per_question': round(float((env.ops_log[rows] == OBSERVE).sum(1).float().mean()), 3),
+                          'revisions_per_question': round(float((env.ops_log[rows] == REVISE).sum(1).float().mean()), 3),
+                          'events_per_question': round(float(env.events[rows].float().mean()), 3),
+                          'native_calls': dict(env.calls), 'committed_bytes': int((env.outcome == 0).sum())}
+        out['hops'][str(hops)] = cell
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text(json.dumps(out, indent=1) + '\n')
+    print(json.dumps({h: v['autonomous']['correct'] for h, v in out['hops'].items()}))
+    return 0
+
+
 def cmd_overfit(a) -> int:
     """R19 section 13: 32 episodes per family, annealed supervision, autonomous score on the same episodes."""
     torch.set_num_threads(1)
@@ -326,7 +393,8 @@ def cmd_isolation(a) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='command', required=True)
-    for name in ('train', 'evaluate', 'interventions', 'localize', 'diagnose', 'overfit', 'isolation'):
+    for name in ('train', 'evaluate', 'interventions', 'localize', 'diagnose', 'traces', 'refinements', 'overfit',
+                 'isolation'):
         p = sub.add_parser(name)
         p.add_argument('--seed', type=int, default=7)
         p.add_argument('--arm', default='base', choices=sorted(ARMS))
@@ -342,7 +410,7 @@ def main(argv=None) -> int:
         if name == 'evaluate':
             p.add_argument('--mode', default='autonomous', choices=sorted(evaluate.MODES))
             p.add_argument('--entries', default='')
-        if name in ('interventions', 'localize'):
+        if name in ('interventions', 'localize', 'refinements'):
             p.add_argument('--rows', type=int, default=64)
         if name == 'overfit':
             p.add_argument('--steps', type=int, default=400)
@@ -351,7 +419,8 @@ def main(argv=None) -> int:
             p.add_argument('--steps', type=int, default=24)
     args = ap.parse_args(argv)
     return {'train': cmd_train, 'evaluate': cmd_evaluate, 'interventions': cmd_interventions,
-            'localize': cmd_localize, 'diagnose': cmd_diagnose, 'overfit': cmd_overfit,
+            'localize': cmd_localize, 'diagnose': cmd_diagnose, 'traces': cmd_traces, 'refinements': cmd_refinements,
+            'overfit': cmd_overfit,
             'isolation': cmd_isolation}[args.command](args)
 
 
