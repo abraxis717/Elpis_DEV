@@ -395,6 +395,48 @@ def legacy_unreachable(suite, torch, corpus):
     suite.check(len(out) == 6, 'corpus training and generation call no legacy decision policy')
 
 
+def curriculum_continuity(suite, torch, work):
+    """Structured and corpus updates share one optimizer: stages keep their rate, no gradient is applied twice, and a
+    run stopped inside the joint stage continues to the same weights."""
+    from elpis_unified.scale import corpus as data
+    from elpis_unified.scale import training
+    stages = (training.StageSpec('pairs', 'structured', 2, 2e-3, families=training.STRUCTURED['pairs']),
+              training.StageSpec('joint', 'joint', 6, 5e-4, families=training.STRUCTURED['pairs']))
+
+    def start(name):
+        model = build(torch, preset='elpis-dev')
+        stream = data.Stream(data.Corpus(work / 'corpus'), 2, 16, 7)
+        return training.Curriculum(model, stream, stages, work / name, {},
+                                   options=training.CorpusOptions(lr=1e-3, budget=3, accumulation=2), rows=2,
+                                   report=lambda *_: None)
+
+    whole = start('whole')
+    whole.run()
+    first = start('split')
+    first.run(max_steps=5)                                        # inside the joint stage, after a structured step
+    second = start('split')
+    resumed = second.resume()
+    second.run()
+    weights = lambda c: c.corpus.modules.state_dict()                                        # noqa: E731
+    differ = [k for k, v in weights(whole).items() if not torch.equal(v, weights(second)[k])]
+    suite.check(resumed and not differ and second.structured.step == whole.structured.step,
+                'a curriculum stopped inside the joint stage resumes to the same weights', differing=differ[:4])
+    suite.check([g['lr'] for g in whole.corpus.opt.param_groups] == [5e-4] and whole.corpus.micro == 0,
+                'every update of a stage uses the stage\'s learning rate and completes its accumulation',
+                lr=[g['lr'] for g in whole.corpus.opt.param_groups])
+
+    a, b = start('clean'), start('stale')
+    for c in (a, b):
+        c.structured.train_step(c.structured.batch('tchain', 2), 1.0)
+    a.corpus.opt.zero_grad(set_to_none=True)
+    for c in (a, b):
+        while not c.corpus.train_step()['updated']:
+            pass
+    differ = [k for k, v in weights(a).items() if not torch.equal(v, weights(b)[k])]
+    suite.check(not differ, 'a corpus update applies none of the preceding structured step\'s gradients',
+                differing=differ[:4])
+
+
 def command_line(suite, torch, work):
     env = dict(os.environ, PYTHONPATH=os.pathsep.join(str(ROOT / p) for p in ('src', 'Tower/src', 'OODA/src',
                                                                              'OODA/Hermes/src')),
@@ -483,6 +525,7 @@ def main() -> int:
             sessions(s, torch, corpus)
             lookahead(s, torch)
             legacy_unreachable(s, torch, corpus)
+            curriculum_continuity(s, torch, work)
             command_line(s, torch, work)
         suite.run_groups([('mechanics', mechanics), ('learning', lambda s: learning(s, torch, work))])
     return suite.finish()

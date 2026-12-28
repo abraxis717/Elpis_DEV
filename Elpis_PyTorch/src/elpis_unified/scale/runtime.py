@@ -141,6 +141,16 @@ class ScaleTrainer(R20Trainer):
                 torch.nn.utils.clip_grad_norm_(params, 1.0)
         self.opt.step()
 
+    def resume_state(self) -> dict:
+        """What exact continuation needs besides the weights and the optimizer."""
+        return {'step': self.step, 'generator': self.gen.get_state(),
+                'device_generator': self.device_gen.get_state(), 'recent': dict(self.recent)}
+
+    def resume(self, state: dict) -> None:
+        self.step, self.recent = state['step'], dict(state['recent'])
+        self.gen.set_state(state['generator'])
+        self.device_gen.set_state(state['device_generator'])
+
     def state(self) -> dict:
         return {'modules': self.modules.state_dict(), 'optimizer': self.opt.state_dict(), 'step': self.step,
                 'generator': self.gen.get_state(), 'recent': dict(self.recent),

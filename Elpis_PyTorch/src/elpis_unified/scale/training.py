@@ -225,6 +225,8 @@ class CorpusTrainer:
             return self._train_step()
 
     def _train_step(self) -> dict:
+        if self.micro == 0:                             # an update starts clean: the structured trainer shares the
+            self.opt.zero_grad(set_to_none=True)        # parameters and leaves its gradients on them
         teach = bool(torch.rand((), generator=self.gen) < self.prior_rate())
         chunk = self.stream.next()
         means = self.forward(chunk, teach=teach, sample=not teach)
@@ -285,7 +287,7 @@ class CorpusTrainer:
         return {'bytes': int(count), 'nll': round(nll, 5), 'bits_per_byte': round(nll / math.log(2), 4)}
 
     # ------------------------------------------------------------------ checkpoint
-    def save(self, directory: Path, manifest: dict, keep: int = 3) -> Path:
+    def save(self, directory: Path, manifest: dict, keep: int = 3, extra: dict | None = None) -> Path:
         tensors = {f'model/{k}': v for k, v in self.modules.state_dict().items()}
         optim, groups = ckpt.flatten_optimizer(self.opt, self.names)
         tensors.update(optim)
@@ -294,10 +296,11 @@ class CorpusTrainer:
                  'orientation': {'cells': self.state.cells, 'tails': self.state.tails,
                                  'history': getattr(self.state, 'history', None), 'position': self.state.position},
                  'context': None if self.cache is None else [list(c) for c in self.cache],
-                 'carried': self.carried.state()}
+                 'carried': self.carried.state(), 'extra': extra}
         return ckpt.save(directory, tensors, {**manifest, 'progress': {'step': self.step}}, state=state, keep=keep)
 
-    def load(self, directory: Path) -> None:
+    def load(self, directory: Path) -> dict | None:
+        """Restore everything ``save`` wrote; returns the caller's ``extra`` state."""
         if self.micro or any(p.grad is not None for p in self.modules.parameters()):
             self.opt.zero_grad(set_to_none=True)
         model, optim = {}, {}
@@ -323,6 +326,7 @@ class CorpusTrainer:
         with on(self.device):
             self.carried = Carried(self.stream.batch)
         self.carried.load(state['carried'], self.device)
+        return state.get('extra')
 
 
 @torch.no_grad()
@@ -419,6 +423,7 @@ class Curriculum:
     def __init__(self, model, stream: Stream, stages: tuple, out: Path, manifest: dict, *, options: CorpusOptions,
                  rows: int = 8, keep: int = 3, save_every: int = 500, report=print):
         self.model, self.stages, self.out, self.manifest = model, stages, Path(out), manifest
+        self.out.mkdir(parents=True, exist_ok=True)
         self.options, self.rows, self.keep, self.save_every, self.report = options, rows, keep, save_every, report
         self.corpus = CorpusTrainer(model, stream, options, log=self.out / 'corpus.jsonl')
         self.structured = ScaleTrainer(model.tower, model.seed, lr=options.lr, rows=rows,
@@ -434,7 +439,7 @@ class Curriculum:
         manifest = {**self.manifest, 'stage': self.stages[min(self.progress['stage'], len(self.stages) - 1)].name,
                     'curriculum': self.progress}
         path = self.corpus.save(self.out / 'checkpoints' / f'step-{self.corpus.step:09d}-s{self.progress["stage"]}',
-                                manifest, keep=self.keep)
+                                manifest, keep=self.keep, extra={'structured': self.structured.resume_state()})
         (self.out / 'latest.json').write_text(json.dumps({'checkpoint': str(path.relative_to(self.out)),
                                                           **self.progress}) + '\n')
         return path
@@ -445,7 +450,7 @@ class Curriculum:
             if not latest.exists():
                 return False
             path = self.out / json.loads(latest.read_text())['checkpoint']
-        self.corpus.load(path)
+        self.structured.resume(self.corpus.load(path)['structured'])
         self.progress = ckpt.read_manifest(path)['curriculum']
         return True
 
@@ -475,14 +480,17 @@ class Curriculum:
         return self.progress
 
     def step(self, stage: StageSpec, i: int) -> None:
+        """One optimizer update: a structured batch, or ``accumulation`` corpus microbatches."""
         frac = i / max(1, stage.steps - 1)
         teacher = stage.teacher[0] + (stage.teacher[1] - stage.teacher[0]) * frac
         structured = stage.kind == 'structured' or (stage.kind == 'joint' and i % 2 == 1)
         if structured:
             family = stage.families[i % len(stage.families)]
-            self.structured.train_step(self.structured.batch(family, stage.depth), teacher, 1.0)
+            self.structured.train_step(self.structured.batch(family, stage.depth), teacher,
+                                       stage.lr / self.structured.lr)
             self.structured.step += 1
         else:
             self.corpus.options = dataclasses.replace(self.options, budget=stage.budget, prior_steps=0,
                                                       prior_floor=teacher)
-            self.corpus.train_step()
+            while not self.corpus.train_step()['updated']:
+                pass

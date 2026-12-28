@@ -36,7 +36,7 @@ Useful flags: `--preset` / `--target-params` / `--target-trainable-params`; `--a
 
 ## Curriculum
 
-| stage | what | steps (x `--steps-scale`) |
+| stage | what | optimizer updates (x `--steps-scale`) |
 |---|---|---|
 | s0_native | stage 0: the frozen R13 reference is trained (or `--native PATH`), then only read | — |
 | s1_interfaces | structured: single interfaces | 2,000 |
@@ -47,8 +47,10 @@ Useful flags: `--preset` / `--target-params` / `--target-trainable-params`; `--a
 | s6_joint | corpus and structured alternating (retention) | 5,000 |
 | s7_efficiency | corpus with one fewer event per byte, low learning rate | 2,000 |
 
-One optimizer for all stages; each finished stage leaves a checkpoint; `--stages` selects a subset. These step counts
-are starting values, not tuned results: no large model has been trained.
+One optimizer for all stages; each finished stage leaves a checkpoint; `--stages` selects a subset. A step is one
+optimizer update: a structured batch, or `--gradient-accumulation` corpus microbatches. Every update starts from clean
+gradients and uses its stage's learning rate (q21 checks both). These counts are starting values, not tuned results:
+no large model has been trained.
 
 ## How each part gets credit
 
@@ -64,8 +66,9 @@ Limit: the multi-byte objective, commitment and persistence heads only occur in 
 ## Checkpoints and resume
 
 `OUTPUT_DIR/checkpoints/step-*` hold sharded tensors (2 GB shards, SHA-256 per shard, views cloned), optimizer state,
-stream position, generator, orientation and context caches; written beside and renamed (atomic), `--keep` retained.
-`--resume` continues exactly (q21 checks identical losses and weights). Weights stay local; do not publish them.
+stream position, generators, orientation and context caches and the structured trainer's position; written beside and
+renamed (atomic), `--keep` retained. `--resume` continues exactly (q21 checks identical losses and weights, also when
+stopped inside the joint stage). Weights stay local; do not publish them.
 
 ## Outputs
 
