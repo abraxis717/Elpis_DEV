@@ -78,8 +78,11 @@ def localization(work: Path, tag: str, missing: list) -> dict:
 
 def training(work: Path, tag: str, missing: list) -> dict:
     out = {}
-    names = [f'{tag}-{s}' for s in SEEDS] + [f'{tag}c16-{s}' for s in SEEDS] + ['conditioned_reads-40001',
+    stage = suffix(tag)
+    names = [f'{tag}-{s}' for s in SEEDS] + [f'{tag}c16-{s}' for s in SEEDS] + [f'conditioned_reads{stage}-40001',
                                                                                f'{tag}fresh-40001']
+    if stage:                                           # the checkpoints a consolidation continued from
+        names += [f'act_compute-{s}' for s in SEEDS] + ['conditioned_reads-40001', 'act_computefresh-40001']
     for name in names:
         d = read(work / 'confirm' / f'{name}.train.json')
         if d is None:
@@ -87,6 +90,10 @@ def training(work: Path, tag: str, missing: list) -> dict:
         else:
             out[name] = d
     return out
+
+
+def suffix(tag: str) -> str:
+    return tag[len('act_compute'):] if tag.startswith('act_compute') else ''
 
 
 def comparison(work: Path, tag: str, other: str, missing: list) -> dict | None:
@@ -192,7 +199,7 @@ def main(argv=None) -> int:
     write(a.out, 'CAUSAL_INTERVENTIONS.json', causal(a.work, a.tag, missing))
     write(a.out, 'FAILURE_LOCALIZATION.json', localization(a.work, a.tag, missing))
     write(a.out, 'TRAINING.json', training(a.work, a.tag, missing))
-    for name, other in (('ALLOCATION_COMPARISON.json', 'conditioned_reads'), ('FRESH_COMPARISON.json',
+    for name, other in (('ALLOCATION_COMPARISON.json', f'conditioned_reads{suffix(a.tag)}'), ('FRESH_COMPARISON.json',
                                                                               f'{a.tag}fresh')):
         result = comparison(a.work, a.tag, other, missing)
         if result:
@@ -208,6 +215,9 @@ def main(argv=None) -> int:
     write(a.out, 'KEY_REPRESENTABILITY.json', representability(a.work, missing))
     state(a.work, a.out, a.tag, missing)
     write(a.out, 'PARAMETER_AUDIT.json', parameters(a.work, missing))
+    decision = read(a.work / 'devcheck' / 'summary.json')
+    if decision:
+        write(a.out, 'CONSOLIDATION_ADOPTION.json', decision)
     runtime = a.work / 'runtime.json'
     if runtime.exists():
         shutil.copy(runtime, a.out / 'PERFORMANCE.json')
