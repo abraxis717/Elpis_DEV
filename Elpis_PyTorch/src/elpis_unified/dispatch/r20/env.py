@@ -134,7 +134,8 @@ class R20Env(Env):
                     self._in_history(rows, w[:, 3:4].expand(-1, 8)), self._in_history(rows, w[:, 2:3].expand(-1, 8)),
                     (p0 == self.first_key[rows, :8]).all(-1) & self.has[rows],
                     misses > 0, misses / max(1, self.cfg.max_missing), self.has[rows] & ~self.last_matched[rows],
-                    result > 0, result == w[:, 3], result == w[:, 2], result == w[:, 1],
+                    result > 0, (result == w[:, 3]) & (result > 0), (result == w[:, 2]) & (result > 0),
+                    (result == w[:, 1]) & (result > 0),
                     (slots[:, 0, 1:] == slots[:, 1, 1:]).all(-1) & (self.nslot[rows] > 1),
                     self.obj_has[rows], self.combines[rows] / MAX_COMBINES, self.has_first[rows]]
         out = torch.stack([f.float() for f in features], 1)

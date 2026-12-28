@@ -125,7 +125,8 @@ def pickby(seed, rows=8, length=32, *, ask_rate=0.12, questions=None):
     g = b.g
     values = NAMES[:4]
     for r in range(rows):
-        records, held = _values(g, values)
+        held = {n: values[i % len(values)] for i, n in enumerate(r15._perm(g, list(NAMES)))}   # every value shared
+        records = {tasks._key((n,)): tasks._value(tasks.T_END, held[n]) for n in NAMES}
         b.tables[r] = tasks._pages(g, records)
         for t in tasks._positions(g, length, ask_rate, questions, step=7):
             names = r15._perm(g, list(NAMES))
