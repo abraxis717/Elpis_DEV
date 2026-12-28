@@ -94,3 +94,10 @@ Change, then retrain: on direct positions (no labelled operation) the Act bank i
 byte, the selected configuration's answer, with no compute or answer loss there; retention is taught for question
 answers only. Consequence: R19's direct capability is the selected path's by construction; the `direct removed`
 intervention measures what the Act head computes without it. Everything else is unchanged.
+
+## Correction (2026-12-28, after the first test-split evaluation of the amendment-2 models)
+
+The R19 adapter to the R16 record format did not count a memory recall as engagement, so questions answered from the
+ERSA bank were right (`correct`) but scored 0 on `joint`, which requires the control path to have been taken. R16's
+`engaged` includes them. The adapter now counts recall (byte-level memory writes still do not count); every
+evaluation was re-run with the same checkpoints. `correct` is unaffected.

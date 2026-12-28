@@ -14,7 +14,7 @@ from .banks import ACT, BIND, CANDIDATES, ERASE, MISS, OBSERVE, OPS, RECALL, REF
 from .native_env import EXHAUSTED, RESOLVED, UNRESOLVED
 from .program import LENGTH, Teacher
 
-COGNITIVE = (OBSERVE, BIND, REFINE, REVISE)
+COGNITIVE = (RECALL, OBSERVE, BIND, REFINE, REVISE)          # as evaluate.COGNITIVE; MISS is counted beside
 
 
 class _Recorder(Teacher):

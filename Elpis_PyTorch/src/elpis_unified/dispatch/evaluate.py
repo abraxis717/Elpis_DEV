@@ -6,13 +6,14 @@ import torch
 
 from ..native import evaluate as native_evaluate
 from . import executor, train
-from .banks import ACT, BIND, MISS, OBSERVE, REFINE, REVISE
+from .banks import ACT, BIND, MISS, OBSERVE, RECALL, REFINE, REVISE
 from .native_env import Env
 from .program import Teacher
 
 MODES = {'autonomous': (0.0, 0.0, ()), 'supplied_ops': (1.0, 0.0, ()), 'supplied_args': (0.0, 1.0, ()),
          'supplied_both': (1.0, 1.0, ()), 'supplied_stopping': (0.0, 0.0, (ACT, MISS))}
-COGNITIVE = (OBSERVE, BIND, REFINE, REVISE, MISS)
+# the R16 record's 'engaged' (the control path was taken) includes a memory recall; byte-level memory writes do not
+COGNITIVE = (RECALL, OBSERVE, BIND, REFINE, REVISE, MISS)
 
 
 def run(tower, ep, *, mode: str = 'autonomous', ablate: frozenset = frozenset(), state_ablation: str | None = None,
