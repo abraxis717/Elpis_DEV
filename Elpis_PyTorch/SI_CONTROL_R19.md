@@ -136,14 +136,34 @@ early-stop reward.
 
 ## Reproduce
 
+`R13` is the directory of selected R13 checkpoints (`compact_cost_0.05-SEED.pt`, from `tools/r13_experiments.py`),
+`R18` the R18 confirmation records (`tools/r18_experiments.py`), used only for paired comparisons.
+
 ```bash
 python -B tools/r19_experiments.py isolation --seed 7 --out evidence/R19/OPTIMIZER_ISOLATION.json
-python -B tools/r19_experiments.py overfit --seed 7 --out evidence/R19/SMALL_OVERFIT.json
-python -B tools/r19_experiments.py train --seed 40001 --scale 1.3 --cache r19-cache
-python -B tools/r19_experiments.py evaluate --seed 40001 --suite full --cache r19-cache
-python -B tools/r19_experiments.py interventions --seed 40001 --cache r19-cache
-python -B tools/r19_experiments.py localize --seed 40001 --suite screen --cache r19-cache
-python -B tools/r19_experiments.py diagnose --seed 40001 --cache r19-cache
-python -B tools/r19_runtime.py --seed 40001 --cache r19-cache --out evidence/R19/PERFORMANCE.json
+```
+
+```bash
+python -B tools/r19_experiments.py overfit --seed 7 --r13 R13 --out evidence/R19/SMALL_OVERFIT.json
+```
+
+```bash
+for s in 40001 7 123; do python -B tools/r19_experiments.py train --seed $s --scale 1.3 --cache r19-cache --r13 R13; done
+python -B tools/r19_experiments.py train --seed 40001 --arm gru_controller --scale 1.3 --cache r19-cache --r13 R13
+```
+
+```bash
+python -B tools/r19_experiments.py evaluate --seed 40001 --suite full --cache r19-cache --r13 R13
+python -B tools/r19_experiments.py evaluate --seed 40001 --suite sealed --cache r19-cache --r13 R13
+python -B tools/r19_experiments.py interventions --seed 40001 --cache r19-cache --r13 R13
+python -B tools/r19_experiments.py localize --seed 40001 --suite screen --cache r19-cache --r13 R13
+python -B tools/r19_experiments.py diagnose --seed 40001 --cache r19-cache --r13 R13
+python -B tools/r19_experiments.py refinements --seed 40001 --cache r19-cache --r13 R13 --out evidence/R19/APRA_REFINEMENTS_40001.json
+python -B tools/r19_experiments.py traces --seed 40001 --cache r19-cache --r13 R13 --out evidence/R19/EVENT_TRACES.json
+```
+
+```bash
+python -B tools/r19_report.py --cache r19-cache --r18 R18 --r13 R13 --out evidence/R19
+python -B tools/r19_runtime.py --seed 40001 --cache r19-cache --r13 R13 --out evidence/R19/PERFORMANCE.json
 python -B examples/r19_dispatch_demo.py --supplied
 ```
