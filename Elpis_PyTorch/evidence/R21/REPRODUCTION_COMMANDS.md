@@ -15,7 +15,8 @@ python -B qualification/run_ci.py --profile regression --evidence /tmp/r21-regre
 
 ```bash
 python -B tools/r21_presets.py --out evidence/R21/PRESETS.json
-python -B tools/r21_perf.py --out evidence/R21/PERFORMANCE.json --bytes 80 --models dev,5M,elpis-200m,elpis-500m
+python -B tools/r21_perf.py --out evidence/R21/PERFORMANCE.json --bytes 60 --models dev,5M,elpis-200m,elpis-500m
+python -B tools/r21_packing.py --out evidence/R21/PACKING.json
 python -B tools/r21_apra_audit.py --out evidence/R21/APRA_AUDIT.json
 ```
 

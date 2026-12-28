@@ -279,8 +279,10 @@ substrate is opt-in (`scale.factory.build_elpis`); R19, R20 and the R13 configur
 2. **Train a real 200M** on a corpus and check routing utilization, byte quality and latency before larger presets.
 3. **Register chains and third letters** are diagnosed but uncorrected (four screens rejected). Confirmation set C
    (4099 / 5003 / 6007) is untouched and reserved for the next recipe.
-4. **Latency.** A direct byte is 9-28 ms on one CPU thread (target under 1 ms); publications and the SI stack
-   dominate, and packed routing does not help at batch 1. The scaled substrate has no packed serving session yet.
+4. **Latency.** A direct byte is 9-29 ms on one CPU thread (target under 1 ms). Most of it is outside the sparse
+   banks (at 200M about 3 of 22.6 instrumented ms are banks; SI controller, context stack and the per-byte environment
+   take the rest), and stacked-weight packed routing is slower than the default on CPU. The scaled substrate has no
+   packed serving session yet.
 5. **4B** needs expert residency or more than one 24 GiB card.
 
 ## Boundaries to keep

@@ -20,6 +20,33 @@
   (`evidence/R21/ROUTING.json`), so presets execute two experts per bank and event. Both arms stay at or below the dense
   R20 candidate on seed 40001 (0.938), so the sparse substrate has not yet shown a gain on the structured tasks.
 
+All presets are within the sparse-first active targets (13.8 / 25.9 / 47.5 / 114 M per event against 20 / 35 / 60 /
+150 M).
+
+## Latency and memory (`tools/r21_perf.py`, `evidence/R21/PERFORMANCE.json`)
+
+Untrained weights, scripted operations, one CPU thread; CUDA not run. `dev` is R20's interface in this runtime.
+
+| per byte, p50 ms (p99) | dev (1.48 M) | 5 M | 200 M | 500 M |
+|---|---|---|---|---|
+| direct byte | 9.0 (9.9) | 11.6 (12.0) | 20.2 (29.2) | 29.2 (31.3) |
+| one read | 17.0 | 22.7 | 37.3 | 50.4 |
+| two reads | 25.4 | 30.2 | 54.1 | 72.4 |
+| multi-component (6 events) | 42.8 | 52.0 | 94.4 | 125 |
+| depth 16 (17 events) | 141 | 173 | 292 | 365 |
+| experts run / built, direct byte | 2 / 5 | 5 / 29 | 5 / 170 | 6 / 159 |
+| trainable parameters executed, direct byte | 0.35 M | 1.36 M | 15.5 M | 36.4 M |
+
+* The 1 ms direct-byte target is not met on CPU (9-29 ms); no byte takes 1 s.
+* Teacher-forced corpus evaluation (16-byte chunks) reaches 896 / 2,789 / 3,358 bytes/s at 1 / 8 / 32 streams for
+  `dev`, 54 / 89 / 91 for 200 M and 37 / 75 / 75 for 500 M.
+* Per stream: persistent state 28 KB (`dev`), 62 KB (200 M), 112 KB (500 M) - orientation, ERSA bank and commitment,
+  context cache; transaction tensors 21-31 KB; peak temporaries 74-819 KB.
+* **The packed expert path gives no speedup on CPU.** `reference` already multiplies all rows of an expert together;
+  `packed` additionally stacks the selected experts' weights and copies them on every call, and runs at 0.10-0.43x at
+  one row and 0.13-0.32x at 8-512 rows with equal outputs (`tools/r21_packing.py`, `evidence/R21/PACKING.json`).
+  `reference` is the default everywhere; the packed path is unmeasured on CUDA.
+
 ## Blind confirmation of the frozen R20 recipe (seeds 1009 / 2027 / 3001)
 
 Trained with R20's unmodified tree after this protocol was written; `evidence/R21/BLIND_CONFIRMATION.json`.
