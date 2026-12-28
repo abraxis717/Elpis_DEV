@@ -446,7 +446,7 @@ class R20Env(Env):
                     losses.add('retain', F.binary_cross_entropy_with_logits(
                         keep[match], label['retain'][match].float(), reduction='none'),
                         label['retain'][match].long(), rows=rows[match])
-                care = match & label['persist_care']
+                care = match & label.get('persist_care', torch.zeros_like(match))      # unsupervised if unlabelled
                 if care.any():
                     losses.add('persist', F.binary_cross_entropy_with_logits(
                         hold[care], label['persist'][care].float(), reduction='none'),
@@ -454,8 +454,9 @@ class R20Env(Env):
             if 'free_output' not in self.ablate:
                 picked = self._supply('output', rows, picked, valid.float().argmax(-1), forced & usable, match=usable)
             retain = self._supply('retain', rows, retain, label['retain'], forced & match, match=match)
-            persist = self._supply('persist', rows, persist, label['persist'],
-                                   forced & match & label['persist_care'], match=match & label['persist_care'])
+            if 'persist' in label:
+                persist = self._supply('persist', rows, persist, label['persist'],
+                                       forced & match & label['persist_care'], match=match & label['persist_care'])
             self.arg_right[rows] = torch.where(usable, valid.gather(1, picked[:, None])[:, 0], True)
         gathered = content.roll(1, 0) if 'identity_perm' in self.ablate and m > 1 else content
         latents = rms(emb[gathered[:, :, 0]])
@@ -484,8 +485,10 @@ class R20Env(Env):
 
     def _keep_objective(self, rows, persist) -> None:
         """Lifecycle at commitment: INITIALIZE/UPDATE when kept, COMPLETE when a resumed objective is not kept,
-        RETAIN (nothing changes) otherwise."""
+        RETAIN (nothing changes) otherwise. Mechanically, only a transaction that has an objective can keep one: it
+        resumed it, or it read something (a direct byte can never overwrite a waiting objective)."""
         resumed = self.obj_has[rows]
+        persist = persist & (resumed | self.has_first[rows])
         self.persisted[rows] = persist
         keep = rows[persist]
         if len(keep):

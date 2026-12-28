@@ -79,13 +79,16 @@ class ObserveBank(nn.Module):
         self.keys = nn.Parameter(torch.randn(C20, k))
         self.phi = nn.Linear(PHI20, k)
         self.literal = nn.Linear(w, 2 * 256)
-        self.condition = zero_(nn.Linear(b + PHI20, k))          # second-segment query given the first
-        self.condition_literal = zero_(nn.Linear(b + PHI20, 256))
-        self.previous = zero_(nn.Linear(3 * (2 * b + KEYTOKEN), w))   # successive reads: earlier keys
-        self.pair_a = nn.Linear(k, PAIR, bias=False)
-        self.pair_b = zero_(nn.Linear(k, PAIR, bias=False))
-        self.pair_literal_a = nn.Embedding(256, PAIR)
-        self.pair_literal_b = zero_(nn.Embedding(256, PAIR))
+        if cfg.construction == 'conditioned':                    # second-segment query given the first
+            self.condition = zero_(nn.Linear(b + PHI20, k))
+            self.condition_literal = zero_(nn.Linear(b + PHI20, 256))
+        if cfg.reads == 'conditioned':                           # successive reads see the earlier keys
+            self.previous = zero_(nn.Linear(3 * (2 * b + KEYTOKEN), w))
+        if cfg.pairs == 'joint':
+            self.pair_a = nn.Linear(k, PAIR, bias=False)
+            self.pair_b = zero_(nn.Linear(k, PAIR, bias=False))
+            self.pair_literal_a = nn.Embedding(256, PAIR)
+            self.pair_literal_b = zero_(nn.Embedding(256, PAIR))
         self.key_token = nn.Linear(2 * b + KEYTOKEN, w)
 
 
@@ -135,9 +138,9 @@ class ActBank(nn.Module):
         self.phi = nn.Linear(PHI20, k)
         self.retain = nn.Linear(w, 1)
         self.persist = nn.Linear(w, 1)                           # keep the objective for a later byte
-        self.z = nn.Linear(DIM, Z_PROJ, bias=False)
-        self.h = nn.Linear(DIM, H_PROJ, bias=False)
         if cfg.compute == 'act':                                 # R19's compute head
+            self.z = nn.Linear(DIM, Z_PROJ, bias=False)
+            self.h = nn.Linear(DIM, H_PROJ, bias=False)
             self.computed = nn.Linear(w, 1)
             inputs = 4 * 2 * b + 4 + 6 * 2 + 4 * b + 4 * 4 + Z_PROJ + H_PROJ + w + RELATIONS
             hidden = 4 * cfg.bank
