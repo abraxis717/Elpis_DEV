@@ -268,6 +268,21 @@ Next boundary:
 5. **Recovery from a wrong key** (only missing records are trained).
 6. **Latency**: the packed path covers only the first decision of a fresh direct byte; batch SI events; CUDA.
 
+## Scalable architecture (R21)
+
+Start with `R21_FINDINGS.md`, then `SCALABLE_ARCHITECTURE.md`, `TRAINING_GUIDE.md` and `OUROBOROS_TRAINING.md`.
+Requalify with `qualification/run_ci.py` (`q21_scale`); reproduce with `evidence/R21/REPRODUCTION_COMMANDS.md`. The
+substrate is opt-in (`scale.factory.build_elpis`); R19, R20 and the R13 configuration are unchanged. Next:
+
+1. **CUDA.** No GPU has run any of it. Start with `./train_elpis_200m.sh --max-steps 20 --steps-scale 0.001` on
+   Ouroboros and compare the memory planner with `nvidia-smi`.
+2. **Train a real 200M** on a corpus and check routing utilization, byte quality and latency before larger presets.
+3. **Register chains and third letters** are diagnosed but uncorrected (four screens rejected). Confirmation set C
+   (4099 / 5003 / 6007) is untouched and reserved for the next recipe.
+4. **Latency.** A direct byte is 9-28 ms on one CPU thread (target under 1 ms); publications and the SI stack
+   dominate, and packed routing does not help at batch 1. The scaled substrate has no packed serving session yet.
+5. **4B** needs expert residency or more than one 24 GiB card.
+
 ## Boundaries to keep
 
 - New behavior goes in `src/elpis_unified/`; conserved trees stay byte-identical.
