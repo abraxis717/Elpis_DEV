@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SEEDS = r16_gates.SEEDS
 REFERENCES = ('r13_direct', 'parent', 'factored', 'ct', 'combined', 'si_gru', 'si_dest', 'dense_matched',
               'compute_matched')
+CAPABILITY_REFERENCES = ('parent', 'factored', 'combined', 'si_gru')
 # R19 intervention records under the labels the R16 gate functions read
 R16_LABELS = {'supplied_both': 'oracle_all', 'supplied_operands': 'oracle_supported',
               'supplied_stopping': 'supplied_count', 'harp_removed': 'no_evidence', 'ersa_removed': 'no_memory',
@@ -176,6 +177,7 @@ def r16_blocks(cache: Path, r18: Path, r13: Path, arm: str, seeds) -> dict:
         for seed in seeds:
             r16_view(cache, r18, work, arm, seed)
         runs = r16_gates.Runs(work, ROOT / 'evidence' / 'R16')
+        runs.r13 = r13
         r16_gates.experiments.load = lambda c, a, s, _: (r19_experiments.load(cache, a, s, r13), {})
         if set(seeds) == set(SEEDS):
             rows = r16_gates.representation(runs, arm, gates)
@@ -211,11 +213,18 @@ def summarize_arm(cache: Path, r18: Path, r13: Path, arm: str, seeds) -> dict:
                  'reference_mean_joint': {n: mean(e['joint'] for e in r.report['entries'].values())
                                           for n, r in references.items() if r.report},
                  'paired_vs': {n: paired(ours, r) for n, r in references.items() if r.report},
+                 'reference_capabilities': {n: {k: v.get('joint_mean', v.get('mean_over_entries'))
+                                                for k, v in capabilities(r).items()}
+                                            for n, r in references.items() if r.data is not None and n in CAPABILITY_REFERENCES},
                  'entries': {e: {k: v[k] for k in ('correct', 'joint', 'operand_selection')}
                              for e, v in ours.report['entries'].items()}}
         sealed = read(cache / f'{arm}-{seed}-sealed-sealed.json')
         if sealed:
+            others = {n: read(r18 / f'{n}-{seed}-sealed-sealed.json') for n in CAPABILITY_REFERENCES}
             block['sealed'] = {'mean_joint': mean(e['joint'] for e in sealed['entries'].values()),
+                               'reference_mean_joint': {n: mean(v['joint'] for e, v in o['entries'].items()
+                                                                if e in sealed['entries'])
+                                                        for n, o in others.items() if o},
                                'entries': {e: v['joint'] for e, v in sealed['entries'].items()}}
         out['seeds'][str(seed)] = block
     out['r16_gates'] = r16_blocks(cache, r18, r13, arm, [s for s in seeds
@@ -232,10 +241,11 @@ def interventions_of(cache: Path, arm: str, seeds) -> dict:
         matrix = {}
         labels = list(next(iter(report['entries'].values())))
         for label in labels:
-            drops = [report['entries'][e]['intact']['joint'] - report['entries'][e][label]['joint']
-                     for e in report['entries']]
-            matrix[label] = {'mean_joint_drop': round(float(np.mean(drops)), 4),
-                             'joint': {e: report['entries'][e][label]['joint'] for e in report['entries']}}
+            entries = [e for e in report['entries']
+                       if not (label.startswith('supplied') and e in r19_experiments.UNLABELLED)]
+            drops = [report['entries'][e]['intact']['joint'] - report['entries'][e][label]['joint'] for e in entries]
+            matrix[label] = {'mean_joint_drop': round(float(np.mean(drops)), 4), 'entries': len(entries),
+                             'joint': {e: report['entries'][e][label]['joint'] for e in entries}}
         out[str(seed)] = {'rows': report['rows'], 'split': report['split'], 'interventions': matrix,
                           'gate_cases': report.get('gate_cases', {})}
     return out

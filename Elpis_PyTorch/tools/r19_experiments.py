@@ -35,6 +35,9 @@ from elpis_unified.dispatch.config import R19Config                           # 
 
 ARMS = {'base': {}, 'gru_controller': {'controller': 'gru'}, 'attn_res': {'depth': 'attn_res'},
         'gru_update': {'update': 'gru'}, 'no_latch': {'latch': False}}
+# R13-era episodes carry no ERSA read labels, so their labelled programs lack the recall: excluded from diagnostics
+# that compare with the program (autonomous scores are unaffected)
+UNLABELLED = ('r13_register', 'r13_delayed', 'r13_register_lookup')
 OVERFIT = {'direct': 'local', 'lookup': 'lookup', 'register_recall': 'register', 'register_to_lookup':
            'register_lookup', 'two_operand_selection': 'equal', 'multi_hop_chain': 'tchain', 'accumulation': 'accum',
            'missing_evidence': 'unresolved', 'revision': 'movedq', 'delayed_recall': 'delayed'}
@@ -251,6 +254,8 @@ def cmd_diagnose(a) -> int:
     total = None
     drift: dict = {}
     for name, make in suite.items():
+        if name in UNLABELLED:
+            continue
         for ep in make(a.seed, split):
             d = localize.diagnose(tower, ep)
             for k, (norm, cos, count) in d.pop('state_drift').items():
