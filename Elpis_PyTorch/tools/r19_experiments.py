@@ -38,6 +38,18 @@ OVERFIT = {'direct': 'local', 'lookup': 'lookup', 'register_recall': 'register',
 INTERVENTION_ENTRIES = ('r13_local', 'r13_lookup', 'r13_register', 'r14_register_lookup', 'r14_delayed',
                         'r14_assoc4', 'tchain_d4', 'tchain_d8', 'tchain_missing', 'equal', 'sum', 'select', 'movedq',
                         'accum_d3', 'again')
+# intervention -> entries, at full rows, for the carried-forward R16 (oracle_* / no_* / supplied_count) and R18 causal
+# gates: supplied_both ~ oracle_all, supplied_operands ~ oracle_supported, supplied_stopping ~ supplied_count,
+# harp/ersa/slots/apra/revision removal ~ no_evidence/memory/slots/apra/feedback, state_reset ~ no_si on 'again'
+GATE_CASES = {
+    'supplied_both': ('tchain_d4', 'tchain_d8', 'tchain_d16', 'chase_d4', 'chase_d8', 'walk_c4', 'movedq', 'equal',
+                      'sum', 'shared', 'join'),
+    'supplied_operands': ('equal', 'sum', 'larger', 'join', 'negq'),
+    'supplied_stopping': ('tchain_d16', 'chase_d16'),
+    'harp_removed': ('tchain_d4',), 'ersa_removed': ('r14_register_lookup',), 'slots_removed': ('equal',),
+    'apra_removed': ('accum_d3',), 'revision_removed': ('movedq',), 'state_reset': ('again',),
+    'remove_commit_publication': ('again',),
+}
 INTERVENTIONS = {
     'intact': {},
     'state_reset': {'state_ablation': 'reset'},
@@ -146,26 +158,39 @@ def cmd_evaluate(a) -> int:
 
 
 def cmd_interventions(a) -> int:
+    """The matrix (every intervention over the intervention entries, ``--rows`` rows) and, at the full entry rows,
+    the cases the carried-forward gates read (their records are kept, so differences are paired with ``full``)."""
+    import numpy as np
     torch.set_num_threads(1)
     tower = load(a.cache, a.arm, a.seed)
     suite, split = suite_of('full')
-    names = INTERVENTION_ENTRIES
-    out = {'arm': a.arm, 'seed': a.seed, 'split': split, 'rows': a.rows, 'entries': {}, 'seconds': {}}
+    out = {'arm': a.arm, 'seed': a.seed, 'split': split, 'rows': a.rows, 'entries': {}, 'gate_cases': {}, 'seconds': {}}
     import r16_experiments as r16
+    native = evaluate.native_evaluate
+
+    def keep(summary):
+        return {k: summary[k] for k in ('correct', 'joint', 'engaged', 'resolved', 'operand_selection')}
+    episodes = {name: suite[name](a.seed, split) for name in INTERVENTION_ENTRIES}
     for label, options in INTERVENTIONS.items():
         started = time.time()
-        for name in names:
+        for name in INTERVENTION_ENTRIES:
             parts, graph = [], 0
-            for ep in suite[name](a.seed, split):
+            for ep in episodes[name]:
                 ep = r16._first(ep, a.rows)
                 parts.append(evaluate.records(tower, ep, graph0=graph, **options))
                 graph += ep.rows()
-            summary = evaluate.native_evaluate.summarize(evaluate.native_evaluate.merge(parts), ci=False)
-            out['entries'].setdefault(name, {})[label] = {k: summary[k] for k in ('correct', 'joint', 'engaged',
-                                                                                 'resolved', 'operand_selection')}
+            out['entries'].setdefault(name, {})[label] = keep(native.summarize(native.merge(parts), ci=False))
         out['seconds'][label] = round(time.time() - started, 1)
         print(label, out['seconds'][label], flush=True)
+    records = {}
+    for label, entries in GATE_CASES.items():
+        for name in entries:
+            report, raw = evaluate.entries(tower, {name: suite[name]}, a.seed, split, ci=False, **INTERVENTIONS[label])
+            out['gate_cases'].setdefault(label, {})[name] = keep(report[name])
+            records.update({f'{label}/{name}/{k}': v for k, v in raw[name].items()})
+        print('gate', label, flush=True)
     (a.cache / f'{a.arm}-{a.seed}-interventions.json').write_text(json.dumps(out, sort_keys=True))
+    np.savez_compressed(a.cache / f'{a.arm}-{a.seed}-interventions.npz', **records)
     return 0
 
 
@@ -189,6 +214,44 @@ def cmd_localize(a) -> int:
     out['totals'] = dict(totals.most_common())
     (a.cache / f'{a.arm}-{a.seed}-{split}-localize.json').write_text(json.dumps(out, indent=1))
     print(json.dumps(out['totals']))
+    return 0
+
+
+def cmd_diagnose(a) -> int:
+    """Routing (A), termination (E) and state-evolution (F) diagnostics over the screen suite."""
+    torch.set_num_threads(1)
+    tower = load(a.cache, a.arm, a.seed)
+    suite, split = suite_of('screen')
+    from elpis_unified.dispatch.banks import OPS
+    total = None
+    drift: dict = {}
+    for name, make in suite.items():
+        for ep in make(a.seed, split):
+            d = localize.diagnose(tower, ep)
+            for k, (norm, cos, count) in d.pop('state_drift').items():
+                old = drift.get(k, [0.0, 0.0, 0])
+                drift[k] = [old[0] + norm * count, old[1] + cos * count, old[2] + count]
+            if total is None:
+                total = d
+            else:
+                for key, value in d.items():
+                    total[key] = (torch.tensor(total[key]) + torch.tensor(value)).tolist()
+    confusion = torch.tensor(total.pop('confusion'))
+    per_op = {OPS[i]: {'labelled': int(confusion[i].sum()), 'recall': round(float(confusion[i, i]) /
+                       max(1, int(confusion[i].sum())), 4), 'precision': round(float(confusion[i, i]) /
+                       max(1, int(confusion[:, i].sum())), 4)} for i in range(len(OPS)) if confusion[i].sum() > 0}
+    needed, unneeded, missed = total['engaged_needed'], total['engaged_unneeded'], total['missed_needed']
+    out = {'arm': a.arm, 'seed': a.seed, 'split': split, **total, 'operations': list(OPS),
+           'confusion': confusion.tolist(), 'per_operation': per_op,
+           'initial_operation_accuracy': round(total['first_correct'] / max(1, total['first_total']), 4),
+           'engagement_precision': round(needed / max(1, needed + unneeded), 4),
+           'engagement_recall': round(needed / max(1, needed + missed), 4),
+           'illegal_argmax_rate': round(total['illegal_argmax'] / max(1, total['events']), 5),
+           'state_drift_by_event': {k: {'mean_step_norm': round(v[0] / v[2], 4), 'mean_cosine': round(v[1] / v[2], 4),
+                                        'rows': v[2]} for k, v in sorted(drift.items())}}
+    (a.cache / f'{a.arm}-{a.seed}-diagnose.json').write_text(json.dumps(out, indent=1))
+    print(json.dumps({k: out[k] for k in ('initial_operation_accuracy', 'engagement_precision', 'engagement_recall',
+                                          'illegal_argmax_rate')}))
     return 0
 
 
@@ -238,7 +301,7 @@ def cmd_isolation(a) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='command', required=True)
-    for name in ('train', 'evaluate', 'interventions', 'localize', 'overfit', 'isolation'):
+    for name in ('train', 'evaluate', 'interventions', 'localize', 'diagnose', 'overfit', 'isolation'):
         p = sub.add_parser(name)
         p.add_argument('--seed', type=int, default=7)
         p.add_argument('--arm', default='base', choices=sorted(ARMS))
@@ -262,7 +325,8 @@ def main(argv=None) -> int:
             p.add_argument('--steps', type=int, default=24)
     args = ap.parse_args(argv)
     return {'train': cmd_train, 'evaluate': cmd_evaluate, 'interventions': cmd_interventions,
-            'localize': cmd_localize, 'overfit': cmd_overfit, 'isolation': cmd_isolation}[args.command](args)
+            'localize': cmd_localize, 'diagnose': cmd_diagnose, 'overfit': cmd_overfit,
+            'isolation': cmd_isolation}[args.command](args)
 
 
 if __name__ == '__main__':

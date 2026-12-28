@@ -71,7 +71,7 @@ def run(controller, env, *, teacher=None, force_ops: float = 0.0, force_args: fl
                 (torch.rand(len(rows), generator=generator) < force_args) & (gold == choice)
         if trace is not None:
             trace.append({'rows': rows.clone(), 'choice': choice.clone(), 'gold': None if gold is None else gold.clone(),
-                          'legal': legal.clone(), 'logits': logits.detach().clone()})
+                          'legal': legal.clone(), 'logits': logits.detach().clone(), 'state': new_state.detach().clone()})
         for op in choice.unique().tolist():
             take = (choice == op).nonzero()[:, 0]
             picked = rows[take]

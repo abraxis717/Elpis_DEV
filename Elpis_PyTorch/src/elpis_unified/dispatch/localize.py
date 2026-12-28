@@ -112,3 +112,44 @@ def localize(tower, ep, *, ablate: frozenset = frozenset(), examples: int = 3) -
                           'answer': int(env.answer[i]), 'target': int(y[i]), 'status': int(status[i]),
                           'operations': ops, 'divergence': teacher.diverged[i]})
     return {'scored': int(mask.sum()), 'failed': len(failed), 'categories': dict(counts), 'examples': shown}
+
+
+def diagnose(tower, ep) -> dict:
+    """Routing and state diagnostics of one autonomous run (the program observes only): counts per (labelled, chosen)
+    operation, first-operation accuracy, engagement, choices whose unmasked argmax was illegal and the change of the
+    controller state between consecutive events of a transaction."""
+    with torch.no_grad():
+        env = Env(tower, ep.x, ep.pages, pages2=ep.pages2, switch=ep.switch, signal=ep.signal)
+        teacher = _Recorder(env, ep)
+        trace: list = []
+        executor.run(tower.relational.r19.controller, env, teacher=teacher, force_ops=0.0, force_args=0.0, trace=trace)
+    n = env.n
+    confusion = torch.zeros(len(OPS), len(OPS), dtype=torch.long)
+    first = [0, 0]
+    illegal = 0
+    events = torch.zeros(n, dtype=torch.long)
+    previous: dict = {}
+    drift = collections.defaultdict(list)
+    for t in trace:
+        rows, choice, gold = t['rows'], t['choice'], t['gold']
+        illegal += int((~t['legal'].gather(1, t['logits'].argmax(-1)[:, None])[:, 0]).sum())
+        labelled = gold >= 0
+        confusion.index_put_((gold[labelled], choice[labelled]), torch.ones(int(labelled.sum()), dtype=torch.long),
+                             accumulate=True)
+        start = events[rows] == 0
+        first[0] += int((labelled & start & (choice == gold)).sum())
+        first[1] += int((labelled & start).sum())
+        for k, row in enumerate(rows.tolist()):
+            if row in previous:
+                a, b = previous[row], t['state'][k]
+                drift[int(events[row])].append((float((b - a).norm()), float(torch.cosine_similarity(a, b, dim=0))))
+            previous[row] = t['state'][k]
+        events[rows] += 1
+    cognitive = torch.isin(env.ops_log, torch.tensor(COGNITIVE)).any(1) | (env.ops_log == MISS).any(1)
+    needed = (ep.mask & ep.engage).reshape(-1)
+    return {'confusion': confusion.tolist(), 'first_correct': first[0], 'first_total': first[1],
+            'engaged_needed': int((cognitive & needed).sum()), 'engaged_unneeded': int((cognitive & ~needed).sum()),
+            'missed_needed': int((~cognitive & needed).sum()), 'illegal_argmax': illegal,
+            'events': int(events.sum()), 'transactions': n,
+            'state_drift': {k: [sum(d for d, _ in v) / len(v), sum(c for _, c in v) / len(v), len(v)]
+                            for k, v in sorted(drift.items()) if k <= 40}}
