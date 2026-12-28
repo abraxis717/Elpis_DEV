@@ -115,8 +115,10 @@ def causal(runs, arm: str, seed: int, cases: dict) -> list:
     return out
 
 
-def claim(runs, arm: str, reference: str, cells: list) -> dict:
-    """Paired (arm - reference) on every seed and target cell; established only if every lower bound is above 0."""
+def claim(runs, arm: str, reference: str, cells: list, protected_by_seed: dict) -> dict:
+    """The predeclared claim rule: paired (arm - reference) on every seed and target cell with every lower bound
+    above 0, **and** no protected cell lost (against the parent) on any seed. Also lists the cells the arm loses that
+    the reference keeps, so damage that training alone causes can be told apart from the mechanism's."""
     out, holds = {}, True
     for entry in cells:
         out[entry] = {}
@@ -126,7 +128,11 @@ def claim(runs, arm: str, reference: str, cells: list) -> dict:
             diff = None if a is None or b is None else paired_difference(a, b, 'joint')
             out[entry][str(seed)] = diff
             holds = holds and diff is not None and diff['low'] > 0
-    return {'reference': reference, 'established': holds, 'cells': out}
+    kept = all(protected_by_seed[str(seed)]['status'] == 'PASS' for seed in SEEDS)
+    beyond = {str(seed): sorted(set(protected_by_seed[str(seed)].get('fallen', {}))
+                                - set(protected(runs, reference, seed).get('fallen', {}))) for seed in SEEDS}
+    return {'reference': reference, 'target_cells_established': holds, 'protected_cells_kept': kept,
+            'established': holds and kept, 'lost_beyond_reference': beyond, 'cells': out}
 
 
 def interventions(runs, arm: str) -> dict:
@@ -180,9 +186,10 @@ def main(argv=None) -> int:
             block['r18_causal'][str(seed)] = {'status': status(rows), 'checks': rows}
         targets = plan['target_cells'].get(arm)
         if targets:
-            block['claim_vs_ct'] = claim(runs, arm, 'ct', targets)
+            block['claim_vs_ct'] = claim(runs, arm, 'ct', targets, block['r18_protected'])
             if arm in ARCHITECTURE:
-                block['claim_vs_controls'] = {c: claim(runs, arm, c, targets) for c in CONTROLS}
+                block['claim_vs_controls'] = {c: claim(runs, arm, c, targets, block['r18_protected'])
+                                              for c in CONTROLS}
         capability[arm] = block
         causal_report[arm] = interventions(runs, arm)
         print(arm, 'done', flush=True)
