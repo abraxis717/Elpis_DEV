@@ -1,0 +1,145 @@
+{
+ "seed": 7,
+ "steps": 400,
+ "episodes_per_family": 32,
+ "families": {
+  "direct": {
+   "family": "local",
+   "scored": 992,
+   "correct": 979,
+   "first_divergence": {
+    "INCORRECT_DECODE": 13
+   },
+   "examples": [
+    {
+     "family": "local",
+     "row": 1,
+     "position": 2,
+     "category": "INCORRECT_DECODE",
+     "answer": 114,
+     "target": 121,
+     "status": 0,
+     "operations": [
+      "act"
+     ],
+     "divergence": null
+    },
+    {
+     "family": "local",
+     "row": 2,
+     "position": 9,
+     "category": "INCORRECT_DECODE",
+     "answer": 114,
+     "target": 118,
+     "status": 0,
+     "operations": [
+      "act"
+     ],
+     "divergence": null
+    }
+   ],
+   "seconds": 58.4
+  },
+  "lookup": {
+   "family": "lookup",
+   "scored": 825,
+   "correct": 810,
+   "first_divergence": {
+    "INCORRECT_DECODE": 15
+   },
+   "examples": [
+    {
+     "family": "lookup",
+     "row": 0,
+     "position": 3,
+     "category": "INCORRECT_DECODE",
+     "answer": 111,
+     "target": 115,
+     "status": 0,
+     "operations": [
+      "act"
+     ],
+     "divergence": null
+    },
+    {
+     "family": "lookup",
+     "row": 3,
+     "position": 6,
+     "category": "INCORRECT_DECODE",
+     "answer": 114,
+     "target": 118,
+     "status": 0,
+     "operations": [
+      "act"
+     ],
+     "divergence": null
+    }
+   ],
+   "seconds": 69.0
+  },
+  "register_recall": {
+   "family": "register",
+   "scored": 192,
+   "correct": 192,
+   "first_divergence": {},
+   "examples": [],
+   "seconds": 55.4
+  },
+  "register_to_lookup": {
+   "family": "register_lookup",
+   "scored": 192,
+   "correct": 192,
+   "first_divergence": {},
+   "examples": [],
+   "seconds": 77.3
+  },
+  "two_operand_selection": {
+   "family": "equal",
+   "scored": 98,
+   "correct": 98,
+   "first_divergence": {},
+   "examples": [],
+   "seconds": 84.5
+  },
+  "multi_hop_chain": {
+   "family": "tchain",
+   "scored": 106,
+   "correct": 106,
+   "first_divergence": {},
+   "examples": [],
+   "seconds": 113.7
+  },
+  "accumulation": {
+   "family": "accum",
+   "scored": 111,
+   "correct": 111,
+   "first_divergence": {},
+   "examples": [],
+   "seconds": 76.9
+  },
+  "missing_evidence": {
+   "family": "unresolved",
+   "scored": 112,
+   "correct": 112,
+   "first_divergence": {},
+   "examples": [],
+   "seconds": 140.2
+  },
+  "revision": {
+   "family": "movedq",
+   "scored": 105,
+   "correct": 105,
+   "first_divergence": {},
+   "examples": [],
+   "seconds": 101.4
+  },
+  "delayed_recall": {
+   "family": "delayed",
+   "scored": 128,
+   "correct": 128,
+   "first_divergence": {},
+   "examples": [],
+   "seconds": 62.4
+  }
+ }
+}

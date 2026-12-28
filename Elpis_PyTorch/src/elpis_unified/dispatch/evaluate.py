@@ -47,10 +47,9 @@ def entries(tower, suite: dict, seed: int, split: str, *, ci: bool = True, **opt
     """``{name: summary}`` and ``{name: record}`` over entries of ``(seed, split) -> [episodes]``."""
     out, raw = {}, {}
     for name, make in suite.items():
-        parts, graph = [], 0
-        for ep in make(seed, split):
-            parts.append(records(tower, ep, graph0=graph, **options))
-            graph += ep.rows()
+        parts = []
+        for k, ep in enumerate(make(seed, split)):                   # R16's episode numbering, so records pair
+            parts.append(records(tower, ep, graph0=100_000 * k, **options))
         raw[name] = native_evaluate.merge(parts)
         out[name] = native_evaluate.summarize(raw[name], ci=ci)
     return out, raw

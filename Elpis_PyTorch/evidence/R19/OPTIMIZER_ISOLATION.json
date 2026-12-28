@@ -1,0 +1,234 @@
+{
+ "seed": 7,
+ "warm_steps": 24,
+ "optimizer": "AdamW",
+ "weight_decay": 0.01,
+ "coverage": {
+  "si": {
+   "with_moments": 52,
+   "parameters": 52
+  },
+  "observe": {
+   "with_moments": 14,
+   "parameters": 14
+  },
+  "orient": {
+   "with_moments": 9,
+   "parameters": 9
+  },
+  "decide": {
+   "with_moments": 12,
+   "parameters": 12
+  },
+  "act": {
+   "with_moments": 20,
+   "parameters": 20
+  }
+ },
+ "cases": {
+  "si_only": {
+   "expected_owners": [
+    "si"
+   ],
+   "owners_with_gradient": [
+    "si"
+   ],
+   "ineligible_parameters": 55,
+   "ineligible_with_gradient": [],
+   "ineligible_state_changed": [],
+   "eligible_parameters_changed": {
+    "si": 44
+   },
+   "pass": true
+  },
+  "observe_only": {
+   "expected_owners": [
+    "si",
+    "observe"
+   ],
+   "owners_with_gradient": [
+    "observe",
+    "si"
+   ],
+   "ineligible_parameters": 41,
+   "ineligible_with_gradient": [],
+   "ineligible_state_changed": [],
+   "eligible_parameters_changed": {
+    "si": 49,
+    "observe": 14
+   },
+   "pass": true
+  },
+  "orient_only": {
+   "expected_owners": [
+    "si",
+    "orient"
+   ],
+   "owners_with_gradient": [
+    "orient",
+    "si"
+   ],
+   "ineligible_parameters": 46,
+   "ineligible_with_gradient": [],
+   "ineligible_state_changed": [],
+   "eligible_parameters_changed": {
+    "si": 49,
+    "orient": 6
+   },
+   "pass": true
+  },
+  "decide_only": {
+   "expected_owners": [
+    "si",
+    "decide"
+   ],
+   "owners_with_gradient": [
+    "decide",
+    "si"
+   ],
+   "ineligible_parameters": 43,
+   "ineligible_with_gradient": [],
+   "ineligible_state_changed": [],
+   "eligible_parameters_changed": {
+    "si": 49,
+    "decide": 10
+   },
+   "pass": true
+  },
+  "act_only": {
+   "expected_owners": [
+    "si",
+    "act"
+   ],
+   "owners_with_gradient": [
+    "act",
+    "si"
+   ],
+   "ineligible_parameters": 35,
+   "ineligible_with_gradient": [],
+   "ineligible_state_changed": [],
+   "eligible_parameters_changed": {
+    "si": 49,
+    "act": 9
+   },
+   "pass": true
+  },
+  "observe_decide": {
+   "expected_owners": [
+    "si",
+    "observe",
+    "decide"
+   ],
+   "owners_with_gradient": [
+    "decide",
+    "observe",
+    "si"
+   ],
+   "ineligible_parameters": 29,
+   "ineligible_with_gradient": [],
+   "ineligible_state_changed": [],
+   "eligible_parameters_changed": {
+    "si": 50,
+    "observe": 14,
+    "decide": 10
+   },
+   "pass": true
+  },
+  "orient_observe": {
+   "expected_owners": [
+    "si",
+    "observe",
+    "orient"
+   ],
+   "owners_with_gradient": [
+    "observe",
+    "orient",
+    "si"
+   ],
+   "ineligible_parameters": 32,
+   "ineligible_with_gradient": [],
+   "ineligible_state_changed": [],
+   "eligible_parameters_changed": {
+    "si": 50,
+    "observe": 14,
+    "orient": 4
+   },
+   "pass": true
+  },
+  "mixed_batch": {
+   "expected_owners": [
+    "si",
+    "observe",
+    "orient",
+    "decide",
+    "act"
+   ],
+   "owners_with_gradient": [
+    "act",
+    "decide",
+    "observe",
+    "orient",
+    "si"
+   ],
+   "ineligible_parameters": 0,
+   "ineligible_with_gradient": [],
+   "ineligible_state_changed": [],
+   "eligible_parameters_changed": {
+    "si": 52,
+    "observe": 14,
+    "orient": 4,
+    "decide": 10,
+    "act": 18
+   },
+   "pass": true
+  },
+  "accumulation": {
+   "expected_owners": [
+    "si",
+    "observe",
+    "act"
+   ],
+   "owners_with_gradient": [
+    "act",
+    "observe",
+    "si"
+   ],
+   "ineligible_parameters": 21,
+   "ineligible_with_gradient": [],
+   "ineligible_state_changed": [],
+   "eligible_parameters_changed": {
+    "si": 50,
+    "observe": 14,
+    "act": 9
+   },
+   "pass": true
+  },
+  "delayed_publication": {
+   "expected_owners": [
+    "si",
+    "observe"
+   ],
+   "owners_with_gradient": [
+    "observe",
+    "si"
+   ],
+   "ineligible_parameters": 41,
+   "ineligible_with_gradient": [],
+   "ineligible_state_changed": [],
+   "eligible_parameters_changed": {
+    "si": 44,
+    "observe": 7
+   },
+   "pass": true,
+   "record_encoder_credited": true,
+   "query_head_credited": false
+  }
+ },
+ "checkpoint_resume": {
+  "steps": 3,
+  "differing_parameters": [],
+  "pass": true
+ },
+ "frozen_parameters_changed": [],
+ "pass": true
+}

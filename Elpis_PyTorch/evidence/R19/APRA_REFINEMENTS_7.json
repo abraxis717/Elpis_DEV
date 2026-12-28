@@ -1,0 +1,159 @@
+{
+ "arm": "base",
+ "seed": 7,
+ "split": "test",
+ "rows": 64,
+ "hops": {
+  "1": {
+   "autonomous": {
+    "correct": 1.0,
+    "refinements_per_question": 1.0,
+    "max_refinements": 1,
+    "observations_per_question": 1.0,
+    "revisions_per_question": 0.0,
+    "events_per_question": 3.0,
+    "native_calls": {
+     "decode": 2048,
+     "harp": 64,
+     "apra": 64
+    },
+    "committed_bytes": 2048
+   },
+   "supplied_ops": {
+    "correct": 1.0,
+    "refinements_per_question": 1.0,
+    "max_refinements": 1,
+    "observations_per_question": 1.0,
+    "revisions_per_question": 0.0,
+    "events_per_question": 3.0,
+    "native_calls": {
+     "decode": 2048,
+     "harp": 64,
+     "apra": 64
+    },
+    "committed_bytes": 2048
+   }
+  },
+  "2": {
+   "autonomous": {
+    "correct": 1.0,
+    "refinements_per_question": 2.0,
+    "max_refinements": 2,
+    "observations_per_question": 2.0,
+    "revisions_per_question": 0.0,
+    "events_per_question": 5.0,
+    "native_calls": {
+     "decode": 2048,
+     "harp": 128,
+     "apra": 128
+    },
+    "committed_bytes": 2048
+   },
+   "supplied_ops": {
+    "correct": 1.0,
+    "refinements_per_question": 2.0,
+    "max_refinements": 2,
+    "observations_per_question": 2.0,
+    "revisions_per_question": 0.0,
+    "events_per_question": 5.0,
+    "native_calls": {
+     "decode": 2048,
+     "harp": 128,
+     "apra": 128
+    },
+    "committed_bytes": 2048
+   }
+  },
+  "4": {
+   "autonomous": {
+    "correct": 1.0,
+    "refinements_per_question": 4.0,
+    "max_refinements": 4,
+    "observations_per_question": 4.0,
+    "revisions_per_question": 0.0,
+    "events_per_question": 9.0,
+    "native_calls": {
+     "decode": 2048,
+     "harp": 256,
+     "apra": 256
+    },
+    "committed_bytes": 2048
+   },
+   "supplied_ops": {
+    "correct": 1.0,
+    "refinements_per_question": 4.0,
+    "max_refinements": 4,
+    "observations_per_question": 4.0,
+    "revisions_per_question": 0.0,
+    "events_per_question": 9.0,
+    "native_calls": {
+     "decode": 2048,
+     "harp": 256,
+     "apra": 256
+    },
+    "committed_bytes": 2048
+   }
+  },
+  "8": {
+   "autonomous": {
+    "correct": 0.2656,
+    "refinements_per_question": 14.625,
+    "max_refinements": 16,
+    "observations_per_question": 14.719,
+    "revisions_per_question": 0.0,
+    "events_per_question": 30.344,
+    "native_calls": {
+     "decode": 2047,
+     "harp": 942,
+     "apra": 936
+    },
+    "committed_bytes": 2047
+   },
+   "supplied_ops": {
+    "correct": 1.0,
+    "refinements_per_question": 8.0,
+    "max_refinements": 8,
+    "observations_per_question": 8.0,
+    "revisions_per_question": 0.0,
+    "events_per_question": 17.0,
+    "native_calls": {
+     "decode": 2048,
+     "harp": 512,
+     "apra": 512
+    },
+    "committed_bytes": 2048
+   }
+  },
+  "16": {
+   "autonomous": {
+    "correct": 0.2969,
+    "refinements_per_question": 6.875,
+    "max_refinements": 10,
+    "observations_per_question": 6.953,
+    "revisions_per_question": 0.0,
+    "events_per_question": 14.828,
+    "native_calls": {
+     "decode": 2030,
+     "harp": 445,
+     "apra": 440
+    },
+    "committed_bytes": 2030
+   },
+   "supplied_ops": {
+    "correct": 0.5938,
+    "refinements_per_question": 11.844,
+    "max_refinements": 16,
+    "observations_per_question": 16.0,
+    "revisions_per_question": 0.0,
+    "events_per_question": 28.844,
+    "native_calls": {
+     "decode": 2022,
+     "harp": 1024,
+     "apra": 758
+    },
+    "committed_bytes": 2022
+   }
+  }
+ },
+ "note": "every retrieval is a resident HARP query (no paging or result cache in R19)"
+}
