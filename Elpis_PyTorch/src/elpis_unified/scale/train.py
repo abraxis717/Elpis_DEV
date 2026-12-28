@@ -46,7 +46,7 @@ def parser() -> argparse.ArgumentParser:
     machine = p.add_argument_group('hardware')
     machine.add_argument('--hardware', default='auto', choices=['auto', 'cpu', 'cuda', *hw.PROFILES])
     machine.add_argument('--device')
-    machine.add_argument('--precision', default='auto', choices=['auto', 'fp32', 'bf16', 'fp16'])
+    machine.add_argument('--precision', default='auto', choices=['auto', 'fp32', 'bf16'])
     machine.add_argument('--optimizer', default='adamw', choices=OPTIMIZERS)
     machine.add_argument('--optimizer-offload', action='store_true', help='AdamW moments in host memory')
     machine.add_argument('--activation-checkpointing', action='store_true')

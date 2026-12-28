@@ -437,6 +437,23 @@ def curriculum_continuity(suite, torch, work):
                 differing=differ[:4])
 
 
+def half_precision(suite, torch, corpus):
+    """bf16, the default on the target card: corpus and structured updates give finite losses and move the weights."""
+    model = build(torch, preset='elpis-dev')
+    tr = trainer(torch, model, corpus, precision='bf16')
+    before = [p.detach().clone() for p in tr.modules.parameters()]
+    corpus_total = tr.train_step()['total']
+    from elpis_unified.scale import runtime
+    structured = runtime.ScaleTrainer(model.tower, 7, rows=2, precision='bf16')
+    structured_total = structured.train_step(structured.batch('tchain', 2), 1.0)['total']
+    moved = sum(int(not torch.equal(a, b)) for a, b in zip(before, tr.modules.parameters()))
+    finite = all(bool(torch.isfinite(p).all()) for p in tr.modules.parameters())
+    suite.check(finite and moved > 0 and corpus_total < 1e3 and structured_total < 1e3,
+                'bf16 corpus and structured updates are finite and change the weights', moved=moved)
+    suite.expect_raise(lambda: trainer(torch, model, corpus, precision='fp16'), ValueError,
+                       'fp16 is refused rather than trained with overflowing gradients', match='precision')
+
+
 def command_line(suite, torch, work):
     env = dict(os.environ, PYTHONPATH=os.pathsep.join(str(ROOT / p) for p in ('src', 'Tower/src', 'OODA/src',
                                                                              'OODA/Hermes/src')),
@@ -526,6 +543,7 @@ def main() -> int:
             lookahead(s, torch)
             legacy_unreachable(s, torch, corpus)
             curriculum_continuity(s, torch, work)
+            half_precision(s, torch, corpus)
             command_line(s, torch, work)
         suite.run_groups([('mechanics', mechanics), ('learning', lambda s: learning(s, torch, work))])
     return suite.finish()

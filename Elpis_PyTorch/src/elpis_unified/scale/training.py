@@ -103,6 +103,9 @@ def reset_orientation(tower, state, rows: torch.Tensor) -> None:
         state.history[rows] = fresh.history[rows]
 
 
+PRECISIONS = ('fp32', 'bf16')          # no fp16: its gradients overflow even at a loss scale of 1
+
+
 @dataclasses.dataclass
 class CorpusOptions:
     lr: float = 3e-4
@@ -134,7 +137,8 @@ class CorpusTrainer:
             self.carried = Carried(stream.batch)
         self.cache = None
         self.gen = torch.Generator(self.device).manual_seed(model.seed)
-        self.scaler = torch.amp.GradScaler(self.device.type) if options.precision == 'fp16' else None
+        if options.precision not in PRECISIONS:
+            raise ValueError(f'precision must be one of {PRECISIONS}, not {options.precision!r}')
         self.step, self.micro, self.baseline = 0, 0, None
         self.balance = self.tower.relational.r21.cfg.balance
         self.last_update: dict = {}
@@ -231,8 +235,7 @@ class CorpusTrainer:
         chunk = self.stream.next()
         means = self.forward(chunk, teach=teach, sample=not teach)
         total = sum(v for k, v in means.items() if not k.startswith('_'))
-        scaled = total / self.options.accumulation
-        (scaled if self.scaler is None else self.scaler.scale(scaled)).backward()
+        (total / self.options.accumulation).backward()
         self.micro += 1
         stepped = False
         if self.micro >= self.options.accumulation:
@@ -250,8 +253,6 @@ class CorpusTrainer:
         return stats
 
     def update(self) -> None:
-        if self.scaler is not None:
-            self.scaler.unscale_(self.opt)
         by_owner = {o: [] for o in OWNERS}
         for name, p in self.modules.named_parameters():
             if p.grad is not None:
@@ -262,11 +263,7 @@ class CorpusTrainer:
         touched = [(n, p.numel()) for n, p in self.modules.named_parameters() if p.grad is not None]
         self.last_update = {'updated_parameters': sum(k for _, k in touched),
                             'expert_tensors_updated': sum('.experts.' in n for n, _ in touched)}
-        if self.scaler is None:
-            self.opt.step()
-        else:
-            self.scaler.step(self.opt)
-            self.scaler.update()
+        self.opt.step()
         self.opt.zero_grad(set_to_none=True)
 
     @torch.no_grad()

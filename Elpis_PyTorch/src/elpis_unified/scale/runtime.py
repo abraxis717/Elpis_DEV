@@ -58,8 +58,6 @@ def on(device):
 def autocast(precision: str, device: str = 'cpu'):
     if precision == 'bf16':
         return torch.autocast(device, dtype=torch.bfloat16)
-    if precision == 'fp16':
-        return torch.autocast(device, dtype=torch.float16)
     return contextlib.nullcontext()
 
 

@@ -73,4 +73,5 @@ fading architectural prior and from REINFORCE on the byte loss. See `TRAINING_GU
 * A packed multi-session serving path for the scaled substrate (the R20 packed session bypasses the substrate);
   generation uses the reference executor, with optional packed expert routing.
 * Expert residency (keeping dormant experts off the accelerator), compressed weights, distillation.
-* CUDA execution: device placement, bf16/fp16 and fused AdamW are wired but have never run on an accelerator.
+* CUDA execution: device placement, bf16 and fused AdamW are wired but have never run on an accelerator.
+* fp16: not offered. Its gradients overflow even at a loss scale of 1 (seen on CPU); bf16 and fp32 train.
