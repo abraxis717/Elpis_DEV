@@ -22,7 +22,8 @@ overrides=None, limits=None)`
 
 Independent budgets: total (default) or trainable-only parameters; active parameters per event (default: 20M / 35M /
 60M / 150M at 200M / 500M / 1B / 4B, interpolated); the always-active share (40% of the active budget); experts per
-event (`1`, or per faculty, e.g. `{'observe': 2}`); the context length and depth.
+event (default 2, chosen over 1 by the development comparison in `evidence/R21/ROUTING.json`; or per faculty, e.g.
+`{'observe': 1}`); the context length and depth.
 
 Deterministic algorithm:
 
@@ -51,10 +52,10 @@ A custom allocation is a mapping (or a file for the command line):
 
 | preset | total (error) | width | experts si/obs/ori/dec/act | hidden | context (bytes, layers, experts) |
 |---|---|---|---|---|---|
-| 200m | 200,044,876 (+0.022%) | 512 | 21/40/24/48/16 | ~1,190 | 64, 1, 10 |
-| 500m | 499,906,204 (-0.019%) | 640 | 22/42/25/50/16 | ~1,850 | 128, 2, 5 |
-| 1b | 999,764,796 (-0.024%) | 896 | 22/41/24/49/16 | ~2,750 | 128, 2, 5 |
-| 4b | 4,000,011,404 (+0.0003%) | 1536 | 45/84/50/101/33 | ~3,960 | 256, 2, 11 |
+| 200m | 200,086,988 (+0.044%) | 512 | 23/43/25/51/17 | ~1,120 | 64, 1, 11 |
+| 500m | 499,927,708 (-0.015%) | 640 | 21/40/24/48/16 | ~1,920 | 128, 2, 5 |
+| 1b | 999,750,332 (-0.025%) | 896 | 23/44/26/52/17 | ~2,570 | 128, 2, 5 |
+| 4b | 4,000,096,588 (+0.0024%) | 1536 | 43/81/48/97/32 | ~3,890 | 256, 2, 10 |
 
 Exact geometry, ownership counts and active-parameter scenarios: `evidence/R21/PRESETS.json`
 (`tools/r21_presets.py`). Counts are checked three ways: analytical = meta build = real build (small sizes in q21).

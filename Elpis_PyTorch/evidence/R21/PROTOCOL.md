@@ -50,3 +50,10 @@ third letter improves and no screen entry falls by more than 0.05 on either scre
 
 If adopted, it is confirmed on set B paired against the frozen R20 baseline of the same seeds (no set-B result exists
 yet and none has informed the choice); set C stays untouched for the next recipe change.
+
+## Amendment 2 (routing default, after the comparison)
+
+The routing rule was applied to the 2M sparse model (`tools/r21_routing.py`, development screen, seeds 40001 and 123):
+top-2 0.8858, top-1 0.8559, difference 0.030 > 0.01, so the planner default is two experts per bank and event
+(`evidence/R21/ROUTING.json`). The presets had been planned with top-1 before this comparison ran, against the order
+declared above; they were replanned with top-2 and their evidence regenerated.

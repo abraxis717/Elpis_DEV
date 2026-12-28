@@ -36,8 +36,8 @@ and capacity is added behind routers.
 ## Sparsity
 
 1. **Faculty**: a faculty the event does not select executes none of its bank or heads.
-2. **Expert**: each bank routes every row to its top-k experts (top-1 by default; top-2 per faculty on request). Only
-   those run. Unrouted experts receive no gradient, so AdamW leaves their values, moments and step counts unchanged.
+2. **Expert**: each bank routes every row to its top-k experts (top-2 by default, chosen over top-1 by the
+   development comparison in `evidence/R21/ROUTING.json`; top-1 per faculty on request). Only those run. Unrouted experts receive no gradient, so AdamW leaves their values, moments and step counts unchanged.
 3. **Temporal**: publications are built once per event from stored results; the context is computed once per byte and
    cached (bounded window); frozen orientation advances once per byte.
 4. **Training**: only routed experts and selected faculties get gradients; activation checkpointing recomputes each
@@ -53,10 +53,10 @@ unique parameters and applications over an event sequence, FLOPs and memory traf
 
 | preset | total | active per event | always active | unique per byte (observe, act) |
 |---|---|---|---|---|
-| elpis-200m | 200,044,876 | 10.8-11.8 M | 7.2 M | 18.9 M |
-| elpis-500m | 499,906,204 | 18.3-19.8 M | 11.1 M | 39.5 M |
-| elpis-1b | 999,764,796 | 34.7-37.3 M | 21.0 M | 76.8 M |
-| elpis-4b | 4,000,011,404 | 84.6-88.9 M | 58.3 M | 184.6 M |
+| elpis-200m | 200,086,988 | 12.8-13.8 M | 7.2 M | 22.8 M |
+| elpis-500m | 499,927,708 | 24.4-25.9 M | 11.1 M | 52.1 M |
+| elpis-1b | 999,750,332 | 44.9-47.5 M | 21.0 M | 96.1 M |
+| elpis-4b | 4,000,096,588 | 109.4-114.2 M | 58.5 M | 234.2 M |
 
 Going from 200M to 4B mainly adds specialists (and a wider SI interface), not per-byte cost in proportion.
 

@@ -7,7 +7,7 @@
 ## Scalable substrate and harness
 
 * One factory and planner for any total (or trainable) parameter target; the four presets resolve to within 0.025% of
-  200M / 500M / 1B / 4B with 10.8-88.9 M parameters active per event (`evidence/R21/PRESETS.json`). Counts agree
+  200M / 500M / 1B / 4B with 12.8-114 M parameters active per event (`evidence/R21/PRESETS.json`). Counts agree
   analytically, on the meta device and (small sizes) as built.
 * Component-local sparse experts around the unchanged R20 interface; a new model computes exactly what its interface
   computes; unrouted experts stay bit-identical under a warmed optimizer.
@@ -15,6 +15,10 @@
   line; qualified by `q21_scale`. No large model has been trained; CUDA has not been run.
 * 4B does not fit on one 24 GiB card with this implementation (34-67 GiB estimated); it needs expert residency or
   larger hardware.
+* Routing default (declared before measuring: top-1 unless top-2 is better by more than 0.01): on the 2M sparse model
+  around the R20 candidate, top-2 scores 0.886 against 0.856 for top-1 over development seeds 40001 and 123
+  (`evidence/R21/ROUTING.json`), so presets execute two experts per bank and event. Both arms stay at or below the dense
+  R20 candidate on seed 40001 (0.938), so the sparse substrate has not yet shown a gain on the structured tasks.
 
 ## Blind confirmation of the frozen R20 recipe (seeds 1009 / 2027 / 3001)
 

@@ -40,7 +40,7 @@ def parser() -> argparse.ArgumentParser:
     model.add_argument('--allocation-policy', default='balanced_native', choices=sorted(POLICIES))
     model.add_argument('--allocation-config', type=Path, help='file with an "allocation" mapping (JSON or key: value)')
     model.add_argument('--active-params', help='active parameters per event, e.g. 150M')
-    model.add_argument('--experts-per-event', help='top-k experts, e.g. 1 or observe=2,decide=1')
+    model.add_argument('--experts-per-event', help='top-k experts (default 2), e.g. 1 or observe=2,decide=1')
     model.add_argument('--context-length', type=int, help='bytes of SI context')
     model.add_argument('--context-layers', type=int)
     machine = p.add_argument_group('hardware')
@@ -76,7 +76,7 @@ def parser() -> argparse.ArgumentParser:
 
 def experts_option(text):
     if text is None:
-        return 1
+        return None                                  # the planner's default
     if '=' not in text:
         return int(text)
     return {k.strip(): int(v) for k, v in (item.split('=') for item in text.split(','))}

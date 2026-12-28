@@ -12,9 +12,9 @@ with a short run (`--max-steps 20 --steps-scale 0.001`), watch `nvidia-smi`, the
 
 | preset | GPU, adamw | GPU, adafactor / offload | CPU only (host) |
 |---|---|---|---|
-| 200m | 10.7 GiB, 8 streams | 9.1 GiB | 12.3 GiB |
-| 500m | 17.4 GiB, 8 streams | 13.3 GiB | 18.4 GiB |
-| 1b | 20.2 GiB, 2 streams (accumulate 4) | 20.6 GiB, 8 streams | 28.8 GiB |
+| 200m | 10.8 GiB, 8 streams | 9.2 GiB | 12.4 GiB |
+| 500m | 17.5 GiB, 8 streams | 13.4 GiB | 18.5 GiB |
+| 1b | 20.3 GiB, 2 streams (accumulate 4) | 20.8 GiB, 8 streams | 28.9 GiB |
 | 4b | 67 GiB: does not fit | 34.5 GiB: does not fit | adafactor 51 GiB fits; adamw does not |
 
 4B needs more hardware than this machine (about 40 GiB of accelerator memory with a compressed optimizer, more with
@@ -40,4 +40,4 @@ Stage 0 (the frozen reference, about 20 minutes on one CPU core) runs automatica
 ## Secondary card
 
 `--device cuda:1 --precision fp32` is estimated to hold 200M with 4 streams (7.5 GiB with AdamW, 5.9 GiB with
-adafactor), which the harness chooses by itself. It is not used together with the primary.
+adafactor), which the harness chooses by itself (the AdamW margin is small). It is not used together with the primary.

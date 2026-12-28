@@ -33,6 +33,9 @@ MIN_SPECIALISTS = 16           # experts per bank at preset sizes: specializatio
 EXPERT_WIDTHS = (64, 4096)
 MAX_EXPERTS = 1024             # per bank and layer (router size)
 TOLERANCE = 0.005
+# experts executed per bank and event: top-2 beat top-1 by 0.030 mean development joint on the small sparse model
+# (margin 0.01 declared first; evidence/R21/ROUTING.json)
+DEFAULT_EXPERTS = 2
 
 
 class PlanError(ValueError):
@@ -161,7 +164,7 @@ def _shares(policy: dict, capacity: int, limits: dict, notes: list) -> dict:
 
 
 def plan_architecture(target_parameters, allocation_policy='balanced_native', hardware_profile: dict | None = None,
-                      active_parameter_budget=None, *, trainable_only: bool = False, experts_per_event=1,
+                      active_parameter_budget=None, *, trainable_only: bool = False, experts_per_event=None,
                       context_length: int | None = None, context_layers: int | None = None, compute: str = 'act',
                       dense: bool = False, overrides: dict | None = None, limits: dict | None = None,
                       name: str | None = None) -> Plan:
@@ -176,8 +179,10 @@ def plan_architecture(target_parameters, allocation_policy='balanced_native', ha
         policy = dict(allocation_policy, name='custom')
         if sum(policy.get(o, 0) for o in OWNERS) <= 0:
             raise PlanError('a custom allocation needs positive weights for si and the faculties')
+    if experts_per_event is None:
+        experts_per_event = DEFAULT_EXPERTS
     k = {o: experts_per_event for o in OWNERS} if isinstance(experts_per_event, int) else \
-        {o: experts_per_event.get(o, 1) for o in OWNERS}
+        {o: experts_per_event.get(o, DEFAULT_EXPERTS) for o in OWNERS}
     if min(k.values()) < 1:
         raise PlanError('experts per event must be at least 1')
     frozen = acc.FROZEN_PARAMETERS

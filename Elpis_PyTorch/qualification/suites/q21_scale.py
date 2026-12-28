@@ -62,9 +62,11 @@ def planning(suite, torch):
         active = max(a['per_event'] for a in plan.active.values())
         budget = dict((int(t), int(a)) for t, a in P.ACTIVE_TARGETS)[size]
         suite.metric(f'plan_{name}', plan.summary())
-        suite.check(meta.trainable() == plan.counts['trainable'] and abs(plan.error) <= 0.005 and active <= budget,
-                    f'{name}: meta count equals the plan, total within 0.5%, active per event within {budget:,}',
-                    active=active, error=plan.error)
+        routed = {getattr(plan.config, o).active for o in ('si', 'observe', 'orient', 'decide', 'act')}
+        suite.check(meta.trainable() == plan.counts['trainable'] and abs(plan.error) <= 0.005 and active <= budget
+                    and routed == {P.DEFAULT_EXPERTS},
+                    f'{name}: meta count equals the plan, total within 0.5%, active per event within {budget:,}, '
+                    'two experts per event', active=active, error=plan.error)
     arbitrary = P.plan_architecture(P.parse_count('750M'), experts_per_event={'observe': 2, 'decide': 1})
     suite.check(abs(arbitrary.error) <= 0.01 and arbitrary.config.observe.active == 2,
                 'an arbitrary target with per-faculty expert counts plans within 1%', error=arbitrary.error)
