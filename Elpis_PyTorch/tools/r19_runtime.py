@@ -102,7 +102,7 @@ def single(tower, ep, rows: int, steps: int) -> dict:
         events.append(time.perf_counter() - start)
         return out
     controller.forward = timed
-    orient_times, direct_times, by_kind = [], [], {}
+    orient_times, direct_times, by_kind, control = [], [], {}, {}
     try:
         for r in range(rows):
             one = experiments_first(ep, r)
@@ -128,8 +128,10 @@ def single(tower, ep, rows: int, steps: int) -> dict:
                 ops = [OPS[o] for o in env.ops_log[0].tolist() if o >= 0]
                 kind = 'direct' if ops == ['act'] else ('adaptive_%d_events' % len(ops) if 'observe' in ops
                                                         else 'memory')
-                by_kind.setdefault('direct' if kind == 'direct' else 'adaptive' if 'observe' in ops else 'memory',
-                                   []).append(elapsed)
+                label = 'direct' if kind == 'direct' else 'adaptive' if 'observe' in ops else 'memory'
+                by_kind.setdefault(label, []).append(elapsed)
+                control.setdefault(label, []).append(elapsed - orient_times[-1] - direct_times[-1])
+            direct.close()
     finally:
         controller.forward = original
         for name, f in saved.items():
@@ -137,6 +139,7 @@ def single(tower, ep, rows: int, steps: int) -> dict:
     out = {'orientation_step': percentiles(orient_times), 'r13_direct_step': percentiles(direct_times),
            'si_event': percentiles(events),
            'complete_byte': {k: percentiles(v) for k, v in by_kind.items()},
+           'r19_control_byte': {k: percentiles(v) for k, v in control.items()},
            'operations': {k.strip('_'): percentiles(v) for k, v in totals.items() if v}}
     return out
 
@@ -156,9 +159,9 @@ def experiments_first(ep, row: int):
 
 
 def depth16(tower, seed: int, repeats: int) -> dict:
-    """A depth-16 counted question: the last byte's transaction (16 observations and refinements when autonomous)."""
+    """A 16-hop chain question: its committing byte's transaction (16 observations when autonomous)."""
     from elpis_unified.native import tasks
-    ep = tasks.make('counted', tasks.episode_seed(seed, 'dev', 11), repeats, counts=(16,), questions=1)
+    ep = tasks.make('tchain', tasks.episode_seed(seed, 'dev', 11), repeats, depths=(16,), questions=1)
     times, events = [], []
     for r in range(repeats):
         one = experiments_first(ep, r)
