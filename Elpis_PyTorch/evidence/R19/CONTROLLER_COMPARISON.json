@@ -1,0 +1,31 @@
+{
+ "seed": 40001,
+ "attention_minus_gru_joint": {
+  "entries": 118,
+  "mean_difference": 0.0186,
+  "significantly_better": 14,
+  "significantly_worse": 12,
+  "largest_losses": {
+   "works": -0.7031,
+   "works_irrelevant": -0.7031,
+   "works_relevant": -0.7031,
+   "works_missing": -0.6992,
+   "multi_unseen": -0.5703,
+   "equal_unseen": -0.4961,
+   "accum_d4": -0.4297,
+   "accum_d3": -0.3086
+  },
+  "largest_gains": {
+   "register_chase": 1.0,
+   "owned": 1.0,
+   "walk_c4": 0.9766,
+   "owner": 0.8945,
+   "r13_register_chain": 0.651,
+   "r14_register_chain": 0.6302,
+   "walk_cycle24": 0.3906,
+   "lives_relevant": 0.3594
+  }
+ },
+ "attention_mean_joint": 0.7466,
+ "gru_mean_joint": 0.728
+}
