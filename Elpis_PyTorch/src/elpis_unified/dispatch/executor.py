@@ -53,6 +53,8 @@ def run(controller, env, *, teacher=None, force_ops: float = 0.0, force_args: fl
             latched = latched.index_fill(0, rows[first], True)
         legal = env.legal(rows)
         choice = logits.masked_fill(~legal, float('-inf')).argmax(-1)
+        if teacher is not None and hasattr(teacher, 'peek'):     # diagnostics may condition on the learned choice
+            teacher.peek(rows, choice)
         forced = torch.zeros(len(rows), dtype=torch.bool)
         args_forced = forced
         gold = None

@@ -51,7 +51,7 @@ class Env:
                  include: torch.Tensor | None = None, memory=None, commit: torch.Tensor | None = None,
                  ablate: frozenset = frozenset(), h: torch.Tensor | None = None, tables: harp.Tables | None = None,
                  window: torch.Tensor | None = None, direct: torch.Tensor | None = None):
-        banks = tower.relational.r19
+        banks = self._banks(tower)
         cfg = self.cfg = banks.cfg
         self.tower, self.banks, self.ablate = tower, banks, frozenset(ablate)
         self.evidence_cap = tower.relational.config.evidence_cap
@@ -109,6 +109,9 @@ class Env:
         self.source = torch.full((N,), -1)
         self.calls = collections.Counter()
 
+    def _banks(self, tower):
+        return tower.relational.r19
+
     # ------------------------------------------------------------------ the executor's protocol
     def ready(self) -> torch.Tensor:
         self.done |= self.events >= self.max_events              # exhaustion: outcome stays EXHAUSTED
@@ -139,6 +142,23 @@ class Env:
         self.events[rows] += 1
         self.arg_right[rows] = True
         getattr(self, '_' + op)(rows, u, targets, forced, losses)
+
+    # ------------------------------------------------------------------ hooks (no-ops here; diagnostics subclass)
+    def _supply(self, name, rows, learned, supplied, where, **info):
+        """The labelled argument ``supplied`` where ``where``, else the learned one."""
+        return torch.where(where, supplied, learned)
+
+    def _native_key(self, rows, key, targets):
+        return key
+
+    def _native_result(self, rows, key, record, found, targets):
+        return record, found
+
+    def _recall_result(self, rows, byte, present):
+        return byte, present
+
+    def _publication(self, rows, value, targets):
+        return value
 
     # ------------------------------------------------------------------ publications
     def tokens(self, rows: torch.Tensor) -> tuple:
@@ -291,10 +311,12 @@ class Env:
                 flat = segments[chosen].reshape(-1, segments.shape[-1])
                 losses.add('operand', set_ce(flat, valid[chosen].reshape(-1, segments.shape[-1])),
                            torch.arange(2).repeat(int(chosen.sum())), rows=rows[chosen].repeat_interleave(2))
-            picked = torch.where((forced & chosen)[:, None], valid.float().argmax(-1), picked)
+            picked = self._supply('observe', rows, picked, valid.float().argmax(-1), (forced & chosen)[:, None],
+                                  match=match, available=available, content=content)
         key = segment_content(content, picked)
         if 'identity_perm' in self.ablate and m > 1:
             key = key.roll(1, 0)
+        key = self._native_key(rows, key, targets)
         if targets is not None:
             self.arg_right[rows] = torch.where(match, (key == label['key']).all(-1), True)
         query_keys = harp.query_keys(self.tower, self.namespace, key)
@@ -304,6 +326,7 @@ class Env:
             record, found = record * 0, found & False
         if 'harp_perm' in self.ablate and m > 1:
             record, found, margin, top = (v.roll(1, 0) for v in (record, found, margin, top))
+        record, found = self._native_result(rows, key, record, found, targets)
         matched = found & (record[:, 8:24] == key).all(-1)
         self.previous[rows], self.prev_stats[rows] = self.record[rows], self.stats[rows]
         self.prev_has[rows] = self.has[rows]
@@ -341,8 +364,8 @@ class Env:
                 losses.add('orient_value', F.cross_entropy(value_logits[match], label['value_src'][match],
                                                            reduction='none'), rows=rows[match])
             force = forced & match
-            key = torch.where(force, label['key_src'], key)
-            value = torch.where(force, label['value_src'], value)
+            key = self._supply('write_key', rows, key, label['key_src'], force, match=match)
+            value = self._supply('write_value', rows, value, label['value_src'], force, match=match)
             self.arg_right[rows] = torch.where(match, (key == label['key_src']) & (value == label['value_src']), True)
         ids, const = self._sources(rows, key)
         w = self.window[rows]
@@ -361,7 +384,7 @@ class Env:
             if losses is not None and match.any():
                 losses.add('orient_key', F.cross_entropy(logits[match], label['key_src'][match], reduction='none'),
                            rows=rows[match])
-            key = torch.where(forced & match, label['key_src'], key)
+            key = self._supply('erase_key', rows, key, label['key_src'], forced & match, match=match)
             self.arg_right[rows] = torch.where(match, key == label['key_src'], True)
         self.written[rows] = True
         self.erase[rows] = True
@@ -375,14 +398,15 @@ class Env:
             if losses is not None and match.any():
                 losses.add('orient_read', F.cross_entropy(logits[match], label['read_src'][match], reduction='none'),
                            rows=rows[match])
-            source = torch.where(forced & match, label['read_src'], source)
+            source = self._supply('recall', rows, source, label['read_src'], forced & match, match=match)
             self.arg_right[rows] = torch.where(match, source == label['read_src'], True)
         self.read_src[rows] = source
         self.blocked[rows] = True
         self.recalls[rows] += 1
 
     def _bind(self, rows, u, targets, forced, losses):
-        self.slots[rows, self.nslot[rows]] = 0 if 'slots' in self.ablate else self.record[rows, 24:32]
+        value = self._publication(rows, self.record[rows, 24:32], targets)
+        self.slots[rows, self.nslot[rows]] = 0 if 'slots' in self.ablate else value
         self.nslot[rows] += 1
 
     def _apra(self, rows, u, recursive: bool):
@@ -474,8 +498,8 @@ class Env:
                         keep[match], label['retain'][match].float(), reduction='none'),
                         label['retain'][match].long(), rows=rows[match])
             if 'free_output' not in self.ablate:
-                picked = torch.where(forced & scored, valid.float().argmax(-1), picked)
-            retain = torch.where(forced & match, label['retain'], retain)
+                picked = self._supply('output', rows, picked, valid.float().argmax(-1), forced & scored, match=scored)
+            retain = self._supply('retain', rows, retain, label['retain'], forced & match, match=match)
             self.arg_right[rows] = torch.where(scored, valid.gather(1, picked[:, None])[:, 0], True)
         gathered = content.roll(1, 0) if 'identity_perm' in self.ablate and m > 1 else content
         latents = torch.cat((rms(emb[gathered[:, :, 0]]), rms(computed)[:, None]), 1)
@@ -519,7 +543,9 @@ class Env:
         for i in rows[source == COMMIT_SOURCE].tolist():
             row, t = divmod(i, self.T)
             if bool(self.done[row * self.T:i].all()):
-                self.commit[i] = self._register(row, t)
+                at = torch.tensor([i])
+                self.commit[i] = self._recall_result(at, torch.tensor([self._register(row, t)]),
+                                                     torch.ones(1, dtype=torch.bool))[0]
                 self.commit_read[i] = True
                 self.blocked[i] = False
                 served = True
@@ -565,6 +591,7 @@ class Env:
             byte, present = byte * 0, present & False
         if 'ersa_perm' in self.ablate and len(rows) > 1:
             byte, present = byte.roll(1, 0), present.roll(1, 0)
+        byte, present = self._recall_result(rows, byte, present)
         self.recall[rows], self.present[rows] = byte, present
         self.blocked[rows] = False
         self.calls['ersa_read'] += len(rows)
