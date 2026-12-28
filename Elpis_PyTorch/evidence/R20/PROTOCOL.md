@@ -109,3 +109,23 @@ All confirmation arms (`act_compute` on three seeds, `conditioned_reads` on seed
 retrained from the same warm starts with the same schedule, and every evaluation is repeated. Screening is not
 repeated (the defects were common to all arms). The defects were found on test-split results, so the second
 confirmation is not blind to them; no gate, threshold, split or entry changes.
+
+## Amendment 3 (after the second confirmation, before any consolidation training)
+
+The second confirmation (Amendment 2 recipe) removed the two generator faults but left predecessor capabilities lost
+on single seeds: pointer chase on seed 7 (`chase_d*`, `long17`, `unresolved_missing` 0.30-0.38), register retention on
+seed 123 (`r13/r14_register`, `r14_retain*` 0.30-0.48), and `multi_d*` slightly on seed 40001. No first-byte or request
+label conflict involves a new family any more. Cause hypothesis: predecessor families are trained only in the two mixed
+stages, among about 50 families, and get very few updates there (in seed 7's log `chase` about 70 and `retain` about 24
+of 6000 steps), so the warm start erodes.
+
+Change: a consolidation stage `s8_rehearsal`, appended to every confirmed checkpoint (three `act_compute` seeds,
+`conditioned_reads`, the fresh arm): 1200 steps over all families, each predecessor family listed three times against
+once for a new one, loss-weighted family draw, teacher 0.5 -> 0, learning rate decaying to 0.1.
+
+Adoption rule, on the development split only, for every `act_compute` seed: (a) fewer protected cells fail on the
+118 entries (protected: R19 >= 0.98 on the dev split, drop > 0.01); (b) mean joint over those entries does not fall;
+(c) mean joint over the R20 assay families falls by at most 0.01. If adopted, the consolidated checkpoints are the
+candidate and every test evaluation is run on them once; the Amendment 2 test results stay in evidence. If not, the
+Amendment 2 checkpoints remain and the failures are reported. Either way this follow-up was prompted by test-split
+failures and is not blind.

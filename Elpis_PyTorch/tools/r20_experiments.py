@@ -75,7 +75,8 @@ def cmd_train(a) -> int:
     if a.init:                                             # continue from a trained R20 checkpoint
         state = torch.load(a.init, map_location='cpu', weights_only=False)
         trainer.banks.load_state_dict(state['banks'])
-    stages = train20.counted_plan() if a.plan == 'counted' else train20.plan(a.scale)
+    stages = {'counted': train20.counted_plan, 'rehearsal': train20.rehearsal_plan}[a.plan]() \
+        if a.plan != 'main' else train20.plan(a.scale)
     started = time.time()
     for stage in stages:
         done = a.cache / f'{tag}-{a.seed}-{stage.name}.pt'
@@ -220,7 +221,7 @@ def main() -> int:
             p.add_argument('--rows', type=int, default=8)
             p.add_argument('--fresh', action='store_true')
             p.add_argument('--init', default='')
-            p.add_argument('--plan', default='main', choices=('main', 'counted'))
+            p.add_argument('--plan', default='main', choices=('main', 'counted', 'rehearsal'))
         if name == 'overfit':
             p.add_argument('--families', required=True)
             p.add_argument('--steps', type=int, default=300)

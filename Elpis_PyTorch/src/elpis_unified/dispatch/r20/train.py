@@ -47,6 +47,13 @@ def plan(scale: float = 1.0) -> tuple:
             Stage('s7_joint', s(1300), ALL, teacher=(0.0, 0.0), depth=4, lr_end=0.1, adaptive=1.0))
 
 
+def rehearsal_plan(steps: int = 1200) -> tuple:
+    """Consolidation of a trained checkpoint: every family, each predecessor family listed three times against once for
+    a new one, so most batches rehearse the predecessor's capabilities (Amendment 3)."""
+    return (Stage('s8_rehearsal', steps, R19_ALL * 3 + tasks20.NEW20, teacher=(0.5, 0.0), depth=4, lr_end=0.1,
+                  adaptive=1.0),)
+
+
 def counted_plan(steps: int = 600) -> tuple:
     """Regime C: continue a trained checkpoint on complete counted execution through depth 16."""
     return (Stage('c16_counted', steps, ('counted', 'walk', 'counted', 'tchain'), teacher=(0.6, 0.0), depth=16,
