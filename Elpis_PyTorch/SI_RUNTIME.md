@@ -39,7 +39,8 @@ Measured on CPU only: `LATENCY.json`, `MEMORY.json`, `SWARM.json` (`tools/r18_ru
 device in this environment); nothing here qualifies the RTX PRO 4000 target.
 
 ```bash
-python -B tools/r18_runtime.py matrix off,active:combined,trained:combined 40001 --cache DIR --r13 DIR --base DIR --out DIR
+python -B tools/r18_runtime.py matrix off,inactive:combined,active:combined,trained:combined,trained:identity 40001 \
+  --cache DIR --r13 DIR --base DIR --out DIR
 ```
 
 ```bash

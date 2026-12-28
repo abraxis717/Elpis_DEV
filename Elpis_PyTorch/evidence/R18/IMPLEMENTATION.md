@@ -48,7 +48,8 @@ orientation).
 | `tools/r18_summarize.py` | screen and confirmation tables |
 | `tools/r18_gates.py` | R16 gates unchanged plus the R18 predeclared ones |
 | `tools/r18_runtime.py` | latency, memory and parity |
-| `tools/r18_evidence.py` | ownership, eligibility, isolation, state lifetimes, attention topology |
+| `tools/r18_evidence.py` | ownership, eligibility, isolation, state lifetimes, capacity, attention topology |
+| `tools/r18_report.py` | retention, generalization, memory/swarm/baseline runtime tables, refinement-depth diagnostic |
 
 ## Not implemented
 

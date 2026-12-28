@@ -63,15 +63,34 @@ cp $Q/R16/q16_native.json $Q/R18/q18_si.json $Q/    # r18_gates reads both from 
 
 ```bash
 ARMS=ct,combined,si_gru,suff,si_dest,identity,dense_matched,compute_matched,scratch_combined
+OTHERS=parent,r13_direct,combined,si_gru,suff,si_dest,identity,dense_matched,compute_matched,scratch_combined
 ```
 
 ```bash
-python -B tools/r18_summarize.py confirm --cache $F --arms $ARMS --reference ct \
+python -B tools/r18_summarize.py confirm --cache $F --arms $OTHERS --reference ct \
   --out evidence/R18/CONFIRMATION.json --markdown evidence/R18/CONFIRMATION.md
 ```
 
 ```bash
+python -B tools/r18_summarize.py confirm --cache $F --arms ct,scratch_combined,combined,identity --reference parent \
+  --out evidence/R18/CONFIRMATION_VS_PARENT.json --markdown evidence/R18/CONFIRMATION_VS_PARENT.md
+```
+
+```bash
 python -B tools/r18_gates.py --cache $F --r13 $R13 --base $BASE --arms $ARMS --qualification $Q --out evidence/R18
+```
+
+```bash
+python -B tools/r18_report.py retention --confirm $F --screen $C --base $BASE --out evidence/R18/RETENTION_MATRIX.json
+```
+
+```bash
+python -B tools/r18_report.py generalization --confirm $F --identity evidence/R18/IDENTITY_STUDY.json \
+  --out evidence/R18/GENERALIZATION.json
+```
+
+```bash
+python -B tools/r18_report.py refine --cache $F --r13 $R13 --base $BASE --out evidence/R18/REFINEMENT.json
 ```
 
 ## Structural evidence
@@ -89,12 +108,16 @@ python -B tools/r18_evidence.py attention si_dest 40001 --cache $F --r13 $R13 --
 ## Latency, memory and parity (idle machine)
 
 ```bash
-python -B tools/r18_runtime.py matrix off,active:combined,trained:combined 40001 --cache $F --r13 $R13 \
-  --base $BASE --out RUNTIME_DIR
+python -B tools/r18_runtime.py matrix off,inactive:combined,active:combined,trained:combined,trained:identity 40001 \
+  --cache $F --r13 $R13 --base $BASE --out RUNTIME_DIR
 ```
 
 ```bash
 python -B tools/r18_runtime.py report RUNTIME_DIR --out evidence/R18/LATENCY.json
+```
+
+```bash
+python -B tools/r18_report.py runtime --latency evidence/R18/LATENCY.json --out evidence/R18
 ```
 
 ## Repository qualification

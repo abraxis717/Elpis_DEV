@@ -38,7 +38,8 @@ from elpis_unified.si import attention as si_attention, attach as si_attach, cor
 from elpis_unified.si.config import SIConfig                                    # noqa: E402
 from elpis_unified.swarm import ops as swarm_ops                                # noqa: E402
 
-SIZES = {1: (300, 20), 8: (80, 8), 64: (32, 4), 256: (12, 3), 1024: (6, 2)}     # size: (ticks, warm)
+SIZES = {1: (300, 20), 2: (200, 12), 4: (120, 10), 8: (80, 8), 16: (48, 6), 32: (40, 5), 64: (32, 4),
+         128: (20, 4), 256: (12, 3), 512: (8, 3), 1024: (6, 2)}                  # size: (ticks, warm)
 
 
 def load(args) -> tuple:
@@ -75,11 +76,12 @@ def closed(args) -> dict:
     eps = base.episodes(args.work, size, ticks + warm + 2)
     swarm = make(args.mode, tower, size + 4, opt)
     drones = [swarm.create(ep.pages[0], int(ep.x[0, 0])) for ep in eps]
-    times, engaged, reads, right, asked, transforms = [], 0, 0, 0, 0, 0
+    times, engaged, reads, right, asked, transforms, cold = [], 0, 0, 0, 0, 0, None
     for tick in range(ticks + warm):
         start = time.perf_counter()
         step = base.drive(swarm, drones, eps, tick)
         took = time.perf_counter() - start
+        cold = took if cold is None else cold                       # the first tick after the drones are created
         if tick < warm:
             continue
         times.append(took)
@@ -96,6 +98,7 @@ def closed(args) -> dict:
     total = sum(times)
     return {'config': args.config, 'mode': args.mode, 'work': args.work, 'size': size, 'threads': args.threads,
             'ticks': ticks, 'bytes_per_s': round(size * ticks / total, 2), 'tick_latency': base.stats(times),
+            'cold_first_tick_us': round(cold * 1e6, 1),
             'engaged_per_byte': round(engaged / (size * ticks), 4), 'reads_per_byte': round(reads / (size * ticks), 4),
             'si_transforms_per_byte': round(transforms / (size * ticks), 4),
             'accuracy_on_asked': round(right / asked, 4) if asked else None,
@@ -281,11 +284,11 @@ def matrix(args) -> None:
     common = ['--cache', str(args.cache), '--r13', str(args.r13), '--base', str(args.base)]
     cells = []
     for config in args.config.split(','):
-        for work in ('d0', 'mixed'):
+        for work in ('d0', 'd1', 'd4', 'd8', 'mixed'):       # direct, one read, multiple reads, mixed
             cells.append((f'closed_{config}_{work}_1_1t_packed', ['closed', config, '--size', '1', '--work', work]))
         cells.append((f'closed_{config}_mixed_1_1t_reference',
                       ['closed', config, '--size', '1', '--work', 'mixed', '--mode', 'reference']))
-        for size in (8, 64, 256, 1024):
+        for size in (2, 4, 8, 16, 32, 64, 128, 256, 512, 1024):
             cells.append((f'closed_{config}_mixed_{size}_1t_packed', ['closed', config, '--size', str(size)]))
         cells.append((f'closed_{config}_mixed_256_4t_packed',
                       ['closed', config, '--size', '256', '--threads', '4']))
