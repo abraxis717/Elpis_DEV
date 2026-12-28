@@ -68,3 +68,24 @@ Inference-time on the confirmed checkpoints: no exact identity, no conditioned c
 publications, no first-key publication, no objective, no recovery, no APRA result, exchanged operand identities,
 exchanged relation representations, exchanged recurrent states, supplied first operand, second operand, native keys,
 operations, stopping. A removal is read with its effect on unrelated families.
+
+## Amendment 1 (after screening, before any confirmation training)
+
+Screening (seed 40001, 2400 steps, development split) scored: act_compute 0.842, conditioned_reads 0.812, combined
+0.801, joint_pairs 0.799, exact_only 0.788, r20 0.782, conditioned_key 0.758 (R19 0.591, which has no new-family
+skills). Selected: **act_compute** (§16 arm 2: the R20 representation with R19's compute head in Act, 473,175
+parameters, +9% on R19). Its compute head is warm-started while the Decide transformation starts from nothing, so at
+this budget the screen favours it.
+
+Two recipe defects found in the screening runs, fixed for every confirmation run:
+
+1. The marker decoys (a request marker followed by filler, labelled direct) taught that a marker is followed by an
+   operand only if the byte looks like a familiar identity: 15-18 of about 20 fresh-identity failures were answered
+   directly. They are replaced by the `absent` family (a marker followed by an operand with no record: unresolved).
+   A controlled 400-step continuation of the act_compute screen checkpoint moved tchain_fresh 0.52 -> 0.88,
+   equal_fresh 0.45 -> 0.80 and select_fresh 0.50 -> 0.56 with no change in engagement on unscored positions.
+2. `compare_prev` computed answers had no transformation plan in the decide arms (carried state 0.75 against 1.0);
+   planned now. The selection is unaffected (under 0.005 on the score, margin 0.03).
+
+Also confirmed at the full schedule, on seed 40001 only, as the §16 allocation comparison (arm 3, compact Act):
+`conditioned_reads`, the best Decide-transformation arm under the same rule.

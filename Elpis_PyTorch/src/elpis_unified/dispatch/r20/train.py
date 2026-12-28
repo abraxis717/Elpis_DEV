@@ -29,11 +29,11 @@ R19_ALL = tuple(dict.fromkeys(native_train.ALL)) + tasks20.NEW18
 ALL = R19_ALL + tasks20.NEW20
 INTERFACES = ('equal', 'sum', 'diff', 'order', 'larger', 'register', 'lookup', 'spell')
 BINDING = ('equal', 'three', 'shared', 'negq', 'multi', 'pickby', 'order', 'conflict', 'recx', 'tchain', 'relation',
-           'register_lookup')
+           'register_lookup', 'absent')
 COMPOSITION = ('sum', 'diff', 'cond', 'three', 'join', 'accum', 'comp2', 'comp3', 'recx', 'counted', 'walk', 'movedq',
                'select', 'equal', 'relation')
 PERSISTENCE = ('spell', 'again', 'compare_prev', 'multibyte')
-RECOVERY = ('altrel', 'fallback', 'unresolved', 'tchain')
+RECOVERY = ('altrel', 'fallback', 'unresolved', 'tchain', 'absent')
 
 
 def plan(scale: float = 1.0) -> tuple:

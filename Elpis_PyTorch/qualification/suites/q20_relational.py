@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from harness import Suite, add_repo_paths, run_main  # noqa: E402
 
 SUPPLIED = ('tchain', 'equal', 'three', 'accum', 'sum', 'order', 'pickby', 'cond', 'recx', 'comp2', 'altrel',
-            'fallback', 'spell', 'again', 'register_lookup', 'relation')
+            'fallback', 'spell', 'again', 'compare_prev', 'register_lookup', 'relation', 'absent')
 
 
 def make_tower(torch, seed=7, native=False, **config):

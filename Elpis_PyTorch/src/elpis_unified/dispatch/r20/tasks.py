@@ -22,7 +22,7 @@ from ...si import tasks as tasks18
 # request markers of the new families (unused bytes outside every alphabet)
 RECX, SPELL, MORE, ALT, FALLBACK, ORDER = 0xA6, 0xAE, 0xAF, 0xB0, 0xB6, 0xB7
 DIFF, PICKBY, COND, COMP2, COMP3 = 0xBB, 0xBC, 0xBD, 0xBE, 0xBF
-NEW20 = ('diff', 'order', 'pickby', 'cond', 'comp2', 'comp3', 'recx', 'altrel', 'fallback', 'spell')
+NEW20 = ('diff', 'order', 'pickby', 'cond', 'comp2', 'comp3', 'recx', 'altrel', 'fallback', 'spell', 'absent')
 NEW18 = tasks18.NEW18
 NAMES = tasks.NAMES
 DIGITS = tuple(fx.DIGITS)
@@ -296,8 +296,35 @@ def spell(seed, rows=8, length=40, *, questions=None, interrupt: float = 0.5, ch
     return b.finish()
 
 
+def absent(seed, rows=8, length=32, *, ask_rate=0.12, questions=None):
+    """Requests with an operand that has no record (a filler byte or an unused name): the marker makes the following
+    bytes operands, whatever they look like, and the answer is unresolved. One- and two-operand markers."""
+    b = _Builder('absent', seed, rows, length)
+    g = b.g
+    for r in range(rows):
+        order_ = r15._perm(g, list(NAMES))
+        held, unused = order_[:18], order_[18:]
+        records = {tasks._key((n,)): tasks._value(tasks.T_END, r15._choice(g, list(DIGITS))) for n in held}
+        b.tables[r] = tasks._pages(g, records)
+        for t in tasks._positions(g, length, ask_rate, questions, step=6):
+            x = r15._choice(g, list(FILLER_POOL)) if r15._rand(g, 2) else r15._choice(g, unused)
+            if r15._rand(g, 2):
+                marker = r15._choice(g, [tasks.TCHAIN, tasks.INVERSEQ, tasks.ACCUM, tasks.MOVEDQ])
+                relation = r15.INVERSE if marker == tasks.INVERSEQ else tasks.REL1
+                request = [marker, x]
+                goals = [(tasks.QUERY, tasks._key((x,), relation))]
+            else:
+                marker = r15._choice(g, [tasks.EQUAL, tasks.SUM, tasks.SELECT])
+                a = r15._choice(g, held)
+                first = marker == tasks.SELECT or r15._rand(g, 2)          # SELECT reads its first operand first
+                request = [marker, x, a] if first else [marker, a, x]
+                goals = [(tasks.QUERY, tasks._key((x,)))] if first else \
+                    _stored([tasks._key((a,))]) + [(tasks.QUERY, tasks._key((x,)))]
+            b.ask(r, t, request, goals + [(tasks.UNRESOLVED, None)], 0, status=1)
+    return b.finish()
+
 MAKERS = {'diff': diff, 'order': order, 'pickby': pickby, 'cond': cond, 'comp2': comp2, 'comp3': comp3,
-          'recx': recx, 'altrel': altrel, 'fallback': fallback, 'spell': spell}
+          'recx': recx, 'altrel': altrel, 'fallback': fallback, 'spell': spell, 'absent': absent}
 
 
 def make(family: str, seed: int, rows: int = 8, **options):
@@ -371,9 +398,10 @@ def subset(pool, size: int, generator: torch.Generator) -> tuple:
     return tuple(pool[i] for i in torch.randperm(len(pool), generator=generator)[:size].tolist())
 
 
-def vary(ep, family: str, generator: torch.Generator, *, filler_rate: float = 0.5, decoy_rate: float = 0.04):
-    """Training variation of one episode: identities renamed; fillers and marker decoys for marker-led families
-    whose filler is digits."""
+def vary(ep, family: str, generator: torch.Generator, *, filler_rate: float = 0.5, decoy_rate: float = 0.0):
+    """Training variation of one episode: identities renamed and fillers of marker-led families replaced. Marker
+    decoys are off (PROTOCOL Amendment 1): they taught that a marker is followed by an operand only if the byte looks
+    like a familiar identity."""
     if family in MARKED:
         if float(torch.rand((), generator=generator)) < filler_rate:
             alphabet = subset(FILLER_POOL, 10, generator)
@@ -410,6 +438,12 @@ def _plan(family: str, ep, r: int, t: int, keys: list) -> list:
     v = [int(a[1]) for a in values]
     k = [int(a[0]) for a in values]
     yes, no = tasks.YES, tasks.NO
+    if family == 'compare_prev':
+        if int(ep.x[r, t - 1]) != tasks18.COMPARE:
+            return []
+        earlier = [u for u in range(t) if bool(ep.mask[r, u]) and int(ep.status[r, u]) == 0]
+        before = int(ep.y[r, earlier[-1]]) if earlier else 0       # the retained previous answer
+        return [('observe', len(keys), before, 0, v[-1], k[-1], yes if v[-1] == before else no)]
     if family in ('equal', 'conflict'):
         result = yes if v[0] == v[1] else (no if family == 'equal' else tasks.DISAGREE)
         return [('bind', 2, v[0], k[0], v[1], k[1], result)]
