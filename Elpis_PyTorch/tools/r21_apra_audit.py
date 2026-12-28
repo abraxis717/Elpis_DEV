@@ -39,9 +39,13 @@ def rms(x):
     return x / x.pow(2).mean(-1, keepdim=True).add(1e-6).sqrt()
 
 
+HELD = frozenset(torch.randperm(256, generator=torch.Generator().manual_seed(1))[:64].tolist())   # 16a + b
+
+
 def sample(task: str, n: int, gen: torch.Generator, held: bool) -> tuple:
-    """``(steps [n, K, 2] operand indices, flags [n, K], answer bytes [n])``; held-out: (a + 3b) % 4 == 0 pairs."""
-    pool = [(a, b) for a in range(16) for b in range(16) if ((a + 3 * b) % 4 == 0) == held]
+    """``(steps [n, K, 2] operand indices, flags [n, K], answer bytes [n])``; a fixed random quarter of the operand
+    pairs is held out (every operand and answer value still occurs in training)."""
+    pool = [(a, b) for a in range(16) for b in range(16) if (16 * a + b in HELD) == held]
     K = 3 if task == 'repeated_refinement' else 1
     pick = torch.tensor(pool)[torch.randint(0, len(pool), (n, K), generator=gen)]
     flags = torch.randint(0, 2, (n, K), generator=gen)
@@ -166,7 +170,7 @@ def main(argv=None) -> int:
     tower.requires_grad_(False)
     core = tower.core.backbone
     frozen = hashlib.sha256(b''.join(v.numpy().tobytes() for v in core.state_dict().values())).hexdigest()
-    report = {'seed': a.seed, 'steps': a.steps, 'operands': len(OPERANDS), 'held_out_pairs': '(a + 3b) % 4 == 0',
+    report = {'seed': a.seed, 'steps': a.steps, 'operands': len(OPERANDS), 'held_out_pairs': 'randperm(256, seed 1)[:64] of 16a + b',
               'apra': {'state_width': core.embed.weight.shape[1],
                        'mlp_parameters': sum(x.numel() for x in core.apra.parameters()),
                        'query_parameters': sum(x.numel() for x in core.query.parameters()),
