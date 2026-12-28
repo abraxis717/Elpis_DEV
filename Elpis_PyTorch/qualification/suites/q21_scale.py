@@ -103,6 +103,36 @@ def ownership_and_identity(suite, torch):
     suite.check(same, 'at initialization the dense development substrate computes exactly its R20 interface')
 
 
+def rows_independent(suite, torch):
+    """With every substrate output switched on, a row's result does not depend on what else is in its batch: experts
+    are dispatched across rows and the context stack keeps one history per row."""
+    from elpis_unified.dispatch.r20 import train as t20
+    from elpis_unified.scale import runtime
+    from elpis_unified.scale.substrate import DIM
+    model = build(torch)
+    torch.manual_seed(1)
+    with torch.no_grad():
+        for p in model.tower.relational.r21.parameters():
+            p.add_(0.05 * torch.randn_like(p))                       # the zero-initialized outputs now contribute
+    ep, other = (t20.episode_of('tchain', 7, 3, 3, step, torch.Generator().manual_seed(1)) for step in (6, 7))
+    mixed = dataclasses.replace(ep, **{f: torch.cat((getattr(other, f)[:1], getattr(ep, f)[1:]))
+                                       for f in ('x', 'pages', 'mask', 'y')})
+    a, b = runtime.run(model.tower, ep), runtime.run(model.tower, mixed)
+    T = ep.x.shape[1]
+    suite.check(torch.equal(a.answer[T:], b.answer[T:]) and torch.equal(a.ops_log[T:], b.ops_log[T:])
+                and bool((a.logits[T:] - b.logits[T:]).abs().max() < 1e-4),
+                'changing one session never changes another session\'s operations, answers or logits through the sparse '
+                'banks')
+    context = model.tower.relational.r21['si']['context']
+    window, h = torch.randint(0, 256, (3, 9, 4)), torch.randn(3, 9, DIM)
+    emb = model.tower.core.backbone.embed.weight.detach()
+    with torch.no_grad():
+        together, _ = context(window, h, emb, None)
+        alone = torch.cat([context(window[r:r + 1], h[r:r + 1], emb, None)[0] for r in range(3)])
+    suite.check(bool((together - alone).abs().max() < 1e-4), 'the context stack gives each row only its own bytes',
+                difference=float((together - alone).abs().max()))
+
+
 def experts(suite, torch):
     from elpis_unified.scale import experts as X
     torch.manual_seed(0)
@@ -444,6 +474,7 @@ def main() -> int:
             planning(s, torch)
             ownership_and_identity(s, torch)
             experts(s, torch)
+            rows_independent(s, torch)
             isolation_and_credit(s, torch, corpus)
             parity(s, torch, corpus)
             memory_estimate(s, torch, corpus)
