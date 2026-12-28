@@ -19,7 +19,7 @@ class R20Config(R19Config):
     count_match: bool = True         # learned count interpretation compared with progress
     recovery: bool = True            # missed-identity features and at most ``max_missing`` missed reads
     max_missing: int = 3
-    lookahead: bool = False          # R21: the keep decision sees the payload byte that would remain (off in R20)
+    lookahead: bool = False          # R21: the keep decision sees whether payload would remain (off in R20)
     transform: int = 128             # hidden width of the Decide transformation
     version: int = 2
 

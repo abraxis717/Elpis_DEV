@@ -419,7 +419,7 @@ class R20Env(Env):
         picked = point.argmax(-1)
         keep, hold = bank.retain(u)[:, 0], bank.persist(u)[:, 0]
         if cfg.lookahead:
-            hold = hold + bank.ahead(bank.byte(emb, self._remaining(rows)))[:, 0]
+            hold = hold + bank.ahead((self._remaining(rows) > 0).float()[:, None].to(hold.dtype))[:, 0]
         retain, persist = keep > 0, hold > 0
         scored = follow = torch.zeros(m, dtype=torch.bool)
         if targets is not None:

@@ -13,9 +13,12 @@ owner lives (``LIVES !``): recall, then two retrievals whose second key takes th
 composite-key path differs from the held-out register chains (single-key pointer chains after a recall), which are
 still never sampled.
 
-Lookahead (``--lookahead``): the keep decision of a multi-byte answer also sees the payload byte that would remain
+Lookahead (``--lookahead``): the keep decision of a multi-byte answer also sees whether payload would remain
 (R20Config.lookahead; zero-initialized, so the warm start is unchanged). Evaluate with tools/r20_experiments.py
-evaluate from this tree."""
+evaluate from this tree.
+
+Keep stage (``--init CKPT``): continue a trained R20 candidate with the lookahead head through one rehearsal stage in
+which ``spell`` is listed often (the R20 recipe is otherwise unchanged)."""
 from __future__ import annotations
 
 import argparse
@@ -121,17 +124,25 @@ def main(argv=None) -> int:
     p.add_argument('--warm', type=Path, required=True)
     p.add_argument('--redraw', type=float, default=0.5, help='fraction of batches with redrawn identity rows')
     p.add_argument('--register', action='store_true', help='add register_lives to composition and later stages')
-    p.add_argument('--lookahead', action='store_true', help='the keep decision sees the next payload byte')
+    p.add_argument('--lookahead', action='store_true', help='the keep decision sees whether payload remains')
+    p.add_argument('--init', type=Path, help='run only the keep stage, from this trained R20 checkpoint')
     p.add_argument('--tag', default=TAG)
     a = p.parse_args(argv)
     torch.set_num_threads(1)
     a.cache.mkdir(parents=True, exist_ok=True)
-    tower, warm = build(a.seed, a.r13, a.warm, a.lookahead)
+    tower, warm = build(a.seed, a.r13, a.warm, a.lookahead or a.init is not None)
+    if a.init is not None:
+        state = torch.load(a.init, map_location='cpu', weights_only=False)
+        missing, unexpected = tower.relational.r20.load_state_dict(state['banks'], strict=False)
+        assert missing == ['act.ahead.weight'] and not unexpected, (missing, unexpected)
     before = r20x.frozen_digest(tower)
     trainer = RedrawTrainer(tower, a.seed, rows=8, log=a.cache / f'train-{a.tag}-{a.seed}.jsonl')
     trainer.rate = a.redraw
     started = time.time()
     stages = [*train20.plan(1.0), *train20.rehearsal_plan(), *train20.counted_plan()]
+    if a.init is not None:
+        stages = [dataclasses.replace(train20.rehearsal_plan()[0], name='s9_keep',
+                                      mix=train20.R19_ALL * 3 + tasks20.NEW20 + ('spell',) * 20)]
     if a.register:
         stages = [dataclasses.replace(s, mix=s.mix + ('register_lives',)) if s.name in REGISTER_STAGES else s
                   for s in stages]
@@ -147,6 +158,7 @@ def main(argv=None) -> int:
     out = a.cache / f'{a.tag}-{a.seed}.pt'
     trainer.save(out)
     info = {'tag': a.tag, 'seed': a.seed, 'redraw': a.redraw, 'register': a.register, 'lookahead': a.lookahead,
+            'init_sha256': None if a.init is None else hashlib.sha256(a.init.read_bytes()).hexdigest(),
             'steps': trainer.step,
             'seconds': round(time.time() - started, 1), 'parameters': banks20.ownership(tower.relational.r20),
             'r13_sha256': hashlib.sha256(r19.r13_path(a.r13, a.seed).read_bytes()).hexdigest(),
