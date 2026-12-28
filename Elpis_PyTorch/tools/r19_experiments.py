@@ -295,7 +295,8 @@ def cmd_traces(a) -> int:
     for name in TRACE_ENTRIES:
         ep = r16._first(suite[name](a.seed, split)[0], 1)
         env = evaluate.run(tower, ep)
-        question = int(ep.mask[0].nonzero()[0])
+        asked = ep.mask[0].nonzero()[:, 0]
+        question = int(asked[1 if name == 'again' and len(asked) > 1 else 0])   # 'again': the repeated ask
         rows = []
         for t in range(question + 1):
             ops = [OPS[o] for o in env.ops_log[t].tolist() if o >= 0]
