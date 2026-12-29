@@ -19,6 +19,8 @@ python -B tools/r21_perf.py --out evidence/R21/PERFORMANCE.json --bytes 60 --mod
 python -B tools/r21_packing.py --out evidence/R21/PACKING.json
 PYTHONPATH=tools python -B tools/r21_traces.py --out evidence/R21/EXPERT_TRACES.json
 python -B tools/r21_coverage.py --out evidence/R21/COVERAGE.json
+# SMOKE_200M.json: ./train_elpis_200m.sh --device cpu --hardware cpu --dataset DOCS --output-dir OUT --steps-scale 0.001 \
+#     --microbatch 2 --length 32 --seed 7 --keep 1 --max-steps 10, then the same with --resume instead of --max-steps
 for s in 200m 500m 1b 4b; do ./train_elpis_$s.sh --plan-only --hardware ouroboros --dataset DOCS --output-dir OUT/$s; ./train_elpis_$s.sh --dry-run --hardware ouroboros --dataset DOCS --output-dir OUT/$s; done   # SCRIPTS.json; 4b --dry-run exits 2
 python -B tools/r21_apra_audit.py --out evidence/R21/APRA_AUDIT.json
 ```

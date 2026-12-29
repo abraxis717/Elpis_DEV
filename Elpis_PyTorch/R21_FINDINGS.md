@@ -36,6 +36,17 @@ Each now has a `q21_scale` check, and the training harness had not been used for
   the protected memory capabilities and multi-operand computation would never have been taught.
 * `--precision fp16` did not train (gradients overflow even at a loss scale of 1); it is no longer offered.
 
+## Smoke run and gradient coverage
+
+* `train_elpis_200m.sh` ran the whole curriculum at 1/1000 length on the CPU (stage 0's reference cached), stopped
+  after 10 steps and resumed to the end: validation 5.42 bits/byte (uniform is 8), checkpoints 1.8 GiB
+  (`evidence/R21/SMOKE_200M.json`). 99 experts were never routed (126 under the replaced balance term); routing
+  utilization over real training is unmeasured.
+* One 200M corpus update changes 63-65 M of the 199 M trainable parameters; unrouted experts stay put.
+* Over 8 updates per stage on a 5M model, every expert and every SI, Observe and Orient parameter gets a gradient.
+  `decide.result` never does (`combine` is only legal with the compute head in Decide); `act.commit` is reached only by
+  the `again` / `compare_prev` families, which that short pass did not draw (`evidence/R21/COVERAGE.json`).
+
 ## Latency and memory (`tools/r21_perf.py`, `evidence/R21/PERFORMANCE.json`)
 
 Untrained weights, scripted operations, one CPU thread; CUDA not run. `dev` is R20's interface in this runtime.

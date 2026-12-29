@@ -54,16 +54,17 @@
    },
    "act": {
     "parameters": 530499,
-    "covered": 530499,
+    "covered": 528323,
     "experts": 3,
     "experts_covered": 3,
     "other_parameters": 240195,
-    "other_covered": 240195,
-    "fraction": 1.0,
-    "fraction_outside_experts": 1.0
+    "other_covered": 238019,
+    "fraction": 0.9959,
+    "fraction_outside_experts": 0.9909
    }
   },
   "uncovered_outside_experts": [
+   "r20.act.commit.weight",
    "r20.decide.result.bias",
    "r20.decide.result.weight"
   ]
@@ -78,21 +79,21 @@
    {
     "updated_parameters": 65296676,
     "expert_tensors_updated": 134,
-    "loss": 25.24193,
+    "loss": 25.25398,
     "seconds": 1.5
    },
    {
-    "updated_parameters": 61693909,
-    "expert_tensors_updated": 119,
-    "loss": 12.84534,
-    "seconds": 1.4
+    "updated_parameters": 62769109,
+    "expert_tensors_updated": 122,
+    "loss": 12.87919,
+    "seconds": 1.5
    }
   ],
   "utilization": {
-   "experts_never_used": 107,
+   "experts_never_used": 106,
    "load_entropy_min": 0.1763,
    "largest_share_max": 0.5
   },
-  "peak_process_memory_gib": 2.5
+  "peak_process_memory_gib": 2.4
  }
 }

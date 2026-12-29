@@ -1,0 +1,60 @@
+{
+ "what": "train_elpis_200m.sh on one CPU host at --steps-scale 0.001 (stage 0 reused a reference trained by the same code path), stopped after 10 steps and resumed to the end; not a training result",
+ "arguments": "--device cpu --hardware cpu --steps-scale 0.001 --microbatch 2 --length 32 --seed 7 --keep 1",
+ "runs": [
+  {
+   "arguments": "--max-steps 10",
+   "exit": 0,
+   "seconds": 36.4,
+   "log": [
+    "native reference /tmp/claude-0/s/358095483480/scratchpad/r21/smoke200b/native/compact_cost_0.05-7.pt exists",
+    "[s0_native] frozen native components verified: digest 03181268bc034606",
+    "[s0_native] done at corpus step 0, 1.4s",
+    "[s1_interfaces] done at corpus step 0, 5.0s",
+    "[s2_pairs] done at corpus step 0, 7.9s",
+    "[s3_binding] done at corpus step 0, 12.7s",
+    "[s4_autonomy] done at corpus step 0, 16.2s"
+   ]
+  },
+  {
+   "arguments": "--resume",
+   "exit": 0,
+   "seconds": 56.2,
+   "log": [
+    "native reference /tmp/claude-0/s/358095483480/scratchpad/r21/smoke200b/native/compact_cost_0.05-7.pt exists",
+    "resumed at stage {'stage': 5, 'step': 2} ",
+    "[s5_corpus] done at corpus step 80, 31.6s",
+    "[s6_joint] done at corpus step 92, 39.0s",
+    "[s7_efficiency] done at corpus step 100, 44.7s"
+   ]
+  }
+ ],
+ "structured_steps": 10,
+ "corpus_microbatches": 100,
+ "corpus_updates": 25,
+ "byte_loss_first_last": [
+  15.76215,
+  5.44614
+ ],
+ "updated_parameters_last": 32720541,
+ "expert_utilization_last": {
+  "experts_never_used": 99,
+  "load_entropy_min": 0.3027,
+  "largest_share_max": 0.44
+ },
+ "report": {
+  "progress": {
+   "stage": 8,
+   "step": 0
+  },
+  "corpus_steps": 100,
+  "validation": {
+   "bytes": 256,
+   "nll": 3.75947,
+   "bits_per_byte": 5.4238
+  },
+  "seconds": 46.3,
+  "qualified": false
+ },
+ "checkpoint_gib": 1.81
+}
