@@ -1,0 +1,142 @@
+{
+ "hardware_profile": "ouroboros (planning on a CPU host)",
+ "scripts": {
+  "train_elpis_200m.sh": {
+   "plan-only": {
+    "exit": 0,
+    "feasible": true,
+    "total_parameters": 200086988,
+    "streams": 8,
+    "accumulation": 1,
+    "optimizer": "adamw",
+    "checkpointing": false,
+    "precision": "bf16"
+   },
+   "dry-run": {
+    "exit": 0,
+    "feasible": true,
+    "total_parameters": 200086988,
+    "streams": 8,
+    "accumulation": 1,
+    "optimizer": "adamw",
+    "checkpointing": false,
+    "precision": "bf16",
+    "dry_run": {
+     "meta_trainable": 199183831,
+     "planned": 199183831,
+     "match": true,
+     "corpus": {
+      "documents": 4,
+      "validation_documents": 1,
+      "bytes": 27370
+     },
+     "output_dir_writable": true,
+     "feasible": true
+    }
+   }
+  },
+  "train_elpis_500m.sh": {
+   "plan-only": {
+    "exit": 0,
+    "feasible": true,
+    "total_parameters": 499927708,
+    "streams": 8,
+    "accumulation": 1,
+    "optimizer": "adamw",
+    "checkpointing": false,
+    "precision": "bf16"
+   },
+   "dry-run": {
+    "exit": 0,
+    "feasible": true,
+    "total_parameters": 499927708,
+    "streams": 8,
+    "accumulation": 1,
+    "optimizer": "adamw",
+    "checkpointing": false,
+    "precision": "bf16",
+    "dry_run": {
+     "meta_trainable": 499024551,
+     "planned": 499024551,
+     "match": true,
+     "corpus": {
+      "documents": 4,
+      "validation_documents": 1,
+      "bytes": 27370
+     },
+     "output_dir_writable": true,
+     "feasible": true
+    }
+   }
+  },
+  "train_elpis_1b.sh": {
+   "plan-only": {
+    "exit": 0,
+    "feasible": true,
+    "total_parameters": 999750332,
+    "streams": 2,
+    "accumulation": 4,
+    "optimizer": "adamw",
+    "checkpointing": false,
+    "precision": "bf16"
+   },
+   "dry-run": {
+    "exit": 0,
+    "feasible": true,
+    "total_parameters": 999750332,
+    "streams": 2,
+    "accumulation": 4,
+    "optimizer": "adamw",
+    "checkpointing": false,
+    "precision": "bf16",
+    "dry_run": {
+     "meta_trainable": 998847175,
+     "planned": 998847175,
+     "match": true,
+     "corpus": {
+      "documents": 4,
+      "validation_documents": 1,
+      "bytes": 27370
+     },
+     "output_dir_writable": true,
+     "feasible": true
+    }
+   }
+  },
+  "train_elpis_4b.sh": {
+   "plan-only": {
+    "exit": 0,
+    "feasible": false,
+    "total_parameters": 4000096588,
+    "streams": 1,
+    "accumulation": 8,
+    "optimizer": "adamw",
+    "checkpointing": true,
+    "precision": "bf16"
+   },
+   "dry-run": {
+    "exit": 2,
+    "feasible": false,
+    "total_parameters": 4000096588,
+    "streams": 1,
+    "accumulation": 8,
+    "optimizer": "adamw",
+    "checkpointing": true,
+    "precision": "bf16",
+    "dry_run": {
+     "meta_trainable": 3999193431,
+     "planned": 3999193431,
+     "match": true,
+     "corpus": {
+      "documents": 4,
+      "validation_documents": 1,
+      "bytes": 27370
+     },
+     "output_dir_writable": true,
+     "feasible": false
+    },
+    "stderr": "infeasible: needs 67.278 GiB on the device and 3.5 GiB of host memory (available 24.0 / 64.0); margins {'device_margin_gib': -44.478, 'host_margin_gib': 57.3, 'storage_margin_gib': -90.623, 'feasible': False}. Options: --optimizer adafactor, --optimizer-offload, --activation-checkpointing, a smaller --microbatch/--length, or a smaller model."
+   }
+  }
+ }
+}

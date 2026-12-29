@@ -1,0 +1,33 @@
+{
+ "by_owner": {
+  "orient": 23873,
+  "memory": 18576,
+  "composer": 53120,
+  "observe": 69319,
+  "output": 44673,
+  "compute": 142848,
+  "decide": 35526,
+  "revision": 53952,
+  "apra": 33282
+ },
+ "native_trainable": 475169,
+ "frozen_and_direct": 903157,
+ "total": 1378326,
+ "shared_tensors": [],
+ "frozen_groups": {
+  "conserved frozen core": 652972,
+  "R13 direct substrate (relational, not updated)": 250185
+ },
+ "optimizer_membership": "every native parameter in one AdamW group, weight decay 0; frozen and R13 parameters excluded (requires_grad False)",
+ "faculty": {
+  "orient": "orient (ERSA)",
+  "memory": "orient (ERSA)",
+  "composer": "observe (HARP)",
+  "observe": "observe (HARP)",
+  "output": "act (Decode)",
+  "compute": "act (Decode)",
+  "decide": "decide (APRA)",
+  "revision": "decide (APRA)",
+  "apra": "decide (APRA)"
+ }
+}

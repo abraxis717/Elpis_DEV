@@ -177,14 +177,32 @@ class NativeInterfaces(nn.Module):
                 'key': out[:, 3:8], 'value': out[:, 8:11], 'read_key': out[:, 11:16]}
 
     # ------------------------------------------------------------- per action
-    def compose(self, embedding, r, h0, attr, status, slots_hot, reads_hot, content, mask) -> torch.Tensor:
-        """Segment logits ``[n, 2, C + 256]``: a visible candidate or a literal byte, for each key segment."""
+    def compose(self, embedding, r, h0, attr, status, slots_hot, reads_hot, content, mask, *, bias=None,
+                identity=None) -> torch.Tensor:
+        """Segment logits ``[n, 2, C + 256]``: a visible candidate or a literal byte, for each key segment.
+        ``bias [n, 2w]`` (SI) is added to the pre-query state; ``identity`` (R18) adds pointer evidence."""
         state = torch.cat((r, self.h['composer'](h0), attr, status, slots_hot, reads_hot), -1)
-        query = self.composer['state'](state).reshape(len(r), 2, -1)
+        hidden = self.composer['state'](state)
+        if bias is not None:
+            hidden = hidden + bias
+        query = hidden.reshape(len(r), 2, -1)
         keys = self._keys(self.composer, 'composer', embedding, content)
-        pointer = torch.einsum('nsw,ncw->nsc', query, keys) * keys.shape[-1] ** -0.5
+        pointer = self.pointer_scores(embedding, query, keys, hidden, content, identity)
         pointer = pointer.masked_fill(~mask[:, None, :], -1e9)
         return torch.cat((pointer, self.composer['literal'](query)), -1)
+
+    def pointer_scores(self, embedding, query, keys, hidden, content, identity) -> torch.Tensor:
+        """Query-key scores ``[n, 2, C]``, plus the identity evidence of ``identity = (module, features)``."""
+        if identity is None:
+            return torch.einsum('nsw,ncw->nsc', query, keys) * keys.shape[-1] ** -0.5
+        module, feats = identity
+        if module.mode == 'pointer':
+            keys = self.composer['kind'].weight[None] + module.keys(feats[..., :module.used])
+        scores = torch.einsum('nsw,ncw->nsc', query, keys) * keys.shape[-1] ** -0.5
+        heads = None
+        if module.mode == 'dense':
+            heads = self.bytes_of('composer', embedding, content[..., :2]).flatten(2)
+        return scores + module(hidden, feats, heads)
 
     def _keys(self, module, owner, embedding, content) -> torch.Tensor:
         heads = self.bytes_of(owner, embedding, content[..., :2]).flatten(2)
@@ -199,9 +217,14 @@ class NativeInterfaces(nn.Module):
         x = self.observe['trunk'](torch.cat((value, stored, asked, match), -1))
         return self.observe['status'](x), self.observe['attr'](x), self.observe['evidence'](x)
 
-    def apra_inputs(self, attr, z, r) -> tuple:
+    def apra_inputs(self, attr, z, r, fused_delta=None, gate_delta=None) -> tuple:
         x = torch.cat((attr, self.apra['z'](z), r), -1)
-        return self.apra['fuse'](x), torch.sigmoid(self.apra['gate'](x) + x.new_tensor((0.0, 2.0)))
+        fused, gate = self.apra['fuse'](x), self.apra['gate'](x) + x.new_tensor((0.0, 2.0))
+        if fused_delta is not None:
+            fused = fused + fused_delta
+        if gate_delta is not None:
+            gate = gate + gate_delta
+        return fused, torch.sigmoid(gate)
 
     def _counted(self, owner, embedding, window, reads_hot) -> tuple:
         """Similarity of each window byte to a learned code of the number of reads made."""
@@ -221,11 +244,14 @@ class NativeInterfaces(nn.Module):
         x = torch.cat((self.h['revision'](h0), self.revision['z'](z), self.revision['d'](d), attr, r, status), -1)
         return self.revision['net'](x)
 
-    def point(self, embedding, window, r, h0, attr, status, slots_hot, reads_hot, z, content, mask) -> torch.Tensor:
+    def point(self, embedding, window, r, h0, attr, status, slots_hot, reads_hot, z, content, mask, *,
+              bias=None) -> torch.Tensor:
         """``[n, C + 1]``: copy the first byte of a visible candidate, or (last) use the computed latent."""
         x = torch.cat((r, self.h['output'](h0), attr, self.output['z'](z), status, slots_hot, reads_hot,
                        *self._counted('output', embedding, window, reads_hot)), -1)
         out = self.output['state'](x)
+        if bias is not None:
+            out = out + bias
         keys = self._keys(self.output, 'output', embedding, content)
         pointer = torch.einsum('nw,ncw->nc', out[:, :-1], keys) * keys.shape[-1] ** -0.5
         return torch.cat((pointer.masked_fill(~mask, -1e9), out[:, -1:]), -1)

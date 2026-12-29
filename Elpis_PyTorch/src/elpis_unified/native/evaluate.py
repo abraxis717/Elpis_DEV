@@ -26,10 +26,13 @@ def direct(tower, ep) -> torch.Tensor:
 
 
 def records(tower, ep, opt: engine.Options = engine.Options(), *, graph0: int = 0, base=None,
-            control: bool = True) -> dict:
-    """One row per scored position; ``control=False`` scores the direct path alone (the paired reference)."""
+            control: bool = True, out: dict | None = None) -> dict:
+    """One row per scored position; ``control=False`` scores the direct path alone (the paired reference).
+    ``out`` scores an execution already run elsewhere (the ``run_episode`` report format)."""
     with torch.no_grad():
-        if control:
+        if out is not None:
+            pass
+        elif control:
             out = engine.run_episode(tower, ep, opt)
         else:
             empty = torch.zeros(ep.x.shape, dtype=torch.bool)

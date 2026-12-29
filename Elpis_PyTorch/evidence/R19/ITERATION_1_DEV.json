@@ -1,0 +1,625 @@
+{
+ "iteration": 1,
+ "code_commit": "870109a",
+ "steps": 13000,
+ "split": "dev only (battery after each stage, screen localization); no R19 model had been evaluated on test or sealed episodes",
+ "battery_by_stage": {
+  "base-40001": {
+   "b_interfaces": {
+    "lookup": 0.9364,
+    "chain": 0.8182,
+    "chase_d4": 0.0,
+    "tchain_d4": 0.0,
+    "counted_c6": 0.0,
+    "missing": 0.0,
+    "register_lookup": 0.013,
+    "live": 0.0,
+    "snapshot": 0.0,
+    "assoc4": 1.0,
+    "equal": 0.9062,
+    "sum": 0.0,
+    "accum": 0.7188,
+    "movedq": 0.0,
+    "works": 0.0,
+    "multi": 0.0,
+    "local": 0.9758
+   },
+   "c_pairs": {
+    "lookup": 0.9988,
+    "chain": 0.9964,
+    "chase_d4": 0.0469,
+    "tchain_d4": 0.4531,
+    "counted_c6": 0.0,
+    "missing": 1.0,
+    "register_lookup": 0.4167,
+    "live": 0.4219,
+    "snapshot": 0.0,
+    "assoc4": 1.0,
+    "equal": 1.0,
+    "sum": 0.0469,
+    "accum": 0.7656,
+    "movedq": 0.0,
+    "works": 0.2031,
+    "multi": 0.0938,
+    "local": 0.996
+   },
+   "d_recurrent": {
+    "lookup": 0.9555,
+    "chain": 0.9402,
+    "chase_d4": 1.0,
+    "tchain_d4": 0.0469,
+    "counted_c6": 0.0312,
+    "missing": 1.0,
+    "register_lookup": 0.9375,
+    "live": 0.9844,
+    "snapshot": 0.3594,
+    "assoc4": 1.0,
+    "equal": 1.0,
+    "sum": 0.1875,
+    "accum": 0.8125,
+    "movedq": 0.0,
+    "works": 0.125,
+    "multi": 0.8594,
+    "local": 0.9032
+   },
+   "e_schedule": {
+    "lookup": 0.8338,
+    "chain": 0.7769,
+    "chase_d4": 0.7031,
+    "tchain_d4": 1.0,
+    "counted_c6": 0.0,
+    "missing": 1.0,
+    "register_lookup": 0.9974,
+    "live": 1.0,
+    "snapshot": 1.0,
+    "assoc4": 1.0,
+    "equal": 1.0,
+    "sum": 0.4688,
+    "accum": 1.0,
+    "movedq": 0.9688,
+    "works": 0.0156,
+    "multi": 1.0,
+    "local": 0.5827
+   },
+   "f_joint": {
+    "lookup": 0.8394,
+    "chain": 0.7925,
+    "chase_d4": 1.0,
+    "tchain_d4": 1.0,
+    "counted_c6": 0.0,
+    "missing": 1.0,
+    "register_lookup": 1.0,
+    "live": 1.0,
+    "snapshot": 1.0,
+    "assoc4": 1.0,
+    "equal": 1.0,
+    "sum": 0.6094,
+    "accum": 1.0,
+    "movedq": 1.0,
+    "works": 0.9531,
+    "multi": 1.0,
+    "local": 0.5706
+   }
+  },
+  "base-7": {
+   "b_interfaces": {
+    "lookup": 0.5547,
+    "chain": 0.4207,
+    "chase_d4": 0.0,
+    "tchain_d4": 0.0,
+    "counted_c6": 0.0,
+    "missing": 0.0,
+    "register_lookup": 0.0625,
+    "live": 0.0938,
+    "snapshot": 0.0,
+    "assoc4": 1.0,
+    "equal": 0.7031,
+    "sum": 0.0,
+    "accum": 0.7031,
+    "movedq": 0.0,
+    "works": 0.0,
+    "multi": 0.0,
+    "local": 0.4778
+   },
+   "c_pairs": {
+    "lookup": 0.9933,
+    "chain": 0.9926,
+    "chase_d4": 0.0469,
+    "tchain_d4": 1.0,
+    "counted_c6": 0.0,
+    "missing": 0.4688,
+    "register_lookup": 0.4453,
+    "live": 0.3594,
+    "snapshot": 0.0,
+    "assoc4": 1.0,
+    "equal": 0.0,
+    "sum": 0.2188,
+    "accum": 0.2031,
+    "movedq": 0.3594,
+    "works": 0.4531,
+    "multi": 0.0469,
+    "local": 1.0
+   },
+   "d_recurrent": {
+    "lookup": 0.6909,
+    "chain": 0.687,
+    "chase_d4": 0.0469,
+    "tchain_d4": 1.0,
+    "counted_c6": 0.1719,
+    "missing": 0.9219,
+    "register_lookup": 0.9974,
+    "live": 1.0,
+    "snapshot": 1.0,
+    "assoc4": 1.0,
+    "equal": 1.0,
+    "sum": 0.4375,
+    "accum": 0.1406,
+    "movedq": 0.9375,
+    "works": 0.6562,
+    "multi": 1.0,
+    "local": 0.4758
+   },
+   "e_schedule": {
+    "lookup": 0.8919,
+    "chain": 0.8905,
+    "chase_d4": 0.6094,
+    "tchain_d4": 1.0,
+    "counted_c6": 0.0781,
+    "missing": 1.0,
+    "register_lookup": 0.6276,
+    "live": 0.7812,
+    "snapshot": 0.0781,
+    "assoc4": 1.0,
+    "equal": 1.0,
+    "sum": 0.5156,
+    "accum": 0.9531,
+    "movedq": 1.0,
+    "works": 0.2188,
+    "multi": 1.0,
+    "local": 0.7258
+   },
+   "f_joint": {
+    "lookup": 0.9151,
+    "chain": 0.9102,
+    "chase_d4": 1.0,
+    "tchain_d4": 0.9062,
+    "counted_c6": 0.0,
+    "missing": 1.0,
+    "register_lookup": 1.0,
+    "live": 1.0,
+    "snapshot": 1.0,
+    "assoc4": 1.0,
+    "equal": 1.0,
+    "sum": 0.5781,
+    "accum": 1.0,
+    "movedq": 1.0,
+    "works": 0.0,
+    "multi": 1.0,
+    "local": 0.6774
+   }
+  },
+  "base-123": {
+   "b_interfaces": {
+    "lookup": 0.8392,
+    "chain": 0.7229,
+    "chase_d4": 0.0625,
+    "tchain_d4": 0.0,
+    "counted_c6": 0.0,
+    "missing": 0.0,
+    "register_lookup": 0.0,
+    "live": 0.0,
+    "snapshot": 0.0781,
+    "assoc4": 1.0,
+    "equal": 0.9062,
+    "sum": 0.0,
+    "accum": 0.7969,
+    "movedq": 0.0,
+    "works": 0.0,
+    "multi": 0.0,
+    "local": 0.877
+   },
+   "c_pairs": {
+    "lookup": 0.9711,
+    "chain": 0.9681,
+    "chase_d4": 0.0781,
+    "tchain_d4": 1.0,
+    "counted_c6": 0.0,
+    "missing": 1.0,
+    "register_lookup": 1.0,
+    "live": 1.0,
+    "snapshot": 1.0,
+    "assoc4": 1.0,
+    "equal": 1.0,
+    "sum": 0.1875,
+    "accum": 0.875,
+    "movedq": 0.3125,
+    "works": 0.0,
+    "multi": 0.125,
+    "local": 0.9315
+   },
+   "d_recurrent": {
+    "lookup": 0.9466,
+    "chain": 0.935,
+    "chase_d4": 0.9219,
+    "tchain_d4": 1.0,
+    "counted_c6": 0.0156,
+    "missing": 0.3594,
+    "register_lookup": 0.9531,
+    "live": 0.9688,
+    "snapshot": 1.0,
+    "assoc4": 1.0,
+    "equal": 1.0,
+    "sum": 0.2188,
+    "accum": 0.7031,
+    "movedq": 0.9219,
+    "works": 0.9531,
+    "multi": 1.0,
+    "local": 0.8851
+   },
+   "e_schedule": {
+    "lookup": 0.9141,
+    "chain": 0.8737,
+    "chase_d4": 0.0938,
+    "tchain_d4": 1.0,
+    "counted_c6": 0.0312,
+    "missing": 1.0,
+    "register_lookup": 1.0,
+    "live": 1.0,
+    "snapshot": 1.0,
+    "assoc4": 1.0,
+    "equal": 0.9844,
+    "sum": 0.4219,
+    "accum": 0.9531,
+    "movedq": 0.9844,
+    "works": 0.0,
+    "multi": 1.0,
+    "local": 0.7681
+   },
+   "f_joint": {
+    "lookup": 0.8662,
+    "chain": 0.8363,
+    "chase_d4": 0.0781,
+    "tchain_d4": 1.0,
+    "counted_c6": 0.0,
+    "missing": 1.0,
+    "register_lookup": 1.0,
+    "live": 1.0,
+    "snapshot": 1.0,
+    "assoc4": 1.0,
+    "equal": 1.0,
+    "sum": 0.8906,
+    "accum": 1.0,
+    "movedq": 1.0,
+    "works": 0.0,
+    "multi": 1.0,
+    "local": 0.5948
+   }
+  },
+  "gru_controller-40001": {
+   "b_interfaces": {
+    "lookup": 0.9883,
+    "chain": 0.8612,
+    "chase_d4": 0.0,
+    "tchain_d4": 0.0,
+    "counted_c6": 0.0,
+    "missing": 0.0,
+    "register_lookup": 0.0078,
+    "live": 0.0,
+    "snapshot": 0.0,
+    "assoc4": 1.0,
+    "equal": 1.0,
+    "sum": 0.0,
+    "accum": 0.7969,
+    "movedq": 0.0,
+    "works": 0.0,
+    "multi": 0.0,
+    "local": 0.9919
+   },
+   "c_pairs": {
+    "lookup": 0.9907,
+    "chain": 0.9916,
+    "chase_d4": 0.0938,
+    "tchain_d4": 1.0,
+    "counted_c6": 0.0,
+    "missing": 1.0,
+    "register_lookup": 1.0,
+    "live": 1.0,
+    "snapshot": 0.9375,
+    "assoc4": 1.0,
+    "equal": 1.0,
+    "sum": 0.1562,
+    "accum": 1.0,
+    "movedq": 0.3125,
+    "works": 0.0781,
+    "multi": 0.1719,
+    "local": 0.9758
+   },
+   "d_recurrent": {
+    "lookup": 0.7227,
+    "chain": 0.6567,
+    "chase_d4": 0.5312,
+    "tchain_d4": 0.8281,
+    "counted_c6": 0.0,
+    "missing": 1.0,
+    "register_lookup": 0.9974,
+    "live": 0.9844,
+    "snapshot": 0.9531,
+    "assoc4": 1.0,
+    "equal": 1.0,
+    "sum": 0.1875,
+    "accum": 0.8906,
+    "movedq": 1.0,
+    "works": 0.1094,
+    "multi": 1.0,
+    "local": 0.256
+   },
+   "e_schedule": {
+    "lookup": 0.9685,
+    "chain": 0.9557,
+    "chase_d4": 0.9375,
+    "tchain_d4": 1.0,
+    "counted_c6": 0.0,
+    "missing": 0.9844,
+    "register_lookup": 1.0,
+    "live": 1.0,
+    "snapshot": 1.0,
+    "assoc4": 1.0,
+    "equal": 1.0,
+    "sum": 0.5156,
+    "accum": 0.875,
+    "movedq": 0.875,
+    "works": 0.2344,
+    "multi": 1.0,
+    "local": 0.9133
+   },
+   "f_joint": {
+    "lookup": 0.8746,
+    "chain": 0.8439,
+    "chase_d4": 1.0,
+    "tchain_d4": 1.0,
+    "counted_c6": 0.0,
+    "missing": 1.0,
+    "register_lookup": 1.0,
+    "live": 1.0,
+    "snapshot": 1.0,
+    "assoc4": 1.0,
+    "equal": 1.0,
+    "sum": 0.75,
+    "accum": 1.0,
+    "movedq": 1.0,
+    "works": 0.0156,
+    "multi": 1.0,
+    "local": 0.6895
+   }
+  }
+ },
+ "screen_localization": {
+  "seeds": [
+   40001,
+   7,
+   123
+  ],
+  "totals": {
+   "INCORRECT_DECODE": 4159,
+   "FALSE_DIRECT": 610,
+   "WRONG_FIRST_OPERAND": 562,
+   "WRONG_SECOND_OPERAND": 515,
+   "INCORRECT_REFINEMENT": 64,
+   "FALSE_UNRESOLVED": 51,
+   "WRONG_INITIAL_OPERATION": 38,
+   "PREMATURE_FINISH": 11,
+   "UNNECESSARY_CONTINUATION": 1
+  },
+  "entries": {
+   "r13_temporal": {
+    "failed": 2213,
+    "scored": 3072,
+    "categories": {
+     "INCORRECT_DECODE": 2213
+    }
+   },
+   "r13_local": {
+    "failed": 1160,
+    "scored": 2976,
+    "categories": {
+     "INCORRECT_DECODE": 1160
+    }
+   },
+   "r14_register_chain": {
+    "failed": 387,
+    "scored": 576,
+    "categories": {
+     "WRONG_SECOND_OPERAND": 387
+    }
+   },
+   "r13_lookup": {
+    "failed": 363,
+    "scored": 2452,
+    "categories": {
+     "INCORRECT_DECODE": 363
+    }
+   },
+   "r13_chain": {
+    "failed": 346,
+    "scored": 2446,
+    "categories": {
+     "INCORRECT_DECODE": 346
+    }
+   },
+   "walk_c4": {
+    "failed": 192,
+    "scored": 192,
+    "categories": {
+     "WRONG_FIRST_OPERAND": 128,
+     "FALSE_DIRECT": 64
+    }
+   },
+   "counted_c6": {
+    "failed": 192,
+    "scored": 192,
+    "categories": {
+     "WRONG_FIRST_OPERAND": 128,
+     "INCORRECT_REFINEMENT": 62,
+     "PREMATURE_FINISH": 2
+    }
+   },
+   "lives": {
+    "failed": 189,
+    "scored": 192,
+    "categories": {
+     "WRONG_FIRST_OPERAND": 125,
+     "FALSE_DIRECT": 64
+    }
+   },
+   "works": {
+    "failed": 132,
+    "scored": 192,
+    "categories": {
+     "WRONG_FIRST_OPERAND": 132
+    }
+   },
+   "register_chase": {
+    "failed": 128,
+    "scored": 192,
+    "categories": {
+     "WRONG_SECOND_OPERAND": 128
+    }
+   },
+   "equal_fresh": {
+    "failed": 123,
+    "scored": 192,
+    "categories": {
+     "FALSE_DIRECT": 92,
+     "WRONG_INITIAL_OPERATION": 13,
+     "WRONG_FIRST_OPERAND": 10,
+     "PREMATURE_FINISH": 6,
+     "INCORRECT_REFINEMENT": 2
+    }
+   },
+   "select_fresh": {
+    "failed": 123,
+    "scored": 192,
+    "categories": {
+     "FALSE_DIRECT": 90,
+     "WRONG_INITIAL_OPERATION": 15,
+     "WRONG_FIRST_OPERAND": 14,
+     "PREMATURE_FINISH": 3,
+     "UNNECESSARY_CONTINUATION": 1
+    }
+   },
+   "tchain_fresh": {
+    "failed": 98,
+    "scored": 192,
+    "categories": {
+     "FALSE_DIRECT": 68,
+     "FALSE_UNRESOLVED": 15,
+     "WRONG_INITIAL_OPERATION": 10,
+     "WRONG_FIRST_OPERAND": 5
+    }
+   },
+   "unresolved_loop": {
+    "failed": 66,
+    "scored": 192,
+    "categories": {
+     "FALSE_DIRECT": 66
+    }
+   },
+   "chase_d2": {
+    "failed": 64,
+    "scored": 192,
+    "categories": {
+     "FALSE_DIRECT": 64
+    }
+   },
+   "chase_d8": {
+    "failed": 62,
+    "scored": 192,
+    "categories": {
+     "FALSE_DIRECT": 62
+    }
+   },
+   "owner": {
+    "failed": 59,
+    "scored": 192,
+    "categories": {
+     "FALSE_DIRECT": 40,
+     "WRONG_FIRST_OPERAND": 19
+    }
+   },
+   "sum": {
+    "failed": 54,
+    "scored": 192,
+    "categories": {
+     "INCORRECT_DECODE": 54
+    }
+   },
+   "larger": {
+    "failed": 21,
+    "scored": 192,
+    "categories": {
+     "INCORRECT_DECODE": 21
+    }
+   },
+   "tchain_d12": {
+    "failed": 11,
+    "scored": 192,
+    "categories": {
+     "FALSE_UNRESOLVED": 11
+    }
+   },
+   "tchain_d8": {
+    "failed": 10,
+    "scored": 192,
+    "categories": {
+     "FALSE_UNRESOLVED": 10
+    }
+   },
+   "tchain_d16": {
+    "failed": 8,
+    "scored": 192,
+    "categories": {
+     "FALSE_UNRESOLVED": 8
+    }
+   },
+   "tchain_d4": {
+    "failed": 7,
+    "scored": 192,
+    "categories": {
+     "FALSE_UNRESOLVED": 7
+    }
+   },
+   "join": {
+    "failed": 2,
+    "scored": 192,
+    "categories": {
+     "INCORRECT_DECODE": 2
+    }
+   },
+   "owned": {
+    "failed": 1,
+    "scored": 192,
+    "categories": {
+     "WRONG_FIRST_OPERAND": 1
+    }
+   }
+  }
+ },
+ "train": {
+  "base-40001": {
+   "seconds": 2434.0,
+   "steps": 13000
+  },
+  "base-7": {
+   "seconds": 2479.0,
+   "steps": 13000
+  },
+  "base-123": {
+   "seconds": 2481.2,
+   "steps": 13000
+  },
+  "gru_controller-40001": {
+   "seconds": 1256.9,
+   "steps": 13000
+  }
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "programme": "ELPIS_RELATIONAL_BINDING_AND_GROUNDING_R20",
+ "predecessor": "R19",
+ "predecessor_head": "cd3f5b37879bc1081ffa01933fd2e2cd80856d69",
+ "predecessor_tested_code": "c2f1c8a8e2385d1c80fa9d48e47e2cfb9143f958",
+ "python": "3.11.18",
+ "torch": "2.8.0+cu128",
+ "seeds": {
+  "40001": {
+   "capabilities": {
+    "DIRECT": 0.7025,
+    "LOOKUP": 0.9903,
+    "TWO_HOP": 0.9958,
+    "DEPTH_4": 1.0,
+    "DEPTH_8": 1.0,
+    "DEPTH_16": 1.0,
+    "APRA_NATIVE_REFINEMENTS": 0.6,
+    "REGISTER_RETENTION": 1.0,
+    "REGISTER_CHAIN": 0.7604,
+    "DELAYED_RECALL": 1.0,
+    "TEMPORAL_CREDIT": 1.0,
+    "UNSEEN_IDENTITIES": 0.3967,
+    "RELATIONAL_COMPOSITION": 0.5889,
+    "REVISION": 1.0,
+    "MISSING_EVIDENCE": 0.6648,
+    "CARRIED_STATE": 0.7901,
+    "OPERAND_SELECTION": 0.7966,
+    "TERMINATION": {
+     "premature_mean": 0.1221,
+     "overshoot_mean": 0.0068,
+     "terminal_precision": 0.9988,
+     "terminal_recall": 1.0
+    }
+   },
+   "localization_screen_totals": {
+    "WRONG_FIRST_OPERAND": 102,
+    "FALSE_DIRECT": 86,
+    "INCORRECT_DECODE": 78,
+    "WRONG_SECOND_OPERAND": 71,
+    "PREMATURE_FINISH": 66,
+    "WRONG_INITIAL_OPERATION": 5,
+    "FALSE_UNRESOLVED": 1
+   },
+   "reproduction": {
+    "arrays": 3186,
+    "arrays_differing": 0,
+    "entries": 118,
+    "summaries_differing": 0,
+    "localization_identical": true
+   }
+  },
+  "7": {
+   "capabilities": {
+    "DIRECT": 0.6939,
+    "LOOKUP": 0.9723,
+    "TWO_HOP": 0.9889,
+    "DEPTH_4": 1.0,
+    "DEPTH_8": 1.0,
+    "DEPTH_16": 1.0,
+    "APRA_NATIVE_REFINEMENTS": 0.6008,
+    "REGISTER_RETENTION": 1.0,
+    "REGISTER_CHAIN": 0.0069,
+    "DELAYED_RECALL": 0.9961,
+    "TEMPORAL_CREDIT": 1.0,
+    "UNSEEN_IDENTITIES": 0.3411,
+    "RELATIONAL_COMPOSITION": 0.0,
+    "REVISION": 1.0,
+    "MISSING_EVIDENCE": 0.6344,
+    "CARRIED_STATE": 0.7773,
+    "OPERAND_SELECTION": 0.7028,
+    "TERMINATION": {
+     "premature_mean": 0.15,
+     "overshoot_mean": 0.0237,
+     "terminal_precision": 1.0,
+     "terminal_recall": 1.0
+    }
+   },
+   "localization_screen_totals": {
+    "WRONG_SECOND_OPERAND": 252,
+    "FALSE_DIRECT": 223,
+    "WRONG_FIRST_OPERAND": 186,
+    "INCORRECT_DECODE": 95,
+    "INCORRECT_REFINEMENT": 64,
+    "WRONG_INITIAL_OPERATION": 21,
+    "PREMATURE_FINISH": 1
+   },
+   "reproduction": {
+    "arrays": 3186,
+    "arrays_differing": 0,
+    "entries": 118,
+    "summaries_differing": 0,
+    "localization_identical": true
+   }
+  },
+  "123": {
+   "capabilities": {
+    "DIRECT": 0.7043,
+    "LOOKUP": 0.9839,
+    "TWO_HOP": 0.9903,
+    "DEPTH_4": 1.0,
+    "DEPTH_8": 1.0,
+    "DEPTH_16": 1.0,
+    "APRA_NATIVE_REFINEMENTS": 0.6086,
+    "REGISTER_RETENTION": 1.0,
+    "REGISTER_CHAIN": 0.0,
+    "DELAYED_RECALL": 1.0,
+    "TEMPORAL_CREDIT": 1.0,
+    "UNSEEN_IDENTITIES": 0.4049,
+    "RELATIONAL_COMPOSITION": 0.2354,
+    "REVISION": 1.0,
+    "MISSING_EVIDENCE": 0.825,
+    "CARRIED_STATE": 0.7695,
+    "OPERAND_SELECTION": 0.7488,
+    "TERMINATION": {
+     "premature_mean": 0.0598,
+     "overshoot_mean": 0.0451,
+     "terminal_precision": 1.0,
+     "terminal_recall": 1.0
+    }
+   },
+   "localization_screen_totals": {
+    "WRONG_FIRST_OPERAND": 268,
+    "WRONG_SECOND_OPERAND": 256,
+    "INCORRECT_DECODE": 80,
+    "FALSE_DIRECT": 52,
+    "WRONG_INITIAL_OPERATION": 42,
+    "FALSE_UNRESOLVED": 37,
+    "INCORRECT_REFINEMENT": 23,
+    "PREMATURE_FINISH": 9
+   },
+   "reproduction": {
+    "arrays": 3186,
+    "arrays_differing": 0,
+    "entries": 118,
+    "summaries_differing": 0,
+    "localization_identical": true
+   }
+  }
+ }
+}

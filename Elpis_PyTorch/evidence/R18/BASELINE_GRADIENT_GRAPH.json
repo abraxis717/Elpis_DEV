@@ -1,0 +1,523 @@
+{
+ "ordinary_training_gradient_reach": {
+  "answer": [
+   "apra",
+   "compute",
+   "observe",
+   "orient",
+   "output",
+   "revision"
+  ],
+  "compute": [
+   "apra",
+   "compute",
+   "observe",
+   "orient"
+  ],
+  "engage": [
+   "orient"
+  ],
+  "memory_gate": [
+   "memory"
+  ],
+  "memory_operand": [
+   "memory"
+  ],
+  "operand": [
+   "apra",
+   "composer",
+   "observe",
+   "orient",
+   "revision"
+  ],
+  "operation": [
+   "apra",
+   "decide",
+   "observe",
+   "orient",
+   "revision"
+  ],
+  "output": [
+   "apra",
+   "observe",
+   "orient",
+   "output",
+   "revision"
+  ],
+  "status": [
+   "observe"
+  ]
+ },
+ "autonomous_executions": {
+  "bytes": 9896,
+  "engaged_positions": 1113,
+  "query": 2511,
+  "store": 442,
+  "refine": 0,
+  "revise": 27,
+  "finish": 1033,
+  "unresolved": 80,
+  "ersa_steps_per_byte": 2,
+  "memory_interface_per_byte": 1,
+  "engage_router_per_byte": 1
+ },
+ "stage_changes": {
+  "seed": 1,
+  "schedule": "R17 parent (R16 c_all2), half scale",
+  "measured_from": "stage checkpoints",
+  "stages": [
+   {
+    "stage": "s2_route",
+    "steps": 300,
+    "permitted": [
+     "memory",
+     "orient"
+    ],
+    "changed": {
+     "orient": {
+      "tensors_changed": 7,
+      "tensors": 7,
+      "l2_change": 17.7472
+     },
+     "memory": {
+      "tensors_changed": 7,
+      "tensors": 7,
+      "l2_change": 14.714
+     }
+    },
+    "changed_without_permission": [],
+    "permitted_without_change": []
+   },
+   {
+    "stage": "s2_memory",
+    "steps": 1500,
+    "permitted": [
+     "memory"
+    ],
+    "changed": {
+     "memory": {
+      "tensors_changed": 7,
+      "tensors": 7,
+      "l2_change": 24.5306
+     }
+    },
+    "changed_without_permission": [],
+    "permitted_without_change": []
+   },
+   {
+    "stage": "s2_harp",
+    "steps": 300,
+    "permitted": [
+     "composer",
+     "observe"
+    ],
+    "changed": {
+     "composer": {
+      "tensors_changed": 12,
+      "tensors": 12,
+      "l2_change": 19.0514
+     },
+     "observe": {
+      "tensors_changed": 11,
+      "tensors": 11,
+      "l2_change": 15.6505
+     }
+    },
+    "changed_without_permission": [],
+    "permitted_without_change": []
+   },
+   {
+    "stage": "s2_decide",
+    "steps": 300,
+    "permitted": [
+     "decide"
+    ],
+    "changed": {
+     "decide": {
+      "tensors_changed": 7,
+      "tensors": 7,
+      "l2_change": 7.4671
+     }
+    },
+    "changed_without_permission": [],
+    "permitted_without_change": []
+   },
+   {
+    "stage": "s2_bind",
+    "steps": 600,
+    "permitted": [
+     "compute",
+     "output"
+    ],
+    "changed": {
+     "output": {
+      "tensors_changed": 11,
+      "tensors": 11,
+      "l2_change": 13.4133
+     },
+     "compute": {
+      "tensors_changed": 8,
+      "tensors": 8,
+      "l2_change": 21.9143
+     }
+    },
+    "changed_without_permission": [],
+    "permitted_without_change": []
+   },
+   {
+    "stage": "s2_compute",
+    "steps": 2000,
+    "permitted": [
+     "compute"
+    ],
+    "changed": {
+     "compute": {
+      "tensors_changed": 8,
+      "tensors": 8,
+      "l2_change": 37.3888
+     }
+    },
+    "changed_without_permission": [],
+    "permitted_without_change": []
+   },
+   {
+    "stage": "s2_revise",
+    "steps": 200,
+    "permitted": [
+     "composer",
+     "decide",
+     "revision"
+    ],
+    "changed": {
+     "composer": {
+      "tensors_changed": 12,
+      "tensors": 12,
+      "l2_change": 5.0152
+     },
+     "decide": {
+      "tensors_changed": 7,
+      "tensors": 7,
+      "l2_change": 5.5049
+     },
+     "revision": {
+      "tensors_changed": 8,
+      "tensors": 8,
+      "l2_change": 4.5662
+     }
+    },
+    "changed_without_permission": [],
+    "permitted_without_change": []
+   },
+   {
+    "stage": "s3_harp_apra",
+    "steps": 400,
+    "permitted": [
+     "apra",
+     "composer",
+     "decide",
+     "observe",
+     "output"
+    ],
+    "changed": {
+     "composer": {
+      "tensors_changed": 12,
+      "tensors": 12,
+      "l2_change": 10.3612
+     },
+     "observe": {
+      "tensors_changed": 11,
+      "tensors": 11,
+      "l2_change": 8.6466
+     },
+     "output": {
+      "tensors_changed": 11,
+      "tensors": 11,
+      "l2_change": 5.3483
+     },
+     "decide": {
+      "tensors_changed": 7,
+      "tensors": 7,
+      "l2_change": 6.9273
+     },
+     "apra": {
+      "tensors_changed": 5,
+      "tensors": 5,
+      "l2_change": 6.5244
+     }
+    },
+    "changed_without_permission": [],
+    "permitted_without_change": []
+   },
+   {
+    "stage": "s3_ersa",
+    "steps": 400,
+    "permitted": [
+     "composer",
+     "memory",
+     "orient",
+     "output"
+    ],
+    "changed": {
+     "orient": {
+      "tensors_changed": 7,
+      "tensors": 7,
+      "l2_change": 7.2396
+     },
+     "memory": {
+      "tensors_changed": 7,
+      "tensors": 7,
+      "l2_change": 6.5631
+     },
+     "composer": {
+      "tensors_changed": 12,
+      "tensors": 12,
+      "l2_change": 5.3841
+     },
+     "output": {
+      "tensors_changed": 11,
+      "tensors": 11,
+      "l2_change": 4.5104
+     }
+    },
+    "changed_without_permission": [],
+    "permitted_without_change": []
+   },
+   {
+    "stage": "s3_apra_decode",
+    "steps": 400,
+    "permitted": [
+     "apra",
+     "compute",
+     "observe",
+     "output"
+    ],
+    "changed": {
+     "observe": {
+      "tensors_changed": 11,
+      "tensors": 11,
+      "l2_change": 8.6778
+     },
+     "output": {
+      "tensors_changed": 11,
+      "tensors": 11,
+      "l2_change": 11.4621
+     },
+     "compute": {
+      "tensors_changed": 8,
+      "tensors": 8,
+      "l2_change": 16.7073
+     },
+     "apra": {
+      "tensors_changed": 5,
+      "tensors": 5,
+      "l2_change": 5.6553
+     }
+    },
+    "changed_without_permission": [],
+    "permitted_without_change": []
+   },
+   {
+    "stage": "s3_output",
+    "steps": 1500,
+    "permitted": [
+     "output"
+    ],
+    "changed": {
+     "output": {
+      "tensors_changed": 11,
+      "tensors": 11,
+      "l2_change": 9.5276
+     }
+    },
+    "changed_without_permission": [],
+    "permitted_without_change": []
+   },
+   {
+    "stage": "s4_compose",
+    "steps": 1500,
+    "permitted": [
+     "apra",
+     "composer",
+     "compute",
+     "decide",
+     "memory",
+     "observe",
+     "orient",
+     "output",
+     "revision"
+    ],
+    "changed": {
+     "orient": {
+      "tensors_changed": 7,
+      "tensors": 7,
+      "l2_change": 16.185
+     },
+     "memory": {
+      "tensors_changed": 7,
+      "tensors": 7,
+      "l2_change": 9.1933
+     },
+     "composer": {
+      "tensors_changed": 12,
+      "tensors": 12,
+      "l2_change": 19.1894
+     },
+     "observe": {
+      "tensors_changed": 11,
+      "tensors": 11,
+      "l2_change": 18.5275
+     },
+     "output": {
+      "tensors_changed": 11,
+      "tensors": 11,
+      "l2_change": 22.7138
+     },
+     "compute": {
+      "tensors_changed": 8,
+      "tensors": 8,
+      "l2_change": 29.8612
+     },
+     "decide": {
+      "tensors_changed": 7,
+      "tensors": 7,
+      "l2_change": 16.0906
+     },
+     "revision": {
+      "tensors_changed": 8,
+      "tensors": 8,
+      "l2_change": 8.1796
+     },
+     "apra": {
+      "tensors_changed": 5,
+      "tensors": 5,
+      "l2_change": 10.2228
+     }
+    },
+    "changed_without_permission": [],
+    "permitted_without_change": []
+   },
+   {
+    "stage": "s5_auto",
+    "steps": 1200,
+    "permitted": [
+     "apra",
+     "composer",
+     "compute",
+     "decide",
+     "memory",
+     "orient",
+     "output",
+     "revision"
+    ],
+    "changed": {
+     "orient": {
+      "tensors_changed": 7,
+      "tensors": 7,
+      "l2_change": 9.369
+     },
+     "memory": {
+      "tensors_changed": 7,
+      "tensors": 7,
+      "l2_change": 5.8664
+     },
+     "composer": {
+      "tensors_changed": 12,
+      "tensors": 12,
+      "l2_change": 9.0285
+     },
+     "output": {
+      "tensors_changed": 11,
+      "tensors": 11,
+      "l2_change": 12.1526
+     },
+     "compute": {
+      "tensors_changed": 8,
+      "tensors": 8,
+      "l2_change": 16.3974
+     },
+     "decide": {
+      "tensors_changed": 7,
+      "tensors": 7,
+      "l2_change": 9.6692
+     },
+     "revision": {
+      "tensors_changed": 8,
+      "tensors": 8,
+      "l2_change": 2.839
+     },
+     "apra": {
+      "tensors_changed": 5,
+      "tensors": 5,
+      "l2_change": 5.732
+     }
+    },
+    "changed_without_permission": [],
+    "permitted_without_change": []
+   },
+   {
+    "stage": "s6_joint",
+    "steps": 1000,
+    "permitted": [
+     "apra",
+     "composer",
+     "compute",
+     "decide",
+     "memory",
+     "observe",
+     "orient",
+     "output",
+     "revision"
+    ],
+    "changed": {
+     "orient": {
+      "tensors_changed": 7,
+      "tensors": 7,
+      "l2_change": 4.4441
+     },
+     "memory": {
+      "tensors_changed": 7,
+      "tensors": 7,
+      "l2_change": 2.4198
+     },
+     "composer": {
+      "tensors_changed": 12,
+      "tensors": 12,
+      "l2_change": 2.6563
+     },
+     "observe": {
+      "tensors_changed": 11,
+      "tensors": 11,
+      "l2_change": 3.8747
+     },
+     "output": {
+      "tensors_changed": 11,
+      "tensors": 11,
+      "l2_change": 5.9047
+     },
+     "compute": {
+      "tensors_changed": 8,
+      "tensors": 8,
+      "l2_change": 8.5852
+     },
+     "decide": {
+      "tensors_changed": 7,
+      "tensors": 7,
+      "l2_change": 4.3648
+     },
+     "revision": {
+      "tensors_changed": 8,
+      "tensors": 8,
+      "l2_change": 0.3112
+     },
+     "apra": {
+      "tensors_changed": 5,
+      "tensors": 5,
+      "l2_change": 3.5294
+     }
+    },
+    "changed_without_permission": [],
+    "permitted_without_change": []
+   }
+  ]
+ }
+}

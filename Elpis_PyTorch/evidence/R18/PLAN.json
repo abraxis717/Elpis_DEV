@@ -1,0 +1,307 @@
+{
+ "programme": "ELPIS_SI_RECURRENT_ORCHESTRATION_R18",
+ "dated": "2026-12-27",
+ "seeds": {
+  "screen": 1,
+  "confirmation": [
+   40001,
+   7,
+   123
+  ]
+ },
+ "schedules": {
+  "screen": {
+   "scale": 0.5,
+   "updates": 3000,
+   "base": "parent-1 (half schedule)"
+  },
+  "confirmation": {
+   "scale": 1.0,
+   "updates": 6000
+  },
+  "from_scratch": {
+   "plan": "R16 c_all2 corrective with SI added",
+   "updates": 23200
+  }
+ },
+ "later_arms": "combined (ARM_17), dense_matched (ARM_18), compute_matched (ARM_19) and scratch_combined are fixed by dated amendment from the screen results, by the rules of PROTOCOL.md, before they train",
+ "arms": {
+  "r13_direct": {
+   "arm": "ARM_00",
+   "note": "R13 direct path alone",
+   "base": "parent",
+   "evaluate_only": "parent",
+   "direct_only": true
+  },
+  "parent": {
+   "arm": "ARM_01",
+   "note": "R17 parent checkpoint (R16 c_all2)",
+   "base": "parent",
+   "evaluate_only": "parent"
+  },
+  "factored": {
+   "arm": "ARM_02",
+   "note": "R17 factored stopping checkpoint",
+   "base": "parent",
+   "evaluate_only": "factored_nocounter"
+  },
+  "ct": {
+   "arm": "ARM_01c",
+   "note": "continuation control: ordinary stage permission, no new module",
+   "base": "parent"
+  },
+  "sel": {
+   "arm": "ARM_03",
+   "note": "event-conditioned selective learning",
+   "base": "parent",
+   "train": {
+    "selective": true
+   }
+  },
+  "sel_nodelay": {
+   "arm": "ARM_03-nodelay",
+   "note": "selective without delayed credit (training ablation)",
+   "base": "parent",
+   "train": {
+    "selective": true,
+    "delayed": false
+   }
+  },
+  "identity": {
+   "arm": "ARM_04",
+   "note": "identity-preserving operand features (mode by the identity study)",
+   "base": "parent",
+   "identity": "pointer"
+  },
+  "suff": {
+   "arm": "ARM_05",
+   "note": "additive sufficiency correction",
+   "base": "parent",
+   "sufficiency": "both"
+  },
+  "ct_preserve": {
+   "arm": "ARM_06-control",
+   "note": "decision preservation without selective learning",
+   "base": "parent",
+   "train": {
+    "preserve": true
+   }
+  },
+  "sel_preserve": {
+   "arm": "ARM_06",
+   "note": "selective learning plus decision preservation",
+   "base": "parent",
+   "train": {
+    "selective": true,
+    "preserve": true
+   }
+  },
+  "si_dense": {
+   "arm": "ARM_07",
+   "note": "persistent SI, dense recurrent transformation",
+   "base": "parent",
+   "si": {
+    "persist": true,
+    "attention": "dense"
+   }
+  },
+  "si_attention": {
+   "arm": "ARM_08",
+   "note": "persistent SI, joint faculty attention, one shared destination query",
+   "base": "parent",
+   "si": {
+    "persist": true,
+    "queries": "shared"
+   }
+  },
+  "si_dest": {
+   "arm": "ARM_09",
+   "note": "SI with destination-owned queries",
+   "base": "parent",
+   "si": {
+    "persist": true
+   }
+  },
+  "si_rec2": {
+   "arm": "ARM_10-control",
+   "note": "two internal applications, ordinary residual",
+   "base": "parent",
+   "si": {
+    "persist": true,
+    "recurrence": 2
+   }
+  },
+  "si_depth": {
+   "arm": "ARM_10",
+   "note": "two applications with state-conditioned Block Attention Residuals",
+   "base": "parent",
+   "si": {
+    "persist": true,
+    "recurrence": 2,
+    "depth": "conditioned"
+   }
+  },
+  "si_history": {
+   "arm": "ARM_11",
+   "note": "bounded history attention over 4 retained states",
+   "base": "parent",
+   "si": {
+    "persist": true,
+    "history": 4
+   }
+  },
+  "si_rec4": {
+   "arm": "ARM_12",
+   "note": "four internal applications of the shared block",
+   "base": "parent",
+   "si": {
+    "persist": true,
+    "recurrence": 4
+   }
+  },
+  "si_pair": {
+   "arm": "ARM_13",
+   "note": "two independent queries per dispatch",
+   "base": "parent",
+   "si": {
+    "persist": true,
+    "pair": true
+   }
+  },
+  "si_sel": {
+   "arm": "ARM_14",
+   "note": "SI with selective learning",
+   "base": "parent",
+   "si": {
+    "persist": true
+   },
+   "train": {
+    "selective": true
+   }
+  },
+  "si_sel_preserve": {
+   "arm": "ARM_15",
+   "note": "SI, selective learning and preservation",
+   "base": "parent",
+   "si": {
+    "persist": true
+   },
+   "train": {
+    "selective": true,
+    "preserve": true
+   }
+  },
+  "si_id_suff": {
+   "arm": "ARM_16",
+   "note": "SI with identity features and additive sufficiency",
+   "base": "parent",
+   "si": {
+    "persist": true
+   },
+   "identity": "pointer",
+   "sufficiency": "both"
+  },
+  "si_transient": {
+   "arm": "ARM_09-transient",
+   "note": "SI without state carried across positions",
+   "base": "parent",
+   "si": {
+    "persist": false
+   }
+  },
+  "si_gru": {
+   "arm": "ARM_20",
+   "note": "simplified recurrent controller without attention",
+   "base": "parent",
+   "si": {
+    "persist": true,
+    "attention": "gru"
+   }
+  },
+  "si_fixed": {
+   "arm": "ARM_21",
+   "note": "SI with the shared substrate held at initialization, selective",
+   "base": "parent",
+   "si": {
+    "persist": true
+   },
+   "train": {
+    "selective": true,
+    "core_frozen": true
+   }
+  },
+  "combined": {
+   "arm": "ARM_17",
+   "note": "advancing mechanisms together (amendment 3)",
+   "base": "parent",
+   "si": {
+    "persist": true,
+    "attention": "gru"
+   },
+   "sufficiency": "both"
+  },
+  "dense_matched": {
+   "arm": "ARM_18",
+   "note": "parameter-matched dense control of combined (amendment 3)",
+   "base": "parent",
+   "si": {
+    "persist": true,
+    "attention": "dense",
+    "dense_hidden": 8
+   },
+   "sufficiency": "both"
+  },
+  "compute_matched": {
+   "arm": "ARM_19",
+   "note": "dense control with at least combined's compute (amendment 3)",
+   "base": "parent",
+   "si": {
+    "persist": true,
+    "attention": "dense"
+   },
+   "sufficiency": "both"
+  },
+  "scratch_combined": {
+   "arm": "ARM_17-scratch",
+   "note": "combined from scratch on the parent's schedule",
+   "base": null,
+   "si": {
+    "persist": true,
+    "attention": "gru"
+   },
+   "sufficiency": "both"
+  }
+ },
+ "confirmation_arms": [
+  "ct",
+  "combined",
+  "si_gru",
+  "suff",
+  "si_dest",
+  "dense_matched",
+  "compute_matched",
+  "identity"
+ ],
+ "target_cells": {
+  "si_gru": [
+   "works",
+   "lives"
+  ],
+  "suff": [
+   "owner"
+  ],
+  "si_dest": [
+   "works"
+  ],
+  "combined": [
+   "works",
+   "lives",
+   "owner"
+  ],
+  "identity": [
+   "tchain_fresh",
+   "equal_fresh",
+   "select_fresh"
+  ]
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "act_compute_s8": {
+  "assays": {
+   "altrel": 1.0,
+   "comp2": 1.0,
+   "comp3": 1.0,
+   "cond": 0.5312,
+   "diff": 0.7188,
+   "fallback": 1.0,
+   "order": 1.0,
+   "pickby": 1.0,
+   "recx": 0.5859
+  },
+  "capabilities": {
+   "APRA_NATIVE_REFINEMENTS": 0.6,
+   "CARRIED_STATE": 0.8804,
+   "DELAYED_RECALL": 1.0,
+   "DEPTH_16": 1.0,
+   "DEPTH_4": 1.0,
+   "DEPTH_8": 1.0,
+   "DIRECT": 0.7025,
+   "LOOKUP": 0.9903,
+   "MISSING_EVIDENCE": 0.8914,
+   "OPERAND_SELECTION": 0.886,
+   "REGISTER_CHAIN": 0.9939,
+   "REGISTER_RETENTION": 1.0,
+   "RELATIONAL_COMPOSITION": 0.998,
+   "REVISION": 1.0,
+   "TEMPORAL_CREDIT": 1.0,
+   "TWO_HOP": 0.9958,
+   "UNSEEN_IDENTITIES": 0.5083
+  },
+  "mean_joint": 0.8482,
+  "multibyte": 0.9755,
+  "parameters": {
+   "act": 203587,
+   "decide": 57506,
+   "observe": 82087,
+   "orient": 4175,
+   "si": 125820
+  },
+  "total_parameters": 473175
+ },
+ "act_compute_s8fresh": {
+  "assays": {
+   "altrel": 1.0,
+   "comp2": 1.0,
+   "comp3": 1.0,
+   "cond": 0.7578,
+   "diff": 0.7891,
+   "fallback": 0.9844,
+   "order": 1.0,
+   "pickby": 1.0,
+   "recx": 0.9688
+  },
+  "capabilities": {
+   "APRA_NATIVE_REFINEMENTS": 0.6938,
+   "CARRIED_STATE": 0.8945,
+   "DELAYED_RECALL": 1.0,
+   "DEPTH_16": 1.0,
+   "DEPTH_4": 1.0,
+   "DEPTH_8": 1.0,
+   "DIRECT": 0.7025,
+   "LOOKUP": 0.9903,
+   "MISSING_EVIDENCE": 0.8922,
+   "OPERAND_SELECTION": 0.9049,
+   "REGISTER_CHAIN": 0.0781,
+   "REGISTER_RETENTION": 1.0,
+   "RELATIONAL_COMPOSITION": 1.0,
+   "REVISION": 1.0,
+   "TEMPORAL_CREDIT": 1.0,
+   "TWO_HOP": 0.9951,
+   "UNSEEN_IDENTITIES": 0.4822
+  },
+  "mean_joint": 0.8414,
+  "multibyte": 0.9951,
+  "parameters": {
+   "act": 203587,
+   "decide": 57506,
+   "observe": 82087,
+   "orient": 4175,
+   "si": 125820
+  },
+  "total_parameters": 473175
+ },
+ "paired": {
+  "entries": 118,
+  "largest_gains": {
+   "equal_fresh": 0.0781,
+   "inverse_fresh": 0.1562,
+   "join": 0.2188,
+   "r13_register_chain": 0.875,
+   "r14_register_chain": 0.8802,
+   "register_chase": 0.9922,
+   "select_fresh": 0.3672,
+   "three": 0.1562
+  },
+  "largest_losses": {
+   "counted_c6": -0.6211,
+   "counted_c8": -0.4688,
+   "equal_unseen": -0.0898,
+   "sum": -0.2773,
+   "walk_c6": -0.5,
+   "walk_c8": -0.1328,
+   "walk_cycle24": -0.3047,
+   "walk_cycle5": -0.1094
+  },
+  "mean_difference": 0.0068,
+  "significantly_better": 10,
+  "significantly_worse": 13
+ }
+}

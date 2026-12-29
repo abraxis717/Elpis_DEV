@@ -1,0 +1,108 @@
+{
+ "note": "tools/r21_chain_audit.py on the R20 development candidate (act_compute_s8), development split",
+ "seeds": {
+  "40001": {
+   "seed": 40001,
+   "arm": "act_compute_s8",
+   "split": "dev",
+   "entries": {
+    "r13_register_chain": {
+     "scored": 192,
+     "correct": 190,
+     "first_error": {
+      "CHAIN_KEY: hop 2 used another byte": 2
+     }
+    },
+    "r14_register_chain": {
+     "scored": 192,
+     "correct": 192,
+     "first_error": {}
+    },
+    "register_chase": {
+     "scored": 64,
+     "correct": 64,
+     "first_error": {}
+    }
+   },
+   "first_error_total": {
+    "CHAIN_KEY: hop 2 used another byte": 2
+   }
+  },
+  "7": {
+   "seed": 7,
+   "arm": "act_compute_s8",
+   "split": "dev",
+   "entries": {
+    "r13_register_chain": {
+     "scored": 192,
+     "correct": 82,
+     "first_error": {
+      "CHAIN_KEY: hop 2 used another byte": 86,
+      "CHAIN_KEY: hop 2 used the recalled node again": 24
+     }
+    },
+    "r14_register_chain": {
+     "scored": 192,
+     "correct": 81,
+     "first_error": {
+      "CHAIN_KEY: hop 2 used another byte": 102,
+      "CHAIN_KEY: hop 2 used the recalled node again": 9
+     }
+    },
+    "register_chase": {
+     "scored": 64,
+     "correct": 24,
+     "first_error": {
+      "CHAIN_KEY: hop 2 used another byte": 31,
+      "CHAIN_KEY: hop 2 used the recalled node again": 6,
+      "CHAIN_KEY: hop 3 used the recalled node again": 2,
+      "ANSWER_SELECTION": 1
+     }
+    }
+   },
+   "first_error_total": {
+    "CHAIN_KEY: hop 2 used another byte": 219,
+    "CHAIN_KEY: hop 2 used the recalled node again": 39,
+    "CHAIN_KEY: hop 3 used the recalled node again": 2,
+    "ANSWER_SELECTION": 1
+   }
+  },
+  "123": {
+   "seed": 123,
+   "arm": "act_compute_s8",
+   "split": "dev",
+   "entries": {
+    "r13_register_chain": {
+     "scored": 192,
+     "correct": 3,
+     "first_error": {
+      "CHAIN_KEY: hop 2 used another byte": 187,
+      "CHAIN_KEY: hop 2 used the recalled node again": 2
+     }
+    },
+    "r14_register_chain": {
+     "scored": 192,
+     "correct": 8,
+     "first_error": {
+      "CHAIN_KEY: hop 2 used another byte": 179,
+      "CHAIN_KEY: hop 2 used the recalled node again": 5
+     }
+    },
+    "register_chase": {
+     "scored": 64,
+     "correct": 0,
+     "first_error": {
+      "CHAIN_KEY: hop 2 used another byte": 60,
+      "CHAIN_KEY: hop 2 used the recalled node again": 3,
+      "CHAIN_KEY: hop 3 used the recalled node again": 1
+     }
+    }
+   },
+   "first_error_total": {
+    "CHAIN_KEY: hop 2 used another byte": 426,
+    "CHAIN_KEY: hop 2 used the recalled node again": 10,
+    "CHAIN_KEY: hop 3 used the recalled node again": 1
+   }
+  }
+ }
+}

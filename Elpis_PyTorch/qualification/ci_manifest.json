@@ -52,7 +52,11 @@
   "q15_control": 12,
   "q15_diagnosis": 14,
   "q16_native": 10,
-  "q17_relational_control": 14
+  "q17_relational_control": 14,
+  "q18_si": 45,
+  "q19_dispatch": 150,
+  "q20_relational": 240,
+  "q21_scale": 140
  },
  "suite_timeout_seconds": {
   "default": 900,
@@ -671,6 +675,99 @@
       "extended"
      ],
      "checks": 4
+    }
+   }
+  },
+  "q18_si": {
+   "groups": {
+    "mechanics": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 19
+    },
+    "learning": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 10
+    },
+    "runtime": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 7
+    }
+   }
+  },
+  "q19_dispatch": {
+   "groups": {
+    "mechanics": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 28
+    },
+    "learning": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 15
+    }
+   }
+  },
+  "q20_relational": {
+   "groups": {
+    "mechanics": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 36
+    },
+    "learning": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 18
+    }
+   }
+  },
+  "q21_scale": {
+   "groups": {
+    "mechanics": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "fast",
+      "regression",
+      "extended"
+     ],
+     "checks": 52
+    },
+    "learning": {
+     "category": "ENGINEERING_CORRECTNESS",
+     "profiles": [
+      "regression",
+      "extended"
+     ],
+     "checks": 2
     }
    }
   }

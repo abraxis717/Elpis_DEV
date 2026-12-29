@@ -1,0 +1,94 @@
+{
+ "adopted": true,
+ "rule": "(a) fewer protected cells fail, (b) mean joint does not fall, (c) assay mean falls <= 0.01, on every act_compute seed",
+ "seeds": {
+  "123": {
+   "act_compute": {
+    "assay_mean_joint": 0.8559,
+    "fallen": {
+     "r13_register": 0.3281,
+     "r14_register": 0.4844,
+     "r14_retain128": 0.2969,
+     "r14_retain512": 0.2969
+    },
+    "mean_joint": 0.7407,
+    "protected_failing": 4
+   },
+   "act_compute_s8": {
+    "assay_mean_joint": 0.875,
+    "fallen": {
+     "equal": 0.9688
+    },
+    "mean_joint": 0.7526,
+    "protected_failing": 1
+   },
+   "passes": {
+    "a": true,
+    "b": true,
+    "c": true
+   },
+   "protected_cells": 71,
+   "r19_mean_joint": 0.7162
+  },
+  "40001": {
+   "act_compute": {
+    "assay_mean_joint": 0.8715,
+    "fallen": {
+     "chase_d16": 0.9883,
+     "multi_d1": 0.9648,
+     "multi_d2": 0.9531,
+     "multi_d3": 0.957
+    },
+    "mean_joint": 0.8177,
+    "protected_failing": 4
+   },
+   "act_compute_s8": {
+    "assay_mean_joint": 0.875,
+    "fallen": {},
+    "mean_joint": 0.8485,
+    "protected_failing": 0
+   },
+   "passes": {
+    "a": true,
+    "b": true,
+    "c": true
+   },
+   "protected_cells": 71,
+   "r19_mean_joint": 0.7432
+  },
+  "7": {
+   "act_compute": {
+    "assay_mean_joint": 0.9253,
+    "fallen": {
+     "chase_d1": 0.3242,
+     "chase_d12": 0.3477,
+     "chase_d16": 0.3516,
+     "chase_d2": 0.2812,
+     "chase_d3": 0.332,
+     "chase_d4": 0.3125,
+     "chase_d6": 0.3711,
+     "chase_d8": 0.332,
+     "long17": 0.3164,
+     "r14_register_lookup": 0.9896,
+     "unresolved_missing": 0.3359
+    },
+    "mean_joint": 0.7736,
+    "protected_failing": 11
+   },
+   "act_compute_s8": {
+    "assay_mean_joint": 0.9236,
+    "fallen": {},
+    "mean_joint": 0.8357,
+    "protected_failing": 0
+   },
+   "passes": {
+    "a": true,
+    "b": true,
+    "c": true
+   },
+   "protected_cells": 68,
+   "r19_mean_joint": 0.6818
+  }
+ },
+ "split": "dev"
+}

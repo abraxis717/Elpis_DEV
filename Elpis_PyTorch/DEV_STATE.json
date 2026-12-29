@@ -6,7 +6,7 @@
   "branch": "pytorch-dev",
   "commit": "742710fe02a3a03040fc244ae40f0ae6f576e4a4"
  },
- "active_phase": "R17 delivered: PARTIAL (no candidate qualifies, R13 stays selected); next boundary in CONTINUATION.md",
+ "active_phase": "R21 delivered: PARTIAL (scalable sparse substrate, factory, presets and training harness built and CPU-qualified; no correction adopted; blind R20 baseline reported); next boundary in CONTINUATION.md",
  "completed_phases": [
   "R0",
   "R1",
@@ -25,7 +25,11 @@
   "R14",
   "R15",
   "R16",
-  "R17"
+  "R17",
+  "R18",
+  "R19",
+  "R20",
+  "R21"
  ],
  "phase_status": {
   "R0": "PASS",
@@ -45,9 +49,13 @@
   "R14": "PARTIAL",
   "R15": "PARTIAL",
   "R16": "PARTIAL",
-  "R17": "PARTIAL"
+  "R17": "PARTIAL",
+  "R18": "PARTIAL",
+  "R19": "PARTIAL",
+  "R20": "PARTIAL",
+  "R21": "PARTIAL"
  },
- "latest_implementation_commit": "51faed66c7c490cb5f502e8ecbcc76b2019720b5",
+ "latest_implementation_commit": "0e50fb83b822",
  "components": {
   "HARP": "SESSION_PASS_SWARM_SEAL_CORRECTED_16_KEY_RETRIEVAL_AT_CHANCE",
   "ERSA": "GRADIENT_PASS",
@@ -64,7 +72,10 @@
   "PERFORMANCE": "CPU_SWARM_MEASURED_TARGETS_PARTLY_UNMET_NO_HARDWARE_QUALIFICATION",
   "SWARM_RUNTIME": "CPU_QUALIFIED_EXACT_CONSERVATION_SEGMENTED_CONTEXT",
   "RELATIONAL": "R12_COMPACT_HOP_COST_0.05_SELECTED;TWO_HOP_PER_SEED_AND_COMPOSED_CHAINS_UNMET",
-  "R13_EXTENSION": "MECHANICALLY_QUALIFIED;LEARNED_PARTIAL;NONE_PROMOTED"
+  "R13_EXTENSION": "MECHANICALLY_QUALIFIED;LEARNED_PARTIAL;NONE_PROMOTED",
+  "SI": "MECHANICALLY_QUALIFIED_OPT_IN;LEARNED_NOT_SELECTED",
+  "SELECTIVE_LEARNING": "EXACT_ISOLATION_OPT_IN;NOT_SELECTED",
+  "IDENTITY_FEATURES": "CANDIDATE_OPT_IN;NOT_ESTABLISHED"
  },
  "predecessor_baseline": {
   "note": "UCB suites run unmodified on the untouched baseline with torch 2.8.0+cu128 / Python 3.11 (CPU)",
@@ -366,5 +377,157 @@
   "admin_configuration": "main has no branch protection or ruleset; an administrator should require the two gates",
   "evidence": "evidence/R17_1/",
   "production_qualified": false
+ },
+ "si_orchestration_r18": {
+  "programme": "ELPIS_SI_RECURRENT_ORCHESTRATION_R18",
+  "start_commit": "b1e61ba",
+  "branch": "pytorch/si-orchestration-r18",
+  "gates": {
+   "mechanical": "PASS",
+   "representation": "PASS",
+   "faculty": "FAIL",
+   "depth": "FAIL",
+   "composition": "FAIL",
+   "protected_cells": "FAIL",
+   "causal_si": "FAIL",
+   "selection": "FAIL",
+   "runtime": "sub-millisecond complete byte FAIL; CUDA BLOCKED"
+  },
+  "selected": "the R13 configuration, unchanged; every R18 option is opt-in and off is identical to main",
+  "entry_point": "SI_ARCHITECTURE.md, SI_TRAINING.md, SI_RUNTIME.md",
+  "results": "evidence/R18/FINDINGS.md",
+  "unmet_targets": [
+   "operand selection 0.95 (0.67-0.78)",
+   "autonomous depth 8 and 16 on every seed",
+   "held-out register chain on every seed",
+   "missing support unresolved 0.95",
+   "protected cells (every arm)",
+   "SI and persistent-state causal contribution",
+   "sub-millisecond complete byte",
+   "CUDA qualification"
+  ],
+  "production_qualified": false,
+  "qualification": {
+   "tested_commit": "6b6d646c0fb5",
+   "fast": "413/413",
+   "regression": "1021/1021",
+   "experimental": "80/82 (inherited q6_experts delay4 seeds 40001 and 7)",
+   "validate": "38 suites"
+  }
+ },
+ "si_control_r19": {
+  "programme": "ELPIS_SI_AUTHORITATIVE_CONTROL_R19",
+  "base": "pytorch/si-orchestration-r18 (R18 not merged when R19 started)",
+  "branch": "pytorch/si-authoritative-control-r19",
+  "selected": "the R13 configuration, unchanged; R19 is opt-in (dispatch.banks.attach)",
+  "entry_point": "SI_CONTROL_R19.md",
+  "results": "evidence/R19/FINDINGS.md",
+  "gates": {
+   "representation": "PASS",
+   "depth": "PASS (16 hops 1.00, trained to 4)",
+   "faculty": "FAIL",
+   "composition": "FAIL",
+   "preservation": "BLOCKED (faculty_retention has no analogue)",
+   "protected_cells": "FAIL",
+   "runtime": "sub-millisecond FAIL; CUDA BLOCKED"
+  },
+  "unmet_targets": [
+   "operand selection 0.95 (0.70-0.80)",
+   "held-out register chain on seeds 7 and 123",
+   "missing support unresolved 0.95 on seeds 40001 and 7",
+   "protected cells on every seed",
+   "sub-millisecond complete byte",
+   "CUDA qualification"
+  ],
+  "production_qualified": false,
+  "qualification": {
+   "tested_commit": "c2f1c8a8e238",
+   "validate": "39 suites",
+   "fast": "441/441 (2 blocked)",
+   "regression": "1064/1064 (36 blocked)",
+   "experimental": "80/82 (inherited q6_experts delay4 seeds 40001 and 7)"
+  }
+ },
+ "relational_grounding_r20": {
+  "programme": "ELPIS_RELATIONAL_BINDING_AND_GROUNDING_R20",
+  "base": "pytorch/si-authoritative-control-r19 (R19 not merged when R20 started)",
+  "branch": "pytorch/relational-grounding-r20",
+  "selected": "the R13 configuration, unchanged; R20 is opt-in (dispatch.r20.attach)",
+  "development_candidate": "act_compute with the Amendment 3 consolidation (473175 trainable parameters)",
+  "entry_point": "RELATIONAL_GROUNDING_R20.md",
+  "results": "evidence/R20/FINDINGS.md",
+  "blind_confirmation": false,
+  "unmet_targets": [
+   "operand selection and first key 0.95",
+   "unseen identities 0.85",
+   "multi-operand computation 0.90",
+   "held-out register chain and irrelevant-edit invariance on seeds 7 and 123",
+   "second key and relational composition on seed 123",
+   "complete direct byte under 5 ms",
+   "CUDA qualification"
+  ],
+  "production_qualified": false,
+  "qualification": {
+   "tested_commit": "a37ef01d89fd",
+   "validate": "40 suites",
+   "fast": "477/477 (2 blocked)",
+   "regression": "1118/1118 (36 blocked)",
+   "extended": "1121/1121 (36 blocked)",
+   "experimental": "80/82 (inherited q6_experts delay4 seeds 40001 and 7)"
+  }
+ },
+ "scalable_architecture_r21": {
+  "programme": "ELPIS_SCALABLE_COMPONENT_NATIVE_ARCHITECTURE_R21",
+  "base": "pytorch/relational-grounding-r20 (R18-R20 unmerged; consolidated into one pull request to main)",
+  "branch": "pytorch/scalable-native-r21",
+  "selected": "the R13 configuration, unchanged; the substrate and harness are opt-in",
+  "entry_point": "SCALABLE_ARCHITECTURE.md",
+  "results": "R21_FINDINGS.md",
+  "corrections_adopted": [],
+  "blind_r20_baseline_failing_gates": {
+   "1009": [
+    "LOOKUP",
+    "TWO_HOP",
+    "OPERAND_SELECTION",
+    "FIRST_KEY_ACCURACY",
+    "SECOND_KEY_GIVEN_CORRECT_FIRST",
+    "HELDOUT_REGISTER_CHAIN",
+    "UNSEEN_IDENTITIES",
+    "MULTI_OPERAND_COMPUTATION"
+   ],
+   "2027": [
+    "LOOKUP",
+    "TWO_HOP",
+    "OPERAND_SELECTION",
+    "FIRST_KEY_ACCURACY",
+    "UNSEEN_IDENTITIES",
+    "IRRELEVANT_EDIT_INVARIANCE",
+    "MULTI_OPERAND_COMPUTATION"
+   ],
+   "3001": [
+    "OPERAND_SELECTION",
+    "FIRST_KEY_ACCURACY",
+    "HELDOUT_REGISTER_CHAIN",
+    "UNSEEN_IDENTITIES",
+    "MULTI_OPERAND_COMPUTATION"
+   ]
+  },
+  "confirmation_set_c": "reserved, not evaluated",
+  "presets": "evidence/R21/PRESETS.json",
+  "unmet_targets": [
+   "R20 learned gates on new seeds (see evidence/R21/BLIND_CONFIRMATION.json)",
+   "sub-millisecond direct byte",
+   "CUDA qualification",
+   "a 4B preset on one 24 GiB card",
+   "no large model trained"
+  ],
+  "production_qualified": false,
+  "qualification": {
+   "tested_commit": "08401dc5b3a7",
+   "extended": "1175/1175 (36 blocked: GPU, assets)",
+   "experimental": "80/82 at f2b82a2089cb (inherited q6_experts delay4 cells; no experimental suite runs scale code)",
+   "validate": "41 suites"
+  },
+  "routing_default": "two experts per bank and event (evidence/R21/ROUTING.json)"
  }
 }

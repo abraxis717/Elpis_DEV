@@ -215,6 +215,77 @@ Next boundary, in order:
 7. **Latency.** A direct byte takes about 4 ms against a 1 ms target. The ERSA step runs twice a byte (direct path
    and native perception); running it once when no publication applies, behind a bit-parity check, is next.
 
+## SI orchestration and selective learning (R18)
+
+Start with `evidence/R18/FINDINGS.md` and `NEGATIVE_RESULTS.md`, then `SI_ARCHITECTURE.md`, `SI_TRAINING.md` and
+`SI_RUNTIME.md`. Requalify with `qualification/run_ci.py` (`q18_si`); reproduce with
+`evidence/R18/REPRODUCTION_COMMANDS.md`. Every R18 option is opt-in and off is identical to R17.
+
+Next boundary:
+
+1. **Termination control.** Nearly every failing 16-hop example reads correctly and then gives up after a median 7-15
+   reads; with the count or the operations supplied, every arm reaches 1.00. Fix the learned stop decision.
+2. **Composition.** `lives` (and `works` on seed 40001) fail at the first read's key; `owner` does on seed 40001 and
+   often reads past the answer on the others.
+3. **Fresh identities** with the pointer identity features without losing protected cells.
+4. **Continuation damage.** The control continuation alone loses protected cells; any further training on the parent
+   needs stage-level preservation of the parent's decisions.
+5. Do not extend SI without a task that needs its persisted state and that continuation alone cannot solve.
+
+## SI-authoritative control (R19)
+
+Start with `evidence/R19/FINDINGS.md` and `NEGATIVE_RESULTS.md`, then `SI_CONTROL_R19.md`. Requalify with
+`qualification/run_ci.py` (`q19_dispatch`); reproduce with `evidence/R19/REPRODUCTION_COMMANDS.md`. R19 is opt-in;
+nothing changes unless `dispatch.banks.attach` is called.
+
+Next boundary:
+
+1. **Key format after a miss.** Randomize filler alphabets in training so the request cannot pick the key format, and
+   train the retry after an observation that found nothing (`works`, `walk`: 0.99 with trained fillers, 0.02-0.97 with
+   the entries' fillers).
+2. **Multi-operand computation** (`sum`, `three`, `join`, `accum`): a supervised compute stage; most lost protected cells.
+3. **Held-out register chain** on seeds 7 and 123 (second operand).
+4. **Counting beyond the trained depth** (train to 16 or give counts a structured code); 16-hop supplied counting is
+   unstable.
+5. **Latency**: a packed serving path (SI control about 5 ms per direct byte in eager PyTorch).
+
+## Relational binding and grounding (R20)
+
+Start with `evidence/R20/FINDINGS.md`, `NEGATIVE_RESULTS.md` and `DECISIONS.md`, then `RELATIONAL_GROUNDING_R20.md`.
+Requalify with `qualification/run_ci.py` (`q20_relational`); reproduce with `evidence/R20/REPRODUCTION_COMMANDS.md`.
+R20 is opt-in (`dispatch.r20.attach`); R19 and the R13 configuration are unchanged.
+
+Next boundary:
+
+1. **A blind confirmation.** Two recipe amendments followed test-split failures. Freeze the recipe (main schedule plus
+   the rehearsal stage), then confirm on new seeds before any promotion claim. Give every family a minimum share of
+   updates in the schedule instead of repairing forgetting afterwards.
+2. **Key format** (held-out register chain on seeds 7 and 123, sealed filler): make the relation segment independent of
+   the filler, e.g. train every filler alphabet against both page formats.
+3. **Unfamiliar identities**, two operands at once (direct answers).
+4. **Modular arithmetic**: the fresh start learns it far better than the warm one; initialize the compute head fresh or
+   give digits a structured code.
+5. **Recovery from a wrong key** (only missing records are trained).
+6. **Latency**: the packed path covers only the first decision of a fresh direct byte; batch SI events; CUDA.
+
+## Scalable architecture (R21)
+
+Start with `R21_FINDINGS.md`, then `SCALABLE_ARCHITECTURE.md`, `TRAINING_GUIDE.md` and `OUROBOROS_TRAINING.md`.
+Requalify with `qualification/run_ci.py` (`q21_scale`); reproduce with `evidence/R21/REPRODUCTION_COMMANDS.md`. The
+substrate is opt-in (`scale.factory.build_elpis`); R19, R20 and the R13 configuration are unchanged. Next:
+
+1. **CUDA.** No GPU has run any of it. Start on Ouroboros with `./train_elpis_200m.sh --dataset DIR --output-dir DIR
+   --max-steps 20 --steps-scale 0.001` (stage 0 first trains the frozen reference, about 20 CPU minutes) and compare the
+   memory planner with `nvidia-smi`.
+2. **Train a real 200M** on a corpus and check routing utilization, byte quality and latency before larger presets.
+3. **Register chains and third letters** are diagnosed but uncorrected (four screens rejected). Confirmation set C
+   (4099 / 5003 / 6007) is untouched and reserved for the next recipe.
+4. **Latency.** A direct byte is 9-29 ms on one CPU thread (target under 1 ms). Most of it is outside the sparse
+   banks (at 200M about 3 of 22.6 instrumented ms are banks; SI controller, context stack and the per-byte environment
+   take the rest), and stacked-weight packed routing is slower than the default on CPU. The scaled substrate has no
+   packed serving session yet.
+5. **4B** needs expert residency or more than one 24 GiB card.
+
 ## Boundaries to keep
 
 - New behavior goes in `src/elpis_unified/`; conserved trees stay byte-identical.

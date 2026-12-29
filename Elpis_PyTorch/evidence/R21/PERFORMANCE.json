@@ -1,0 +1,632 @@
+{
+ "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+ "torch": "2.8.0+cu128",
+ "threads": 1,
+ "bytes": 60,
+ "note": "untrained weights; operations scripted; CPU only",
+ "models": {
+  "dev": {
+   "total_parameters": 1480012,
+   "scripts": {
+    "act": {
+     "reference": {
+      "p50_us": 8981,
+      "p95_us": 9590,
+      "p99_us": 9943
+     },
+     "packed": {
+      "p50_us": 9004,
+      "p95_us": 9497,
+      "p99_us": 11629
+     },
+     "executed_trainable_per_byte": 350717,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 2,
+     "experts_total": 5,
+     "module_group_us_per_byte": {
+      "act_bank": 239,
+      "si_controller": 1228,
+      "si_specialists": 257
+     },
+     "matmul_flops_per_byte": 6169045,
+     "hooked_total_us_per_byte": 10362,
+     "transaction_tensor_bytes": 21085,
+     "peak_temporary_bytes": 74167,
+     "events_per_byte": 1,
+     "reads_per_byte": 0
+    },
+    "observe_act": {
+     "reference": {
+      "p50_us": 16974,
+      "p95_us": 17559,
+      "p99_us": 17689
+     },
+     "packed": {
+      "p50_us": 17178,
+      "p95_us": 17888,
+      "p99_us": 19182
+     },
+     "executed_trainable_per_byte": 457636,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 3,
+     "experts_total": 5,
+     "module_group_us_per_byte": {
+      "act_bank": 253,
+      "observe_bank": 260,
+      "si_controller": 2485,
+      "si_specialists": 528
+     },
+     "matmul_flops_per_byte": 10677821,
+     "hooked_total_us_per_byte": 19556,
+     "transaction_tensor_bytes": 21085,
+     "peak_temporary_bytes": 80932,
+     "events_per_byte": 2,
+     "reads_per_byte": 1
+    },
+    "two_reads": {
+     "reference": {
+      "p50_us": 25424,
+      "p95_us": 25982,
+      "p99_us": 26381
+     },
+     "packed": {
+      "p50_us": 25783,
+      "p95_us": 26748,
+      "p99_us": 27549
+     },
+     "executed_trainable_per_byte": 457636,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 3,
+     "experts_total": 5,
+     "module_group_us_per_byte": {
+      "act_bank": 325,
+      "observe_bank": 588,
+      "si_controller": 3911,
+      "si_specialists": 839
+     },
+     "matmul_flops_per_byte": 15257764,
+     "hooked_total_us_per_byte": 29449,
+     "transaction_tensor_bytes": 21085,
+     "peak_temporary_bytes": 80932,
+     "events_per_byte": 3,
+     "reads_per_byte": 2
+    },
+    "multi": {
+     "reference": {
+      "p50_us": 42776,
+      "p95_us": 44153,
+      "p99_us": 44264
+     },
+     "packed": {
+      "p50_us": 42351,
+      "p95_us": 44001,
+      "p99_us": 44653
+     },
+     "executed_trainable_per_byte": 564877,
+     "executed_frozen_per_byte": 462604,
+     "experts_run_per_byte": 5,
+     "experts_total": 5,
+     "module_group_us_per_byte": {
+      "act_bank": 267,
+      "apra_frozen": 512,
+      "decide_bank": 567,
+      "observe_bank": 527,
+      "orient_bank": 268,
+      "si_controller": 7386,
+      "si_specialists": 1563
+     },
+     "matmul_flops_per_byte": 29556354,
+     "hooked_total_us_per_byte": 48825,
+     "transaction_tensor_bytes": 21085,
+     "peak_temporary_bytes": 155558,
+     "events_per_byte": 6,
+     "reads_per_byte": 2
+    },
+    "depth_16": {
+     "reference": {
+      "p50_us": 140599,
+      "p95_us": 144044,
+      "p99_us": 147177
+     },
+     "packed": {
+      "p50_us": 142383,
+      "p95_us": 145949,
+      "p99_us": 147443
+     },
+     "executed_trainable_per_byte": 457636,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 3,
+     "experts_total": 5,
+     "module_group_us_per_byte": {
+      "act_bank": 274,
+      "observe_bank": 4016,
+      "si_controller": 20997,
+      "si_specialists": 4420
+     },
+     "matmul_flops_per_byte": 79376972,
+     "hooked_total_us_per_byte": 156697,
+     "transaction_tensor_bytes": 21085,
+     "peak_temporary_bytes": 80932,
+     "events_per_byte": 17,
+     "reads_per_byte": 16
+    }
+   },
+   "batched_bytes_per_second": {
+    "1": 896.2,
+    "8": 2788.9,
+    "32": 3357.5
+   }
+  },
+  "5M": {
+   "total_parameters": 5003276,
+   "scripts": {
+    "act": {
+     "reference": {
+      "p50_us": 11588,
+      "p95_us": 11937,
+      "p99_us": 11991
+     },
+     "packed": {
+      "p50_us": 12002,
+      "p95_us": 13584,
+      "p99_us": 19961
+     },
+     "executed_trainable_per_byte": 1360957,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 5,
+     "experts_total": 29,
+     "module_group_us_per_byte": {
+      "act_bank": 628,
+      "si_context": 1165,
+      "si_controller": 1786,
+      "si_specialists": 656
+     },
+     "matmul_flops_per_byte": 18794983,
+     "hooked_total_us_per_byte": 13462,
+     "transaction_tensor_bytes": 22365,
+     "peak_temporary_bytes": 148279,
+     "events_per_byte": 1,
+     "reads_per_byte": 0
+    },
+    "observe_act": {
+     "reference": {
+      "p50_us": 22735,
+      "p95_us": 36541,
+      "p99_us": 36779
+     },
+     "packed": {
+      "p50_us": 20894,
+      "p95_us": 21379,
+      "p99_us": 21718
+     },
+     "executed_trainable_per_byte": 1915428,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 9,
+     "experts_total": 29,
+     "module_group_us_per_byte": {
+      "act_bank": 609,
+      "observe_bank": 654,
+      "si_context": 1092,
+      "si_controller": 3308,
+      "si_specialists": 1221
+     },
+     "matmul_flops_per_byte": 35301304,
+     "hooked_total_us_per_byte": 24021,
+     "transaction_tensor_bytes": 22365,
+     "peak_temporary_bytes": 161700,
+     "events_per_byte": 2,
+     "reads_per_byte": 1
+    },
+    "two_reads": {
+     "reference": {
+      "p50_us": 30226,
+      "p95_us": 30473,
+      "p99_us": 31210
+     },
+     "packed": {
+      "p50_us": 31474,
+      "p95_us": 33673,
+      "p99_us": 36713
+     },
+     "executed_trainable_per_byte": 1915428,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 9,
+     "experts_total": 29,
+     "module_group_us_per_byte": {
+      "act_bank": 725,
+      "observe_bank": 1211,
+      "si_context": 1132,
+      "si_controller": 5222,
+      "si_specialists": 1992
+     },
+     "matmul_flops_per_byte": 51892106,
+     "hooked_total_us_per_byte": 34989,
+     "transaction_tensor_bytes": 22365,
+     "peak_temporary_bytes": 161700,
+     "events_per_byte": 3,
+     "reads_per_byte": 2
+    },
+    "multi": {
+     "reference": {
+      "p50_us": 51983,
+      "p95_us": 62862,
+      "p99_us": 64389
+     },
+     "packed": {
+      "p50_us": 52783,
+      "p95_us": 82419,
+      "p99_us": 84543
+     },
+     "executed_trainable_per_byte": 2556557,
+     "executed_frozen_per_byte": 462604,
+     "experts_run_per_byte": 14,
+     "experts_total": 29,
+     "module_group_us_per_byte": {
+      "act_bank": 1045,
+      "apra_frozen": 1072,
+      "decide_bank": 2117,
+      "observe_bank": 2071,
+      "orient_bank": 1095,
+      "si_context": 2000,
+      "si_controller": 17564,
+      "si_specialists": 6435
+     },
+     "matmul_flops_per_byte": 102009966,
+     "hooked_total_us_per_byte": 76891,
+     "transaction_tensor_bytes": 22365,
+     "peak_temporary_bytes": 163236,
+     "events_per_byte": 6,
+     "reads_per_byte": 2
+    },
+    "depth_16": {
+     "reference": {
+      "p50_us": 172548,
+      "p95_us": 231569,
+      "p99_us": 231749
+     },
+     "packed": {
+      "p50_us": 171426,
+      "p95_us": 317658,
+      "p99_us": 320451
+     },
+     "executed_trainable_per_byte": 2108964,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 11,
+     "experts_total": 29,
+     "module_group_us_per_byte": {
+      "act_bank": 619,
+      "observe_bank": 9762,
+      "si_context": 1110,
+      "si_controller": 28334,
+      "si_specialists": 11087
+     },
+     "matmul_flops_per_byte": 284163325,
+     "hooked_total_us_per_byte": 189634,
+     "transaction_tensor_bytes": 22365,
+     "peak_temporary_bytes": 161700,
+     "events_per_byte": 17,
+     "reads_per_byte": 16
+    }
+   },
+   "batched_bytes_per_second": {
+    "1": 112.0,
+    "8": 434.2,
+    "32": 422.0
+   }
+  },
+  "elpis-200m": {
+   "total_parameters": 200086988,
+   "scripts": {
+    "act": {
+     "reference": {
+      "p50_us": 20168,
+      "p95_us": 25342,
+      "p99_us": 29206
+     },
+     "packed": {
+      "p50_us": 26060,
+      "p95_us": 36068,
+      "p99_us": 37389
+     },
+     "executed_trainable_per_byte": 15517341,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 5,
+     "experts_total": 170,
+     "module_group_us_per_byte": {
+      "act_bank": 1553,
+      "si_context": 2638,
+      "si_controller": 5988,
+      "si_specialists": 1611
+     },
+     "matmul_flops_per_byte": 255145420,
+     "hooked_total_us_per_byte": 22574,
+     "transaction_tensor_bytes": 28509,
+     "peak_temporary_bytes": 592951,
+     "events_per_byte": 1,
+     "reads_per_byte": 0
+    },
+    "observe_act": {
+     "reference": {
+      "p50_us": 37275,
+      "p95_us": 42660,
+      "p99_us": 45277
+     },
+     "packed": {
+      "p50_us": 41479,
+      "p95_us": 44006,
+      "p99_us": 45007
+     },
+     "executed_trainable_per_byte": 20138276,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 8,
+     "experts_total": 170,
+     "module_group_us_per_byte": {
+      "act_bank": 1537,
+      "observe_bank": 1546,
+      "si_context": 3859,
+      "si_controller": 12170,
+      "si_specialists": 3262
+     },
+     "matmul_flops_per_byte": 501028876,
+     "hooked_total_us_per_byte": 41260,
+     "transaction_tensor_bytes": 28509,
+     "peak_temporary_bytes": 646308,
+     "events_per_byte": 2,
+     "reads_per_byte": 1
+    },
+    "two_reads": {
+     "reference": {
+      "p50_us": 54121,
+      "p95_us": 62445,
+      "p99_us": 66795
+     },
+     "packed": {
+      "p50_us": 58973,
+      "p95_us": 62744,
+      "p99_us": 64720
+     },
+     "executed_trainable_per_byte": 24439076,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 12,
+     "experts_total": 170,
+     "module_group_us_per_byte": {
+      "act_bank": 1467,
+      "observe_bank": 3030,
+      "si_context": 2519,
+      "si_controller": 17117,
+      "si_specialists": 4612
+     },
+     "matmul_flops_per_byte": 747478604,
+     "hooked_total_us_per_byte": 58262,
+     "transaction_tensor_bytes": 28509,
+     "peak_temporary_bytes": 646308,
+     "events_per_byte": 3,
+     "reads_per_byte": 2
+    },
+    "multi": {
+     "reference": {
+      "p50_us": 94374,
+      "p95_us": 96630,
+      "p99_us": 106663
+     },
+     "packed": {
+      "p50_us": 107273,
+      "p95_us": 114217,
+      "p99_us": 115740
+     },
+     "executed_trainable_per_byte": 33591245,
+     "executed_frozen_per_byte": 462604,
+     "experts_run_per_byte": 19,
+     "experts_total": 170,
+     "module_group_us_per_byte": {
+      "act_bank": 1697,
+      "apra_frozen": 688,
+      "decide_bank": 3232,
+      "observe_bank": 3181,
+      "orient_bank": 1582,
+      "si_context": 2732,
+      "si_controller": 37739,
+      "si_specialists": 9946
+     },
+     "matmul_flops_per_byte": 1483952832,
+     "hooked_total_us_per_byte": 107979,
+     "transaction_tensor_bytes": 28509,
+     "peak_temporary_bytes": 657188,
+     "events_per_byte": 6,
+     "reads_per_byte": 2
+    },
+    "depth_16": {
+     "reference": {
+      "p50_us": 292240,
+      "p95_us": 438578,
+      "p99_us": 573459
+     },
+     "packed": {
+      "p50_us": 310904,
+      "p95_us": 321982,
+      "p99_us": 324586
+     },
+     "executed_trainable_per_byte": 34115876,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 21,
+     "experts_total": 170,
+     "module_group_us_per_byte": {
+      "act_bank": 1419,
+      "observe_bank": 22843,
+      "si_context": 2421,
+      "si_controller": 90524,
+      "si_specialists": 24947
+     },
+     "matmul_flops_per_byte": 4197774792,
+     "hooked_total_us_per_byte": 290544,
+     "transaction_tensor_bytes": 28509,
+     "peak_temporary_bytes": 646308,
+     "events_per_byte": 17,
+     "reads_per_byte": 16
+    }
+   },
+   "batched_bytes_per_second": {
+    "1": 53.8,
+    "8": 89.4,
+    "32": 90.8
+   }
+  },
+  "elpis-500m": {
+   "total_parameters": 499927708,
+   "scripts": {
+    "act": {
+     "reference": {
+      "p50_us": 29225,
+      "p95_us": 30518,
+      "p99_us": 31286
+     },
+     "packed": {
+      "p50_us": 34330,
+      "p95_us": 35524,
+      "p99_us": 36042
+     },
+     "executed_trainable_per_byte": 36386589,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 6,
+     "experts_total": 159,
+     "module_group_us_per_byte": {
+      "act_bank": 2741,
+      "si_context": 6421,
+      "si_controller": 7917,
+      "si_specialists": 2721
+     },
+     "matmul_flops_per_byte": 421461234,
+     "hooked_total_us_per_byte": 30522,
+     "transaction_tensor_bytes": 30557,
+     "peak_temporary_bytes": 741175,
+     "events_per_byte": 1,
+     "reads_per_byte": 0
+    },
+    "observe_act": {
+     "reference": {
+      "p50_us": 50433,
+      "p95_us": 55864,
+      "p99_us": 70208
+     },
+     "packed": {
+      "p50_us": 60097,
+      "p95_us": 63654,
+      "p99_us": 75950
+     },
+     "executed_trainable_per_byte": 47329012,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 9,
+     "experts_total": 159,
+     "module_group_us_per_byte": {
+      "act_bank": 2789,
+      "observe_bank": 2808,
+      "si_context": 6594,
+      "si_controller": 15672,
+      "si_specialists": 5526
+     },
+     "matmul_flops_per_byte": 814935350,
+     "hooked_total_us_per_byte": 53416,
+     "transaction_tensor_bytes": 30557,
+     "peak_temporary_bytes": 805284,
+     "events_per_byte": 2,
+     "reads_per_byte": 1
+    },
+    "two_reads": {
+     "reference": {
+      "p50_us": 72396,
+      "p95_us": 74368,
+      "p99_us": 75575
+     },
+     "packed": {
+      "p50_us": 84977,
+      "p95_us": 89678,
+      "p99_us": 91823
+     },
+     "executed_trainable_per_byte": 56164084,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 12,
+     "experts_total": 159,
+     "module_group_us_per_byte": {
+      "act_bank": 2790,
+      "observe_bank": 5587,
+      "si_context": 6559,
+      "si_controller": 23101,
+      "si_specialists": 8227
+     },
+     "matmul_flops_per_byte": 1209117306,
+     "hooked_total_us_per_byte": 75839,
+     "transaction_tensor_bytes": 30557,
+     "peak_temporary_bytes": 807844,
+     "events_per_byte": 3,
+     "reads_per_byte": 2
+    },
+    "multi": {
+     "reference": {
+      "p50_us": 125339,
+      "p95_us": 130353,
+      "p99_us": 153191
+     },
+     "packed": {
+      "p50_us": 150205,
+      "p95_us": 162489,
+      "p99_us": 206691
+     },
+     "executed_trainable_per_byte": 76861213,
+     "executed_frozen_per_byte": 462604,
+     "experts_run_per_byte": 18,
+     "experts_total": 159,
+     "module_group_us_per_byte": {
+      "act_bank": 2755,
+      "apra_frozen": 574,
+      "decide_bank": 5542,
+      "observe_bank": 5513,
+      "orient_bank": 2699,
+      "si_context": 6339,
+      "si_controller": 41523,
+      "si_specialists": 15313
+     },
+     "matmul_flops_per_byte": 2388377606,
+     "hooked_total_us_per_byte": 127788,
+     "transaction_tensor_bytes": 30557,
+     "peak_temporary_bytes": 818724,
+     "events_per_byte": 6,
+     "reads_per_byte": 2
+    },
+    "depth_16": {
+     "reference": {
+      "p50_us": 364827,
+      "p95_us": 375759,
+      "p99_us": 377056
+     },
+     "packed": {
+      "p50_us": 413991,
+      "p95_us": 443266,
+      "p99_us": 445422
+     },
+     "executed_trainable_per_byte": 73846516,
+     "executed_frozen_per_byte": 297484,
+     "experts_run_per_byte": 18,
+     "experts_total": 159,
+     "module_group_us_per_byte": {
+      "act_bank": 2806,
+      "observe_bank": 45610,
+      "si_context": 6694,
+      "si_controller": 134000,
+      "si_specialists": 47438
+     },
+     "matmul_flops_per_byte": 6727664692,
+     "hooked_total_us_per_byte": 369803,
+     "transaction_tensor_bytes": 30557,
+     "peak_temporary_bytes": 807844,
+     "events_per_byte": 17,
+     "reads_per_byte": 16
+    }
+   },
+   "batched_bytes_per_second": {
+    "1": 36.8,
+    "8": 74.9,
+    "32": 74.9
+   }
+  }
+ }
+}

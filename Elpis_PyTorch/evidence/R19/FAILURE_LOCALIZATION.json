@@ -1,0 +1,4543 @@
+{
+ "40001": {
+  "arm": "base",
+  "seed": 40001,
+  "split": "dev",
+  "entries": {
+   "r13_local": {
+    "scored": 992,
+    "failed": 3,
+    "categories": {
+     "INCORRECT_DECODE": 3
+    },
+    "examples": [
+     {
+      "family": "local",
+      "row": 6,
+      "position": 9,
+      "category": "INCORRECT_DECODE",
+      "answer": 100,
+      "target": 120,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "local",
+      "row": 6,
+      "position": 10,
+      "category": "INCORRECT_DECODE",
+      "answer": 118,
+      "target": 117,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "r13_lookup": {
+    "scored": 831,
+    "failed": 10,
+    "categories": {
+     "INCORRECT_DECODE": 10
+    },
+    "examples": [
+     {
+      "family": "lookup",
+      "row": 5,
+      "position": 31,
+      "category": "INCORRECT_DECODE",
+      "answer": 120,
+      "target": 121,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "lookup",
+      "row": 6,
+      "position": 19,
+      "category": "INCORRECT_DECODE",
+      "answer": 119,
+      "target": 116,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "r13_chain": {
+    "scored": 821,
+    "failed": 7,
+    "categories": {
+     "INCORRECT_DECODE": 7
+    },
+    "examples": [
+     {
+      "family": "chain",
+      "row": 3,
+      "position": 10,
+      "category": "INCORRECT_DECODE",
+      "answer": 114,
+      "target": 116,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "chain",
+      "row": 5,
+      "position": 20,
+      "category": "INCORRECT_DECODE",
+      "answer": 104,
+      "target": 114,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "r13_register": {
+    "scored": 192,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r13_temporal": {
+    "scored": 1024,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_register_lookup": {
+    "scored": 192,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_delayed": {
+    "scored": 128,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_erase": {
+    "scored": 141,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_overwrite": {
+    "scored": 147,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_assoc4": {
+    "scored": 177,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_retain128": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "live": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "snapshot": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "chase_d2": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "chase_d8": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "walk_c4": {
+    "scored": 64,
+    "failed": 1,
+    "categories": {
+     "FALSE_UNRESOLVED": 1
+    },
+    "examples": [
+     {
+      "family": "walk",
+      "row": 15,
+      "position": 2,
+      "category": "FALSE_UNRESOLVED",
+      "answer": -1,
+      "target": 66,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "observe",
+       "refine",
+       "observe",
+       "refine",
+       "observe",
+       "refine",
+       "miss"
+      ],
+      "divergence": {
+       "event": 9,
+       "gold": "act",
+       "chosen": "miss",
+       "observe_index": 4
+      }
+     }
+    ]
+   },
+   "works": {
+    "scored": 64,
+    "failed": 56,
+    "categories": {
+     "WRONG_FIRST_OPERAND": 56
+    },
+    "examples": [
+     {
+      "family": "relation",
+      "row": 0,
+      "position": 11,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": 111,
+      "target": 99,
+      "status": 0,
+      "operations": [
+       "observe",
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+       ],
+       "chosen_key": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     },
+     {
+      "family": "relation",
+      "row": 1,
+      "position": 20,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": 100,
+      "target": 101,
+      "status": 0,
+      "operations": [
+       "observe",
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65
+       ],
+       "chosen_key": [
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     }
+    ]
+   },
+   "redirect": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "tchain_d4": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "tchain_d8": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "tchain_missing": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "counted_c6": {
+    "scored": 64,
+    "failed": 64,
+    "categories": {
+     "PREMATURE_FINISH": 64
+    },
+    "examples": [
+     {
+      "family": "counted",
+      "row": 0,
+      "position": 13,
+      "category": "PREMATURE_FINISH",
+      "answer": 81,
+      "target": 88,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "observe",
+       "refine",
+       "observe",
+       "refine",
+       "act"
+      ],
+      "divergence": {
+       "event": 7,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 3,
+       "gold_key": [
+        81,
+        81,
+        81,
+        81,
+        81,
+        81,
+        81,
+        81,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     },
+     {
+      "family": "counted",
+      "row": 1,
+      "position": 23,
+      "category": "PREMATURE_FINISH",
+      "answer": 82,
+      "target": 73,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "observe",
+       "refine",
+       "observe",
+       "refine",
+       "act"
+      ],
+      "divergence": {
+       "event": 7,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 3,
+       "gold_key": [
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     }
+    ]
+   },
+   "equal": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "sum": {
+    "scored": 64,
+    "failed": 17,
+    "categories": {
+     "INCORRECT_DECODE": 17
+    },
+    "examples": [
+     {
+      "family": "sum",
+      "row": 0,
+      "position": 21,
+      "category": "INCORRECT_DECODE",
+      "answer": 55,
+      "target": 50,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "bind",
+       "observe",
+       "refine",
+       "bind",
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "sum",
+      "row": 2,
+      "position": 21,
+      "category": "INCORRECT_DECODE",
+      "answer": 54,
+      "target": 49,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "bind",
+       "observe",
+       "refine",
+       "bind",
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "larger": {
+    "scored": 64,
+    "failed": 1,
+    "categories": {
+     "INCORRECT_DECODE": 1
+    },
+    "examples": [
+     {
+      "family": "larger",
+      "row": 2,
+      "position": 15,
+      "category": "INCORRECT_DECODE",
+      "answer": 54,
+      "target": 55,
+      "status": 0,
+      "operations": [
+       "observe",
+       "bind",
+       "observe",
+       "bind",
+       "act"
+      ],
+      "divergence": {
+       "event": 5,
+       "gold": "act",
+       "chosen": "act",
+       "observe_index": 2
+      }
+     }
+    ]
+   },
+   "shared": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "negq": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "accum_d3": {
+    "scored": 64,
+    "failed": 16,
+    "categories": {
+     "INCORRECT_DECODE": 16
+    },
+    "examples": [
+     {
+      "family": "accum",
+      "row": 1,
+      "position": 8,
+      "category": "INCORRECT_DECODE",
+      "answer": 185,
+      "target": 184,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "observe",
+       "refine",
+       "observe",
+       "refine",
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "accum",
+      "row": 3,
+      "position": 18,
+      "category": "INCORRECT_DECODE",
+      "answer": 185,
+      "target": 184,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "observe",
+       "refine",
+       "observe",
+       "refine",
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "movedq": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "multi_d2": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "conflict": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "select": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "inverse": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "unresolved_loop": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "join": {
+    "scored": 64,
+    "failed": 22,
+    "categories": {
+     "INCORRECT_DECODE": 22
+    },
+    "examples": [
+     {
+      "family": "join",
+      "row": 3,
+      "position": 18,
+      "category": "INCORRECT_DECODE",
+      "answer": 118,
+      "target": 113,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "bind",
+       "observe",
+       "refine",
+       "bind",
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "join",
+      "row": 5,
+      "position": 22,
+      "category": "INCORRECT_DECODE",
+      "answer": 119,
+      "target": 114,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "bind",
+       "observe",
+       "refine",
+       "bind",
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "lives": {
+    "scored": 64,
+    "failed": 39,
+    "categories": {
+     "WRONG_FIRST_OPERAND": 39
+    },
+    "examples": [
+     {
+      "family": "relation",
+      "row": 0,
+      "position": 17,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": -1,
+      "target": 99,
+      "status": 0,
+      "operations": [
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68
+       ],
+       "chosen_key": [
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     },
+     {
+      "family": "relation",
+      "row": 1,
+      "position": 5,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": -1,
+      "target": 112,
+      "status": 0,
+      "operations": [
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71
+       ],
+       "chosen_key": [
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     }
+    ]
+   },
+   "owned": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "owner": {
+    "scored": 64,
+    "failed": 5,
+    "categories": {
+     "WRONG_FIRST_OPERAND": 5
+    },
+    "examples": [
+     {
+      "family": "relation",
+      "row": 6,
+      "position": 11,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": 101,
+      "target": 75,
+      "status": 0,
+      "operations": [
+       "observe",
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68
+       ],
+       "chosen_key": [
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     },
+     {
+      "family": "relation",
+      "row": 28,
+      "position": 26,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": 106,
+      "target": 75,
+      "status": 0,
+      "operations": [
+       "observe",
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71
+       ],
+       "chosen_key": [
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     }
+    ]
+   },
+   "register_chase": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "tchain_d16": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_register_chain": {
+    "scored": 192,
+    "failed": 71,
+    "categories": {
+     "WRONG_SECOND_OPERAND": 71
+    },
+    "examples": [
+     {
+      "family": "register_chain",
+      "row": 0,
+      "position": 9,
+      "category": "WRONG_SECOND_OPERAND",
+      "answer": -1,
+      "target": 101,
+      "status": 0,
+      "operations": [
+       "recall",
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 3,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 2,
+       "gold_key": [
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66
+       ],
+       "chosen_key": [
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67
+       ]
+      }
+     },
+     {
+      "family": "register_chain",
+      "row": 0,
+      "position": 10,
+      "category": "WRONG_SECOND_OPERAND",
+      "answer": -1,
+      "target": 101,
+      "status": 0,
+      "operations": [
+       "recall",
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 3,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 2,
+       "gold_key": [
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66
+       ],
+       "chosen_key": [
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67
+       ]
+      }
+     }
+    ]
+   },
+   "tchain_d12": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "multi_d3": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "again": {
+    "scored": 128,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "compare_prev": {
+    "scored": 128,
+    "failed": 1,
+    "categories": {
+     "INCORRECT_DECODE": 1
+    },
+    "examples": [
+     {
+      "family": "compare_prev",
+      "row": 46,
+      "position": 11,
+      "category": "INCORRECT_DECODE",
+      "answer": 184,
+      "target": 185,
+      "status": 0,
+      "operations": [
+       "recall",
+       "observe",
+       "observe",
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "multibyte": {
+    "scored": 128,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "tchain_fresh": {
+    "scored": 64,
+    "failed": 29,
+    "categories": {
+     "FALSE_DIRECT": 29
+    },
+    "examples": [
+     {
+      "family": "tchain",
+      "row": 3,
+      "position": 28,
+      "category": "FALSE_DIRECT",
+      "answer": 98,
+      "target": 252,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        197,
+        197,
+        197,
+        197,
+        197,
+        197,
+        197,
+        197,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     },
+     {
+      "family": "tchain",
+      "row": 4,
+      "position": 8,
+      "category": "FALSE_DIRECT",
+      "answer": 100,
+      "target": 252,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        241,
+        241,
+        241,
+        241,
+        241,
+        241,
+        241,
+        241,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     }
+    ]
+   },
+   "equal_fresh": {
+    "scored": 64,
+    "failed": 30,
+    "categories": {
+     "FALSE_DIRECT": 26,
+     "PREMATURE_FINISH": 1,
+     "WRONG_INITIAL_OPERATION": 1,
+     "WRONG_FIRST_OPERAND": 1,
+     "INCORRECT_DECODE": 1
+    },
+    "examples": [
+     {
+      "family": "equal",
+      "row": 1,
+      "position": 27,
+      "category": "FALSE_DIRECT",
+      "answer": 120,
+      "target": 185,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     },
+     {
+      "family": "equal",
+      "row": 6,
+      "position": 21,
+      "category": "FALSE_DIRECT",
+      "answer": 98,
+      "target": 185,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        245,
+        245,
+        245,
+        245,
+        245,
+        245,
+        245,
+        245,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     }
+    ]
+   },
+   "select_fresh": {
+    "scored": 64,
+    "failed": 37,
+    "categories": {
+     "FALSE_DIRECT": 31,
+     "WRONG_INITIAL_OPERATION": 4,
+     "WRONG_FIRST_OPERAND": 1,
+     "PREMATURE_FINISH": 1
+    },
+    "examples": [
+     {
+      "family": "select",
+      "row": 0,
+      "position": 18,
+      "category": "FALSE_DIRECT",
+      "answer": 111,
+      "target": 81,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        247,
+        247,
+        247,
+        247,
+        247,
+        247,
+        247,
+        247,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     },
+     {
+      "family": "select",
+      "row": 1,
+      "position": 28,
+      "category": "FALSE_DIRECT",
+      "answer": 100,
+      "target": 81,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        193,
+        193,
+        193,
+        193,
+        193,
+        193,
+        193,
+        193,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     }
+    ]
+   }
+  },
+  "totals": {
+   "WRONG_FIRST_OPERAND": 102,
+   "FALSE_DIRECT": 86,
+   "INCORRECT_DECODE": 78,
+   "WRONG_SECOND_OPERAND": 71,
+   "PREMATURE_FINISH": 66,
+   "WRONG_INITIAL_OPERATION": 5,
+   "FALSE_UNRESOLVED": 1
+  }
+ },
+ "7": {
+  "arm": "base",
+  "seed": 7,
+  "split": "dev",
+  "entries": {
+   "r13_local": {
+    "scored": 992,
+    "failed": 13,
+    "categories": {
+     "INCORRECT_DECODE": 13
+    },
+    "examples": [
+     {
+      "family": "local",
+      "row": 7,
+      "position": 3,
+      "category": "INCORRECT_DECODE",
+      "answer": 117,
+      "target": 120,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "local",
+      "row": 7,
+      "position": 7,
+      "category": "INCORRECT_DECODE",
+      "answer": 111,
+      "target": 119,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "r13_lookup": {
+    "scored": 814,
+    "failed": 23,
+    "categories": {
+     "INCORRECT_DECODE": 23
+    },
+    "examples": [
+     {
+      "family": "lookup",
+      "row": 1,
+      "position": 8,
+      "category": "INCORRECT_DECODE",
+      "answer": 97,
+      "target": 117,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "lookup",
+      "row": 3,
+      "position": 14,
+      "category": "INCORRECT_DECODE",
+      "answer": 106,
+      "target": 121,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "r13_chain": {
+    "scored": 806,
+    "failed": 18,
+    "categories": {
+     "INCORRECT_DECODE": 18
+    },
+    "examples": [
+     {
+      "family": "chain",
+      "row": 4,
+      "position": 5,
+      "category": "INCORRECT_DECODE",
+      "answer": 122,
+      "target": 113,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "chain",
+      "row": 7,
+      "position": 13,
+      "category": "INCORRECT_DECODE",
+      "answer": 105,
+      "target": 120,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "r13_register": {
+    "scored": 192,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r13_temporal": {
+    "scored": 1024,
+    "failed": 4,
+    "categories": {
+     "INCORRECT_DECODE": 4
+    },
+    "examples": [
+     {
+      "family": "temporal",
+      "row": 4,
+      "position": 12,
+      "category": "INCORRECT_DECODE",
+      "answer": 105,
+      "target": 116,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "temporal",
+      "row": 6,
+      "position": 3,
+      "category": "INCORRECT_DECODE",
+      "answer": 102,
+      "target": 114,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "r14_register_lookup": {
+    "scored": 192,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_delayed": {
+    "scored": 128,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_erase": {
+    "scored": 135,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_overwrite": {
+    "scored": 151,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_assoc4": {
+    "scored": 173,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_retain128": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "live": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "snapshot": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "chase_d2": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "chase_d8": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "walk_c4": {
+    "scored": 64,
+    "failed": 59,
+    "categories": {
+     "WRONG_FIRST_OPERAND": 50,
+     "WRONG_INITIAL_OPERATION": 9
+    },
+    "examples": [
+     {
+      "family": "walk",
+      "row": 0,
+      "position": 17,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": -1,
+      "target": 80,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67
+       ],
+       "chosen_key": [
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     },
+     {
+      "family": "walk",
+      "row": 1,
+      "position": 20,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": -1,
+      "target": 74,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+       ],
+       "chosen_key": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     }
+    ]
+   },
+   "works": {
+    "scored": 64,
+    "failed": 62,
+    "categories": {
+     "WRONG_FIRST_OPERAND": 62
+    },
+    "examples": [
+     {
+      "family": "relation",
+      "row": 0,
+      "position": 14,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": 100,
+      "target": 104,
+      "status": 0,
+      "operations": [
+       "observe",
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65
+       ],
+       "chosen_key": [
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     },
+     {
+      "family": "relation",
+      "row": 1,
+      "position": 14,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": 102,
+      "target": 101,
+      "status": 0,
+      "operations": [
+       "observe",
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+       ],
+       "chosen_key": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     }
+    ]
+   },
+   "redirect": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "tchain_d4": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "tchain_d8": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "tchain_missing": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "counted_c6": {
+    "scored": 64,
+    "failed": 64,
+    "categories": {
+     "INCORRECT_REFINEMENT": 64
+    },
+    "examples": [
+     {
+      "family": "counted",
+      "row": 0,
+      "position": 13,
+      "category": "INCORRECT_REFINEMENT",
+      "answer": -1,
+      "target": 83,
+      "status": 0,
+      "operations": [
+       "observe",
+       "observe",
+       "observe",
+       "observe",
+       "observe",
+       "observe",
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 2,
+       "gold": "refine",
+       "chosen": "observe",
+       "observe_index": 2
+      }
+     },
+     {
+      "family": "counted",
+      "row": 1,
+      "position": 13,
+      "category": "INCORRECT_REFINEMENT",
+      "answer": -1,
+      "target": 65,
+      "status": 0,
+      "operations": [
+       "observe",
+       "observe",
+       "observe",
+       "observe",
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 2,
+       "gold": "refine",
+       "chosen": "observe",
+       "observe_index": 2
+      }
+     }
+    ]
+   },
+   "equal": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "sum": {
+    "scored": 64,
+    "failed": 29,
+    "categories": {
+     "INCORRECT_DECODE": 29
+    },
+    "examples": [
+     {
+      "family": "sum",
+      "row": 3,
+      "position": 3,
+      "category": "INCORRECT_DECODE",
+      "answer": 48,
+      "target": 53,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "bind",
+       "observe",
+       "refine",
+       "bind",
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "sum",
+      "row": 4,
+      "position": 9,
+      "category": "INCORRECT_DECODE",
+      "answer": 49,
+      "target": 54,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "bind",
+       "observe",
+       "refine",
+       "bind",
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "larger": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "shared": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "negq": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "accum_d3": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "movedq": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "multi_d2": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "conflict": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "select": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "inverse": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "unresolved_loop": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "join": {
+    "scored": 64,
+    "failed": 8,
+    "categories": {
+     "INCORRECT_DECODE": 8
+    },
+    "examples": [
+     {
+      "family": "join",
+      "row": 6,
+      "position": 14,
+      "category": "INCORRECT_DECODE",
+      "answer": 120,
+      "target": 115,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "bind",
+       "observe",
+       "refine",
+       "bind",
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "join",
+      "row": 7,
+      "position": 2,
+      "category": "INCORRECT_DECODE",
+      "answer": 120,
+      "target": 117,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "bind",
+       "observe",
+       "refine",
+       "bind",
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "lives": {
+    "scored": 64,
+    "failed": 64,
+    "categories": {
+     "WRONG_FIRST_OPERAND": 64
+    },
+    "examples": [
+     {
+      "family": "relation",
+      "row": 0,
+      "position": 14,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": -1,
+      "target": 106,
+      "status": 0,
+      "operations": [
+       "observe",
+       "revise",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+       ],
+       "chosen_key": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     },
+     {
+      "family": "relation",
+      "row": 1,
+      "position": 23,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": -1,
+      "target": 100,
+      "status": 0,
+      "operations": [
+       "observe",
+       "revise",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68
+       ],
+       "chosen_key": [
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     }
+    ]
+   },
+   "owned": {
+    "scored": 64,
+    "failed": 64,
+    "categories": {
+     "FALSE_DIRECT": 64
+    },
+    "examples": [
+     {
+      "family": "relation",
+      "row": 0,
+      "position": 8,
+      "category": "FALSE_DIRECT",
+      "answer": 120,
+      "target": 68,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201
+       ],
+       "chosen_key": null
+      }
+     },
+     {
+      "family": "relation",
+      "row": 1,
+      "position": 26,
+      "category": "FALSE_DIRECT",
+      "answer": 100,
+      "target": 71,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201
+       ],
+       "chosen_key": null
+      }
+     }
+    ]
+   },
+   "owner": {
+    "scored": 64,
+    "failed": 62,
+    "categories": {
+     "FALSE_DIRECT": 61,
+     "WRONG_FIRST_OPERAND": 1
+    },
+    "examples": [
+     {
+      "family": "relation",
+      "row": 0,
+      "position": 23,
+      "category": "FALSE_DIRECT",
+      "answer": 100,
+      "target": 76,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68
+       ],
+       "chosen_key": null
+      }
+     },
+     {
+      "family": "relation",
+      "row": 1,
+      "position": 17,
+      "category": "FALSE_DIRECT",
+      "answer": 122,
+      "target": 78,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69
+       ],
+       "chosen_key": null
+      }
+     }
+    ]
+   },
+   "register_chase": {
+    "scored": 64,
+    "failed": 64,
+    "categories": {
+     "WRONG_SECOND_OPERAND": 64
+    },
+    "examples": [
+     {
+      "family": "register_chase",
+      "row": 0,
+      "position": 20,
+      "category": "WRONG_SECOND_OPERAND",
+      "answer": -1,
+      "target": 101,
+      "status": 0,
+      "operations": [
+       "recall",
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 3,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 2,
+       "gold_key": [
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74
+       ],
+       "chosen_key": [
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65
+       ]
+      }
+     },
+     {
+      "family": "register_chase",
+      "row": 1,
+      "position": 12,
+      "category": "WRONG_SECOND_OPERAND",
+      "answer": -1,
+      "target": 101,
+      "status": 0,
+      "operations": [
+       "recall",
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 3,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 2,
+       "gold_key": [
+        81,
+        81,
+        81,
+        81,
+        81,
+        81,
+        81,
+        81,
+        81,
+        81,
+        81,
+        81,
+        81,
+        81,
+        81,
+        81
+       ],
+       "chosen_key": [
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74
+       ]
+      }
+     }
+    ]
+   },
+   "tchain_d16": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_register_chain": {
+    "scored": 192,
+    "failed": 188,
+    "categories": {
+     "WRONG_SECOND_OPERAND": 188
+    },
+    "examples": [
+     {
+      "family": "register_chain",
+      "row": 0,
+      "position": 2,
+      "category": "WRONG_SECOND_OPERAND",
+      "answer": -1,
+      "target": 105,
+      "status": 0,
+      "operations": [
+       "recall",
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 3,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 2,
+       "gold_key": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "chosen_key": [
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74
+       ]
+      }
+     },
+     {
+      "family": "register_chain",
+      "row": 0,
+      "position": 5,
+      "category": "WRONG_SECOND_OPERAND",
+      "answer": -1,
+      "target": 105,
+      "status": 0,
+      "operations": [
+       "recall",
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 3,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 2,
+       "gold_key": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       "chosen_key": [
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74
+       ]
+      }
+     }
+    ]
+   },
+   "tchain_d12": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "multi_d3": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "again": {
+    "scored": 128,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "compare_prev": {
+    "scored": 128,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "multibyte": {
+    "scored": 128,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "tchain_fresh": {
+    "scored": 64,
+    "failed": 28,
+    "categories": {
+     "FALSE_DIRECT": 28
+    },
+    "examples": [
+     {
+      "family": "tchain",
+      "row": 2,
+      "position": 18,
+      "category": "FALSE_DIRECT",
+      "answer": 101,
+      "target": 255,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        254,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     },
+     {
+      "family": "tchain",
+      "row": 3,
+      "position": 3,
+      "category": "FALSE_DIRECT",
+      "answer": 100,
+      "target": 255,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     }
+    ]
+   },
+   "equal_fresh": {
+    "scored": 64,
+    "failed": 47,
+    "categories": {
+     "FALSE_DIRECT": 34,
+     "WRONG_INITIAL_OPERATION": 8,
+     "WRONG_FIRST_OPERAND": 4,
+     "PREMATURE_FINISH": 1
+    },
+    "examples": [
+     {
+      "family": "equal",
+      "row": 0,
+      "position": 21,
+      "category": "FALSE_DIRECT",
+      "answer": 184,
+      "target": 185,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        247,
+        247,
+        247,
+        247,
+        247,
+        247,
+        247,
+        247,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     },
+     {
+      "family": "equal",
+      "row": 1,
+      "position": 15,
+      "category": "FALSE_DIRECT",
+      "answer": 101,
+      "target": 185,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     }
+    ]
+   },
+   "select_fresh": {
+    "scored": 64,
+    "failed": 45,
+    "categories": {
+     "FALSE_DIRECT": 36,
+     "WRONG_INITIAL_OPERATION": 4,
+     "WRONG_FIRST_OPERAND": 5
+    },
+    "examples": [
+     {
+      "family": "select",
+      "row": 0,
+      "position": 18,
+      "category": "FALSE_DIRECT",
+      "answer": 116,
+      "target": 88,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        244,
+        244,
+        244,
+        244,
+        244,
+        244,
+        244,
+        244,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     },
+     {
+      "family": "select",
+      "row": 1,
+      "position": 28,
+      "category": "FALSE_DIRECT",
+      "answer": 100,
+      "target": 72,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     }
+    ]
+   }
+  },
+  "totals": {
+   "WRONG_SECOND_OPERAND": 252,
+   "FALSE_DIRECT": 223,
+   "WRONG_FIRST_OPERAND": 186,
+   "INCORRECT_DECODE": 95,
+   "INCORRECT_REFINEMENT": 64,
+   "WRONG_INITIAL_OPERATION": 21,
+   "PREMATURE_FINISH": 1
+  }
+ },
+ "123": {
+  "arm": "base",
+  "seed": 123,
+  "split": "dev",
+  "entries": {
+   "r13_local": {
+    "scored": 992,
+    "failed": 11,
+    "categories": {
+     "INCORRECT_DECODE": 11
+    },
+    "examples": [
+     {
+      "family": "local",
+      "row": 4,
+      "position": 6,
+      "category": "INCORRECT_DECODE",
+      "answer": 121,
+      "target": 120,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "local",
+      "row": 1,
+      "position": 3,
+      "category": "INCORRECT_DECODE",
+      "answer": 122,
+      "target": 115,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "r13_lookup": {
+    "scored": 807,
+    "failed": 12,
+    "categories": {
+     "INCORRECT_DECODE": 12
+    },
+    "examples": [
+     {
+      "family": "lookup",
+      "row": 3,
+      "position": 4,
+      "category": "INCORRECT_DECODE",
+      "answer": 112,
+      "target": 116,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "lookup",
+      "row": 4,
+      "position": 22,
+      "category": "INCORRECT_DECODE",
+      "answer": 110,
+      "target": 115,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "r13_chain": {
+    "scored": 819,
+    "failed": 16,
+    "categories": {
+     "INCORRECT_DECODE": 16
+    },
+    "examples": [
+     {
+      "family": "chain",
+      "row": 3,
+      "position": 3,
+      "category": "INCORRECT_DECODE",
+      "answer": 103,
+      "target": 115,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "chain",
+      "row": 3,
+      "position": 22,
+      "category": "INCORRECT_DECODE",
+      "answer": 102,
+      "target": 120,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "r13_register": {
+    "scored": 192,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r13_temporal": {
+    "scored": 1024,
+    "failed": 2,
+    "categories": {
+     "INCORRECT_DECODE": 2
+    },
+    "examples": [
+     {
+      "family": "temporal",
+      "row": 0,
+      "position": 21,
+      "category": "INCORRECT_DECODE",
+      "answer": 113,
+      "target": 120,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "temporal",
+      "row": 4,
+      "position": 4,
+      "category": "INCORRECT_DECODE",
+      "answer": 114,
+      "target": 115,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "r14_register_lookup": {
+    "scored": 192,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_delayed": {
+    "scored": 128,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_erase": {
+    "scored": 139,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_overwrite": {
+    "scored": 145,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_assoc4": {
+    "scored": 174,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_retain128": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "live": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "snapshot": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "chase_d2": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "chase_d8": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "walk_c4": {
+    "scored": 64,
+    "failed": 63,
+    "categories": {
+     "WRONG_FIRST_OPERAND": 63
+    },
+    "examples": [
+     {
+      "family": "walk",
+      "row": 0,
+      "position": 17,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": -1,
+      "target": 87,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69
+       ],
+       "chosen_key": [
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     },
+     {
+      "family": "walk",
+      "row": 1,
+      "position": 23,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": -1,
+      "target": 78,
+      "status": 0,
+      "operations": [
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85
+       ],
+       "chosen_key": [
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     }
+    ]
+   },
+   "works": {
+    "scored": 64,
+    "failed": 5,
+    "categories": {
+     "WRONG_FIRST_OPERAND": 3,
+     "WRONG_INITIAL_OPERATION": 2
+    },
+    "examples": [
+     {
+      "family": "relation",
+      "row": 3,
+      "position": 11,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": -1,
+      "target": 104,
+      "status": 0,
+      "operations": [
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67
+       ],
+       "chosen_key": [
+        177,
+        177,
+        177,
+        177,
+        177,
+        177,
+        177,
+        177,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67
+       ]
+      }
+     },
+     {
+      "family": "relation",
+      "row": 28,
+      "position": 23,
+      "category": "WRONG_INITIAL_OPERATION",
+      "answer": -1,
+      "target": 103,
+      "status": 0,
+      "operations": [
+       "recall",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "recall",
+       "observe_index": 0,
+       "gold_key": [
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66
+       ],
+       "chosen_key": null
+      }
+     }
+    ]
+   },
+   "redirect": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "tchain_d4": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "tchain_d8": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "tchain_missing": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "counted_c6": {
+    "scored": 64,
+    "failed": 64,
+    "categories": {
+     "FALSE_UNRESOLVED": 33,
+     "PREMATURE_FINISH": 8,
+     "INCORRECT_REFINEMENT": 23
+    },
+    "examples": [
+     {
+      "family": "counted",
+      "row": 0,
+      "position": 3,
+      "category": "FALSE_UNRESOLVED",
+      "answer": -1,
+      "target": 78,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "observe",
+       "refine",
+       "observe",
+       "refine",
+       "observe",
+       "refine",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 10,
+       "gold": "refine",
+       "chosen": "miss",
+       "observe_index": 5
+      }
+     },
+     {
+      "family": "counted",
+      "row": 1,
+      "position": 3,
+      "category": "PREMATURE_FINISH",
+      "answer": 82,
+      "target": 83,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "observe",
+       "refine",
+       "observe",
+       "refine",
+       "observe",
+       "refine",
+       "act"
+      ],
+      "divergence": {
+       "event": 9,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 4,
+       "gold_key": [
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        82,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     }
+    ]
+   },
+   "equal": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "sum": {
+    "scored": 64,
+    "failed": 17,
+    "categories": {
+     "INCORRECT_DECODE": 17
+    },
+    "examples": [
+     {
+      "family": "sum",
+      "row": 2,
+      "position": 27,
+      "category": "INCORRECT_DECODE",
+      "answer": 49,
+      "target": 54,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "bind",
+       "observe",
+       "refine",
+       "bind",
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "sum",
+      "row": 4,
+      "position": 21,
+      "category": "INCORRECT_DECODE",
+      "answer": 50,
+      "target": 55,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "bind",
+       "observe",
+       "refine",
+       "bind",
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "larger": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "shared": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "negq": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "accum_d3": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "movedq": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "multi_d2": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "conflict": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "select": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "inverse": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "unresolved_loop": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "join": {
+    "scored": 64,
+    "failed": 19,
+    "categories": {
+     "INCORRECT_DECODE": 19
+    },
+    "examples": [
+     {
+      "family": "join",
+      "row": 1,
+      "position": 26,
+      "category": "INCORRECT_DECODE",
+      "answer": 116,
+      "target": 121,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "bind",
+       "observe",
+       "refine",
+       "bind",
+       "act"
+      ],
+      "divergence": null
+     },
+     {
+      "family": "join",
+      "row": 6,
+      "position": 26,
+      "category": "INCORRECT_DECODE",
+      "answer": 120,
+      "target": 115,
+      "status": 0,
+      "operations": [
+       "observe",
+       "refine",
+       "bind",
+       "observe",
+       "refine",
+       "bind",
+       "act"
+      ],
+      "divergence": null
+     }
+    ]
+   },
+   "lives": {
+    "scored": 64,
+    "failed": 64,
+    "categories": {
+     "WRONG_FIRST_OPERAND": 64
+    },
+    "examples": [
+     {
+      "family": "relation",
+      "row": 0,
+      "position": 20,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": -1,
+      "target": 97,
+      "status": 0,
+      "operations": [
+       "observe",
+       "revise",
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+       ],
+       "chosen_key": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     },
+     {
+      "family": "relation",
+      "row": 1,
+      "position": 11,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": -1,
+      "target": 105,
+      "status": 0,
+      "operations": [
+       "observe",
+       "revise",
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65
+       ],
+       "chosen_key": [
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     }
+    ]
+   },
+   "owned": {
+    "scored": 64,
+    "failed": 64,
+    "categories": {
+     "WRONG_FIRST_OPERAND": 64
+    },
+    "examples": [
+     {
+      "family": "relation",
+      "row": 0,
+      "position": 17,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": -1,
+      "target": 66,
+      "status": 0,
+      "operations": [
+       "observe",
+       "revise",
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201
+       ],
+       "chosen_key": [
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     },
+     {
+      "family": "relation",
+      "row": 1,
+      "position": 8,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": -1,
+      "target": 69,
+      "status": 0,
+      "operations": [
+       "observe",
+       "revise",
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201
+       ],
+       "chosen_key": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     }
+    ]
+   },
+   "owner": {
+    "scored": 64,
+    "failed": 64,
+    "categories": {
+     "WRONG_FIRST_OPERAND": 64
+    },
+    "examples": [
+     {
+      "family": "relation",
+      "row": 0,
+      "position": 5,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": -1,
+      "target": 78,
+      "status": 0,
+      "operations": [
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71
+       ],
+       "chosen_key": [
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     },
+     {
+      "family": "relation",
+      "row": 1,
+      "position": 11,
+      "category": "WRONG_FIRST_OPERAND",
+      "answer": -1,
+      "target": 77,
+      "status": 0,
+      "operations": [
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 1,
+       "gold_key": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+       ],
+       "chosen_key": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ]
+      }
+     }
+    ]
+   },
+   "register_chase": {
+    "scored": 64,
+    "failed": 64,
+    "categories": {
+     "WRONG_SECOND_OPERAND": 64
+    },
+    "examples": [
+     {
+      "family": "register_chase",
+      "row": 0,
+      "position": 7,
+      "category": "WRONG_SECOND_OPERAND",
+      "answer": -1,
+      "target": 104,
+      "status": 0,
+      "operations": [
+       "recall",
+       "observe",
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 3,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 2,
+       "gold_key": [
+        87,
+        87,
+        87,
+        87,
+        87,
+        87,
+        87,
+        87,
+        87,
+        87,
+        87,
+        87,
+        87,
+        87,
+        87,
+        87
+       ],
+       "chosen_key": [
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68
+       ]
+      }
+     },
+     {
+      "family": "register_chase",
+      "row": 1,
+      "position": 14,
+      "category": "WRONG_SECOND_OPERAND",
+      "answer": 85,
+      "target": 97,
+      "status": 0,
+      "operations": [
+       "recall",
+       "observe",
+       "observe",
+       "observe",
+       "act"
+      ],
+      "divergence": {
+       "event": 3,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 2,
+       "gold_key": [
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74
+       ],
+       "chosen_key": [
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85
+       ]
+      }
+     }
+    ]
+   },
+   "tchain_d16": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "r14_register_chain": {
+    "scored": 192,
+    "failed": 192,
+    "categories": {
+     "WRONG_SECOND_OPERAND": 192
+    },
+    "examples": [
+     {
+      "family": "register_chain",
+      "row": 0,
+      "position": 4,
+      "category": "WRONG_SECOND_OPERAND",
+      "answer": -1,
+      "target": 101,
+      "status": 0,
+      "operations": [
+       "recall",
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 3,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 2,
+       "gold_key": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+       ],
+       "chosen_key": [
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71
+       ]
+      }
+     },
+     {
+      "family": "register_chain",
+      "row": 0,
+      "position": 15,
+      "category": "WRONG_SECOND_OPERAND",
+      "answer": -1,
+      "target": 101,
+      "status": 0,
+      "operations": [
+       "recall",
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 3,
+       "gold": "observe",
+       "chosen": "observe",
+       "observe_index": 2,
+       "gold_key": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+       ],
+       "chosen_key": [
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71
+       ]
+      }
+     }
+    ]
+   },
+   "tchain_d12": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "multi_d3": {
+    "scored": 64,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "again": {
+    "scored": 128,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "compare_prev": {
+    "scored": 128,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "multibyte": {
+    "scored": 128,
+    "failed": 0,
+    "categories": {},
+    "examples": []
+   },
+   "tchain_fresh": {
+    "scored": 64,
+    "failed": 35,
+    "categories": {
+     "FALSE_DIRECT": 18,
+     "FALSE_UNRESOLVED": 4,
+     "WRONG_FIRST_OPERAND": 9,
+     "WRONG_INITIAL_OPERATION": 4
+    },
+    "examples": [
+     {
+      "family": "tchain",
+      "row": 2,
+      "position": 8,
+      "category": "FALSE_DIRECT",
+      "answer": 111,
+      "target": 198,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        253,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     },
+     {
+      "family": "tchain",
+      "row": 4,
+      "position": 8,
+      "category": "FALSE_UNRESOLVED",
+      "answer": -1,
+      "target": 241,
+      "status": 0,
+      "operations": [
+       "observe",
+       "observe",
+       "observe",
+       "miss"
+      ],
+      "divergence": {
+       "event": 4,
+       "gold": "observe",
+       "chosen": "miss",
+       "observe_index": 3,
+       "gold_key": [
+        251,
+        251,
+        251,
+        251,
+        251,
+        251,
+        251,
+        251,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     }
+    ]
+   },
+   "equal_fresh": {
+    "scored": 64,
+    "failed": 41,
+    "categories": {
+     "FALSE_DIRECT": 27,
+     "PREMATURE_FINISH": 1,
+     "WRONG_INITIAL_OPERATION": 13
+    },
+    "examples": [
+     {
+      "family": "equal",
+      "row": 4,
+      "position": 9,
+      "category": "FALSE_DIRECT",
+      "answer": 120,
+      "target": 185,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     },
+     {
+      "family": "equal",
+      "row": 5,
+      "position": 3,
+      "category": "FALSE_DIRECT",
+      "answer": 98,
+      "target": 185,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        241,
+        241,
+        241,
+        241,
+        241,
+        241,
+        241,
+        241,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     }
+    ]
+   },
+   "select_fresh": {
+    "scored": 64,
+    "failed": 34,
+    "categories": {
+     "WRONG_INITIAL_OPERATION": 23,
+     "FALSE_DIRECT": 7,
+     "WRONG_FIRST_OPERAND": 1,
+     "INCORRECT_DECODE": 3
+    },
+    "examples": [
+     {
+      "family": "select",
+      "row": 0,
+      "position": 13,
+      "category": "WRONG_INITIAL_OPERATION",
+      "answer": 46,
+      "target": 78,
+      "status": 0,
+      "operations": [
+       "recall",
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "recall",
+       "observe_index": 0,
+       "gold_key": [
+        193,
+        193,
+        193,
+        193,
+        193,
+        193,
+        193,
+        193,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     },
+     {
+      "family": "select",
+      "row": 1,
+      "position": 8,
+      "category": "FALSE_DIRECT",
+      "answer": 98,
+      "target": 88,
+      "status": 0,
+      "operations": [
+       "act"
+      ],
+      "divergence": {
+       "event": 1,
+       "gold": "observe",
+       "chosen": "act",
+       "observe_index": 0,
+       "gold_key": [
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        242,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+       ],
+       "chosen_key": null
+      }
+     }
+    ]
+   }
+  },
+  "totals": {
+   "WRONG_FIRST_OPERAND": 268,
+   "WRONG_SECOND_OPERAND": 256,
+   "INCORRECT_DECODE": 80,
+   "FALSE_DIRECT": 52,
+   "WRONG_INITIAL_OPERATION": 42,
+   "FALSE_UNRESOLVED": 37,
+   "INCORRECT_REFINEMENT": 23,
+   "PREMATURE_FINISH": 9
+  }
+ }
+}

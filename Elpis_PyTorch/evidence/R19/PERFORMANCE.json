@@ -1,0 +1,328 @@
+{
+ "arm": "base",
+ "seed": 40001,
+ "trained_checkpoint": true,
+ "threads": 1,
+ "torch": "2.8.0+cu128",
+ "machine": "x86_64",
+ "cuda": "BLOCKED: no CUDA device",
+ "single_session_tchain": {
+  "orientation_step": {
+   "n": 256,
+   "p50_us": 976.5,
+   "p95_us": 1090.3,
+   "p99_us": 1146.1,
+   "mean_us": 978.8
+  },
+  "r13_direct_step": {
+   "n": 256,
+   "p50_us": 4029.1,
+   "p95_us": 9145.8,
+   "p99_us": 18249.3,
+   "mean_us": 5703.2
+  },
+  "si_event": {
+   "n": 348,
+   "p50_us": 936.7,
+   "p95_us": 1054.7,
+   "p99_us": 1194.2,
+   "mean_us": 936.3
+  },
+  "complete_byte": {
+   "direct": {
+    "n": 226,
+    "p50_us": 10094.6,
+    "p95_us": 15561.4,
+    "p99_us": 24844.8,
+    "mean_us": 11379.8
+   },
+   "adaptive": {
+    "n": 30,
+    "p50_us": 26183.2,
+    "p95_us": 33053.7,
+    "p99_us": 33963.4,
+    "mean_us": 26819.3
+   }
+  },
+  "r19_control_byte": {
+   "direct": {
+    "n": 226,
+    "p50_us": 4984.4,
+    "p95_us": 5438.5,
+    "p99_us": 5635.7,
+    "mean_us": 4950.0
+   },
+   "adaptive": {
+    "n": 30,
+    "p50_us": 17414.7,
+    "p95_us": 23346.1,
+    "p99_us": 23741.5,
+    "mean_us": 18237.6
+   }
+  },
+  "operations": {
+   "tokens": {
+    "n": 348,
+    "p50_us": 1234.4,
+    "p95_us": 1437.7,
+    "p99_us": 1505.5,
+    "mean_us": 1234.1
+   },
+   "act": {
+    "n": 256,
+    "p50_us": 1710.4,
+    "p95_us": 1914.4,
+    "p99_us": 2085.4,
+    "mean_us": 1704.2
+   },
+   "observe": {
+    "n": 92,
+    "p50_us": 1562.0,
+    "p95_us": 1767.5,
+    "p99_us": 1958.4,
+    "mean_us": 1573.0
+   }
+  }
+ },
+ "single_session_direct": {
+  "orientation_step": {
+   "n": 128,
+   "p50_us": 982.5,
+   "p95_us": 1196.2,
+   "p99_us": 1289.4,
+   "mean_us": 999.1
+  },
+  "r13_direct_step": {
+   "n": 128,
+   "p50_us": 3870.6,
+   "p95_us": 4606.7,
+   "p99_us": 17471.1,
+   "mean_us": 4317.3
+  },
+  "si_event": {
+   "n": 128,
+   "p50_us": 967.5,
+   "p95_us": 1140.0,
+   "p99_us": 1383.3,
+   "mean_us": 978.0
+  },
+  "complete_byte": {
+   "direct": {
+    "n": 128,
+    "p50_us": 9975.1,
+    "p95_us": 11717.1,
+    "p99_us": 23353.5,
+    "mean_us": 10420.2
+   }
+  },
+  "r19_control_byte": {
+   "direct": {
+    "n": 128,
+    "p50_us": 5040.3,
+    "p95_us": 5865.0,
+    "p99_us": 6076.2,
+    "mean_us": 5103.8
+   }
+  },
+  "operations": {
+   "tokens": {
+    "n": 128,
+    "p50_us": 1236.4,
+    "p95_us": 1458.9,
+    "p99_us": 1533.4,
+    "mean_us": 1233.1
+   },
+   "act": {
+    "n": 128,
+    "p50_us": 1717.5,
+    "p95_us": 2055.2,
+    "p99_us": 2327.9,
+    "mean_us": 1736.5
+   }
+  }
+ },
+ "single_session_memory": {
+  "orientation_step": {
+   "n": 128,
+   "p50_us": 947.8,
+   "p95_us": 1051.6,
+   "p99_us": 1114.0,
+   "mean_us": 945.9
+  },
+  "r13_direct_step": {
+   "n": 128,
+   "p50_us": 3895.4,
+   "p95_us": 6298.2,
+   "p99_us": 19692.7,
+   "mean_us": 4842.9
+  },
+  "si_event": {
+   "n": 188,
+   "p50_us": 904.0,
+   "p95_us": 1023.5,
+   "p99_us": 1152.6,
+   "mean_us": 902.4
+  },
+  "complete_byte": {
+   "adaptive": {
+    "n": 28,
+    "p50_us": 18905.9,
+    "p95_us": 32977.9,
+    "p99_us": 33461.5,
+    "mean_us": 20606.8
+   },
+   "memory": {
+    "n": 4,
+    "p50_us": 13168.8,
+    "p95_us": 13831.2,
+    "p99_us": 13831.2,
+    "mean_us": 12938.6
+   },
+   "direct": {
+    "n": 96,
+    "p50_us": 9622.7,
+    "p95_us": 11815.5,
+    "p99_us": 12839.5,
+    "mean_us": 9775.9
+   }
+  },
+  "r19_control_byte": {
+   "adaptive": {
+    "n": 28,
+    "p50_us": 11787.5,
+    "p95_us": 12797.0,
+    "p99_us": 13150.8,
+    "mean_us": 11944.6
+   },
+   "memory": {
+    "n": 4,
+    "p50_us": 7952.8,
+    "p95_us": 8280.0,
+    "p99_us": 8280.0,
+    "mean_us": 7603.0
+   },
+   "direct": {
+    "n": 96,
+    "p50_us": 4828.9,
+    "p95_us": 5353.6,
+    "p99_us": 5539.9,
+    "mean_us": 4806.3
+   }
+  },
+  "operations": {
+   "tokens": {
+    "n": 188,
+    "p50_us": 1186.9,
+    "p95_us": 1394.4,
+    "p99_us": 1489.0,
+    "mean_us": 1190.8
+   },
+   "observe": {
+    "n": 28,
+    "p50_us": 1527.1,
+    "p95_us": 1720.9,
+    "p99_us": 1721.2,
+    "mean_us": 1556.1
+   },
+   "write": {
+    "n": 8,
+    "p50_us": 214.0,
+    "p95_us": 261.2,
+    "p99_us": 261.2,
+    "mean_us": 197.9
+   },
+   "act": {
+    "n": 128,
+    "p50_us": 1620.3,
+    "p95_us": 1804.5,
+    "p99_us": 1920.1,
+    "mean_us": 1637.0
+   },
+   "recall": {
+    "n": 24,
+    "p50_us": 38.6,
+    "p95_us": 51.6,
+    "p99_us": 54.3,
+    "mean_us": 39.2
+   }
+  }
+ },
+ "depth16_byte": {
+  "n": 12,
+  "p50_us": 72521.6,
+  "p95_us": 75316.6,
+  "p99_us": 75316.6,
+  "mean_us": 72666.4,
+  "mean_events": 17.0
+ },
+ "swarm": {
+  "1": {
+   "step_latency": {
+    "n": 12,
+    "p50_us": 6248.1,
+    "p95_us": 13971.2,
+    "p99_us": 13971.2,
+    "mean_us": 8605.0
+   },
+   "bytes_per_second": 116.2,
+   "events_per_byte": 1.583
+  },
+  "16": {
+   "step_latency": {
+    "n": 12,
+    "p50_us": 18699.9,
+    "p95_us": 23582.4,
+    "p99_us": 23582.4,
+    "mean_us": 18797.4
+   },
+   "bytes_per_second": 851.2,
+   "events_per_byte": 1.51
+  },
+  "64": {
+   "step_latency": {
+    "n": 12,
+    "p50_us": 26327.4,
+    "p95_us": 28267.8,
+    "p99_us": 28267.8,
+    "mean_us": 26357.9
+   },
+   "bytes_per_second": 2428.1,
+   "events_per_byte": 1.448
+  },
+  "256": {
+   "step_latency": {
+    "n": 12,
+    "p50_us": 63241.7,
+    "p95_us": 67652.9,
+    "p99_us": 67652.9,
+    "mean_us": 62919.6
+   },
+   "bytes_per_second": 4068.7,
+   "events_per_byte": 1.443
+  },
+  "1024": {
+   "step_latency": {
+    "n": 12,
+    "p50_us": 219137.6,
+    "p95_us": 268877.5,
+    "p99_us": 268877.5,
+    "mean_us": 224460.9
+   },
+   "bytes_per_second": 4562.0,
+   "events_per_byte": 1.441
+  }
+ },
+ "memory": {
+  "persistent_bytes_per_session": {
+   "orientation_state": 17920,
+   "ersa_bank": 9472,
+   "commit_and_window": 32,
+   "harp_tables_resident": 6160,
+   "total": 33584
+  },
+  "controller_state_bytes_persisted": 0,
+  "shared_bank_weight_bytes": 1730764,
+  "shared_frozen_weight_bytes": 3612628,
+  "peak_activation_bytes_one_byte": 85059
+ }
+}

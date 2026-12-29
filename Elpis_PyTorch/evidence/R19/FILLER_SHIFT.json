@@ -1,0 +1,35 @@
+{
+ "purpose": "diagnostic only; changes no reported entry score",
+ "split": "dev",
+ "rows": 64,
+ "metric": "correct (autonomous, amendment-2 checkpoints)",
+ "relation_works": {
+  "40001": {
+   "symbol_fillers": 0.995,
+   "digit_fillers": 0.109
+  },
+  "7": {
+   "symbol_fillers": 0.987,
+   "digit_fillers": 0.031
+  },
+  "123": {
+   "symbol_fillers": 0.987,
+   "digit_fillers": 0.953
+  }
+ },
+ "walk_c4": {
+  "40001": {
+   "symbol_fillers": 0.992,
+   "digit_fillers": 0.969
+  },
+  "7": {
+   "symbol_fillers": 0.99,
+   "digit_fillers": 0.125
+  },
+  "123": {
+   "symbol_fillers": 0.982,
+   "digit_fillers": 0.016
+  }
+ },
+ "reading": "training episodes of these families carry symbol fillers (their generator default); the evaluation entries use digit fillers, which typed families carry in training. The controller follows the filler alphabet when composing the key."
+}
