@@ -497,9 +497,12 @@ class Curriculum:
         structured = stage.kind == 'structured' or (stage.kind == 'joint' and i % 2 == 1)
         if structured:
             family = stage.families[i % len(stage.families)]
-            self.structured.train_step(self.structured.batch(family, stage.depth), teacher,
-                                       stage.lr / self.structured.lr)
+            stats = self.structured.train_step(self.structured.batch(family, stage.depth), teacher,
+                                               stage.lr / self.structured.lr)
             self.structured.step += 1
+            with open(self.out / 'structured.jsonl', 'a') as handle:
+                handle.write(json.dumps({'stage': stage.name, 'step': self.structured.step, 'family': family,
+                                         'teacher': round(teacher, 4), **stats}) + '\n')
         else:
             self.corpus.options = dataclasses.replace(self.options, budget=stage.budget, prior_steps=0,
                                                       prior_floor=teacher)

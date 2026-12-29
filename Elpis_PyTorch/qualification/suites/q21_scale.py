@@ -151,6 +151,17 @@ def experts(suite, torch):
             ok &= bool((reference - layer.dense(x)).abs().max() < 1e-5)
         suite.check(ok, f'packed routing equals the reference path (top-{k} of {E}, {n} rows)'
                     + (' and the dense comparator' if k == E else ''))
+    layer = X.ExpertLayer(32, 6, 48, 2)
+    with torch.no_grad():
+        layer.router.weight.zero_()
+        layer.router.weight[:2, 0] = 1e-3                                    # nearly uniform, yet all rows pick 0, 1
+    layer.collect = []
+    layer(torch.rand(16, 32) + 1.0)
+    X.balance_loss(layer).backward()
+    push = layer.router.weight.grad[:, 0]
+    suite.check(bool((push[:2] > 0.1).all() and (push[2:] < -0.05).all()),     # a KL from uniform: about 1e-4
+                'the balance term lowers the experts every row picks, even while the probabilities are uniform',
+                gradient=push.tolist())
     scores = torch.tensor([[3.0, 2.0, 1.0, 0.0]] * 8)
     load = torch.bincount(X.capacity_top_k(scores, 1, 1.0).reshape(-1), minlength=4)
     suite.check(load.tolist() == [2, 2, 2, 2], 'a capacity limit spreads rows over experts deterministically',
@@ -422,6 +433,8 @@ def curriculum_continuity(suite, torch, work):
     differ = [k for k, v in weights(whole).items() if not torch.equal(v, weights(second)[k])]
     suite.check(resumed and not differ and second.structured.step == whole.structured.step,
                 'a curriculum stopped inside the joint stage resumes to the same weights', differing=differ[:4])
+    logged = [json.loads(line)['stage'] for line in (work / 'whole' / 'structured.jsonl').read_text().splitlines()]
+    suite.check(logged == ['pairs'] * 2 + ['joint'] * 3, 'every structured step is logged', logged=logged)
     suite.check([g['lr'] for g in whole.corpus.opt.param_groups] == [5e-4] and whole.corpus.micro == 0,
                 'every update of a stage uses the stage\'s learning rate and completes its accumulation',
                 lr=[g['lr'] for g in whole.corpus.opt.param_groups])

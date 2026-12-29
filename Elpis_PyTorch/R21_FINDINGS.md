@@ -32,7 +32,7 @@ Each now has a `q21_scale` check, and the training harness had not been used for
 * Resume did not restore the structured trainer's step and generators, and accepted frozen components other than the
   checkpoint's.
 * The curriculum trained 25 of R20's 48 families: memory, computation and larger-comparison families were missing, so
-  `combine` and the protected capabilities would never have been taught.
+  the protected memory capabilities and multi-operand computation would never have been taught.
 * `--precision fp16` did not train (gradients overflow even at a loss scale of 1); it is no longer offered.
 
 ## Latency and memory (`tools/r21_perf.py`, `evidence/R21/PERFORMANCE.json`)

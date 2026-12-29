@@ -71,7 +71,7 @@ class ExpertLayer(nn.Module):
         self.router = nn.Linear(width, count, bias=False)
         self.experts = nn.ModuleList([Expert(width, hidden) for _ in range(count)])
         self.mode = 'reference'
-        self.collect: list | None = None           # training: the routing probabilities of every call
+        self.collect: list | None = None           # training: (probabilities, chosen experts) of every call
         self.usage: torch.Tensor | None = None     # rows served per expert since the last reset
 
     def route(self, x: torch.Tensor) -> tuple:
@@ -91,7 +91,7 @@ class ExpertLayer(nn.Module):
         h = self.norm(x)
         index, weight, probs = self.route(h)
         if self.collect is not None:
-            self.collect.append(probs)
+            self.collect.append((probs, index.detach()))
         if self.usage is not None:
             self.usage += torch.bincount(index.reshape(-1).detach(), minlength=len(self.experts)).to(self.usage.device)
         out = self._packed(h, index, weight) if self.mode == 'packed' else self._reference(h, index, weight)
@@ -145,13 +145,18 @@ def layers_of(module: nn.Module) -> list:
 
 
 def balance_loss(module: nn.Module) -> torch.Tensor | None:
-    """KL of the collected mean routing distribution from uniform, summed over the layers that ran."""
+    """The Switch Transformer auxiliary loss, summed over the layers that ran: the number of experts times the sum over
+    experts of (share of the dispatched rows) x (mean router probability), minus 1. Its gradient lowers the scores of
+    overloaded experts even while the probabilities are still uniform, where a divergence of the mean probabilities from
+    uniform has none."""
     total = None
     for layer in layers_of(module):
         if not layer.collect:
             continue
-        mean = torch.cat(layer.collect).mean(0)
-        value = (mean * torch.log(mean.clamp_min(1e-9) * mean.shape[0])).sum()
+        probs = torch.cat([p for p, _ in layer.collect])
+        chosen = torch.cat([i.reshape(-1) for _, i in layer.collect])
+        load = torch.bincount(chosen, minlength=probs.shape[1]).to(probs.dtype) / chosen.numel()
+        value = probs.shape[1] * (load * probs.mean(0)).sum() - 1.0
         total = value if total is None else total + value
         layer.collect = []
     return total
