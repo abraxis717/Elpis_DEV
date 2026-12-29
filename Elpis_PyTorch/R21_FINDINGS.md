@@ -16,9 +16,10 @@
 * 4B does not fit on one 24 GiB card with this implementation (34-67 GiB estimated); it needs expert residency or
   larger hardware.
 * Routing default (declared before measuring: top-1 unless top-2 is better by more than 0.01): on the 2M sparse model
-  around the R20 candidate, top-2 scores 0.886 against 0.856 for top-1 over development seeds 40001 and 123
-  (`evidence/R21/ROUTING.json`), so presets execute two experts per bank and event. Both arms stay at or below the dense
-  R20 candidate on seed 40001 (0.938), so the sparse substrate has not yet shown a gain on the structured tasks.
+  around the R20 candidate, top-2 scores 0.907 against 0.872 for top-1 over development seeds 40001 and 123 (0.886
+  against 0.856 under the replaced balance term; `evidence/R21/ROUTING.json`), so presets execute two experts per bank
+  and event. The R20 candidate itself screens at 0.938 / 0.833 on those seeds and no control gave it the same extra
+  stage, so no gain from the sparse substrate is claimed.
 
 All presets are within the sparse-first active targets (13.8 / 25.9 / 47.5 / 114 M per event against 20 / 35 / 60 /
 150 M).

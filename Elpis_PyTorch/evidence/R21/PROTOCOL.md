@@ -57,3 +57,10 @@ The routing rule was applied to the 2M sparse model (`tools/r21_routing.py`, dev
 top-2 0.8858, top-1 0.8559, difference 0.030 > 0.01, so the planner default is two experts per bank and event
 (`evidence/R21/ROUTING.json`). The presets had been planned with top-1 before this comparison ran, against the order
 declared above; they were replanned with top-2 and their evidence regenerated.
+
+## Amendment 3 (balance term replaced, comparison repeated)
+
+A short 200M run showed every row picking the same two experts in two banks. The router balance term was changed from a
+KL of the mean probabilities from uniform to the Switch Transformer auxiliary loss at the same weight, and the routing
+comparison of Amendment 2 was repeated under it, rule unchanged: top-2 0.9073, top-1 0.8715, so two experts stay the
+default. Both runs are in `evidence/R21/ROUTING.json`.
